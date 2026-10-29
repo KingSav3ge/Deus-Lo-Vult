@@ -9,3 +9,5 @@
 - Implement and test formation, revival, vassal relationships, era changes and contact events separately. Extending the end date does not implement these systems.
 
 The historical master retains 351 research rows and 33 formation designs; the installed editor roster has 93 entries, including the technical rebel bucket.
+
+The Ife and Benin editing cores are now installed in the default map and remain unassigned. Their exact dated political borders and scenario payloads still need research. The editor-identity baseline identifies 21 unmapped nontechnical actors and 33 identity/branch research tasks; see `historical-registry/editor-baseline/`.

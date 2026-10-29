@@ -1,0 +1,48 @@
+{
+  "status": "Complete inventory of registry IDs; spatial research remains partial",
+  "expected_registry_rows": 351,
+  "inventory_rows": 351,
+  "unique_existing_canonical_ids": 351,
+  "all_registry_ids_preserved": true,
+  "all_candidate_region_ids_exist_in_immutable_v8": true,
+  "fully_spatially_audited_entries": 0,
+  "automatic_owner_assignments": 0,
+  "source_map_mutations": 0,
+  "note": "build_coverage_inventory.py asserts row/ID coverage, candidate-ID validity, and absence of automatic ownership or certification flags. This validation does not certify positions, chronology or historical borders.",
+  "primary_geographic_source": "N01",
+  "reviewed_candidate_pilot": {
+    "children": [
+      {
+        "region": "DLVA8R_Ife_Core_Region",
+        "footprint_tiles": 1036,
+        "city_game_xy": [
+          2057,
+          461
+        ],
+        "canonical_registry_entity_id": null
+      },
+      {
+        "region": "DLVA8R_Benin_Core_Region",
+        "footprint_tiles": 322,
+        "city_game_xy": [
+          2069,
+          443
+        ],
+        "conditional_registry_entity_link": "DLVA-0238"
+      }
+    ],
+    "parent_tiles": 1652,
+    "existing_parent_city_game_xy": [
+      2038,
+      440
+    ],
+    "Dahomey_parent_alias_status": "conditional_unassigned_review_only",
+    "Old_Oyo_existing_parent": "DLVA8_EA_Gold_Coast_Bight_12_Region",
+    "Benin_model_result_parents": [
+      "DLVA8R_Benin_Core_Region",
+      "DLVA8_EA_Gold_Coast_Bight_08_Region"
+    ],
+    "supersedes": "Earlier two-way Ife-only diagnostic"
+  },
+  "no_raster_mutations_in_reconciliation": true
+}

@@ -1,0 +1,889 @@
+{
+  "status": "PASS",
+  "checks": {
+    "native2762x1520_RGB_and_lossless_TGA": true,
+    "TGA_uncompressed_truecolor24_bottom_origin": true,
+    "1801_to1803_definitions_exact_two_newIDs": true,
+    "all_original_definition_fields_and_bytes_preserved": true,
+    "all_definitionIDs_and_RGB_unique": true,
+    "two_new_colours_unused_nonreserved": true,
+    "new_townIDs_unique": true,
+    "two_added_cities_1779to1781_ports608_exact": true,
+    "every_existing_marker_pixel_and_affiliation_exact": true,
+    "source_parent_city_and_no_port": true,
+    "original_city_3x3_guard_exact": true,
+    "original_parent_footprint3010": true,
+    "DLVA8R_Ife_Core_Region_exactly_one_new_city": true,
+    "DLVA8R_Ife_Core_Region_city_all_eight_neighbours_own_colour": true,
+    "DLVA8R_Benin_Core_Region_exactly_one_new_city": true,
+    "DLVA8R_Benin_Core_Region_city_all_eight_neighbours_own_colour": true,
+    "three_part_union_exact_no_overlap": true,
+    "all_external_pixels_exact": true,
+    "changed_pixels_exactly_new_children_union": true,
+    "coastline_water_mask_exact": true,
+    "DLVA8_EA_Gold_Coast_Bight_07_Region_cardinal_connected_and_bounded": true,
+    "DLVA8R_Ife_Core_Region_cardinal_connected_and_bounded": true,
+    "DLVA8R_Benin_Core_Region_cardinal_connected_and_bounded": true,
+    "authorized-parent-mask.png_binary_exact": true,
+    "changed-pixel-mask.png_binary_exact": true,
+    "all_four_wastelands_exact": true,
+    "only_nine_authorized_overlay_paths": true,
+    "physical_layers_absent_from_overlay": true,
+    "all547owners_fullscenario_byte_exact": true,
+    "all_three_cores_remain_unassigned": true,
+    "472_frozen_source_files_match_downloadedZIP": true,
+    "source_archive_pin_exact": true,
+    "expanded_geo.txt_all_original_bytes_keys_and_values_exact": true,
+    "expanded_geo.txt_two_newregion_and_town_keys_once": true,
+    "historical_campaign_regions_and_settlement_names.txt_all_original_bytes_keys_and_values_exact": true,
+    "historical_campaign_regions_and_settlement_names.txt_two_newregion_and_town_keys_once": true,
+    "imperial_campaign_regions_and_settlement_names.txt_all_original_bytes_keys_and_values_exact": true,
+    "imperial_campaign_regions_and_settlement_names.txt_two_newregion_and_town_keys_once": true,
+    "nogarrison_dlv_campaign_regions_and_settlement_names.txt_all_original_bytes_keys_and_values_exact": true,
+    "nogarrison_dlv_campaign_regions_and_settlement_names.txt_two_newregion_and_town_keys_once": true,
+    "vanillastyle_dlv_campaign_regions_and_settlement_names.txt_all_original_bytes_keys_and_values_exact": true,
+    "vanillastyle_dlv_campaign_regions_and_settlement_names.txt_two_newregion_and_town_keys_once": true,
+    "lookup_source_bytes_exact_and_newIDs_once": true,
+    "districtCSV480to482_unique": true,
+    "all_other_districtCSV_rows_exact": true,
+    "parent_CSV_non_geometric_payload_exact": true,
+    "DLVA8_EA_Gold_Coast_Bight_07_Region_CSV_footprint_city_reach_owner_exact": true,
+    "DLVA8R_Ife_Core_Region_CSV_footprint_city_reach_owner_exact": true,
+    "DLVA8R_Benin_Core_Region_CSV_footprint_city_reach_owner_exact": true,
+    "DLVA8R_Ife_Core_Region_source_centre_positive_height_ground_and_no_feature": true,
+    "DLVA8R_Ife_Core_Region_source_entire3x3_ring_grassland_positive_height_no_feature": true,
+    "DLVA8R_Benin_Core_Region_source_centre_positive_height_ground_and_no_feature": true,
+    "DLVA8R_Benin_Core_Region_source_entire3x3_ring_grassland_positive_height_no_feature": true,
+    "independent_integer_terrain_geodesic_reproduction_exact": true,
+    "ten_NE_affine_models_recomputed": true,
+    "Ile_Ife_all10_models_correct": true,
+    "Abomey_all10_models_correct": true,
+    "Benin_City_all10_models_correct": true,
+    "Old_Oyo_all10_models_correct": true,
+    "no_Benin_model_in_Ife": true,
+    "crosswalk_exact_three_unique_resultIDs": true,
+    "crosswalk_all_parentID_town_RGB_coords_counts_and_reach_exact": true,
+    "plan_exact_source_parent_and_current_anchors": true,
+    "plan_proposed_children_current_centres_and_IDs": true,
+    "manifest_exact_pathset_hashes_sizes": true
+  },
+  "failed_checks": [],
+  "details": {
+    "integer_terrain_reproduction": {
+      "cost": "5+abs(native height_R step)",
+      "tie_priority": [
+        "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "DLVA8R_Ife_Core_Region",
+        "DLVA8R_Benin_Core_Region"
+      ],
+      "mathematically_equal_cost_pixels": 4,
+      "differences_by_region": {
+        "DLVA8_EA_Gold_Coast_Bight_07_Region": [],
+        "DLVA8R_Ife_Core_Region": [],
+        "DLVA8R_Benin_Core_Region": []
+      }
+    },
+    "model_core_membership": [
+      {
+        "model": "main",
+        "core": "Ile_Ife",
+        "image_xy": [
+          2056.5088398843577,
+          1057.8527911044062
+        ],
+        "sample_image_xy": [
+          2057,
+          1058
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8R_Ife_Core_Region",
+        "allowed_candidate_regions": [
+          "DLVA8R_Ife_Core_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "main",
+        "core": "Abomey",
+        "image_xy": [
+          2027.3337814756194,
+          1064.1878675107093
+        ],
+        "sample_image_xy": [
+          2027,
+          1064
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "allowed_candidate_regions": [
+          "DLVA8_EA_Gold_Coast_Bight_07_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "main",
+        "core": "Benin_City",
+        "image_xy": [
+          2069.2292844825047,
+          1075.677062954413
+        ],
+        "sample_image_xy": [
+          2069,
+          1076
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8R_Benin_Core_Region",
+        "allowed_candidate_regions": [
+          "DLVA8R_Benin_Core_Region",
+          "DLVA8_EA_Gold_Coast_Bight_08_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "main",
+        "core": "Old_Oyo",
+        "image_xy": [
+          2054.2552708161547,
+          1034.5030089240895
+        ],
+        "sample_image_xy": [
+          2054,
+          1035
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_12_Region",
+        "candidate_region": "DLVA8_EA_Gold_Coast_Bight_12_Region",
+        "allowed_candidate_regions": [
+          "DLVA8_EA_Gold_Coast_Bight_12_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "affine_leave_coast_band_out",
+        "core": "Ile_Ife",
+        "image_xy": [
+          2064.867091984104,
+          1063.6090694539073
+        ],
+        "sample_image_xy": [
+          2065,
+          1064
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8R_Ife_Core_Region",
+        "allowed_candidate_regions": [
+          "DLVA8R_Ife_Core_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "affine_leave_coast_band_out",
+        "core": "Abomey",
+        "image_xy": [
+          2035.5853901458547,
+          1069.7167349729273
+        ],
+        "sample_image_xy": [
+          2036,
+          1070
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "allowed_candidate_regions": [
+          "DLVA8_EA_Gold_Coast_Bight_07_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "affine_leave_coast_band_out",
+        "core": "Benin_City",
+        "image_xy": [
+          2075.498133589889,
+          1079.4058091282127
+        ],
+        "sample_image_xy": [
+          2075,
+          1079
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_08_Region",
+        "candidate_region": "DLVA8_EA_Gold_Coast_Bight_08_Region",
+        "allowed_candidate_regions": [
+          "DLVA8R_Benin_Core_Region",
+          "DLVA8_EA_Gold_Coast_Bight_08_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "affine_leave_coast_band_out",
+        "core": "Old_Oyo",
+        "image_xy": [
+          2065.0786660891195,
+          1042.7044301749513
+        ],
+        "sample_image_xy": [
+          2065,
+          1043
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_12_Region",
+        "candidate_region": "DLVA8_EA_Gold_Coast_Bight_12_Region",
+        "allowed_candidate_regions": [
+          "DLVA8_EA_Gold_Coast_Bight_12_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "affine_leave_coast_band_out",
+        "core": "Ile_Ife",
+        "image_xy": [
+          2057.8031817419474,
+          1057.682915291956
+        ],
+        "sample_image_xy": [
+          2058,
+          1058
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8R_Ife_Core_Region",
+        "allowed_candidate_regions": [
+          "DLVA8R_Ife_Core_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "affine_leave_coast_band_out",
+        "core": "Abomey",
+        "image_xy": [
+          2028.2658498754697,
+          1064.9530493070915
+        ],
+        "sample_image_xy": [
+          2028,
+          1065
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "allowed_candidate_regions": [
+          "DLVA8_EA_Gold_Coast_Bight_07_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "affine_leave_coast_band_out",
+        "core": "Benin_City",
+        "image_xy": [
+          2070.259591325974,
+          1076.3270226206757
+        ],
+        "sample_image_xy": [
+          2070,
+          1076
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8R_Benin_Core_Region",
+        "allowed_candidate_regions": [
+          "DLVA8R_Benin_Core_Region",
+          "DLVA8_EA_Gold_Coast_Bight_08_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "affine_leave_coast_band_out",
+        "core": "Old_Oyo",
+        "image_xy": [
+          2056.0102930398552,
+          1032.9838816253498
+        ],
+        "sample_image_xy": [
+          2056,
+          1033
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_12_Region",
+        "candidate_region": "DLVA8_EA_Gold_Coast_Bight_12_Region",
+        "allowed_candidate_regions": [
+          "DLVA8_EA_Gold_Coast_Bight_12_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "affine_leave_coast_band_out",
+        "core": "Ile_Ife",
+        "image_xy": [
+          2055.581261455675,
+          1060.8439287286476
+        ],
+        "sample_image_xy": [
+          2056,
+          1061
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8R_Ife_Core_Region",
+        "allowed_candidate_regions": [
+          "DLVA8R_Ife_Core_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "affine_leave_coast_band_out",
+        "core": "Abomey",
+        "image_xy": [
+          2026.7664031871107,
+          1066.8771809443183
+        ],
+        "sample_image_xy": [
+          2027,
+          1067
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "allowed_candidate_regions": [
+          "DLVA8_EA_Gold_Coast_Bight_07_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "affine_leave_coast_band_out",
+        "core": "Benin_City",
+        "image_xy": [
+          2068.494499205125,
+          1078.8870106405534
+        ],
+        "sample_image_xy": [
+          2068,
+          1079
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8R_Benin_Core_Region",
+        "allowed_candidate_regions": [
+          "DLVA8R_Benin_Core_Region",
+          "DLVA8_EA_Gold_Coast_Bight_08_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "affine_leave_coast_band_out",
+        "core": "Old_Oyo",
+        "image_xy": [
+          2052.9503970384453,
+          1037.369839183477
+        ],
+        "sample_image_xy": [
+          2053,
+          1037
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_12_Region",
+        "candidate_region": "DLVA8_EA_Gold_Coast_Bight_12_Region",
+        "allowed_candidate_regions": [
+          "DLVA8_EA_Gold_Coast_Bight_12_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "affine_leave_coast_band_out",
+        "core": "Ile_Ife",
+        "image_xy": [
+          2063.7204008417775,
+          1061.7114969460647
+        ],
+        "sample_image_xy": [
+          2064,
+          1062
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8R_Ife_Core_Region",
+        "allowed_candidate_regions": [
+          "DLVA8R_Ife_Core_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "affine_leave_coast_band_out",
+        "core": "Abomey",
+        "image_xy": [
+          2033.5552967061287,
+          1067.4878449643197
+        ],
+        "sample_image_xy": [
+          2034,
+          1067
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "allowed_candidate_regions": [
+          "DLVA8_EA_Gold_Coast_Bight_07_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "affine_leave_coast_band_out",
+        "core": "Benin_City",
+        "image_xy": [
+          2076.850375133779,
+          1079.8143900154955
+        ],
+        "sample_image_xy": [
+          2077,
+          1080
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_08_Region",
+        "candidate_region": "DLVA8_EA_Gold_Coast_Bight_08_Region",
+        "allowed_candidate_regions": [
+          "DLVA8R_Benin_Core_Region",
+          "DLVA8_EA_Gold_Coast_Bight_08_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "affine_leave_coast_band_out",
+        "core": "Old_Oyo",
+        "image_xy": [
+          2061.4159892611765,
+          1038.2780112975943
+        ],
+        "sample_image_xy": [
+          2061,
+          1038
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_12_Region",
+        "candidate_region": "DLVA8_EA_Gold_Coast_Bight_12_Region",
+        "allowed_candidate_regions": [
+          "DLVA8_EA_Gold_Coast_Bight_12_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "axis_aligned_Ghana_holdout",
+        "core": "Ile_Ife",
+        "image_xy": [
+          2058.1643405373425,
+          1064.0114190451902
+        ],
+        "sample_image_xy": [
+          2058,
+          1064
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8R_Ife_Core_Region",
+        "allowed_candidate_regions": [
+          "DLVA8R_Ife_Core_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "axis_aligned_Ghana_holdout",
+        "core": "Abomey",
+        "image_xy": [
+          2028.3145120967606,
+          1068.4796760054871
+        ],
+        "sample_image_xy": [
+          2028,
+          1068
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "allowed_candidate_regions": [
+          "DLVA8_EA_Gold_Coast_Bight_07_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "axis_aligned_Ghana_holdout",
+        "core": "Benin_City",
+        "image_xy": [
+          2070.5920901215536,
+          1081.1397373929951
+        ],
+        "sample_image_xy": [
+          2071,
+          1081
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8R_Benin_Core_Region",
+        "allowed_candidate_regions": [
+          "DLVA8R_Benin_Core_Region",
+          "DLVA8_EA_Gold_Coast_Bight_08_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "axis_aligned_Ghana_holdout",
+        "core": "Old_Oyo",
+        "image_xy": [
+          2056.538279844081,
+          1042.265901838412
+        ],
+        "sample_image_xy": [
+          2057,
+          1042
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_12_Region",
+        "candidate_region": "DLVA8_EA_Gold_Coast_Bight_12_Region",
+        "allowed_candidate_regions": [
+          "DLVA8_EA_Gold_Coast_Bight_12_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "coarser_grid",
+        "core": "Ile_Ife",
+        "image_xy": [
+          2057.372767124963,
+          1057.9263677563465
+        ],
+        "sample_image_xy": [
+          2057,
+          1058
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8R_Ife_Core_Region",
+        "allowed_candidate_regions": [
+          "DLVA8R_Ife_Core_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "coarser_grid",
+        "core": "Abomey",
+        "image_xy": [
+          2028.0663074893703,
+          1064.278447654501
+        ],
+        "sample_image_xy": [
+          2028,
+          1064
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "allowed_candidate_regions": [
+          "DLVA8_EA_Gold_Coast_Bight_07_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "coarser_grid",
+        "core": "Benin_City",
+        "image_xy": [
+          2069.968363763962,
+          1075.6307309151455
+        ],
+        "sample_image_xy": [
+          2070,
+          1076
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8R_Benin_Core_Region",
+        "allowed_candidate_regions": [
+          "DLVA8R_Benin_Core_Region",
+          "DLVA8_EA_Gold_Coast_Bight_08_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "coarser_grid",
+        "core": "Old_Oyo",
+        "image_xy": [
+          2055.319966414969,
+          1034.7081687481339
+        ],
+        "sample_image_xy": [
+          2055,
+          1035
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_12_Region",
+        "candidate_region": "DLVA8_EA_Gold_Coast_Bight_12_Region",
+        "allowed_candidate_regions": [
+          "DLVA8_EA_Gold_Coast_Bight_12_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "finer_grid",
+        "core": "Ile_Ife",
+        "image_xy": [
+          2056.308993973051,
+          1057.8639785086618
+        ],
+        "sample_image_xy": [
+          2056,
+          1058
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8R_Ife_Core_Region",
+        "allowed_candidate_regions": [
+          "DLVA8R_Ife_Core_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "finer_grid",
+        "core": "Abomey",
+        "image_xy": [
+          2027.142810569479,
+          1064.1804658705248
+        ],
+        "sample_image_xy": [
+          2027,
+          1064
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "allowed_candidate_regions": [
+          "DLVA8_EA_Gold_Coast_Bight_07_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "finer_grid",
+        "core": "Benin_City",
+        "image_xy": [
+          2069.032280199416,
+          1075.6753331438617
+        ],
+        "sample_image_xy": [
+          2069,
+          1076
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8R_Benin_Core_Region",
+        "allowed_candidate_regions": [
+          "DLVA8R_Benin_Core_Region",
+          "DLVA8_EA_Gold_Coast_Bight_08_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "finer_grid",
+        "core": "Old_Oyo",
+        "image_xy": [
+          2054.048338879205,
+          1034.5371041462881
+        ],
+        "sample_image_xy": [
+          2054,
+          1035
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_12_Region",
+        "candidate_region": "DLVA8_EA_Gold_Coast_Bight_12_Region",
+        "allowed_candidate_regions": [
+          "DLVA8_EA_Gold_Coast_Bight_12_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "local_Gulf",
+        "core": "Ile_Ife",
+        "image_xy": [
+          2063.1993123270145,
+          1061.9089130743232
+        ],
+        "sample_image_xy": [
+          2063,
+          1062
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8R_Ife_Core_Region",
+        "allowed_candidate_regions": [
+          "DLVA8R_Ife_Core_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "local_Gulf",
+        "core": "Abomey",
+        "image_xy": [
+          2035.130657757909,
+          1067.8094503254613
+        ],
+        "sample_image_xy": [
+          2035,
+          1068
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "allowed_candidate_regions": [
+          "DLVA8_EA_Gold_Coast_Bight_07_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "local_Gulf",
+        "core": "Benin_City",
+        "image_xy": [
+          2074.161404122964,
+          1078.0011745742195
+        ],
+        "sample_image_xy": [
+          2074,
+          1078
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8R_Benin_Core_Region",
+        "allowed_candidate_regions": [
+          "DLVA8R_Benin_Core_Region",
+          "DLVA8_EA_Gold_Coast_Bight_08_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "local_Gulf",
+        "core": "Old_Oyo",
+        "image_xy": [
+          2062.508767565848,
+          1040.7506370544234
+        ],
+        "sample_image_xy": [
+          2063,
+          1041
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_12_Region",
+        "candidate_region": "DLVA8_EA_Gold_Coast_Bight_12_Region",
+        "allowed_candidate_regions": [
+          "DLVA8_EA_Gold_Coast_Bight_12_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "all_coast_descriptive",
+        "core": "Ile_Ife",
+        "image_xy": [
+          2057.016614220116,
+          1059.612601869259
+        ],
+        "sample_image_xy": [
+          2057,
+          1060
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8R_Ife_Core_Region",
+        "allowed_candidate_regions": [
+          "DLVA8R_Ife_Core_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "all_coast_descriptive",
+        "core": "Abomey",
+        "image_xy": [
+          2027.9361964862824,
+          1065.8803832257095
+        ],
+        "sample_image_xy": [
+          2028,
+          1066
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "allowed_candidate_regions": [
+          "DLVA8_EA_Gold_Coast_Bight_07_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "all_coast_descriptive",
+        "core": "Benin_City",
+        "image_xy": [
+          2069.829076751487,
+          1077.5420629891098
+        ],
+        "sample_image_xy": [
+          2070,
+          1078
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "candidate_region": "DLVA8R_Benin_Core_Region",
+        "allowed_candidate_regions": [
+          "DLVA8R_Benin_Core_Region",
+          "DLVA8_EA_Gold_Coast_Bight_08_Region"
+        ],
+        "correct": true
+      },
+      {
+        "model": "all_coast_descriptive",
+        "core": "Old_Oyo",
+        "image_xy": [
+          2054.6160147975984,
+          1036.1697889232505
+        ],
+        "sample_image_xy": [
+          2055,
+          1036
+        ],
+        "source_region": "DLVA8_EA_Gold_Coast_Bight_12_Region",
+        "candidate_region": "DLVA8_EA_Gold_Coast_Bight_12_Region",
+        "allowed_candidate_regions": [
+          "DLVA8_EA_Gold_Coast_Bight_12_Region"
+        ],
+        "correct": true
+      }
+    ],
+    "model_candidate_regions_by_core": {
+      "Ile_Ife": {
+        "DLVA8R_Ife_Core_Region": 10
+      },
+      "Abomey": {
+        "DLVA8_EA_Gold_Coast_Bight_07_Region": 10
+      },
+      "Benin_City": {
+        "DLVA8R_Benin_Core_Region": 8,
+        "DLVA8_EA_Gold_Coast_Bight_08_Region": 2
+      },
+      "Old_Oyo": {
+        "DLVA8_EA_Gold_Coast_Bight_12_Region": 10
+      }
+    },
+    "counts": {
+      "parent_source_footprint": 3010,
+      "changed_pixels": 1358,
+      "protected_external_pixels": 4195230,
+      "result_footprints": {
+        "DLVA8_EA_Gold_Coast_Bight_07_Region": 1652,
+        "DLVA8R_Ife_Core_Region": 1036,
+        "DLVA8R_Benin_Core_Region": 322
+      },
+      "result_coloured_pixels": {
+        "DLVA8_EA_Gold_Coast_Bight_07_Region": 1651,
+        "DLVA8R_Ife_Core_Region": 1035,
+        "DLVA8R_Benin_Core_Region": 321
+      },
+      "new_RGB": {
+        "DLVA8R_Ife_Core_Region": [
+          58,
+          203,
+          86
+        ],
+        "DLVA8R_Benin_Core_Region": [
+          39,
+          58,
+          175
+        ]
+      },
+      "new_cities_game_xy": {
+        "DLVA8R_Ife_Core_Region": [
+          2057,
+          461
+        ],
+        "DLVA8R_Benin_Core_Region": [
+          2069,
+          443
+        ]
+      },
+      "maximum_cardinal_steps": {
+        "DLVA8_EA_Gold_Coast_Bight_07_Region": 56,
+        "DLVA8R_Ife_Core_Region": 45,
+        "DLVA8R_Benin_Core_Region": 21
+      },
+      "existing_marker_ties": {
+        "cities_before": 16,
+        "cities_after": 16,
+        "ports_before": 3,
+        "ports_after": 3
+      }
+    }
+  },
+  "independent_builder_imported": false,
+  "read_only": true,
+  "engine_runtime_tested": false,
+  "historical_frontier_certified": false,
+  "scope": "Three editing cores inside one original 3010-tile parent; not a complete world historical-region certification. Registration model spread is conditional sensitivity, not a confidence interval.",
+  "source_map_sha256": "7c0a85774362be75450e38e66ce3b9363814a0588f9eb948ce146f7ca7fd0eec",
+  "candidate_map_sha256": "1b10638599055bf97fd8a78329433c1dac934ce9690a0838721b9d894159dccd"
+}

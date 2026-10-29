@@ -7,12 +7,24 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from verify_v8 import lfs_pointer_paths
+from repack_v8 import build_inventory
 
 POINTER = (b'version https://git-lfs.github.com/spec/v1\n'
            b'oid sha256:' + b'0' * 64 + b'\nsize 12594764\n')
 
 
 class EditorDownloadSafety(unittest.TestCase):
+    def test_nested_received_inventory_is_included_in_package_inventory(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / 'PACKAGE-CONTENTS.json').write_text('{}')
+            received = root / 'reference-only/received/PACKAGE-CONTENTS.json'
+            received.parent.mkdir(parents=True)
+            received.write_text('{"received": true}')
+            inventory = build_inventory(root)
+            self.assertEqual(set(inventory), {'reference-only/received/PACKAGE-CONTENTS.json'})
+            self.assertEqual(inventory['reference-only/received/PACKAGE-CONTENTS.json']['bytes'], received.stat().st_size)
+
     def test_placeholder_explains_the_reported_editor_error(self):
         self.assertEqual((POINTER[2], POINTER[16]), (114, 103))
         with tempfile.TemporaryDirectory() as temp:

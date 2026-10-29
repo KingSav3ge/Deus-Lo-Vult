@@ -15,13 +15,13 @@ This is an editor placement dataset. A complete playable campaign, Windows/M2EX 
 | Canvas | 2762 × 1520 |
 | Faction entries, including the technical rebel entry | 93 |
 | Custom personality profiles | 109 |
-| Region definitions | 1801 |
-| City markers | 1779 |
+| Region definitions | 1803 |
+| City markers | 1781 |
 | Assigned regions | 547 |
 | Physical ports | 608 |
-| Geographic districts in the new catalogue | 480 |
+| Geographic districts in the new catalogue | 482 |
 
-Hawaii, restored northern North America/Alaska and Greenland, California/Baja coast repairs, coastal water-depth bands, and elevation/climate guidance are included. All 121 supplied Europe/Africa districts provide part of the boundary foundation. Most new geographic districts still await researched political assignments.
+Hawaii, restored northern North America/Alaska and Greenland, California/Baja coast repairs, coastal water-depth bands, and elevation/climate guidance are included. All 121 supplied Europe/Africa districts provide part of the boundary foundation. Most new geographic districts still await researched political assignments. The default map now includes two unassigned Ife/Benin cores within the existing Gold Coast/Bight 07 district; all 547 scenario assignments and every original town/port affiliation are preserved.
 
 ## Calendar and development scope
 
@@ -33,7 +33,7 @@ See [campaign policy](CAMPAIGN-SUPPORT-POLICY.json), [V8 changes](CHANGES-v8.md)
 
 ## Where current files live
 
-- `data/`: active V8 editor/mod data; exact active files from the validated V8 checkpoint.
+- `data/`: active V8 editor/mod data; current files from the validated V8 Ife/Benin core revision.
 - `Ascendance_AI/`: current personality definitions, mappings, builder and offline validator.
 - `historical-registry/`: current registry JSON, crosswalk, research snapshots, workbook and formation designs.
 - `FACTION-ROSTER.csv`, `FACTION-ROSTER-WITH-HISTORY.csv`, `NEW-GEOGRAPHIC-REGIONS.csv`: current editor catalogues.
@@ -45,6 +45,14 @@ See [campaign policy](CAMPAIGN-SUPPORT-POLICY.json), [V8 changes](CHANGES-v8.md)
 ## Historical registry 0.2.0
 
 The latest [registry workbook](historical-registry/DLVA_Historical_Registry_v0.2.0.xlsx) and exports contain 351 research records, 33 behavioural phases and 89 sources. All 330 prior IDs are retained. Sixty-four records have partial field review; no whole entry is certified as fully verified. These research updates leave V8 placements and personalities unchanged. See [registry scope and formats](historical-registry/README.md).
+
+## Integrated V8 workstream handoffs
+
+- [Editor identity baseline](historical-registry/editor-baseline/README.txt): 93 actors, 104 historical links, 21 unmapped nontechnical actors and 33 research tasks. The worldwide historical registry remains at version 0.2.0 with all 351 IDs.
+- [Personality matrix workbook](Ascendance_AI/matrix/Ascendance_V8_Personality_Matrix.xlsx): 93 actor entries, 109 profiles, current holdings and 8,556 directed preferences. These are existing settings and research exports; spreadsheet edits do not change gameplay.
+- [Ife/Benin map integration](reference-only/current-v8/ducal-core-review/README.md): two unassigned editing districts, 1,358 changed pixels, physical terrain and ownership preserved. These internal geographic lines are provisional, not certified historical borders.
+
+All three packets were checked against the same pinned V8 baseline. The user selected the verified core proposal as the default map. [Independent integration audit](validation/workstream-handoffs-integration.json): 58 checks passed.
 
 ## Development workstreams
 
@@ -70,4 +78,4 @@ python tools/verify_v8.py
 
 Use the standalone package above when opening a downloaded folder directly. A source archive or checkout containing LFS pointers is not an editor-ready set of map images.
 
-The source V8 dataset passed 40 offline data checks and its original package passed 16 archive checks. The repository verifier checks the current file inventory, active-data hashes, catalogues, personalities, policy and current standalone package. Offline results do not establish game-engine compatibility. Geography attribution and limitations are in [GEOGRAPHY-SOURCES.md](GEOGRAPHY-SOURCES.md).
+The original source V8 dataset passed 40 offline data checks and its original package passed 16 archive checks; those reports describe the pre-split baseline. The current map revision and reference handoffs passed 58 independent integration checks. The repository verifier checks the current file inventory, active-data hashes, catalogues, personalities, policy and current standalone package. Offline results do not establish game-engine compatibility. Geography attribution and limitations are in [GEOGRAPHY-SOURCES.md](GEOGRAPHY-SOURCES.md).

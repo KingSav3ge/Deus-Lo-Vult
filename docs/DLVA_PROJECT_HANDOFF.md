@@ -25,19 +25,19 @@ The registry supplies historical identity and chronology; the map supplies physi
 | Canvas | 2762 × 1520; existing geography translated 432 tiles east |
 | Faction entries | 93, including the technical rebel entry |
 | Custom personality profiles | 109; definitions and active AI XML preserved from v7 |
-| Region definitions / city markers | 1801 / 1779 |
+| Region definitions / city markers | 1803 / 1781 |
 | Assigned regions / physical ports | 547 / 608 |
-| Geographic district catalogue | 480 districts; most new districts await political assignments |
+| Geographic district catalogue | 482 districts; most new districts await political assignments |
 | Preserved placements | All 545 previous town payloads; two new Innu subdivisions inherit their existing owner |
 | Reference registry / formation designs | 351 research rows / 33 designs; these are not 351 engine factions or implemented formations |
-| Validation | 40 offline data checks and 16 archive checks pass |
+| Validation | 58 current integration checks; original baseline had 40 data and 16 archive checks |
 | Runtime status | Windows GUI, installed M2EX capacity, campaign loading and gameplay untested |
 
-The current geography includes the restored northern North American/Alaskan and Greenland footprints, Hawaiian islands, California/Baja coast repairs, coastal depth bands and expanded African coverage. The support sources include the compatible Americas proposal and all 121 Europe/Africa source districts, refined for size, travel distance and substantial detached components. This does not imply that the entire real-world continents or every historical polity are represented.
+The current geography includes two unassigned Ife and Benin core districts approved as the default map, plus the restored northern North American/Alaskan and Greenland footprints, Hawaiian islands, California/Baja coast repairs, coastal depth bands and expanded African coverage. The support sources include the compatible Americas proposal and all 121 Europe/Africa source districts, refined for size, travel distance and substantial detached components. This does not imply that the entire real-world continents or every historical polity are represented.
 
 Original named donor terrain is protected; modern elevation and Köppen guidance improve the new/study terrain. These are broad physical/ecological guides, not reconstructions of exact 1180 climate, vegetation or glacier boundaries. Greenland's interior ice and the Northwest Passage remain inaccessible. The original river, trade and fog layers are retained after translation; a detailed new river network remains work to do.
 
-Evidence: `reports/v8-integration/independent-validation.json`, `reports/v8-integration/source-package-archive-validation.json`, and the checkpoint's `manifest-standalone.json`, `NEW-GEOGRAPHIC-REGIONS.csv`, `CAMPAIGN-SUPPORT-POLICY.json` and `reference-only/current-v8/`.
+Current evidence: `validation/workstream-handoffs-integration.json` and `reports/workstream-handoff-receipt.json`. Original pre-split baseline evidence: `reports/v8-integration/independent-validation.json`, `reports/v8-integration/source-package-archive-validation.json`, and the checkpoint's `manifest-standalone.json`, `NEW-GEOGRAPHIC-REGIONS.csv`, `CAMPAIGN-SUPPORT-POLICY.json` and `reference-only/current-v8/`.
 
 ## Chronology and support policy
 
@@ -127,3 +127,5 @@ Implementation claims must distinguish source evidence, proposed design, offline
 - **All desired systems already functional:** not established. Registry records, personality variants and formation designs do not implement runtime switching, revival or a complete event simulation.
 
 Source records: `docs/references/feature-handoff-receipt.json`, `config/project-workstreams.json`, `config/dlva-feature-backlog.json` and `reports/map-workstream-status.json`. Older development notes remain available as dated historical context.
+
+The registry/editor baseline is in `historical-registry/editor-baseline/`; the received personality workbook and CSV tables are in `Ascendance_AI/matrix/`. The registry remains version 0.2.0 with 351 research IDs, and installed AI settings are unchanged. These handoffs preserve the difference between engine actors, historical identities, editing districts and implemented runtime systems.

@@ -11,10 +11,10 @@
   "counts": {
     "factions": 93,
     "owned_regions": 547,
-    "region_definitions": 1801,
-    "city_markers": 1779,
+    "region_definitions": 1803,
+    "city_markers": 1781,
     "physical_ports": 608,
-    "new_geographic_districts": 480,
+    "new_geographic_districts": 482,
     "AI_profiles": 109
   },
   "support_policy": {
@@ -32,11 +32,13 @@
     "registry_snapshot_dates_are_fixed_campaign_starts": false
   },
   "validation": {
-    "offline_data_checks": 40,
-    "archive_checks": 16,
-    "archive_sha256": "f1ea0615f38013ff7e081d70f239048854d838f3362082f43238a5dd96615878",
     "Windows_GUI_tested": false,
-    "game_runtime_tested": false
+    "game_runtime_tested": false,
+    "original_v8_data_checks": 40,
+    "original_v8_archive_checks": 16,
+    "original_v8_archive_sha256": "f1ea0615f38013ff7e081d70f239048854d838f3362082f43238a5dd96615878",
+    "current_handoff_integration_checks": 58,
+    "current_archive_checksum_reference": "downloads/ascendance-geography-factions-v8.zip.sha256"
   },
   "workstream_owner": "map_regions",
   "workstream_assignments": "config/project-workstreams.json",
@@ -50,5 +52,30 @@
     "gameplay_actor_count": 93,
     "new_records_automatically_assigned": false
   },
-  "campaign_bookmark_policy": "config/campaign-bookmarks.json"
+  "campaign_bookmark_policy": "config/campaign-bookmarks.json",
+  "map_revision": {
+    "id": "v8-ife-benin-cores-1",
+    "baseline_commit": "37f4e4a5f7a3a7ea3cee656eaaddd5ead69d63c4",
+    "baseline_archive_sha256": "a8edeed54bb3e4f7064a041373efe0ee09482d68c50f1beb0f98fa51b37ae14f",
+    "approved_as_default_by_user": true,
+    "scope": "Two unassigned Ife and Benin core editing districts within the existing unassigned Gold Coast/Bight 07 parent.",
+    "active_files_changed": [
+      "text/expanded_geo.txt",
+      "text/historical_campaign_regions_and_settlement_names.txt",
+      "text/imperial_campaign_regions_and_settlement_names.txt",
+      "text/nogarrison_dlv_campaign_regions_and_settlement_names.txt",
+      "text/vanillastyle_dlv_campaign_regions_and_settlement_names.txt",
+      "world/maps/base/descr_regions.txt",
+      "world/maps/base/map_regions.tga",
+      "world/maps/campaign/Ascendance_Editing/descr_regions_and_settlement_name_lookup.txt"
+    ],
+    "changed_pixels": 1358,
+    "all_547_ownership_assignments_preserved": true,
+    "all_547_town_payloads_preserved": true,
+    "all_physical_layers_unchanged": true,
+    "AI_profiles_and_database_unchanged": true,
+    "historical_frontier_certified": false,
+    "windows_editor_and_game_runtime_tested": false,
+    "integration_validation": "validation/workstream-handoffs-integration.json"
+  }
 }

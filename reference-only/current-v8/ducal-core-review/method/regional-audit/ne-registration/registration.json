@@ -1,0 +1,511 @@
+{
+  "status": "Local Natural Earth50m coastline registration; approximate core review coordinates, no historical boundary certification",
+  "coordinate_system": "NaturalEarth CRS84 longitude/latitude, degrees; V8 image origin top-left; game y=1519-image_y",
+  "reference_sha256": "e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b",
+  "source_map_sha256": "7c0a85774362be75450e38e66ce3b9363814a0588f9eb948ce146f7ca7fd0eec",
+  "source_fit_bounds_image": [
+    1790,
+    955,
+    2180,
+    1155
+  ],
+  "geographic_raster_bounds": [
+    -25.0,
+    -5.0,
+    22.0,
+    27.0
+  ],
+  "raster_step_degrees": 0.025,
+  "transform": "lon=p0+p1*(x-2000)+p2*(y-1050);lat=p3+p4*(x-2000)+p5*(y-1050)",
+  "parameters": [
+    -0.36841047474337113,
+    0.08755595792439715,
+    -0.0024545581655828863,
+    8.160912339381165,
+    -0.0032268177690904245,
+    -0.06221591842134892
+  ],
+  "initialization": "Previous screenshot fit used only to find broad optimisation basin; final objective uses NaturalEarth geographic coordinates only",
+  "coast_training_native_pixels": {
+    "samples": 520,
+    "rms": 2.0670586496660066,
+    "median": 1.26935601842505,
+    "p90": 3.2208373103088173,
+    "p95": 3.797356488391992,
+    "maximum": 8.958725561388201
+  },
+  "coast_holdout_source_x_band": [
+    1960,
+    2030
+  ],
+  "coast_holdout_native_pixels": {
+    "samples": 79,
+    "rms": 6.225966464348161,
+    "median": 6.388311086313153,
+    "p90": 9.09342009275702,
+    "p95": 9.491453444304819,
+    "maximum": 10.193843579693139
+  },
+  "training_grid_land_sea_agreement": 0.9827315541601256,
+  "cores": [
+    {
+      "core": "Ile_Ife",
+      "latitude": 7.49,
+      "longitude": 4.56,
+      "image_xy": [
+        2056.5088398843577,
+        1057.8527911044062
+      ],
+      "game_xy": [
+        2057,
+        461
+      ],
+      "sampled_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+      "model_ensemble_image_bbox": [
+        2055.581261455675,
+        1057.682915291956,
+        2064.867091984104,
+        1064.0114190451902
+      ],
+      "maximum_model_displacement_tiles": 10.148651072918295,
+      "model_sampled_regions": [
+        "DLVA8_EA_Gold_Coast_Bight_07_Region"
+      ],
+      "within_fitted_image_bounds": true
+    },
+    {
+      "core": "Abomey",
+      "latitude": 7.19,
+      "longitude": 1.99,
+      "image_xy": [
+        2027.3337814756194,
+        1064.1878675107093
+      ],
+      "game_xy": [
+        2027,
+        455
+      ],
+      "sampled_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+      "model_ensemble_image_bbox": [
+        2026.7664031871107,
+        1064.1878675107093,
+        2035.5853901458547,
+        1069.7167349729273
+      ],
+      "maximum_model_displacement_tiles": 9.932644212971438,
+      "model_sampled_regions": [
+        "DLVA8_EA_Gold_Coast_Bight_07_Region"
+      ],
+      "within_fitted_image_bounds": true
+    },
+    {
+      "core": "Old_Oyo",
+      "latitude": 8.95,
+      "longitude": 4.42,
+      "image_xy": [
+        2054.2552708161547,
+        1034.5030089240895
+      ],
+      "game_xy": [
+        2054,
+        484
+      ],
+      "sampled_region": "DLVA8_EA_Gold_Coast_Bight_12_Region",
+      "model_ensemble_image_bbox": [
+        2052.9503970384453,
+        1032.9838816253498,
+        2065.0786660891195,
+        1042.7044301749513
+      ],
+      "maximum_model_displacement_tiles": 13.579734745897017,
+      "model_sampled_regions": [
+        "DLVA8_EA_Gold_Coast_Bight_12_Region"
+      ],
+      "within_fitted_image_bounds": true
+    },
+    {
+      "core": "Benin_City",
+      "latitude": 6.34,
+      "longitude": 5.63,
+      "image_xy": [
+        2069.2292844825047,
+        1075.677062954413
+      ],
+      "game_xy": [
+        2069,
+        443
+      ],
+      "sampled_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+      "model_ensemble_image_bbox": [
+        2068.494499205125,
+        1075.677062954413,
+        2076.850375133779,
+        1081.1397373929951
+      ],
+      "maximum_model_displacement_tiles": 8.67170674811511,
+      "model_sampled_regions": [
+        "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "DLVA8_EA_Gold_Coast_Bight_08_Region"
+      ],
+      "within_fitted_image_bounds": true
+    },
+    {
+      "core": "Kumasi",
+      "latitude": 6.7,
+      "longitude": -1.62,
+      "image_xy": [
+        1986.383339319378,
+        1074.1875529640126
+      ],
+      "game_xy": [
+        1986,
+        445
+      ],
+      "sampled_region": "DLVA8_EA_Gold_Coast_Bight_11_Region",
+      "model_ensemble_image_bbox": [
+        1986.3403661119012,
+        1074.1875529640126,
+        1994.370334806259,
+        1079.2827925460736
+      ],
+      "maximum_model_displacement_tiles": 9.473835722982534,
+      "model_sampled_regions": [
+        "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "DLVA8_EA_Gold_Coast_Bight_11_Region"
+      ],
+      "within_fitted_image_bounds": true
+    },
+    {
+      "core": "Kano",
+      "latitude": 12.0,
+      "longitude": 8.5,
+      "image_xy": [
+        2099.414067207509,
+        983.1380321188967
+      ],
+      "game_xy": [
+        2099,
+        536
+      ],
+      "sampled_region": "DLVA8_EA_Gold_Coast_Bight_03_Region",
+      "model_ensemble_image_bbox": [
+        2096.845405084172,
+        977.6934805622562,
+        2114.7144220093764,
+        996.83862274206
+      ],
+      "maximum_model_displacement_tiles": 19.978456868564493,
+      "model_sampled_regions": [
+        "DLVA8_EA_Gold_Coast_Bight_03_Region",
+        "DLVA8_EA_Gold_Coast_Bight_04_Region",
+        "DLVA8_EA_Gold_Coast_Bight_06_Region"
+      ],
+      "within_fitted_image_bounds": true
+    },
+    {
+      "core": "Katsina",
+      "latitude": 12.99,
+      "longitude": 7.6,
+      "image_xy": [
+        2088.704409550487,
+        967.7811602665704
+      ],
+      "game_xy": [
+        2089,
+        551
+      ],
+      "sampled_region": "DLVA8_EA_Gold_Coast_Bight_03_Region",
+      "model_ensemble_image_bbox": [
+        2085.9674792662713,
+        961.6254886465587,
+        2105.8002162909293,
+        982.371071911632
+      ],
+      "maximum_model_displacement_tiles": 22.475144714044756,
+      "model_sampled_regions": [
+        "DLVA8_EA_Gold_Coast_Bight_03_Region",
+        "DLVA8_EA_Gold_Coast_Bight_04_Region"
+      ],
+      "within_fitted_image_bounds": true
+    }
+  ],
+  "model_stability": [
+    {
+      "model": "affine_leave_coast_band_out",
+      "holdout_x": [
+        1790,
+        1870
+      ],
+      "parameters": [
+        -1.3395596396676082,
+        0.08935364952734469,
+        0.007601418819438074,
+        8.722037197775931,
+        -0.00433147474305935,
+        -0.06988479487243782
+      ],
+      "objective": 0.01436507010448016,
+      "holdout_native_pixels": {
+        "samples": 209,
+        "rms": 11.468297907708706,
+        "median": 9.543175897311915,
+        "p90": 17.561712247550005,
+        "p95": 19.780379145844126,
+        "maximum": 22.680291830033966
+      },
+      "core_positions": [
+        [
+          2064.867091984104,
+          1063.6090694539073
+        ],
+        [
+          2035.5853901458547,
+          1069.7167349729273
+        ],
+        [
+          2065.0786660891195,
+          1042.7044301749513
+        ],
+        [
+          2075.498133589889,
+          1079.4058091282127
+        ],
+        [
+          1994.370334806259,
+          1079.2827925460736
+        ],
+        [
+          2114.7144220093764,
+          995.9847391594603
+        ],
+        [
+          2105.8002162909293,
+          982.371071911632
+        ]
+      ]
+    },
+    {
+      "model": "affine_leave_coast_band_out",
+      "holdout_x": [
+        1870,
+        1960
+      ],
+      "parameters": [
+        -0.4554288807480242,
+        0.08685192263395701,
+        -0.0006362933488627134,
+        8.191199408019974,
+        -0.004315620918888624,
+        -0.058798355903919575
+      ],
+      "objective": 0.0387969524726417,
+      "holdout_native_pixels": {
+        "samples": 106,
+        "rms": 4.609038416323504,
+        "median": 4.510199084180283,
+        "p90": 6.928976167304774,
+        "p95": 7.23062885126146,
+        "maximum": 8.275528438796442
+      },
+      "core_positions": [
+        [
+          2057.8031817419474,
+          1057.682915291956
+        ],
+        [
+          2028.2658498754697,
+          1064.9530493070915
+        ],
+        [
+          2056.0102930398552,
+          1032.9838816253498
+        ],
+        [
+          2070.259591325974,
+          1076.3270226206757
+        ],
+        [
+          1986.7842105250616,
+          1076.3312421195512
+        ],
+        [
+          2102.581732829332,
+          977.6934805622562
+        ],
+        [
+          2092.1015508278147,
+          961.6254886465587
+        ]
+      ]
+    },
+    {
+      "model": "affine_leave_coast_band_out",
+      "holdout_x": [
+        2030,
+        2100
+      ],
+      "parameters": [
+        -0.3087313631798993,
+        0.08836523774228304,
+        -0.003939533395671553,
+        8.303164720149967,
+        -0.0025514727238333808,
+        -0.061910278496757835
+      ],
+      "objective": 0.0354454554347694,
+      "holdout_native_pixels": {
+        "samples": 105,
+        "rms": 3.281499511302476,
+        "median": 2.7568859565677544,
+        "p90": 5.016540498796811,
+        "p95": 5.699484792547418,
+        "maximum": 6.880190074715536
+      },
+      "core_positions": [
+        [
+          2055.581261455675,
+          1060.8439287286476
+        ],
+        [
+          2026.7664031871107,
+          1066.8771809443183
+        ],
+        [
+          2052.9503970384453,
+          1037.369839183477
+        ],
+        [
+          2068.494499205125,
+          1078.8870106405534
+        ],
+        [
+          1986.3403661119012,
+          1076.4579152800738
+        ],
+        [
+          2096.845405084172,
+          986.295978872758
+        ],
+        [
+          2085.9674792662713,
+          970.7534018993056
+        ]
+      ]
+    },
+    {
+      "model": "affine_leave_coast_band_out",
+      "holdout_x": [
+        2100,
+        2180
+      ],
+      "parameters": [
+        -0.8124150011352624,
+        0.08474597388505616,
+        -0.0023594272085448774,
+        8.34160069019203,
+        -0.0019486981210263428,
+        -0.062112372837619806
+      ],
+      "objective": 0.0208359657068979,
+      "holdout_native_pixels": {
+        "samples": 100,
+        "rms": 6.979715125244091,
+        "median": 5.056000114158856,
+        "p90": 11.921161079129543,
+        "p95": 12.754877779316034,
+        "maximum": 13.686948174067364
+      },
+      "core_positions": [
+        [
+          2063.7204008417775,
+          1061.7114969460647
+        ],
+        [
+          2033.5552967061287,
+          1067.4878449643197
+        ],
+        [
+          2061.4159892611765,
+          1038.2780112975943
+        ],
+        [
+          2076.850375133779,
+          1079.8143900154955
+        ],
+        [
+          1991.2140241745287,
+          1076.7051769075206
+        ],
+        [
+          2108.1519181477056,
+          987.7071817944724
+        ],
+        [
+          2097.0978437941326,
+          972.1151362513187
+        ]
+      ]
+    },
+    {
+      "model": "axis_aligned_Ghana_holdout",
+      "holdout_x": [
+        1960,
+        2030
+      ],
+      "parameters": [
+        -0.4478128749893997,
+        0.086097647265068,
+        0.0,
+        8.430730524432004,
+        0.0,
+        -0.06714027475717627
+      ],
+      "objective": 0.04297650389211618,
+      "holdout_native_pixels": {
+        "samples": 79,
+        "rms": 5.645414359976467,
+        "median": 5.3652428390509685,
+        "p90": 8.220289223266224,
+        "p95": 8.704033599870892,
+        "maximum": 9.344648436557083
+      },
+      "core_positions": [
+        [
+          2058.1643405373425,
+          1064.0114190451902
+        ],
+        [
+          2028.3145120967606,
+          1068.4796760054871
+        ],
+        [
+          2056.538279844081,
+          1042.265901838412
+        ],
+        [
+          2070.5920901215536,
+          1081.1397373929951
+        ],
+        [
+          1986.3853756490953,
+          1075.7778290406388
+        ],
+        [
+          2103.926334333409,
+          996.83862274206
+        ],
+        [
+          2093.4730870195867,
+          982.0933747730801
+        ]
+      ]
+    }
+  ],
+  "limitations": [
+    "Modern generalized coastline differs from inherited hand-edited/projection-distorted V8 geometry.",
+    "Nearest-coast residual is perpendicular distance and cannot quantify along-coast/interior location error on its own.",
+    "Coastline-only affine registration cannot prove interior place accuracy or medieval territorial extents.",
+    "Model ensemble spread is sensitivity to tested fits, not a statistical confidence interval.",
+    "Northern inland Kano/Katsina are extrapolations away from observed coast even if inside the rectangular fit bounds."
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "status": "Three-way internally bounded core review; no certified historical frontier",
+  "source_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+  "source_rgb": [
+    235,
+    103,
+    217
+  ],
+  "source_coloured_pixels": 3009,
+  "source_footprint_pixels": 3010,
+  "source_bbox_image_inclusive": [
+    1987,
+    1036,
+    2075,
+    1102
+  ],
+  "retained_region": {
+    "region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+    "settlement": "DLVA8_EA_Gold_Coast_Bight_07_Centre",
+    "rgb": [
+      235,
+      103,
+      217
+    ],
+    "existing_city_game_xy": [
+      2038,
+      440
+    ],
+    "existing_city_image_xy": [
+      2038,
+      1079
+    ],
+    "approx_core_name": "Abomey / Dahomey review core",
+    "approx_core_game_xy": [
+      2027,
+      455
+    ],
+    "owner": "",
+    "move_or_delete_city": false,
+    "change_owner": false,
+    "rename_existing_settlement": false
+  },
+  "source_citations": [
+    "A01",
+    "A02",
+    "A03",
+    "N01",
+    "B01",
+    "B02"
+  ],
+  "boundary_method": {
+    "method": "Three-anchor cardinal terrain-cost partition, clipped strictly to the original parent footprint. Retain original centre; new anchors near Ife and Benin City. Equal costs prefer parent, then Ife, then Benin. No physical-layer pixels change.",
+    "initial_retained_anchor_image_xy": [
+      2038,
+      1079
+    ],
+    "initial_child_anchor_image_xy": [
+      [
+        2057,
+        1058
+      ],
+      [
+        2069,
+        1076
+      ]
+    ],
+    "preserve_black_and_white_source_markers": true,
+    "minimum_child_coloured_pixels": 100,
+    "minimum_retained_coloured_pixels": 100,
+    "require_each_core_cardinal_connected": true,
+    "guard_retained_city_3x3": true,
+    "no_terrain_pixel_changes": true,
+    "no_coastline_changes": true,
+    "no_physical_river_claim": true,
+    "edge_cost": "1+0.2*absolute native grayscale-height jump",
+    "new_centre_ground_policy": "Every tile of 3x3 original-source ring is grassland RGB0,128,0, positive height, and no map_features mark; each final ring belongs to its child."
+  },
+  "registration": {
+    "reference": "Natural Earth50m land, primary CRS84 vector; screenshot fit superseded",
+    "receipt": "regional-audit/ne-registration/source-receipt.json",
+    "source_sha256": "e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b",
+    "training_rms_native_tiles": 2.0670586496660066,
+    "withheld_Ghana_coast_rms_native_tiles": 6.225966464348161,
+    "withheld_Ghana_coast_p95_native_tiles": 9.491453444304819,
+    "model_sensitivity_file": "regional-audit/ne-registration/sensitivity.json",
+    "core_parent_stability": "Ife and Abomey fall within Gold Coast and Bight07 under all10 tested models; this is a conditional model test, not a confidence interval.",
+    "uncertainty_note": "Ife positions move up to10.15tiles across regional affine models; a historical frontier and exact capital location remain unresolved.",
+    "all_ten_model_tests": {
+      "Ile_Ife": "Ife child",
+      "Abomey": "retained parent",
+      "Benin_City": "Benin child or unchanged preexisting Gold Coast Bight08",
+      "Old_Oyo": "unchanged preexisting Gold Coast Bight12"
+    }
+  },
+  "terrain_observation": {
+    "heights": [
+      {
+        "rgb": [
+          2,
+          2,
+          2
+        ],
+        "pixels": 784
+      },
+      {
+        "rgb": [
+          3,
+          3,
+          3
+        ],
+        "pixels": 382
+      },
+      {
+        "rgb": [
+          4,
+          4,
+          4
+        ],
+        "pixels": 388
+      },
+      {
+        "rgb": [
+          5,
+          5,
+          5
+        ],
+        "pixels": 308
+      },
+      {
+        "rgb": [
+          6,
+          6,
+          6
+        ],
+        "pixels": 244
+      },
+      {
+        "rgb": [
+          7,
+          7,
+          7
+        ],
+        "pixels": 214
+      },
+      {
+        "rgb": [
+          8,
+          8,
+          8
+        ],
+        "pixels": 212
+      },
+      {
+        "rgb": [
+          9,
+          9,
+          9
+        ],
+        "pixels": 193
+      },
+      {
+        "rgb": [
+          10,
+          10,
+          10
+        ],
+        "pixels": 118
+      },
+      {
+        "rgb": [
+          11,
+          11,
+          11
+        ],
+        "pixels": 55
+      },
+      {
+        "rgb": [
+          12,
+          12,
+          12
+        ],
+        "pixels": 28
+      },
+      {
+        "rgb": [
+          13,
+          13,
+          13
+        ],
+        "pixels": 29
+      },
+      {
+        "rgb": [
+          14,
+          14,
+          14
+        ],
+        "pixels": 11
+      },
+      {
+        "rgb": [
+          15,
+          15,
+          15
+        ],
+        "pixels": 10
+      },
+      {
+        "rgb": [
+          16,
+          16,
+          16
+        ],
+        "pixels": 15
+      },
+      {
+        "rgb": [
+          17,
+          17,
+          17
+        ],
+        "pixels": 9
+      },
+      {
+        "rgb": [
+          18,
+          18,
+          18
+        ],
+        "pixels": 5
+      },
+      {
+        "rgb": [
+          19,
+          19,
+          19
+        ],
+        "pixels": 4
+      }
+    ],
+    "ground": [
+      {
+        "rgb": [
+          0,
+          128,
+          0
+        ],
+        "pixels": 3000
+      },
+      {
+        "rgb": [
+          128,
+          128,
+          64
+        ],
+        "pixels": 9
+      }
+    ],
+    "features": [
+      {
+        "rgb": [
+          0,
+          0,
+          0
+        ],
+        "pixels": 3009
+      }
+    ]
+  },
+  "required_validation": [
+    "Original parent union exactly retained includingoldcity",
+    "All pixels outside selected parent identical",
+    "Original black/white markers exact",
+    "No duplicate or reserved RGB, uniqueIDandlocalization",
+    "Sourcephysicalrastersbyteidentical",
+    "Existing547ownerassignmentsandsettlementpayloadsunchanged",
+    "No otherunstablehistoricalcoreforced",
+    "NativePNGandTGARGBroundtripidentical",
+    "Editorfixtureandgameengineconstraintsreportedseparately",
+    "All ten NaturalEarth model variants preserve separate Ife/Abomey/Benin core placements where inside parent; OldOyo remains Bight12",
+    "Each of three districts is cardinal-connected, at least100tiles, and has exact centre reach at most100",
+    "Two new source-passable grassland3x3 centres with one reserved black pixel each",
+    "1803definitions,1781citymarkers,547unchangedassignedregions,608unchangedphysicalports"
+  ],
+  "proposed_children": [
+    {
+      "region": "DLVA8R_Ife_Core_Region",
+      "settlement": "DLVA8R_Ife_Core_Centre",
+      "label": "Ife Core",
+      "approx_core_game_xy": [
+        2057,
+        461
+      ],
+      "approx_core_image_xy": [
+        2057,
+        1058
+      ],
+      "original_latitude_longitude": [
+        7.49,
+        4.56
+      ],
+      "new_city_placement_policy": "Within new connected child, prefer an interior passable source tile close to approximate core; record displacement and never silently identify synthetic marker as surveyed historic capital.",
+      "owner": "",
+      "registry_entity_id": null,
+      "automatic_ownership_assignment": false
+    },
+    {
+      "region": "DLVA8R_Benin_Core_Region",
+      "settlement": "DLVA8R_Benin_Core_Centre",
+      "label": "Benin Core",
+      "approx_core_game_xy": [
+        2069,
+        443
+      ],
+      "approx_core_image_xy": [
+        2069,
+        1076
+      ],
+      "original_latitude_longitude": [
+        6.34,
+        5.63
+      ],
+      "new_city_placement_policy": "Within connected child, use closest source-passable 3x3-grassland interior tile within12tiles; record displacement. Synthetic editing marker, not a surveyed historic capital.",
+      "owner": "",
+      "registry_entity_id": null,
+      "automatic_ownership_assignment": false
+    }
+  ],
+  "source_region_sha256": "7c0a85774362be75450e38e66ce3b9363814a0588f9eb948ce146f7ca7fd0eec",
+  "benin_evidence": [
+    {
+      "id": "B01",
+      "title": "The court arts and history of the Kingdom of Benin",
+      "publisher": "National Museums Scotland",
+      "url": "https://www.nms.ac.uk/discover-catalogue/the-court-arts-and-history-of-the-kingdom-of-benin",
+      "supports": "Distinct Edo royal court centered at Benin City, and oral traditions linking succession to neighboring Ife; not an exact historical frontier."
+    },
+    {
+      "id": "B02",
+      "title": "The Legacy of Benin Court Art: From Tragedy to Resilience",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/perspectives/benin-court-art-legacy",
+      "supports": "Benin as a centralized Edo-speaking city-state and traditional links to neighboring Ife. Its nineteenth-century territorial illustration must not be imposed as a medieval border."
+    }
+  ]
+}

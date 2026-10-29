@@ -1,0 +1,373 @@
+{
+  "status": "Approximate West African coastline-only registration to supplied modern world screenshot; core positions are review candidates, never approved borders",
+  "reference_latlon_assumption": "Equirectangular screenshot plot x=9..951,y=68..539, equator303.5; screenshot margin not independently certified",
+  "parameters": [
+    523.5764251990842,
+    0.2277126859275859,
+    -0.0006803866605454158,
+    299.41528290793474,
+    0.009685529964107431,
+    0.16150584543348626
+  ],
+  "transform": "reference_xy=p0,p3+[[p1,p2],[p4,p5]] @ (source_image_xy-[2200,1150])",
+  "coast_training_samples": 173,
+  "coast_training_rms_reference_pixels": 0.8744886696484054,
+  "coast_holdout_source_x_band": [
+    1960,
+    2030
+  ],
+  "coast_holdout_samples": 27,
+  "coast_holdout_rms_reference_pixels": 1.4440330805528627,
+  "land_sea_agreement_training_grid": 0.9846980976013234,
+  "fit_rms_source_pixels": 6,
+  "source_fit_bounds_image": [
+    1790,
+    955,
+    2180,
+    1155
+  ],
+  "cores": [
+    {
+      "core": "Kumasi",
+      "latitude": 6.7,
+      "longitude": -1.62,
+      "approx_image_xy": [
+        1989.81,
+        1079.35
+      ],
+      "approx_game_xy": [
+        1990,
+        440
+      ],
+      "sampled_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+      "nearby_bbox_candidates": [
+        "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "DLVA8_EA_Gold_Coast_Bight_09_Region",
+        "DLVA8_EA_Gold_Coast_Bight_11_Region"
+      ],
+      "within_fitted_bounds": true
+    },
+    {
+      "core": "Abomey",
+      "latitude": 7.19,
+      "longitude": 1.99,
+      "approx_image_xy": [
+        2031.26,
+        1068.92
+      ],
+      "approx_game_xy": [
+        2031,
+        450
+      ],
+      "sampled_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+      "nearby_bbox_candidates": [
+        "DLVA8_EA_Gold_Coast_Bight_05_Region",
+        "DLVA8_EA_Gold_Coast_Bight_07_Region"
+      ],
+      "within_fitted_bounds": true
+    },
+    {
+      "core": "Old_Oyo",
+      "latitude": 8.95,
+      "longitude": 4.42,
+      "approx_image_xy": [
+        2059.09,
+        1038.74
+      ],
+      "approx_game_xy": [
+        2059,
+        480
+      ],
+      "sampled_region": "DLVA8_EA_Gold_Coast_Bight_12_Region",
+      "nearby_bbox_candidates": [
+        "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "DLVA8_EA_Gold_Coast_Bight_12_Region"
+      ],
+      "within_fitted_bounds": true
+    },
+    {
+      "core": "Benin_City",
+      "latitude": 6.34,
+      "longitude": 5.63,
+      "approx_image_xy": [
+        2073.12,
+        1080.18
+      ],
+      "approx_game_xy": [
+        2073,
+        439
+      ],
+      "sampled_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+      "nearby_bbox_candidates": [
+        "DLVA8_EA_Gold_Coast_Bight_06_Region",
+        "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "DLVA8_EA_Gold_Coast_Bight_08_Region"
+      ],
+      "within_fitted_bounds": true
+    },
+    {
+      "core": "Ile_Ife",
+      "latitude": 7.49,
+      "longitude": 4.56,
+      "approx_image_xy": [
+        2060.77,
+        1062.29
+      ],
+      "approx_game_xy": [
+        2061,
+        457
+      ],
+      "sampled_region": "DLVA8_EA_Gold_Coast_Bight_07_Region",
+      "nearby_bbox_candidates": [
+        "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "DLVA8_EA_Gold_Coast_Bight_12_Region"
+      ],
+      "within_fitted_bounds": true
+    },
+    {
+      "core": "Bono_Manso",
+      "latitude": 7.7,
+      "longitude": -1.91,
+      "approx_image_xy": [
+        1986.43,
+        1063.35
+      ],
+      "approx_game_xy": [
+        1986,
+        456
+      ],
+      "sampled_region": "DLVA8_EA_Gold_Coast_Bight_11_Region",
+      "nearby_bbox_candidates": [
+        "DLVA8_EA_Gold_Coast_Bight_05_Region",
+        "DLVA8_EA_Gold_Coast_Bight_07_Region",
+        "DLVA8_EA_Gold_Coast_Bight_09_Region",
+        "DLVA8_EA_Gold_Coast_Bight_11_Region"
+      ],
+      "within_fitted_bounds": true
+    },
+    {
+      "core": "Niani",
+      "latitude": 11.37,
+      "longitude": -8.38,
+      "approx_image_xy": [
+        1911.92,
+        1008.35
+      ],
+      "approx_game_xy": [
+        1912,
+        511
+      ],
+      "sampled_region": "DLVA8_EA_Upper_Guinea_04_Region",
+      "nearby_bbox_candidates": [
+        "DLVA8_EA_Upper_Guinea_03_Region",
+        "DLVA8_EA_Upper_Guinea_04_Region"
+      ],
+      "within_fitted_bounds": true
+    },
+    {
+      "core": "Gao",
+      "latitude": 16.28,
+      "longitude": -0.04,
+      "approx_image_xy": [
+        2007.5,
+        923.07
+      ],
+      "approx_game_xy": [
+        2007,
+        596
+      ],
+      "sampled_region": "Tagama_Province",
+      "nearby_bbox_candidates": [
+        "Tagama_Province",
+        "DLVA_Sahara_Study_Region"
+      ],
+      "within_fitted_bounds": false
+    },
+    {
+      "core": "Kano",
+      "latitude": 12.0,
+      "longitude": 8.5,
+      "approx_image_xy": [
+        2105.82,
+        986.52
+      ],
+      "approx_game_xy": [
+        2106,
+        532
+      ],
+      "sampled_region": "DLVA8_EA_Gold_Coast_Bight_03_Region",
+      "nearby_bbox_candidates": [
+        "DLVA8_EA_Gold_Coast_Bight_03_Region",
+        "DLVA8_EA_Gold_Coast_Bight_04_Region"
+      ],
+      "within_fitted_bounds": true
+    },
+    {
+      "core": "Katsina",
+      "latitude": 12.99,
+      "longitude": 7.6,
+      "approx_image_xy": [
+        2095.43,
+        971.1
+      ],
+      "approx_game_xy": [
+        2095,
+        548
+      ],
+      "sampled_region": "DLVA8_EA_Gold_Coast_Bight_03_Region",
+      "nearby_bbox_candidates": [
+        "DLVA8_EA_Gold_Coast_Bight_03_Region",
+        "DLVA8_EA_Gold_Coast_Bight_04_Region"
+      ],
+      "within_fitted_bounds": true
+    },
+    {
+      "core": "Ngazargamu",
+      "latitude": 12.37,
+      "longitude": 12.4,
+      "approx_image_xy": [
+        2150.61,
+        977.84
+      ],
+      "approx_game_xy": [
+        2151,
+        541
+      ],
+      "sampled_region": "DLVA8_EA_Cameroon_Chad_02_Region",
+      "nearby_bbox_candidates": [
+        "DLVA8_EA_Cameroon_Chad_01_Region",
+        "DLVA8_EA_Cameroon_Chad_02_Region"
+      ],
+      "within_fitted_bounds": true
+    },
+    {
+      "core": "Mbanza_Kongo",
+      "latitude": -6.27,
+      "longitude": 14.24,
+      "approx_image_xy": [
+        2172.65,
+        1278.52
+      ],
+      "approx_game_xy": [
+        2173,
+        240
+      ],
+      "sampled_region": "DLVA8_EA_Angola_Zambia_16_Region",
+      "nearby_bbox_candidates": [
+        "DLVA8_EA_Angola_Zambia_02_Region",
+        "DLVA8_EA_Angola_Zambia_03_Region",
+        "DLVA8_EA_Angola_Zambia_05_Region",
+        "DLVA8_EA_Angola_Zambia_16_Region"
+      ],
+      "within_fitted_bounds": false
+    },
+    {
+      "core": "Bigo",
+      "latitude": -0.02,
+      "longitude": 31.3,
+      "approx_image_xy": [
+        2368.35,
+        1165.52
+      ],
+      "approx_game_xy": [
+        2368,
+        353
+      ],
+      "sampled_region": "DLVA8_EA_African_Great_Lakes_11_Region",
+      "nearby_bbox_candidates": [
+        "DLVA8_EA_African_Great_Lakes_07_Region",
+        "DLVA8_EA_African_Great_Lakes_09_Region",
+        "DLVA8_EA_African_Great_Lakes_10_Region",
+        "DLVA8_EA_African_Great_Lakes_11_Region"
+      ],
+      "within_fitted_bounds": false
+    },
+    {
+      "core": "Kilwa",
+      "latitude": -8.96,
+      "longitude": 39.52,
+      "approx_image_xy": [
+        2463.22,
+        1304.67
+      ],
+      "approx_game_xy": [
+        2463,
+        214
+      ],
+      "sampled_region": null,
+      "nearby_bbox_candidates": [
+        "DLVA8_EA_Tanzania_Mozambique_04_Region"
+      ],
+      "within_fitted_bounds": false
+    },
+    {
+      "core": "Mombasa",
+      "latitude": -4.05,
+      "longitude": 39.67,
+      "approx_image_xy": [
+        2464.71,
+        1225.03
+      ],
+      "approx_game_xy": [
+        2465,
+        294
+      ],
+      "sampled_region": null,
+      "nearby_bbox_candidates": [],
+      "within_fitted_bounds": false
+    },
+    {
+      "core": "Mogadishu",
+      "latitude": 2.04,
+      "longitude": 45.34,
+      "approx_image_xy": [
+        2529.56,
+        1122.48
+      ],
+      "approx_game_xy": [
+        2530,
+        397
+      ],
+      "sampled_region": null,
+      "nearby_bbox_candidates": [],
+      "within_fitted_bounds": false
+    },
+    {
+      "core": "Harar",
+      "latitude": 9.31,
+      "longitude": 42.12,
+      "approx_image_xy": [
+        2492.21,
+        1006.93
+      ],
+      "approx_game_xy": [
+        2492,
+        512
+      ],
+      "sampled_region": "DLVA8_EA_Horn_05_Region",
+      "nearby_bbox_candidates": [
+        "DLVA8_EA_Horn_05_Region"
+      ],
+      "within_fitted_bounds": false
+    },
+    {
+      "core": "Sennar",
+      "latitude": 13.55,
+      "longitude": 33.57,
+      "approx_image_xy": [
+        2393.77,
+        944.14
+      ],
+      "approx_game_xy": [
+        2394,
+        575
+      ],
+      "sampled_region": "DLVA8_EA_Sudan_Fringe_03_Region",
+      "nearby_bbox_candidates": [
+        "DLVA8_TerraIncognita3_Province_Wasteland",
+        "DLVA8_EA_Sudan_Fringe_03_Region"
+      ],
+      "within_fitted_bounds": false
+    }
+  ]
+}

@@ -1,0 +1,844 @@
+{
+  "source_layers_unchanged": true,
+  "ck3_pixels_used": false,
+  "grid_contract": {
+    "regions_features": [
+      2762,
+      1520
+    ],
+    "heights_ground": [
+      5525,
+      3041
+    ],
+    "cell_centre_sampling": "array[1::2,1::2], image row0 at north/top",
+    "no_resize_before_sampling": true
+  },
+  "height_semantics": "Stored land relief is grayscale intensity; blue-only pixels encode water depths. R intensity is used for relative land relief only, never metres. descr_terrain height limits are engine settings, not a validation against physical elevation.",
+  "flat_definition": "3x3 height-R maximum equals minimum, all nine pixels land, centre grayscale. Flat does not mean uninhabitable, a scaffold or a political boundary.",
+  "raw_bins_have_no_habitat_or_impassability_interpretation": true,
+  "areas": {
+    "world": {
+      "bbox_top_left": [
+        0,
+        0,
+        2762,
+        1520
+      ],
+      "land_tiles": 1478706,
+      "grayscale_land_centres": 1476923,
+      "height_R_quantiles_0_25_50_75_90_99_100": [
+        0.0,
+        5.0,
+        14.0,
+        28.0,
+        50.0,
+        75.0,
+        136.0
+      ],
+      "height_R_bins_tiles": {
+        "0": 2118,
+        "1-5": 368362,
+        "6-20": 592609,
+        "21-40": 308949,
+        "41-75": 194815,
+        "76+": 11853
+      },
+      "flat_3x3_land_centres": 323834,
+      "flat_3x3_percent_of_land": 21.9,
+      "exact_ground_RGB_counts": {
+        "0,0,0": 236468,
+        "0,64,0": 35213,
+        "0,128,0": 305038,
+        "0,128,128": 306696,
+        "0,255,128": 20383,
+        "64,64,64": 310,
+        "96,160,64": 64569,
+        "98,65,65": 179154,
+        "101,124,0": 12829,
+        "128,0,0": 361,
+        "128,128,64": 235765,
+        "196,0,0": 1653,
+        "196,128,128": 75385,
+        "255,255,255": 4882
+      },
+      "exact_feature_RGB_counts_on_land": {
+        "0,0,0": 1450118,
+        "0,0,255": 25983,
+        "0,255,0": 4,
+        "0,255,255": 1797,
+        "255,0,0": 11,
+        "255,255,0": 95,
+        "255,255,255": 698
+      }
+    },
+    "central_europe": {
+      "bbox_top_left": [
+        2020,
+        320,
+        2245,
+        525
+      ],
+      "land_tiles": 38099,
+      "grayscale_land_centres": 38090,
+      "height_R_quantiles_0_25_50_75_90_99_100": [
+        0.0,
+        8.0,
+        15.0,
+        29.0,
+        55.0,
+        67.0,
+        75.0
+      ],
+      "height_R_bins_tiles": {
+        "0": 66,
+        "1-5": 7099,
+        "6-20": 17143,
+        "21-40": 7825,
+        "41-75": 5966,
+        "76+": 0
+      },
+      "flat_3x3_land_centres": 1009,
+      "flat_3x3_percent_of_land": 2.648,
+      "exact_ground_RGB_counts": {
+        "0,0,0": 2194,
+        "0,64,0": 3936,
+        "0,128,0": 6990,
+        "0,128,128": 2831,
+        "0,255,128": 3148,
+        "64,64,64": 41,
+        "96,160,64": 6375,
+        "98,65,65": 6796,
+        "101,124,0": 3035,
+        "128,128,64": 2242,
+        "196,0,0": 9,
+        "196,128,128": 328,
+        "255,255,255": 174
+      },
+      "exact_feature_RGB_counts_on_land": {
+        "0,0,0": 33510,
+        "0,0,255": 4121,
+        "0,255,255": 335,
+        "255,255,0": 12,
+        "255,255,255": 121
+      }
+    },
+    "africa": {
+      "bbox_top_left": [
+        1820,
+        610,
+        2640,
+        1450
+      ],
+      "land_tiles": 441940,
+      "grayscale_land_centres": 441778,
+      "height_R_quantiles_0_25_50_75_90_99_100": [
+        0.0,
+        13.0,
+        23.0,
+        34.0,
+        45.0,
+        64.0,
+        113.0
+      ],
+      "height_R_bins_tiles": {
+        "0": 388,
+        "1-5": 34850,
+        "6-20": 146390,
+        "21-40": 196262,
+        "41-75": 63757,
+        "76+": 293
+      },
+      "flat_3x3_land_centres": 65904,
+      "flat_3x3_percent_of_land": 14.912,
+      "exact_ground_RGB_counts": {
+        "0,0,0": 104192,
+        "0,64,0": 517,
+        "0,128,0": 82256,
+        "0,128,128": 9920,
+        "0,255,128": 1230,
+        "64,64,64": 151,
+        "96,160,64": 5140,
+        "98,65,65": 118239,
+        "101,124,0": 1546,
+        "128,128,64": 117167,
+        "196,0,0": 402,
+        "196,128,128": 174,
+        "255,255,255": 1006
+      },
+      "exact_feature_RGB_counts_on_land": {
+        "0,0,0": 438495,
+        "0,0,255": 3000,
+        "0,255,255": 281,
+        "255,0,0": 10,
+        "255,255,0": 43,
+        "255,255,255": 111
+      }
+    }
+  },
+  "input_sha256": {
+    "map_regions.tga": "7c0a85774362be75450e38e66ce3b9363814a0588f9eb948ce146f7ca7fd0eec",
+    "map_features.tga": "c0d01692a9e5407d93a95adb8240e266da10168a6e1e67a0c66c2fdee7c2a2c0",
+    "map_heights.tga": "07aef34366f26826c73a8e7795c75bdfbc8ce42e55f669b17de0c7e2ba24fc68",
+    "map_ground_types.tga": "23591d97654858cbf5975977312d592cb440f67fe97fd78c256d081d94e5b6cf"
+  },
+  "large_constant_patches": [
+    {
+      "height_R": 75,
+      "interior_tiles": 51963,
+      "bbox_top_left": [
+        1248,
+        60,
+        1794,
+        322
+      ]
+    },
+    {
+      "height_R": 2,
+      "interior_tiles": 21828,
+      "bbox_top_left": [
+        1257,
+        1143,
+        1643,
+        1455
+      ]
+    },
+    {
+      "height_R": 21,
+      "interior_tiles": 10052,
+      "bbox_top_left": [
+        1804,
+        763,
+        1893,
+        953
+      ]
+    },
+    {
+      "height_R": 2,
+      "interior_tiles": 9567,
+      "bbox_top_left": [
+        2616,
+        0,
+        2732,
+        204
+      ]
+    },
+    {
+      "height_R": 16,
+      "interior_tiles": 7167,
+      "bbox_top_left": [
+        977,
+        551,
+        1152,
+        622
+      ]
+    },
+    {
+      "height_R": 3,
+      "interior_tiles": 5442,
+      "bbox_top_left": [
+        678,
+        660,
+        929,
+        707
+      ]
+    },
+    {
+      "height_R": 3,
+      "interior_tiles": 5323,
+      "bbox_top_left": [
+        853,
+        703,
+        938,
+        941
+      ]
+    },
+    {
+      "height_R": 5,
+      "interior_tiles": 4897,
+      "bbox_top_left": [
+        2491,
+        367,
+        2612,
+        469
+      ]
+    },
+    {
+      "height_R": 2,
+      "interior_tiles": 4608,
+      "bbox_top_left": [
+        2320,
+        79,
+        2494,
+        204
+      ]
+    },
+    {
+      "height_R": 11,
+      "interior_tiles": 3944,
+      "bbox_top_left": [
+        2288,
+        955,
+        2372,
+        1050
+      ]
+    },
+    {
+      "height_R": 16,
+      "interior_tiles": 3797,
+      "bbox_top_left": [
+        1165,
+        582,
+        1285,
+        646
+      ]
+    },
+    {
+      "height_R": 16,
+      "interior_tiles": 3777,
+      "bbox_top_left": [
+        785,
+        504,
+        859,
+        574
+      ]
+    },
+    {
+      "height_R": 3,
+      "interior_tiles": 3615,
+      "bbox_top_left": [
+        1025,
+        660,
+        1129,
+        745
+      ]
+    },
+    {
+      "height_R": 3,
+      "interior_tiles": 3382,
+      "bbox_top_left": [
+        1237,
+        1127,
+        1300,
+        1350
+      ]
+    },
+    {
+      "height_R": 16,
+      "interior_tiles": 3099,
+      "bbox_top_left": [
+        1095,
+        488,
+        1189,
+        544
+      ]
+    },
+    {
+      "height_R": 3,
+      "interior_tiles": 2779,
+      "bbox_top_left": [
+        907,
+        670,
+        994,
+        766
+      ]
+    },
+    {
+      "height_R": 17,
+      "interior_tiles": 2654,
+      "bbox_top_left": [
+        746,
+        742,
+        844,
+        826
+      ]
+    },
+    {
+      "height_R": 2,
+      "interior_tiles": 2641,
+      "bbox_top_left": [
+        1253,
+        1113,
+        1360,
+        1204
+      ]
+    },
+    {
+      "height_R": 2,
+      "interior_tiles": 2367,
+      "bbox_top_left": [
+        2479,
+        955,
+        2638,
+        982
+      ]
+    },
+    {
+      "height_R": 2,
+      "interior_tiles": 2269,
+      "bbox_top_left": [
+        979,
+        363,
+        1133,
+        489
+      ]
+    },
+    {
+      "height_R": 3,
+      "interior_tiles": 2173,
+      "bbox_top_left": [
+        955,
+        903,
+        1105,
+        1001
+      ]
+    },
+    {
+      "height_R": 2,
+      "interior_tiles": 2135,
+      "bbox_top_left": [
+        2496,
+        62,
+        2594,
+        144
+      ]
+    },
+    {
+      "height_R": 16,
+      "interior_tiles": 2108,
+      "bbox_top_left": [
+        1721,
+        221,
+        1791,
+        276
+      ]
+    },
+    {
+      "height_R": 2,
+      "interior_tiles": 1958,
+      "bbox_top_left": [
+        1810,
+        955,
+        1859,
+        1020
+      ]
+    },
+    {
+      "height_R": 16,
+      "interior_tiles": 1941,
+      "bbox_top_left": [
+        1175,
+        546,
+        1232,
+        592
+      ]
+    },
+    {
+      "height_R": 3,
+      "interior_tiles": 1819,
+      "bbox_top_left": [
+        1181,
+        716,
+        1232,
+        817
+      ]
+    },
+    {
+      "height_R": 5,
+      "interior_tiles": 1751,
+      "bbox_top_left": [
+        2488,
+        415,
+        2535,
+        498
+      ]
+    },
+    {
+      "height_R": 2,
+      "interior_tiles": 1535,
+      "bbox_top_left": [
+        2442,
+        1101,
+        2507,
+        1188
+      ]
+    },
+    {
+      "height_R": 9,
+      "interior_tiles": 1478,
+      "bbox_top_left": [
+        2174,
+        1118,
+        2231,
+        1206
+      ]
+    },
+    {
+      "height_R": 2,
+      "interior_tiles": 1459,
+      "bbox_top_left": [
+        239,
+        379,
+        311,
+        422
+      ]
+    },
+    {
+      "height_R": 2,
+      "interior_tiles": 1411,
+      "bbox_top_left": [
+        270,
+        284,
+        449,
+        306
+      ]
+    },
+    {
+      "height_R": 16,
+      "interior_tiles": 1397,
+      "bbox_top_left": [
+        935,
+        624,
+        987,
+        656
+      ]
+    },
+    {
+      "height_R": 8,
+      "interior_tiles": 1376,
+      "bbox_top_left": [
+        2142,
+        955,
+        2199,
+        997
+      ]
+    },
+    {
+      "height_R": 3,
+      "interior_tiles": 1290,
+      "bbox_top_left": [
+        1178,
+        1352,
+        1256,
+        1411
+      ]
+    },
+    {
+      "height_R": 3,
+      "interior_tiles": 1230,
+      "bbox_top_left": [
+        1269,
+        1377,
+        1321,
+        1462
+      ]
+    },
+    {
+      "height_R": 23,
+      "interior_tiles": 1146,
+      "bbox_top_left": [
+        1919,
+        846,
+        1983,
+        918
+      ]
+    },
+    {
+      "height_R": 6,
+      "interior_tiles": 1142,
+      "bbox_top_left": [
+        952,
+        474,
+        997,
+        551
+      ]
+    },
+    {
+      "height_R": 5,
+      "interior_tiles": 1077,
+      "bbox_top_left": [
+        1111,
+        585,
+        1170,
+        641
+      ]
+    },
+    {
+      "height_R": 3,
+      "interior_tiles": 1046,
+      "bbox_top_left": [
+        1148,
+        1010,
+        1191,
+        1078
+      ]
+    },
+    {
+      "height_R": 2,
+      "interior_tiles": 1040,
+      "bbox_top_left": [
+        1998,
+        1067,
+        2107,
+        1108
+      ]
+    },
+    {
+      "height_R": 7,
+      "interior_tiles": 1023,
+      "bbox_top_left": [
+        912,
+        464,
+        973,
+        549
+      ]
+    },
+    {
+      "height_R": 3,
+      "interior_tiles": 975,
+      "bbox_top_left": [
+        1053,
+        939,
+        1107,
+        1014
+      ]
+    },
+    {
+      "height_R": 2,
+      "interior_tiles": 946,
+      "bbox_top_left": [
+        873,
+        301,
+        994,
+        337
+      ]
+    },
+    {
+      "height_R": 2,
+      "interior_tiles": 871,
+      "bbox_top_left": [
+        842,
+        260,
+        934,
+        313
+      ]
+    },
+    {
+      "height_R": 3,
+      "interior_tiles": 818,
+      "bbox_top_left": [
+        1145,
+        847,
+        1220,
+        878
+      ]
+    },
+    {
+      "height_R": 9,
+      "interior_tiles": 771,
+      "bbox_top_left": [
+        2166,
+        972,
+        2197,
+        1015
+      ]
+    },
+    {
+      "height_R": 3,
+      "interior_tiles": 755,
+      "bbox_top_left": [
+        1054,
+        1033,
+        1147,
+        1082
+      ]
+    },
+    {
+      "height_R": 16,
+      "interior_tiles": 731,
+      "bbox_top_left": [
+        1200,
+        1177,
+        1222,
+        1222
+      ]
+    },
+    {
+      "height_R": 2,
+      "interior_tiles": 725,
+      "bbox_top_left": [
+        561,
+        293,
+        655,
+        335
+      ]
+    },
+    {
+      "height_R": 4,
+      "interior_tiles": 682,
+      "bbox_top_left": [
+        1205,
+        1293,
+        1263,
+        1353
+      ]
+    },
+    {
+      "height_R": 75,
+      "interior_tiles": 644,
+      "bbox_top_left": [
+        1154,
+        167,
+        1246,
+        183
+      ]
+    },
+    {
+      "height_R": 4,
+      "interior_tiles": 643,
+      "bbox_top_left": [
+        1161,
+        1333,
+        1206,
+        1395
+      ]
+    },
+    {
+      "height_R": 2,
+      "interior_tiles": 630,
+      "bbox_top_left": [
+        1210,
+        310,
+        1276,
+        354
+      ]
+    },
+    {
+      "height_R": 75,
+      "interior_tiles": 618,
+      "bbox_top_left": [
+        1141,
+        190,
+        1197,
+        209
+      ]
+    },
+    {
+      "height_R": 24,
+      "interior_tiles": 580,
+      "bbox_top_left": [
+        1911,
+        846,
+        1946,
+        898
+      ]
+    },
+    {
+      "height_R": 31,
+      "interior_tiles": 545,
+      "bbox_top_left": [
+        2167,
+        1401,
+        2228,
+        1438
+      ]
+    },
+    {
+      "height_R": 75,
+      "interior_tiles": 540,
+      "bbox_top_left": [
+        1165,
+        146,
+        1262,
+        159
+      ]
+    },
+    {
+      "height_R": 5,
+      "interior_tiles": 537,
+      "bbox_top_left": [
+        1184,
+        1294,
+        1223,
+        1336
+      ]
+    },
+    {
+      "height_R": 5,
+      "interior_tiles": 520,
+      "bbox_top_left": [
+        1074,
+        600,
+        1093,
+        639
+      ]
+    },
+    {
+      "height_R": 3,
+      "interior_tiles": 511,
+      "bbox_top_left": [
+        2690,
+        149,
+        2732,
+        186
+      ]
+    },
+    {
+      "height_R": 30,
+      "interior_tiles": 503,
+      "bbox_top_left": [
+        2345,
+        1142,
+        2370,
+        1176
+      ]
+    }
+  ],
+  "africa_source_join": {
+    "row_y_top_left": 954,
+    "x_window_top_left": [
+      1820,
+      2640
+    ],
+    "continuous_land_pairs": 817,
+    "mean_absolute_height_R_jump": 23.76744270324707,
+    "median_absolute_height_R_jump": 19.0,
+    "pairs_with_jump_at_least_10": 718,
+    "strongest_row_jumps_801_1051": [
+      {
+        "row_y_top_left": 954,
+        "mean_absolute_height_R_jump": 23.76744
+      },
+      {
+        "row_y_top_left": 932,
+        "mean_absolute_height_R_jump": 2.85359
+      },
+      {
+        "row_y_top_left": 935,
+        "mean_absolute_height_R_jump": 2.7038
+      },
+      {
+        "row_y_top_left": 952,
+        "mean_absolute_height_R_jump": 2.70025
+      },
+      {
+        "row_y_top_left": 931,
+        "mean_absolute_height_R_jump": 2.48552
+      },
+      {
+        "row_y_top_left": 950,
+        "mean_absolute_height_R_jump": 2.41184
+      },
+      {
+        "row_y_top_left": 930,
+        "mean_absolute_height_R_jump": 2.36552
+      },
+      {
+        "row_y_top_left": 934,
+        "mean_absolute_height_R_jump": 2.33516
+      }
+    ],
+    "blue_cyan_features_below_join_to_y1449": 0,
+    "last_blue_cyan_feature_row_in_africa_window": 953,
+    "interpretation": "The exact horizontal join is a source-layer discontinuity; do not use it as a ridge, watershed or political frontier. Southern added land has relief but no blue/cyan source drainage network in this window."
+  }
+}
