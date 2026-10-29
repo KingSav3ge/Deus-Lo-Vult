@@ -9,16 +9,31 @@ def sha(p):
   for b in iter(lambda:f.read(1048576),b''):h.update(b)
  return h.hexdigest()
 
-def payload_files():
- for folder,dirs,files in os.walk(ROOT):
+def payload_files(root=ROOT):
+ for folder,dirs,files in os.walk(root):
   dirs[:]=[n for n in dirs if n not in {'.git','downloads','__pycache__','.venv'}]
   for name in files:
    if name.endswith(('.pyc','.pyo')):continue
    yield Path(folder)/name
 
+def lfs_pointer_paths(root=ROOT):
+ """Detect unresolved Git LFS objects before parsing map images or ZIP files."""
+ paths=list(payload_files(root));package=root/'downloads/ascendance-geography-factions-v8.zip'
+ if package.is_file():paths.append(package)
+ pointers=[]
+ for p in paths:
+  with p.open('rb') as f:header=f.read(64)
+  if header.startswith(b'version https://git-lfs.github.com/spec/v1'):
+   pointers.append(p.relative_to(root).as_posix())
+ return sorted(pointers)
+
 def run():
  checks={};details={}
  def check(n,ok,detail=None):checks[n]=bool(ok);details[n]=detail
+ pointers=lfs_pointer_paths();check('git_lfs_placeholders_absent',not pointers,pointers)
+ if pointers:
+  result={'status':'FAIL','checks':checks,'details':details,'root':str(ROOT),'resolution':'Download the editor-ready V8 release asset, or run git lfs install and git lfs pull in a Git checkout. Source archives with LFS placeholders cannot be opened in the editor.'}
+  print(json.dumps(result,indent=2));return result
  manifest=json.loads((ROOT/'manifest-standalone.json').read_text());expected=manifest['active_data_sha256'];actual={p.relative_to(ROOT/'data').as_posix():sha(p) for p in (ROOT/'data').rglob('*') if p.is_file()}
  check('active_377_files_exact_validated_v8',actual==expected and len(actual)==377,{'missing':sorted(set(expected)-set(actual)),'extra':sorted(set(actual)-set(expected)),'changed':[p for p in expected if p in actual and expected[p]!=actual[p]]})
  rows=list(csv.DictReader((ROOT/'FACTION-ROSTER.csv').open(encoding='utf-8-sig',newline='')))

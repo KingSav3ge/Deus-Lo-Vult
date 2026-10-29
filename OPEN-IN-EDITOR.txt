@@ -1,10 +1,22 @@
 OPEN V8 NORMALLY
 
 Standalone download:
-1. Download downloads/ascendance-geography-factions-v8.zip from GitHub.
-2. Extract the ZIP. It contains ascendance-geography-factions-v8/data/.
+1. Download this editor-ready release asset:
+   https://github.com/KingSav3ge/Deus-Lo-Vult/releases/download/v8-editor-2026-10-29/ascendance-geography-factions-v8.zip
+2. Extract into a NEW folder. It contains ascendance-geography-factions-v8/data/.
 3. In Campaign Editor 0.35.4, browse to that data folder.
 4. Select Ascendance_Editing.
+
+Do not use Code > Download ZIP or the automatic Source code archives on the
+release page. Those source archives can contain Git LFS text placeholders
+instead of the map images. No Git installation or scripts are needed for the
+editor-ready release asset above.
+
+If you see "unsupported TGA (type 114, 103 bpp)":
+The editor has read a Git LFS text placeholder, not a TGA image. Download and
+extract the release asset above and open its data folder. Keep any edited
+folder separately until your work has been recovered; do not overwrite it.
+The actual V8 map_regions.tga is 12,594,764 bytes, type 2, 24 bpp, 2762 x 1520.
 
 Git checkout:
 1. Clone with Git LFS installed and run git lfs pull.
