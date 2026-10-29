@@ -4,20 +4,20 @@
   "proj_string": "+proj=robin +lon_0=-60 +R=6371008.8 +units=m +over",
   "projection_source": "https://proj.org/en/stable/operations/projections/robin.html",
   "region_dimensions": [
-    4800,
+    4080,
     2040
   ],
   "physical_dimensions": [
-    9601,
+    8161,
     4081
   ],
   "roughness_dimensions": [
-    9600,
+    8160,
     4080
   ],
   "metres_per_projected_pixel": 5146.083829366276,
   "projected_top_left_edge": [
-    -12350601.190479062,
+    -9669491.515379231,
     8491941.965677958
   ],
   "outer_geographic_reference_bounds": [
@@ -45,7 +45,55 @@
       135,
       90
     ],
-    "Bering_context": [-240, -90, -150, 90],
-    "Pacific_context": [-240, -90, -90, 90]
+    "Bering_context": [
+      -240,
+      -90,
+      -150,
+      90
+    ],
+    "Pacific_context": [
+      -240,
+      -90,
+      -90,
+      90
+    ]
+  },
+  "source_reference_bounds_are_pre_crop": true,
+  "frame_crop": {
+    "user_instruction": "Crop the whole map to the red lines",
+    "original_region_dimensions": [
+      4800,
+      2040
+    ],
+    "image_columns_half_open": [
+      521,
+      4601
+    ],
+    "image_rows_half_open": [
+      0,
+      2040
+    ],
+    "resolution_changed": false,
+    "interpolation": false,
+    "marker_translation": [
+      -521,
+      0
+    ],
+    "original_projection_sha256": "9725b6de3e631622f0c6011c404414380dc54c3a33e2202bb4620402ccba822f",
+    "east_extension": {
+      "user_instruction": "Extend the map that way just a little so there is coastline and coastal sea",
+      "previous_right": 4545,
+      "right": 4601,
+      "added_columns": 56,
+      "Oman_primary_eastern_coast_original_x": 4549.093779355745,
+      "minimum_eastern_coast_to_frame_margin_tiles": 50.90622064425497,
+      "restored_unassigned_regions": [
+        "Bampur_Province",
+        "Chabahar_Province",
+        "Lashkargah_Province"
+      ],
+      "restored_port": "Chabahar_Province",
+      "coastal_note": "Chabahar is on Iran\u2019s Makran coast; Arabia\u2019s Sur coast and offshore sea are also retained."
+    }
   }
 }

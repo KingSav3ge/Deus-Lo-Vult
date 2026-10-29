@@ -1,18 +1,24 @@
-# DLVA unified world-map redraw review
+# DLVA world-map review — V3
 
-One **4800×2040 Robinson region grid** replaces the composite V8 geography, with matching9601×4081 physical layers and HGT. Existing playable coverage remains; unplayable land continues beyond the inherited crop cuts. Terrain and normal province borders are rebuilt consistently, with the approved wide Central American and Suez waterways, restored river harbours and primary-source island alignment.
+V3 opens all physically habitable land in the existing **4080 × 2040** frame, including the eastern margins and named visible islands. The coastline, map scale and every retained V2 town/port coordinate stay fixed.
 
-![World preview](world-preview.png)
+![Current world preview](world-preview.png)
 
-- [Complete native editing copy](DLVA-world-redraw-review.zip): exact RGB TGA/PNG, all physical maps/HGT, radars, definitions, scenario and religion/guild integration.
-- [Method, audit and frozen V8 inputs](DLVA-world-redraw-method-and-audit.zip).
-- [Lossless region PNG](map_regions.native.png), [full preview](world-preview-full.png), [Europe](europe-preview.png), [Africa](africa-preview.png), [Central America](central-america-preview.png).
-- [Method/readme](METHOD-README.md), [geographic data credits](GEOGRAPHIC-DATA-CREDITS.md), [region crosswalk](CURRENT-REGION-CROSSWALK.json).
+- [Download V3 native editing copy](DLVA-world-redraw-review-v3.zip).
+- [Download V3 method, audits and minimal baseline proof](DLVA-world-redraw-method-and-audit-v3.zip).
+- [Lossless region PNG](map_regions.native.png), [full preview](world-preview-full.png), [northern Eurasia](northern-eurasia-preview.png), [Bering](bering-preview.png), [Arabia](arabia-preview.png), [all new cores](new-core-review/applied-v3-all39-native-carriers.png).
+- [Guide and engine constraints](METHOD-README.md), [credits](GEOGRAPHIC-DATA-CREDITS.md), [provider attribution](docs/world-redraw/terrain-provider-attribution.md), [current crosswalk](CURRENT-REGION-CROSSWALK.json).
 
-**Preserved:** all1803original region definitions/IDs and the complete current scenario, including547assigned towns. The review has1776active town markers and604ports, with23oldIDs retained inactive (including5unsupported clipped-Pacific identities). One context wasteland brings the definition count to1804. The branch includes12religions and19guilds/310accepted triggers from the pinned reconciliation integration.
+The source contains **1,874 definitions, 1,844 towns and 627 ports**. All 1,805 V2 towns, 612 V2 ports and 547 owner payloads are preserved. The 39 new regional centres and 15 harbours are unowned editing identities; their names do not assert founding dates, uniform religion or campaign ownership. All 1,835 V2 definitions remain ordered. The current geographic CSV has 551 rows, retaining inactive Attu.
 
-**Verification:** [18region checks](validation/region-validation.json), [43physical checks](validation/physical-validation.json) and [12portable download checks](validation/portable-download-validation.json) pass. Detached island components retain source-affinity review; no unsupported normal fragments or broken original shared-land town–port connections remain. The frozen603-file input snapshot is intact. Its old installed directory became unavailable during the work; no source restoration or installed writes were performed.
+**Physical access:** 118,108 tiles remain inaccessible under documented physical criteria. Sparse population, forest cover and absence of known archaeology do not establish uninhabitability. The former Amazon forest and edge-context exclusions retain their definitions but are inactive. Complete named archipelago bodies use explicit geographic affinity; no artificial land or glacier corridor is painted. Existing religion/guild data and the complete scenario remain intact.
 
-This is an offline-verified **editing review**, with researched and conditional placements distinguished in the audits. It does not certify every historical frontier or a playable campaign. The [editor load attempt](validation/editor-load-check.json) was incomplete because desktop input conflicts prevented loading the review; campaign loading, movement, AI and save/reload require testing with the intended M2EX build. Raw large TGAs/HGT are inside the lossless ZIP because they exceed ordinary GitHub per-file limits. Main and the canonical data tree are unchanged.
+**Checks passed:** 57 [independent region checks](validation/world-redraw-v3/independent-region-validation.json), 51 [physical checks](validation/world-redraw-v3/independent-physical-validation.json), 27 [geographic-quality checks](validation/world-redraw-v3/regional-geographic-quality.json), 21 [portable checks](validation/portable-download-validation.json), and [verification of every file in a fresh extraction](validation/archive-extracted-validation.json). The [physical-access mask](validation/world-redraw-v3/physical-barrier-mask.png) is checked directly against impassable native ground. The [603-file frozen input proof](validation/source-preservation-validation.json) remains intact.
 
-After extraction, install NumPy and Pillow and run `python verify_download.py --candidate /path/to/DLVA-world-redraw-review`. Archive receipts and SHA256 sidecars accompany both downloads.
+This is an **offline-verified editing review**. No successful V3 editor/game load, movement/AI, end-turn or save/reload test is claimed. See the guide for grid resolution, terrain/climate uncertainty, chronology and runtime limits.
+
+After extracting the native ZIP, install NumPy and Pillow and run `python verify_download.py --candidate /path/to/DLVA-world-redraw-review-v3`. Both ZIPs include SHA256 sidecars and full member-integrity receipts.
+
+The V3 method ZIP contains implementation, current/pre-V3 masks, primary geographic data, provider receipts and **selected exact V2 native input bytes**. It does not contain full earlier frozen archives, bulk DEM tile caches, raw papers or proprietary CK3/base-game map assets. Some complete-workspace reproduction scripts require documented earlier checkpoints and public downloads; the portable native checker needs neither.
+
+V2 remains a sealed local, unpublished checkpoint. The unchanged [published V1 native ZIP](DLVA-world-redraw-review.zip) and [V1 method/frozen-source ZIP](DLVA-world-redraw-method-and-audit.zip) remain available. [Published V1 snapshot](https://github.com/KingSav3ge/Deus-Lo-Vult/tree/a7e48349d313f32abeb1a1124b8bdffb91c19c2c/regional-maps/world-redraw-review).

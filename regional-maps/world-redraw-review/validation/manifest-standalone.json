@@ -1,92 +1,45 @@
 {
-  "checkpoint": "WORLD_REDRAW_SOURCE_REVIEW",
+  "checkpoint": "WORLD_REDRAW_PHYSICAL_HABITABILITY_V3_REVIEW",
   "status": "OFFLINE_VERIFIED_SOURCE_REVIEW_RUNTIME_UNTESTED",
   "counts": {
-    "region_definitions": 1804,
+    "region_definitions": 1874,
     "retained_source_region_IDs": 1803,
-    "inactive_existing_region_IDs": 23,
-    "visible_region_IDs": 1781,
-    "city_markers": 1776,
-    "port_markers": 604,
+    "retained_sealed_V2_region_IDs": 1835,
+    "inactive_existing_region_IDs": 26,
+    "newly_inactive_wasteland_IDs": 2,
+    "visible_region_IDs": 1848,
+    "city_markers": 1844,
+    "existing_city_markers": 1805,
+    "new_city_markers": 39,
+    "port_markers": 627,
+    "existing_port_markers": 612,
+    "new_port_markers": 15,
     "owned_towns": 547,
-    "townless_wasteland_definitions": 5,
+    "townless_wasteland_definitions": 6,
+    "active_townless_wasteland_IDs": 4,
     "religions": 12,
     "guilds": 19,
     "accepted_guild_triggers": 310,
-    "newgeo_rows": 482,
+    "newgeo_rows": 551,
     "native_data_files": 391
   },
-  "projection": {
-    "status": "APPROVED_SCOPE_WORKING_GRID",
-    "projection_name": "Robinson",
-    "proj_string": "+proj=robin +lon_0=-60 +R=6371008.8 +units=m +over",
-    "projection_source": "https://proj.org/en/stable/operations/projections/robin.html",
-    "region_dimensions": [
-      4800,
-      2040
-    ],
-    "physical_dimensions": [
-      9601,
-      4081
-    ],
-    "roughness_dimensions": [
-      9600,
-      4080
-    ],
-    "metres_per_projected_pixel": 5146.083829366276,
-    "projected_top_left_edge": [
-      -12350601.190479062,
-      8491941.965677958
-    ],
-    "outer_geographic_reference_bounds": [
-      -190,
-      -18,
-      70,
-      85
-    ],
-    "padding_pixels": 16,
-    "origin": "image top-left; game_y=height-1-image_y",
-    "pixel_center_convention": "x_world=x_edge+(image_x+0.5)*resolution; heightnode_i_world=x_edge+i*resolution/2",
-    "scale_policy": "One projection and projected-grid scale for the entire footprint. Robinson distortion varies with latitude; no claim of equidistance or equal area.",
-    "scope": "Keep current playable footprint; user explicitly approved unplayable land context beyond old cuts. Bounding rectangle is not playable expansion.",
-    "edge_context_approved": true,
-    "land_context_geographic_domains": {
-      "Americas": [
-        -190,
-        -90,
-        -10,
-        90
-      ],
-      "OldWorld": [
-        -40,
-        -90,
-        135,
-        90
-      ],
-      "Bering_context": [
-        -240,
-        -90,
-        -150,
-        90
-      ],
-      "Pacific_context": [
-        -240,
-        -90,
-        -90,
-        90
-      ]
-    }
+  "frame": {
+    "width": 4080,
+    "height": 2040,
+    "crop_left": 0,
+    "crop_top": 0
   },
+  "baseline_V2_archive_sha256": "6ab365f6301080e0c764bcdd72ff3ab62c38c9caa4d96009e1b21316fdda5360",
+  "baseline_V2_published": false,
+  "region_validation_sha256": "cbdeaf86842e006f4c81acaf4266495e7785d5845724f465822daec1c4116a63",
+  "physical_validation_sha256": "f753184fd2f65905928beaee76bc1ad673a87feba31c9adc59a8b668ce698faf",
   "runtime_tested": false,
-  "region_validation_sha256": "a3afe5baad0d19dfbe63bb643584ad18df8af090c3fb16ee6b37a4744ac38a0b",
-  "physical_validation_sha256": "1ef0e3880d4e8a555620d0c657a73e30979c6dda71368f8751956c165c34f9d1",
-  "baseline_evidence": "reference-only/source-v8-root-metadata/",
   "inventory_excludes": [
     "PACKAGE-CONTENTS.json",
     "manifest-standalone.json",
     "repository-manifest.json"
   ],
-  "inventory_policy": "These three mutually-referencing inventory documents are excluded to avoid circular hashes. Final ZIP receipt must separately hash every archive member.",
+  "inventory_policy": "These three inventory files exclude themselves to avoid circular hashes; an external ZIP receipt must hash every archive member.",
   "active_data": {
     "banners/holy_banner_crusade.mesh": {
       "bytes": 27131,
@@ -1497,12 +1450,12 @@
       "sha256": "35636a60fc825ac2794389c0fa90de4919cbbdaed2bc3896769088e8841f9a87"
     },
     "text/historical_campaign_regions_and_settlement_names.txt": {
-      "bytes": 149202,
-      "sha256": "124dda7e86f197aff73e45420bd94f0d4cacba39991d436b55e5cd6ada86c38c"
+      "bytes": 162820,
+      "sha256": "c3c8e0de0ac6e9f71171aa7e496c1b26987b0a634065830a67ce84b0e2eeea37"
     },
     "text/imperial_campaign_regions_and_settlement_names.txt": {
-      "bytes": 151330,
-      "sha256": "203fa5641775cefb8270baebd4934cad5d3b80f32dda783c6d2dbfef73c559f3"
+      "bytes": 164948,
+      "sha256": "4789395e718e9227184b2f91c7048aad5b5c01aaf8929fdda0688bdfe0d22006"
     },
     "text/Kopie von historic_events.txt": {
       "bytes": 1015322,
@@ -1521,8 +1474,8 @@
       "sha256": "8448a077609696c80354882476df4665de43098d6fa4fe8d82ecf4c196dbd83d"
     },
     "text/nogarrison_dlv_campaign_regions_and_settlement_names.txt": {
-      "bytes": 149196,
-      "sha256": "063555ccba2d972d9ae84e4c50a449343f33ee31fc791f9869fc1f7b194a28fe"
+      "bytes": 162814,
+      "sha256": "04d67c04112c1b1e7359782f115a5ca95e0e2df58ce5ca677639775aad31e93d"
     },
     "text/rebel_faction_descr.txt": {
       "bytes": 2738,
@@ -1549,8 +1502,8 @@
       "sha256": "80c2e2201b221ce4a36a22f5830919daf6a8872ad65d9e258ed622a8ceea75e1"
     },
     "text/vanillastyle_dlv_campaign_regions_and_settlement_names.txt": {
-      "bytes": 149196,
-      "sha256": "063555ccba2d972d9ae84e4c50a449343f33ee31fc791f9869fc1f7b194a28fe"
+      "bytes": 162814,
+      "sha256": "04d67c04112c1b1e7359782f115a5ca95e0e2df58ce5ca677639775aad31e93d"
     },
     "ui/pips/pip_judaism.tga": {
       "bytes": 812,
@@ -1585,72 +1538,72 @@
       "sha256": "4aca74508bfabfa90e396323b1a1496b150885a00220dfadeccf12e03e43da64"
     },
     "world/maps/base/descr_regions.txt": {
-      "bytes": 467973,
-      "sha256": "0367e1471a29583a099b06ef5611b896f491f52c48dfa4de40eb755f250871cc"
+      "bytes": 490636,
+      "sha256": "60351a8a3ff33fde3832f008bbc6a8e53f57b6afea92f3af9dd19138ad7de0e4"
     },
     "world/maps/base/descr_terrain.txt": {
       "bytes": 245,
-      "sha256": "b8d434ff3eb9c8f6ca7cba961b771b39310154bf310e58d6201646506618d7ad"
+      "sha256": "7c22c383b64af933a306d6a50d262fbdc4686e0b3bdfea774e0a08b5977df65e"
     },
     "world/maps/base/height-pair-report.json": {
-      "bytes": 1172,
-      "sha256": "d2daf6b2ebe63747a89397792063398f94490313c71853f8bee487d199030242"
+      "bytes": 1170,
+      "sha256": "27b7fbab07219c3ac924e75238870a4cb100461cad14480756f6a9c5502a339f"
     },
     "world/maps/base/map_climates.tga": {
-      "bytes": 117545087,
-      "sha256": "e9cca14d11057b91bd4faea32e67fe77cc7f99f2e921539e806539fb91e4afd5"
+      "bytes": 99915167,
+      "sha256": "e32c24522f74affed57ae34b227de9b9bf806cd8592e2553da12c9efb2e96a2a"
     },
     "world/maps/base/map_features.tga": {
-      "bytes": 29376044,
-      "sha256": "11b55d8799d70eb4b96c1be684a3d8d8f9a27f3810d0bafca8361fe2be0c90f5"
+      "bytes": 24969644,
+      "sha256": "b05f6e0a53f5feac381ce5ac11eca90c17c6cab95c5db2ce5cb874d7cb5b303c"
     },
     "world/maps/base/map_fog.tga": {
-      "bytes": 156726768,
-      "sha256": "fff44cf94128f93e9b9ed764c61f21bb5ca4b721241e6dbfcc22e7988ebe6547"
+      "bytes": 133220208,
+      "sha256": "11ac0d9fa25f10faf4aee2f2bc82a9544f55b9c1e202df6c32e5d059e36bc365"
     },
     "world/maps/base/map_ground_types.tga": {
-      "bytes": 117545087,
-      "sha256": "fbb62f0c602023e507561464c5ee4b90109cc71e07c505cf5750b1d80eed4ef1"
+      "bytes": 99915167,
+      "sha256": "db758c9fd23ce0bcb3920b7dbe3cd13bf9d219f70c89db9574d271d2631a7433"
     },
     "world/maps/base/map_heights.hgt": {
-      "bytes": 156726732,
-      "sha256": "dbcc6b69c307b2c05a18b2d9503dbfb2a2ab660e6d962c4588f8b684a049e9aa"
+      "bytes": 133220172,
+      "sha256": "b2db66a8062c38bfe1c5b47fac7d8c20b1b6ca5e41e243d85467189ca948b732"
     },
     "world/maps/base/map_heights.tga": {
-      "bytes": 117545087,
-      "sha256": "22a2c891f1b7b13167bb84d5eb880bff8a02b806d02519ced59386140826b712"
+      "bytes": 99915167,
+      "sha256": "9486277b38fcbd6165354ff7cc798658c4deea0d6c331c26d9948516dbac4c52"
     },
     "world/maps/base/map_regions.tga": {
-      "bytes": 29376044,
-      "sha256": "711b2f9c814f02951fa2970f19ff5ca5240f616f2e10a37f3b76908051cee6e8"
+      "bytes": 24969644,
+      "sha256": "efdc5585f9eabc31e55efaacc4e341f168e855fca806b67e97f7569d97763b88"
     },
     "world/maps/base/map_roughness.tga": {
-      "bytes": 117504044,
-      "sha256": "f6b5aea9f4d0b5d676b634e819b2b2b31897dcb906640d76f16ccb38d3d87260"
+      "bytes": 99878444,
+      "sha256": "8c57661a1cd6266531209a52d718663809167b09f8b52340f05a00f6e4c789d1"
     },
     "world/maps/base/map_trade_routes.tga": {
-      "bytes": 29376044,
-      "sha256": "80dbf741d821392e53e974aed7d76656bc166689372e7a095f6908b7cb2833ff"
+      "bytes": 24969644,
+      "sha256": "7a4073494c4ac4250c3a5440b0df1236e8c40b0f6fc8bbffea5ad1f158affa59"
     },
     "world/maps/base/water_surface.tga": {
       "bytes": 196652,
-      "sha256": "ee41e18b0c71e411c6d99534161659c305ea05f08f97a733dc3c4d70ce4130e6"
+      "sha256": "80859372ca34176683f125366e96427b22221089edd122ec1c424ebe77e49888"
     },
     "world/maps/campaign/Ascendance_Editing/descr_regions_and_settlement_name_lookup.txt": {
-      "bytes": 73977,
-      "sha256": "81ea832cdbc0aead7ff3da291ddb2659e574dcc0e3e64289b7bb38a5aca81336"
+      "bytes": 77882,
+      "sha256": "5e563a6d11a854e613c17844bdf150fe9a4e0a487dc2b46df5a14f6aaef8f4be"
     },
     "world/maps/campaign/Ascendance_Editing/descr_strat.txt": {
       "bytes": 81722,
       "sha256": "1f2ffbe942bae3ddfd6f33d92ff0d1a4eff730bac18a61cc318123bbe8fd4bd3"
     },
     "world/maps/campaign/Ascendance_Editing/radar_map1.tga": {
-      "bytes": 272044,
-      "sha256": "d8b0ddb462911e1c9624ecdf18f7e3aacc10fe82d1eeb96b0017fc78c879e0d1"
+      "bytes": 500044,
+      "sha256": "9e84e0f487d417378c7e246456ec490a967ae96aeccc7edd55fa2d85e42e4c97"
     },
     "world/maps/campaign/Ascendance_Editing/radar_map2.tga": {
-      "bytes": 816044,
-      "sha256": "91e1ec4a5ac6db2d53171758ce3526f6d12b92eae154f1e8fff7c249215a4e82"
+      "bytes": 1500044,
+      "sha256": "bf5141340ea4242f10c4e057e9cff08a6f27830a0cb4fe565c4c260c33ec8da7"
     }
   }
 }

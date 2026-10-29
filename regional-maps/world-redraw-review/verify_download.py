@@ -11,18 +11,18 @@ def sha(path):
         for b in iter(lambda:f.read(4*1024*1024),b''):h.update(b)
     return h.hexdigest()
 def run(folder):
-    manifest=json.loads((folder/'PACKAGE-CONTENTS.json').read_text(encoding='utf-8'));checks={};bad=[]
+    manifest=json.loads((folder/'PACKAGE-CONTENTS.json').read_text(encoding='utf-8'));counts=manifest['counts'];contract=json.loads((folder/'REGION-COUNT-CONTRACT.json').read_text(encoding='utf-8'));frame=contract['frame'];checks={};bad=[]
     for name,meta in manifest['files'].items():
         p=folder/name
         if not(p.is_file() and p.stat().st_size==meta['bytes'] and sha(p)==meta['sha256']):bad.append(name)
     checks['all_manifest_payload_hashes_match']=not bad
     base=folder/'data/world/maps/base';a=np.asarray(Image.open(base/'map_regions.tga').convert('RGB'));h,w=a.shape[:2]
-    checks['region_dimensions']=(w,h)==(4800,2040)
+    checks['region_dimensions']=(w,h)==(frame['width'],frame['height'])
     checks['lossless_PNG_matches_engine_TGA']=np.array_equal(a,np.asarray(Image.open(folder/'map_regions.native.png').convert('RGB')))
     current=json.loads((folder/'CURRENT-REGION-CROSSWALK.json').read_text(encoding='utf-8'))
-    palette={tuple(r['rgb']):r['region'] for r in current};checks['unique_registered_RGBs']=len(palette)==1804
+    palette={tuple(r['rgb']):r['region'] for r in current};checks['unique_registered_RGBs']=len(palette)==counts['region_definitions']
     black=np.all(a==0,axis=2);white=np.all(a==255,axis=2);water=np.all(a==SEA,axis=2);land=~water
-    checks['town_port_counts']=int(black.sum())==1776 and int(white.sum())==604
+    checks['town_port_counts']=int(black.sum())==counts['city_markers'] and int(white.sum())==counts['port_markers']
     code=(a[...,0].astype('uint32')<<16)|(a[...,1].astype('uint32')<<8)|a[...,2]
     legal={(r<<16)|(g<<8)|b for r,g,b in palette}|{0,16777215,(SEA[0]<<16)|(SEA[1]<<8)|SEA[2]}
     checks['exact_registered_region_RGBs_only']=set(map(int,np.unique(code)))<=legal
@@ -41,7 +41,34 @@ def run(folder):
                 own=votes.get(row['region'],0)
                 if not own or any(v>=own for k,v in votes.items() if k!=row['region']) or not cardinal or any(k!=row['region'] for k in cardinal):failures.append([row['region'],kind,'affiliation'])
     checks['all_marker_positions_and_local_ID_votes']=not failures
-    checks['owned_settlement_count']=sum(bool(r['owner']) and bool(r['city_game_xy']) for r in current)==547
+    checks['owned_settlement_count']=sum(bool(r['owner']) and bool(r['city_game_xy']) for r in current)==counts['owned_towns']
+    pin_failures=[];byname={r['region']:r for r in current};retired=set(contract['retired_region_IDs'])
+    for pin in contract['baseline_marker_pins']:
+        row=byname[pin['region']]
+        if pin['region'] in retired:
+            if row['active'] or row['city_game_xy'] or row['ports_game_xy'] or row['owner']:pin_failures.append([pin['region'],'retired_metadata'])
+            continue
+        x=pin['game_xy'][0]-frame['crop_left'];y=contract['baseline_dimensions'][1]-1-pin['game_xy'][1]-frame['crop_top'];value=0 if pin['kind']=='city' else 255
+        good=0<=x<w and 0<=y<h and bool(np.all(a[y,x]==value)) and row['settlement']==pin['settlement'] and row['owner']==pin['owner']
+        good=good and (row['city_game_xy']==[x,h-1-y] if pin['kind']=='city' else [x,h-1-y] in row['ports_game_xy'])
+        if not good:pin_failures.append([pin['region'],pin['kind']])
+    checks['sealed_V2_marker_positions_and_metadata_exact']=not pin_failures
+    checks['existing547owner_scenario_payload_exact']=sha(folder/'data/world/maps/campaign/Ascendance_Editing/descr_strat.txt')==contract['scenario_sha256']
+    checks['all1835_V2_definition_IDs_ordered_prefix']=[r['region']for r in current[:len(contract['baseline_region_order'])]]==contract['baseline_region_order']
+    mandatory=set(contract.get('mandatory_inactive_wasteland_regions',[]))
+    checks['former_population_forest_exclusion_inactive']=all(not r['active'] and r['candidate_tiles']==0 and r['wasteland'] and not r['city_game_xy'] and not r['ports_game_xy'] and not np.any(np.all(a==r['rgb'],axis=2))for r in current if r['region']in mandatory) and mandatory<=set(r['region']for r in current)
+    active_codes={(r['rgb'][0]<<16)|(r['rgb'][1]<<8)|r['rgb'][2]for r in current if r['active']}
+    checks['active_inactive_RGBs_match_crosswalk']=set(map(int,np.unique(code)))-{0,16777215,(SEA[0]<<16)|(SEA[1]<<8)|SEA[2]}==active_codes
+
+    access=json.loads((folder/'PHYSICAL-ACCESS-CONTRACT.json').read_text(encoding='utf-8'))
+    barrier_file=folder/access['mask_path'];barrier=np.asarray(Image.open(barrier_file).convert('L'))==255
+    checks['physical_access_mask_hash_frame_and_count']=sha(barrier_file)==access['mask_sha256'] and barrier.shape==(h,w) and int(barrier.sum())==access['barrier_tiles']
+    native_ground=np.asarray(Image.open(base/'map_ground_types.tga').convert('RGB'))[1::2,1::2];blocked=np.all(native_ground==(64,64,64),axis=2)&land
+    checks['native_impassable_land_exact_audited_physical_mask']=np.array_equal(blocked,barrier)
+    wasteland_codes={(r['rgb'][0]<<16)|(r['rgb'][1]<<8)|r['rgb'][2]for r in current if r['wasteland'] and r['active']}
+    checks['all_townless_exclusions_inside_physical_mask']=not np.any(np.isin(code,list(wasteland_codes))&~barrier)
+    checks['physical_mask_land_only_and_avoids_all_markers']=not np.any(barrier&(water|black|white))
+    del native_ground
     ht=np.asarray(Image.open(base/'map_heights.tga').convert('RGB'));nh,nw=ht.shape[:2]
     with (base/'map_heights.hgt').open('rb') as f:header=struct.unpack('<II',f.read(8))
     checks['height_dimensions_and_HGT_length']=(nw,nh)==(2*w+1,2*h+1) and header==(nw,nh) and (base/'map_heights.hgt').stat().st_size==8+4*nw*nh
