@@ -1,0 +1,2167 @@
+;;	
+;	this file contains the model linkages for both strategy map and battlefield; it gets 
+;	parsed on application startup but is not otherwise referred to. the data format is thus:
+;
+;	;						indicates a comment ;-)
+;							
+;	type					indicates a new model type
+;
+;								must be followed by id name string
+;
+;	skeleton				indicates which skeleton should be used for these models
+;
+;								must be followed by id name string (cf descr_skeleton.txt)
+;
+;	indiv_range				indicates at what point we start rendering men individually even if 
+;								we can 'group render'
+;
+;								must be followed by an integer (whole number) range in metres
+;
+;								group render means the whole unit will be rendered using one 
+;								model, individual render means the soldiers will be	tested 
+;								individually for which model lod to use (slower) 
+;
+;	(models)				there must be at least one; the model_ keywords indicate a new model in
+;								the lod series; each must be followed by a filename and either the
+;								lod range in metres or the word 'max' for maximum range... all lods
+;								must be in order, from shortest distance (highest detail) to furthest
+;								distance. The model_ keywords are:
+;
+;			model_flexi_m		essentially a flexi model but has a small number of weighted 
+;								vertices, such as Will's high-detail carthaginian infantryman 
+;								with the weighted shoulder verts 
+;			
+;			model_flexi_c		a flexi model which contains per-vertex colours, for example 
+;								for colouring the different Roman faction assassins
+;
+;			model_flexi			plain vanilla flexi model, which is a single-skinned mesh with 
+;								normals and texture coordinates
+;
+;			shadow_model_flexi	as model_flexi but used to create the shadow volume	
+;
+;	model_mesh				(optional) range only for using animated mesh frames for the model
+;
+;	model_sprite			(optional) sprite model for this model type 
+;
+;								if the first item is a distance (integer number in m), a new 
+;								sprite animation set will be generated for this model; if it is 
+;								anything else, it must be a type name from this file which has a 
+;								valid sprite entry *and* was processed before this type entry
+;
+;	model_tri				(optional) indicates that this model can be represented by a single 
+;								triangle
+;
+;								must be followed by a range (integer number in metres), and three 
+;								floating point numbers in the range 0.0f - 1.0f which indicate 
+;								colours red,green,blue to use for the triangle
+;
+
+
+;strat map only characters
+ignore_registry
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;SPIES, ASSASSINS AND DIPLOMATS
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;
+;; MTW2 MODELS BELOW ;;
+;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;
+
+;;;;;;;;;;;;;;
+; AMBASSADOR :
+;;;;;;;;;;;;;;
+
+type				northern_ambassador
+skeleton			strat_diplomat
+scale				0.7
+indiv_range			40
+texture				denmark, models_strat/textures/ambasador_denmark.tga
+texture				scotland, models_strat/textures/ambasador_scotland.tga
+texture				france, models_strat/textures/ambasador_france.tga
+texture				hre, models_strat/textures/ambasador_hre.tga
+texture				teutons, DLV_ext/models_strat/textures/ambasador_teutons.tga
+texture				england, models_strat/textures/ambasador_england.tga
+texture				poland, models_strat/textures/ambasador_poland.tga
+texture				hungary, models_strat/textures/ambasador_hungary.tga
+texture				russia, models_strat/textures/ambasador_russia.tga
+texture				kiev, DLV_ext/models_strat/textures/ambasador_kiev.tga
+texture				flanders, DLV_ext/models_strat/textures/ambasador_flanders.tga
+texture				ireland, DLV_ext/models_strat/textures/ambasador_ireland.tga
+texture				lit, DLV_ext/models_strat/textures/ambasador_lit.tga
+texture				elo, DLV_ext/models_strat/textures/ambasador_elo.tga
+texture				norway, DLV_ext/models_strat/textures/ambasador_norway.tga
+texture				timurids, DLV_ext/models_strat/textures/ambasador_georgia.tga
+; russia
+model_flexi_m			models_strat/northern_ambassador.CAS, max
+shadow_model_flexi		models_strat/shadow_scroll.CAS, max
+
+type				southern_ambassador
+skeleton			strat_diplomat
+scale				0.7
+indiv_range			40
+texture				milan, models_strat/textures/southern_ambasador_milan.tga
+texture				papal_states, models_strat/textures/southern_ambasador_papacy.tga
+texture				portugal, models_strat/textures/southern_ambasador_portugal.tga
+texture				spain, models_strat/textures/southern_ambasador_castile.tga
+texture				venice, models_strat/textures/southern_ambasador_venice.tga
+texture				sicily, models_strat/textures/southern_ambasador_sicily.tga
+texture				byzantium, DLV_ext/models_strat/textures/southern_ambasador_byzantium.tga
+texture				armenia, DLV_ext/models_strat/textures/southern_ambasador_armenia.tga
+model_flexi_m			models_strat/southern_ambassador.CAS, max
+shadow_model_flexi		models_strat/shadow_scroll.CAS, max
+
+type				islamic_ambassador
+skeleton			strat_diplomat
+scale				0.7
+indiv_range			40
+texture				egypt, models_strat/textures/islamic_ambassador_egypt.tga
+texture				moors, models_strat/textures/islamic_ambassador_moors.tga
+texture				turks, models_strat/textures/islamic_ambassador_turks.tga
+texture				mongols, models_strat/textures/islamic_ambassador_mongals.tga
+texture				hedjaz, DLV_ext/models_strat/textures/islamic_ambassador_hedjaz.tga
+model_flexi_m			models_strat/islamic_ambassador.cas, max
+shadow_model_flexi		models_strat/shadow_hand.CAS, max
+
+type				meso_diplomat
+skeleton			strat_diplomat
+scale				0.7
+indiv_range			40
+texture				aztecs, models_strat/textures/meso_diplomat_aztecs.tga
+model_flexi_m			models_strat/islamic_ambassador.cas, max
+shadow_model_flexi		models_strat/shadow_hand.CAS, max
+
+;;;;;;;
+; SPY ;
+;;;;;;;
+
+type				northern_spy
+skeleton			strat_spy
+scale				0.7
+indiv_range			40
+texture				denmark, models_strat/textures/Spy_denmark.tga
+texture				scotland, models_strat/textures/Spy_scotland.tga
+texture				france, models_strat/textures/Spy_france.tga
+texture				hre, models_strat/textures/Spy_hre.tga
+texture				teutons, DLV_ext/models_strat/textures/Spy_teutons.tga
+texture				england, models_strat/textures/Spy_england.tga
+texture				poland, models_strat/textures/Spy_poland.tga
+texture				hungary, models_strat/textures/Spy_hungary.tga
+texture				russia, models_strat/textures/Spy_russia.tga
+texture				kiev, DLV_ext/models_strat/textures/Spy_kiev.tga
+texture				flanders, DLV_ext/models_strat/textures/Spy_flanders.tga
+texture				ireland, DLV_ext/models_strat/textures/Spy_ireland.tga
+texture				lit, DLV_ext/models_strat/textures/Spy_lit.tga
+texture				elo, DLV_ext/models_strat/textures/Spy_elo.tga
+texture				norway, DLV_ext/models_strat/textures/Spy_norway.tga
+texture				timurids, DLV_ext/models_strat/textures/Spy_georgia.tga
+model_flexi_m			models_strat/northern_spy.cas, max
+shadow_model_flexi		models_strat/shadow_hand.CAS, max
+
+type				southern_spy
+skeleton			strat_spy
+scale				0.7
+indiv_range			40
+texture				milan, models_strat/textures/southern_spy_milan.tga
+texture				papal_states, models_strat/textures/southern_spy_papacy.tga
+texture				spain, models_strat/textures/southern_spy_castile.tga
+texture				portugal, models_strat/textures/southern_spy_portugal.tga
+texture				venice, models_strat/textures/southern_spy_venice.tga
+texture				sicily, models_strat/textures/southern_spy_sicily.tga
+texture				byzantium, DLV_ext/models_strat/textures/southern_spy_byzantium.tga
+texture				armenia, DLV_ext/models_strat/textures/southern_spy_armenia.tga
+model_flexi_m			models_strat/southern_spy.cas, max
+shadow_model_flexi		models_strat/shadow_hand.CAS, max
+
+type				islamic_spy
+skeleton			strat_spy
+scale				0.7
+indiv_range			40
+texture				egypt, models_strat/textures/islamic_spy_egypt.tga
+texture				moors, models_strat/textures/islamic_spy_moors.tga
+texture				turks, models_strat/textures/islamic_spy_turks.tga
+texture				mongols, models_strat/textures/islamic_spy_mongals.tga
+texture				hedjaz, DLV_ext/models_strat/textures/islamic_spy_hedjaz.tga
+model_flexi_m			models_strat/islamic_spy.cas, max
+shadow_model_flexi		models_strat/shadow_hand.CAS, max
+
+type				meso_spy
+skeleton			strat_spy
+scale				0.7
+indiv_range			40
+texture				aztecs, models_strat/textures/meso_spy_aztecs.tga
+model_flexi_m			models_strat/islamic_spy.cas, max
+shadow_model_flexi		models_strat/shadow_hand.CAS, max
+
+;;;;;;;;;;;;
+; Assassin ;
+;;;;;;;;;;;;
+
+type				northern_assassin
+skeleton			strat_assassin
+scale				0.7
+indiv_range			40
+texture				denmark, models_strat/textures/mtw_northen_european_assassin_denmark.tga
+texture				scotland, models_strat/textures/mtw_northen_european_assassin_scotland.tga
+texture				france, models_strat/textures/mtw_northen_european_assassin_france.tga
+texture				hre, models_strat/textures/mtw_northen_european_assassin_hre.tga
+texture				teutons, DLV_ext/models_strat/textures/mtw_northen_european_assassin_teutons.tga
+texture				england, models_strat/textures/mtw_northen_european_assassin_england.tga
+texture				poland, models_strat/textures/mtw_northen_european_assassin_poland.tga
+texture				hungary, models_strat/textures/mtw_northen_european_assassin_hungary.tga
+texture				russia, models_strat/textures/mtw_northen_european_assassin_russia.tga
+texture				kiev, DLV_ext/models_strat/textures/mtw_northen_european_assassin_kiev.tga
+texture				flanders, DLV_ext/models_strat/textures/mtw_northen_european_assassin_flanders.tga
+texture				ireland, DLV_ext/models_strat/textures/mtw_northen_european_assassin_ireland.tga
+texture				lit, DLV_ext/models_strat/textures/mtw_northen_european_assassin_lit.tga
+texture				elo, DLV_ext/models_strat/textures/mtw_northen_european_assassin_elo.tga
+texture				norway, DLV_ext/models_strat/textures/mtw_northen_european_assassin_norway.tga
+texture				timurids, DLV_ext/models_strat/textures/mtw_northen_european_assassin_georgia.tga
+model_flexi			models_strat/northern_assassin.cas, max
+shadow_model_flexi		models_strat/shadow_hand.CAS, max
+
+type				southern_assassin
+skeleton			strat_assassin
+scale				0.7
+indiv_range			40
+texture				milan, models_strat/textures/assassin_southern_milan.tga
+texture				papal_states, models_strat/textures/assassin_southern_papacy.tga
+texture				spain, models_strat/textures/assassin_southern_castile.tga
+texture				portugal, models_strat/textures/assassin_southern_portugal.tga
+texture				venice, models_strat/textures/assassin_southern_venice.tga
+texture				sicily, models_strat/textures/assassin_southern_sicily.tga
+texture				byzantium, DLV_ext/models_strat/textures/assassin_southern_byzantium.tga
+texture				armenia, DLV_ext/models_strat/textures/assassin_southern_armenia.tga
+model_flexi			models_strat/southern_assasin.cas, max
+shadow_model_flexi		models_strat/shadow_hand.CAS, max
+
+type				islamic_assassin
+skeleton			strat_assassin
+scale				0.7
+indiv_range			40
+texture				turks, models_strat/textures/assassin_southern_milan.tga
+texture				moors, models_strat/textures/assassin_southern_papacy.tga
+texture				mongols, models_strat/textures/assassin_southern_castile.tga
+texture				egypt, models_strat/textures/assassin_southern_portugal.tga
+texture				hedjaz, DLV_ext/models_strat/textures/muslim_assassin_hedjaz.tga
+model_flexi			models_strat/southern_assasin.cas, max
+shadow_model_flexi		models_strat/shadow_hand.CAS, max
+;texture				turks, models_strat/textures/muslim_assassin_turk.tga
+;texture				moors, models_strat/textures/muslim_assassin_moors.tga
+;texture				mongols, models_strat/textures/muslim_assassin_mongal.tga
+;texture				egypt, models_strat/textures/muslim_assassin_egypt.tga
+;texture				hedjaz, models_strat/textures/muslim_assassin_hedjaz.tga
+;model_flexi			models_strat/muslim_assassin.cas, max
+;shadow_model_flexi		models_strat/shadow_hand.CAS, max
+
+type				meso_assassin
+skeleton			strat_assassin
+scale				0.7
+indiv_range			40
+texture				aztecs, models_strat/textures/meso_assassin_aztecs.tga
+model_flexi			models_strat/muslim_assassin.cas, max
+shadow_model_flexi		models_strat/shadow_hand.CAS, max
+
+;;;;;;;;;;;;
+; PRINCESS ;
+;;;;;;;;;;;;
+
+type				northern_princess
+skeleton			princess
+scale				0.7
+indiv_range			40
+texture				denmark, models_strat/textures/princess_denmark.tga
+texture				scotland, models_strat/textures/princess_scottland.tga
+texture				france, models_strat/textures/princess_france.tga
+texture				hre, models_strat/textures/princess_hre.tga
+texture				teutons, DLV_ext/models_strat/textures/princess_teutons.tga
+texture				england, models_strat/textures/princess_england.tga
+texture				poland, models_strat/textures/princess_poland.tga
+texture				hungary, models_strat/textures/princess_hungary.tga
+texture				russia, models_strat/textures/princess_russia.tga
+texture				kiev, DLV_ext/models_strat/textures/princess_kiev.tga
+texture				flanders, DLV_ext/models_strat/textures/princess_flanders.tga
+texture				ireland, DLV_ext/models_strat/textures/princess_ireland.tga
+texture				turks, DLV_ext/models_strat/textures/princess_turks.tga
+texture				egypt, DLV_ext/models_strat/textures/princess_egypt.tga
+texture				moors, DLV_ext/models_strat/textures/princess_moors.tga
+texture				hedjaz, DLV_ext/models_strat/textures/princess_hedjaz.tga
+texture				lit, DLV_ext/models_strat/textures/princess_lit.tga
+texture				elo, DLV_ext/models_strat/textures/princess_elo.tga
+texture				norway, DLV_ext/models_strat/textures/princess_norway.tga
+texture				timurids, DLV_ext/models_strat/textures/princess_georgia.tga
+model_flexi_m			models_strat/northern_princess.cas, max
+shadow_model_flexi		models_strat/shadow_model_princess_northern.cas, max
+
+type				southern_princess
+skeleton			princess
+scale				0.7
+indiv_range			40
+texture				milan, models_strat/textures/SouthernPrincess_milan.tga
+texture				papal_states, models_strat/textures/SouthernPrincess_papacy.tga
+texture				spain, models_strat/textures/SouthernPrincess_castile.tga
+texture				venice, models_strat/textures/SouthernPrincess_venice.tga
+texture				sicily, models_strat/textures/SouthernPrincess_sicily.tga
+texture				portugal, models_strat/textures/SouthernPrincess_portugal.tga
+texture				byzantium, DLV_ext/models_strat/textures/SouthernPrincess_byzantium.tga
+texture				armenia, DLV_ext/models_strat/textures/SouthernPrincess_armenia.tga
+model_flexi_m			models_strat/southern_princess.cas, max
+shadow_model_flexi		models_strat/shadow_model_princess_southern.cas, max
+
+
+;;;;;;;;;;;;
+; MERCHANT ;
+;;;;;;;;;;;;
+
+type				northern_merchant
+skeleton			strat_merchant
+scale				0.7
+indiv_range			40
+texture				denmark, models_strat/textures/northen_european_merchant_denmark.tga
+texture				scotland, models_strat/textures/northen_european_merchant_scotland.tga
+texture				france, models_strat/textures/northen_european_merchant_france.tga
+texture				hre, models_strat/textures/northen_european_merchant_hre.tga
+texture				teutons, DLV_ext/models_strat/textures/northen_european_merchant_teutons.tga
+texture				england, models_strat/textures/northen_european_merchant_england.tga
+texture				poland, models_strat/textures/northen_european_merchant_poland.tga
+texture				hungary, models_strat/textures/northen_european_merchant_hungary.tga
+texture				russia, models_strat/textures/northen_european_merchant_russia.tga
+texture				kiev, DLV_ext/models_strat/textures/northen_european_merchant_kiev.tga
+texture				flanders, DLV_ext/models_strat/textures/northen_european_merchant_flanders.tga
+texture				ireland, DLV_ext/models_strat/textures/northen_european_merchant_ireland.tga
+texture				lit, DLV_ext/models_strat/textures/northen_european_merchant_lit.tga
+texture				elo, DLV_ext/models_strat/textures/northen_european_merchant_elo.tga
+texture				norway, DLV_ext/models_strat/textures/northen_european_merchant_norway.tga
+texture				timurids, DLV_ext/models_strat/textures/northen_european_merchant_georgia.tga
+model_flexi_m			models_strat/northen_merchant.cas, max
+shadow_model_flexi		models_strat/shadow_hand.CAS, max
+
+type				southern_merchant
+skeleton			strat_merchant
+scale				0.7
+indiv_range			40
+texture				spain, models_strat/textures/southern_european_merchant_castile.tga
+texture				venice, models_strat/textures/southern_european_merchant_venice.tga
+texture				milan, models_strat/textures/southern_european_merchant_milan.tga
+texture				papal_states, models_strat/textures/southern_european_merchant_papacy.tga
+texture				sicily, models_strat/textures/southern_european_merchant_sicily.tga
+texture				portugal, models_strat/textures/southern_european_merchant_portugal.tga
+texture				byzantium, DLV_ext/models_strat/textures/southern_european_merchant_byzantium.tga
+texture				armenia, DLV_ext/models_strat/textures/southern_european_merchant_armenia.tga
+model_flexi_m			models_strat/southern_merchant.cas, max
+shadow_model_flexi		models_strat/shadow_hand.CAS, max
+
+type				islamic_merchant
+skeleton			strat_merchant
+scale				0.7
+indiv_range			40
+texture				turks, models_strat/textures/merchant_turk.tga
+texture				egypt, models_strat/textures/merchant_egypt.tga
+texture				moors, models_strat/textures/merchant_moor.tga
+texture				mongols, models_strat/textures/merchant_mongal.tga
+texture				hedjaz, DLV_ext/models_strat/textures/merchant_hedjaz.tga
+model_flexi_m			models_strat/islamic_merchant.cas, max
+shadow_model_flexi		models_strat/shadow_hand.CAS, max
+
+type				meso_merchant
+skeleton			strat_merchant
+scale				0.7
+indiv_range			40
+texture				aztecs, models_strat/textures/guide_aztecs.tga
+model_flexi			models_strat/islamic_merchant.cas, max
+shadow_model_flexi		models_strat/shadow_hand.CAS, max
+
+
+;;;;;;;;;;;;;;;;;
+; PAGAN PRIESTS ;
+;;;;;;;;;;;;;;;;;
+
+type				pagan_priest
+skeleton			strat_priest
+scale				0.7
+indiv_range			40
+texture				lit, DLV_ext/models_strat/textures/pagan_priest_lithuania.tga
+model_flexi_m			DLV_ext/models_strat/pagan_priest.cas, max
+shadow_model_flexi		models_strat/shadow_staff.CAS, max
+
+type				pagan_high_priest
+skeleton			strat_priest
+scale				0.7
+indiv_range			40
+texture				lit, DLV_ext/models_strat/textures/pagan_priest_upg_lithuania.tga
+model_flexi_m			DLV_ext/models_strat/pagan_priest_upg.cas, max
+shadow_model_flexi		models_strat/shadow_staff.CAS, max
+
+
+;;;;;;;;;;;
+; PRIESTS ;
+;;;;;;;;;;;
+
+type				catholic_priest
+skeleton			strat_priest
+scale				0.7
+indiv_range			40
+texture				denmark, models_strat/textures/catholic_priest_denmark.tga
+texture				scotland, models_strat/textures/catholic_priest_scotland.tga
+texture				france, models_strat/textures/catholic_priest_france.tga
+texture				hre, models_strat/textures/catholic_priest_hre.tga
+texture				teutons, DLV_ext/models_strat/textures/catholic_priest_teutons.tga
+texture				england, models_strat/textures/catholic_priest_england.tga
+texture				spain, models_strat/textures/catholic_priest_castile.tga
+texture				venice, models_strat/textures/catholic_priest_venice.tga
+texture				milan, models_strat/textures/catholic_priest_milan.tga
+texture				papal_states, models_strat/textures/catholic_priest_papacy.tga
+texture				sicily, models_strat/textures/catholic_priest_sicily.tga
+texture				poland, models_strat/textures/catholic_priest_poland.tga
+texture				hungary, models_strat/textures/catholic_priest_hungary.tga
+texture				portugal, models_strat/textures/mtw_catholic_priest_portugal.tga
+texture				flanders, DLV_ext/models_strat/textures/catholic_priest_flanders.tga
+texture				ireland, DLV_ext/models_strat/textures/catholic_priest_ireland.tga
+texture				elo, DLV_ext/models_strat/textures/catholic_priest_elo.tga
+texture				norway, DLV_ext/models_strat/textures/catholic_priest_norway.tga
+model_flexi_m			models_strat/catholic_priest.cas, max
+shadow_model_flexi		models_strat/shadow_staff.CAS, max
+
+type				catholic_bishop
+skeleton			strat_priest
+scale				0.7
+indiv_range			40
+texture				denmark, models_strat/textures/mtw_catholic_bishop_denmark.tga
+texture				scotland, models_strat/textures/mtw_catholic_bishop_scotland.tga
+texture				france, models_strat/textures/mtw_catholic_bishop_france.tga
+texture				hre, models_strat/textures/mtw_catholic_bishop_hre.tga
+texture				teutons, DLV_ext/models_strat/textures/mtw_catholic_bishop_teutons.tga
+texture				england, models_strat/textures/mtw_catholic_bishop_england.tga
+texture				spain, models_strat/textures/mtw_catholic_bishop_castile.tga
+texture				venice, models_strat/textures/mtw_catholic_bishop_venice.tga
+texture				milan, models_strat/textures/mtw_catholic_bishop_milan.tga
+texture				papal_states, models_strat/textures/mtw_catholic_bishop_papacy.tga
+texture				sicily, models_strat/textures/mtw_catholic_bishop_sicily.tga
+texture				poland, models_strat/textures/mtw_catholic_bishop_poland.tga
+texture				hungary, models_strat/textures/mtw_catholic_bishop_hungary.tga
+texture				portugal, models_strat/textures/mtw_catholic_bishop_portugal.tga
+texture				flanders, DLV_ext/models_strat/textures/mtw_catholic_bishop_flanders.tga
+texture				ireland, DLV_ext/models_strat/textures/mtw_catholic_bishop_ireland.tga
+texture				elo, DLV_ext/models_strat/textures/mtw_catholic_bishop_elo.tga
+texture				norway, DLV_ext/models_strat/textures/mtw_catholic_bishop_norway.tga
+model_flexi_m			models_strat/catholic_bishop.cas, max
+shadow_model_flexi		models_strat/shadow_staff.CAS, max
+
+type				catholic_cardinal
+skeleton			strat_priest
+scale				0.7
+indiv_range			40
+texture				denmark, models_strat/textures/mtw_catholic_cardinal_denmark.tga
+texture				scotland, models_strat/textures/mtw_catholic_cardinal_scotland.tga
+texture				france, models_strat/textures/mtw_catholic_cardinal_france.tga
+texture				hre, models_strat/textures/mtw_catholic_cardinal_hre.tga
+texture				teutons, DLV_ext/models_strat/textures/mtw_catholic_cardinal_teutons.tga
+texture				england, models_strat/textures/mtw_catholic_cardinal_england.tga
+texture				spain, models_strat/textures/mtw_catholic_cardinal_castile.tga
+texture				venice, models_strat/textures/mtw_catholic_cardinal_venice.tga
+texture				milan, models_strat/textures/mtw_catholic_cardinal_milan.tga
+texture				papal_states, models_strat/textures/mtw_catholic_cardinal_papacy.tga
+texture				sicily, models_strat/textures/mtw_catholic_cardinal_sicily.tga
+texture				poland, models_strat/textures/mtw_catholic_cardinal_poland.tga
+texture				hungary, models_strat/textures/mtw_catholic_cardinal_hungary.tga
+texture				portugal, models_strat/textures/mtw_catholic_cardinal_portugal.tga
+texture				flanders, DLV_ext/models_strat/textures/mtw_catholic_cardinal_flanders.tga
+texture				ireland, DLV_ext/models_strat/textures/mtw_catholic_cardinal_ireland.tga
+texture				elo, DLV_ext/models_strat/textures/mtw_catholic_cardinal_elo.tga
+texture				norway, DLV_ext/models_strat/textures/mtw_catholic_cardinal_norway.tga
+model_flexi_m			models_strat/catholic_cardinal.cas, max
+shadow_model_flexi		models_strat/shadow_staff.CAS, max
+
+type				orthodox_priest
+skeleton			strat_priest
+scale				0.7
+indiv_range			40
+texture				byzantium, DLV_ext/models_strat/textures/orthodox_priest_byzantium.tga
+texture				russia, models_strat/textures/orthodox_priest_russia.tga
+texture				kiev, DLV_ext/models_strat/textures/orthodox_priest_kiev.tga
+texture				lit, DLV_ext/models_strat/textures/orthodox_priest_lit.tga
+texture				armenia, DLV_ext/models_strat/textures/orthodox_priest_armenia.tga
+texture				timurids, DLV_ext/models_strat/textures/orthodox_priest_georgia.tga
+model_flexi_m			models_strat/orthodox_priest.cas, max
+shadow_model_flexi		models_strat/shadow_staff.CAS, max
+
+type				orthodox_bishop
+skeleton			strat_priest
+scale				0.7
+indiv_range			40
+texture				byzantium, DLV_ext/models_strat/textures/orthodox_bishop_byzantium.tga
+texture				russia, models_strat/textures/orthodox_bishop_russia.tga
+texture				kiev, DLV_ext/models_strat/textures/orthodox_bishop_kiev.tga
+texture				lit, DLV_ext/models_strat/textures/orthodox_bishop_lit.tga
+texture				armenia, DLV_ext/models_strat/textures/orthodox_bishop_armenia.tga
+texture				timurids, DLV_ext/models_strat/textures/orthodox_bishop_georgia.tga
+model_flexi_m			models_strat/orthodox_bishop.cas, max
+shadow_model_flexi		models_strat/shadow_staff.CAS, max
+
+type				orthodox_patriarch
+skeleton			strat_priest
+scale				0.7
+indiv_range			40
+texture				byzantium, DLV_ext/models_strat/textures/orthodox_patriarch_byzantium.tga
+texture				russia, models_strat/textures/orthodox_patriarch_russia.tga
+texture				kiev, DLV_ext/models_strat/textures/orthodox_patriarch_kiev.tga
+texture				lit, DLV_ext/models_strat/textures/orthodox_patriarch_lit.tga
+texture				armenia, DLV_ext/models_strat/textures/orthodox_patriarch_armenia.tga
+texture				timurids, DLV_ext/models_strat/textures/orthodox_patriarch_georgia.tga
+model_flexi_m			models_strat/orthodox_patriarch.cas, max
+shadow_model_flexi		models_strat/shadow_staff.CAS, max
+
+type				muslim_iman
+skeleton			strat_priest
+scale				0.7
+indiv_range			40
+texture				turks, models_strat/textures/muslim_iman_turks.tga
+texture				egypt, models_strat/textures/muslim_iman_egypt.tga
+texture				moors, models_strat/textures/muslim_iman_moor.tga
+texture				mongols, DLV_ext/models_strat/textures/muslim_iman_mongals.tga
+texture				hedjaz, DLV_ext/models_strat/textures/muslim_iman_hedjaz.tga
+model_flexi_m			models_strat/muslim_iman.cas, max
+shadow_model_flexi		models_strat/shadow_staff.CAS, max
+
+type				meso_priest
+skeleton			strat_priest
+scale				0.7
+indiv_range			40
+texture				aztecs, models_strat/textures/mtw2_az_body_suit_cayote.TGA
+model_flexi_m			models_strat/heretic.cas, max
+shadow_model_flexi		models_strat/shadow_staff.CAS, max
+
+;;;;;;;;
+; POPE :
+;;;;;;;;
+
+type				pope
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				papal_states, models_strat/textures/mtw2_catholic_pope.tga
+model_flexi_m			models_strat/pope.CAS, max
+shadow_model_flexi		models_strat/shadow_staff.CAS, max
+
+
+;;;;;;;;;;;
+; HERETIC ;
+;;;;;;;;;;;
+
+type				heretic
+skeleton			strat_diplomat
+scale				0.7
+indiv_range			40
+texture				slave, models_strat/textures/heretic_christian_rebels.tga
+texture				lit, DLV_ext/models_strat/textures/heretic_christian_lit.tga
+model_flexi_m			models_strat/heretic.cas, max
+shadow_model_flexi		models_strat/shadow_staff.CAS, max
+
+
+;;;;;;;;;
+; WITCH ;
+;;;;;;;;;
+
+type				witch
+skeleton			strat_diplomat
+scale				0.7
+indiv_range			40
+texture				slave, models_strat/textures/witch.tga
+model_flexi_m			models_strat/witch.cas, max
+shadow_model_flexi		models_strat/shadow_model_princess_northern.cas, max
+
+
+;;;;;;;;;;;;;;
+; INQUISITOR ;
+;;;;;;;;;;;;;;
+
+type				inquisitor
+skeleton			strat_assassin
+scale				0.7
+indiv_range			40
+texture				papal_states, models_strat/textures/inquisator_papal_states.tga
+model_flexi_m			models_strat/inquisitor.cas, max
+shadow_model_flexi		models_strat/shadow_book.CAS, max
+
+
+;;;;;;;;;;;
+; GENERAL ;
+;;;;;;;;;;;
+
+type				northern_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				denmark, DLV_ext/models_strat/textures/late_general_denmark_strat.tga
+texture				scotland, DLV_ext/models_strat/textures/late_general_scotland_strat.tga
+texture				france, DLV_ext/models_strat/textures/late_general_france_strat.tga
+texture				hre, DLV_ext/models_strat/textures/late_general_hre_strat.tga
+texture				teutons, DLV_ext/models_strat/textures/late_general_teutons_strat.tga
+texture				england, DLV_ext/models_strat/textures/late_general_england_strat.tga
+texture				poland, DLV_ext/models_strat/textures/late_general_poland_strat.tga
+texture				hungary, DLV_ext/models_strat/textures/late_general_hungary_strat.tga
+texture				russia, DLV_ext/models_strat/textures/late_general_russia_strat.tga
+texture				kiev, DLV_ext/models_strat/textures/late_general_kiev_strat.tga
+texture				slave, models_strat/textures/late_general_rebels_strat.tga
+texture				flanders, DLV_ext/models_strat/textures/late_general_flanders_strat.tga
+texture				lit, DLV_ext/models_strat/textures/late_general_lit_strat.tga
+texture				elo, DLV_ext/models_strat/textures/late_general_elo_strat.tga
+texture				ireland, DLV_ext/models_strat/textures/late_general_ireland.tga
+texture				norway, DLV_ext/models_strat/textures/late_general_norway_strat.tga
+texture				timurids, DLV_ext/models_strat/textures/late_general_georgia_strat.tga
+model_flexi_m			models_strat/late_general_northern.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				teutonic_grand_master
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				teutons, DLV_ext/models_strat/textures/teutonic_grand_master.tga
+model_flexi_m			DLV_ext/models_strat/teutonic_grand_master.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				fancy_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				venice, DLV_ext/models_strat/textures/fancy_general_venice.tga
+texture				sicily, DLV_ext/models_strat/textures/fancy_general_sicily.tga
+texture				milan, DLV_ext/models_strat/textures/fancy_general_milan.tga
+texture				byzantium, DLV_ext/models_strat/textures/fancy_general_byzantium.tga
+texture				papal_states, DLV_ext/models_strat/textures/fancy_general_papal_states.tga
+model_flexi_m			DLV_ext/models_strat/fancy_general.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				william_wallace
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				scotland, DLV_ext/models_strat/textures/william_wallace_scotland.tga
+texture				ireland, DLV_ext/models_strat/textures/william_wallace_ireland.tga
+texture				slave, DLV_ext/models_strat/textures/william_wallace_scotland.tga
+model_flexi_m			DLV_ext/models_strat/william_wallace.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				crusader_captain
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				hungary, DLV_ext/models_strat/textures/crusader_captain_hungary.tga
+texture				poland, DLV_ext/models_strat/textures/crusader_captain_poland.tga
+texture				norway, DLV_ext/models_strat/textures/crusader_captain_norway.tga
+texture				russia, DLV_ext/models_strat/textures/crusader_captain_russia.tga
+texture				kiev, DLV_ext/models_strat/textures/crusader_captain_kiev.tga
+texture				byzantium, DLV_ext/models_strat/textures/crusader_captain_byzantium.tga
+texture				teutons, DLV_ext/models_strat/textures/crusader_captain_teutons.tga
+texture				lit, DLV_ext/models_strat/textures/crusader_captain_lit.tga
+texture				timurids, DLV_ext/models_strat/textures/crusader_captain_georgia.tga
+texture 			slave, DLV_ext/models_strat/textures/crusader_captain_rebels.tga
+texture				flanders, DLV_ext/models_strat/textures/crusader_captain_flanders.tga
+model_flexi_m			DLV_ext/models_strat/crusader_captain.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+
+type				fancy_captain
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				spain, DLV_ext/models_strat/textures/fancy_captain_spain.tga
+texture				france, DLV_ext/models_strat/textures/fancy_captain_france.tga
+texture				hre, DLV_ext/models_strat/textures/fancy_captain_hre.tga
+texture				england, DLV_ext/models_strat/textures/fancy_captain_england.tga
+texture				elo, DLV_ext/models_strat/textures/fancy_captain_elo.tga
+texture				flanders, DLV_ext/models_strat/textures/fancy_captain_flanders.tga
+texture				portugal, DLV_ext/models_strat/textures/fancy_captain_portugal.tga
+texture				denmark, DLV_ext/models_strat/textures/fancy_captain_denmark.tga
+texture				teutons, DLV_ext/models_strat/textures/fancy_captain_teutons.tga
+model_flexi_m			DLV_ext/models_strat/fancy_captain.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				southern_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				spain, DLV_ext/models_strat/textures/late_general_spain_strat.tga
+texture				portugal, DLV_ext/models_strat/textures/late_general_portugal_strat.tga
+texture				venice, DLV_ext/models_strat/textures/late_general_venice_strat.tga
+texture				milan, DLV_ext/models_strat/textures/late_general_milan_strat.tga
+texture				papal_states, DLV_ext/models_strat/textures/late_general_papal_states_strat.tga
+texture				sicily, DLV_ext/models_strat/textures/late_general_sicily_strat.tga
+texture				byzantium, DLV_ext/models_strat/textures/late_general_byzantium_strat.tga
+texture				armenia, DLV_ext/models_strat/textures/late_general_armenia_strat.tga
+texture				slave, DLV_ext/models_strat/textures/late_general_rebels_strat.tga
+; spain
+; portugal
+; venice
+; milan
+; papal_states
+; sicily
+; byzantium
+; armenia
+model_flexi_m			models_strat/late_general_northern.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				islamic_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				egypt, models_strat/textures/islamic_general_egypt.tga
+texture				moors, models_strat/textures/islamic_general_moors.tga
+texture				turks, models_strat/textures/islamic_general_turks.tga
+texture				mongols, models_strat/textures/islamic_general_mongols.tga
+texture				slave, models_strat/textures/islamic_general_rebels.tga
+texture				hedjaz, DLV_ext/models_strat/textures/islamic_general_hedjaz.tga
+model_flexi_m			models_strat/islamic_general.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				aztec_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				aztecs, models_strat/textures/aztec_general.tga
+texture				slave, models_strat/textures/aztec_general_rebels.tga
+model_flexi_m			models_strat/aztec_general.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+
+;;;;;;;;;;;
+; Kings ;
+;;;;;;;;;;;
+
+type				northern_generic_king
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				byzantium, DLV_ext/models_strat/textures/northern_generic_king_byzantium.tga
+texture				spain, DLV_ext/models_strat/textures/northern_generic_king_spain.tga
+texture				portugal, DLV_ext/models_strat/textures/northern_generic_king_portugal.tga
+texture				milan, DLV_ext/models_strat/textures/northern_generic_king_milan.tga
+texture				sicily, DLV_ext/models_strat/textures/northern_generic_king_sicily.tga
+texture				venice, DLV_ext/models_strat/textures/northern_generic_king_venice.tga
+texture				norway, DLV_ext/models_strat/textures/northern_generic_king_norway.tga
+texture				ireland, DLV_ext/models_strat/textures/northern_generic_king_ireland.tga
+texture				lit, DLV_ext/models_strat/textures/northern_generic_king_lit.tga
+texture				denmark, DLV_ext/models_strat/textures/northern_generic_king_denmark.tga
+texture				scotland, DLV_ext/models_strat/textures/northern_generic_king_scotland.tga
+texture				france, DLV_ext/models_strat/textures/northern_generic_king_france.tga
+texture				hre, DLV_ext/models_strat/textures/northern_generic_king_hre.tga
+texture				england, DLV_ext/models_strat/textures/northern_generic_king_england.tga
+texture				elo, DLV_ext/models_strat/textures/northern_generic_king_elo.tga
+texture				poland, DLV_ext/models_strat/textures/northern_generic_king_poland.tga
+texture				hungary, DLV_ext/models_strat/textures/northern_generic_king_hungary.tga
+texture				russia, DLV_ext/models_strat/textures/northern_generic_king_russia.tga
+texture				kiev, DLV_ext/models_strat/textures/northern_generic_king_kiev.tga
+texture				flanders, DLV_ext/models_strat/textures/northern_generic_king_flanders.tga
+texture				armenia, DLV_ext/models_strat/textures/northern_generic_king_armenia.tga
+texture				timurids, DLV_ext/models_strat/textures/northern_generic_king_georgia.tga
+texture				slave, models_strat/textures/late_general_rebels_strat.tga
+model_flexi_m			DLV_ext/models_strat/northern_generic_king.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				middle_eastern_sultan
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				egypt, DLV_ext/models_strat/textures/middle_eastern_sultan_egypt.tga
+texture				turks, DLV_ext/models_strat/textures/middle_eastern_sultan_turks.tga
+texture				moors, DLV_ext/models_strat/textures/middle_eastern_sultan_moors.tga
+texture				mongols, DLV_ext/models_strat/textures/middle_eastern_sultan_mongols.tga
+texture				hedjaz, DLV_ext/models_strat/textures/middle_eastern_sultan_hedjaz.tga
+model_flexi_m			DLV_ext/models_strat/middle_eastern_sultan.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+
+;;;;;;;;;;;
+; CAPTAIN ;
+;;;;;;;;;;;
+
+type				n_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				spain, DLV_ext/models_strat/textures/northern_general_spain.tga
+texture				portugal, DLV_ext/models_strat/textures/northern_general_portugal.tga
+texture				byzantium, DLV_ext/models_strat/textures/northern_general_byzantium.tga
+texture				venice, DLV_ext/models_strat/textures/northern_general_venice.tga
+texture				sicily, DLV_ext/models_strat/textures/northern_general_sicily.tga
+texture				milan, DLV_ext/models_strat/textures/northern_general_milan.tga
+model_flexi_m			DLV_ext/models_strat/northern_general.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				barb_strat_map_captain
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				norway, DLV_ext/models_strat/textures/unit_strat_map_captain_norway.tga
+texture				ireland, DLV_ext/models_strat/textures/unit_strat_map_captain_ireland.tga
+texture				denmark, DLV_ext/models_strat/textures/unit_strat_map_captain_denmark.tga
+texture				scotland, DLV_ext/models_strat/textures/unit_strat_map_captain_scotland.tga
+model_flexi_m			DLV_ext/models_strat/barb_strat_map_captain.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				teutonic_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				teutons, DLV_ext/models_strat/textures/teutonic_general_teutonic.tga
+texture				elo, DLV_ext/models_strat/textures/teutonic_general_elo.tga
+texture				hre, DLV_ext/models_strat/textures/teutonic_general_hre.tga
+model_flexi_m			DLV_ext/models_strat/teutonic_general.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				venice_heavy_inf
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				venice, DLV_ext/models_strat/textures/venice_heavy_inf.tga
+texture				slave, DLV_ext/models_strat/textures/venice_heavy_inf_rebels.tga
+model_flexi_m			DLV_ext/models_strat/venice_heavy_inf.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				teutonic_knight
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				teutons, DLV_ext/models_strat/textures/teutonic_knight.tga
+texture				slave, DLV_ext/models_strat/textures/teutonic_knight.tga
+model_flexi_m			DLV_ext/models_strat/teutonic_knight.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				ritterbruder
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				teutons, DLV_ext/models_strat/textures/ritterbruder.tga
+texture				rebels, DLV_ext/models_strat/textures/ritterbruder.tga
+model_flexi_m			DLV_ext/models_strat/ritterbruder.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				highland_noble
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				scotland, DLV_ext/models_strat/textures/highland_noble.tga
+texture				slave, DLV_ext/models_strat/textures/highland_noble_rebels.tga
+texture				ireland, DLV_ext/models_strat/textures/highland_noble_ireland.tga
+model_flexi_m			DLV_ext/models_strat/highland_noble.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				king_scotland
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				scotland, DLV_ext/models_strat/textures/king_scotland.tga
+texture				ireland, DLV_ext/models_strat/textures/king_ireland.tga
+model_flexi_m			DLV_ext/models_strat/king_scotland.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				scotland_heir
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				scotland, DLV_ext/models_strat/textures/scotland_heir.tga
+texture				ireland, DLV_ext/models_strat/textures/ireland_heir.tga
+model_flexi_m			DLV_ext/models_strat/scotland_heir.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				lithunian_noble_son
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				lit, DLV_ext/models_strat/textures/lithunian_noble_son.tga
+texture				slave, DLV_ext/models_strat/textures/lithunian_noble_son.tga
+model_flexi_m			DLV_ext/models_strat/lithunian_noble_son.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				lit_swordsmen
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				lit, DLV_ext/models_strat/textures/lit_swordsmen.tga
+model_flexi_m			DLV_ext/models_strat/lit_swordsmen.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				lit_axemen
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				lit, DLV_ext/models_strat/textures/lit_axemen.tga
+texture				slave, DLV_ext/models_strat/textures/lit_axemen.tga
+model_flexi_m			DLV_ext/models_strat/lit_axemen.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				rus_axemen
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				russia, DLV_ext/models_strat/textures/rus_axemen.tga
+texture				kiev, DLV_ext/models_strat/textures/kiev_axemen.tga
+texture				slave, DLV_ext/models_strat/textures/kiev_axemen.tga
+model_flexi_m			DLV_ext/models_strat/rus_axemen.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				boyar
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				russia, DLV_ext/models_strat/textures/boyar.tga
+texture				kiev, DLV_ext/models_strat/textures/boyar_kiev.tga
+texture				slave, DLV_ext/models_strat/textures/boyar_kiev.tga
+model_flexi_m			DLV_ext/models_strat/boyar.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				rus_heir
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				russia, DLV_ext/models_strat/textures/rus_heir.tga
+texture				kiev, DLV_ext/models_strat/textures/kiev_heir.tga
+model_flexi_m			DLV_ext/models_strat/rus_heir.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				rus_king
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				russia, DLV_ext/models_strat/textures/rus_king.tga
+texture				kiev, DLV_ext/models_strat/textures/kiev_king.tga
+model_flexi_m			DLV_ext/models_strat/rus_king.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				imperial_knight
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				hre, DLV_ext/models_strat/textures/imperial_knight.tga
+texture				slave, DLV_ext/models_strat/textures/imperial_knight_rebels.tga
+model_flexi_m			DLV_ext/models_strat/imperial_knight.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				hre_king
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				hre, DLV_ext/models_strat/textures/hre_king.tga
+model_flexi_m			DLV_ext/models_strat/hre_king.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				feudal_knight
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				hre, DLV_ext/models_strat/textures/feudal_knight_hre.tga
+texture				elo, DLV_ext/models_strat/textures/feudal_knight_elo.tga
+texture				slave, DLV_ext/models_strat/textures/feudal_knight_hre.tga
+model_flexi_m			DLV_ext/models_strat/feudal_knight.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				pronoia_infantry
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				byzantium, DLV_ext/models_strat/textures/pronoia_infantry.tga
+texture				slave, DLV_ext/models_strat/textures/pronoia_infantry.tga
+model_flexi_m			DLV_ext/models_strat/pronoia_infantry.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				norman_heir
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				sicily, DLV_ext/models_strat/textures/norman_heir.tga
+model_flexi_m			DLV_ext/models_strat/norman_heir.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				norman_king
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				sicily, DLV_ext/models_strat/textures/norman_king.tga
+model_flexi_m			DLV_ext/models_strat/norman_king.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				norman_knight
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				sicily, DLV_ext/models_strat/textures/norman_knight.tga
+model_flexi_m			DLV_ext/models_strat/norman_knight.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				voulge_militia
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				france, DLV_ext/models_strat/textures/voulge_militia.tga
+texture				slave, DLV_ext/models_strat/textures/voulge_militia.tga
+model_flexi_m			DLV_ext/models_strat/voulge_militia.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				noble_knight
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				france, DLV_ext/models_strat/textures/noble_knight.tga
+texture				portugal, DLV_ext/models_strat/textures/noble_knight_portugal.tga
+texture				flanders, DLV_ext/models_strat/textures/noble_knight_flanders.tga
+texture				elo, DLV_ext/models_strat/textures/noble_knight_elo.tga
+texture				slave, DLV_ext/models_strat/textures/noble_knight_rebels.tga
+model_flexi_m			DLV_ext/models_strat/noble_knight.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				france_king
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				france, DLV_ext/models_strat/textures/france_king.tga
+texture				flanders, DLV_ext/models_strat/textures/france_king_flanders.tga
+model_flexi_m			DLV_ext/models_strat/france_king.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				janissar
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				turks, DLV_ext/models_strat/textures/janissar.tga
+texture				slave, DLV_ext/models_strat/textures/janissar_rebels.tga
+model_flexi_m			DLV_ext/models_strat/janissar.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				me_spear_militia
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				turks, DLV_ext/models_strat/textures/me_spear_militia.tga
+texture				slave, DLV_ext/models_strat/textures/me_spear_militia.tga
+model_flexi_m			DLV_ext/models_strat/me_spear_militia.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				arab_cavalry_ug2
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				moors, DLV_ext/models_strat/textures/arab_cavalry_ug2.tga
+texture				slave, DLV_ext/models_strat/textures/arab_cavalry_ug2.tga
+model_flexi_m			DLV_ext/models_strat/arab_cavalry_ug2.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				lamtuna_spearmen
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				moors, DLV_ext/models_strat/textures/lamtuna_spearmen.tga
+texture				slave, DLV_ext/models_strat/textures/lamtuna_spearmen.tga
+model_flexi_m			DLV_ext/models_strat/lamtuna_spearmen.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				mongol_infantry
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				mongols, DLV_ext/models_strat/textures/mongol_infantry.tga
+texture				slave, DLV_ext/models_strat/textures/mongol_infantry.tga
+model_flexi_m			DLV_ext/models_strat/mongol_infantry.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				mongol_archer
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				mongols, DLV_ext/models_strat/textures/mongol_archer.tga
+model_flexi_m			DLV_ext/models_strat/mongol_archer.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				sultan_nur_eldin
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				turks, DLV_ext/models_strat/textures/sultan_nur_eldin.tga
+texture				mongols, DLV_ext/models_strat/textures/sultan_nur_eldin_mongols.tga
+model_flexi_m			DLV_ext/models_strat/sultan_nur_eldin.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				sultan_saladin
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				egypt, DLV_ext/models_strat/textures/sultan_saladin.tga
+texture				moors, DLV_ext/models_strat/textures/sultan_saladin.tga
+texture				hedjaz, DLV_ext/models_strat/textures/sultan_saladin.tga
+model_flexi_m			DLV_ext/models_strat/sultan_saladin.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				nubian_spearmen_ug1
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				egypt, DLV_ext/models_strat/textures/nubian_spearmen_ug1.tga
+texture				hedjaz, DLV_ext/models_strat/textures/nubian_spearmen_ug1.tga
+texture				slave, DLV_ext/models_strat/textures/nubian_spearmen_ug1.tga
+model_flexi_m			DLV_ext/models_strat/nubian_spearmen_ug1.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				muslim_swordsmen
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				egypt, DLV_ext/models_strat/textures/muslim_swordsmen.tga
+texture				hedjaz, DLV_ext/models_strat/textures/muslim_swordsmen.tga
+texture				slave, DLV_ext/models_strat/textures/muslim_swordsmen_rebels.tga
+model_flexi_m			DLV_ext/models_strat/muslim_swordsmen.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				byzantium_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				byzantium, DLV_ext/models_strat/textures/byzantium_general.tga
+model_flexi_m			DLV_ext/models_strat/byzantium_general.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				edward
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				england, DLV_ext/models_strat/textures/edward.tga
+model_flexi_m			DLV_ext/models_strat/edward.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				broken_lancer
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				sicily, DLV_ext/models_strat/textures/broken_lancer_sicily.tga
+texture				spain, DLV_ext/models_strat/textures/broken_lancer_spain.tga
+texture				milan, DLV_ext/models_strat/textures/broken_lancer_milan.tga
+texture				slave, DLV_ext/models_strat/textures/broken_lancer_rebels.tga
+model_flexi_m			DLV_ext/models_strat/broken_lancer.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				italian_militia
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				venice, DLV_ext/models_strat/textures/italian_militia_venice.tga
+texture				sicily, DLV_ext/models_strat/textures/italian_militia_sicily.tga
+texture				slave, DLV_ext/models_strat/textures/italian_militia_sicily.tga
+texture				milan, DLV_ext/models_strat/textures/italian_militia_milan.tga
+texture				papal_states, DLV_ext/models_strat/textures/italian_militia_papal_states.tga
+model_flexi_m			DLV_ext/models_strat/italian_militia.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				venice_heir
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				venice, DLV_ext/models_strat/textures/venice_heir.tga
+texture				milan, DLV_ext/models_strat/textures/milan_heir.tga
+model_flexi_m			DLV_ext/models_strat/venice_heir.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				irish_king
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				venice, DLV_ext/models_strat/textures/irish_king_venice.tga
+texture				milan, DLV_ext/models_strat/textures/irish_king_milan.tga
+model_flexi_m			DLV_ext/models_strat/irish_king.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				armenian_cavalry
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				armenia, DLV_ext/models_strat/textures/armenian_cavalry.tga
+texture				slave, DLV_ext/models_strat/textures/armenian_cavalry.tga
+model_flexi_m			DLV_ext/models_strat/armenian_cavalry.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				armenian_inf
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				armenia, DLV_ext/models_strat/textures/armenian_inf.tga
+texture				slave, DLV_ext/models_strat/textures/armenian_inf.tga
+model_flexi_m			DLV_ext/models_strat/armenian_inf.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				armenian_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				armenia, DLV_ext/models_strat/textures/armenian_general.tga
+model_flexi_m			DLV_ext/models_strat/armenian_general.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				georgian_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				timurids, DLV_ext/models_strat/textures/georgian_general.tga
+texture				slave, DLV_ext/models_strat/textures/georgian_general_rebels.tga
+model_flexi_m			DLV_ext/models_strat/georgian_general.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				georgian_heir
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				timurids, DLV_ext/models_strat/textures/georgian_heir.tga
+model_flexi_m			DLV_ext/models_strat/georgian_heir.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				georgian_merc
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				timurids, DLV_ext/models_strat/textures/georgian_merc.tga
+texture				slave, DLV_ext/models_strat/textures/georgian_merc.tga
+model_flexi_m			DLV_ext/models_strat/georgian_merc.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				polish_inf
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				poland, DLV_ext/models_strat/textures/polish_inf.tga
+texture				slave, DLV_ext/models_strat/textures/polish_inf.tga
+model_flexi_m			DLV_ext/models_strat/polish_inf.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				polish_king
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				poland, DLV_ext/models_strat/textures/polish_king.tga
+model_flexi_m			DLV_ext/models_strat/polish_king.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				polish_noble
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				poland, DLV_ext/models_strat/textures/polish_noble.tga
+texture				slave, DLV_ext/models_strat/textures/polish_noble.tga
+model_flexi_m			DLV_ext/models_strat/polish_noble.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				polish_knight
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				poland, DLV_ext/models_strat/textures/polish_knight.tga
+model_flexi_m			DLV_ext/models_strat/polish_knight.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				byzantine_heavy_inf
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				byzantium, DLV_ext/models_strat/textures/byzantine_heavy_inf.tga
+texture				slave, DLV_ext/models_strat/textures/byzantine_heavy_inf.tga
+model_flexi_m			DLV_ext/models_strat/byzantine_heavy_inf.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				magyar_cavalry
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				hungary, DLV_ext/models_strat/textures/magyar_cavalry.tga
+texture				slave, DLV_ext/models_strat/textures/magyar_cavalry.tga
+model_flexi_m			DLV_ext/models_strat/magyar_cavalry.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				magyar_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				hungary, DLV_ext/models_strat/textures/magyar_general.tga
+texture				slave, DLV_ext/models_strat/textures/magyar_general.tga
+model_flexi_m			DLV_ext/models_strat/magyar_general.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				magyar_heir
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				hungary, DLV_ext/models_strat/textures/magyar_heir.tga
+model_flexi_m			DLV_ext/models_strat/magyar_heir.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				magyar_king
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				hungary, DLV_ext/models_strat/textures/magyar_king.tga
+model_flexi_m			DLV_ext/models_strat/magyar_king.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				andronicus
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				byzantium, DLV_ext/models_strat/textures/andronicus.tga
+model_flexi_m			DLV_ext/models_strat/andronicus.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				english_sergeant
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				england, DLV_ext/models_strat/textures/english_sergeant.tga
+texture				slave, DLV_ext/models_strat/textures/english_sergeant.tga
+model_flexi_m			DLV_ext/models_strat/english_sergeant.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				english_knight_upg1
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				england, DLV_ext/models_strat/textures/english_knight_upg1.tga
+texture				slave, DLV_ext/models_strat/textures/english_knight_upg1.tga
+model_flexi_m			DLV_ext/models_strat/english_knight_upg1.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				english_knight
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				england, DLV_ext/models_strat/textures/english_knight.tga
+model_flexi_m			DLV_ext/models_strat/english_knight.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				andronicus1
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				byzantium, DLV_ext/models_strat/textures/andronicus1.tga
+model_flexi_m			DLV_ext/models_strat/andronicus.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				gotland_footmen
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				norway, DLV_ext/models_strat/textures/gotland_footmen.tga
+texture				denmark, DLV_ext/models_strat/textures/denmark_gotland_footmen.tga
+texture				slave, DLV_ext/models_strat/textures/gotland_footmen_rebels.tga
+model_flexi_m			DLV_ext/models_strat/gotland_footmen.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				norwegian_heir
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				norway, DLV_ext/models_strat/textures/norwegian_heir.tga
+texture				denmark, DLV_ext/models_strat/textures/denmark_heir.tga
+model_flexi_m			DLV_ext/models_strat/norwegian_heir.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				norwegian_king
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				norway, DLV_ext/models_strat/textures/norwegian_king.tga
+texture				denmark, DLV_ext/models_strat/textures/denmark_king.tga
+model_flexi_m			DLV_ext/models_strat/norwegian_king.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				huscarl
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				norway, DLV_ext/models_strat/textures/huscarl.tga
+texture				denmark, DLV_ext/models_strat/textures/denmark_huscarl.tga
+texture				slave, DLV_ext/models_strat/textures/denmark_huscarl.tga
+model_flexi_m			DLV_ext/models_strat/huscarl.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				lit_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				lit, DLV_ext/models_strat/textures/lit_general_lit.tga
+texture				kiev, DLV_ext/models_strat/textures/lit_general_kiev.tga
+texture				russia, DLV_ext/models_strat/textures/lit_general_russia.tga
+model_flexi_m			DLV_ext/models_strat/lit_general.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				russia_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				russia, DLV_ext/models_strat/textures/russia_general_russia.tga
+texture				lit, DLV_ext/models_strat/textures/russia_general_lit.tga
+texture				kiev, DLV_ext/models_strat/textures/russia_general_kiev.tga
+texture				armenia, DLV_ext/models_strat/textures/russia_general_armenia.tga
+texture				timurids, DLV_ext/models_strat/textures/russia_general_georgia.tga
+texture				slave, DLV_ext/models_strat/textures/russia_general_slave.tga
+model_flexi_m			DLV_ext/models_strat/russia_general.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				russia_captain
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				russia, DLV_ext/models_strat/textures/russia_captain_russia.tga
+texture				lit, DLV_ext/models_strat/textures/russia_captain_lit.tga
+texture				armenia, DLV_ext/models_strat/textures/russia_captain_armenia.tga
+texture				timurids, DLV_ext/models_strat/textures/russia_captain_georgia.tga
+texture				kiev, DLV_ext/models_strat/textures/russia_captain_kiev.tga
+texture				slave, DLV_ext/models_strat/textures/russia_general_slave.tga
+model_flexi_m			DLV_ext/models_strat/russia_general.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				islamic_captain
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				egypt, models_strat/textures/islamic_captain_egypt.tga
+texture				moors, models_strat/textures/islamic_captain_moors.tga
+texture				turks, models_strat/textures/islamic_captain_turks.tga
+texture				mongols, models_strat/textures/islamic_captain_mongols.tga
+texture				slave, models_strat/textures/islamic_captain_rebels.tga
+texture				hedjaz, DLV_ext/models_strat/textures/islamic_captain_hedjaz.tga
+
+; mongols
+model_flexi_m			models_strat/islamic_captain.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+type				aztec_captain
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				aztecs, models_strat/textures/aztec_captain.tga
+texture				slave, models_strat/textures/aztec_captain_rebels.tga
+model_flexi_m			models_strat/aztec_captain.CAS, max
+shadow_model_flexi		models_strat/shadow_sword.CAS, max
+
+
+;;;;;;;;;;;
+; ADMIRAL ;
+;;;;;;;;;;;
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; PLACEHOLDER MTW2 MODELS BELOW                         ;
+; REMOVE THESE AFTER ALL NEW MODELS AND TEXTURES ARE IN ;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+type				princess
+skeleton			strat_diplomat
+scale				0.6
+indiv_range			40
+texture				venice, models_strat/textures/princess_julii.tga
+texture				sicily, models_strat/textures/princess_brutii.tga
+texture				milan, models_strat/textures/princess_scipii.tga
+texture				papal_states, models_strat/textures/princess_senate.tga
+texture				denmark, models_strat/textures/princess_macedon.tga
+texture				egypt, models_strat/textures/princess_egypt.tga
+texture				hedjaz, models_strat/textures/princess_egypt.tga
+texture				scotland, models_strat/textures/princess_seleucid.tga
+texture				aztecs, models_strat/textures/princess_carthage.tga
+texture				mongols, models_strat/textures/princess_parthia.tga
+texture				turks, models_strat/textures/princess_pontus.tga
+texture				france, models_strat/textures/princess_gaul.tga
+texture				elo, models_strat/textures/princess_gaul.tga
+texture				hre, models_strat/textures/princess_german.tga
+texture				teutons, models_strat/textures/princess_german.tga
+texture				england, models_strat/textures/princess_briton.tga
+texture				ireland, models_strat/textures/princess_german.tga
+texture				portugal, models_strat/textures/princess_armenia.tga
+texture				poland, models_strat/textures/princess_dacia.tga
+texture				byzantium, models_strat/textures/princess_greek.tga
+texture				armenia, models_strat/textures/princess_greek.tga
+texture				moors, models_strat/textures/princess_numidia.tga
+texture				russia, models_strat/textures/princess_scythia.tga
+texture				kiev, models_strat/textures/princess_scythia.tga
+texture				spain, models_strat/textures/princess_spain.tga
+texture				hungary, models_strat/textures/princess_thrace.tga
+texture				flanders, models_strat/textures/princess_gaul.tga
+texture				lit, models_strat/textures/princess_scythia.tga
+texture				norway, models_strat/textures/princess_macedon.tga
+texture				timurids, models_strat/textures/princess_scythia.tga
+;texture				slave, models_strat/textures/princess_slave.tga
+model_flexi_m			models_strat/princess.cas, max
+shadow_model_flexi		models_strat/shadow_model_princess.cas, max
+
+
+type				merchant
+skeleton			strat_named_with_army
+scale				0.8
+indiv_range			40
+texture				venice, models_strat/textures/merchant_julii.tga
+texture				sicily, models_strat/textures/merchant_brutii.tga
+texture				milan, models_strat/textures/merchant_scipii.tga
+texture				papal_states, models_strat/textures/merchant_senate.tga
+texture				denmark, models_strat/textures/merchant_macedon.tga
+texture				egypt, models_strat/textures/merchant_egypt.tga
+texture				hedjaz, models_strat/textures/merchant_egypt.tga
+texture				scotland, models_strat/textures/merchant_seleucid.tga
+texture				aztecs, models_strat/textures/merchant_carthage.tga
+texture				mongols, models_strat/textures/merchant_parthia.tga
+texture				turks, models_strat/textures/merchant_pontus.tga
+texture				france, models_strat/textures/merchant_gaul.tga
+texture				elo, models_strat/textures/merchant_gaul.tga
+texture				hre, models_strat/textures/merchant_german.tga
+texture				teutons, models_strat/textures/merchant_german.tga
+texture				england, models_strat/textures/merchant_briton.tga
+texture				ireland, models_strat/textures/merchant_german.tga
+texture				portugal, models_strat/textures/merchant_armenia.tga
+texture				poland, models_strat/textures/merchant_dacia.tga
+texture				byzantium, models_strat/textures/merchant_greek.tga
+texture				armenia, models_strat/textures/merchant_greek.tga
+texture				moors, models_strat/textures/merchant_numidia.tga
+texture				russia, models_strat/textures/merchant_scythia.tga
+texture				kiev, models_strat/textures/merchant_scythia.tga
+texture				spain, models_strat/textures/merchant_spain.tga
+texture				hungary, models_strat/textures/merchant_thrace.tga
+texture				slave, models_strat/textures/merchant_slave.tga
+texture				flanders, models_strat/textures/merchant_gaul.tga
+texture				lit, models_strat/textures/merchant_scythia.tga
+texture				norway, models_strat/textures/merchant_macedon.tga
+texture				timurids, models_strat/textures/merchant_scythia.tga
+model_flexi_m			models_strat/merchant.cas, max
+shadow_model_flexi		models_strat/shadow_model_merchant.cas, max
+
+
+type				priest
+skeleton			strat_diplomat
+scale				0.8
+indiv_range			40
+texture				venice, models_strat/textures/priest_julii.tga
+texture				sicily, models_strat/textures/priest_brutii.tga
+texture				milan, models_strat/textures/priest_scipii.tga
+texture				papal_states, models_strat/textures/priest_senate.tga
+texture				denmark, models_strat/textures/priest_macedon.tga
+texture				egypt, models_strat/textures/priest_egypt.tga
+texture				hedjaz, models_strat/textures/priest_egypt.tga
+texture				scotland, models_strat/textures/priest_seleucid.tga
+texture				aztecs, models_strat/textures/priest_carthage.tga
+texture				mongols, models_strat/textures/priest_parthia.tga
+texture				turks, models_strat/textures/priest_pontus.tga
+texture				france, models_strat/textures/priest_gaul.tga
+texture				elo, models_strat/textures/priest_gaul.tga
+texture				hre, models_strat/textures/priest_german.tga
+texture				teutons, models_strat/textures/priest_german.tga
+texture				england, models_strat/textures/priest_briton.tga
+texture				ireland, models_strat/textures/priest_german.tga
+texture				portugal, models_strat/textures/priest_armenia.tga
+texture				poland, models_strat/textures/priest_dacia.tga
+texture				byzantium, models_strat/textures/priest_greek.tga
+texture				armenia, models_strat/textures/priest_greek.tga
+texture				moors, models_strat/textures/priest_numidia.tga
+texture				russia, models_strat/textures/priest_scythia.tga
+texture				kiev, models_strat/textures/priest_scythia.tga
+texture				spain, models_strat/textures/priest_spain.tga
+texture				hungary, models_strat/textures/priest_thrace.tga
+texture				slave, models_strat/textures/priest_slave.tga
+texture				flanders, models_strat/textures/priest_gaul.tga
+texture				lit, models_strat/textures/priest_scythia.tga
+texture				norway, models_strat/textures/priest_macedon.tga
+texture				timurids, models_strat/textures/priest_scythia.tga
+model_flexi_m			models_strat/priest.cas, max
+shadow_model_flexi		models_strat/priest.cas, max
+
+
+type				bishop
+skeleton			strat_assassin
+scale				1.2
+indiv_range			40
+texture				venice, models_strat/textures/bishop_julii.tga
+texture				sicily, models_strat/textures/bishop_brutii.tga
+texture				milan, models_strat/textures/bishop_scipii.tga
+texture				papal_states, models_strat/textures/bishop_senate.tga
+texture				denmark, models_strat/textures/bishop_macedon.tga
+texture				egypt, models_strat/textures/bishop_egypt.tga
+texture				hedjaz, models_strat/textures/bishop_egypt.tga
+texture				scotland, models_strat/textures/bishop_seleucid.tga
+texture				aztecs, models_strat/textures/bishop_carthage.tga
+texture				mongols, models_strat/textures/bishop_parthia.tga
+texture				turks, models_strat/textures/bishop_pontus.tga
+texture				france, models_strat/textures/bishop_gaul.tga
+texture				elo, models_strat/textures/bishop_gaul.tga
+texture				hre, models_strat/textures/bishop_german.tga
+texture				teutons, models_strat/textures/bishop_german.tga
+texture				england, models_strat/textures/bishop_briton.tga
+texture				ireland, models_strat/textures/bishop_german.tga
+texture				portugal, models_strat/textures/bishop_armenia.tga
+texture				poland, models_strat/textures/bishop_dacia.tga
+texture				byzantium, models_strat/textures/bishop_greek.tga
+texture				armenia, models_strat/textures/bishop_greek.tga
+texture				moors, models_strat/textures/bishop_numidia.tga
+texture				russia, models_strat/textures/bishop_scythia.tga
+texture				kiev, models_strat/textures/bishop_scythia.tga
+texture				spain, models_strat/textures/bishop_spain.tga
+texture				hungary, models_strat/textures/bishop_thrace.tga
+texture				slave, models_strat/textures/bishop_slave.tga
+texture				flanders, models_strat/textures/bishop_gaul.tga
+texture				lit, models_strat/textures/bishop_scythia.tga
+texture				norway, models_strat/textures/bishop_macedon.tga
+texture				timurids, models_strat/textures/bishop_scythia.tga
+model_flexi_m			models_strat/bishop.cas, max
+shadow_model_flexi		models_strat/bishop.cas, max
+
+
+type				cardinal
+skeleton			strat_spy
+scale				1.6
+indiv_range			40
+texture				venice, models_strat/textures/cardinal_julii.tga
+texture				sicily, models_strat/textures/cardinal_brutii.tga
+texture				milan, models_strat/textures/cardinal_scipii.tga
+texture				papal_states, models_strat/textures/cardinal_senate.tga
+texture				denmark, models_strat/textures/cardinal_macedon.tga
+texture				egypt, models_strat/textures/cardinal_egypt.tga
+texture				hedjaz, models_strat/textures/cardinal_egypt.tga
+texture				scotland, models_strat/textures/cardinal_seleucid.tga
+texture				aztecs, models_strat/textures/cardinal_carthage.tga
+texture				mongols, models_strat/textures/cardinal_parthia.tga
+texture				turks, models_strat/textures/cardinal_pontus.tga
+texture				france, models_strat/textures/cardinal_gaul.tga
+texture				elo, models_strat/textures/cardinal_gaul.tga
+texture				hre, models_strat/textures/cardinal_german.tga
+texture				teutons, models_strat/textures/cardinal_german.tga
+texture				england, models_strat/textures/cardinal_briton.tga
+texture				ireland, models_strat/textures/cardinal_german.tga
+texture				portugal, models_strat/textures/cardinal_armenia.tga
+texture				poland, models_strat/textures/cardinal_dacia.tga
+texture				byzantium, models_strat/textures/cardinal_greek.tga
+texture				armenia, models_strat/textures/cardinal_greek.tga
+texture				moors, models_strat/textures/cardinal_numidia.tga
+texture				russia, models_strat/textures/cardinal_scythia.tga
+texture				kiev, models_strat/textures/cardinal_scythia.tga
+texture				spain, models_strat/textures/cardinal_spain.tga
+texture				hungary, models_strat/textures/cardinal_thrace.tga
+texture				slave, models_strat/textures/cardinal_slave.tga
+texture				flanders, models_strat/textures/cardinal_gaul.tga
+texture				lit, models_strat/textures/cardinal_scythia.tga
+texture				norway, models_strat/textures/cardinal_macedon.tga
+texture				timurids, models_strat/textures/cardinal_scythia.tga
+model_flexi_m			models_strat/cardinal.cas, max
+shadow_model_flexi		models_strat/cardinal.cas, max
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; STANDARD ROME MODELS BELOW ;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+type				diplomat
+skeleton			strat_diplomat
+scale				0.7
+indiv_range			40
+texture				venice, models_strat/textures/diplomat_julii.tga
+texture				sicily, models_strat/textures/diplomat_brutii.tga
+texture				milan, models_strat/textures/diplomat_scipii.tga
+texture				papal_states, models_strat/textures/diplomat_senate.tga
+texture				denmark, models_strat/textures/diplomat_macedon.tga
+texture				egypt, models_strat/textures/diplomat_egypt.tga
+texture				hedjaz, models_strat/textures/diplomat_egypt.tga
+texture				scotland, models_strat/textures/diplomat_seleucid.tga
+texture				aztecs, models_strat/textures/diplomat_carthage.tga
+texture				mongols, models_strat/textures/diplomat_parthia.tga
+texture				turks, models_strat/textures/diplomat_pontus.tga
+texture				france, models_strat/textures/diplomat_gaul.tga
+texture				elo, models_strat/textures/diplomat_gaul.tga
+texture				hre, models_strat/textures/diplomat_german.tga
+texture				teutons, models_strat/textures/diplomat_german.tga
+texture				england, models_strat/textures/diplomat_briton.tga
+texture				ireland, models_strat/textures/diplomat_german.tga
+texture				portugal, models_strat/textures/diplomat_armenia.tga
+texture				poland, models_strat/textures/diplomat_dacia.tga
+texture				byzantium, models_strat/textures/diplomat_greek.tga
+texture				armenia, models_strat/textures/diplomat_greek.tga
+texture				moors, models_strat/textures/diplomat_numidia.tga
+texture				russia, models_strat/textures/diplomat_scythia.tga
+texture				kiev, models_strat/textures/diplomat_scythia.tga
+texture				spain, models_strat/textures/diplomat_spain.tga
+texture				hungary, models_strat/textures/diplomat_thrace.tga
+texture				flanders, models_strat/textures/diplomat_gaul.tga
+texture				lit, models_strat/textures/diplomat_scythia.tga
+texture				norway, models_strat/textures/diplomat_macedon.tga
+texture				timurids, models_strat/textures/diplomat_scythia.tga
+model_flexi_m		models_strat/diplomat.cas, max
+shadow_model_flexi	models_strat/diplomat.cas, max
+
+
+type				spy
+skeleton			strat_spy
+scale				0.7
+indiv_range			40
+texture				venice, models_strat/textures/spy_julii.tga
+texture				sicily, models_strat/textures/spy_brutii.tga
+texture				milan, models_strat/textures/spy_scipii.tga
+texture				papal_states, models_strat/textures/spy_senate.tga
+texture				denmark, models_strat/textures/spy_macedon.tga
+texture				egypt, models_strat/textures/spy_egypt.tga
+texture				hedjaz, models_strat/textures/spy_egypt.tga
+texture				scotland, models_strat/textures/spy_seleucid.tga
+texture				aztecs, models_strat/textures/spy_carthage.tga
+texture				mongols, models_strat/textures/spy_parthia.tga
+texture				turks, models_strat/textures/spy_pontus.tga
+texture				france, models_strat/textures/spy_gaul.tga
+texture				elo, models_strat/textures/spy_gaul.tga
+texture				hre, models_strat/textures/spy_german.tga
+texture				teutons, models_strat/textures/spy_german.tga
+texture				england, models_strat/textures/spy_briton.tga
+texture				ireland, models_strat/textures/spy_german.tga
+texture				portugal, models_strat/textures/spy_armenia.tga
+texture				poland, models_strat/textures/spy_dacia.tga
+texture				byzantium, models_strat/textures/spy_greek.tga
+texture				armenia, models_strat/textures/spy_greek.tga
+texture				moors, models_strat/textures/spy_numidia.tga
+texture				russia, models_strat/textures/spy_scythia.tga
+texture				kiev, models_strat/textures/spy_scythia.tga
+texture				spain, models_strat/textures/spy_spain.tga
+texture				hungary, models_strat/textures/spy_thrace.tga
+texture				flanders, models_strat/textures/spy_gaul.tga
+texture				lit, models_strat/textures/spy_scythia.tga
+texture				norway, models_strat/textures/spy_macedon.tga
+texture				timurids, models_strat/textures/diplomat_scythia.tga
+;texture				slave, models_strat/textures/spy_slave.tga
+model_flexi_m		models_strat/spy.cas, max
+shadow_model_flexi	models_strat/spy.cas, max
+
+
+;;TEMPORARY;;
+
+type				assassin
+skeleton			strat_assassin
+scale				0.7
+indiv_range			40
+texture				venice, models_strat/textures/assassin_julii.tga
+texture				sicily, models_strat/textures/assassin_brutii.tga
+texture				milan, models_strat/textures/assassin_scipii.tga
+texture				papal_states, models_strat/textures/assassin_senate.tga
+texture				denmark, models_strat/textures/assassin_macedon.tga
+texture				egypt, models_strat/textures/assassin_egypt.tga
+texture				hedjaz, models_strat/textures/assassin_egypt.tga
+texture				scotland, models_strat/textures/assassin_seleucid.tga
+texture				aztecs, models_strat/textures/assassin_carthage.tga
+texture				mongols, models_strat/textures/assassin_parthia.tga
+texture				turks, models_strat/textures/assassin_pontus.tga
+texture				france, models_strat/textures/assassin_gaul.tga
+texture				elo, models_strat/textures/assassin_gaul.tga
+texture				hre, models_strat/textures/assassin_german.tga
+texture				teutons, models_strat/textures/assassin_german.tga
+texture				england, models_strat/textures/assassin_briton.tga
+texture				ireland, models_strat/textures/assassin_german.tga
+texture				portugal, models_strat/textures/assassin_armenia.tga
+texture				poland, models_strat/textures/assassin_dacia.tga
+texture				byzantium, models_strat/textures/assassin_greek.tga
+texture				armenia, models_strat/textures/assassin_greek.tga
+texture				moors, models_strat/textures/assassin_numidia.tga
+texture				russia, models_strat/textures/assassin_scythia.tga
+texture				kiev, models_strat/textures/assassin_scythia.tga
+texture				spain, models_strat/textures/assassin_spain.tga
+texture				hungary, models_strat/textures/assassin_thrace.tga
+texture				flanders, models_strat/textures/assassin_gaul.tga
+texture				lit, models_strat/textures/assassin_scythia.tga
+texture				norway, models_strat/textures/assassin_macedon.tga
+texture				timurids, models_strat/textures/assassin_scythia.tga
+;texture				slave, models_strat/textures/assassin_slave.tga
+
+model_flexi			models_strat/assassin.cas, max
+shadow_model_flexi	models_strat/assassin.cas, max
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;BARB GENERALS
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+type				sm_barb_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				france, models_strat/textures/officer_barb_general_gaul.tga
+texture				elo, models_strat/textures/officer_barb_general_gaul.tga
+texture				hre, models_strat/textures/officer_barb_general_german.tga
+texture				teutons, models_strat/textures/officer_barb_general_german.tga
+texture				england, models_strat/textures/officer_barb_general_briton.tga
+texture				ireland, models_strat/textures/officer_barb_general_german.tga
+texture				poland, models_strat/textures/officer_barb_general_dacian.tga
+texture				russia, models_strat/textures/officer_barb_general_scythian.tga
+texture				kiev, models_strat/textures/officer_barb_general_scythian.tga
+texture				spain, models_strat/textures/officer_barb_general_spain_128.tga
+texture				flanders, models_strat/textures/officer_barb_general_gaul.tga
+texture				lit, models_strat/textures/officer_barb_general_scythian.tga
+texture				timurids, models_strat/textures/officer_barb_general_scythian.tga
+model_flexi_m		models_strat/officer_barb_general_high.CAS, max
+shadow_model_flexi	models_strat/shadow_model_sword.cas, max
+
+type				sm_barb_lesser_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				france, models_strat/textures/unit_strat_map_captain_gaul.tga
+texture				elo, models_strat/textures/unit_strat_map_captain_gaul.tga
+texture				hre, models_strat/textures/unit_strat_map_captain_german.tga
+texture				teutons, models_strat/textures/unit_strat_map_captain_german.tga
+texture				england, models_strat/textures/unit_strat_map_captain_briton.tga
+texture				ireland, models_strat/textures/unit_strat_map_captain_german.tga
+texture				poland, models_strat/textures/unit_strat_map_captain_dacia.tga
+texture				russia, models_strat/textures/unit_strat_map_captain_scythia.tga
+texture				kiev, models_strat/textures/unit_strat_map_captain_scythia.tga
+texture				spain, models_strat/textures/unit_strat_map_captain_iberia.tga
+texture				flanders, models_strat/textures/unit_strat_map_captain_gaul.tga
+texture				lit, models_strat/textures/unit_strat_map_captain_scythia.tga
+texture				timurids, models_strat/textures/unit_strat_map_captain_scythia.tga
+model_flexi_m		models_strat/barb_strat_map_captain.CAS, max
+shadow_model_flexi	models_strat/shadow_model_sword.cas, max
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;CARTHAGINIAN GENERALS
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+type				sm_carthage_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				aztecs, models_strat/textures/officer_carthage_general_carthage.tga
+texture				moors, models_strat/textures/officer_carthage_general_numidia.tga
+texture				spain, models_strat/textures/officer_carthage_general_spain.tga
+model_flexi_m		models_strat/officer_carthage_general_high.cas, max
+shadow_model_flexi	models_strat/shadow_model_sword.cas, max
+
+
+type				sm_carthage_lesser_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				aztecs, models_strat/textures/unit_carthage_infantry.tga
+texture				moors, models_strat/textures/unit_carthage_infantry_numidia.tga
+texture				spain, models_strat/textures/unit_carthage_infantry_spain.tga
+model_flexi_m		models_strat/carthage_strat_captain.CAS, max
+shadow_model_flexi	models_strat/shadow_model_sword.cas, max
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;EASTERN GENERALS
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+type				sm_eastern_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				mongols, models_strat/textures/officer_eastern_general_parthia.TGA
+texture				turks, models_strat/textures/officer_eastern_general_pontus.TGA
+texture				portugal, models_strat/textures/officer_eastern_general_armenia.TGA
+model_flexi_m		models_strat/officer_eastern_general_high.CAS, max
+shadow_model_flexi	models_strat/shadow_model_sword.cas, max
+
+
+type				sm_eastern_lesser_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				mongols, models_strat/textures/unit_eastern_crew_parthia.tga
+texture				turks, models_strat/textures/unit_eastern_crew_pontus.tga
+texture				portugal, models_strat/textures/unit_eastern_crew_armenia.tga
+model_flexi			models_strat/strat_eastern_lesser_general.CAS, max
+shadow_model_flexi	models_strat/shadow_model_sword.cas, max
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;EGYPTIAN GENERALS
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+type				sm_egypt_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				egypt, models_strat/textures/unit_egyption_elite_guard.tga
+texture				hedjaz, models_strat/textures/unit_egyption_elite_guard.tga
+model_flexi_m		models_strat/strat_egyptian_general.cas, max
+shadow_model_flexi	models_strat/shadow_model_sword.cas, max
+
+type				sm_egypt_lesser_general
+skeleton			strat_named_with_army
+indiv_range			40
+texture				egypt, models_strat/textures/unit_egyption_cleruch.tga
+texture				hedjaz, models_strat/textures/unit_egyption_cleruch.tga
+model_flexi_m		models_strat/strat_egyptian_lesser_general.CAS, max
+shadow_model_flexi	models_strat/shadow_model_axe.cas, max
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;GREEK GENERALS
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+type				sm_greek_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				denmark, models_strat/textures/officer_greek_general_macedon.tga
+texture				norway, models_strat/textures/officer_greek_general_macedon.tga
+texture				scotland, models_strat/textures/officer_greek_general_seleucid.tga
+texture				byzantium, models_strat/textures/officer_greek_general_greece.tga
+texture				armenia, models_strat/textures/officer_greek_general_greece.tga
+texture				hungary, models_strat/textures/officer_greek_general_thrace.tga
+model_flexi_m		models_strat/officer_greek_general_high.cas, max
+shadow_model_flexi	models_strat/shadow_model_sword.cas, max
+
+type				sm_greek_lesser_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				denmark, models_strat/textures/unit_greek_militia_hoplite_macedon.tga
+texture				norway, models_strat/textures/unit_greek_militia_hoplite_macedon.tga
+texture				scotland, models_strat/textures/unit_greek_militia_hoplite_seleucid.tga
+texture				byzantium, models_strat/textures/unit_greek_militia_hoplite_greek.tga
+texture				armenia, models_strat/textures/unit_greek_militia_hoplite_greek.tga
+texture				hungary, models_strat/textures/unit_greek_militia_hoplite_thrace.tga
+model_flexi_m		models_strat/strat_greek_lesser_general.CAS, max
+shadow_model_flexi	models_strat/shadow_model_sword.cas, max
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;ROMAN GENERALS
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+type				sm_roman_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				venice, models_strat/textures/officer_roman_general_julii.tga
+texture_no_move		venice, models_strat/textures/officer_roman_general_julii_marble.tga
+texture				sicily, models_strat/textures/officer_roman_general_brutii.tga
+texture				milan, models_strat/textures/officer_roman_general_scipii.tga
+texture				papal_states, models_strat/textures/officer_roman_general_senate.tga
+model_flexi_m		models_strat/officer_roman_general_high.cas, max
+shadow_model_flexi	models_strat/shadow_model_sword.cas, max
+
+type				sm_roman_lesser_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture_no_move		venice, models_strat/textures/officer_roman_general_julii_marble.tga
+texture				venice, models_strat/textures/unit_roman_legionary_II_julii.tga
+texture				sicily, models_strat/textures/unit_roman_legionary_II_brutii.tga
+texture				milan, models_strat/textures/unit_roman_legionary_II_scipii.tga
+texture				papal_states, models_strat/textures/unit_roman_legionary_II_senate.tga
+model_flexi_m		models_strat/strat_roman_lesser_general.cas, max
+shadow_model_flexi	models_strat/shadow_model_sword.cas, max
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;REBEL GENERALS
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+type				sm_rebel_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture				slave, models_strat/textures/unit_rebel_greater_general.tga
+model_flexi_m		models_strat/unit_rebel_greater_general_high.cas, max
+shadow_model_flexi	models_strat/shadow_model_sword.cas, max
+
+type				sm_rebel_lesser_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+texture			slave, models_strat/textures/unit_greek_peasant_slave.tga
+model_flexi		models_strat/unit_roman_peasant_high.cas
+shadow_model_flexi	models_strat/shadow_model_sword.cas, max
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;ADMIRALS
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+type				julii_admiral
+skeleton			strat_navy
+indiv_range			40
+texture				venice, models_strat/textures/navy_galley.tga
+model_flexi			models_strat/navy_galley.cas, max
+shadow_model_flexi	models_strat/navy_roman_shadow.cas, max
+
+type				brutii_admiral
+skeleton			strat_navy
+indiv_range			40
+texture				sicily, models_strat/textures/navy_galley.tga
+model_flexi			models_strat/navy_galley.cas, max
+shadow_model_flexi	models_strat/navy_roman_shadow.cas, max
+
+type				scipii_admiral
+skeleton			strat_navy
+indiv_range			40
+texture				milan, models_strat/textures/navy_galley.tga
+model_flexi			models_strat/navy_galley.cas, max
+shadow_model_flexi	models_strat/navy_roman_shadow.cas, max
+
+type				senate_admiral
+skeleton			strat_navy
+indiv_range			40
+texture				papal_states, models_strat/textures/navy_galley.tga
+model_flexi			models_strat/navy_galley.cas, max
+shadow_model_flexi	models_strat/navy_roman_shadow.cas, max
+
+type				macedon_admiral
+skeleton			strat_navy
+indiv_range			40
+texture				denmark, models_strat/textures/navy_cog.tga
+texture				norway, models_strat/textures/navy_cog.tga
+model_flexi			models_strat/navy_cog.cas, max
+shadow_model_flexi	models_strat/navy_roman_shadow.cas, max
+
+type				carthage_admiral
+skeleton			strat_navy
+indiv_range			40
+texture				aztecs, models_strat/textures/navy_carthage.tga
+model_flexi			models_strat/navy_greek.cas, max
+shadow_model_flexi	models_strat/navy_roman_shadow.cas, max
+
+type				parthia_admiral
+skeleton			strat_navy
+indiv_range			40
+texture				mongols, models_strat/textures/navy_dhow.tga
+model_flexi			models_strat/navy_dhow.cas, max
+shadow_model_flexi	models_strat/navy_roman_shadow.cas, max
+
+type				egypt_admiral
+skeleton			strat_navy
+indiv_range			40
+texture				egypt, models_strat/textures/navy_dhow.tga
+texture				hedjaz, models_strat/textures/navy_dhow.tga
+model_flexi			models_strat/navy_dhow.cas, max
+shadow_model_flexi	models_strat/navy_roman_shadow.cas, max
+
+type				seleucid_admiral
+skeleton			strat_navy
+indiv_range			40
+texture				scotland, models_strat/textures/navy_cog.tga
+model_flexi			models_strat/navy_cog.cas, max
+shadow_model_flexi	models_strat/navy_roman_shadow.cas, max
+
+type				pontus_admiral
+skeleton			strat_navy
+indiv_range			40
+texture				turks, models_strat/textures/navy_galley.tga
+model_flexi			models_strat/navy_galley.cas, max
+shadow_model_flexi	models_strat/navy_roman_shadow.cas, max
+
+type				gaul_admiral
+skeleton			strat_navy
+indiv_range			40
+texture				france, models_strat/textures/navy_cog.tga
+texture				elo, models_strat/textures/navy_cog.tga
+texture				flanders, models_strat/textures/navy_cog.tga
+model_flexi			models_strat/navy_cog.cas, max
+shadow_model_flexi	models_strat/navy_roman_shadow.cas, max
+
+type				german_admiral
+skeleton			strat_navy
+indiv_range			40
+texture				hre, models_strat/textures/navy_cog.tga
+texture				ireland, models_strat/textures/navy_german.tga
+texture				teutons, models_strat/textures/navy_german.tga
+model_flexi			models_strat/navy_cog.cas, max
+shadow_model_flexi	models_strat/navy_roman_shadow.cas, max
+
+type				briton_admiral
+skeleton			strat_navy
+indiv_range			40
+texture				england, models_strat/textures/navy_cog.tga
+model_flexi			models_strat/navy_cog.cas, max
+shadow_model_flexi	models_strat/navy_roman_shadow.cas, max
+
+type				armenia_admiral
+skeleton			strat_navy
+indiv_range			40
+texture				portugal, models_strat/textures/navy_cog.tga
+model_flexi			models_strat/navy_cog.cas, max
+shadow_model_flexi	models_strat/navy_roman_shadow.cas, max
+
+type				dacia_admiral
+skeleton			strat_navy
+indiv_range			40
+texture				poland, models_strat/textures/navy_cog.tga
+model_flexi			models_strat/navy_cog.cas, max
+shadow_model_flexi	models_strat/navy_roman_shadow.cas, max
+
+type				greek_cities_admiral
+skeleton			strat_navy
+indiv_range			40
+texture				byzantium, models_strat/textures/navy_galley.tga
+texture				armenia, models_strat/textures/navy_galley.tga
+texture				timurids, models_strat/textures/navy_galley.tga
+model_flexi			models_strat/navy_galley.cas, max
+shadow_model_flexi	models_strat/navy_roman_shadow.cas, max
+
+type				numidia_admiral
+skeleton			strat_navy
+indiv_range			40
+texture				moors, models_strat/textures/navy_galley.tga
+model_flexi			models_strat/navy_galley.cas, max
+shadow_model_flexi	models_strat/navy_roman_shadow.cas, max
+
+type				scythia_admiral
+skeleton			strat_navy
+indiv_range			40
+texture				russia, models_strat/textures/navy_cog.tga
+texture				kiev, models_strat/textures/navy_cog.tga
+texture				lit, models_strat/textures/navy_cog.tga
+model_flexi			models_strat/navy_cog.cas, max
+shadow_model_flexi	models_strat/navy_roman_shadow.cas, max
+
+type				spain_admiral
+skeleton			strat_navy
+indiv_range			40
+texture				spain, models_strat/textures/navy_cog.tga
+model_flexi			models_strat/navy_cog.cas, max
+shadow_model_flexi	models_strat/navy_roman_shadow.cas, max
+
+type				thrace_admiral
+skeleton			strat_navy
+indiv_range			40
+texture				hungary, models_strat/textures/navy_cog.tga
+model_flexi			models_strat/navy_cog.cas, max
+shadow_model_flexi	models_strat/navy_roman_shadow.cas, max
+
+type				slave_admiral
+skeleton			strat_navy
+indiv_range			40
+texture				slave, models_strat/textures/navy_slave.tga
+model_flexi			models_strat/navy_cog.cas, max
+shadow_model_flexi	models_strat/navy_roman_shadow.cas, max
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+type				pontus_named
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+model_flexi			models_strat/character_pontus.cas, max
+
+type				pontus_general
+skeleton			strat_named_with_army
+scale				0.7
+indiv_range			40
+model_flexi			models_strat/general_pontus.cas, max
+
+

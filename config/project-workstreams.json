@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "updated": "2026-10-29",
+  "assigned_by": "User",
+  "workstreams": [
+    {
+      "id": "ai_personalities",
+      "name": "AI personalities",
+      "owner_chat": "https://chatgpt.com/s/cx_6ae34f9af4148191ae4aab3ecc821b57",
+      "expected_handoff": [
+        "profiles",
+        "canonical faction/era mappings",
+        "behavior rationale",
+        "validation"
+      ]
+    },
+    {
+      "id": "map_regions",
+      "name": "Map regions",
+      "owner_chat": "https://chatgpt.com/s/cx_6ae34faf93588191bea0348703c9f68e",
+      "expected_handoff": [
+        "native rasters",
+        "region definitions",
+        "stable ID crosswalks",
+        "coordinates and geography evidence"
+      ]
+    },
+    {
+      "id": "faction_registry",
+      "name": "Faction registry",
+      "owner_chat": "https://chatgpt.com/share/6ae35068-be4c-83e9-a516-ea6891a90785",
+      "expected_handoff": [
+        "canonical identities",
+        "dated phases",
+        "aliases and succession",
+        "citations"
+      ]
+    },
+    {
+      "id": "systems_integration",
+      "name": "Systems, integration and QA",
+      "owner_chat": "current development workspace",
+      "expected_handoff": [
+        "source audits",
+        "engine capability proof",
+        "campaign systems",
+        "event integration",
+        "runtime and regression evidence"
+      ]
+    }
+  ],
+  "synchronization": "Versioned file or commit handoffs; no automatic cross-chat content synchronization or messaging.",
+  "current_checkpoint": "v8",
+  "support_policy": {
+    "campaign_start": "1180 summer",
+    "major_content_cutoff_year": 1780,
+    "minimal_event_support_through": "1800-01-01",
+    "hard_stop_at_content_cutoffs": false,
+    "intended_play": "open-ended continuation",
+    "technical_engine_end_date": "9999 winter",
+    "technical_end_date_note": "Distant scenario placeholder to avoid a victory deadline at either content cutoff; not a claim that engine calendars are mathematically unbounded. Actual M2EX continuation requires runtime testing.",
+    "event_support_status": "Scope policy; full historical event implementation remains pending. No automatic stop, annexation or faction deletion is scheduled at either date."
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "status": "Provisional regional raster proposal, not surveyed historical borders or certified habitat classification",
+  "include_entire_visible_siberia_placeholder_in_review": true,
+  "arctic_instruction": "User: subdivide its entire visible footprint, but detail only inhabited/habitable regions and retain Arctic wasteland as broad wasteland regions.",
+  "target_district_area": 2800,
+  "minimum_new_core_pixels": 300,
+  "maximum_new_core_pixels": 5600,
+  "preserve_parent_placeholder_boundaries": true,
+  "groups": [
+    {
+      "source_id": "NSR",
+      "key": "Northern_Scandinavia",
+      "label": "Northern Scandinavia",
+      "class": "northern_habitable_review",
+      "rgb": [
+        127,
+        87,
+        67
+      ]
+    },
+    {
+      "source_id": "Finland_and_Karelia",
+      "key": "Finland_Karelia",
+      "label": "Finland and Karelia",
+      "class": "northern_habitable_review",
+      "rgb": [
+        134,
+        54,
+        171
+      ]
+    },
+    {
+      "source_id": "Siberia_Region",
+      "key": "Northern_Russia",
+      "label": "Northern Russia southern belt",
+      "class": "russian_habitable_review",
+      "rgb": [
+        224,
+        144,
+        104
+      ]
+    },
+    {
+      "source_id": "DLVA_Study_Upper_Guinea_Region",
+      "key": "Upper_Guinea",
+      "label": "Upper Guinea",
+      "class": "african_study",
+      "rgb": [
+        134,
+        55,
+        170
+      ]
+    },
+    {
+      "source_id": "DLVA_Study_Gold_Coast_Bight_Region",
+      "key": "Gold_Coast_Bight",
+      "label": "Gold Coast and Bight",
+      "class": "african_study",
+      "rgb": [
+        134,
+        55,
+        171
+      ]
+    },
+    {
+      "source_id": "DLVA_Study_Cameroon_Chad_Region",
+      "key": "Cameroon_Chad",
+      "label": "Cameroon and Chad",
+      "class": "african_study",
+      "rgb": [
+        134,
+        55,
+        172
+      ]
+    },
+    {
+      "source_id": "DLVA_Study_Upper_Nile_Region",
+      "key": "Upper_Nile",
+      "label": "Upper Nile",
+      "class": "african_study",
+      "rgb": [
+        134,
+        55,
+        173
+      ]
+    },
+    {
+      "source_id": "DLVA_Study_Horn_Region",
+      "key": "Horn",
+      "label": "Horn of Africa",
+      "class": "african_study",
+      "rgb": [
+        134,
+        55,
+        174
+      ]
+    },
+    {
+      "source_id": "DLVA_Study_Congo_Basin_Region",
+      "key": "Congo_Basin",
+      "label": "Congo basin",
+      "class": "african_study",
+      "rgb": [
+        134,
+        55,
+        175
+      ]
+    },
+    {
+      "source_id": "DLVA_Study_Angola_Zambia_Region",
+      "key": "Angola_Zambia",
+      "label": "Angola and Zambia",
+      "class": "african_study",
+      "rgb": [
+        134,
+        55,
+        176
+      ]
+    },
+    {
+      "source_id": "DLVA_Study_Great_Lakes_Region",
+      "key": "African_Great_Lakes",
+      "label": "African Great Lakes",
+      "class": "african_study",
+      "rgb": [
+        134,
+        55,
+        177
+      ]
+    },
+    {
+      "source_id": "DLVA_Study_Tanzania_Mozambique_Region",
+      "key": "Tanzania_Mozambique",
+      "label": "Tanzania and Mozambique",
+      "class": "african_study",
+      "rgb": [
+        134,
+        55,
+        178
+      ]
+    },
+    {
+      "source_id": "DLVA_Study_North_Madagascar_Region",
+      "key": "Madagascar_Remnant",
+      "label": "Madagascar remnant",
+      "class": "african_study",
+      "rgb": [
+        134,
+        54,
+        173
+      ]
+    },
+    {
+      "source_id": "TerraIncognita3_Province",
+      "key": "Sudan_Fringe",
+      "label": "Sudan passable fringe",
+      "class": "substantial_passable_fringe",
+      "rgb": [
+        131,
+        102,
+        133
+      ]
+    }
+  ],
+  "russian_arctic_zoning": {
+    "method": "Approximate coast registration of supplied world Koppen reference; detailed northern region masks exclude ET/EF guidance, offshore remnants and a registration-RMS uncertainty band.",
+    "registration": "climate-registration.json",
+    "mask": "northern-coarse-climate-mask.png",
+    "current_uncertainty_source_pixels": 13,
+    "limits": "Modern climate screenshot guidance only, not medieval climate or certified habitability. Dfc/Dfd are not automatically wasteland. ET may be inhabited; coarse resolution asserts no absence of people.",
+    "references": [
+      "references/russia-koppen.png",
+      "references/world-koppen.png",
+      "references/floodmap-elevation.png",
+      "references/world-bank-elevation.png"
+    ]
+  },
+  "african_wasteland_policy": {
+    "sahara_id": "DLVA_Sahara_Study_Region",
+    "sahara_rgb": [
+      134,
+      56,
+      190
+    ],
+    "sahara": "Retain the whole original Sahara footprint and marker. It contains 52,674 inherited impassable-ground colour pixels and two fringe pixels; no small desert provinces or new oasis capitals.",
+    "mixed_desert_id": "TerraIncognita3_Province",
+    "mixed_desert": "Retain inherited blocked interior. Detail only cardinal connected components of the physical walkability proxy that contain at least 300 source-colour pixels. Retain all smaller fringes.",
+    "blocked_ground_rgb": [
+      [
+        98,
+        65,
+        65
+      ],
+      [
+        196,
+        128,
+        128
+      ],
+      [
+        0,
+        64,
+        0
+      ],
+      [
+        64,
+        64,
+        64
+      ],
+      [
+        32,
+        32,
+        32
+      ],
+      [
+        128,
+        128,
+        128
+      ],
+      [
+        0,
+        0,
+        255
+      ],
+      [
+        64,
+        0,
+        0
+      ],
+      [
+        128,
+        0,
+        0
+      ],
+      [
+        196,
+        0,
+        0
+      ]
+    ],
+    "physical_proxy": "Ground not in blocked set, height is positive grayscale, map_features is black. This is a static source-layer proxy, not game-runtime validation."
+  },
+  "geography": "Use the native 2330x1520 source pixels. Do not reconstruct clipped land, extend Africa south of its current approximately 18S crop, move borders, or repaint physical terrain. Parent labels are inherited geographic review labels, not exact modern coverage or historical sovereign borders.",
+  "sources": [
+    {
+      "title": "Arctic Council \u00e2\u20ac\u201d Arctic Peoples",
+      "url": "https://arctic-council.org/explore/topics/arctic-peoples/",
+      "use": "Context only: Arctic terrain is inhabited; do not equate tundra with empty land."
+    },
+    {
+      "title": "Circumpolar Arctic Vegetation Map",
+      "url": "https://geobotany.uaf.edu/cavm/",
+      "use": "Context only: tundra and forest limits are ecological data distinct from this uniform source raster. No registered CAVM data were applied."
+    },
+    {
+      "title": "Campaign Editor official documentation",
+      "url": "https://github.com/Pfadfinder-Adam/RTW-M2TW-Campaign-Editor",
+      "use": "Editor versus game-engine limitations; no capacity or runtime test claimed."
+    },
+    {
+      "title": "Beck et al. (2023) Koppen-Geiger map source",
+      "url": "https://www.gloh2o.org/koppen/",
+      "use": "Attribution, legend interpretation and modern time-period limitation."
+    },
+    {
+      "title": "User linked Koppen classification reference",
+      "url": "https://en.wikipedia.org/wiki/K%C3%B6ppen_climate_classification",
+      "use": "Classification reference; ET tundra, EF ice cap, Dfc/Dfd subarctic."
+    }
+  ]
+}

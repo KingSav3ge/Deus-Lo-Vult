@@ -1,0 +1,34 @@
+{
+  "status": "Approximate coast-registered climate guidance; not engine terrain or medieval settlement evidence",
+  "source_sha256": "3376909f01924f631b7c8b0f98c3574366016583fb2538cb5e8ab677aa5c1f45",
+  "reference_sha256": "256cf4a0004477fbbb164f4273613bafd3491370555b33035e0c63cca429ef59",
+  "transform_equations": [
+    "reference_x=p0+p1*(source_x-1900)+p2*(source_y-100)",
+    "reference_y=p3+p4*(source_x-1900)+p5*(source_y-100)"
+  ],
+  "parameters": [
+    565.4125376414338,
+    0.26288869561391626,
+    0.030698037520363874,
+    125.90960331028775,
+    0.0003315152787691375,
+    0.13425779374734792
+  ],
+  "coast_samples": 1377,
+  "coast_rms_reference_pixels": 1.6660355394565396,
+  "coast_median_absolute_reference_pixels": 1.0750335158926987,
+  "land_sea_agreement_sampled": 0.9407534246575342,
+  "all_northern_placeholder_pixels": 89281,
+  "coarse_climate_pixels": 7934,
+  "detail_review_pixels": 81347,
+  "polar_et_guide_pixels": 2531,
+  "polar_ef_guide_pixels": 942,
+  "uncertainty_band_source_pixels": 13,
+  "offshore_whole_component_threshold": 2000,
+  "limitations": [
+    "User-supplied modern climate map used as a review guide, not a medieval climate reconstruction.",
+    "ET tundra can be inhabited; coarse resolution here asserts no absence of Indigenous populations.",
+    "Existing northern ground/climate/height layers are uniform placeholders and were not modified.",
+    "No permanent ice, impassability, habitation or exact treeline is newly asserted by this screenshot fit."
+  ]
+}

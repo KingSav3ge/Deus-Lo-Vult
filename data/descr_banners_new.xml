@@ -1,0 +1,966 @@
+<Banners>
+   <Settings>
+      <General Scale="0.5" MinSizeDistance="114" PastMinDistanceScale="0.0074" DebugSizes="0">
+         <!--Scale - scale applied to all banners-->
+         <!--MinSizeDistance - banners further away then this distance use PastMinDistanceScale to control their screen size-->
+      </General>
+      <RoutingColour R="255" G="255" B="255"/>
+      <OutOfControlColour R="255" G="0" B="0"/>
+      <NauseaColour R="0" G="255" B="0"/>
+      <SelectedBanner Overbrighten="255" BouncingAmplitude="0.10" BoundingFrequency="3">
+         <!--Overbrighten 0-255 value: 0 - black, 128 - no overbright, 255 - double overbright-->
+         <!--BoundingScale: 1.0 - no scale, larger number - bigger banner-->
+      </SelectedBanner>
+      <Fading Time="1.5" Distance="10"><!--Times are in seconds, Distance in meters--></Fading>
+      <Waves>
+         <Wave WindSpeed="1.0">
+            <Wave0 Amplitude="0.7" Speed="7" FrequencyX="-1.0" FrequencyY="0.35"/>
+            <Wave1 Amplitude="0.4" Speed="2.5" FrequencyX="-0.15" FrequencyY="1.0"/>
+            <Wave2 Amplitude="0.05" Speed="8" FrequencyX="-1.0" FrequencyY="0.0"/>
+            <Wave3 Amplitude="0.1" Speed="8" FrequencyX="0.0" FrequencyY="1.0"/>
+         </Wave>
+      </Waves>
+      <MainSelectSize Width="2.5" Height="2" OffsetX="1.5" OffsetY="7.0"/>
+      <GeneralSelectSize Width="2.5" Height="2" OffsetX="0.0" OffsetY="7.0"/>
+   </Settings>
+   <FactionBanners>
+      <!--textures should contain factions Ally0, Ally1, Ally2 and Enemy0, Enemy1, Enemy2, Enemy3 - these are used for multiplayer-->
+      <Banner Name="FactionBanner_TEST" MainMesh="data\banners\test_banner\new_banner_test_main.mesh" MiniMesh="data\banners\test_banner\new_banner_test_experience.mesh" GeneralMesh="data\banners\test_banner\new_banner_test_main.mesh" BuildingMesh="data\banners\test_banner\new_banner_test_main.mesh" EffectOffsetX="0.0" EffectOffsetY="6.0" EffectOffsetZ="0.0">
+         <Textures>
+            <Texture Faction="England" DiffuseMap="banners\test_banner\test_textures\test_banner_all.texture" TranslucencyMap="banners\test_banner\test_textures\test_banner_all_trans.texture"/>
+            <Texture Faction="Ally0" DiffuseMap="banners\test_banner\test_textures\test_banner_all.texture" TranslucencyMap="banners\test_banner\test_textures\test_banner_all_trans.texture"/>
+            <Texture Faction="Enemy0" DiffuseMap="banners\test_banner\test_textures\test_banner_all.texture" TranslucencyMap="banners\test_banner\test_textures\test_banner_all_trans.texture"/>
+         </Textures>
+      </Banner>
+      <Banner Name="main_spear" MainMesh="data\banners\main_spear.mesh" MiniMesh="data\banners\mini_spear.mesh" GeneralMesh="data\banners\main_general.mesh" BuildingMesh="data\banners\main_spear.mesh" EffectOffsetX="0.0" EffectOffsetY="8.1" EffectOffsetZ="-0.1">
+         <Textures>
+            <Texture Faction="England" DiffuseMap="banners\textures\Faction_banner_england.texture" TranslucencyMap="banners\textures\Faction_banner_england_trans.texture"/>
+            <Texture Faction="France" DiffuseMap="banners\textures\Faction_banner_france.texture" TranslucencyMap="banners\textures\Faction_banner_france_trans.texture"/>
+            <Texture Faction="elo" DiffuseMap="banners\textures\Faction_banner_elo.texture" TranslucencyMap="banners\textures\Faction_banner_elo_trans.texture"/>    
+	    <Texture Faction="Flanders" DiffuseMap="banners\textures\Faction_banner_flanders.texture" TranslucencyMap="banners\textures\Faction_banner_flanders_trans.texture"/>
+	<Texture Faction="Ireland" DiffuseMap="banners\textures\Faction_banner_ireland.texture" TranslucencyMap="banners\textures\Faction_banner_ireland_trans.texture"/>
+	<Texture Faction="Hre" DiffuseMap="banners\textures\Faction_banner_hre.texture" TranslucencyMap="banners\textures\Faction_banner_hre_trans.texture"/>
+            <Texture Faction="Spain" DiffuseMap="banners\textures\Faction_banner_spain.texture" TranslucencyMap="banners\textures\Faction_banner_spain_trans.texture"/>
+            <Texture Faction="Venice" DiffuseMap="banners\textures\Faction_banner_venice.texture" TranslucencyMap="banners\textures\Faction_banner_venice_trans.texture"/>
+            <Texture Faction="Sicily" DiffuseMap="banners\textures\Faction_banner_sicily.texture" TranslucencyMap="banners\textures\Faction_banner_sicily_trans.texture"/>
+            <Texture Faction="Milan" DiffuseMap="banners\textures\Faction_banner_milan.texture" TranslucencyMap="banners\textures\Faction_banner_milan_trans.texture"/>
+            <Texture Faction="Armenia" DiffuseMap="banners\textures\Faction_banner_armenia.texture" TranslucencyMap="banners\textures\Faction_banner_armenia_trans.texture"/>
+	    <Texture Faction="Scotland" DiffuseMap="banners\textures\Faction_banner_scotland.texture" TranslucencyMap="banners\textures\Faction_banner_scotland_trans.texture"/>
+            <Texture Faction="Byzantium" DiffuseMap="banners\textures\Faction_banner_byzantium.texture" TranslucencyMap="banners\textures\Faction_banner_byzantium_trans.texture"/>
+            <Texture Faction="Russia" DiffuseMap="banners\textures\Faction_banner_russia.texture" TranslucencyMap="banners\textures\Faction_banner_russia_trans.texture"/>
+            <Texture Faction="Kiev" DiffuseMap="banners\textures\Faction_banner_kiev.texture" TranslucencyMap="banners\textures\Faction_banner_kiev_trans.texture"/>
+	    <Texture Faction="Moors" DiffuseMap="banners\textures\Faction_banner_moors.texture" TranslucencyMap="banners\textures\Faction_banner_moors_trans.texture"/>
+	    <Texture Faction="lit" DiffuseMap="banners\textures\Faction_banner_lit.texture" TranslucencyMap="banners\textures\Faction_banner_lit_trans.texture"/>
+	    <Texture Faction="teutons" DiffuseMap="banners\textures\Faction_banner_teutons.texture" TranslucencyMap="banners\textures\Faction_banner_teutons_trans.texture"/>
+	    <Texture Faction="Turks" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="Egypt" DiffuseMap="banners\textures\Faction_banner_egypt.texture" TranslucencyMap="banners\textures\Faction_banner_egypt_trans.texture"/>
+            <Texture Faction="Hedjaz" DiffuseMap="banners\textures\Faction_banner_hedjaz.texture" TranslucencyMap="banners\textures\Faction_banner_hedjaz_trans.texture"/>
+	    <Texture Faction="Denmark" DiffuseMap="banners\textures\Faction_banner_denmark.texture" TranslucencyMap="banners\textures\Faction_banner_denmark_trans.texture"/>
+	    <Texture Faction="Norway" DiffuseMap="banners\textures\Faction_banner_norway.texture" TranslucencyMap="banners\textures\Faction_banner_norway_trans.texture"/>
+            <Texture Faction="Poland" DiffuseMap="banners\textures\Faction_banner_poland.texture" TranslucencyMap="banners\textures\Faction_banner_poland_trans.texture"/>
+            <Texture Faction="Portugal" DiffuseMap="banners\textures\Faction_banner_portugal.texture" TranslucencyMap="banners\textures\Faction_banner_portugal_trans.texture"/>
+            <Texture Faction="Hungary" DiffuseMap="banners\textures\Faction_banner_hungary.texture" TranslucencyMap="banners\textures\Faction_banner_hungary_trans.texture"/>
+            <Texture Faction="Papal_states" DiffuseMap="banners\textures\Faction_banner_papal_states.texture" TranslucencyMap="banners\textures\Faction_banner_papal_states_trans.texture"/>
+            <Texture Faction="Aztecs" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="Mongols" DiffuseMap="banners\textures\Faction_banner_mongols.texture" TranslucencyMap="banners\textures\Faction_banner_mongols_trans.texture"/>
+            <Texture Faction="Timurids" DiffuseMap="banners\textures\Faction_banner_georgia.texture" TranslucencyMap="banners\textures\Faction_banner_georgia_trans.texture"/>
+            <Texture Faction="Rebels" DiffuseMap="banners\textures\Faction_banner_rebels.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Ally0" DiffuseMap="banners\textures\Faction_banner_ally0.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Ally1" DiffuseMap="banners\textures\Faction_banner_ally1.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Ally2" DiffuseMap="banners\textures\Faction_banner_ally2.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Ally3" DiffuseMap="banners\textures\Faction_banner_ally3.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Ally4" DiffuseMap="banners\textures\Faction_banner_ally4.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Ally5" DiffuseMap="banners\textures\Faction_banner_ally5.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy0" DiffuseMap="banners\textures\Faction_banner_enemy0.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy1" DiffuseMap="banners\textures\Faction_banner_enemy1.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy2" DiffuseMap="banners\textures\Faction_banner_enemy2.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy3" DiffuseMap="banners\textures\Faction_banner_enemy3.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy4" DiffuseMap="banners\textures\Faction_banner_enemy4.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy5" DiffuseMap="banners\textures\Faction_banner_enemy5.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy6" DiffuseMap="banners\textures\Faction_banner_enemy6.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Normans" DiffuseMap="banners\textures\Faction_banner_england.texture" TranslucencyMap="banners\textures\Faction_banner_england_trans.texture"/>
+            <Texture Faction="Slave" DiffuseMap="banners\textures\Faction_banner_rebels.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+                     
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+                  <Texture Faction="antioch" DiffuseMap="banners\textures\Faction_banner_elo.texture" TranslucencyMap="banners\textures\Faction_banner_elo_trans.texture"/>
+            <Texture Faction="apachean" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="aragon" DiffuseMap="banners\textures\Faction_banner_spain.texture" TranslucencyMap="banners\textures\Faction_banner_spain_trans.texture"/>
+            <Texture Faction="barons_alliance" DiffuseMap="banners\textures\Faction_banner_england.texture" TranslucencyMap="banners\textures\Faction_banner_england_trans.texture"/>
+            <Texture Faction="berbers" DiffuseMap="banners\textures\Faction_banner_moors.texture" TranslucencyMap="banners\textures\Faction_banner_moors_trans.texture"/>
+            <Texture Faction="bulgaria" DiffuseMap="banners\textures\Faction_banner_byzantium.texture" TranslucencyMap="banners\textures\Faction_banner_byzantium_trans.texture"/>
+            <Texture Faction="chichimeca" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="cumans" DiffuseMap="banners\textures\Faction_banner_mongols.texture" TranslucencyMap="banners\textures\Faction_banner_mongols_trans.texture"/>
+            <Texture Faction="kalmar_union" DiffuseMap="banners\textures\Faction_banner_denmark.texture" TranslucencyMap="banners\textures\Faction_banner_denmark_trans.texture"/>
+            <Texture Faction="karaman" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="kwarezm" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="makuria" DiffuseMap="banners\textures\Faction_banner_egypt.texture" TranslucencyMap="banners\textures\Faction_banner_egypt_trans.texture"/>
+            <Texture Faction="mayans" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="miskito" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="moscow" DiffuseMap="banners\textures\Faction_banner_russia.texture" TranslucencyMap="banners\textures\Faction_banner_russia_trans.texture"/>
+            <Texture Faction="persians" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="tarascans" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="tlaxcalans" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="utes" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="vladimir" DiffuseMap="banners\textures\Faction_banner_russia.texture" TranslucencyMap="banners\textures\Faction_banner_russia_trans.texture"/>
+            <Texture Faction="wales" DiffuseMap="banners\textures\Faction_banner_england.texture" TranslucencyMap="banners\textures\Faction_banner_england_trans.texture"/>
+            <Texture Faction="dlva_spain_formed" DiffuseMap="banners\textures\Faction_banner_spain.texture" TranslucencyMap="banners\textures\Faction_banner_spain_trans.texture"/>
+            <Texture Faction="kingdom_of_leon" DiffuseMap="banners\textures\Faction_banner_spain.texture" TranslucencyMap="banners\textures\Faction_banner_spain_trans.texture"/>
+            <Texture Faction="kingdom_of_navarre" DiffuseMap="banners\textures\Faction_banner_spain.texture" TranslucencyMap="banners\textures\Faction_banner_spain_trans.texture"/>
+            <Texture Faction="dlva_timurid_empire" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="dlva_russia_formed" DiffuseMap="banners\textures\Faction_banner_russia.texture" TranslucencyMap="banners\textures\Faction_banner_russia_trans.texture"/>
+            <Texture Faction="dlva_cahokia" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_caddo" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_wichita" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_pawnee" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_pueblo" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_haudenosaunee" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_mikmaq" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_abenaki" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_taino" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_timucua" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="sweden" DiffuseMap="banners\textures\Faction_banner_denmark.texture" TranslucencyMap="banners\textures\Faction_banner_denmark_trans.texture"/>
+            <Texture Faction="dlva_cree" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_ojibwe" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_algonquin" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_innu" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_blackfoot" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_dakota" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="muisca" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="tairona" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="zenu" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="marajoara" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_ilkhanate" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+                  <Texture Faction="bohemia" DiffuseMap="banners\textures\Faction_banner_hre.texture" TranslucencyMap="banners\textures\Faction_banner_hre_trans.texture"/>
+            <Texture Faction="serbia" DiffuseMap="banners\textures\Faction_banner_byzantium.texture" TranslucencyMap="banners\textures\Faction_banner_byzantium_trans.texture"/>
+            <Texture Faction="bosnia" DiffuseMap="banners\textures\Faction_banner_hungary.texture" TranslucencyMap="banners\textures\Faction_banner_hungary_trans.texture"/>
+            <Texture Faction="brittany" DiffuseMap="banners\textures\Faction_banner_france.texture" TranslucencyMap="banners\textures\Faction_banner_france_trans.texture"/>
+            <Texture Faction="toulouse" DiffuseMap="banners\textures\Faction_banner_france.texture" TranslucencyMap="banners\textures\Faction_banner_france_trans.texture"/>
+            <Texture Faction="genoa" DiffuseMap="banners\textures\Faction_banner_venice.texture" TranslucencyMap="banners\textures\Faction_banner_venice_trans.texture"/>
+            <Texture Faction="florence" DiffuseMap="banners\textures\Faction_banner_venice.texture" TranslucencyMap="banners\textures\Faction_banner_venice_trans.texture"/>
+            <Texture Faction="pisa" DiffuseMap="banners\textures\Faction_banner_venice.texture" TranslucencyMap="banners\textures\Faction_banner_venice_trans.texture"/>
+            <Texture Faction="siena" DiffuseMap="banners\textures\Faction_banner_venice.texture" TranslucencyMap="banners\textures\Faction_banner_venice_trans.texture"/>
+            <Texture Faction="iceland" DiffuseMap="banners\textures\Faction_banner_norway.texture" TranslucencyMap="banners\textures\Faction_banner_norway_trans.texture"/>
+            <Texture Faction="abbasids" DiffuseMap="banners\textures\Faction_banner_egypt.texture" TranslucencyMap="banners\textures\Faction_banner_egypt_trans.texture"/>
+            <Texture Faction="zengids_aleppo" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="zengids_mosul" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="tripoli" DiffuseMap="banners\textures\Faction_banner_elo.texture" TranslucencyMap="banners\textures\Faction_banner_elo_trans.texture"/>
+      </Textures>
+      </Banner>
+      <Banner Name="main_infantry" MainMesh="data\banners\main_infantry.mesh" MiniMesh="data\banners\mini_infantry.mesh" GeneralMesh="data\banners\main_general.mesh" BuildingMesh="data\banners\main_spear.mesh" EffectOffsetX="0.0" EffectOffsetY="8.9" EffectOffsetZ="-0.1">
+         <Textures>
+            <Texture Faction="England" DiffuseMap="banners\textures\Faction_banner_england.texture" TranslucencyMap="banners\textures\Faction_banner_england_trans.texture"/>
+            <Texture Faction="France" DiffuseMap="banners\textures\Faction_banner_france.texture" TranslucencyMap="banners\textures\Faction_banner_france_trans.texture"/>
+            <Texture Faction="elo" DiffuseMap="banners\textures\Faction_banner_elo.texture" TranslucencyMap="banners\textures\Faction_banner_elo_trans.texture"/>    
+	    <Texture Faction="Flanders" DiffuseMap="banners\textures\Faction_banner_flanders.texture" TranslucencyMap="banners\textures\Faction_banner_flanders_trans.texture"/>	
+	<Texture Faction="Ireland" DiffuseMap="banners\textures\Faction_banner_ireland.texture" TranslucencyMap="banners\textures\Faction_banner_ireland_trans.texture"/>
+	<Texture Faction="Hre" DiffuseMap="banners\textures\Faction_banner_hre.texture" TranslucencyMap="banners\textures\Faction_banner_hre_trans.texture"/>
+            <Texture Faction="Spain" DiffuseMap="banners\textures\Faction_banner_spain.texture" TranslucencyMap="banners\textures\Faction_banner_spain_trans.texture"/>
+            <Texture Faction="Venice" DiffuseMap="banners\textures\Faction_banner_venice.texture" TranslucencyMap="banners\textures\Faction_banner_venice_trans.texture"/>
+            <Texture Faction="Sicily" DiffuseMap="banners\textures\Faction_banner_sicily.texture" TranslucencyMap="banners\textures\Faction_banner_sicily_trans.texture"/>
+            <Texture Faction="Milan" DiffuseMap="banners\textures\Faction_banner_milan.texture" TranslucencyMap="banners\textures\Faction_banner_milan_trans.texture"/>
+            <Texture Faction="Armenia" DiffuseMap="banners\textures\Faction_banner_armenia.texture" TranslucencyMap="banners\textures\Faction_banner_armenia_trans.texture"/>
+	    <Texture Faction="Scotland" DiffuseMap="banners\textures\Faction_banner_scotland.texture" TranslucencyMap="banners\textures\Faction_banner_scotland_trans.texture"/>
+            <Texture Faction="Byzantium" DiffuseMap="banners\textures\Faction_banner_byzantium.texture" TranslucencyMap="banners\textures\Faction_banner_byzantium_trans.texture"/>
+            <Texture Faction="Russia" DiffuseMap="banners\textures\Faction_banner_russia.texture" TranslucencyMap="banners\textures\Faction_banner_russia_trans.texture"/>
+            <Texture Faction="Kiev" DiffuseMap="banners\textures\Faction_banner_kiev.texture" TranslucencyMap="banners\textures\Faction_banner_kiev_trans.texture"/>
+	    <Texture Faction="lit" DiffuseMap="banners\textures\Faction_banner_lit.texture" TranslucencyMap="banners\textures\Faction_banner_lit_trans.texture"/>
+	    <Texture Faction="teutons" DiffuseMap="banners\textures\Faction_banner_teutons.texture" TranslucencyMap="banners\textures\Faction_banner_teutons_trans.texture"/>
+	    <Texture Faction="Moors" DiffuseMap="banners\textures\Faction_banner_moors.texture" TranslucencyMap="banners\textures\Faction_banner_moors_trans.texture"/>
+            <Texture Faction="Turks" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="Egypt" DiffuseMap="banners\textures\Faction_banner_egypt.texture" TranslucencyMap="banners\textures\Faction_banner_egypt_trans.texture"/>
+            <Texture Faction="Hedjaz" DiffuseMap="banners\textures\Faction_banner_hedjaz.texture" TranslucencyMap="banners\textures\Faction_banner_hedjaz_trans.texture"/>
+	    <Texture Faction="Denmark" DiffuseMap="banners\textures\Faction_banner_denmark.texture" TranslucencyMap="banners\textures\Faction_banner_denmark_trans.texture"/>
+	    <Texture Faction="Norway" DiffuseMap="banners\textures\Faction_banner_norway.texture" TranslucencyMap="banners\textures\Faction_banner_norway_trans.texture"/>
+            <Texture Faction="Poland" DiffuseMap="banners\textures\Faction_banner_poland.texture" TranslucencyMap="banners\textures\Faction_banner_poland_trans.texture"/>
+            <Texture Faction="Portugal" DiffuseMap="banners\textures\Faction_banner_portugal.texture" TranslucencyMap="banners\textures\Faction_banner_portugal_trans.texture"/>
+            <Texture Faction="Hungary" DiffuseMap="banners\textures\Faction_banner_hungary.texture" TranslucencyMap="banners\textures\Faction_banner_hungary_trans.texture"/>
+            <Texture Faction="Papal_states" DiffuseMap="banners\textures\Faction_banner_papal_states.texture" TranslucencyMap="banners\textures\Faction_banner_papal_states_trans.texture"/>
+            <Texture Faction="Aztecs" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="Mongols" DiffuseMap="banners\textures\Faction_banner_mongols.texture" TranslucencyMap="banners\textures\Faction_banner_mongols_trans.texture"/>
+            <Texture Faction="Timurids" DiffuseMap="banners\textures\Faction_banner_georgia.texture" TranslucencyMap="banners\textures\Faction_banner_georgia_trans.texture"/>
+            <Texture Faction="Rebels" DiffuseMap="banners\textures\Faction_banner_rebels.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Ally0" DiffuseMap="banners\textures\Faction_banner_ally0.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Ally1" DiffuseMap="banners\textures\Faction_banner_ally1.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Ally2" DiffuseMap="banners\textures\Faction_banner_ally2.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Ally3" DiffuseMap="banners\textures\Faction_banner_ally3.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Ally4" DiffuseMap="banners\textures\Faction_banner_ally4.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Ally5" DiffuseMap="banners\textures\Faction_banner_ally5.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy0" DiffuseMap="banners\textures\Faction_banner_enemy0.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy1" DiffuseMap="banners\textures\Faction_banner_enemy1.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy2" DiffuseMap="banners\textures\Faction_banner_enemy2.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy3" DiffuseMap="banners\textures\Faction_banner_enemy3.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy4" DiffuseMap="banners\textures\Faction_banner_enemy4.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy5" DiffuseMap="banners\textures\Faction_banner_enemy5.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy6" DiffuseMap="banners\textures\Faction_banner_enemy6.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Normans" DiffuseMap="banners\textures\Faction_banner_england.texture" TranslucencyMap="banners\textures\Faction_banner_england_trans.texture"/>
+            <Texture Faction="Slave" DiffuseMap="banners\textures\Faction_banner_rebels.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+                     
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+                  <Texture Faction="antioch" DiffuseMap="banners\textures\Faction_banner_elo.texture" TranslucencyMap="banners\textures\Faction_banner_elo_trans.texture"/>
+            <Texture Faction="apachean" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="aragon" DiffuseMap="banners\textures\Faction_banner_spain.texture" TranslucencyMap="banners\textures\Faction_banner_spain_trans.texture"/>
+            <Texture Faction="barons_alliance" DiffuseMap="banners\textures\Faction_banner_england.texture" TranslucencyMap="banners\textures\Faction_banner_england_trans.texture"/>
+            <Texture Faction="berbers" DiffuseMap="banners\textures\Faction_banner_moors.texture" TranslucencyMap="banners\textures\Faction_banner_moors_trans.texture"/>
+            <Texture Faction="bulgaria" DiffuseMap="banners\textures\Faction_banner_byzantium.texture" TranslucencyMap="banners\textures\Faction_banner_byzantium_trans.texture"/>
+            <Texture Faction="chichimeca" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="cumans" DiffuseMap="banners\textures\Faction_banner_mongols.texture" TranslucencyMap="banners\textures\Faction_banner_mongols_trans.texture"/>
+            <Texture Faction="kalmar_union" DiffuseMap="banners\textures\Faction_banner_denmark.texture" TranslucencyMap="banners\textures\Faction_banner_denmark_trans.texture"/>
+            <Texture Faction="karaman" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="kwarezm" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="makuria" DiffuseMap="banners\textures\Faction_banner_egypt.texture" TranslucencyMap="banners\textures\Faction_banner_egypt_trans.texture"/>
+            <Texture Faction="mayans" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="miskito" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="moscow" DiffuseMap="banners\textures\Faction_banner_russia.texture" TranslucencyMap="banners\textures\Faction_banner_russia_trans.texture"/>
+            <Texture Faction="persians" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="tarascans" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="tlaxcalans" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="utes" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="vladimir" DiffuseMap="banners\textures\Faction_banner_russia.texture" TranslucencyMap="banners\textures\Faction_banner_russia_trans.texture"/>
+            <Texture Faction="wales" DiffuseMap="banners\textures\Faction_banner_england.texture" TranslucencyMap="banners\textures\Faction_banner_england_trans.texture"/>
+            <Texture Faction="dlva_spain_formed" DiffuseMap="banners\textures\Faction_banner_spain.texture" TranslucencyMap="banners\textures\Faction_banner_spain_trans.texture"/>
+            <Texture Faction="kingdom_of_leon" DiffuseMap="banners\textures\Faction_banner_spain.texture" TranslucencyMap="banners\textures\Faction_banner_spain_trans.texture"/>
+            <Texture Faction="kingdom_of_navarre" DiffuseMap="banners\textures\Faction_banner_spain.texture" TranslucencyMap="banners\textures\Faction_banner_spain_trans.texture"/>
+            <Texture Faction="dlva_timurid_empire" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="dlva_russia_formed" DiffuseMap="banners\textures\Faction_banner_russia.texture" TranslucencyMap="banners\textures\Faction_banner_russia_trans.texture"/>
+            <Texture Faction="dlva_cahokia" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_caddo" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_wichita" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_pawnee" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_pueblo" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_haudenosaunee" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_mikmaq" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_abenaki" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_taino" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_timucua" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="sweden" DiffuseMap="banners\textures\Faction_banner_denmark.texture" TranslucencyMap="banners\textures\Faction_banner_denmark_trans.texture"/>
+            <Texture Faction="dlva_cree" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_ojibwe" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_algonquin" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_innu" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_blackfoot" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_dakota" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="muisca" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="tairona" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="zenu" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="marajoara" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_ilkhanate" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+                  <Texture Faction="bohemia" DiffuseMap="banners\textures\Faction_banner_hre.texture" TranslucencyMap="banners\textures\Faction_banner_hre_trans.texture"/>
+            <Texture Faction="serbia" DiffuseMap="banners\textures\Faction_banner_byzantium.texture" TranslucencyMap="banners\textures\Faction_banner_byzantium_trans.texture"/>
+            <Texture Faction="bosnia" DiffuseMap="banners\textures\Faction_banner_hungary.texture" TranslucencyMap="banners\textures\Faction_banner_hungary_trans.texture"/>
+            <Texture Faction="brittany" DiffuseMap="banners\textures\Faction_banner_france.texture" TranslucencyMap="banners\textures\Faction_banner_france_trans.texture"/>
+            <Texture Faction="toulouse" DiffuseMap="banners\textures\Faction_banner_france.texture" TranslucencyMap="banners\textures\Faction_banner_france_trans.texture"/>
+            <Texture Faction="genoa" DiffuseMap="banners\textures\Faction_banner_venice.texture" TranslucencyMap="banners\textures\Faction_banner_venice_trans.texture"/>
+            <Texture Faction="florence" DiffuseMap="banners\textures\Faction_banner_venice.texture" TranslucencyMap="banners\textures\Faction_banner_venice_trans.texture"/>
+            <Texture Faction="pisa" DiffuseMap="banners\textures\Faction_banner_venice.texture" TranslucencyMap="banners\textures\Faction_banner_venice_trans.texture"/>
+            <Texture Faction="siena" DiffuseMap="banners\textures\Faction_banner_venice.texture" TranslucencyMap="banners\textures\Faction_banner_venice_trans.texture"/>
+            <Texture Faction="iceland" DiffuseMap="banners\textures\Faction_banner_norway.texture" TranslucencyMap="banners\textures\Faction_banner_norway_trans.texture"/>
+            <Texture Faction="abbasids" DiffuseMap="banners\textures\Faction_banner_egypt.texture" TranslucencyMap="banners\textures\Faction_banner_egypt_trans.texture"/>
+            <Texture Faction="zengids_aleppo" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="zengids_mosul" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="tripoli" DiffuseMap="banners\textures\Faction_banner_elo.texture" TranslucencyMap="banners\textures\Faction_banner_elo_trans.texture"/>
+      </Textures>
+      </Banner>
+      <Banner Name="main_cavalry" MainMesh="data\banners\main_cavalry.mesh" MiniMesh="data\banners\mini_cavalry.mesh" GeneralMesh="data\banners\main_general.mesh" BuildingMesh="data\banners\main_spear.mesh" EffectOffsetX="0.0" EffectOffsetY="8.1" EffectOffsetZ="0.0">
+         <Textures>
+            <Texture Faction="England" DiffuseMap="banners\textures\Faction_banner_england.texture" TranslucencyMap="banners\textures\Faction_banner_england_trans.texture"/>
+            <Texture Faction="France" DiffuseMap="banners\textures\Faction_banner_france.texture" TranslucencyMap="banners\textures\Faction_banner_france_trans.texture"/>
+            <Texture Faction="elo" DiffuseMap="banners\textures\Faction_banner_elo.texture" TranslucencyMap="banners\textures\Faction_banner_elo_trans.texture"/>    
+	    <Texture Faction="Flanders" DiffuseMap="banners\textures\Faction_banner_flanders.texture" TranslucencyMap="banners\textures\Faction_banner_flanders_trans.texture"/>
+	<Texture Faction="Ireland" DiffuseMap="banners\textures\Faction_banner_ireland.texture" TranslucencyMap="banners\textures\Faction_banner_ireland_trans.texture"/>
+	<Texture Faction="Hre" DiffuseMap="banners\textures\Faction_banner_hre.texture" TranslucencyMap="banners\textures\Faction_banner_hre_trans.texture"/>
+            <Texture Faction="Spain" DiffuseMap="banners\textures\Faction_banner_spain.texture" TranslucencyMap="banners\textures\Faction_banner_spain_trans.texture"/>
+            <Texture Faction="Venice" DiffuseMap="banners\textures\Faction_banner_venice.texture" TranslucencyMap="banners\textures\Faction_banner_venice_trans.texture"/>
+            <Texture Faction="Sicily" DiffuseMap="banners\textures\Faction_banner_sicily.texture" TranslucencyMap="banners\textures\Faction_banner_sicily_trans.texture"/>
+            <Texture Faction="Milan" DiffuseMap="banners\textures\Faction_banner_milan.texture" TranslucencyMap="banners\textures\Faction_banner_milan_trans.texture"/>
+            <Texture Faction="Armenia" DiffuseMap="banners\textures\Faction_banner_armenia.texture" TranslucencyMap="banners\textures\Faction_banner_armenia_trans.texture"/>
+	    <Texture Faction="Scotland" DiffuseMap="banners\textures\Faction_banner_scotland.texture" TranslucencyMap="banners\textures\Faction_banner_scotland_trans.texture"/>
+            <Texture Faction="Byzantium" DiffuseMap="banners\textures\Faction_banner_byzantium.texture" TranslucencyMap="banners\textures\Faction_banner_byzantium_trans.texture"/>
+	    <Texture Faction="Russia" DiffuseMap="banners\textures\Faction_banner_russia.texture" TranslucencyMap="banners\textures\Faction_banner_russia_trans.texture"/>
+            <Texture Faction="Kiev" DiffuseMap="banners\textures\Faction_banner_kiev.texture" TranslucencyMap="banners\textures\Faction_banner_kiev_trans.texture"/>
+	    <Texture Faction="lit" DiffuseMap="banners\textures\Faction_banner_lit.texture" TranslucencyMap="banners\textures\Faction_banner_lit_trans.texture"/>
+	    <Texture Faction="teutons" DiffuseMap="banners\textures\Faction_banner_teutons.texture" TranslucencyMap="banners\textures\Faction_banner_teutons_trans.texture"/>
+	    <Texture Faction="Moors" DiffuseMap="banners\textures\Faction_banner_moors.texture" TranslucencyMap="banners\textures\Faction_banner_moors_trans.texture"/>
+            <Texture Faction="Turks" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="Egypt" DiffuseMap="banners\textures\Faction_banner_egypt.texture" TranslucencyMap="banners\textures\Faction_banner_egypt_trans.texture"/>
+            <Texture Faction="Hedjaz" DiffuseMap="banners\textures\Faction_banner_hedjaz.texture" TranslucencyMap="banners\textures\Faction_banner_hedjaz_trans.texture"/>
+	    <Texture Faction="Denmark" DiffuseMap="banners\textures\Faction_banner_denmark.texture" TranslucencyMap="banners\textures\Faction_banner_denmark_trans.texture"/>
+	    <Texture Faction="Norway" DiffuseMap="banners\textures\Faction_banner_norway.texture" TranslucencyMap="banners\textures\Faction_banner_norway_trans.texture"/>
+            <Texture Faction="Poland" DiffuseMap="banners\textures\Faction_banner_poland.texture" TranslucencyMap="banners\textures\Faction_banner_poland_trans.texture"/>
+            <Texture Faction="Portugal" DiffuseMap="banners\textures\Faction_banner_portugal.texture" TranslucencyMap="banners\textures\Faction_banner_portugal_trans.texture"/>
+            <Texture Faction="Hungary" DiffuseMap="banners\textures\Faction_banner_hungary.texture" TranslucencyMap="banners\textures\Faction_banner_hungary_trans.texture"/>
+            <Texture Faction="Papal_states" DiffuseMap="banners\textures\Faction_banner_papal_states.texture" TranslucencyMap="banners\textures\Faction_banner_papal_states_trans.texture"/>
+            <Texture Faction="Aztecs" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="Mongols" DiffuseMap="banners\textures\Faction_banner_mongols.texture" TranslucencyMap="banners\textures\Faction_banner_mongols_trans.texture"/>
+            <Texture Faction="Timurids" DiffuseMap="banners\textures\Faction_banner_georgia.texture" TranslucencyMap="banners\textures\Faction_banner_georgia_trans.texture"/>
+            <Texture Faction="Rebels" DiffuseMap="banners\textures\Faction_banner_rebels.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Ally0" DiffuseMap="banners\textures\Faction_banner_ally0.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Ally1" DiffuseMap="banners\textures\Faction_banner_ally1.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Ally2" DiffuseMap="banners\textures\Faction_banner_ally2.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Ally3" DiffuseMap="banners\textures\Faction_banner_ally3.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Ally4" DiffuseMap="banners\textures\Faction_banner_ally4.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Ally5" DiffuseMap="banners\textures\Faction_banner_ally5.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy0" DiffuseMap="banners\textures\Faction_banner_enemy0.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy1" DiffuseMap="banners\textures\Faction_banner_enemy1.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy2" DiffuseMap="banners\textures\Faction_banner_enemy2.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy3" DiffuseMap="banners\textures\Faction_banner_enemy3.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy4" DiffuseMap="banners\textures\Faction_banner_enemy4.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy5" DiffuseMap="banners\textures\Faction_banner_enemy5.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy6" DiffuseMap="banners\textures\Faction_banner_enemy6.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Normans" DiffuseMap="banners\textures\Faction_banner_england.texture" TranslucencyMap="banners\textures\Faction_banner_england_trans.texture"/>
+            <Texture Faction="Slave" DiffuseMap="banners\textures\Faction_banner_rebels.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+                     
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+                  <Texture Faction="antioch" DiffuseMap="banners\textures\Faction_banner_elo.texture" TranslucencyMap="banners\textures\Faction_banner_elo_trans.texture"/>
+            <Texture Faction="apachean" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="aragon" DiffuseMap="banners\textures\Faction_banner_spain.texture" TranslucencyMap="banners\textures\Faction_banner_spain_trans.texture"/>
+            <Texture Faction="barons_alliance" DiffuseMap="banners\textures\Faction_banner_england.texture" TranslucencyMap="banners\textures\Faction_banner_england_trans.texture"/>
+            <Texture Faction="berbers" DiffuseMap="banners\textures\Faction_banner_moors.texture" TranslucencyMap="banners\textures\Faction_banner_moors_trans.texture"/>
+            <Texture Faction="bulgaria" DiffuseMap="banners\textures\Faction_banner_byzantium.texture" TranslucencyMap="banners\textures\Faction_banner_byzantium_trans.texture"/>
+            <Texture Faction="chichimeca" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="cumans" DiffuseMap="banners\textures\Faction_banner_mongols.texture" TranslucencyMap="banners\textures\Faction_banner_mongols_trans.texture"/>
+            <Texture Faction="kalmar_union" DiffuseMap="banners\textures\Faction_banner_denmark.texture" TranslucencyMap="banners\textures\Faction_banner_denmark_trans.texture"/>
+            <Texture Faction="karaman" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="kwarezm" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="makuria" DiffuseMap="banners\textures\Faction_banner_egypt.texture" TranslucencyMap="banners\textures\Faction_banner_egypt_trans.texture"/>
+            <Texture Faction="mayans" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="miskito" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="moscow" DiffuseMap="banners\textures\Faction_banner_russia.texture" TranslucencyMap="banners\textures\Faction_banner_russia_trans.texture"/>
+            <Texture Faction="persians" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="tarascans" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="tlaxcalans" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="utes" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="vladimir" DiffuseMap="banners\textures\Faction_banner_russia.texture" TranslucencyMap="banners\textures\Faction_banner_russia_trans.texture"/>
+            <Texture Faction="wales" DiffuseMap="banners\textures\Faction_banner_england.texture" TranslucencyMap="banners\textures\Faction_banner_england_trans.texture"/>
+            <Texture Faction="dlva_spain_formed" DiffuseMap="banners\textures\Faction_banner_spain.texture" TranslucencyMap="banners\textures\Faction_banner_spain_trans.texture"/>
+            <Texture Faction="kingdom_of_leon" DiffuseMap="banners\textures\Faction_banner_spain.texture" TranslucencyMap="banners\textures\Faction_banner_spain_trans.texture"/>
+            <Texture Faction="kingdom_of_navarre" DiffuseMap="banners\textures\Faction_banner_spain.texture" TranslucencyMap="banners\textures\Faction_banner_spain_trans.texture"/>
+            <Texture Faction="dlva_timurid_empire" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="dlva_russia_formed" DiffuseMap="banners\textures\Faction_banner_russia.texture" TranslucencyMap="banners\textures\Faction_banner_russia_trans.texture"/>
+            <Texture Faction="dlva_cahokia" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_caddo" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_wichita" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_pawnee" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_pueblo" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_haudenosaunee" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_mikmaq" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_abenaki" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_taino" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_timucua" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="sweden" DiffuseMap="banners\textures\Faction_banner_denmark.texture" TranslucencyMap="banners\textures\Faction_banner_denmark_trans.texture"/>
+            <Texture Faction="dlva_cree" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_ojibwe" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_algonquin" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_innu" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_blackfoot" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_dakota" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="muisca" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="tairona" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="zenu" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="marajoara" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_ilkhanate" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+                  <Texture Faction="bohemia" DiffuseMap="banners\textures\Faction_banner_hre.texture" TranslucencyMap="banners\textures\Faction_banner_hre_trans.texture"/>
+            <Texture Faction="serbia" DiffuseMap="banners\textures\Faction_banner_byzantium.texture" TranslucencyMap="banners\textures\Faction_banner_byzantium_trans.texture"/>
+            <Texture Faction="bosnia" DiffuseMap="banners\textures\Faction_banner_hungary.texture" TranslucencyMap="banners\textures\Faction_banner_hungary_trans.texture"/>
+            <Texture Faction="brittany" DiffuseMap="banners\textures\Faction_banner_france.texture" TranslucencyMap="banners\textures\Faction_banner_france_trans.texture"/>
+            <Texture Faction="toulouse" DiffuseMap="banners\textures\Faction_banner_france.texture" TranslucencyMap="banners\textures\Faction_banner_france_trans.texture"/>
+            <Texture Faction="genoa" DiffuseMap="banners\textures\Faction_banner_venice.texture" TranslucencyMap="banners\textures\Faction_banner_venice_trans.texture"/>
+            <Texture Faction="florence" DiffuseMap="banners\textures\Faction_banner_venice.texture" TranslucencyMap="banners\textures\Faction_banner_venice_trans.texture"/>
+            <Texture Faction="pisa" DiffuseMap="banners\textures\Faction_banner_venice.texture" TranslucencyMap="banners\textures\Faction_banner_venice_trans.texture"/>
+            <Texture Faction="siena" DiffuseMap="banners\textures\Faction_banner_venice.texture" TranslucencyMap="banners\textures\Faction_banner_venice_trans.texture"/>
+            <Texture Faction="iceland" DiffuseMap="banners\textures\Faction_banner_norway.texture" TranslucencyMap="banners\textures\Faction_banner_norway_trans.texture"/>
+            <Texture Faction="abbasids" DiffuseMap="banners\textures\Faction_banner_egypt.texture" TranslucencyMap="banners\textures\Faction_banner_egypt_trans.texture"/>
+            <Texture Faction="zengids_aleppo" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="zengids_mosul" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="tripoli" DiffuseMap="banners\textures\Faction_banner_elo.texture" TranslucencyMap="banners\textures\Faction_banner_elo_trans.texture"/>
+      </Textures>
+      </Banner>
+      <Banner Name="main_missile" MainMesh="data\banners\main_missile.mesh" MiniMesh="data\banners\mini_missile.mesh" GeneralMesh="data\banners\main_general.mesh" BuildingMesh="data\banners\main_spear.mesh" EffectOffsetX="0.0" EffectOffsetY="8.1" EffectOffsetZ="0.0">
+         <Textures>
+            <Texture Faction="England" DiffuseMap="banners\textures\Faction_banner_england.texture" TranslucencyMap="banners\textures\Faction_banner_england_trans.texture"/>
+            <Texture Faction="France" DiffuseMap="banners\textures\Faction_banner_france.texture" TranslucencyMap="banners\textures\Faction_banner_france_trans.texture"/>
+            <Texture Faction="elo" DiffuseMap="banners\textures\Faction_banner_elo.texture" TranslucencyMap="banners\textures\Faction_banner_elo_trans.texture"/>    
+	    <Texture Faction="Flanders" DiffuseMap="banners\textures\Faction_banner_flanders.texture" TranslucencyMap="banners\textures\Faction_banner_flanders_trans.texture"/>
+	<Texture Faction="Ireland" DiffuseMap="banners\textures\Faction_banner_ireland.texture" TranslucencyMap="banners\textures\Faction_banner_ireland_trans.texture"/>
+	<Texture Faction="Hre" DiffuseMap="banners\textures\Faction_banner_hre.texture" TranslucencyMap="banners\textures\Faction_banner_hre_trans.texture"/>
+            <Texture Faction="Spain" DiffuseMap="banners\textures\Faction_banner_spain.texture" TranslucencyMap="banners\textures\Faction_banner_spain_trans.texture"/>
+            <Texture Faction="Venice" DiffuseMap="banners\textures\Faction_banner_venice.texture" TranslucencyMap="banners\textures\Faction_banner_venice_trans.texture"/>
+            <Texture Faction="Sicily" DiffuseMap="banners\textures\Faction_banner_sicily.texture" TranslucencyMap="banners\textures\Faction_banner_sicily_trans.texture"/>
+            <Texture Faction="Milan" DiffuseMap="banners\textures\Faction_banner_milan.texture" TranslucencyMap="banners\textures\Faction_banner_milan_trans.texture"/>
+            <Texture Faction="Armenia" DiffuseMap="banners\textures\Faction_banner_armenia.texture" TranslucencyMap="banners\textures\Faction_banner_armenia_trans.texture"/>
+	    <Texture Faction="Scotland" DiffuseMap="banners\textures\Faction_banner_scotland.texture" TranslucencyMap="banners\textures\Faction_banner_scotland_trans.texture"/>
+            <Texture Faction="Byzantium" DiffuseMap="banners\textures\Faction_banner_byzantium.texture" TranslucencyMap="banners\textures\Faction_banner_byzantium_trans.texture"/>
+	    <Texture Faction="Russia" DiffuseMap="banners\textures\Faction_banner_russia.texture" TranslucencyMap="banners\textures\Faction_banner_russia_trans.texture"/>
+            <Texture Faction="Kiev" DiffuseMap="banners\textures\Faction_banner_kiev.texture" TranslucencyMap="banners\textures\Faction_banner_kiev_trans.texture"/>
+            <Texture Faction="lit" DiffuseMap="banners\textures\Faction_banner_lit.texture" TranslucencyMap="banners\textures\Faction_banner_lit_trans.texture"/>
+	    <Texture Faction="teutons" DiffuseMap="banners\textures\Faction_banner_teutons.texture" TranslucencyMap="banners\textures\Faction_banner_teutons_trans.texture"/>
+	    <Texture Faction="Moors" DiffuseMap="banners\textures\Faction_banner_moors.texture" TranslucencyMap="banners\textures\Faction_banner_moors_trans.texture"/>
+            <Texture Faction="Turks" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="Egypt" DiffuseMap="banners\textures\Faction_banner_egypt.texture" TranslucencyMap="banners\textures\Faction_banner_egypt_trans.texture"/>
+            <Texture Faction="Hedjaz" DiffuseMap="banners\textures\Faction_banner_hedjaz.texture" TranslucencyMap="banners\textures\Faction_banner_hedjaz_trans.texture"/>
+	    <Texture Faction="Denmark" DiffuseMap="banners\textures\Faction_banner_denmark.texture" TranslucencyMap="banners\textures\Faction_banner_norway_trans.texture"/>
+	    <Texture Faction="Norway" DiffuseMap="banners\textures\Faction_banner_norway.texture" TranslucencyMap="banners\textures\Faction_banner_denmark_trans.texture"/>
+            <Texture Faction="Poland" DiffuseMap="banners\textures\Faction_banner_poland.texture" TranslucencyMap="banners\textures\Faction_banner_poland_trans.texture"/>
+            <Texture Faction="Portugal" DiffuseMap="banners\textures\Faction_banner_portugal.texture" TranslucencyMap="banners\textures\Faction_banner_portugal_trans.texture"/>
+            <Texture Faction="Hungary" DiffuseMap="banners\textures\Faction_banner_hungary.texture" TranslucencyMap="banners\textures\Faction_banner_hungary_trans.texture"/>
+            <Texture Faction="Papal_states" DiffuseMap="banners\textures\Faction_banner_papal_states.texture" TranslucencyMap="banners\textures\Faction_banner_papal_states_trans.texture"/>
+            <Texture Faction="Aztecs" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="Mongols" DiffuseMap="banners\textures\Faction_banner_mongols.texture" TranslucencyMap="banners\textures\Faction_banner_mongols_trans.texture"/>
+            <Texture Faction="Timurids" DiffuseMap="banners\textures\Faction_banner_georgia.texture" TranslucencyMap="banners\textures\Faction_banner_georgia_trans.texture"/>
+            <Texture Faction="Rebels" DiffuseMap="banners\textures\Faction_banner_rebels.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Ally0" DiffuseMap="banners\textures\Faction_banner_ally0.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Ally1" DiffuseMap="banners\textures\Faction_banner_ally1.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Ally2" DiffuseMap="banners\textures\Faction_banner_ally2.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Ally3" DiffuseMap="banners\textures\Faction_banner_ally3.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Ally4" DiffuseMap="banners\textures\Faction_banner_ally4.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Ally5" DiffuseMap="banners\textures\Faction_banner_ally5.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy0" DiffuseMap="banners\textures\Faction_banner_enemy0.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy1" DiffuseMap="banners\textures\Faction_banner_enemy1.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy2" DiffuseMap="banners\textures\Faction_banner_enemy2.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy3" DiffuseMap="banners\textures\Faction_banner_enemy3.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy4" DiffuseMap="banners\textures\Faction_banner_enemy4.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy5" DiffuseMap="banners\textures\Faction_banner_enemy5.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Enemy6" DiffuseMap="banners\textures\Faction_banner_enemy6.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+            <Texture Faction="Normans" DiffuseMap="banners\textures\Faction_banner_england.texture" TranslucencyMap="banners\textures\Faction_banner_england_trans.texture"/>
+            <Texture Faction="Slave" DiffuseMap="banners\textures\Faction_banner_rebels.texture" TranslucencyMap="banners\textures\Faction_banner_rebels_trans.texture"/>
+                     
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+                  <Texture Faction="antioch" DiffuseMap="banners\textures\Faction_banner_elo.texture" TranslucencyMap="banners\textures\Faction_banner_elo_trans.texture"/>
+            <Texture Faction="apachean" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="aragon" DiffuseMap="banners\textures\Faction_banner_spain.texture" TranslucencyMap="banners\textures\Faction_banner_spain_trans.texture"/>
+            <Texture Faction="barons_alliance" DiffuseMap="banners\textures\Faction_banner_england.texture" TranslucencyMap="banners\textures\Faction_banner_england_trans.texture"/>
+            <Texture Faction="berbers" DiffuseMap="banners\textures\Faction_banner_moors.texture" TranslucencyMap="banners\textures\Faction_banner_moors_trans.texture"/>
+            <Texture Faction="bulgaria" DiffuseMap="banners\textures\Faction_banner_byzantium.texture" TranslucencyMap="banners\textures\Faction_banner_byzantium_trans.texture"/>
+            <Texture Faction="chichimeca" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="cumans" DiffuseMap="banners\textures\Faction_banner_mongols.texture" TranslucencyMap="banners\textures\Faction_banner_mongols_trans.texture"/>
+            <Texture Faction="kalmar_union" DiffuseMap="banners\textures\Faction_banner_denmark.texture" TranslucencyMap="banners\textures\Faction_banner_norway_trans.texture"/>
+            <Texture Faction="karaman" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="kwarezm" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="makuria" DiffuseMap="banners\textures\Faction_banner_egypt.texture" TranslucencyMap="banners\textures\Faction_banner_egypt_trans.texture"/>
+            <Texture Faction="mayans" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="miskito" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="moscow" DiffuseMap="banners\textures\Faction_banner_russia.texture" TranslucencyMap="banners\textures\Faction_banner_russia_trans.texture"/>
+            <Texture Faction="persians" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="tarascans" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="tlaxcalans" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="utes" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="vladimir" DiffuseMap="banners\textures\Faction_banner_russia.texture" TranslucencyMap="banners\textures\Faction_banner_russia_trans.texture"/>
+            <Texture Faction="wales" DiffuseMap="banners\textures\Faction_banner_england.texture" TranslucencyMap="banners\textures\Faction_banner_england_trans.texture"/>
+            <Texture Faction="dlva_spain_formed" DiffuseMap="banners\textures\Faction_banner_spain.texture" TranslucencyMap="banners\textures\Faction_banner_spain_trans.texture"/>
+            <Texture Faction="kingdom_of_leon" DiffuseMap="banners\textures\Faction_banner_spain.texture" TranslucencyMap="banners\textures\Faction_banner_spain_trans.texture"/>
+            <Texture Faction="kingdom_of_navarre" DiffuseMap="banners\textures\Faction_banner_spain.texture" TranslucencyMap="banners\textures\Faction_banner_spain_trans.texture"/>
+            <Texture Faction="dlva_timurid_empire" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="dlva_russia_formed" DiffuseMap="banners\textures\Faction_banner_russia.texture" TranslucencyMap="banners\textures\Faction_banner_russia_trans.texture"/>
+            <Texture Faction="dlva_cahokia" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_caddo" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_wichita" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_pawnee" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_pueblo" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_haudenosaunee" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_mikmaq" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_abenaki" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_taino" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_timucua" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="sweden" DiffuseMap="banners\textures\Faction_banner_denmark.texture" TranslucencyMap="banners\textures\Faction_banner_norway_trans.texture"/>
+            <Texture Faction="dlva_cree" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_ojibwe" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_algonquin" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_innu" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_blackfoot" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_dakota" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="muisca" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="tairona" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="zenu" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="marajoara" DiffuseMap="banners\textures\Faction_banner_aztecs.texture" TranslucencyMap="banners\textures\Faction_banner_aztecs_trans.texture"/>
+            <Texture Faction="dlva_ilkhanate" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+                  <Texture Faction="bohemia" DiffuseMap="banners\textures\Faction_banner_hre.texture" TranslucencyMap="banners\textures\Faction_banner_hre_trans.texture"/>
+            <Texture Faction="serbia" DiffuseMap="banners\textures\Faction_banner_byzantium.texture" TranslucencyMap="banners\textures\Faction_banner_byzantium_trans.texture"/>
+            <Texture Faction="bosnia" DiffuseMap="banners\textures\Faction_banner_hungary.texture" TranslucencyMap="banners\textures\Faction_banner_hungary_trans.texture"/>
+            <Texture Faction="brittany" DiffuseMap="banners\textures\Faction_banner_france.texture" TranslucencyMap="banners\textures\Faction_banner_france_trans.texture"/>
+            <Texture Faction="toulouse" DiffuseMap="banners\textures\Faction_banner_france.texture" TranslucencyMap="banners\textures\Faction_banner_france_trans.texture"/>
+            <Texture Faction="genoa" DiffuseMap="banners\textures\Faction_banner_venice.texture" TranslucencyMap="banners\textures\Faction_banner_venice_trans.texture"/>
+            <Texture Faction="florence" DiffuseMap="banners\textures\Faction_banner_venice.texture" TranslucencyMap="banners\textures\Faction_banner_venice_trans.texture"/>
+            <Texture Faction="pisa" DiffuseMap="banners\textures\Faction_banner_venice.texture" TranslucencyMap="banners\textures\Faction_banner_venice_trans.texture"/>
+            <Texture Faction="siena" DiffuseMap="banners\textures\Faction_banner_venice.texture" TranslucencyMap="banners\textures\Faction_banner_venice_trans.texture"/>
+            <Texture Faction="iceland" DiffuseMap="banners\textures\Faction_banner_norway.texture" TranslucencyMap="banners\textures\Faction_banner_denmark_trans.texture"/>
+            <Texture Faction="abbasids" DiffuseMap="banners\textures\Faction_banner_egypt.texture" TranslucencyMap="banners\textures\Faction_banner_egypt_trans.texture"/>
+            <Texture Faction="zengids_aleppo" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="zengids_mosul" DiffuseMap="banners\textures\Faction_banner_turks.texture" TranslucencyMap="banners\textures\Faction_banner_turks_trans.texture"/>
+            <Texture Faction="tripoli" DiffuseMap="banners\textures\Faction_banner_elo.texture" TranslucencyMap="banners\textures\Faction_banner_elo_trans.texture"/>
+      </Textures>
+      </Banner>
+   </FactionBanners>
+   <UnitSpecificBanners>
+      <Banner Name="UnitBanner_TEST">
+         <MeshesAndTextures>
+            <MeshAndTexture Faction="England" Mesh="data\banners\main_spear.mesh" DiffuseMap="banners\textures\Faction_banner_england.texture" TranslucencyMap="banners\textures\Faction_banner_england_trans.texture"/>
+         </MeshesAndTextures>
+      </Banner>
+      <Banner Name="Hospitaller">
+         <MeshesAndTextures>
+            <MeshAndTexture Faction="England" Mesh="data\banners\special_unit_hospitallers.mesh" DiffuseMap="banners\textures\special_unit_hospitaller.texture" TranslucencyMap="banners\textures\special_unit_hospitaller_trans.texture"/>
+            <MeshAndTexture Faction="France" Mesh="data\banners\special_unit_hospitallers.mesh" DiffuseMap="banners\textures\special_unit_hospitaller.texture" TranslucencyMap="banners\textures\special_unit_hospitaller_trans.texture"/>
+            <MeshAndTexture Faction="elo" Mesh="data\banners\special_unit_hospitallers.mesh" DiffuseMap="banners\textures\special_unit_hospitaller.texture" TranslucencyMap="banners\textures\special_unit_hospitaller_trans.texture"/>    
+	    <MeshAndTexture Faction="Flanders" Mesh="data\banners\special_unit_hospitallers.mesh" DiffuseMap="banners\textures\special_unit_hospitaller.texture" TranslucencyMap="banners\textures\special_unit_hospitaller_trans.texture"/>	
+            <MeshAndTexture Faction="Venice" Mesh="data\banners\special_unit_hospitallers.mesh" DiffuseMap="banners\textures\special_unit_hospitaller.texture" TranslucencyMap="banners\textures\special_unit_hospitaller_trans.texture"/>
+            <MeshAndTexture Faction="Milan" Mesh="data\banners\special_unit_hospitallers.mesh" DiffuseMap="banners\textures\special_unit_hospitaller.texture" TranslucencyMap="banners\textures\special_unit_hospitaller_trans.texture"/>
+            <MeshAndTexture Faction="Scotland" Mesh="data\banners\special_unit_hospitallers.mesh" DiffuseMap="banners\textures\special_unit_hospitaller.texture" TranslucencyMap="banners\textures\special_unit_hospitaller_trans.texture"/>
+            <MeshAndTexture Faction="Denmark" Mesh="data\banners\special_unit_hospitallers.mesh" DiffuseMap="banners\textures\special_unit_hospitaller.texture" TranslucencyMap="banners\textures\special_unit_hospitaller_trans.texture"/>
+            <MeshAndTexture Faction="Poland" Mesh="data\banners\special_unit_hospitallers.mesh" DiffuseMap="banners\textures\special_unit_hospitaller.texture" TranslucencyMap="banners\textures\special_unit_hospitaller_trans.texture"/>
+            <MeshAndTexture Faction="Hungary" Mesh="data\banners\special_unit_hospitallers.mesh" DiffuseMap="banners\textures\special_unit_hospitaller.texture" TranslucencyMap="banners\textures\special_unit_hospitaller_trans.texture"/>
+            <MeshAndTexture Faction="Papal_states" Mesh="data\banners\special_unit_hospitallers.mesh" DiffuseMap="banners\textures\special_unit_hospitaller.texture" TranslucencyMap="banners\textures\special_unit_hospitaller_trans.texture"/>
+            <MeshAndTexture Faction="HRE" Mesh="data\banners\special_unit_hospitallers.mesh" DiffuseMap="banners\textures\special_unit_hospitaller.texture" TranslucencyMap="banners\textures\special_unit_hospitaller_trans.texture"/>
+            <MeshAndTexture Faction="Portugal" Mesh="data\banners\special_unit_hospitallers.mesh" DiffuseMap="banners\textures\special_unit_hospitaller.texture" TranslucencyMap="banners\textures\special_unit_hospitaller_trans.texture"/>
+         </MeshesAndTextures>
+      </Banner>
+      <Banner Name="Teutonic">
+         <MeshesAndTextures>
+            <MeshAndTexture Faction="England" Mesh="data\banners\special_unit_teutonic.mesh" DiffuseMap="banners\textures\special_unit_teutonic.texture" TranslucencyMap="banners\textures\special_unit_teutonic_trans.texture"/>
+            <MeshAndTexture Faction="France" Mesh="data\banners\special_unit_teutonic.mesh" DiffuseMap="banners\textures\special_unit_teutonic.texture" TranslucencyMap="banners\textures\special_unit_teutonic_trans.texture"/>
+	<MeshAndTexture Faction="Flanders" Mesh="data\banners\special_unit_teutonic.mesh" DiffuseMap="banners\textures\special_unit_teutonic.texture" TranslucencyMap="banners\textures\special_unit_teutonic_trans.texture"/>
+            <MeshAndTexture Faction="Venice" Mesh="data\banners\special_unit_teutonic.mesh" DiffuseMap="banners\textures\special_unit_teutonic.texture" TranslucencyMap="banners\textures\special_unit_teutonic_trans.texture"/>
+            <MeshAndTexture Faction="Milan" Mesh="data\banners\special_unit_teutonic.mesh" DiffuseMap="banners\textures\special_unit_teutonic.texture" TranslucencyMap="banners\textures\special_unit_teutonic_trans.texture"/>
+            <MeshAndTexture Faction="Scotland" Mesh="data\banners\special_unit_teutonic.mesh" DiffuseMap="banners\textures\special_unit_teutonic.texture" TranslucencyMap="banners\textures\special_unit_teutonic_trans.texture"/>
+            <MeshAndTexture Faction="Denmark" Mesh="data\banners\special_unit_teutonic.mesh" DiffuseMap="banners\textures\special_unit_teutonic.texture" TranslucencyMap="banners\textures\special_unit_teutonic_trans.texture"/>
+            <MeshAndTexture Faction="Poland" Mesh="data\banners\special_unit_teutonic.mesh" DiffuseMap="banners\textures\special_unit_teutonic.texture" TranslucencyMap="banners\textures\special_unit_teutonic_trans.texture"/>
+            <MeshAndTexture Faction="Hungary" Mesh="data\banners\special_unit_teutonic.mesh" DiffuseMap="banners\textures\special_unit_teutonic.texture" TranslucencyMap="banners\textures\special_unit_teutonic_trans.texture"/>
+            <MeshAndTexture Faction="Papal_states" Mesh="data\banners\special_unit_teutonic.mesh" DiffuseMap="banners\textures\special_unit_teutonic.texture" TranslucencyMap="banners\textures\special_unit_teutonic_trans.texture"/>
+            <MeshAndTexture Faction="HRE" Mesh="data\banners\special_unit_teutonic.mesh" DiffuseMap="banners\textures\special_unit_teutonic.texture" TranslucencyMap="banners\textures\special_unit_teutonic_trans.texture"/>
+            <MeshAndTexture Faction="Portugal" Mesh="data\banners\special_unit_teutonic.mesh" DiffuseMap="banners\textures\special_unit_teutonic.texture" TranslucencyMap="banners\textures\special_unit_teutonic_trans.texture"/>
+         </MeshesAndTextures>
+      </Banner>
+      <Banner Name="Templars">
+         <MeshesAndTextures>
+            <MeshAndTexture Faction="England" Mesh="data\banners\special_unit_templars.mesh" DiffuseMap="banners\textures\special_unit_templars.texture" TranslucencyMap="banners\textures\special_unit_templars_trans.texture"/>
+            <MeshAndTexture Faction="France" Mesh="data\banners\special_unit_templars.mesh" DiffuseMap="banners\textures\special_unit_templars.texture" TranslucencyMap="banners\textures\special_unit_templars_trans.texture"/>
+            <MeshAndTexture Faction="elo" Mesh="data\banners\special_unit_templars.mesh" DiffuseMap="banners\textures\special_unit_templars.texture" TranslucencyMap="banners\textures\special_unit_templars_trans.texture"/>    
+	    <MeshAndTexture Faction="Flanders" Mesh="data\banners\special_unit_templars.mesh" DiffuseMap="banners\textures\special_unit_templars.texture" TranslucencyMap="banners\textures\special_unit_templars_trans.texture"/>
+            <MeshAndTexture Faction="Venice" Mesh="data\banners\special_unit_templars.mesh" DiffuseMap="banners\textures\special_unit_templars.texture" TranslucencyMap="banners\textures\special_unit_templars_trans.texture"/>
+            <MeshAndTexture Faction="Milan" Mesh="data\banners\special_unit_templars.mesh" DiffuseMap="banners\textures\special_unit_templars.texture" TranslucencyMap="banners\textures\special_unit_templars_trans.texture"/>
+            <MeshAndTexture Faction="Scotland" Mesh="data\banners\special_unit_templars.mesh" DiffuseMap="banners\textures\special_unit_templars.texture" TranslucencyMap="banners\textures\special_unit_templars_trans.texture"/>
+            <MeshAndTexture Faction="Denmark" Mesh="data\banners\special_unit_templars.mesh" DiffuseMap="banners\textures\special_unit_templars.texture" TranslucencyMap="banners\textures\special_unit_templars_trans.texture"/>
+            <MeshAndTexture Faction="Poland" Mesh="data\banners\special_unit_templars.mesh" DiffuseMap="banners\textures\special_unit_templars.texture" TranslucencyMap="banners\textures\special_unit_templars_trans.texture"/>
+            <MeshAndTexture Faction="Hungary" Mesh="data\banners\special_unit_templars.mesh" DiffuseMap="banners\textures\special_unit_templars.texture" TranslucencyMap="banners\textures\special_unit_templars_trans.texture"/>
+            <MeshAndTexture Faction="Papal_states" Mesh="data\banners\special_unit_templars.mesh" DiffuseMap="banners\textures\special_unit_templars.texture" TranslucencyMap="banners\textures\special_unit_templars_trans.texture"/>
+            <MeshAndTexture Faction="HRE" Mesh="data\banners\special_unit_templars.mesh" DiffuseMap="banners\textures\special_unit_templars.texture" TranslucencyMap="banners\textures\special_unit_templars_trans.texture"/>
+            <MeshAndTexture Faction="Portugal" Mesh="data\banners\special_unit_templars.mesh" DiffuseMap="banners\textures\special_unit_templars.texture" TranslucencyMap="banners\textures\special_unit_templars_trans.texture"/>
+         </MeshesAndTextures>
+      </Banner>
+      <Banner Name="Santiago">
+         <MeshesAndTextures>
+            <MeshAndTexture Faction="England" Mesh="data\banners\special_unit_santiago.mesh" DiffuseMap="banners\textures\special_unit_santiago.texture" TranslucencyMap="banners\textures\special_unit_santiago_trans.texture"/>
+            <MeshAndTexture Faction="France" Mesh="data\banners\special_unit_santiago.mesh" DiffuseMap="banners\textures\special_unit_santiago.texture" TranslucencyMap="banners\textures\special_unit_santiago_trans.texture"/>
+            <MeshAndTexture Faction="elo" Mesh="data\banners\special_unit_santiago.mesh" DiffuseMap="banners\textures\special_unit_santiago.texture" TranslucencyMap="banners\textures\special_unit_santiago_trans.texture"/>   
+	    <MeshAndTexture Faction="Flanders" Mesh="data\banners\special_unit_santiago.mesh" DiffuseMap="banners\textures\special_unit_santiago.texture" TranslucencyMap="banners\textures\special_unit_santiago_trans.texture"/>
+            <MeshAndTexture Faction="Venice" Mesh="data\banners\special_unit_santiago.mesh" DiffuseMap="banners\textures\special_unit_santiago.texture" TranslucencyMap="banners\textures\special_unit_santiago_trans.texture"/>
+            <MeshAndTexture Faction="Milan" Mesh="data\banners\special_unit_santiago.mesh" DiffuseMap="banners\textures\special_unit_santiago.texture" TranslucencyMap="banners\textures\special_unit_santiago_trans.texture"/>
+            <MeshAndTexture Faction="Scotland" Mesh="data\banners\special_unit_santiago.mesh" DiffuseMap="banners\textures\special_unit_santiago.texture" TranslucencyMap="banners\textures\special_unit_santiago_trans.texture"/>
+            <MeshAndTexture Faction="Denmark" Mesh="data\banners\special_unit_santiago.mesh" DiffuseMap="banners\textures\special_unit_santiago.texture" TranslucencyMap="banners\textures\special_unit_santiago_trans.texture"/>
+            <MeshAndTexture Faction="Poland" Mesh="data\banners\special_unit_santiago.mesh" DiffuseMap="banners\textures\special_unit_santiago.texture" TranslucencyMap="banners\textures\special_unit_santiago_trans.texture"/>
+            <MeshAndTexture Faction="Hungary" Mesh="data\banners\special_unit_santiago.mesh" DiffuseMap="banners\textures\special_unit_santiago.texture" TranslucencyMap="banners\textures\special_unit_santiago_trans.texture"/>
+            <MeshAndTexture Faction="Papal_states" Mesh="data\banners\special_unit_santiago.mesh" DiffuseMap="banners\textures\special_unit_santiago.texture" TranslucencyMap="banners\textures\special_unit_santiago_trans.texture"/>
+            <MeshAndTexture Faction="HRE" Mesh="data\banners\special_unit_santiago.mesh" DiffuseMap="banners\textures\special_unit_santiago.texture" TranslucencyMap="banners\textures\special_unit_santiago_trans.texture"/>
+            <MeshAndTexture Faction="Portugal" Mesh="data\banners\special_unit_santiago.mesh" DiffuseMap="banners\textures\special_unit_santiago.texture" TranslucencyMap="banners\textures\special_unit_santiago_trans.texture"/>
+            <MeshAndTexture Faction="Spain" Mesh="data\banners\special_unit_santiago.mesh" DiffuseMap="banners\textures\special_unit_santiago.texture" TranslucencyMap="banners\textures\special_unit_santiago_trans.texture"/>
+         </MeshesAndTextures>
+      </Banner>
+      <Banner Name="dragon_standard">
+         <MeshesAndTextures>
+            <MeshAndTexture Faction="turks" Mesh="data\banners\secondary_dragon_standard.mesh" DiffuseMap="banners\textures\dragon_standard.texture" TranslucencyMap="banners\textures\dragon_standard_trans.texture"/>
+         </MeshesAndTextures>
+      </Banner>
+   </UnitSpecificBanners>
+   <HolyBanners>
+      <Banner Name="HolyBanner_TEST">
+         <MeshesAndTextures>
+            <MeshAndTexture Faction="England" Mesh="data\banners\main_spear.mesh" DiffuseMap="banners\textures\Faction_banner_england.texture" TranslucencyMap="banners\textures\Faction_banner_england_trans.texture"/>
+         </MeshesAndTextures>
+      </Banner>
+      <Banner Name="Crusade">
+         <MeshesAndTextures>
+            <MeshAndTexture Faction="England" Mesh="data\banners\holy_banner_crusade.mesh" DiffuseMap="banners\textures\holy_banner_crusade.texture" TranslucencyMap="banners\textures\holy_banner_crusade_trans.texture"/>
+            <MeshAndTexture Faction="France" Mesh="data\banners\holy_banner_crusade.mesh" DiffuseMap="banners\textures\holy_banner_crusade.texture" TranslucencyMap="banners\textures\holy_banner_crusade_trans.texture"/>
+            <MeshAndTexture Faction="elo" Mesh="data\banners\holy_banner_crusade.mesh" DiffuseMap="banners\textures\holy_banner_crusade.texture" TranslucencyMap="banners\textures\holy_banner_crusade_trans.texture"/>    
+	    <MeshAndTexture Faction="Flanders" Mesh="data\banners\holy_banner_crusade.mesh" DiffuseMap="banners\textures\holy_banner_crusade.texture" TranslucencyMap="banners\textures\holy_banner_crusade_trans.texture"/>
+            <MeshAndTexture Faction="Hre" Mesh="data\banners\holy_banner_crusade.mesh" DiffuseMap="banners\textures\holy_banner_crusade.texture" TranslucencyMap="banners\textures\holy_banner_crusade_trans.texture"/>
+            <MeshAndTexture Faction="Spain" Mesh="data\banners\holy_banner_crusade.mesh" DiffuseMap="banners\textures\holy_banner_crusade.texture" TranslucencyMap="banners\textures\holy_banner_crusade_trans.texture"/>
+            <MeshAndTexture Faction="Venice" Mesh="data\banners\holy_banner_crusade.mesh" DiffuseMap="banners\textures\holy_banner_crusade.texture" TranslucencyMap="banners\textures\holy_banner_crusade_trans.texture"/>
+            <MeshAndTexture Faction="Sicily" Mesh="data\banners\holy_banner_crusade.mesh" DiffuseMap="banners\textures\holy_banner_crusade.texture" TranslucencyMap="banners\textures\holy_banner_crusade_trans.texture"/>
+            <MeshAndTexture Faction="Milan" Mesh="data\banners\holy_banner_crusade.mesh" DiffuseMap="banners\textures\holy_banner_crusade.texture" TranslucencyMap="banners\textures\holy_banner_crusade_trans.texture"/>
+            <MeshAndTexture Faction="Armenia" Mesh="data\banners\holy_banner_crusade.mesh" DiffuseMap="banners\textures\holy_banner_crusade.texture" TranslucencyMap="banners\textures\holy_banner_crusade_trans.texture"/>            
+	    <MeshAndTexture Faction="Scotland" Mesh="data\banners\holy_banner_crusade.mesh" DiffuseMap="banners\textures\holy_banner_crusade.texture" TranslucencyMap="banners\textures\holy_banner_crusade_trans.texture"/>
+            <MeshAndTexture Faction="Byzantium" Mesh="data\banners\holy_banner_crusade.mesh" DiffuseMap="banners\textures\holy_banner_crusade.texture" TranslucencyMap="banners\textures\holy_banner_crusade_trans.texture"/>
+            <MeshAndTexture Faction="Moors" Mesh="data\banners\holy_banner_jihad.mesh" DiffuseMap="banners\textures\holy_banner_jihad.texture" TranslucencyMap="banners\textures\holy_banner_jihad_trans.texture"/>
+            <MeshAndTexture Faction="Turks" Mesh="data\banners\holy_banner_jihad.mesh" DiffuseMap="banners\textures\holy_banner_jihad.texture" TranslucencyMap="banners\textures\holy_banner_jihad_trans.texture"/>
+            <MeshAndTexture Faction="Egypt" Mesh="data\banners\holy_banner_jihad.mesh" DiffuseMap="banners\textures\holy_banner_jihad.texture" TranslucencyMap="banners\textures\holy_banner_jihad_trans.texture"/>
+            <MeshAndTexture Faction="Hedjaz" Mesh="data\banners\holy_banner_jihad.mesh" DiffuseMap="banners\textures\holy_banner_jihad.texture" TranslucencyMap="banners\textures\holy_banner_jihad_trans.texture"/>
+	    <MeshAndTexture Faction="Denmark" Mesh="data\banners\holy_banner_crusade.mesh" DiffuseMap="banners\textures\holy_banner_crusade.texture" TranslucencyMap="banners\textures\holy_banner_crusade_trans.texture"/>
+            <MeshAndTexture Faction="Portugal" Mesh="data\banners\holy_banner_crusade.mesh" DiffuseMap="banners\textures\holy_banner_crusade.texture" TranslucencyMap="banners\textures\holy_banner_crusade_trans.texture"/>
+            <MeshAndTexture Faction="Poland" Mesh="data\banners\holy_banner_crusade.mesh" DiffuseMap="banners\textures\holy_banner_crusade.texture" TranslucencyMap="banners\textures\holy_banner_crusade_trans.texture"/>
+            <MeshAndTexture Faction="Hungary" Mesh="data\banners\holy_banner_crusade.mesh" DiffuseMap="banners\textures\holy_banner_crusade.texture" TranslucencyMap="banners\textures\holy_banner_crusade_trans.texture"/>
+            <MeshAndTexture Faction="Papal_states" Mesh="data\banners\holy_banner_crusade.mesh" DiffuseMap="banners\textures\holy_banner_crusade.texture" TranslucencyMap="banners\textures\holy_banner_crusade_trans.texture"/>
+            <MeshAndTexture Faction="Aztecs" Mesh="data\banners\holy_banner_crusade.mesh" DiffuseMap="banners\textures\holy_banner_crusade.texture" TranslucencyMap="banners\textures\holy_banner_crusade_trans.texture"/>
+            <MeshAndTexture Faction="Mongols" Mesh="data\banners\holy_banner_jihad.mesh" DiffuseMap="banners\textures\holy_banner_jihad.texture" TranslucencyMap="banners\textures\holy_banner_jihad_trans.texture"/>
+            </MeshesAndTextures>
+      </Banner>
+      <Banner Name="Crusade_cavalry">
+         <MeshesAndTextures>
+            <MeshAndTexture Faction="England" Mesh="data\banners\holy_banner_crusade_cavalry.mesh" DiffuseMap="banners\textures\holy_banner_crusade_cavalry.texture" TranslucencyMap="banners\textures\holy_banner_crusade_cavalry_trans.texture"/>
+            <MeshAndTexture Faction="France" Mesh="data\banners\holy_banner_crusade_cavalry.mesh" DiffuseMap="banners\textures\holy_banner_crusade_cavalry.texture" TranslucencyMap="banners\textures\holy_banner_crusade_cavalry_trans.texture"/>
+            <MeshAndTexture Faction="elo" Mesh="data\banners\holy_banner_crusade_cavalry.mesh" DiffuseMap="banners\textures\holy_banner_crusade_cavalry.texture" TranslucencyMap="banners\textures\holy_banner_crusade_cavalry_trans.texture"/>    
+	    <MeshAndTexture Faction="Flanders" Mesh="data\banners\holy_banner_crusade_cavalry.mesh" DiffuseMap="banners\textures\holy_banner_crusade_cavalry.texture" TranslucencyMap="banners\textures\holy_banner_crusade_cavalry_trans.texture"/>
+            <MeshAndTexture Faction="Hre" Mesh="data\banners\holy_banner_crusade_cavalry.mesh" DiffuseMap="banners\textures\holy_banner_crusade_cavalry.texture" TranslucencyMap="banners\textures\holy_banner_crusade_cavalry_trans.texture"/>
+            <MeshAndTexture Faction="Spain" Mesh="data\banners\holy_banner_crusade_cavalry.mesh" DiffuseMap="banners\textures\holy_banner_crusade_cavalry.texture" TranslucencyMap="banners\textures\holy_banner_crusade_cavalry_trans.texture"/>
+            <MeshAndTexture Faction="Venice" Mesh="data\banners\holy_banner_crusade_cavalry.mesh" DiffuseMap="banners\textures\holy_banner_crusade_cavalry.texture" TranslucencyMap="banners\textures\holy_banner_crusade_cavalry_trans.texture"/>
+            <MeshAndTexture Faction="Sicily" Mesh="data\banners\holy_banner_crusade_cavalry.mesh" DiffuseMap="banners\textures\holy_banner_crusade_cavalry.texture" TranslucencyMap="banners\textures\holy_banner_crusade_cavalry_trans.texture"/>
+            <MeshAndTexture Faction="Milan" Mesh="data\banners\holy_banner_crusade_cavalry.mesh" DiffuseMap="banners\textures\holy_banner_crusade_cavalry.texture" TranslucencyMap="banners\textures\holy_banner_crusade_cavalry_trans.texture"/>
+            <MeshAndTexture Faction="Armenia" Mesh="data\banners\holy_banner_crusade_cavalry.mesh" DiffuseMap="banners\textures\holy_banner_crusade_cavalry.texture" TranslucencyMap="banners\textures\holy_banner_crusade_cavalry_trans.texture"/>
+	    <MeshAndTexture Faction="Scotland" Mesh="data\banners\holy_banner_crusade_cavalry.mesh" DiffuseMap="banners\textures\holy_banner_crusade_cavalry.texture" TranslucencyMap="banners\textures\holy_banner_crusade_cavalry_trans.texture"/>
+            <MeshAndTexture Faction="Byzantium" Mesh="data\banners\holy_banner_crusade_cavalry.mesh" DiffuseMap="banners\textures\holy_banner_crusade_cavalry.texture" TranslucencyMap="banners\textures\holy_banner_crusade_cavalry_trans.texture"/>
+            <MeshAndTexture Faction="Moors" Mesh="data\banners\holy_banner_jihad_cavalry.mesh" DiffuseMap="banners\textures\holy_banner_jihad_cavalry.texture" TranslucencyMap="banners\textures\holy_banner_jihad_cavalry_trans.texture"/>
+            <MeshAndTexture Faction="Turks" Mesh="data\banners\holy_banner_jihad_cavalry.mesh" DiffuseMap="banners\textures\holy_banner_jihad_cavalry.texture" TranslucencyMap="banners\textures\holy_banner_jihad_cavalry_trans.texture"/>
+            <MeshAndTexture Faction="Egypt" Mesh="data\banners\holy_banner_crusade_cavalry.mesh" DiffuseMap="banners\textures\holy_banner_jihad_cavalry.texture" TranslucencyMap="banners\textures\holy_banner_jihad_cavalry_trans.texture"/>
+            <MeshAndTexture Faction="Hedjaz" Mesh="data\banners\holy_banner_crusade_cavalry.mesh" DiffuseMap="banners\textures\holy_banner_jihad_cavalry.texture" TranslucencyMap="banners\textures\holy_banner_jihad_cavalry_trans.texture"/>
+	    <MeshAndTexture Faction="Denmark" Mesh="data\banners\holy_banner_crusade_cavalry.mesh" DiffuseMap="banners\textures\holy_banner_crusade_cavalry.texture" TranslucencyMap="banners\textures\holy_banner_crusade_cavalry_trans.texture"/>
+            <MeshAndTexture Faction="Portugal" Mesh="data\banners\holy_banner_crusade_cavalry.mesh" DiffuseMap="banners\textures\holy_banner_crusade_cavalry.texture" TranslucencyMap="banners\textures\holy_banner_crusade_cavalry_trans.texture"/>
+            <MeshAndTexture Faction="Poland" Mesh="data\banners\holy_banner_crusade_cavalry.mesh" DiffuseMap="banners\textures\holy_banner_crusade_cavalry.texture" TranslucencyMap="banners\textures\holy_banner_crusade_cavalry_trans.texture"/>
+            <MeshAndTexture Faction="Hungary" Mesh="data\banners\holy_banner_crusade_cavalry.mesh" DiffuseMap="banners\textures\holy_banner_crusade_cavalry.texture" TranslucencyMap="banners\textures\holy_banner_crusade_cavalry_trans.texture"/>
+            <MeshAndTexture Faction="Papal_states" Mesh="data\banners\holy_banner_crusade_cavalry.mesh" DiffuseMap="banners\textures\holy_banner_crusade_cavalry.texture" TranslucencyMap="banners\textures\holy_banner_crusade_cavalry_trans.texture"/>
+            <MeshAndTexture Faction="Aztecs" Mesh="data\banners\holy_banner_crusade_cavalry.mesh" DiffuseMap="banners\textures\holy_banner_crusade_cavalry.texture" TranslucencyMap="banners\textures\holy_banner_crusade_cavalry_trans.texture"/>
+            <MeshAndTexture Faction="Mongols" Mesh="data\banners\holy_banner_jihad_cavalry.mesh" DiffuseMap="banners\textures\holy_banner_jihad_cavalry.texture" TranslucencyMap="banners\textures\holy_banner_jihad_cavalry_trans.texture"/>
+            </MeshesAndTextures>
+      </Banner>
+   </HolyBanners>
+   <RoyalBanner Name="royal">
+      <!--Only single royal banner is supported-->
+      <MeshesAndTextures>
+         <MeshAndTexture Faction="England" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_england.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+	 <MeshAndTexture Faction="Denmark" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_denmark.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+	 <MeshAndTexture Faction="Norway" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_norway.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+         <MeshAndTexture Faction="France" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_france.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+         <MeshAndTexture Faction="elo" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_elo.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/> 
+	 <MeshAndTexture Faction="Flanders" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_flanders.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+         <MeshAndTexture Faction="Scotland" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_scotland.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+         <MeshAndTexture Faction="Hre" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_hre.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+         <MeshAndTexture Faction="Normans" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_england.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+         <MeshAndTexture Faction="Poland" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_poland.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+         <MeshAndTexture Faction="Hungary" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_hungary.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+	 <MeshAndTexture Faction="Russia" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_russia.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+         <MeshAndTexture Faction="Kiev" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_kiev.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+         <MeshAndTexture Faction="lit" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_lit.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+         <MeshAndTexture Faction="teutons" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_teutons.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+	 <MeshAndTexture Faction="Spain" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_spain.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+         <MeshAndTexture Faction="Portugal" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_portugal.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+         <MeshAndTexture Faction="Venice" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_venice.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+         <MeshAndTexture Faction="Milan" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_milan.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+         <MeshAndTexture Faction="Papal_states" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_papal_states.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+         <MeshAndTexture Faction="Sicily" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_sicily.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+         <MeshAndTexture Faction="Byzantium" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_byzantium.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+         <MeshAndTexture Faction="Egypt" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_egypt.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+         <MeshAndTexture Faction="Hedjaz" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_rebels.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+	 <MeshAndTexture Faction="Moors" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_moors.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+         <MeshAndTexture Faction="Timurids" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_georgia.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+         <MeshAndTexture Faction="Turks" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_turks.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+         <MeshAndTexture Faction="Mongols" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_mongols.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+         <MeshAndTexture Faction="Aztecs" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+         <MeshAndTexture Faction="Slave" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_rebels.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+                  
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+                  <MeshAndTexture Faction="ireland" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_england.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="armenia" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_england.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="antioch" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_elo.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="apachean" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="aragon" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_spain.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="barons_alliance" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_england.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="berbers" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_moors.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="bulgaria" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_byzantium.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="chichimeca" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="cumans" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_mongols.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="kalmar_union" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_denmark.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="karaman" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_turks.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="kwarezm" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_turks.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="makuria" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_egypt.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="mayans" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="miskito" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="moscow" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_russia.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="persians" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_turks.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="tarascans" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="tlaxcalans" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="utes" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="vladimir" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_russia.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="wales" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_england.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="dlva_spain_formed" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_spain.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="kingdom_of_leon" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_spain.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="kingdom_of_navarre" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_spain.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="dlva_timurid_empire" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_turks.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="dlva_russia_formed" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_russia.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="dlva_cahokia" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="dlva_caddo" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="dlva_wichita" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="dlva_pawnee" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="dlva_pueblo" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="dlva_haudenosaunee" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="dlva_mikmaq" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="dlva_abenaki" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="dlva_taino" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="dlva_timucua" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="sweden" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_denmark.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="dlva_cree" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="dlva_ojibwe" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="dlva_algonquin" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="dlva_innu" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="dlva_blackfoot" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="dlva_dakota" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="muisca" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="tairona" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="zenu" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="marajoara" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_aztecs.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="dlva_ilkhanate" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_turks.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+                  <MeshAndTexture Faction="bohemia" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_hre.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="serbia" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_byzantium.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="bosnia" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_hungary.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="brittany" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_france.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="toulouse" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_france.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="genoa" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_venice.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="florence" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_venice.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="pisa" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_venice.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="siena" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_venice.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="iceland" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_norway.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="abbasids" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_egypt.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="zengids_aleppo" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_turks.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="zengids_mosul" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_turks.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+            <MeshAndTexture Faction="tripoli" Mesh="data\banners\main_royal.mesh" DiffuseMap="banners\textures\royal_banner_elo.texture" TranslucencyMap="banners\textures\royal_banner_trans.texture"/>
+      </MeshesAndTextures>
+   </RoyalBanner>
+</Banners>

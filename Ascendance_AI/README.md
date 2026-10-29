@@ -1,0 +1,15 @@
+# V8 personalities
+
+Current content: 109 custom profiles, including 17 era variants, supporting 93 campaign entries with the native rebel profile. The active profile definitions and AI XML are exact copies of the validated V8 dataset. Existing profiles are not changed by this repository cleanup.
+
+`personalities.json` holds profile definitions; `canonical_mapping.json` and `canonical_personality_registry.csv` describe mappings and coverage. `canonical-faction-roster.csv` is the current editor roster with V8 ownership counts. The 309-row personality research table remains separate from the 330-row historical master.
+
+The active database is `../data/descr_campaign_ai_db_ex.xml`; `data/descr_campaign_ai_db_ex.xml` is its identical personality-pack copy. `source/descr_campaign_ai_db_ex.xml` is the required builder input, not an alternative mod installation. `build.py` writes to a separate staging directory and requires an actual scenario path. `validate.py` performs offline structure and decision checks:
+
+```sh
+python Ascendance_AI/validate.py
+```
+
+The campaign begins in summer 1180. Major-content cutoff: 1780. Limited event-support scope: January 1, 1800. The distant engine end date does not implement runtime era switching, formation, revival, vassalage or contact events. The supplied global force-peace/attack override remains disabled. Gameplay loading and balance remain untested.
+
+Personality design belongs to [the designated personality conversation](https://chatgpt.com/s/cx_6ae34f9af4148191ae4aab3ecc821b57). Hand off versioned profiles and canonical mappings for integration; numeric preferences must not become forced historical conquests.

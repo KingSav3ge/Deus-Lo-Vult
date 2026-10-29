@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""Build an isolated campaign-AI overlay. Python 3.9+, standard library only."""
+import argparse
+import copy
+import hashlib
+import json
+import re
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+HERE = Path(__file__).resolve().parent
+
+def rule(parent, title, low=None, high=None, **attitude):
+    parent.append(ET.Comment(' ' + title + ' '))
+    entry = ET.SubElement(parent, 'decision_entry')
+    if low:
+        ET.SubElement(entry, 'min_entry', {k: str(v) for k, v in low.items()})
+    if high:
+        ET.SubElement(entry, 'max_entry', {k: str(v) for k, v in high.items()})
+    ET.SubElement(entry, 'faction_attitude', {k: str(v) for k, v in attitude.items()})
+    return entry
+
+def exact(**kwargs):
+    return kwargs, kwargs.copy()
+
+def personality(root, key, p, assignments, profiles):
+    # Labels do not inherit: clone a complete native label, retain its defensive rules.
+    template = 'papal_faction' if p['style'] == 'papal' else 'default'
+    label = copy.deepcopy(root.find(f"faction_ai_label[@name='{template}']"))
+    label.set('name', 'asc_' + key)
+    defence = label.find('defend_decisions')
+    emergency = ET.Element('defend_decisions')
+    rule(emergency, 'Seek peace when overall strength is inadequate; no forced diplomatic outcome.',
+         dict(stance='AtWar'), dict(stance='AtWar', military_balance=p['peace_below']),
+         defense='defend_deep', want_peace='true')
+    rule(emergency, 'Several enemies and no spare strength: seek a negotiated exit.',
+         dict(stance='AtWar', num_enemies='2'), dict(stance='AtWar', free_strength_balance='0.8'),
+         defense='defend_deep', want_peace='true')
+    for i, child in enumerate(list(emergency)):
+        defence.insert(i, child)
+    invasion = label.find('invasion_decisions')
+    invasion.clear()
+    stop = dict(invade='invade_none', invade_priority='0', can_force_invade='false')
+    rule(invasion, 'Respect an existing alliance.', *exact(stance='Allied'), **stop)
+    rule(invasion, 'Respect our protectorate.', *exact(is_protectorate='true'), **stop)
+    rule(invasion, 'Respect a trusted ally protectorate.', *exact(trusted_ally_protectorate='true'), **stop)
+    rule(invasion, 'Honour a papal cease-hostilities mission.', *exact(has_ceasehostilities='true'), **stop)
+    rule(invasion, 'Respect a recent negotiated ceasefire (engine spelling is ceasfire).',
+         dict(stance='Neutral', num_turns_ceasfire='0'),
+         dict(stance='Neutral', num_turns_ceasfire=str(p['truce_turns'])), **stop)
+    # Preserve the special papal protections found in the supplied Catholic template.
+    for faction, profile_key in assignments.items():
+        if not profile_key:
+            continue
+        if profiles[profile_key]['family'] == 'papal_states' and p['style'] != 'papal':
+            rule(invasion, 'No elective invasion of the papacy while at peace.',
+                 dict(target_faction=faction, stance='Neutral'),
+                 dict(target_faction=faction, stance='Neutral'), **stop)
+    # Rival and partner IDs are resolved to the actual campaign roster, never invented.
+    for target, target_key in assignments.items():
+        if target_key and profiles[target_key]['family'] in p['rivals']:
+            rule(invasion, 'Historical rival preference; safety checks above still take precedence.',
+                 dict(target_faction=target), dict(target_faction=target),
+                 invade_priority='140', **{'continue':'true'})
+        if target_key and profiles[target_key]['family'] in p['partners']:
+            rule(invasion, 'Prefer diplomacy with a historical partner while neutral.',
+                 dict(target_faction=target, stance='Neutral'),
+                 dict(target_faction=target, stance='Neutral'),
+                 want_ally='true', pts_alliance='150', **stop)
+    rule(invasion, 'Do not advance into a materially stronger enemy.',
+         dict(stance='AtWar'), dict(stance='AtWar', military_balance=p['peace_below']),
+         want_peace='true', **stop)
+    rule(invasion, 'Strong existing-war offensive.',
+         dict(stance='AtWar', frontline_balance='2.0', military_balance='1.0'),
+         dict(stance='AtWar'), invade='invade_immediate', invade_priority='800')
+    rule(invasion, 'Prepare an existing-war offensive.',
+         dict(stance='AtWar', frontline_balance='1.0'), dict(stance='AtWar'),
+         invade='invade_buildup', invade_priority='650')
+    rule(invasion, 'Existing-war opportunities without an immediate all-out attack.',
+         *exact(stance='AtWar'), invade='invade_opportunistic', invade_priority='500')
+    rule(invasion, 'Neutral distant factions are not elective land targets.',
+         *exact(is_neighbour='false'), **stop)
+    rule(invasion, 'Limited neighbouring rebel expansion, only with adequate strength.',
+         dict(target_faction='slave', frontline_balance=str(p['strength_required']), military_balance='1.0'),
+         dict(target_faction='slave', num_enemies=str(p['max_existing_enemies'])),
+         invade='invade_buildup', invade_priority=str(p['invasion_priority']-40)) if 'slave' in assignments else None
+    rule(invasion, 'Consolidate during the opening turns.', high=dict(turn_number=str(p['opening_turns'])), **stop)
+    rule(invasion, 'Avoid opening an additional front at the personality limit.',
+         low=dict(num_enemies=str(p['max_existing_enemies']+1)), **stop)
+    rule(invasion, 'Good relations favour agreement over elective conquest.',
+         low=dict(faction_standing='0.25'), want_ally='true', **stop)
+    rule(invasion, 'Directed expansion requires spare forces and production.',
+         dict(frontline_balance=str(p['strength_required']), military_balance='1.0',
+              production_balance='1.0', free_strength_balance='1.0'),
+         dict(num_enemies=str(p['max_existing_enemies'])),
+         invade='invade_buildup', invade_priority=str(p['invasion_priority']))
+    rule(invasion, 'No suitable offensive: retain defensive posture.', **stop)
+    root.append(label)
+
+FACTION = re.compile(r'(?m)^([ \t]*faction[ \t]+)([A-Za-z0-9_]+)([^\r\n]*)')
+AI = re.compile(r'(?m)^[ \t]*ai_label[ \t]+[^\r\n]*')
+
+def build(strat_path, database_path, output, mapping_path=None):
+    raw = strat_path.read_bytes()
+    # latin-1 round trip preserves every non-ASCII byte in existing campaign data.
+    text = raw.decode('latin-1')
+    newline = '\r\n' if b'\r\n' in raw else '\n'
+    matches = list(FACTION.finditer(text))
+    if not matches:
+        raise ValueError('No campaign faction declarations found')
+    roster = [m.group(2) for m in matches]
+    if len(roster) != len(set(roster)):
+        raise ValueError('Duplicate campaign faction declarations')
+    profiles = json.loads((HERE / 'personalities.json').read_text())
+    aliases = {a: k for k, p in profiles.items() for a in p['aliases']}
+    overrides = json.loads(mapping_path.read_text()) if mapping_path else {}
+    for faction, key in overrides.items():
+        if faction not in roster:
+            raise ValueError('Mapping faction absent from campaign: ' + faction)
+        if key not in profiles:
+            raise ValueError('Unknown personality: ' + key)
+    date = re.search(r'(?m)^[ \t]*start_date[ \t]+(\d+)', text)
+    scenario_year = int(date.group(1)) if date else 1180
+    assignments = {}
+    for faction in roster:
+        if faction in overrides:
+            assignments[faction] = overrides[faction]
+            continue
+        base_key = aliases.get(faction)
+        if not base_key:
+            assignments[faction] = None
+            continue
+        candidates = [(v.get('era_from', 1180), k) for k, v in profiles.items()
+                      if v['family'] == profiles[base_key]['family']
+                      and v.get('era_from', 1180) <= scenario_year]
+        assignments[faction] = max(candidates)[1] if candidates else base_key
+    parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
+    root = ET.parse(database_path, parser=parser).getroot()
+    names = {e.get('name') for e in root.findall('faction_ai_label')}
+    if not {'default', 'papal_faction', 'slave_faction'} <= names:
+        raise ValueError('Base database lacks required native labels')
+    # Remove only this pack's labels on rebuilding an already generated database.
+    for label in list(root.findall('faction_ai_label')):
+        if label.get('name', '').startswith('asc_'):
+            root.remove(label)
+    active = {f:k for f,k in assignments.items() if k}
+    families = {profiles[k]['family'] for k in active.values()}
+    available = {k for k,v in profiles.items() if v['family'] in families}
+    for key in sorted(available):
+        personality(root, key, profiles[key], assignments, profiles)
+    # Unknown factions keep their original labels. Missing labels fail rather than silently falling back.
+    generated = {e.get('name') for e in root.findall('faction_ai_label')}
+    chunks = [text[:matches[0].start()]]
+    for i,m in enumerate(matches):
+        end = matches[i+1].start() if i+1 < len(matches) else len(text)
+        block = text[m.start():end]
+        faction = m.group(2)
+        old = AI.search(block)
+        new_label = 'asc_'+active[faction] if faction in active else ('slave_faction' if faction=='slave' else None)
+        if new_label:
+            if old:
+                block = block[:old.start()] + 'ai_label\t\t' + new_label + block[old.end():]
+            else:
+                pos = re.search(r'\r?\n', block)
+                if not pos:
+                    raise ValueError('Incomplete faction header: ' + faction)
+                block = block[:pos.end()] + 'ai_label\t\t' + new_label + newline + block[pos.end():]
+        else:
+            if not old:
+                raise ValueError('Unmapped faction without ai_label: '+faction+'; supply --mapping')
+            old_label = old.group().split()[1]
+            if old_label not in generated:
+                raise ValueError('Unmapped faction uses undefined label: '+faction+' / '+old_label+'; supply --mapping')
+        chunks.append(block)
+    result = ''.join(chunks).encode('latin-1')
+    # Disable the documented global force-peace/force-attack cheat override.
+    toggle = root.find('use_cheat_overrides')
+    if toggle is not None:
+        toggle.set('bool', 'false')
+    ET.indent(root, space='\t')
+    output.mkdir(parents=True, exist_ok=True)
+    db_out = output / 'data' / 'descr_campaign_ai_db_ex.xml'
+    db_out.parent.mkdir(parents=True, exist_ok=True)
+    ET.ElementTree(root).write(db_out, encoding='utf-8', xml_declaration=True)
+    (output / 'descr_strat.txt').write_bytes(result)
+    report = dict(campaign=str(strat_path), database=str(database_path), scenario_year=scenario_year,
+                  available_personality_labels=['asc_'+k for k in sorted(available)],
+                  campaign_sha256=hashlib.sha256(raw).hexdigest(),
+                  database_sha256=hashlib.sha256(database_path.read_bytes()).hexdigest(),
+                  assignments={f: ('asc_'+k if k else ('slave_faction' if f=='slave' else 'unchanged')) for f,k in assignments.items()},
+                  unmapped=[f for f,k in assignments.items() if not k and f!='slave'],
+                  note='Staged files only. Copy descr_strat.txt into the SAME source campaign folder; data XML into mod/data. Start a new campaign.')
+    (output / 'build_report.json').write_text(json.dumps(report,indent=2)+'\n')
+    return report
+
+if __name__ == '__main__':
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--strat', type=Path, required=True, help='Actual Ascendance descr_strat.txt')
+    ap.add_argument('--database', type=Path, default=HERE/'source'/'descr_campaign_ai_db_ex.xml')
+    ap.add_argument('--output', type=Path, required=True, help='Separate staging folder; sources are never overwritten')
+    ap.add_argument('--mapping', type=Path, help='JSON object: actual faction ID -> personality key')
+    args=ap.parse_args()
+    # Refuse to stage over either source, including the source's parent folder.
+    destinations=[args.output/'descr_strat.txt', args.output/'data'/'descr_campaign_ai_db_ex.xml']
+    if any(d.resolve() in {args.strat.resolve(), args.database.resolve()} for d in destinations):
+        ap.error('Output must be separate from source files')
+    try:
+        report=build(args.strat,args.database,args.output,args.mapping)
+    except (ValueError, ET.ParseError, OSError) as e:
+        ap.exit(1,str(e)+'\n')
+    print(json.dumps(report,indent=2))
