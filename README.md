@@ -23,7 +23,9 @@ Hawaii, restored northern North America/Alaska and Greenland, California/Baja co
 
 ## Calendar and development scope
 
-The campaign starts in summer 1180. Major content work runs through **1780**, with minimal event support scoped through **January 1, 1800**. Play is intended to continue beyond those dates. `end_date 9999 winter` is a distant technical placeholder, not verified unlimited engine behavior. The support policy does not mean every historical event is already implemented.
+The current editor fixture starts in summer 1180; final playable campaign bookmarks remain provisional. Major content work runs through **1780**, with minimal event support scoped through **January 1, 1800**. Play is intended to continue beyond those dates. `end_date 9999 winter` is a distant technical placeholder, not verified unlimited engine behavior. The support policy does not mean every historical event is already implemented.
+
+The registry dates 1000/1180/1320/1548 are research snapshots, not fixed starts. Candidate event anchors include the Norman invasion, First Crusade, Western Schism and Fall of Constantinople; none is selected yet. See [bookmark policy](config/campaign-bookmarks.json).
 
 See [campaign policy](CAMPAIGN-SUPPORT-POLICY.json), [V8 changes](CHANGES-v8.md), [remaining work](REMAINING-WORK.md), and [current systems handoff](docs/DLVA_PROJECT_HANDOFF.md).
 
@@ -33,10 +35,14 @@ See [campaign policy](CAMPAIGN-SUPPORT-POLICY.json), [V8 changes](CHANGES-v8.md)
 - `Ascendance_AI/`: current personality definitions, mappings, builder and offline validator.
 - `historical-registry/`: current registry JSON, crosswalk, research snapshots, workbook and formation designs.
 - `FACTION-ROSTER.csv`, `FACTION-ROSTER-WITH-HISTORY.csv`, `NEW-GEOGRAPHIC-REGIONS.csv`: current editor catalogues.
-- `HISTORICAL-FACTION-REGISTRY.csv`, `FORMATION-EVENTS.csv`: 330 research entries and 33 formation designs; these are not implemented faction/event counts.
+- `HISTORICAL-FACTION-REGISTRY.csv`, `FORMATION-EVENTS.csv`: 351 research entries and 33 formation designs; these are not implemented faction/event counts.
 - `reference-only/current-v8/`: current geography ledgers, references and previews.
 - `validation/` and `reports/`: validation evidence, with the original source-package archive check explicitly named.
 - `downloads/`: one current standalone V8 package and its integrity metadata.
+
+## Historical registry 0.2.0
+
+The latest [registry workbook](historical-registry/DLVA_Historical_Registry_v0.2.0.xlsx) and exports contain 351 research records, 33 behavioural phases and 89 sources. All 330 prior IDs are retained. Sixty-four records have partial field review; no whole entry is certified as fully verified. These research updates leave V8 placements and personalities unchanged. See [registry scope and formats](historical-registry/README.md).
 
 ## Development workstreams
 

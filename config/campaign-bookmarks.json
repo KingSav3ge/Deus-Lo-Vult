@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "selection_status": "provisional_no_playable_bookmark_selected",
+  "user_direction": "Choose campaign starting points around significant historical events rather than roughly 200-year intervals.",
+  "installed_editor_baseline": {
+    "campaign": "Ascendance_Editing",
+    "start_date": "1180 summer",
+    "purpose": "Existing V8 editing fixture and placement baseline",
+    "approved_as_final_playable_bookmark": false
+  },
+  "registry_research_snapshots": ["1000-01-01", "1180-01-01", "1320-01-01", "1548-01-01"],
+  "research_snapshot_dates_are_locked_campaign_starts": false,
+  "candidates": [
+    {
+      "id": "norman_invasion_england",
+      "label": "Norman invasion of England",
+      "historical_year_options": [1066],
+      "exact_start_date": null,
+      "status": "user_example_not_selected",
+      "world_state_decision": "Choose the pre-invasion, invasion or post-conquest situation; each requires a different starting political and military state."
+    },
+    {
+      "id": "first_crusade",
+      "label": "First Crusade",
+      "historical_year_options": [1095, 1096],
+      "exact_start_date": null,
+      "status": "user_example_not_selected",
+      "world_state_decision": "Distinguish the call for crusade from expedition departure; the reference does not select an exact date or force an outcome."
+    },
+    {
+      "id": "western_schism",
+      "label": "Western Schism",
+      "historical_year_options": [1378],
+      "exact_start_date": null,
+      "status": "user_example_not_selected",
+      "world_state_decision": "Choose the position before or after competing papal claims arise and research the corresponding religious and diplomatic state."
+    },
+    {
+      "id": "fall_constantinople",
+      "label": "Fall of Constantinople",
+      "historical_year_options": [1453],
+      "exact_start_date": null,
+      "status": "user_example_not_selected",
+      "world_state_decision": "Choose a pre-siege, siege or post-fall bookmark; the reference does not mandate the city's conquest during play."
+    }
+  ],
+  "candidate_years_are_context_not_approved_start_dates": true,
+  "selection_requirements": [
+    "Agree the historical event and whether the bookmark precedes or follows it.",
+    "Research its political, dynastic, religious and military starting state.",
+    "Bind dated registry phases to the represented map and engine identities.",
+    "Validate the scenario and calendar mapping instead of relabelling an existing placement dataset."
+  ],
+  "support_policy_reference": "CAMPAIGN-SUPPORT-POLICY.json"
+}

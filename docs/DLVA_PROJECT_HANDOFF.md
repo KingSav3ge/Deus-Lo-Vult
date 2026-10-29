@@ -29,7 +29,7 @@ The registry supplies historical identity and chronology; the map supplies physi
 | Assigned regions / physical ports | 547 / 608 |
 | Geographic district catalogue | 480 districts; most new districts await political assignments |
 | Preserved placements | All 545 previous town payloads; two new Innu subdivisions inherit their existing owner |
-| Reference registry / formation designs | 330 research rows / 33 designs; these are not 330 engine factions or implemented formations |
+| Reference registry / formation designs | 351 research rows / 33 designs; these are not 351 engine factions or implemented formations |
 | Validation | 40 offline data checks and 16 archive checks pass |
 | Runtime status | Windows GUI, installed M2EX capacity, campaign loading and gameplay untested |
 
@@ -45,7 +45,9 @@ Evidence: `reports/v8-integration/independent-validation.json`, `reports/v8-inte
 - Minimal event-support scope: through **January 1, 1800**.
 - Play is intended to continue beyond those dates. Neither support cutoff is a scripted campaign stop.
 - Current scenario: `1180 summer`, `timescale 0.50`, technical `end_date 9999 winter`. The distant end date avoids a deadline at the support cutoffs; unlimited engine-calendar behavior is not verified.
-- The historical database covers 1000–1799. The older handoff proposes January 1 starts in **1000, 1180, 1320 and 1548**. These remain scenario requirements; only the 1180 summer editor dataset is currently installed. Do not claim four playable starts or silently reinterpret its seasonal start as January 1.
+- The historical database covers 1000–1799. The earlier **1000, 1180, 1320 and 1548** dates were rough intervals and now serve as registry research snapshots. They are not fixed campaign-start requirements. Future bookmarks should use significant historical turning points; no playable bookmark has been selected. The installed summer 1180 dataset is an editing fixture.
+
+The user’s examples—Norman invasion (1066), First Crusade (call/departure context, 1095–1096), Western Schism (1378) and Fall of Constantinople (1453)—are candidate anchors, not selected starts. For each, choose before/during/after the event and reconstruct that world state. See `config/campaign-bookmarks.json`.
 
 The 1800 date describes intended support coverage, not completed event content. Exact daily historical dates need an explicit mapping to the engine's seasonal turns. The research calendar, scenario calendar and support horizon must remain distinguishable.
 
@@ -56,7 +58,7 @@ The design remains a **dynamic alternative-history sandbox**: history establishe
 | System | Current evidence and implementation boundary | Next deliverable |
 | --- | --- | --- |
 | Historical Event Director | No integrated DLVA director delivered in v8; native DLV monitors are source material, not proof of a new director | Eligibility, outcome, persistence and diagnostics contract; verified engine adapter |
-| Chronology Manager | Scenario dates and support policy exist; four starts and daily-date conversion are pending | Turn/date mapping and event windows per start |
+| Chronology Manager | Research snapshots and support policy exist; event-based bookmark selection and daily-date conversion are pending | Turn/date mapping and event windows for agreed bookmarks |
 | Region Registry | v8 definitions, markers and district CSV exist; a shared event-facing registry is pending | Stable tags, connectivity and versioned old-to-new ID mappings |
 | Political Simulation | Installed identities, dated research and formation designs exist; runtime formation/revival/vassalage are unimplemented | Verified succession, consolidation, fragmentation and identity-transition primitives |
 | Religious Simulation | Legacy and donor data require audit before extension | Conditional religious conflict, reform and conversion rules |
@@ -121,7 +123,7 @@ Implementation claims must distinguish source evidence, proposed design, offline
 - **GH007/archive-upload triage:** resolved as a retrieval dependency. The 675,956,240-byte support archive was retrieved and matched SHA-256 `ad55cbcf142de19cafdbd3fa98af7ef9c55768a8c50ecd9a6b07e31e59f172d0`. The regional proposal ZIP was also verified and integrated. No new email change, amend, force-push or archive re-upload is needed from that old instruction list. An older checksum-deletion question does not establish a present repository defect.
 - **Older geographic status and counts:** use the v8 manifest and actual current rasters, rather than v4/v7 counts or old map crops. World_a remains provenance; an untouched raw source map is not the current edited checkpoint.
 - **1630 or 1780 campaign end:** superseded by the separate support-policy dates above and the distant technical end-date setting.
-- **January 1 starts already available:** not established. Four starts are planned; current installed data starts in summer 1180.
+- **Four fixed January 1 starts:** superseded. Those dates are research snapshots; event-based bookmarks remain provisional. Current installed data starts in summer 1180 as an editor fixture.
 - **All desired systems already functional:** not established. Registry records, personality variants and formation designs do not implement runtime switching, revival or a complete event simulation.
 
 Source records: `docs/references/feature-handoff-receipt.json`, `config/project-workstreams.json`, `config/dlva-feature-backlog.json` and `reports/map-workstream-status.json`. Older development notes remain available as dated historical context.

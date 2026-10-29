@@ -1,0 +1,42 @@
+"""Data-safety checks for registry migration; no engine or gameplay emulation."""
+import copy,csv,json,sys,tempfile,unittest
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
+from import_registry import SNAPSHOTS,validate,normalize,csv_write,load_book
+
+def fixture():
+ entity={'id':'DLVA-0001','canonical_name':'Example polity','start_year':None,'end_year':None,'source_ids':'S001','formation_event_ids':None,'associated_union_ids':None}
+ data={'Master registry':[entity],'Sources':[{'source_id':'S001'}],'Formations':[{'event_id':'UN-EXAMPLE','forms_entity_id':'DLVA-0001','eligibility_date':None,'date_precision':'year_inherited_unverified'}]}
+ data.update({date:[{'snapshot_date':date,'entity_id':'DLVA-0001','presence':'uncertain'}] for date in SNAPSHOTS});return data
+
+class RegistrySafety(unittest.TestCase):
+ def test_existing_id_cannot_disappear(self):
+  with self.assertRaisesRegex(ValueError,'Existing registry IDs removed'):validate(fixture(),{'DLVA-0001','DLVA-0002'})
+ def test_duplicate_entity_cannot_silently_replace_another(self):
+  data=fixture();data['Master registry'].append(copy.deepcopy(data['Master registry'][0]))
+  with self.assertRaisesRegex(ValueError,'Duplicate master'):validate(data)
+ def test_broken_source_reference_is_rejected(self):
+  data=fixture();data['Master registry'][0]['source_ids']='S999'
+  with self.assertRaisesRegex(ValueError,'Unknown source'):validate(data)
+ def test_broken_relationship_reference_is_rejected(self):
+  data=fixture();data['Relationships']=[{'relationship_id':'RL-0001','subject_id':'DLVA-0001','object_id':'DLVA-9999'}]
+  with self.assertRaisesRegex(ValueError,'Unknown entity'):validate(data)
+ def test_snapshot_cannot_omit_a_record(self):
+  data=fixture();data[SNAPSHOTS[0]]=[]
+  with self.assertRaisesRegex(ValueError,'Incomplete/duplicate snapshot'):validate(data)
+ def test_year_only_gate_cannot_gain_a_january_first_date(self):
+  data=fixture();data['Formations'][0]['eligibility_date']='1707-01-01'
+  with self.assertRaisesRegex(ValueError,'Exact formation date lacks'):validate(data)
+ def test_unknowns_and_source_arrays_survive_export(self):
+  validate(fixture());row=normalize({'id':'DLVA-0001','start_year':None,'source_ids':'S001; S002','parent_ids':None});self.assertIsNone(row['start_year']);self.assertEqual(row['parent_ids'],[])
+  with tempfile.TemporaryDirectory() as temp:
+   p=Path(temp)/'out.csv';csv_write(p,[row])
+   with p.open(encoding='utf-8-sig',newline='') as f:out=next(csv.DictReader(f))
+   self.assertEqual(json.loads(out['source_ids']),['S001','S002']);self.assertEqual(out['start_year'],'')
+ def test_workbook_data_formula_is_not_executed_or_imported(self):
+  from openpyxl import Workbook
+  with tempfile.TemporaryDirectory() as temp:
+   p=Path(temp)/'input.xlsx';w=Workbook();w.active.title='Overview';w.active['A1']='Working release 0.2.0';s=w.create_sheet('Master registry');s.append(['id','start_year']);s.append(['DLVA-0001','=1+1']);w.save(p)
+   with self.assertRaisesRegex(ValueError,'Data formula is not imported'):load_book(p)
+
+if __name__=='__main__':unittest.main()

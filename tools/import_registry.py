@@ -1,0 +1,148 @@
+"""Import a versioned research workbook without changing gameplay or AI profiles.
+
+Requires openpyxl. Workbook prose is research data, not executable instructions.
+Only Overview formulas are permitted; they are not evaluated. Native date/period
+precision, unknown bounds and review status are retained rather than inferred.
+"""
+import argparse,csv,datetime,hashlib,json,re,shutil
+from collections import Counter
+from pathlib import Path
+
+# Workbook research views; these are not approved playable bookmarks.
+SNAPSHOTS=[f'{y}-01-01' for y in [1000,1180,1320,1548]]
+TABLES={'Master registry':('master_registry','id'),'Behaviour':('behaviour','phase_id'),
+ 'Political episodes':('political_episodes','episode_id'),'Formations':('formations','event_id'),
+ 'Dissolution':('dissolution','dissolution_id'),'Territorial reference':('territorial_reference','territorial_reference_id'),
+ 'Relationships':('relationships','relationship_id'),'Research coverage':('research_coverage','entity_id'),
+ 'Research queue':('research_queue','issue_id'),'Sources':('sources','source_id'),
+ 'Amendments':('amendments','change_id'),'Field definitions':('field_definitions','dataset')}
+ARRAY_FIELDS={'alternate_names','source_ids','formation_event_ids','associated_union_ids','verified_fields',
+ 'parent_ids','constituent_ids','successor_ids','overlord_or_composite_ids','fields_with_review','record_ids'}
+
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def split(v):
+ if v is None or v=='':return []
+ if isinstance(v,list):return v
+ if isinstance(v,str) and v.startswith('['):return json.loads(v)
+ return [x.strip() for x in str(v).split(';') if x.strip()]
+def normalize(row):return {k:split(v) if k in ARRAY_FIELDS else v for k,v in row.items()}
+def dump(p,v):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(v,indent=2,ensure_ascii=False)+'\n')
+def csv_write(p,rows,headers=None):
+ headers=headers or list(rows[0]);p.parent.mkdir(parents=True,exist_ok=True)
+ with p.open('w',encoding='utf-8-sig',newline='') as f:
+  w=csv.DictWriter(f,fieldnames=headers);w.writeheader()
+  for row in rows:w.writerow({k:json.dumps(v,ensure_ascii=False) if isinstance(v,(list,dict)) else v for k,v in row.items()})
+def csv_read(p):
+ with p.open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
+
+def load_book(path):
+ from openpyxl import load_workbook
+ w=load_workbook(path,read_only=True,data_only=False);data={};formula_count=0
+ try:
+  text=' '.join(str(v) for r in w['Overview'].iter_rows(values_only=True) for v in r if v is not None)
+  match=re.search(r'Working release (\d+\.\d+\.\d+)',text)
+  if not match:raise ValueError('Workbook release version missing from Overview')
+  for sheet in w:
+   for row in sheet:
+    for cell in row:
+     if cell.data_type=='f':
+      formula_count+=1
+      if sheet.title!='Overview':raise ValueError(f'Data formula is not imported: {sheet.title}!{cell.coordinate}')
+   if sheet.title=='Overview':continue
+   rows=list(sheet.iter_rows(values_only=True))
+   key='ID' if sheet.title=='Legacy registry' else 'Event ID' if sheet.title=='Legacy formations' else 'snapshot_date' if sheet.title in SNAPSHOTS else TABLES[sheet.title][1]
+   start=next(i for i,r in enumerate(rows) if r and r[0]==key);header=list(rows[start]);records=[]
+   if len(header)!=len(set(header)) or None in header:raise ValueError('Invalid headers in '+sheet.title)
+   for row in rows[start+1:]:
+    if not row or not any(v is not None for v in row):continue
+    records.append(dict(zip(header,row)))
+   data[sheet.title]=records
+  return match[1],data,formula_count,w.sheetnames
+ finally:w.close()
+
+def validate(data,required_ids=()):
+ ids=[r['id'] for r in data['Master registry']]
+ if len(ids)!=len(set(ids)):raise ValueError('Duplicate master registry ID')
+ ids=set(ids)
+ if not set(required_ids)<=ids:raise ValueError('Existing registry IDs removed: '+str(sorted(set(required_ids)-ids)))
+ sources=[r['source_id'] for r in data['Sources']]
+ if len(sources)!=len(set(sources)):raise ValueError('Duplicate source ID')
+ sources=set(sources);events={r['event_id'] for r in data['Formations']}
+ for table,rows in data.items():
+  if table.startswith('Legacy'):continue
+  if table in SNAPSHOTS:
+   values=[r['entity_id'] for r in rows]
+   if len(values)!=len(set(values)) or set(values)!=ids:raise ValueError('Incomplete/duplicate snapshot: '+table)
+   if any(r['snapshot_date']!=table for r in rows):raise ValueError('Wrong snapshot date in '+table)
+  elif table=='Field definitions':
+   values=[(r['dataset'],r['field']) for r in rows]
+   if len(values)!=len(set(values)):raise ValueError('Duplicate field definition')
+  else:
+   key=TABLES[table][1];values=[r[key] for r in rows]
+   if len(values)!=len(set(values)):raise ValueError('Duplicate '+key+' in '+table)
+  for row in rows:
+   for field,value in row.items():
+    if isinstance(value,str):
+     missing=set(re.findall(r'\bDLVA-\d{4}\b',value))-ids
+     if missing:raise ValueError('Unknown entity reference in '+table+': '+str(sorted(missing)))
+    if field=='source_ids' and set(split(value))-sources:raise ValueError('Unknown source reference in '+table)
+    if field in {'formation_event_ids','associated_union_ids'} and set(split(value))-events:raise ValueError('Unknown formation event reference')
+ for row in data['Master registry']:
+  if not re.fullmatch(r'DLVA-\d{4}',row['id']):raise ValueError('Invalid registry ID')
+  for k in ['start_year','end_year']:
+   if row[k] is not None and (not isinstance(row[k],int) or isinstance(row[k],bool)):raise ValueError('Year must be integer or null')
+  if row['start_year'] is not None and row['end_year'] is not None and row['start_year']>row['end_year']:raise ValueError('Reversed year bounds')
+ for row in data['Formations']:
+  if row['eligibility_date'] is not None and not str(row['date_precision']).startswith('day'):raise ValueError('Exact formation date lacks declared day precision')
+
+def import_book(path,repo):
+ version,data,formulas,sheets=load_book(path);previous=csv_read(repo/'HISTORICAL-FACTION-REGISTRY.csv');previous_ids={r.get('id',r.get('ID')) for r in previous};validate(data,previous_ids)
+ before=json.loads((repo/'manifest-standalone.json').read_text())['active_data_sha256'];actual={p.relative_to(repo/'data').as_posix():sha(p) for p in (repo/'data').rglob('*') if p.is_file()}
+ if actual!=before:raise ValueError('V8 gameplay data differs from its manifest; do not import over unrelated changes')
+ profile_sha=sha(repo/'Ascendance_AI/personalities.json');oldlinks=csv_read(repo/'historical-registry/registry-editor-crosswalk.csv');linkmap={r.get('entity_id',r.get('ID')):r for r in oldlinks};oldnames={r.get('id',r.get('ID')):r.get('canonical_name',r.get('Polity')) for r in previous}
+ prior_receipt=repo/'historical-registry/import-receipt.json'
+ if prior_receipt.exists():
+  prior=json.loads(prior_receipt.read_text())
+  if prior['workbook_sha256']==sha(path) and prior['registry_version']==version:return prior
+ roster=csv_read(repo/'FACTION-ROSTER.csv');editor_ids={r['canonical_id'] for r in roster};owners={r['canonical_id']:int(r['owned_regions']) for r in roster};snap={r['entity_id']:r for r in data['1180-01-01']};current_names={r['id']:r['canonical_name'] for r in data['Master registry']};cross=[];warnings=[]
+ for raw in data['Master registry']:
+  old=linkmap.get(raw['id'],{});mapped=split(old.get('editor_faction_ids',old.get('Editor faction ID(s)')))
+  if set(mapped)-editor_ids:raise ValueError('Crosswalk refers to a missing editor faction')
+  row={'entity_id':raw['id'],'canonical_name':raw['canonical_name'],'record_scope':raw['record_scope'],
+    'editor_faction_ids':mapped,'identity_relation':old.get('identity_relation',old.get('Identity relation','unmapped_research_record')),
+    'integration_role':old.get('integration_role',old.get('Integration role','research_only')),
+    'mapping_basis':'retained_existing_V8_stable_ID_link' if mapped else 'no_editor_link_assigned',
+    'snapshot_1180_01_01_presence':snap[raw['id']]['presence'],'registry_review_status':raw['review_status'],'automatic_ownership_assignment':False}
+  cross.append(row)
+  if mapped and any(owners.get(f,0) for f in mapped) and snap[raw['id']]['presence'] not in {'present','provisional_present'}:
+   warnings.append({'entity_id':raw['id'],'canonical_name':raw['canonical_name'],'editor_faction_ids':mapped,'snapshot_presence':snap[raw['id']]['presence'],'political_status':snap[raw['id']]['political_status'],'interpretation':'Historical phase, broad reference or unresolved chronology; not an automatic placement defect. Review the represented 1180 identity separately from later title links.'})
+ normalized={table:[normalize(r) for r in rows] for table,rows in data.items() if not table.startswith('Legacy')};byid={r['entity_id']:r for r in cross};records=[dict(r,editor_integration=byid[r['id']]) for r in normalized['Master registry']]
+ oldregistry=json.loads((repo/'historical-registry/faction-registry.json').read_text());registry={k:v for k,v in oldregistry.items() if k not in {'records','schema_version','master_record_count','status'}};registry.update(schema_version=4,registry_version=version,master_record_count=len(records),editor_faction_count=len(editor_ids),records=records,status='research_registry_with_explicit_V8_links_not_implemented_engine_factions',automatic_annexation=False,source_workbook=path.name,source_workbook_sha256=sha(path),source_verification='Source citations and review claims imported as supplied; historical claims were not independently reverified by the structural importer.')
+ # Preserve the workbook byte for byte; only the current workbook remains on main.
+ history=repo/'historical-registry';oldreceipt=history/'import-receipt.json';oldfile=json.loads(oldreceipt.read_text())['workbook'] if oldreceipt.exists() else 'DLVA_Ascendance_Historical_Faction_Registry_1000-1799.xlsx';destination=history/path.name
+ if path.resolve()!=destination.resolve():shutil.copyfile(path,destination)
+ if oldfile!=path.name and (history/oldfile).exists():(history/oldfile).unlink()
+ dump(history/'faction-registry.json',registry);dump(history/'registry-datasets.json',{'registry_version':version,'source_workbook_sha256':sha(path),'tables':normalized,'review_scope':'Per-field source claims retained; no whole-entry certification inferred.'})
+ csv_write(repo/'HISTORICAL-FACTION-REGISTRY.csv',normalized['Master registry']);csv_write(repo/'FORMATION-EVENTS.csv',normalized['Formations']);csv_write(history/'registry-editor-crosswalk.csv',cross)
+ for table,(slug,_) in TABLES.items():
+  if table in {'Master registry','Formations'}:continue
+  csv_write(history/'tables'/(slug+'.csv'),normalized[table])
+ for date in SNAPSHOTS:csv_write(history/f'historical-snapshot-{date[:4]}.csv',normalized[date])
+ # Supplied exact dates supersede artificial January-1 gates. Current bindings
+ # remain design-only, with no automatic conquest, annexation or dissolution.
+ design=json.loads((history/'formation-event-designs.json').read_text());old_events={r['event_id']:r for r in design['events']};out=[]
+ for row in normalized['Formations']:
+  old=old_events.get(row['event_id'],{});r=dict(row);r.update(editor_identity_candidates=byid[row['forms_entity_id']]['editor_faction_ids'],earliest_eligible_date=row['eligibility_date'],date_alone_is_sufficient=False,force_historical_dissolution=False,runtime_status='not_executable_requires_validated_province_dynastic_and_runtime_bindings',province_prerequisites=old.get('province_prerequisites'),runtime_adapter=old.get('runtime_adapter'),preserve_constituent_identities=True,constituent_faction_revival_required_by_design=True);out.append(r)
+ design.update(schema_version=2,registry_version=version,events=out,automatic_activation=False,automatic_annexation=False,automatic_historical_dissolution=False);dump(history/'formation-event-designs.json',design)
+ linked_roster=csv_read(repo/'FACTION-ROSTER-WITH-HISTORY.csv')
+ for r in linked_roster:r['Polity references']=';'.join(current_names[k] for k in split(r['Historical registry IDs']))
+ csv_write(repo/'FACTION-ROSTER-WITH-HISTORY.csv',linked_roster)
+ added=sorted(set(current_names)-previous_ids);legacy_records=[{k:'' if v is None else str(v) for k,v in r.items()} for r in data['Legacy registry']];legacy_matches=legacy_records==previous if previous and 'ID' in previous[0] else None
+ report={'status':'STRUCTURAL_IMPORT_PASS','registry_version':version,'workbook':path.name,'workbook_sha256':sha(path),'workbook_bytes':path.stat().st_size,'sheets':sheets,'overview_formulas_not_evaluated':formulas,'table_counts':{k:len(v) for k,v in normalized.items()},'previous_registry_IDs_retained':len(previous_ids),'new_records':[{'id':k,'canonical_name':current_names[k]} for k in added],'canonical_name_changes':[{'id':k,'before':oldnames[k],'after':current_names[k]} for k in sorted(previous_ids) if oldnames[k]!=current_names[k]],'review_status_counts':dict(Counter(r['review_status'] for r in data['Master registry'])),'whole_entries_verified':sum(r['full_entry_verified'] is True for r in data['Research coverage']),'source_research_queue_issues':len(data['Research queue']),'retained_V8_phase_links_requiring_review':warnings,'legacy_sheet_matches_previous_CSV':legacy_matches,'active_V8_data_files_unchanged':actual==before,'personality_profiles_sha256_preserved':profile_sha,'automatic_ownership_changes':False,'notes':['Registry citations are not independently recertified by this import.','January 1 research snapshots are distinct from the installed summer 1180 scenario.','Workbook issue RQ-0013 is retained as source text; local binary/legacy comparison is documented separately.','Unknown chronology remains null; attested-by dates are not promoted to founding dates.']}
+ dump(history/'import-receipt.json',report)
+ after={p.relative_to(repo/'data').as_posix():sha(p) for p in (repo/'data').rglob('*') if p.is_file()}
+ if after!=before or sha(repo/'Ascendance_AI/personalities.json')!=profile_sha:raise AssertionError('Import unexpectedly changed protected gameplay data')
+ return report
+
+if __name__=='__main__':
+ ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--workbook',type=Path,required=True);ap.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[1]);args=ap.parse_args();report=import_book(args.workbook,args.repo);print(json.dumps({k:report[k] for k in ['status','registry_version','table_counts','previous_registry_IDs_retained','review_status_counts','whole_entries_verified']},indent=2))

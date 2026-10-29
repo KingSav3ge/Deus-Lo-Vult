@@ -1,0 +1,20 @@
+﻿dataset,field,type,definition
+master_registry,id,string,Stable original DLVA ID; never recycled. New IDs append after DLVA-0330.
+master_registry,canonical_name,string,Historical label; an umbrella or research category is not necessarily one state.
+master_registry,record_scope,enum,"Distinguishes political entities, composite frameworks, institutions, aggregates, periodizations and archaeological references."
+master_registry,overall_confidence,enum,Whole-entry historical confidence is unassessed in this release. A narrow sourced amendment does not certify the entire entry; see verified_fields and per-claim scope.
+master_registry,start_year/end_year,integer_or_null,"Historical bounds at declared precision. An inherited end may mean transformation rather than extinction. Null means unresolved, not eternal existence."
+all,ISO date fields,historical_date_string,"Conventional source-calendar dates, not silently converted to proleptic Gregorian. Stored as sortable text because ordinary Excel date serials do not support the medieval years."
+all,date_precision,string,"Day, month, year, approximate, disputed or process. Year-only bounds do not become January 1 facts."
+all,source_ids,array_string,Join to sources.source_id. Applies only to the stated claim/scope. Legacy links are retained separately as unverified.
+snapshots,presence,enum,present=listed sourced claims; provisional_present=inherited interval; uncertain=unresolved date; reference_only=not one territorial actor; not_yet; ended_or_transformed; not_as_separate_state.
+snapshots,verification,enum,"A reviewed snapshot note does not certify all territory, rulers or relationships for the entity."
+snapshots,parent_ids,array_string,"Reviewed composite/overlord relationships only. These are historical references, not an implemented gameplay hierarchy."
+behaviour,period_begin/period_end,precision_qualified_string,Phases bounded by historical milestones or expressly approximate research windows. A year-only boundary is not an exact half-open day interval.
+behaviour,interpretation_note,string,Separates analytical inference about priorities from directly documented events; no AI weights or decision rules.
+formations,eligibility_date,historical_date_or_null,Populated only for a specifically reviewed day milestone; null requires day-level resolution or an explicit design choice.
+formations,alternative_prerequisites,string,Explicit historical-gameplay proposal; not evidence of what actually happened and not an implemented trigger.
+dissolution,conditional_gameplay_proposal,string,Suggested contingent circumstances; historical dates never force disappearance.
+territorial,geographic_precision,enum,"Regional textual references only in this release. No province allocation, coordinates, terrain or map raster edits."
+coverage,full_entry_verified,boolean,False for every entry in this working release; field-level reviews must not be promoted to whole-entry certification.
+exports,CSV arrays/objects,JSON_in_CSV_cell,Arrays and objects are JSON-encoded within an RFC 4180 CSV field; JSON exports retain native arrays. UTF-8 BOM on CSV supports Excel.

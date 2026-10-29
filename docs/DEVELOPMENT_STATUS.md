@@ -8,6 +8,8 @@ The standalone package is repackaged from this clean tree. Its checksum differs 
 
 Forty source data checks and sixteen original source-package checks passed. The current repository/package has its own portable verifier. Windows GUI, M2EX capacity, game loading, units/buildings and long-term movement balance remain untested.
 
-Major-content cutoff: 1780. Limited event-support scope: January 1, 1800. Continued play is intended; four planned January 1 starting scenarios and the modular event simulation are still requirements.
+Major-content cutoff: 1780. Limited event-support scope: January 1, 1800. Continued play is intended. The four round-number dates are registry research snapshots; future playable bookmarks will be selected around significant events. The modular event simulation remains development work.
 
 Workstream ownership, retained feature requirements, feasibility gates and the Anatolia–Byzantine prototype plan are in [DLVA_PROJECT_HANDOFF.md](DLVA_PROJECT_HANDOFF.md). Machine-readable routing and requirements are in `config/project-workstreams.json` and `config/dlva-feature-backlog.json`.
+
+The historical registry is now 0.2.0: 351 records, 21 added stable IDs, 33 behavioural phases, 89 sources and explicit field-level review. The 377 gameplay/editor files and 109 current profiles remain exact V8 data. See `historical-registry/import-receipt.json` and the registry README.

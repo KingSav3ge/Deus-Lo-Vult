@@ -25,7 +25,11 @@
     "intended_play": "open-ended continuation",
     "technical_engine_end_date": "9999 winter",
     "technical_end_date_note": "Distant scenario placeholder to avoid a victory deadline at either content cutoff; not a claim that engine calendars are mathematically unbounded. Actual M2EX continuation requires runtime testing.",
-    "event_support_status": "Scope policy; full historical event implementation remains pending. No automatic stop, annexation or faction deletion is scheduled at either date."
+    "event_support_status": "Scope policy; full historical event implementation remains pending. No automatic stop, annexation or faction deletion is scheduled at either date.",
+    "campaign_start_status": "editor_fixture_not_a_selected_playable_bookmark",
+    "future_campaign_bookmarks": "provisional_event_based_start_points",
+    "bookmark_policy_reference": "config/campaign-bookmarks.json",
+    "registry_snapshot_dates_are_fixed_campaign_starts": false
   },
   "validation": {
     "offline_data_checks": 40,
@@ -37,5 +41,14 @@
   "workstream_owner": "map_regions",
   "workstream_assignments": "config/project-workstreams.json",
   "systems_handoff": "docs/DLVA_PROJECT_HANDOFF.md",
-  "previous_repository_layout_commit": "54bbae231656d1db85cf278e77c430c668d01425"
+  "previous_repository_layout_commit": "54bbae231656d1db85cf278e77c430c668d01425",
+  "historical_registry_reference": {
+    "version": "0.2.0",
+    "records": 351,
+    "source_workbook": "historical-registry/DLVA_Historical_Registry_v0.2.0.xlsx",
+    "source_sha256": "ab0fa536914457df154d051403b0bdf29e1137b472480655bb902c19bfc616ee",
+    "gameplay_actor_count": 93,
+    "new_records_automatically_assigned": false
+  },
+  "campaign_bookmark_policy": "config/campaign-bookmarks.json"
 }

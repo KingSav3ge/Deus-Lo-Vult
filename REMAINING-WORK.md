@@ -8,4 +8,4 @@
 - Test the installed M2EX canvas, region/faction limits, active AI loading, map regeneration, campaign start and movement costs on Windows.
 - Implement and test formation, revival, vassal relationships, era changes and contact events separately. Extending the end date does not implement these systems.
 
-The historical master retains 330 research rows and 33 formation designs; the installed editor roster has 93 entries, including the technical rebel bucket.
+The historical master retains 351 research rows and 33 formation designs; the installed editor roster has 93 entries, including the technical rebel bucket.
