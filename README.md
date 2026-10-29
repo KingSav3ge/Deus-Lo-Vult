@@ -2,11 +2,11 @@
 
 This branch contains the current **V8 editor checkpoint**. Earlier source-archive parts and the separate AI overlay have been removed from the current tree; Git history retains the previous layout.
 
-**[Download the editor-ready V8 ZIP](https://github.com/KingSav3ge/Deus-Lo-Vult/releases/download/v8-editor-2026-10-29/ascendance-geography-factions-v8.zip)** · [SHA-256](downloads/ascendance-geography-factions-v8.zip.sha256) · [Opening instructions](OPEN-IN-EDITOR.txt)
+**[Download the editor-ready V8 ZIP](https://github.com/KingSav3ge/Deus-Lo-Vult/blob/main/downloads/ascendance-geography-factions-v8.zip?raw=true)** · [SHA-256](downloads/ascendance-geography-factions-v8.zip.sha256) · [Opening instructions](OPEN-IN-EDITOR.txt)
 
 Download the ZIP using the link above, extract it into a new folder, browse to its `data` folder in Campaign Editor 0.35.4, and select `Ascendance_Editing`. No updater or old mod folder is required. The editable files are also available in a Git LFS checkout of this repository's `data/` directory.
 
-**Use the release asset, rather than the green Code → Download ZIP or the release's automatic Source code archives.** Source archives can contain Git LFS text placeholders where map images should be. The editor reports these as `unsupported TGA (type 114, 103 bpp)`. The release asset above contains the actual images and can be opened without Git or scripts.
+**Use the named standalone ZIP above.** The green Code → Download ZIP source archive can contain Git LFS text placeholders where map images should be. The editor reports these as `unsupported TGA (type 114, 103 bpp)`. The standalone ZIP contains the actual images and is stored as a regular Git file, so downloading it needs no Git LFS installation or scripts. A newly downloaded source archive also includes this real ZIP in `downloads/`; extract that ZIP into a separate folder and open its `data` directory. Older source archives may contain a placeholder for the ZIP too, so use a fresh download.
 
 This is an editor placement dataset. A complete playable campaign, Windows/M2EX loading and movement balance still need runtime testing.
 
@@ -58,7 +58,7 @@ Systems implementation, integration and QA use the contracts in [the project han
 
 ## Clone and verify
 
-Large map layers and the standalone package use Git LFS. For an editable clone:
+Map layers use Git LFS; the standalone download is a regular ZIP file. For an editable clone:
 
 ```sh
 git lfs install
