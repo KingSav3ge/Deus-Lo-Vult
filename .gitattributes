@@ -13,3 +13,6 @@ downloads/ascendance-geography-factions-v8.zip -filter -diff -merge -text
 
 # Keep the isolated systems candidate downloadable without Git LFS.
 downloads/ascendance-systems-integration-v1.zip -filter -diff -merge -text
+
+# Lossless world-map review archives and images are ordinary downloadable blobs.
+regional-maps/world-redraw-review/** -filter -diff -merge -text

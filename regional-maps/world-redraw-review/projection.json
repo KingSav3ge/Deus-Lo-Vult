@@ -1,0 +1,51 @@
+{
+  "status": "APPROVED_SCOPE_WORKING_GRID",
+  "projection_name": "Robinson",
+  "proj_string": "+proj=robin +lon_0=-60 +R=6371008.8 +units=m +over",
+  "projection_source": "https://proj.org/en/stable/operations/projections/robin.html",
+  "region_dimensions": [
+    4800,
+    2040
+  ],
+  "physical_dimensions": [
+    9601,
+    4081
+  ],
+  "roughness_dimensions": [
+    9600,
+    4080
+  ],
+  "metres_per_projected_pixel": 5146.083829366276,
+  "projected_top_left_edge": [
+    -12350601.190479062,
+    8491941.965677958
+  ],
+  "outer_geographic_reference_bounds": [
+    -190,
+    -18,
+    70,
+    85
+  ],
+  "padding_pixels": 16,
+  "origin": "image top-left; game_y=height-1-image_y",
+  "pixel_center_convention": "x_world=x_edge+(image_x+0.5)*resolution; heightnode_i_world=x_edge+i*resolution/2",
+  "scale_policy": "One projection and projected-grid scale for the entire footprint. Robinson distortion varies with latitude; no claim of equidistance or equal area.",
+  "scope": "Keep current playable footprint; user explicitly approved unplayable land context beyond old cuts. Bounding rectangle is not playable expansion.",
+  "edge_context_approved": true,
+  "land_context_geographic_domains": {
+    "Americas": [
+      -190,
+      -90,
+      -10,
+      90
+    ],
+    "OldWorld": [
+      -40,
+      -90,
+      135,
+      90
+    ],
+    "Bering_context": [-240, -90, -150, 90],
+    "Pacific_context": [-240, -90, -90, 90]
+  }
+}

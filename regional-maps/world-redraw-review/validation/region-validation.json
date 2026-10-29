@@ -1,0 +1,179 @@
+{
+  "status": "PASS_WITH_COMPONENT_REVIEW",
+  "checks": {
+    "metadata_all_checks_pass": true,
+    "RGB24_source_raster": true,
+    "region_dimensions_4800x2040": true,
+    "no_unregistered_or_antialiased_RGBs": true,
+    "black_city_markers_1776": true,
+    "white_port_markers_604": true,
+    "unique_city_IDs_1776": true,
+    "port_records_604": true,
+    "all_marker_positions_match_raw_pixels": true,
+    "all_markers_unique8_neighbour_vote_and_clear_cardinal_identity": true,
+    "all547_owned_town_IDs_and_owners_preserved": true,
+    "all23_inactive_IDs_absent_from_raster": true,
+    "all1781_active_normal_wasteland_context_IDs_visible": true,
+    "raw_region_water_matches_final_physical_land": true,
+    "independent_RGB_and_marker_reconstruction_matches_root_index": true,
+    "all_named_island_city_port_markers_remain_inside_intended_primary_polygon": true,
+    "all_original_shared_land_city_port_pairs_connected_in_same_ID_topology": true,
+    "no_unsupported_disconnected_normal_blobs": true
+  },
+  "source_region_IDs_retained": 1803,
+  "definitions": 1804,
+  "active_visible_IDs": 1781,
+  "inactive_IDs": [
+    {
+      "index": 135,
+      "region": "Lipari_Province",
+      "settlement": "Lipari",
+      "reason": "inherited_absent_definition"
+    },
+    {
+      "index": 834,
+      "region": "Agde_Province",
+      "settlement": "Agde",
+      "reason": "inherited_absent_definition"
+    },
+    {
+      "index": 969,
+      "region": "England_Province",
+      "settlement": "EnglishCapital",
+      "reason": "inherited_absent_definition"
+    },
+    {
+      "index": 970,
+      "region": "France_Province",
+      "settlement": "FrenchCapital",
+      "reason": "inherited_absent_definition"
+    },
+    {
+      "index": 971,
+      "region": "New_Province10",
+      "settlement": "New_City10",
+      "reason": "inherited_absent_definition"
+    },
+    {
+      "index": 972,
+      "region": "New_Province11",
+      "settlement": "New_City11",
+      "reason": "inherited_absent_definition"
+    },
+    {
+      "index": 973,
+      "region": "New_Province12",
+      "settlement": "New_City12",
+      "reason": "inherited_absent_definition"
+    },
+    {
+      "index": 974,
+      "region": "New_Province13",
+      "settlement": "New_City13",
+      "reason": "inherited_absent_definition"
+    },
+    {
+      "index": 975,
+      "region": "New_Province14",
+      "settlement": "New_City14",
+      "reason": "inherited_absent_definition"
+    },
+    {
+      "index": 976,
+      "region": "New_Province15",
+      "settlement": "New_City15",
+      "reason": "inherited_absent_definition"
+    },
+    {
+      "index": 977,
+      "region": "New_Province16",
+      "settlement": "New_City16",
+      "reason": "inherited_absent_definition"
+    },
+    {
+      "index": 978,
+      "region": "New_Province17",
+      "settlement": "New_City17",
+      "reason": "inherited_absent_definition"
+    },
+    {
+      "index": 979,
+      "region": "New_Province18",
+      "settlement": "New_City18",
+      "reason": "inherited_absent_definition"
+    },
+    {
+      "index": 980,
+      "region": "New_Province19",
+      "settlement": "New_City19",
+      "reason": "inherited_absent_definition"
+    },
+    {
+      "index": 981,
+      "region": "New_Province20",
+      "settlement": "New_City20",
+      "reason": "inherited_absent_definition"
+    },
+    {
+      "index": 982,
+      "region": "New_Province21",
+      "settlement": "New_City21",
+      "reason": "inherited_absent_definition"
+    },
+    {
+      "index": 983,
+      "region": "New_Province22",
+      "settlement": "New_City22",
+      "reason": "inherited_absent_definition"
+    },
+    {
+      "index": 984,
+      "region": "New_Province23",
+      "settlement": "New_City23",
+      "reason": "inherited_absent_definition"
+    },
+    {
+      "index": 1007,
+      "region": "Bian_Fuzhou_province",
+      "settlement": "Zhou_Shanwei_settlement",
+      "reason": "quarantined_unlocated_fragment"
+    },
+    {
+      "index": 1008,
+      "region": "Bian_Hunan_province",
+      "settlement": "Zhou_Fuzhou_Jia_settlement",
+      "reason": "quarantined_unlocated_fragment"
+    },
+    {
+      "index": 1009,
+      "region": "Bian_Kunming_province",
+      "settlement": "Zhou_Hefei_settlement",
+      "reason": "quarantined_unlocated_fragment"
+    },
+    {
+      "index": 1011,
+      "region": "Bian_Shandong_province",
+      "settlement": "Zhou_Suqian_settlement",
+      "reason": "quarantined_unlocated_fragment"
+    },
+    {
+      "index": 1013,
+      "region": "Bian_Zhejiang_province",
+      "settlement": "Zhou_Changzhou_settlement",
+      "reason": "quarantined_unlocated_fragment"
+    }
+  ],
+  "cities": 1776,
+  "ports": 604,
+  "marker_position_failures": [],
+  "marker_affiliation_failures": [],
+  "named_island_affinity_failures": [],
+  "normal_regions_with_off_city_components_ge25": 141,
+  "unsupported_disconnected_normal_blobs": 0,
+  "city_port_connectivity_failures": [],
+  "component_policy": "Cardinal components are measured independently after restoring audited marker affiliation. Same-ID wet-green links are checked separately. Detached pieces need source affinity support within32final tiles; the prior is evidence of geographic continuity, not historical frontiers.",
+  "map_regions_sha256": "711b2f9c814f02951fa2970f19ff5ca5240f616f2e10a37f3b76908051cee6e8",
+  "region_index_sha256": "805132586312613b0bf36fb4f164e3e156506ee3137c96f27791028a858de376",
+  "land_sha256": "e646de9dd29631ab6ecf33309747a9bde119322be8f7125a61bc77d84a558ef0",
+  "runtime_tested": false
+}
