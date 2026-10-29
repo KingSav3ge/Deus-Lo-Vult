@@ -1,0 +1,259 @@
+
+
+; DLVA staged reconciliation module
+building guild_axesmiths_guild
+{
+ convert_to guild_axesmiths_guild
+ levels axesmiths_guild m_axesmiths_guild gm_axesmiths_guild
+ {
+ axesmiths_guild requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }
+ {
+  convert_to 0
+  capability
+  {
+    retrain_cost_bonus bonus 1
+  }
+  material wooden
+  construction 2
+  cost 2000
+  settlement_min large_town
+  upgrades
+  {
+   m_axesmiths_guild
+  }
+ }
+ m_axesmiths_guild requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }
+ {
+  convert_to 1
+  capability
+  {
+    weapon_artillery_mechanical 1
+    retrain_cost_bonus bonus 1
+  }
+  material wooden
+  construction 3
+  cost 4000
+  settlement_min city
+  upgrades
+  {
+   gm_axesmiths_guild
+  }
+ }
+ gm_axesmiths_guild requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }
+ {
+  convert_to 2
+  capability
+  {
+    weapon_artillery_mechanical 1
+    retrain_cost_bonus bonus 1
+    recruits_morale_bonus 1
+    trade_base_income_bonus bonus 1
+  }
+  material wooden
+  construction 4
+  cost 6000
+  settlement_min large_city
+  upgrades
+  {
+  }
+ }
+ }
+ plugins
+ {
+ }
+}
+
+
+building guild_macesmiths_guild
+{
+ convert_to guild_macesmiths_guild
+ levels macesmiths_guild m_macesmiths_guild gm_macesmiths_guild
+ {
+ macesmiths_guild requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }
+ {
+  convert_to 0
+  capability
+  {
+    retrain_cost_bonus bonus 1
+  }
+  material wooden
+  construction 2
+  cost 2000
+  settlement_min large_town
+  upgrades
+  {
+   m_macesmiths_guild
+  }
+ }
+ m_macesmiths_guild requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }
+ {
+  convert_to 1
+  capability
+  {
+   weapon_melee_simple 1
+    retrain_cost_bonus bonus 1
+  }
+  material wooden
+  construction 3
+  cost 4000
+  settlement_min city
+  upgrades
+  {
+   gm_macesmiths_guild
+  }
+ }
+ gm_macesmiths_guild requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }
+ {
+  convert_to 2
+  capability
+  {
+   weapon_melee_simple 1
+    retrain_cost_bonus bonus 1
+    recruits_morale_bonus 1
+    trade_base_income_bonus bonus 1
+  }
+  material wooden
+  construction 4
+  cost 6000
+  settlement_min large_city
+  upgrades
+  {
+  }
+ }
+ }
+ plugins
+ {
+ }
+}
+
+
+building guild_spearsmiths_guild
+{
+ convert_to guild_spearsmiths_guild
+ levels spearsmiths_guild m_spearsmiths_guild gm_spearsmiths_guild
+ {
+ spearsmiths_guild requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }
+ {
+  convert_to 0
+  capability
+  {
+    retrain_cost_bonus bonus 1
+  }
+  material wooden
+  construction 2
+  cost 2000
+  settlement_min large_town
+  upgrades
+  {
+   m_spearsmiths_guild
+  }
+ }
+ m_spearsmiths_guild requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }
+ {
+  convert_to 1
+  capability
+  {
+    weapon_missile_mechanical 1
+    retrain_cost_bonus bonus 1
+  }
+  material wooden
+  construction 3
+  cost 4000
+  settlement_min city
+  upgrades
+  {
+   gm_spearsmiths_guild
+  }
+ }
+ gm_spearsmiths_guild requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }
+ {
+  convert_to 2
+  capability
+  {
+    weapon_missile_mechanical 1
+    retrain_cost_bonus bonus 1
+    recruits_morale_bonus 1
+    trade_base_income_bonus bonus 1
+  }
+  material wooden
+  construction 4
+  cost 6000
+  settlement_min large_city
+  upgrades
+  {
+  }
+ }
+ }
+ plugins
+ {
+ }
+}
+
+
+; DLVA staged reconciliation module
+building temple_velnias_mongols
+{
+religion tengriism
+levels temple_velnias_mongols m_temple_velnias_mongols gm_temple_velnias_mongols
+{
+temple_velnias_mongols requires factions { mongols, }
+{
+capability
+{
+agent priest 0 requires factions { mongols, }
+religion_level bonus 5
+agent_limit priest 1
+law_bonus bonus 2
+}
+material wooden
+construction 2
+cost 1000
+settlement_min village
+upgrades
+{
+m_temple_velnias_mongols
+}
+}
+m_temple_velnias_mongols requires factions { mongols, }
+{
+capability
+{
+agent priest 1 requires factions { mongols, }
+religion_level bonus 6
+agent_limit priest 2
+law_bonus bonus 3
+recruits_morale_bonus bonus 1
+}
+material wooden
+construction 4
+cost 3000
+settlement_min large_town
+upgrades
+{
+gm_temple_velnias_mongols
+}
+}
+gm_temple_velnias_mongols requires factions { mongols, }
+{
+capability
+{
+agent priest 2 requires factions { mongols, }
+religion_level bonus 8
+agent_limit priest 3
+law_bonus bonus 5
+recruits_exp_bonus bonus 1
+recruits_morale_bonus bonus 1
+}
+material wooden
+construction 8
+cost 8000
+settlement_min large_city
+upgrades
+{
+}
+}
+}
+plugins
+{
+}
+}

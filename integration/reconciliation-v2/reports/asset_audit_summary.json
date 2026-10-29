@@ -1,0 +1,57 @@
+{
+  "manifest_path": "/workspace/reconciliation_v2/combined_manifest.json",
+  "manifest_entries": 2417,
+  "available_source_entries": 2416,
+  "unavailable_source_entries": 1,
+  "binary_asset_entries": 1829,
+  "binary_asset_bytes": 1106738732,
+  "binary_basename_groups_with_copies": 140,
+  "binary_basename_groups_with_distinct_content": 96,
+  "generic_binary_basename_groups_with_distinct_content": 27,
+  "archives_inspected": 4,
+  "map_sequence_candidates": 5,
+  "missing_pack_dat": [
+    {
+      "ordinal": 912,
+      "source_number": 912,
+      "upload_id": "file_00000000c6f881f5a9b50ba0525ba8cf",
+      "filename": "pack.dat",
+      "source_path": null,
+      "reported_bytes": null,
+      "error": "file exceeds the executor transfer limit of 32 MiB",
+      "path_exists": false
+    }
+  ],
+  "pack_dat_limitation": "A missing pack.dat transfer cannot be reconstructed from pack.idx or archive inventories; no replacement pack data was fabricated.",
+  "source_size_mismatches": [],
+  "policy": "Read-only evidence. No binary winner ranked by size, no asset concatenation, no archive extraction, and no uploaded executable or script execution.",
+  "provenance_limitation": "Matching basenames may represent different source directories or asset roles. Original directory paths are not recoverable from randomized attachment paths.",
+  "loading_images": [
+    {
+      "filename": "loading_bar.gif",
+      "referenced_windows_path": "C:\\Users\\ian_c\\Desktop\\Build M2EX DLVA\\DLV\\loading_screen\\loading_bar.gif",
+      "windows_path_accessible_from_current_workspace": false,
+      "manifest_matches": [],
+      "attachment_candidates": [],
+      "status": "Referenced image bytes unavailable as a file; inline visual reference alone is not an asset transfer."
+    },
+    {
+      "filename": "loading_screen_9.jpg",
+      "referenced_windows_path": "C:\\Users\\ian_c\\Desktop\\Build M2EX DLVA\\DLV\\loading_screen\\loading_screen_9.jpg",
+      "windows_path_accessible_from_current_workspace": false,
+      "manifest_matches": [],
+      "attachment_candidates": [],
+      "status": "Referenced image bytes unavailable as a file; inline visual reference alone is not an asset transfer."
+    }
+  ],
+  "outputs": [
+    "asset_inventory.json",
+    "asset_inventory.csv",
+    "binary_asset_groups.json",
+    "archive_inventories.json",
+    "archive_comparisons.json",
+    "map_sequence_candidates.json",
+    "unavailable_sources.json",
+    "asset_audit_summary.json"
+  ]
+}

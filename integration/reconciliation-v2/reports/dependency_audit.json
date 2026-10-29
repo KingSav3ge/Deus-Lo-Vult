@@ -1,0 +1,229 @@
+{
+  "audit": "Independent exact-identity cross-file dependency audit",
+  "scope": "Canonical merged text definitions only; differently named backups/variants are not treated as installed definitions.",
+  "manifest_sha256": "1eab36a2eb01d7a0a13bfa8ea1af37ee11fea3d319a077d01b3b279cd3f1de17",
+  "manifest_entries": 2417,
+  "input_snapshots": {
+    "export_descr_unit.txt": {
+      "sha256": "78a29cfe621876b52581b6cc3d7c7be3c0cef6a26094ba932a244289cbe63202",
+      "bytes": 628992
+    },
+    "descr_sm_factions.txt": {
+      "sha256": "bbf561db963d3507b70b7e7ffafeff2f2d5c03bcc6275e9b430b450c9b8380fe",
+      "bytes": 42423
+    },
+    "descr_mount.txt": {
+      "sha256": "62f57edf126251f14254d8839b5b45ba680df5b5c212465b2a2fe7a51e862de0",
+      "bytes": 24402
+    },
+    "descr_model_strat.txt": {
+      "sha256": "fbbbf215a7381f30f19b30a74f3387fe8ce23d60ba8ad179626cdbdf388f6693",
+      "bytes": 94950
+    },
+    "descr_character.txt": {
+      "sha256": "d185f33b7f4b9d435a7b6c6fafac6fb86658aee1316c0864ff9d2e321129dfd3",
+      "bytes": 34945
+    },
+    "descr_strat.txt": {
+      "sha256": "7d0e564654d42c3a350b28043732fcfa6ac6e09909e078a874fd07ea7665a3f9",
+      "bytes": 1327343
+    },
+    "descr_mercenaries.txt": {
+      "sha256": "20f3a6d1f6953c700c6a0777155fc5ddeabf3a80990b076be34b928babe7112a",
+      "bytes": 117916
+    },
+    "descr_rebel_factions.txt": {
+      "sha256": "0208d69e4eabd631225419d6d87bf7e181c3e01ea6675dbc7233aa73cbc1e62c",
+      "bytes": 17688
+    },
+    "export_descr_buildings.txt": {
+      "sha256": "adf70d76386de5bc9ae8b6ee54614a471702d7e34bc2d0c4ec6a1238a74c3f17",
+      "bytes": 1860409
+    }
+  },
+  "definition_counts": {
+    "units": {
+      "declarations": 519,
+      "unique_identities": 519
+    },
+    "factions": {
+      "declarations": 31,
+      "unique_identities": 31
+    },
+    "mounts": {
+      "declarations": 67,
+      "unique_identities": 67
+    },
+    "strat_models": {
+      "declarations": 159,
+      "unique_identities": 159
+    }
+  },
+  "edu_unit_identity_check": "pass",
+  "duplicate_definition_identities": 0,
+  "case_collision_identities": 0,
+  "reference_occurrences": 19990,
+  "unresolved_occurrences": 1652,
+  "unique_unresolved_identities": 265,
+  "categories": [
+    {
+      "category": "army_unit",
+      "reference_occurrences": 9093,
+      "resolved_occurrences": 7688,
+      "unresolved_occurrences": 1405,
+      "unique_unresolved_identities": 202,
+      "sample_unresolved": [
+        "Abid al Shira",
+        "Afghan Javelinmen",
+        "African Jonow Spearmen",
+        "African Sosso Infantry",
+        "Ahdath",
+        "Al Haqa Infantry",
+        "Al holpop militia",
+        "Alforrats",
+        "Antioch Militia",
+        "Apachean Brave",
+        "Apachean Scouts",
+        "Armored Axemen",
+        "Ayyubid Infantry",
+        "Baltic Archers",
+        "Basque Archers",
+        "Batab Militia",
+        "Berdiche Militia",
+        "Berrovieri_Raider Infantry",
+        "Bosnian Macemen",
+        "Boyars"
+      ]
+    },
+    {
+      "category": "building_recruit_pool_unit",
+      "reference_occurrences": 8700,
+      "resolved_occurrences": 8700,
+      "unresolved_occurrences": 0,
+      "unique_unresolved_identities": 0,
+      "sample_unresolved": []
+    },
+    {
+      "category": "campaign_faction",
+      "reference_occurrences": 55,
+      "resolved_occurrences": 31,
+      "unresolved_occurrences": 24,
+      "unique_unresolved_identities": 24,
+      "sample_unresolved": [
+        "antioch",
+        "apachean",
+        "aragon",
+        "berbers",
+        "bulgaria",
+        "chichimeca",
+        "cumans",
+        "jerusalem",
+        "karaman",
+        "kievan_rus",
+        "kwarezm",
+        "lithuania",
+        "makuria",
+        "mayans",
+        "miskito",
+        "moscow",
+        "novgorod",
+        "persians",
+        "tarascans",
+        "teutonic_order"
+      ]
+    },
+    {
+      "category": "character_faction",
+      "reference_occurrences": 276,
+      "resolved_occurrences": 276,
+      "unresolved_occurrences": 0,
+      "unique_unresolved_identities": 0,
+      "sample_unresolved": []
+    },
+    {
+      "category": "character_strat_model",
+      "reference_occurrences": 397,
+      "resolved_occurrences": 397,
+      "unresolved_occurrences": 0,
+      "unique_unresolved_identities": 0,
+      "sample_unresolved": []
+    },
+    {
+      "category": "mercenary_unit",
+      "reference_occurrences": 788,
+      "resolved_occurrences": 607,
+      "unresolved_occurrences": 181,
+      "unique_unresolved_identities": 47,
+      "sample_unresolved": [
+        "Albanian Cavalry",
+        "Apachean Brave",
+        "Arbalesters",
+        "Armenian Infantry",
+        "Armenians of Celicia",
+        "Black Band Arquebusiers",
+        "Bulgarian Brigands",
+        "Cossack Mercenaries",
+        "Dog Soldiers",
+        "Elephant Artillery Mercs",
+        "Elephant Fire Mercs",
+        "Elephant Rocketeer",
+        "Elephants",
+        "Elephants Mercs",
+        "Frankish Axemen",
+        "Frankish Knights",
+        "Frankish Swordsmen",
+        "Greek Firethrower",
+        "Guachichil Warriors",
+        "Hashishim Mercenaries"
+      ]
+    },
+    {
+      "category": "rebel_unit",
+      "reference_occurrences": 545,
+      "resolved_occurrences": 524,
+      "unresolved_occurrences": 21,
+      "unique_unresolved_identities": 9,
+      "sample_unresolved": [
+        "Bulgarian Brigands",
+        "Byzantine Cavalry",
+        "Byzantine Lancers",
+        "Byzantine Spearmen",
+        "Pechenegs",
+        "SE Town Militia",
+        "Skythikon",
+        "Swiss Pikemen",
+        "Trebizond Archers"
+      ]
+    },
+    {
+      "category": "unit_mount",
+      "reference_occurrences": 136,
+      "resolved_occurrences": 115,
+      "unresolved_occurrences": 21,
+      "unique_unresolved_identities": 3,
+      "sample_unresolved": [
+        "barded horse marka",
+        "horse marka",
+        "royal horse marka"
+      ]
+    }
+  ],
+  "unparsed_reference_lines": 0,
+  "issues": [],
+  "direct_character_or_rebel_mount_reference_occurrences": 0,
+  "limits": [
+    "No aliases are invented: lit/lithuania, kiev/kievan_rus, teutons/teutonic_order remain distinct.",
+    "Case-only matches are reported as hints and remain unresolved; exact spelling is required for this audit.",
+    "Unused historical definitions and conditional recruitment entries can be intentionally inactive; missing references are review evidence, not proof of a runtime failure.",
+    "Character/rebel mounts are checked only for explicit mount directives. Army-unit mount dependencies are checked through EDU mount directives.",
+    "These checks do not validate models/textures, executable scripts, game faction limits, or gameplay compatibility and do not approve installation."
+  ],
+  "reports": [
+    "dependency_references.csv",
+    "dependency_unresolved.csv",
+    "dependency_duplicate_definitions.csv",
+    "dependency_case_collisions.csv",
+    "dependency_unparsed_reference_lines.csv",
+    "dependency_audit.json"
+  ]
+}

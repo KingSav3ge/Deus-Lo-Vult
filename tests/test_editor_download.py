@@ -14,6 +14,12 @@ POINTER = (b'version https://git-lfs.github.com/spec/v1\n'
 
 
 class EditorDownloadSafety(unittest.TestCase):
+    def test_worktree_git_metadata_file_is_excluded(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / '.git').write_text('gitdir: /workspace/private-path')
+            self.assertEqual(build_inventory(root), {})
+
     def test_nested_received_inventory_is_included_in_package_inventory(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
