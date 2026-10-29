@@ -8,6 +8,7 @@ This is the integration handoff for **Deus Lo Vult: Ascendance**, built on DLV 6
 | --- | --- | --- |
 | AI personalities | [Personality development chat](https://chatgpt.com/s/cx_6ae34f9af4148191ae4aab3ecc821b57) | Profiles, behavioral rationale, canonical faction/era mappings, source references and validation results |
 | Map regions | [Region development chat](https://chatgpt.com/s/cx_6ae34faf93588191bea0348703c9f68e) | Versioned native rasters, region definitions, stable ID crosswalks, settlement/port coordinates and geographic evidence |
+| Map fixes | [Active map-fix chat](https://chatgpt.com/s/cx_6ae3b0dd70f48191b70e004bf2c117e0) | Native file or commit handoff against an identified baseline; systems religion migrations are applied after geometry reconciliation |
 | Faction registry | [Faction registry chat](https://chatgpt.com/share/6ae35068-be4c-83e9-a516-ea6891a90785) | Canonical identities, dated phases, aliases, predecessors/successors, constituent relationships, citations and uncertainties |
 | Systems and integration | This development workspace | DLV/M2EX source audits, engine adapters, campaign systems, event implementation, cross-file integration and regression evidence |
 
@@ -129,3 +130,9 @@ Implementation claims must distinguish source evidence, proposed design, offline
 Source records: `docs/references/feature-handoff-receipt.json`, `config/project-workstreams.json`, `config/dlva-feature-backlog.json` and `reports/map-workstream-status.json`. Older development notes remain available as dated historical context.
 
 The registry/editor baseline is in `historical-registry/editor-baseline/`; the received personality workbook and CSV tables are in `Ascendance_AI/matrix/`. The registry remains version 0.2.0 with 351 research IDs, and installed AI settings are unchanged. These handoffs preserve the difference between engine actors, historical identities, editing districts and implemented runtime systems.
+
+## Broader systems integration started
+
+The isolated `integration/reconciliation-v2` branch builds an offline-verified native candidate from V8 commit `13669ae` and donor review commit `958aa017`. It registers twelve religions, generates seven new/custom TGA symbols, adds three smithing guild chains and the Tengri Mongol temple, and installs nineteen guild declarations with 310 dependency-resolved triggers. Fourteen guild programs remain in quarantine. Forty-two inherited incomplete belief distributions were normalized with explicit user approval.
+
+The military, character, script and sound records are catalogued for continued integration with their dependency/alternative reports. Conflicting V8 records remain authoritative. This does not establish the full event director, runtime political simulation, a playable campaign, or complete asset-path integration. See `integration/reconciliation-v2/README.md`.

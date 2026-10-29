@@ -13,7 +13,7 @@ def payload_files(root=ROOT):
  for folder,dirs,files in os.walk(root):
   dirs[:]=[n for n in dirs if n not in {'.git','downloads','__pycache__','.venv'}]
   for name in files:
-   if name.endswith(('.pyc','.pyo')):continue
+   if name=='.git' or name.endswith(('.pyc','.pyo')):continue
    yield Path(folder)/name
 
 def lfs_pointer_paths(root=ROOT):

@@ -23,6 +23,12 @@ This is an editor placement dataset. A complete playable campaign, Windows/M2EX 
 
 Hawaii, restored northern North America/Alaska and Greenland, California/Baja coast repairs, coastal water-depth bands, and elevation/climate guidance are included. All 121 supplied Europe/Africa districts provide part of the boundary foundation. Most new geographic districts still await researched political assignments. The default map now includes two unassigned Ife/Benin cores within the existing Gold Coast/Bight 07 district; all 547 scenario assignments and every original town/port affiliation are preserved.
 
+## Systems integration candidate
+
+The `integration/reconciliation-v2` branch also supplies a [separate systems candidate](downloads/ascendance-systems-integration-v1.zip?raw=true): native guild integration, twelve registered religions and seven generated 24-bit TGA symbols. Its six added religions preserve V8's original slot order. Forty-two inherited 95% population distributions were normalized to 100% with user approval.
+
+The candidate retains the approved map geometry, all 93 faction identities, 547 ownership assignments and installed personalities. Its 12-religion setup requires M2EX; Windows/game runtime and UI capacity tests remain outstanding. The default `data/` tree and V8 download on `main` remain the published editor checkpoint. See [integration details and reproduction](integration/reconciliation-v2/README.md).
+
 ## Calendar and development scope
 
 The current editor fixture starts in summer 1180; final playable campaign bookmarks remain provisional. Major content work runs through **1780**, with minimal event support scoped through **January 1, 1800**. Play is intended to continue beyond those dates. `end_date 9999 winter` is a distant technical placeholder, not verified unlimited engine behavior. The support policy does not mean every historical event is already implemented.
