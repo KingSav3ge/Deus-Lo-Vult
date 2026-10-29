@@ -16,3 +16,7 @@ downloads/ascendance-systems-integration-v1.zip -filter -diff -merge -text
 
 # Lossless world-map review archives and images are ordinary downloadable blobs.
 regional-maps/world-redraw-review/** -filter -diff -merge -text
+
+# Current native height pair and editor-ready consolidated download.
+*.hgt filter=lfs diff=lfs merge=lfs -text
+downloads/dlv-ascendance-current.zip -filter -diff -merge -text

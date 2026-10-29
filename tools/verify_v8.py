@@ -85,6 +85,9 @@ def run():
  print(json.dumps(result,indent=2));return result
 
 if __name__=='__main__':
+ if (ROOT/'CURRENT-BUILD.json').exists():
+  from verify_current import main
+  sys.exit(main())
  result=run()
  if result['status']!='PASS':
   print('If map images are LFS pointers, run git lfs install and git lfs pull first.',file=sys.stderr)

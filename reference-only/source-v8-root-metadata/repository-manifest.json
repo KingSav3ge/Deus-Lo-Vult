@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "checkpoint": "V8",
+  "layout": "Current checkpoint at repository root; clean standalone folder in downloads",
+  "source_v8_archive_sha256": "f1ea0615f38013ff7e081d70f239048854d838f3362082f43238a5dd96615878",
+  "previous_main_commit": "54bbae231656d1db85cf278e77c430c668d01425",
+  "active_data_unchanged": false,
+  "personality_profiles_unchanged": true,
+  "source_data_checks_passed": 40,
+  "source_archive_checks_passed": 16,
+  "personality_decision_cases_passed": 872,
+  "historical_data_changes": "Registry 0.2.0 retained; editor-identity baseline 0.1.0 and the 93-actor/109-profile personality matrix integrated as reference exports.",
+  "cleanup_scope": "main working tree; Git history and support/import branches retained",
+  "standalone_repack_note": "Default V8 includes verified Ife/Benin cores, the registry/editor alignment supplement and personality review matrix.",
+  "counts": {
+    "factions": 93,
+    "owned_regions": 547,
+    "region_definitions": 1803,
+    "city_markers": 1781,
+    "physical_ports": 608,
+    "new_geographic_districts": 482,
+    "AI_profiles": 109
+  },
+  "historical_registry": {
+    "version": "0.2.0",
+    "records": 351,
+    "behavioural_phases": 33,
+    "formation_designs": 33,
+    "sources": 89,
+    "source_workbook": "DLVA_Historical_Registry_v0.2.0.xlsx",
+    "source_workbook_sha256": "ab0fa536914457df154d051403b0bdf29e1137b472480655bb902c19bfc616ee",
+    "partial_review_entries": 64,
+    "whole_entries_verified": 0,
+    "automatic_gameplay_changes": false
+  },
+  "editor_download": {
+    "asset_url": "https://github.com/KingSav3ge/Deus-Lo-Vult/blob/main/downloads/ascendance-geography-factions-v8.zip?raw=true",
+    "git_storage": "regular_binary_blob_not_lfs_pointer",
+    "contains_actual_lfs_objects": true,
+    "requires_git_or_scripts": false,
+    "source_archives_may_contain_lfs_placeholders": true,
+    "source_archive_fallback": "Extract downloads/ascendance-geography-factions-v8.zip into a new folder; open its data directory.",
+    "reported_editor_error": "unsupported TGA (type 114, 103 bpp)",
+    "fix_scope": "Regular standalone ZIP distribution and LFS preflight diagnostics; contains the current Ife/Benin map revision."
+  },
+  "active_data_unchanged_reference": "False relative to original V8: eight region/catalogue localization files updated; scenario, physical terrain and personalities preserved.",
+  "map_revision": {
+    "id": "v8-ife-benin-cores-1",
+    "baseline_commit": "37f4e4a5f7a3a7ea3cee656eaaddd5ead69d63c4",
+    "baseline_archive_sha256": "a8edeed54bb3e4f7064a041373efe0ee09482d68c50f1beb0f98fa51b37ae14f",
+    "approved_as_default_by_user": true,
+    "scope": "Two unassigned Ife and Benin core editing districts within the existing unassigned Gold Coast/Bight 07 parent.",
+    "active_files_changed": [
+      "text/expanded_geo.txt",
+      "text/historical_campaign_regions_and_settlement_names.txt",
+      "text/imperial_campaign_regions_and_settlement_names.txt",
+      "text/nogarrison_dlv_campaign_regions_and_settlement_names.txt",
+      "text/vanillastyle_dlv_campaign_regions_and_settlement_names.txt",
+      "world/maps/base/descr_regions.txt",
+      "world/maps/base/map_regions.tga",
+      "world/maps/campaign/Ascendance_Editing/descr_regions_and_settlement_name_lookup.txt"
+    ],
+    "changed_pixels": 1358,
+    "all_547_ownership_assignments_preserved": true,
+    "all_547_town_payloads_preserved": true,
+    "all_physical_layers_unchanged": true,
+    "AI_profiles_and_database_unchanged": true,
+    "historical_frontier_certified": false,
+    "windows_editor_and_game_runtime_tested": false,
+    "integration_validation": "validation/workstream-handoffs-integration.json"
+  }
+}

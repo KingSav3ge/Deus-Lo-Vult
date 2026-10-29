@@ -1,29 +1,14 @@
-OPEN V8 NORMALLY
+DLVA CURRENT CONSOLIDATED SOURCE — WORLD MAP V3 + SYSTEMS
 
-Standalone download:
-1. Download this editor-ready standalone ZIP:
-   https://github.com/KingSav3ge/Deus-Lo-Vult/blob/main/downloads/ascendance-geography-factions-v8.zip?raw=true
-2. Extract into a NEW folder. It contains ascendance-geography-factions-v8/data/.
-3. In Campaign Editor 0.35.4, browse to that data folder.
-4. Select Ascendance_Editing.
+Download downloads/dlv-ascendance-current.zip and extract it to a fresh folder.
+The archive root is dlv_ascendance. Open its data folder in Campaign Editor and
+select Ascendance_Editing. Keep every physical layer and the signed HGT together.
 
-Use the named standalone ZIP above. Code > Download ZIP is a source archive
-whose data folder can contain Git LFS text placeholders instead of map images.
-A newly downloaded source archive includes the real standalone ZIP in its
-downloads folder. Extract that ZIP into a separate folder, then open its data
-folder. Older source archives may contain a placeholder for the ZIP as well.
-Use a fresh download. No Git installation or scripts are needed.
+The current source is 4080 x 2040, with 1874 region definitions, 1844 town markers,
+627 physical ports, 93 faction entries and 547 existing assignments.
 
-If you see "unsupported TGA (type 114, 103 bpp)":
-The editor has read a Git LFS text placeholder, not a TGA image. Download and
-extract the standalone ZIP above and open its data folder. Keep any edited
-folder separately until your work has been recovered; do not overwrite it.
-The actual V8 map_regions.tga is 12,594,764 bytes, type 2, 24 bpp, 2762 x 1520.
+The loose map files in a Git source download may be LFS text pointers. The named
+standalone ZIP contains real TGA/HGT bytes and requires no Git LFS extraction.
 
-Git checkout:
-1. Clone with Git LFS installed and run git lfs pull.
-2. Run python tools/verify_v8.py from the repository root.
-3. Browse to this repository's data folder in Campaign Editor.
-
-No patch, apply script or previous mod folder is required.
-This is an editor placement checkpoint; full game loading remains untested.
+Read WORLD-REDRAW-V3-README.md, CURRENT-BUILD.json and INSTALL-M2EX.txt. No successful
+Windows editor/game load, movement, end-turn or save/reload test is claimed.

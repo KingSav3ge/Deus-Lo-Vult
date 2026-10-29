@@ -1,0 +1,34 @@
+{
+  "land_nodes": 12899304,
+  "water_nodes": 20405737,
+  "min_sea_height": -3122.256,
+  "max_land_height": 9511.272,
+  "land_height_quantum_metres": 37.29910588235295,
+  "sea_depth_quantum_metres": 12.244141176470588,
+  "land_input_nonpositive_nodes": 240503,
+  "water_input_nonnegative_nodes": 267436,
+  "land_input_below_one_quantum_nodes": 929582,
+  "water_input_shallower_than_one_quantum_nodes": 497605,
+  "land_above_encoding_limit_nodes": 0,
+  "water_below_encoding_limit_nodes": 13262459,
+  "maximum_absolute_encoding_error_metres": 5315.221435546875,
+  "RMS_encoding_error_metres": 949.6876648006573,
+  "formulas": {
+    "land": "grey*max_land_height/255",
+    "sea": "min_sea_height*(255-blue)/255"
+  },
+  "hgt_precision_policy": "quantized_pair",
+  "HGT": {
+    "width": 8161,
+    "height": 4081,
+    "bytes": 133220172,
+    "sha256": "b2db66a8062c38bfe1c5b47fac7d8c20b1b6ca5e41e243d85467189ca948b732"
+  },
+  "TGA_sha256": "9486277b38fcbd6165354ff7cc798658c4deea0d6c331c26d9948516dbac4c52",
+  "HGT_decoded_TGA_exact": true,
+  "HGT_TGA_maximum_difference_metres": 0.0,
+  "native_region_dimensions": [
+    4080,
+    2040
+  ]
+}

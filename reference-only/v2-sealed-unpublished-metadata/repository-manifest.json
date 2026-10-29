@@ -1,0 +1,86 @@
+{
+  "checkpoint": "WORLD_REDRAW_SA_EXTENSION_V2_REVIEW",
+  "status": "OFFLINE_VERIFIED_SOURCE_REVIEW_RUNTIME_UNTESTED",
+  "counts": {
+    "region_definitions": 1835,
+    "retained_source_region_IDs": 1803,
+    "retained_published_region_IDs": 1804,
+    "inactive_existing_region_IDs": 24,
+    "retired_by_approved_crop": 1,
+    "visible_region_IDs": 1811,
+    "city_markers": 1805,
+    "existing_city_markers": 1775,
+    "new_city_markers": 30,
+    "port_markers": 612,
+    "existing_port_markers": 604,
+    "new_port_markers": 8,
+    "owned_towns": 547,
+    "townless_wasteland_definitions": 6,
+    "religions": 12,
+    "guilds": 19,
+    "accepted_guild_triggers": 310,
+    "newgeo_rows": 512,
+    "native_data_files": 391
+  },
+  "frame": {
+    "width": 4080,
+    "height": 2040,
+    "crop_left": 521,
+    "crop_top": 0
+  },
+  "baseline_commit": "a7e48349d313f32abeb1a1124b8bdffb91c19c2c",
+  "approved_crop": {
+    "decision": "User confirmed whole-map crop, then explicitly extended the eastern edge enough to retain Arabia coast, coastal sea and the cut Makran port.",
+    "crop_left": 521,
+    "crop_top": 0,
+    "right_exclusive": 4601,
+    "width": 4080,
+    "height": 2040,
+    "physical_dimensions": [
+      8161,
+      4081
+    ],
+    "roughness_dimensions": [
+      8160,
+      4080
+    ],
+    "resampling": false,
+    "retired_unowned_region_IDs": [
+      "DLVA8_Attu_Islands_Region"
+    ],
+    "restored_from_previous_crop": [
+      "Bampur_Province",
+      "Chabahar_Province",
+      "Lashkargah_Province"
+    ],
+    "remaining_retired_RGB_carriers": "Assign to retained edge-context index1804; do not relocate Attu.",
+    "owned_town_payloads_retained": 547,
+    "eastern_sea_margin_policy": "Retain primary Arabian/Makran coast plus roughly51original-grid tiles of sea beyond Oman coast maxx4549.",
+    "historical_V1_contract_preserved": "counts-contract.published-v1.json"
+  },
+  "region_validation_sha256": "774cabea5cf82880d03d7e91ffbaaeef2a8e0cd1438ccd281d714b5f83d654d2",
+  "physical_validation_sha256": "cefb3ccdd1e9082c4cc6ceb876d842f5c36ff7cdaaf911f05e1a8a486b373d78",
+  "runtime_tested": false,
+  "inventory_excludes": [
+    "PACKAGE-CONTENTS.json",
+    "manifest-standalone.json",
+    "repository-manifest.json"
+  ],
+  "inventory_policy": "These3inventory documents exclude themselves to avoid circular hashes; final ZIP receipt must independently hash every archive member.",
+  "baseline_archives_preserved": [
+    {
+      "archive": "DLVA-world-redraw-review.zip",
+      "remote_bytes": 73873663,
+      "sha256": "e6ee756a4bd744248881a21aa4501a6fdcbd59b89885d77ef4faa125130eb276",
+      "zip_crc": "PASS"
+    },
+    {
+      "archive": "DLVA-world-redraw-method-and-audit.zip",
+      "remote_bytes": 82251559,
+      "sha256": "7433f5c6714ef74d3df832454a7d2c6c4d0f8c2c9b4480004c8dd33069998846",
+      "zip_crc": "PASS"
+    }
+  ],
+  "original_actor_and_owner_payloads_preserved": true,
+  "new_centres_unowned": true
+}

@@ -1,8 +1,38 @@
 {
+  "checkpoint": "world-redraw-v3-systems-v1",
+  "status": "consolidated_editor_source_runtime_untested",
+  "counts": {
+    "region_definitions": 1874,
+    "retained_source_region_IDs": 1803,
+    "retained_sealed_V2_region_IDs": 1835,
+    "inactive_existing_region_IDs": 26,
+    "newly_inactive_wasteland_IDs": 2,
+    "visible_region_IDs": 1848,
+    "city_markers": 1844,
+    "existing_city_markers": 1805,
+    "new_city_markers": 39,
+    "port_markers": 627,
+    "existing_port_markers": 612,
+    "new_port_markers": 15,
+    "owned_towns": 547,
+    "townless_wasteland_definitions": 6,
+    "active_townless_wasteland_IDs": 4,
+    "religions": 12,
+    "guilds": 19,
+    "accepted_guild_triggers": 310,
+    "newgeo_rows": 551,
+    "native_data_files": 391
+  },
+  "frame": {
+    "width": 4080,
+    "height": 2040,
+    "crop_left": 0,
+    "crop_top": 0
+  },
   "files": {
     ".gitattributes": {
-      "bytes": 475,
-      "sha256": "9f48810005cbe494fe5695fc2cb35b468a9b959c31258deccde16898068e9b1d"
+      "bytes": 797,
+      "sha256": "36341796345a22c64625e6bce07238c5fe743dbb73312b7656c6498aea04fbf9"
     },
     ".gitignore": {
       "bytes": 45,
@@ -136,6 +166,14 @@
       "bytes": 5300,
       "sha256": "8364425753cb8f1395c23d81e56fc5bc56cf014cbf44e68d0be9ec94836ef06c"
     },
+    "CURRENT-BUILD.json": {
+      "bytes": 64827,
+      "sha256": "01fca0f7c339a7cb4b22f275bd2dd01e385e86555d2d8b02e12bf99f683839cd"
+    },
+    "CURRENT-REGION-CROSSWALK.json": {
+      "bytes": 922070,
+      "sha256": "1dfe43062700c5a1c817bcdca9d761363912829a6f0cf8ed5be911221407b6c4"
+    },
     "FACTION-ROSTER-WITH-HISTORY.csv": {
       "bytes": 14759,
       "sha256": "5f34c826ed7db54dd7c90b9abc4ea18c759c7d342a95b2b44353513735d3020e"
@@ -148,6 +186,10 @@
       "bytes": 23720,
       "sha256": "ae947c87a4d7f12f878396d4fa3a79c7f7b43c1fea1a946515f803fe2dacff40"
     },
+    "GEOGRAPHIC-DATA-CREDITS.md": {
+      "bytes": 5618,
+      "sha256": "940a5dc25d5accafacfca0e670b097d272c13dd667f561b1752531255f7f55d2"
+    },
     "GEOGRAPHY-SOURCES.md": {
       "bytes": 14858,
       "sha256": "2bcafa527250d946f78ec8a3259913453e52ea4a73b192725dd8ab42bbd82131"
@@ -156,33 +198,69 @@
       "bytes": 155323,
       "sha256": "2d033637b80a61c3ef0f771937341450647ebfe1607994eaca3b21604f41152e"
     },
+    "INSTALL-M2EX.txt": {
+      "bytes": 1194,
+      "sha256": "383adcf6f42ab92af0af327b002951e9158f1c1d50a5877e63d7be8bda71e438"
+    },
     "NEW-GEOGRAPHIC-REGIONS.csv": {
-      "bytes": 114853,
-      "sha256": "aa9b7b2e84b7b3e6e622295c72d6e2b38805c4cd805946c61ed0b5d1283b020b"
+      "bytes": 233784,
+      "sha256": "f13fb9756b633e2901dce2439cc975998fd26f24c927664b1442423c17780b11"
     },
     "OPEN-IN-EDITOR.txt": {
-      "bytes": 1503,
-      "sha256": "de608d44675d36c1913b7ce3afa90d5f81190c0df647528aad91c47c20eb6996"
+      "bytes": 783,
+      "sha256": "372ad779f2a74739f7bc0c3761a56385bc39f01318ede45682aeded635a81929"
+    },
+    "PHYSICAL-ACCESS-CONTRACT.json": {
+      "bytes": 995,
+      "sha256": "b7db0eec3dee046563dd1c95f523edacbbdbf1cd37df9e95ed477bf481ea9ff8"
     },
     "README.md": {
-      "bytes": 8217,
-      "sha256": "e16a3cdbbeff6c69c462e9808d349e76b5c77dcec12683beb4b0cb312f1fd704"
+      "bytes": 5396,
+      "sha256": "ae3dec1f8318abbaf4bd54e5af37417993ae11e18746663e5ba6cd3e1887f0f3"
+    },
+    "REGION-COUNT-CONTRACT.json": {
+      "bytes": 558806,
+      "sha256": "647101d4e30c523fc66da6d2eb7a6a9869768802427edb33d77cbe4d7d0535be"
     },
     "REMAINING-WORK.md": {
-      "bytes": 1671,
-      "sha256": "b718e97b64678fadac52dd4e7b6e48ab2c83c0cd0162b1863971061db0862edc"
+      "bytes": 390,
+      "sha256": "55504e42c1bdc2cc7ce2caacc452e3757df9701446d6cf3d7f11924838ad877c"
+    },
+    "SA-EXTENSION-METADATA.json": {
+      "bytes": 90501,
+      "sha256": "f6332f4828aeea2dda39f8da6f443e9ea7db7250b116c552bc5431d9d070df76"
+    },
+    "WORLD-EXTENSION-V3-METADATA.json": {
+      "bytes": 126176,
+      "sha256": "aeabb407052a2570f25fa706fa87845fff207897bc88759949d1b2c893d7f05c"
+    },
+    "WORLD-REDRAW-README.md": {
+      "bytes": 198,
+      "sha256": "c86b2a4b483be9fb101579753fcfea1bf5bc335597869d934d4c7ef38d0ebe43"
+    },
+    "WORLD-REDRAW-V2-README.md": {
+      "bytes": 198,
+      "sha256": "c86b2a4b483be9fb101579753fcfea1bf5bc335597869d934d4c7ef38d0ebe43"
+    },
+    "WORLD-REDRAW-V3-README.md": {
+      "bytes": 9578,
+      "sha256": "9a6de35e7193d99e64ac0a7fa140d0184a8126bcd620940be0e93c667c1e9ead"
     },
     "config/campaign-bookmarks.json": {
-      "bytes": 2570,
-      "sha256": "319aa544afd294c0876d071668210e2e65b8841fe850cf6a6dfceb92432c9a15"
+      "bytes": 2675,
+      "sha256": "b38724fdc032e54070ba5cfcad7de98b8090659d19ec84868873af72d26e8dee"
     },
     "config/dlva-feature-backlog.json": {
-      "bytes": 8529,
-      "sha256": "f86530b108256cd1d4016c354aa94c9c2308d801052da4909fe942028c489906"
+      "bytes": 8600,
+      "sha256": "e5b7c0d6fa34cea87eb2e7d3da7a9105b20b35333f9aa659064d09e1e67a1a11"
     },
     "config/project-workstreams.json": {
-      "bytes": 3208,
-      "sha256": "5d582dc6c3039d1abc7a8923b0b35e73e265d00f8118fd53e4be59cc94e3f45f"
+      "bytes": 3475,
+      "sha256": "157cdbfe45029b02a72bc47b7f73e82198140d234e6433391e0946b483ab8c44"
+    },
+    "config/runtime-target.json": {
+      "bytes": 470,
+      "sha256": "4020c0891a9fab59c30d22cf1fd07034b9140d70a8418c713bdac1f76a2fc16b"
     },
     "data/banners/holy_banner_crusade.mesh": {
       "bytes": 27131,
@@ -857,8 +935,12 @@
       "sha256": "bbc3a2a9f1744be66b9e29c1bc9961cd16ff18c18156705a323c52db79d60f37"
     },
     "data/descr_religions.txt": {
-      "bytes": 437,
-      "sha256": "214cb43cfc63578985ff2e012e64f976059889da41e788b4a1d6008a9549a8da"
+      "bytes": 857,
+      "sha256": "2d240628e6b481615c136ee266c76bf6eea9780c2698c10997b1b9c066b1c8d9"
+    },
+    "data/descr_religions_lookup.txt": {
+      "bytes": 104,
+      "sha256": "cccadf062bfcc6c4172df130486b36bd3b4a68c180719b310c4361537c88efaf"
     },
     "data/descr_skeleton.txt": {
       "bytes": 1146059,
@@ -889,12 +971,16 @@
       "sha256": "20669b5898383ca3fa78c6da8669311a93898c111e9f90e967c60dc849a6179d"
     },
     "data/export_descr_buildings.txt": {
-      "bytes": 492500,
-      "sha256": "67811f694b87e0b935927f14f6af015f17bc53dff84b7bc51cb294b0969eee7a"
+      "bytes": 497462,
+      "sha256": "a8323b5f27316d4e77bd7806ac2c5acf0221c5f91053fac0d7bd940a56d25758"
     },
     "data/export_descr_character_traits.txt": {
       "bytes": 1080212,
       "sha256": "58a062babf2c567ed4bf165b2366d3f7aaf32fb4a739fb11012bc6fcc69f4b15"
+    },
+    "data/export_descr_guilds.txt": {
+      "bytes": 69600,
+      "sha256": "05f9ffa7fa6f242585166f61c06bb16cf2f41798bcaa4d666ca05ccaeba3d83c"
     },
     "data/export_descr_unit.txt": {
       "bytes": 633653,
@@ -1565,8 +1651,8 @@
       "sha256": "a88ffd2e6c7df9cd90160dd2b2331f6c5c8f9c1a673e232c0871925afbdb508f"
     },
     "data/text/export_buildings.txt": {
-      "bytes": 1943876,
-      "sha256": "3ec160dfc430952f3ddab51962eed05e9b7793b4e0923e23648d45e3b9dbfec6"
+      "bytes": 1949918,
+      "sha256": "eccbefcf3516ae8edac26745970bd351385744d0c34eb41c27c080926bace22c"
     },
     "data/text/export_buildings_corrct.txt": {
       "bytes": 1159694,
@@ -1589,12 +1675,12 @@
       "sha256": "35636a60fc825ac2794389c0fa90de4919cbbdaed2bc3896769088e8841f9a87"
     },
     "data/text/historical_campaign_regions_and_settlement_names.txt": {
-      "bytes": 149076,
-      "sha256": "ecfc66e8972082c3103702762180c992e2f8614b4aacabd341a283c13eab0cf0"
+      "bytes": 162820,
+      "sha256": "c3c8e0de0ac6e9f71171aa7e496c1b26987b0a634065830a67ce84b0e2eeea37"
     },
     "data/text/imperial_campaign_regions_and_settlement_names.txt": {
-      "bytes": 151204,
-      "sha256": "bf5aac92a6456581c24fe47136ce0ae858f177a6c689b481467b1b40475ba32b"
+      "bytes": 164948,
+      "sha256": "4789395e718e9227184b2f91c7048aad5b5c01aaf8929fdda0688bdfe0d22006"
     },
     "data/text/menu_english.txt": {
       "bytes": 133948,
@@ -1609,16 +1695,16 @@
       "sha256": "8448a077609696c80354882476df4665de43098d6fa4fe8d82ecf4c196dbd83d"
     },
     "data/text/nogarrison_dlv_campaign_regions_and_settlement_names.txt": {
-      "bytes": 149070,
-      "sha256": "5c2abd0af81938e00af09fe83783fb212bc6c3f73d1d72bd641bc82cf7d83f98"
+      "bytes": 162814,
+      "sha256": "04d67c04112c1b1e7359782f115a5ca95e0e2df58ce5ca677639775aad31e93d"
     },
     "data/text/rebel_faction_descr.txt": {
       "bytes": 2738,
       "sha256": "2a262c16a60c73e7b171772dc94a5c13b25785a37382aab41cdfe9afbd2219dd"
     },
     "data/text/religions.txt": {
-      "bytes": 226,
-      "sha256": "0a66d9bab06e6bf57c522daa83c43d6b1784e3021fdff1adb74397873f495662"
+      "bytes": 560,
+      "sha256": "d3d1ff2ca3ebd5f9d2a442a281e8e67e7725acb3f214e91776753fb4741451e7"
     },
     "data/text/shared.txt": {
       "bytes": 31198,
@@ -1637,68 +1723,116 @@
       "sha256": "80c2e2201b221ce4a36a22f5830919daf6a8872ad65d9e258ed622a8ceea75e1"
     },
     "data/text/vanillastyle_dlv_campaign_regions_and_settlement_names.txt": {
-      "bytes": 149070,
-      "sha256": "5c2abd0af81938e00af09fe83783fb212bc6c3f73d1d72bd641bc82cf7d83f98"
+      "bytes": 162814,
+      "sha256": "04d67c04112c1b1e7359782f115a5ca95e0e2df58ce5ca677639775aad31e93d"
+    },
+    "data/ui/pips/pip_judaism.tga": {
+      "bytes": 812,
+      "sha256": "a1fa7afed80a5a6ee1ddc8ac00dcd605e414720454043d14f89443f910ac277e"
+    },
+    "data/ui/pips/pip_oriental.tga": {
+      "bytes": 812,
+      "sha256": "57fce44deae65a260be8b2c0dbfa89c1dd196558913e327a26dad63e4befa456"
+    },
+    "data/ui/pips/pip_protestant.tga": {
+      "bytes": 812,
+      "sha256": "42942cbb174eea01710af69fe6c458b34d6762e6226014bf506012308925a280"
+    },
+    "data/ui/pips/pip_shia.tga": {
+      "bytes": 812,
+      "sha256": "c68f2685ac2966ad0da6fc171aee01802841fa0983aa99a3de1b974d9d0ffe88"
+    },
+    "data/ui/pips/pip_spirit.tga": {
+      "bytes": 812,
+      "sha256": "febd11ef4e0d65027dc2741f3e969a809cb7c4e7eeed3234369580ba2a30d8ae"
+    },
+    "data/ui/pips/pip_sun.tga": {
+      "bytes": 812,
+      "sha256": "cfa8eeec7a3625e0c4f517a340cbdbc01a2e0ea53139fff8c109437177c4b76f"
+    },
+    "data/ui/pips/pip_tengriism.tga": {
+      "bytes": 812,
+      "sha256": "f0fd485b6d61f3d3e6062433374909a3b8d9faa82cd8311267832bc7c1b4a3c2"
     },
     "data/unit_models/EDITOR-MEDIEVAL2-IDENTIFIER.txt": {
       "bytes": 133,
       "sha256": "4aca74508bfabfa90e396323b1a1496b150885a00220dfadeccf12e03e43da64"
     },
     "data/world/maps/base/descr_regions.txt": {
-      "bytes": 369242,
-      "sha256": "bd4efe06dd8fb91b7d13c28c04427001a8d12c4cd9b28675b40f06f3fad612f3"
+      "bytes": 490636,
+      "sha256": "60351a8a3ff33fde3832f008bbc6a8e53f57b6afea92f3af9dd19138ad7de0e4"
     },
     "data/world/maps/base/descr_terrain.txt": {
-      "bytes": 244,
-      "sha256": "dc533bd71054f9ef0e735d987dc207f95bac831159c9792c65d7599f860df0f4"
+      "bytes": 245,
+      "sha256": "7c22c383b64af933a306d6a50d262fbdc4686e0b3bdfea774e0a08b5977df65e"
+    },
+    "data/world/maps/base/height-pair-report.json": {
+      "bytes": 1170,
+      "sha256": "27b7fbab07219c3ac924e75238870a4cb100461cad14480756f6a9c5502a339f"
     },
     "data/world/maps/base/map_climates.tga": {
-      "bytes": 50404619,
-      "sha256": "a5034ce77ed3c6546cecf7cae3749a69ff3b6ec014c3da4f66f88738a34cd1f5"
+      "bytes": 99915167,
+      "sha256": "e32c24522f74affed57ae34b227de9b9bf806cd8592e2553da12c9efb2e96a2a"
     },
     "data/world/maps/base/map_features.tga": {
-      "bytes": 12594764,
-      "sha256": "c0d01692a9e5407d93a95adb8240e266da10168a6e1e67a0c66c2fdee7c2a2c0"
+      "bytes": 24969644,
+      "sha256": "b05f6e0a53f5feac381ce5ac11eca90c17c6cab95c5db2ce5cb874d7cb5b303c"
     },
     "data/world/maps/base/map_fog.tga": {
-      "bytes": 67206144,
-      "sha256": "fbe74ac298d3734247e04a74a0b38e620ba589b3aff21506f9f27f8ff2c9ca84"
+      "bytes": 133220208,
+      "sha256": "11ac0d9fa25f10faf4aee2f2bc82a9544f55b9c1e202df6c32e5d059e36bc365"
     },
     "data/world/maps/base/map_ground_types.tga": {
-      "bytes": 50404619,
-      "sha256": "23591d97654858cbf5975977312d592cb440f67fe97fd78c256d081d94e5b6cf"
+      "bytes": 99915167,
+      "sha256": "db758c9fd23ce0bcb3920b7dbe3cd13bf9d219f70c89db9574d271d2631a7433"
+    },
+    "data/world/maps/base/map_heights.hgt": {
+      "bytes": 133220172,
+      "sha256": "b2db66a8062c38bfe1c5b47fac7d8c20b1b6ca5e41e243d85467189ca948b732"
     },
     "data/world/maps/base/map_heights.tga": {
-      "bytes": 50404619,
-      "sha256": "07aef34366f26826c73a8e7795c75bdfbc8ce42e55f669b17de0c7e2ba24fc68"
+      "bytes": 99915167,
+      "sha256": "9486277b38fcbd6165354ff7cc798658c4deea0d6c331c26d9948516dbac4c52"
     },
     "data/world/maps/base/map_regions.tga": {
-      "bytes": 12594764,
-      "sha256": "1b10638599055bf97fd8a78329433c1dac934ce9690a0838721b9d894159dccd"
+      "bytes": 24969644,
+      "sha256": "efdc5585f9eabc31e55efaacc4e341f168e855fca806b67e97f7569d97763b88"
     },
     "data/world/maps/base/map_roughness.tga": {
-      "bytes": 50378924,
-      "sha256": "2458e7608f8466ca9b4dc82750e590f7cd38dd9aae054972b32aa8fa2bc2cd44"
+      "bytes": 99878444,
+      "sha256": "8c57661a1cd6266531209a52d718663809167b09f8b52340f05a00f6e4c789d1"
     },
     "data/world/maps/base/map_trade_routes.tga": {
-      "bytes": 12594764,
-      "sha256": "32a7d253911f8ba3f1e3379316e90d8c7ad8b0b1db04dc57646f950d828ffe57"
+      "bytes": 24969644,
+      "sha256": "7a4073494c4ac4250c3a5440b0df1236e8c40b0f6fc8bbffea5ad1f158affa59"
+    },
+    "data/world/maps/base/water_surface.tga": {
+      "bytes": 196652,
+      "sha256": "80859372ca34176683f125366e96427b22221089edd122ec1c424ebe77e49888"
     },
     "data/world/maps/campaign/Ascendance_Editing/descr_regions_and_settlement_name_lookup.txt": {
-      "bytes": 73938,
-      "sha256": "328ab1909c2d1ded1a298db18571af2c9354244766228a04b72e77e30f1dbba9"
+      "bytes": 77882,
+      "sha256": "5e563a6d11a854e613c17844bdf150fe9a4e0a487dc2b46df5a14f6aaef8f4be"
     },
     "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt": {
       "bytes": 81722,
-      "sha256": "e5ecff50d2c0c99782a4ba6a48442eec4ccb4d5b29bb279a7967d2eac3cbc9fb"
+      "sha256": "1f2ffbe942bae3ddfd6f33d92ff0d1a4eff730bac18a61cc318123bbe8fd4bd3"
+    },
+    "data/world/maps/campaign/Ascendance_Editing/radar_map1.tga": {
+      "bytes": 500044,
+      "sha256": "9e84e0f487d417378c7e246456ec490a967ae96aeccc7edd55fa2d85e42e4c97"
+    },
+    "data/world/maps/campaign/Ascendance_Editing/radar_map2.tga": {
+      "bytes": 1500044,
+      "sha256": "bf5141340ea4242f10c4e057e9cff08a6f27830a0cb4fe565c4c260c33ec8da7"
     },
     "docs/DEVELOPMENT_STATUS.md": {
       "bytes": 2649,
       "sha256": "fab6985f241135d6db3aa4e494512ad1d365d018e459bd1845c140d2cd151faa"
     },
     "docs/DLVA_PROJECT_HANDOFF.md": {
-      "bytes": 19114,
-      "sha256": "101711b1489addcbf363aa7d2eb3c4b44ff193d6059b7d27938134a0f9552c4f"
+      "bytes": 3713,
+      "sha256": "f35bc7161027e17601b8a0a405e0ec4930dc70ca1bf229f5b82be97c50aba888"
     },
     "docs/references/M2EX-source-constraints.json": {
       "bytes": 903,
@@ -1707,6 +1841,10 @@
     "docs/references/feature-handoff-receipt.json": {
       "bytes": 397,
       "sha256": "fb841eeb24f91f3c0fd11ff85ab7fc158304f919e27a6d0b8ec25c10d93a44ce"
+    },
+    "docs/world-redraw/terrain-provider-attribution.md": {
+      "bytes": 12300,
+      "sha256": "2ce4d3414b4592d17ad56a5af57feb480686ddcfb0a3e4ea0b566d28cde13567"
     },
     "historical-registry/DLVA_Historical_Registry_v0.2.0.xlsx": {
       "bytes": 350351,
@@ -1873,8 +2011,8 @@
       "sha256": "187988eb6ae28b1c405d517fce3737bdcc30ff13a777090d476380bd8f524dc0"
     },
     "integration/reconciliation-v2/README.md": {
-      "bytes": 6982,
-      "sha256": "2927f53b595cdf0d9b0f64d85df355a7aa8edfb56d08fd447af4adf1286078ea"
+      "bytes": 7267,
+      "sha256": "b58f9a22f1d343e5e0974e412bcdcfe5c71990c0004200c28def35ef26a3096d"
     },
     "integration/reconciliation-v2/SOURCE-RECEIPT.json": {
       "bytes": 760,
@@ -2029,8 +2167,28 @@
       "sha256": "82e3f4a28f28898fb21c298dddf2b503c272e902f4407c8d36e3a955fee68dc3"
     },
     "manifest-standalone.json": {
-      "bytes": 47568,
-      "sha256": "0d7492201e6a79f453fdd59bbea48a83c806b102a42c893e61953e1ca2074cd3"
+      "bytes": 66015,
+      "sha256": "7387eca4bb62d6d4dfe514d62c4d86b6048381ff60a44486afe498bf94d347cc"
+    },
+    "map_regions.native.png": {
+      "bytes": 376599,
+      "sha256": "b3596a20fe5d20673c466fce087c47355c023c16ae55ceac8f6569c92b5d3c83"
+    },
+    "reference-only/consolidation/previous-main-README.md": {
+      "bytes": 8217,
+      "sha256": "e16a3cdbbeff6c69c462e9808d349e76b5c77dcec12683beb4b0cb312f1fd704"
+    },
+    "reference-only/consolidation/previous-main-handoff.md": {
+      "bytes": 19114,
+      "sha256": "101711b1489addcbf363aa7d2eb3c4b44ff193d6059b7d27938134a0f9552c4f"
+    },
+    "reference-only/consolidation/previous-main-repository-manifest.json": {
+      "bytes": 3709,
+      "sha256": "b6eaedf560a8e001994e43dc2dd989aacd480b257da9f73012852a6dac95cb9b"
+    },
+    "reference-only/consolidation/source-V3-delivery-manifest.json": {
+      "bytes": 1848,
+      "sha256": "e4beb8788527fcb51944b5ffb173685e3dc7e7c2b07ae3011df70ffbfe458725"
     },
     "reference-only/current-v8/ducal-core-review/PACKAGE-CONTENTS.json": {
       "bytes": 24865,
@@ -2500,9 +2658,193 @@
       "bytes": 5863,
       "sha256": "a01f1a615227054b8cfed08c5c00db3942564482626271637445c50e18de64ce"
     },
+    "reference-only/source-v8-root-metadata/.gitattributes": {
+      "bytes": 331,
+      "sha256": "3166aea73740e49693fa680740f8ea30c881dcbf03a85012f7a5786a1bcde1c3"
+    },
+    "reference-only/source-v8-root-metadata/CHANGES-v8.md": {
+      "bytes": 5300,
+      "sha256": "8364425753cb8f1395c23d81e56fc5bc56cf014cbf44e68d0be9ec94836ef06c"
+    },
+    "reference-only/source-v8-root-metadata/NEW-GEOGRAPHIC-REGIONS.csv": {
+      "bytes": 114853,
+      "sha256": "aa9b7b2e84b7b3e6e622295c72d6e2b38805c4cd805946c61ed0b5d1283b020b"
+    },
+    "reference-only/source-v8-root-metadata/OPEN-IN-EDITOR.txt": {
+      "bytes": 1503,
+      "sha256": "de608d44675d36c1913b7ce3afa90d5f81190c0df647528aad91c47c20eb6996"
+    },
+    "reference-only/source-v8-root-metadata/PACKAGE-CONTENTS.json": {
+      "bytes": 103724,
+      "sha256": "2fac9afe7a15e74e213de6cce9ca5a4cd4944e97102efcb8aa996e0cbb0a8c33"
+    },
+    "reference-only/source-v8-root-metadata/README.md": {
+      "bytes": 7381,
+      "sha256": "ccc4eceb37888b7fad5baf1c517b961bd31f61bfab084999932d180138f59fbf"
+    },
+    "reference-only/source-v8-root-metadata/REMAINING-WORK.md": {
+      "bytes": 1671,
+      "sha256": "b718e97b64678fadac52dd4e7b6e48ab2c83c0cd0162b1863971061db0862edc"
+    },
+    "reference-only/source-v8-root-metadata/manifest-standalone.json": {
+      "bytes": 47568,
+      "sha256": "0d7492201e6a79f453fdd59bbea48a83c806b102a42c893e61953e1ca2074cd3"
+    },
+    "reference-only/source-v8-root-metadata/repository-manifest.json": {
+      "bytes": 3709,
+      "sha256": "b6eaedf560a8e001994e43dc2dd989aacd480b257da9f73012852a6dac95cb9b"
+    },
+    "reference-only/source-world-v3-root-metadata/.gitignore": {
+      "bytes": 45,
+      "sha256": "c05ee777e9efeb5ac43689cf2bf7d3b03cb2c03b61dabde017943026f4a94249"
+    },
+    "reference-only/source-world-v3-root-metadata/OPEN-IN-EDITOR.txt": {
+      "bytes": 659,
+      "sha256": "bbdece74d074a88aeb402f2f81916b79d17cd40436a97785a54626ea649fa6fd"
+    },
+    "reference-only/source-world-v3-root-metadata/PACKAGE-CONTENTS.json": {
+      "bytes": 120424,
+      "sha256": "c36e050d05487031d1cb994fbbaa959ee3c1bf031f8b96ce88035685718d2225"
+    },
+    "reference-only/source-world-v3-root-metadata/README.md": {
+      "bytes": 700,
+      "sha256": "9e1f46174a8e5c0ba29c28b093f72d2c90147037a39849875cca6dd6e72ccd52"
+    },
+    "reference-only/source-world-v3-root-metadata/config/dlva-feature-backlog.json": {
+      "bytes": 7870,
+      "sha256": "82f5e36567ffb3bd05b8096722963c83a104d6636ccbe9141a3cfedaa23307fc"
+    },
+    "reference-only/source-world-v3-root-metadata/config/project-workstreams.json": {
+      "bytes": 2920,
+      "sha256": "99eb69fef492dbbe6014013f9908b26ecf28bd3e0a8905bc1ee03051657df1fe"
+    },
+    "reference-only/source-world-v3-root-metadata/docs/DLVA_PROJECT_HANDOFF.md": {
+      "bytes": 17965,
+      "sha256": "5f58823d358e0e3102dc06214f4281314a313b6c75f1500487985dab141179d4"
+    },
+    "reference-only/source-world-v3-root-metadata/repository-manifest.json": {
+      "bytes": 3135,
+      "sha256": "c4025f5041a22c16ed806171e54d777d7d2ea0ea7b4d9f9b1d6182d8bdb17ce4"
+    },
+    "reference-only/v1-published-metadata/CURRENT-REGION-CROSSWALK.json": {
+      "bytes": 819340,
+      "sha256": "afd16d1c179f80a8945f0530868d83925421f32981bbf509407ebaf26d3dc255"
+    },
+    "reference-only/v1-published-metadata/GEOGRAPHIC-DATA-CREDITS.md": {
+      "bytes": 2162,
+      "sha256": "905ab6dffedadee2802ab87f2f85037c70b2fd33bccbe9f3e19029aa483dc1dc"
+    },
+    "reference-only/v1-published-metadata/NEW-GEOGRAPHIC-REGIONS.csv": {
+      "bytes": 211133,
+      "sha256": "db469030464654b6ef4202b92266d60f5902746721dcf90d56e66047e5c80243"
+    },
+    "reference-only/v1-published-metadata/OPEN-IN-EDITOR.txt": {
+      "bytes": 756,
+      "sha256": "d1922ef1ba4e978f9ab135686c6ccb72322e5172baecf8366161358ce6ddef66"
+    },
+    "reference-only/v1-published-metadata/PACKAGE-CONTENTS.json": {
+      "bytes": 113492,
+      "sha256": "89c1a8463e787c842b9282cc4412870e6a39d2abdcf0171ae9309d004498e464"
+    },
+    "reference-only/v1-published-metadata/README.md": {
+      "bytes": 576,
+      "sha256": "b23b4e84857e03c94dd2ca360b398dc07e5243e33b700bc1cb84263507116282"
+    },
+    "reference-only/v1-published-metadata/REFERENCE-ONLY.txt": {
+      "bytes": 409,
+      "sha256": "d745581863a8d12e0d4d3a44a933c66264e984ca699a883b16673c66dd8b46f8"
+    },
+    "reference-only/v1-published-metadata/REMAINING-WORK.md": {
+      "bytes": 327,
+      "sha256": "c822e1a3df7a9fa7f47464d58858e96b7c44944afcb1e52ddc85915c0096bca6"
+    },
+    "reference-only/v1-published-metadata/WORLD-REDRAW-README.md": {
+      "bytes": 7280,
+      "sha256": "6a7aaf378fcd199f204c78ef2918585ea342d14578b30bd36fd7afaa353f968a"
+    },
+    "reference-only/v1-published-metadata/manifest-standalone.json": {
+      "bytes": 67283,
+      "sha256": "b9681b87864daacd257134892aae249cc5a2f0e751cd28ec0ac494d2a9b7efd8"
+    },
+    "reference-only/v1-published-metadata/repository-manifest.json": {
+      "bytes": 3247,
+      "sha256": "b7b3c6bbda7f5c09f40b466ba8bf352c2be44255d9e927d002e8fef2eb5c3cf5"
+    },
+    "reference-only/v1-published-metadata/verify_download.py": {
+      "bytes": 4958,
+      "sha256": "6e7e6526d0546c2e7c8f25775ed141bb22ae5ca1d22a149089510fcd256ff2f2"
+    },
+    "reference-only/v2-sealed-unpublished-metadata/CURRENT-REGION-CROSSWALK.json": {
+      "bytes": 894949,
+      "sha256": "7529a8919e6f3db34744a85f6b5a01e405d79190a383c673d55d43722d09d6df"
+    },
+    "reference-only/v2-sealed-unpublished-metadata/GEOGRAPHIC-DATA-CREDITS.md": {
+      "bytes": 3561,
+      "sha256": "2988b2700b5224af35f2eea1c3e546ff4e9b96f7c8ce81c5032d7a8c74580d23"
+    },
+    "reference-only/v2-sealed-unpublished-metadata/NEW-GEOGRAPHIC-REGIONS.csv": {
+      "bytes": 224072,
+      "sha256": "83bba0f17629ff6379f5e654d2650367c413c4143f85fd4f5bc5b26b58cb030d"
+    },
+    "reference-only/v2-sealed-unpublished-metadata/OPEN-IN-EDITOR.txt": {
+      "bytes": 714,
+      "sha256": "bffd121bbafd5432d968a660d734b9e7465df3982d2bdd47c1b4dc813773a641"
+    },
+    "reference-only/v2-sealed-unpublished-metadata/PACKAGE-CONTENTS.json": {
+      "bytes": 116699,
+      "sha256": "66c1319eb8743288d46cb980e4363ad4477244f1ac7026dbe6279335c0e57c1f"
+    },
+    "reference-only/v2-sealed-unpublished-metadata/README.md": {
+      "bytes": 697,
+      "sha256": "0edc224611b5c9a8a7bbe2a168fafccf67feebfe194f89f3490be43ed8012007"
+    },
+    "reference-only/v2-sealed-unpublished-metadata/REFERENCE-ONLY.txt": {
+      "bytes": 381,
+      "sha256": "f596c951258acbfd861fd3bd2bca9964fb0a77ef14ce2b9663eb52351ccb6933"
+    },
+    "reference-only/v2-sealed-unpublished-metadata/REGION-COUNT-CONTRACT.json": {
+      "bytes": 549209,
+      "sha256": "c4ae66aff2d45b1f9df4d0a3caac7f0c4f8dd7788efcdc0b5a6ac3ab176df663"
+    },
+    "reference-only/v2-sealed-unpublished-metadata/REMAINING-WORK.md": {
+      "bytes": 514,
+      "sha256": "56315132604b1ffe30d788b3adbf0b07a7de86f4097aad8668c8efb7a1f3ea89"
+    },
+    "reference-only/v2-sealed-unpublished-metadata/SA-EXTENSION-METADATA.json": {
+      "bytes": 90501,
+      "sha256": "f6332f4828aeea2dda39f8da6f443e9ea7db7250b116c552bc5431d9d070df76"
+    },
+    "reference-only/v2-sealed-unpublished-metadata/WORLD-REDRAW-README.md": {
+      "bytes": 251,
+      "sha256": "df2ba2b84f413b2135caffb32bdae9a409c17493c2d7ed9afdb12165b30d7a84"
+    },
+    "reference-only/v2-sealed-unpublished-metadata/WORLD-REDRAW-V2-README.md": {
+      "bytes": 8585,
+      "sha256": "60c7c4820c82a2e83da6964e48fbdfb58b17145d0138b73426a6e68104227b56"
+    },
+    "reference-only/v2-sealed-unpublished-metadata/manifest-standalone.json": {
+      "bytes": 66931,
+      "sha256": "230a26cac7e73ced6de44f0e207187e110e4ebf78016a102fcefdea0f6f2eeea"
+    },
+    "reference-only/v2-sealed-unpublished-metadata/repository-manifest.json": {
+      "bytes": 3029,
+      "sha256": "4efbd9121b1288d618dc60453f36e6539c621757ed63c13019b74795ec195f61"
+    },
+    "reference-only/v2-sealed-unpublished-metadata/verify_download.py": {
+      "bytes": 6387,
+      "sha256": "d5d175c384ae24e11e3bf1ea7038ae06fc2867f6fefa1884d9e78bb5958e5000"
+    },
+    "region-partition-report.json": {
+      "bytes": 288541,
+      "sha256": "09f923fd975bcab16c7873801080853de4059903dd23aec449db0dfb6f1f8a7e"
+    },
+    "reports/consolidation/branch-audit.json": {
+      "bytes": 6162,
+      "sha256": "95f3495dc712f206d7a0b7bdce7c592eeccf48bbf16bb2113c72b63f8c573eb1"
+    },
     "reports/map-workstream-status.json": {
-      "bytes": 3817,
-      "sha256": "683447f623658a04ef361cafcc7862a9fdbbcbb003686305592959f64ce8e212"
+      "bytes": 3002,
+      "sha256": "e360316a199fbe09be15541ae0cf6423b38bc05c725dff24d49b577aed13e45e"
     },
     "reports/v8-integration/independent-validation.json": {
       "bytes": 119395,
@@ -2517,16 +2859,24 @@
       "sha256": "a46e7659af47ffec342183c213f4d81f4ac01036b766989fecb20159909376a8"
     },
     "repository-manifest.json": {
-      "bytes": 3709,
-      "sha256": "b6eaedf560a8e001994e43dc2dd989aacd480b257da9f73012852a6dac95cb9b"
+      "bytes": 2028,
+      "sha256": "1ca08c0a135433c6037a27316588ee561a4e8c6c2ce74620b4dd94e4538a51ad"
     },
     "requirements-audit.txt": {
       "bytes": 58,
       "sha256": "5e20cffaf38e3410dfa9713f447749c488be1f32d67f4b50705fc802026eaa49"
     },
+    "requirements-current.txt": {
+      "bytes": 30,
+      "sha256": "928b4a9fbb1bfc11372d211a0afd57602edf34b1f2584a526b49aea87fb8f9c3"
+    },
     "requirements-dev.txt": {
       "bytes": 16,
       "sha256": "06d28d69e958deafb09f0a44fcae9b548f15e4debc14ebc39aad5f0934856fbf"
+    },
+    "systems-integration-merge-receipt.json": {
+      "bytes": 1024240,
+      "sha256": "3a189b59da31084c2b82529fd4b475f3546b6e17ad13b41ad8ab22a902726dcd"
     },
     "tests/test_editor_download.py": {
       "bytes": 2724,
@@ -2564,21 +2914,29 @@
       "bytes": 4223,
       "sha256": "ad6e989276feac82d5ca3850fe7960bb9c01aa5cbad7c07c5555432080df7594"
     },
+    "tools/package_current.py": {
+      "bytes": 2645,
+      "sha256": "04e09f9cca6fe11342b59eed38cb16f10979172cbc6f0d50943cf0a0566f91fc"
+    },
     "tools/package_systems_candidate.py": {
       "bytes": 2627,
       "sha256": "337cbc9eb5c3da0aee13464337eeeaafbf747758406c9aeb3c2595b4dec5dc7b"
     },
     "tools/repack_v8.py": {
-      "bytes": 2853,
-      "sha256": "665f9ecda3b4bb25d17748717d4a58d6d785444f1c78a114300aa9e60417059b"
+      "bytes": 3027,
+      "sha256": "f17b648dc5a159b7df6ebb262c15690c4263b83e20889522c02a92d13d7c7d35"
+    },
+    "tools/verify_current.py": {
+      "bytes": 7545,
+      "sha256": "88fc877fa617ac5bbec62889323602f5ac9f1ebf614278262e3aa8dae80f3fa7"
     },
     "tools/verify_systems_candidate.py": {
       "bytes": 10807,
       "sha256": "b7b1640644aad33debfe622ca6611b7fd6577f15a3bf859928d85d3ad16d4977"
     },
     "tools/verify_v8.py": {
-      "bytes": 11468,
-      "sha256": "f9a37697c89182e6c7fc952374e0c269b17dbae479727b9beb907d7bcaf10bad"
+      "bytes": 11563,
+      "sha256": "40cb05aa4a8db8760f46886ba6e7178eef458d66f773e7b9e70669a71e5c9b72"
     },
     "validation/original-v8-independent-validation.json": {
       "bytes": 119395,
@@ -2587,8 +2945,68 @@
     "validation/workstream-handoffs-integration.json": {
       "bytes": 92375,
       "sha256": "7ab2d2eea3466b8fcebaf9fc2dd9b4263f27650587995a9c0b6cd748f8312c55"
+    },
+    "validation/world-redraw-v2/README.md": {
+      "bytes": 543,
+      "sha256": "3bad644169ce71ee94abbb2b44a78424d038d3f972d687a49d091dd87db3acd4"
+    },
+    "validation/world-redraw-v2/independent-physical-validation.json": {
+      "bytes": 8266,
+      "sha256": "cefb3ccdd1e9082c4cc6ceb876d842f5c36ff7cdaaf911f05e1a8a486b373d78"
+    },
+    "validation/world-redraw-v2/independent-region-validation.json": {
+      "bytes": 360697,
+      "sha256": "774cabea5cf82880d03d7e91ffbaaeef2a8e0cd1438ccd281d714b5f83d654d2"
+    },
+    "validation/world-redraw-v2/metadata-contract-validation.json": {
+      "bytes": 1144,
+      "sha256": "15f810ff8888d7df15937f15ab73aa3467a6ab86052698d179f72884494f0d0c"
+    },
+    "validation/world-redraw-v2/regional-geographic-quality.json": {
+      "bytes": 36196,
+      "sha256": "f51e8d5ac9c83148adceb4b16ba173da2ba67b3b0d93cbe7e30c6dff9689611b"
+    },
+    "validation/world-redraw-v3/README.md": {
+      "bytes": 379,
+      "sha256": "5e16b067c4ab95bfa40bd00b4f59a314b704d1599ce509ab21bdc1303ea9dd95"
+    },
+    "validation/world-redraw-v3/archipelago-affinity-contract-validation.json": {
+      "bytes": 797,
+      "sha256": "f971c57c6fbdd36a8425dc77ee41f8b633a01c19170aef33e21eaed6ac39d6b7"
+    },
+    "validation/world-redraw-v3/independent-physical-validation.json": {
+      "bytes": 9025,
+      "sha256": "f753184fd2f65905928beaee76bc1ad673a87feba31c9adc59a8b668ce698faf"
+    },
+    "validation/world-redraw-v3/independent-region-validation.json": {
+      "bytes": 835549,
+      "sha256": "cbdeaf86842e006f4c81acaf4266495e7785d5845724f465822daec1c4116a63"
+    },
+    "validation/world-redraw-v3/metadata-contract-validation.json": {
+      "bytes": 1463,
+      "sha256": "947e8b8abcf894c18bbf8c144870ac0a7a1a496ca32d0a6da781d3c0e553d7aa"
+    },
+    "validation/world-redraw-v3/physical-barrier-mask.png": {
+      "bytes": 15478,
+      "sha256": "45338a3a21772ac590a4ddbf3e6b1cd3a6ab14e539e00d958f96247f0f511197"
+    },
+    "validation/world-redraw-v3/regional-geographic-quality.json": {
+      "bytes": 180921,
+      "sha256": "c312d388ef335166959358fdeb2df38e0333c3f6417d16f853eba6eb16b92dde"
+    },
+    "verify_download.py": {
+      "bytes": 8154,
+      "sha256": "d096adff16f537ddbb16b182cddb993440fcd25471b0a8342c1ac79238ee0843"
     }
   },
-  "excludes_self": true,
-  "excludes_downloads_and_git": true
+  "inventory_excludes": [
+    "PACKAGE-CONTENTS.json",
+    "reports/current-build-validation.json",
+    ".git",
+    "downloads",
+    "regional-maps",
+    "__pycache__",
+    ".venv"
+  ],
+  "policy": "The current validation report is excluded to avoid circular hashes; the external ZIP receipt hashes every packaged member."
 }

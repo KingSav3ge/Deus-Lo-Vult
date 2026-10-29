@@ -25,7 +25,11 @@
         "coordinates and geography evidence"
       ],
       "active_map_fixes_chat": "https://chatgpt.com/s/cx_6ae3b0dd70f48191b70e004bf2c117e0",
-      "map_fix_handoff": "Versioned native rasters, definitions, ID crosswalk and baseline commit. Current systems candidate is pinned to V8 commit 13669ae; map fixes are not auto-synchronized."
+      "map_fix_handoff": "Versioned native rasters, definitions, ID crosswalk and baseline commit. Current consolidated data is byte-exact published world redraw V3; linked chats do not auto-synchronize.",
+      "current_native_source": {
+        "commit": "ede21662659ffbc1c99af6525df7245969a09404",
+        "archive_sha256": "9ffcf2958735b0e8d73190a39910baf60864963a6f782a269a7b2dfdb9eda5e5"
+      }
     },
     {
       "id": "faction_registry",
@@ -52,7 +56,7 @@
     }
   ],
   "synchronization": "Versioned file or commit handoffs; no automatic cross-chat content synchronization or messaging.",
-  "current_checkpoint": "v8",
+  "current_checkpoint": "world-redraw-v3-systems-v1",
   "support_policy": {
     "campaign_start": "1180 summer",
     "major_content_cutoff_year": 1780,
@@ -75,5 +79,6 @@
     "gameplay_actor_count": 93,
     "new_records_automatically_assigned": false
   },
-  "campaign_bookmark_policy": "config/campaign-bookmarks.json"
+  "campaign_bookmark_policy": "config/campaign-bookmarks.json",
+  "current_branch": "dlva/current"
 }

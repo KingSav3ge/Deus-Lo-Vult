@@ -1,3 +1,5 @@
+> Historical integration baseline. The accepted native module is included in the active V3 data on `dlva/current`. Use [the current download](../../downloads/dlv-ascendance-current.zip?raw=true). Reproduction below requires its pinned V8 source; do not apply it over the current map.
+
 # DLVA systems integration — first native candidate
 
 This starts the broader systems integration requested by the user. It builds a separate, complete editor folder from the approved V8 map and the pinned DLV/BB reconciliation collection. The default native `data/` tree in this branch remains the V8 editor baseline; the systems changes are in the separate candidate ZIP.
