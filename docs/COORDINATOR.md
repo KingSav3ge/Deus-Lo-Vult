@@ -4,7 +4,7 @@ The primary source and integration branch is `main`. This hub reviews exact
 deliveries from Map, AI personalities and Historical registry before combining
 them. `config/dlva-coordination.json` records the selected commits, owner chats,
 qualification and next tasks. See [edition policy](BUILD_VERSION_POLICY.md) and
-[current work orders](work-orders/2026.10.30.1.md).
+[current work orders](work-orders/2026.10.30.2.md).
 
 Before each integration, read applicable AGENTS.md and current handoffs, inspect
 status, HEAD, origin, local commits and worktrees, then fetch current remote refs.
@@ -46,6 +46,14 @@ campaign start, battle, end turn and save/reload must pass against the exact
 installation before a runnable or 1.0 claim. This Linux executor has no intended
 Windows/M2EX target. See [native test handoff](FACTION_STATUS_TEST_HANDOFF.md).
 Do not mistake a prepared hypothesis, static pass or old cache for native success.
+
+Before native A/B diagnosis, use `tools/verify_runtime_source.py` on the selected
+source and scenario override. Capture the actual control and candidate test
+installations with `tools/capture_runtime_identity.py` into separate new external
+directories. Missing/mismatched/extra files, unknown executables and cache
+identities remain observations; the collector does not prove which files the
+engine loaded. Keep source preflight and research context inventories separate
+from operator-supplied native outcomes.
 
 There is no active background observer and no cross-chat dispatch/read capability
 in this session. Git deliveries and explicit active integration passes are the

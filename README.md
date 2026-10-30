@@ -1,4 +1,4 @@
-# Deus Lo Vult: Ascendance — Source Edition 2026.10.30.1
+# Deus Lo Vult: Ascendance — Source Edition 2026.10.30.2
 
 **`main` is the authoritative combined source.** The former `dlva/current` reference is obsolete: its consolidated content is present in the baseline `e47832befd58fa5f21b938829d6bb6ac248d935d`, and the branch is absent from the verified remote refs. Owner branches are reviewed inputs to combined editions, not alternative installation roots.
 
@@ -31,6 +31,13 @@ The current source includes a separately audited one-pixel river-source repair a
 - Registry commit `cef2bb9f8f4bbf00bd6f99474f18adadba3f08dd`: registry **0.3.0**, 366 research records, 42 contextual phases, 33 formation designs and 110 sources. The added communities and institutions are research identities, not automatic engine factions, ownership assignments or implemented AI behaviour.
 - Personalities commit `6e8fdf2c19b95cc04fa11e03b5b51ffd356e601d`: current-source matrix generation and reconciliation. The combined matrix is regenerated against the integrated registry; its receipt identifies actual inputs. Existing 109 personality profiles and native AI behaviour remain unchanged. Workbook edits are not imported as game behaviour.
 - Systems/QA: combined metadata, workstream coordination, package qualification and the bounded faction-status investigation. [Coordinator instructions](docs/COORDINATOR.md) and [machine-readable state](config/dlva-coordination.json) record exact accepted inputs, current checks and remaining gates.
+
+Edition 2026.10.30.2 adds runtime-source preflight and read-only installation
+identity capture for controlled Windows diagnosis. No owner branch has advanced
+since the prior edition, and no native map, AI profile, registry, editor fixture
+or runtime-overlay bytes change in this cycle. The new checks resolve source
+references; they do not establish a campaign-start fix. See the
+[native test handoff](docs/FACTION_STATUS_TEST_HANDOFF.md).
 
 Native religion/guild integration from `a8edf36e4d43105b7ed0c7ecd5c18440bd3407c8` is already included: twelve religions, seven generated icons, 42 approved proportional normalizations, nineteen guilds and 310 accepted triggers. Do not rerun an older V8 migration over the current map. Conflicting donor definitions, unported scripts and unresolved assets remain explicit integration work.
 
@@ -69,6 +76,7 @@ For an extracted named current ZIP, run `python -B tools/verify_current.py` with
 python -B tools/verify_runtime_map.py
 python -B tools/audit_physical_refinement.py
 python -B tools/verify_map_refinement.py
+python -B tools/verify_runtime_source.py
 python -B verify_download.py --candidate .
 ```
 

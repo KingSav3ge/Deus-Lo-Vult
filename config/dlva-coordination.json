@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "edition": "2026.10.30.1",
+  "edition": "2026.10.30.2",
   "qualification": "source_editor_checkpoint",
   "primary_branch": "main",
-  "previous_primary_commit": "e47832befd58fa5f21b938829d6bb6ac248d935d",
+  "previous_primary_commit": "267cbba0dc33123a3721315186577ed625953c8d",
   "owner_integration_commit": "bde86c4326a3260cee02c1b2d406d759cddf6478",
   "source_of_truth": "CURRENT-BUILD.json",
   "selected_deliveries": [
@@ -160,12 +160,14 @@
   ],
   "checks": {
     "status": "portable_passed",
-    "unit_tests": 58,
+    "unit_tests": 89,
     "ai_decision_cases": 872,
-    "source_checks": 20,
+    "runtime_source_control_checks": 31,
+    "runtime_hypothesis_checks": 32,
+    "matrix_checks": 16,
     "report": "reports/coordinator/qualification.json",
     "exact_package_gate_report": "reports/current-build-validation.json",
-    "archive_and_publication_receipts": "downloads/dlv-ascendance-current.zip.receipt.json and downloads/dlva-source-edition-2026.10.30.1.publication.json"
+    "archive_and_publication_receipts": "downloads/dlv-ascendance-current.zip.receipt.json and downloads/dlva-source-edition-2026.10.30.2.publication.json"
   },
   "native_qualification": {
     "state": "blocked_missing_windows_execution_target",
@@ -175,7 +177,10 @@
     "battle": "not_run",
     "end_turn": "not_run",
     "save_reload": "not_run",
-    "next_experiment": "docs/FACTION_STATUS_TEST_HANDOFF.md"
+    "next_experiment": "docs/FACTION_STATUS_TEST_HANDOFF.md",
+    "runtime_source_preflight": "reports/coordinator/runtime-source-preflight.json",
+    "installed_capture": "not_run_missing_intended_windows_target",
+    "registry_context": "reports/coordinator/runtime-registry-context.json"
   },
   "monitoring": {
     "observer_running": false,
@@ -183,11 +188,24 @@
     "owner_chat_status": "unavailable",
     "notice": "Records and work orders do not dispatch/wake owner chats. Recheck exact remote heads before each integration."
   },
-  "next_work_orders": "docs/work-orders/2026.10.30.1.md",
+  "next_work_orders": "docs/work-orders/2026.10.30.2.md",
   "publication": {
     "authority": "User coordinator direction authorizes exact qualified source publication to main.",
     "state": "Portable source/editor payload; consult external receipts for archive gates and publication.",
-    "receipt": "downloads/dlva-source-edition-2026.10.30.1.publication.json",
+    "receipt": "downloads/dlva-source-edition-2026.10.30.2.publication.json",
     "resulting_git_commit": "Resolve main containing this payload; coordinator remote readback records the resulting commit separately to avoid a self-reference."
+  },
+  "cycle_scope": {
+    "type": "systems_qa_runtime_diagnostics",
+    "new_owner_deliveries": false,
+    "owner_tips_unchanged": true,
+    "native_data_changed": false,
+    "source_anchor": "267cbba0dc33123a3721315186577ed625953c8d",
+    "implementation": [
+      "tools/verify_runtime_source.py",
+      "tools/capture_runtime_identity.py"
+    ],
+    "registry_context": "reports/coordinator/runtime-registry-context.json",
+    "prior_cycle_evidence": "reports/coordinator/history/2026.10.30.1/"
   }
 }

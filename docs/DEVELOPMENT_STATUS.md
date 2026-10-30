@@ -1,4 +1,4 @@
-# Current development status — DLVA Source Edition 2026.10.30.1
+# Current development status — DLVA Source Edition 2026.10.30.2
 
 This combined edition is a `source_editor_checkpoint` targeting the authoritative `main` branch. It combines the reviewed map, personalities and registry deliveries recorded in [config/dlva-coordination.json](../config/dlva-coordination.json). [CURRENT-BUILD.json](../CURRENT-BUILD.json) records exact native hashes; [the coordinator](COORDINATOR.md) owns acceptance and combined publication. The earlier `dlva/current` pointer is obsolete. Historical V8/V3 receipts keep their original source identities.
 
@@ -9,6 +9,14 @@ Registry 0.3.0 contains 366 research records, 42 contextual behavioural phases, 
 The twelve religions, nineteen guilds, 310 accepted triggers and original 42 proportional faith normalizations are already included. Other donor scripts, assets, dependencies and campaign systems remain gated work; this edition does not silently install a donor collection.
 
 ## Evidence and open gates
+
+Edition 2026.10.30.2 is a systems/QA increment from `267cbba`, with no new owner
+delivery and no native data or default-overlay change. Runtime preflight now
+checks cross-file actor/label/unit/ownership consistency and rejects malformed
+fixture records. An installation identity collector records actual executable,
+installed-file and cache hashes without executing or modifying the target.
+Its fixture tests exercise evidence collection; no real Windows capture or
+native test occurred here. A source-consistency pass is not crash-cause evidence.
 
 Portable, owner and package results are recorded by the current [coordination state](../config/dlva-coordination.json) and [build validation](../reports/current-build-validation.json). Prior validation reports describe their named baselines; they are not automatic passes for this combined edition. A successful source/archive check does not establish Windows editor or game behaviour.
 

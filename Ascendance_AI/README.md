@@ -25,7 +25,7 @@ This is the received export of the pinned `37f4e4a` V8 baseline. Its native acto
 ## Current-baseline reconciliation
 
 The [current matrix](matrix/current/README.md) is regenerated for DLVA Source
-Edition 2026.10.30.1 with exact source fingerprints. It includes 93 actors,
+Edition 2026.10.30.2 with exact source fingerprints. It includes 93 actors,
 109 preserved profiles, 8,556 directed preferences, 547 editor holdings,
 366 registry links, 42 historical phases and 110 sources. Its independent
 validator checks mappings, ownership, source references and every workbook data

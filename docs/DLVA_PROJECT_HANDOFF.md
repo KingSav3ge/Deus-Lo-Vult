@@ -1,4 +1,4 @@
-# DLVA Source Edition 2026.10.30.1 — combined handoff
+# DLVA Source Edition 2026.10.30.2 — combined handoff
 
 Use `main` as the authoritative combined branch and `CURRENT-BUILD.json` as the source contract. The edition is qualified as a `source_editor_checkpoint`, not a runnable release. The original consolidated baseline is `e47832befd58fa5f21b938829d6bb6ac248d935d`; live refs exposed `main` and the three owner branches, with no `dlva/current` branch. Original source receipts keep their historical names and hashes. See the [build policy](BUILD_VERSION_POLICY.md), [coordinator instructions](COORDINATOR.md) and [exact coordination record](../config/dlva-coordination.json).
 
@@ -15,6 +15,23 @@ The active tree has 391 native files, a 4080 × 2040 region canvas, 1874 region 
 The native build already includes systems integration from `a8edf36e4d43105b7ed0c7ecd5c18440bd3407c8`: twelve religions, seven generated TGAs, 42 approved proportional repairs, nineteen guilds and 310 accepted triggers. Do not reapply older V8 raster overlays or pinned migrations against the newer region set.
 
 ## Owner routing
+
+This QA cycle builds on published `267cbba0dc33123a3721315186577ed625953c8d`.
+The three selected owner tips are unchanged; they have not been reapplied.
+New implementation is limited to portable runtime-source consistency checks,
+an external installation identity collector, corruption regressions and scoped
+coordinator evidence. All 391 native files and the recorded runtime overlay
+remain exact to edition 2026.10.30.1.
+
+`tools/verify_runtime_source.py` joins both scenarios, selection lists, faction
+definitions, AI labels, unit references and original/provisional ownership. Its
+actor inventory and [registry context](../reports/coordinator/runtime-registry-context.json)
+keep engine state separate from research identity. Eight empty actors have no
+registry correspondence; five have provisional-present January-1180 references.
+Neither fact establishes summer-fixture ownership or executable resurrection.
+Use `tools/capture_runtime_identity.py` on the actual Windows test installation
+before and after the scenario experiment. Neither tool executes the game or
+qualifies native behavior.
 
 These chat IDs were supplied by the user. Their current live status has not been read; listing a work order is not dispatching it.
 

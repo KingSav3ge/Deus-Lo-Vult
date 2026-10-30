@@ -7,7 +7,7 @@ battle, end-turn and save/reload gates remain open.
 
 ## Source and candidate identity
 
-Use DLVA Source Edition `2026.10.30.1` from qualified `main` and record its exact
+Use DLVA Source Edition `2026.10.30.2` from qualified `main` and record its exact
 publication SHA. The canonical `Ascendance_Editing` fixture retains 547 source
 assignments. Keep it separate from the manifest-pinned provisional runtime
 overlay, with 1,297 provisional rebel towns, 65 characters and 71 units.
@@ -30,6 +30,48 @@ scenario override plus `EXPERIMENT.json`. It adds `dead_until_resurrected` after
 against the actual supplied stock campaign before installing the experiment.**
 The source comparison in earlier runtime notes was inherited and cannot be
 independently checked against a stock campaign in this checkout.
+
+Check the control and external hypothesis before native use:
+
+```sh
+python3 -B tools/verify_runtime_source.py
+python3 -B tools/verify_runtime_source.py --scenario-override /tmp/dlva-dormant-candidate/data/world/maps/campaign/imperial_campaign/descr_strat.txt
+```
+
+This is a bounded checker for the recorded fixture grammar and cross-file
+bindings, not a universal M2EX parser. Unsupported new records need reviewed
+parser support. Passing means consistent source references and preserved data;
+it does not prove declaration syntax, native lifecycle behavior or campaign entry.
+The actor inventory and `reports/coordinator/runtime-registry-context.json`
+distinguish engine-empty actors from historical absence. January-1 research
+statuses do not certify the summer fixture, and formation designs provide no
+implemented resurrection adapter.
+
+## Capture the actual installation without running it
+
+Use Python on the Windows test machine with real paths replacing these
+placeholders. The output directory must be new and outside the source checkout,
+installed mod and executable directory:
+
+```sh
+python3 -B tools/capture_runtime_identity.py --source-root . --mod-root "PATH/TO/TEST/MOD/dlv_ascendance" --executable "PATH/TO/SELECTED-M2EX.exe" --output "PATH/TO/NEW/CONTROL-EVIDENCE"
+```
+
+Run again with a different new evidence directory after applying the scenario
+override. The collector checks source declarations, hashes the effective native,
+donor and overlay inventory, records missing/mismatched/unexpected files, and
+captures executable, configuration and cache identities. It never launches an
+executable or modifies the source/installation. Exit 0 indicates exact expected
+file identities with a recorded executable; exit 2 means evidence was captured
+with differences, including an unknown executable or extra cache/staging files;
+exit 1 is a collection/input failure. Read the report, not just the exit status.
+The candidate scenario is expected to differ from the unchanged default-overlay
+hash. Confirm its exact experiment hash and every other difference explicitly;
+do not change the default manifest to make the comparison green.
+
+File and cache timestamps do not prove freshness, and inventory does not prove
+which config/cache the engine loaded. Retain fresh native logs and operator
+observations separately. All collector-native gates remain `not_run`.
 
 | Scenario | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -65,11 +107,13 @@ failed. Those observations do not qualify the refined successor map.
    donor inputs with `tools/prepare_runtime_overlay.py --verify-donors-only` before
    staging. Hash the full control installation, canonical map, applied overlays,
    launch configuration and executable; record selected campaign/faction and args.
-2. Establish a **new control for this edition**. The accepted one-pixel map-source
-   change requires a freshly compiled native cache. Preserve the old cache as
-   evidence, rebuild against the exact successor rasters, and record cache hash,
-   bytes, timestamp and compilation logs. Do not reuse the predecessor cache as
-   proof. Test faction selection and campaign entry with the unchanged runtime
+2. Establish a **control for the exact selected native source**. This QA-only
+   edition changes no native file from 2026.10.30.1. A cache independently compiled
+   from these exact rasters may be reused with its recorded evidence. The older
+   e47832b cache predates the one-pixel refinement and cannot qualify it. If no
+   matching cache exists, preserve the old cache, rebuild against the successor,
+   and record its hash, bytes, timestamp and compilation logs. Test faction
+   selection and campaign entry with the unchanged runtime
    scenario. Record the actual outcome, even if it differs from the inherited crash.
 3. With native declaration syntax confirmed, replace only the scenario in the
    separate test installation with the prepared candidate. Keep executable,

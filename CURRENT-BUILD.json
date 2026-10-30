@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "checkpoint": "dlva-source-edition-20261030.1",
+  "checkpoint": "dlva-source-edition-20261030.2",
   "status": "source_editor_checkpoint_runtime_unqualified",
   "source_branch": "map-regions/world-redraw-review",
   "source_commit": "ede21662659ffbc1c99af6525df7245969a09404",
@@ -1652,7 +1652,7 @@
       "failure": "0xC00000FD in WORLD::determine_faction_status at world.cpp:6076/6101; user reports Castile start crash."
     }
   },
-  "edition": "2026.10.30.1",
+  "edition": "2026.10.30.2",
   "qualification": "source_editor_checkpoint",
   "components": {
     "map": "river-source-refinement-v1",
@@ -1661,7 +1661,7 @@
     "runtime_overlay": "recorded provisional overlay unchanged"
   },
   "combined_source": {
-    "previous_primary_commit": "e47832befd58fa5f21b938829d6bb6ac248d935d",
+    "previous_primary_commit": "267cbba0dc33123a3721315186577ed625953c8d",
     "owner_integration_commit": "bde86c4326a3260cee02c1b2d406d759cddf6478",
     "reviewed_owner_commits": {
       "map_regions": "44f92c752120861f9bbd288d551dd012f3271d72",
@@ -1669,5 +1669,8 @@
       "faction_registry": "cef2bb9f8f4bbf00bd6f99474f18adadba3f08dd"
     },
     "coordination_record": "config/dlva-coordination.json"
-  }
+  },
+  "runtime_source_preflight": "reports/coordinator/runtime-source-preflight.json",
+  "runtime_identity_capture": "tools/capture_runtime_identity.py",
+  "native_data_changed_from_previous_edition": false
 }

@@ -147,6 +147,13 @@ def verify(root=ROOT, archive=False):
               and overlay['status']=='PROVISIONAL_SANDBOX_CAMPAIGN_START_CRASH')
     except (ValueError,OSError) as error:
         check('runtime_overlay_bytes_match_manifest',False,str(error))
+    if build.get('runtime_source_preflight'):
+        from verify_runtime_source import verify as verify_runtime_source
+        runtime_source = verify_runtime_source(root)
+        check('runtime_source_bindings_and_provisional_ownership_resolve',
+              runtime_source['status'] == 'PASS'
+              and runtime_source['native_tested'] is False
+              and runtime_source['runtime_verified'] is False, runtime_source)
     audit = json.loads((root/'reports/consolidation/branch-audit.json').read_text())
     check('eight_source_branches_dispositioned', len(audit['branches']) == 8
           and all(row['commit'] and row['disposition'] for row in audit['branches']))
