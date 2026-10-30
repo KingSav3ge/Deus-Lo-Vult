@@ -41,3 +41,9 @@ The active [reconciliation](matrix/current/RECONCILIATION.json) identifies the
 combined export. No numeric personality settings or native AI files changed.
 Historical phases remain research; runtime switching needs a verified M2EX
 mechanism. Edition source qualification does not establish native gameplay.
+
+## Combined workstream responsibility
+
+The Faction Registry and Personality Matrix are now assigned together. Follow
+[the combined instructions](../docs/FACTION_REGISTRY_PERSONALITY_WORKSTREAM.md)
+for the joint evidence queue, source boundaries and acceptance checks.
