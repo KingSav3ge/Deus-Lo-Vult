@@ -20,13 +20,13 @@ This is a **source refinement requiring a fresh runtime test**. Its predecessor 
 | Registered religions | 12 |
 | Guilds / accepted guild triggers | 19 / 310 |
 | Geographic catalogue rows | 551 |
-| Historical research records / formation designs | 351 / 33 |
+| Historical research records / formation designs | 366 / 33 |
 
 ## What was consolidated
 
 - Published [world-map V3](WORLD-REDRAW-V3-README.md), its matching physical layers, signed HGT, current crosswalk and physical-access contracts, followed by the reversible runtime amendments and river-source refinement.
 - Native religion registration, seven generated TGA icons, the 42 approved proportional normalizations and dependency-gated guild module already carried by V3.
-- Registry **0.2.0**, editor identity links, current faction lists, 109 personality profiles and the personality matrix. Geographic editing identities do not automatically create or assign historical factions.
+- Registry **0.3.0**, editor identity links, current faction lists, 109 personality profiles and the personality matrix. Geographic editing identities do not automatically create or assign historical factions.
 - Current validation, source receipts and the integration queue. Conflicting donor definitions, unported scripts and unresolved assets remain explicit review items rather than installed overrides.
 
 [Branch reconciliation](reports/consolidation/branch-audit.json) records the disposition of all eight inspected branches. Older user imports, support collections and the ducal pilot are source history; their later accepted changes are already represented. Earlier binary downloads were removed from this branch's current tree; Git history retains them. Existing remote branches and `main` were not rewritten or deleted.

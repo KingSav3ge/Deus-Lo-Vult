@@ -2,7 +2,7 @@
 import copy,csv,json,sys,tempfile,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
-from import_registry import SNAPSHOTS,validate,normalize,csv_write,load_book
+from import_registry import SNAPSHOTS,validate,normalize,csv_write,load_book,reviewed_links,declared_native_hashes
 
 def fixture():
  entity={'id':'DLVA-0001','canonical_name':'Example polity','start_year':None,'end_year':None,'source_ids':'S001','formation_event_ids':None,'associated_union_ids':None}
@@ -38,5 +38,28 @@ class RegistrySafety(unittest.TestCase):
   with tempfile.TemporaryDirectory() as temp:
    p=Path(temp)/'input.xlsx';w=Workbook();w.active.title='Overview';w.active['A1']='Working release 0.2.0';s=w.create_sheet('Master registry');s.append(['id','start_year']);s.append(['DLVA-0001','=1+1']);w.save(p)
    with self.assertRaisesRegex(ValueError,'Data formula is not imported'):load_book(p)
+ def test_reference_link_rejects_unsourced_or_unknown_actor(self):
+  row={'entity_id':'DLVA-0001','editor_faction_ids':['example'],'source_ids':['S001'],
+       'identity_relation':'community_reference','integration_role':'research','mapping_basis':'reviewed',
+       'note':'Not a sovereign owner mapping.','automatic_ownership_assignment':False,'summer_1180_identity_certified':False}
+  with tempfile.TemporaryDirectory() as temp:
+   p=Path(temp)/'links.json';p.write_text(json.dumps([row]))
+   self.assertEqual(set(reviewed_links(p,fixture(),{'example'})),{'DLVA-0001'})
+   row['source_ids']=[];p.write_text(json.dumps([row]))
+   with self.assertRaisesRegex(ValueError,'requires known sources'):reviewed_links(p,fixture(),{'example'})
+   row['source_ids']=['S001'];row['editor_faction_ids']=['unknown'];p.write_text(json.dumps([row]))
+   with self.assertRaisesRegex(ValueError,'Invalid reference-link editor'):reviewed_links(p,fixture(),{'example'})
+ def test_reference_link_cannot_silently_certify_fixture(self):
+  row={'entity_id':'DLVA-0001','editor_faction_ids':['example'],'source_ids':['S001'],
+       'automatic_ownership_assignment':False,'summer_1180_identity_certified':True}
+  with tempfile.TemporaryDirectory() as temp:
+   p=Path(temp)/'links.json';p.write_text(json.dumps([row]))
+   with self.assertRaisesRegex(ValueError,'must not certify'):reviewed_links(p,fixture(),{'example'})
+ def test_consolidated_native_manifest_takes_precedence_over_legacy_V8(self):
+  with tempfile.TemporaryDirectory() as temp:
+   root=Path(temp)
+   (root/'CURRENT-BUILD.json').write_text(json.dumps({'native_data':{'map.tga':{'sha256':'current','bytes':10}}}))
+   (root/'manifest-standalone.json').write_text(json.dumps({'active_data_sha256':{'map.tga':'old'}}))
+   self.assertEqual(declared_native_hashes(root),{'map.tga':'current'})
 
 if __name__=='__main__':unittest.main()

@@ -4,7 +4,7 @@ Use `main` as the integration branch and `CURRENT-BUILD.json` as the source cont
 
 The native build already contains systems integration from `a8edf36e4d43105b7ed0c7ecd5c18440bd3407c8`: 12 religions, seven generated TGAs, the 42 user-approved proportional repairs, 19 guilds and 310 accepted triggers. Do not reapply older V8 raster overlays or run the pinned V8 migration against this newer region set.
 
-Current counts are 4080 × 2040 tiles, 1874 definitions, 1844 towns, 625 ports, 93 actors, 547 assigned towns and 109 AI profiles. The registry remains 0.2.0 with 351 research records and 33 formation designs. New regional cores remain unowned editing identities; research dates and modern locator names do not establish campaign ownership or town foundations.
+Current counts are 4080 × 2040 tiles, 1874 definitions, 1844 towns, 625 ports, 93 actors, 547 assigned towns and 109 AI profiles. The registry is 0.3.0 with 366 research records and 33 formation designs. New regional cores remain unowned editing identities; research dates and modern locator names do not establish campaign ownership or town foundations.
 
 ## Workstreams
 
