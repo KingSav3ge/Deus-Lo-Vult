@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "edition": "2026.10.30.1",
+  "scope": "Portable source/editor qualification; final package and remote readback live in external download receipts, not self-hashed payload.",
+  "unit_tests": {
+    "status": "PASS",
+    "executed": 58,
+    "failed": 0,
+    "skipped": 0,
+    "command": "python3 -B -m unittest discover -s tests -v",
+    "evidence": "reports/coordinator/unit-tests.txt"
+  },
+  "ai_decisions": {
+    "status": "PASS",
+    "profiles": 109,
+    "cases": 872,
+    "command": "python3 -B Ascendance_AI/validate.py"
+  },
+  "source_checks": {
+    "status": "PASS",
+    "checks": 20,
+    "command": "python3 -B tools/verify_current.py",
+    "note": "Pre-package source run; final exact payload reruns the full gate during packaging and independent clean extraction.",
+    "current_payload_report": "reports/current-build-validation.json"
+  },
+  "overlay": {
+    "status": "PASS",
+    "files": 41,
+    "default_overlay_modified": false
+  },
+  "matrix": {
+    "status": "PASS",
+    "checks": 16,
+    "actors": 93,
+    "profiles": 109,
+    "directed_relations": 8556,
+    "holdings": 547,
+    "registry_links": 366,
+    "phases": 42,
+    "sources": 110,
+    "report_in_current_verifier": true
+  },
+  "map": {
+    "source_pixel_delta": 1,
+    "other_native_files_unchanged": 390,
+    "native_files": 391,
+    "sealed_proof_chain": "runtime-map-compatibility then map-refinement-v1",
+    "physical_checks": 16,
+    "chained_runtime_map_checks": 18,
+    "portable_native_checks": 21
+  },
+  "registry": {
+    "version": "0.3.0",
+    "records": 366,
+    "component_release_validation": "historical-registry/research/RELEASE_VALIDATION.json",
+    "historical_citations_independently_reresearched_by_coordinator": false
+  },
+  "experiment": {
+    "status": "PREPARED_UNTESTED_NATIVE_HYPOTHESIS",
+    "declarations_added": 27,
+    "native_tested": false,
+    "evidence": "reports/coordinator/dormant-experiment.json"
+  },
+  "native_gates": "reports/coordinator/native-qualification.json",
+  "owner_chat_dispatch": "unavailable; work orders prepared, not sent",
+  "watcher": "No background observer launched. Active-pass ref observation only."
+}

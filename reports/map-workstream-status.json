@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "updated": "2026-10-29",
-  "checkpoint": "world-redraw-v3-systems-v1",
-  "current_status": "Published V3 native source consolidated with systems, registry and AI; runtime untested.",
+  "updated": "2026-10-30",
+  "checkpoint": "dlva-source-edition-20261030.1",
+  "current_status": "Combined source candidate with original runtime corrections and one-pixel source refinement; no native test has run on this successor.",
   "campaign": "Ascendance_Editing",
   "canvas": [
     4080,
@@ -18,8 +18,8 @@
     "city_markers": 1844,
     "existing_city_markers": 1805,
     "new_city_markers": 39,
-    "port_markers": 627,
-    "existing_port_markers": 612,
+    "port_markers": 625,
+    "existing_port_markers": 610,
     "new_port_markers": 15,
     "owned_towns": 547,
     "townless_wasteland_definitions": 6,
@@ -47,28 +47,58 @@
     "registry_snapshot_dates_are_fixed_campaign_starts": false
   },
   "validation": {
-    "source_portable_checks_passed": 21,
+    "current_validation_reference": "reports/current-build-validation.json",
+    "coordination_record": "config/dlva-coordination.json",
+    "combined_portable_and_package_status": "See exact current run records; historical owner reports are not combined-edition passes.",
     "runtime_tested": false,
-    "current_validation_reference": "reports/current-build-validation.json"
+    "requires_rebuilt_map_cache": true,
+    "native_campaign_start": "not_run_on_current_successor",
+    "predecessor_runtime_baseline": "e47832befd58fa5f21b938829d6bb6ac248d935d"
   },
   "workstream_owner": "map_regions",
   "workstream_assignments": "config/project-workstreams.json",
   "systems_handoff": "docs/DLVA_PROJECT_HANDOFF.md",
   "previous_repository_layout_commit": "54bbae231656d1db85cf278e77c430c668d01425",
   "historical_registry_reference": {
-    "version": "0.2.0",
-    "records": 351,
-    "source_workbook": "historical-registry/DLVA_Historical_Registry_v0.2.0.xlsx",
-    "source_sha256": "ab0fa536914457df154d051403b0bdf29e1137b472480655bb902c19bfc616ee",
+    "version": "0.3.0",
+    "records": 366,
+    "behavioural_phases": 42,
+    "formation_designs": 33,
+    "sources": 110,
+    "source_workbook": "historical-registry/DLVA_Historical_Registry_v0.3.0.xlsx",
+    "source_sha256": "f352642b4897ff0f488769b09d3a8bd787f8b77ff12397ccc9af4084b93e694f",
     "gameplay_actor_count": 93,
     "new_records_automatically_assigned": false
   },
   "campaign_bookmark_policy": "config/campaign-bookmarks.json",
   "map_revision": {
-    "id": "world-redraw-v3",
+    "id": "world-redraw-v3-river-source-refinement",
     "source_commit": "ede21662659ffbc1c99af6525df7245969a09404",
-    "source_native_files_modified": false,
-    "runtime_tested": false
+    "source_native_files_modified": true,
+    "owner_delivery_commit": "44f92c752120861f9bbd288d551dd012f3271d72",
+    "runtime_tested": false,
+    "receipts": [
+      "validation/runtime-map-compatibility/changes.json",
+      "validation/map-refinement-v1/changes.json"
+    ],
+    "preserved": [
+      "region identities",
+      "terrain and heights",
+      "625 ports",
+      "1844 towns",
+      "547 original assignments",
+      "original runtime-map proof"
+    ]
   },
-  "current_branch": "dlva/current"
+  "current_branch": "main",
+  "previous_status_record": {
+    "updated": "2026-10-29",
+    "checkpoint": "world-redraw-v3-systems-v1",
+    "port_markers": 627,
+    "existing_port_markers": 612,
+    "source_native_files_modified": false,
+    "scope": "Original published V3 before declared runtime corrections and successor refinement; retained as historical context."
+  },
+  "combined_edition": "2026.10.30.1",
+  "qualification": "source_editor_checkpoint"
 }

@@ -1,0 +1,78 @@
+"""Regression checks for stale and inconsistent matrix delivery detection."""
+import csv
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from openpyxl import load_workbook
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+from verify_current_matrix import INPUTS, MATRIX, verify
+
+
+class CurrentMatrixVerification(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix='dlva-matrix-test-')
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        for name in (*INPUTS, 'Ascendance_AI/matrix/create_matrix.py'):
+            target = self.root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / name, target)
+        shutil.copytree(ROOT / MATRIX, self.root / MATRIX)
+
+    def test_current_export_passes_without_git_metadata(self):
+        result = verify(self.root)
+        self.assertEqual(result['status'], 'PASS', result)
+        self.assertEqual(result['counts']['Faction Matrix'], 93)
+        self.assertEqual(result['counts']['Registry Links'], 366)
+        self.assertEqual(result['counts']['Historical Phases'], 42)
+        self.assertEqual(result['counts']['Historical Sources'], 110)
+        self.assertFalse((self.root / '.git').exists())
+
+    def test_stale_registry_input_is_rejected(self):
+        path = self.root / 'historical-registry/tables/sources.csv'
+        path.write_bytes(path.read_bytes() + b'\n')
+        result = verify(self.root)
+        self.assertEqual(result['status'], 'FAIL')
+        self.assertFalse(result['checks']['all_input_fingerprints_current'])
+
+    def test_directed_preference_corruption_is_rejected(self):
+        path = self.root / MATRIX / 'directed_relations.csv'
+        with path.open(encoding='utf-8-sig', newline='') as f:
+            rows = list(csv.DictReader(f))
+        rows[0]['preference'] = 'UNCONDITIONAL_WAR'
+        with path.open('w', encoding='utf-8-sig', newline='') as f:
+            writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+        result = verify(self.root)
+        self.assertEqual(result['status'], 'FAIL')
+        self.assertFalse(result['checks']['all_directed_preferences_match_source'])
+
+    def test_workbook_cell_corruption_is_rejected(self):
+        path = self.root / MATRIX / 'Ascendance_Current_Personality_Matrix.xlsx'
+        workbook = load_workbook(path)
+        workbook['Faction Matrix']['B2'] = 'Unrelated replacement'
+        workbook.save(path)
+        workbook.close()
+        result = verify(self.root)
+        self.assertEqual(result['status'], 'FAIL')
+        self.assertFalse(result['checks']['every_workbook_data_cell_matches_csv'])
+
+    def test_dropped_input_fingerprint_is_rejected(self):
+        path = self.root / MATRIX / 'SOURCE_RECEIPT.json'
+        receipt = json.loads(path.read_text())
+        del receipt['files']['historical-registry/faction-registry.json']
+        path.write_text(json.dumps(receipt))
+        result = verify(self.root)
+        self.assertEqual(result['status'], 'FAIL')
+        self.assertFalse(result['checks']['all_input_fingerprints_current'])
+
+
+if __name__ == '__main__':
+    unittest.main()

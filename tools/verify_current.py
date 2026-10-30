@@ -63,6 +63,16 @@ def verify(root=ROOT, archive=False):
     repo = json.loads((root/'repository-manifest.json').read_text())
     check('repository_metadata_describes_current_native_source', repo['checkpoint'] == build['checkpoint']
           and repo['native_source_commit'] == build['source_commit'] and repo['native_data_files'] == len(native))
+    if build.get('edition'):
+        coordination = json.loads((root/'config/dlva-coordination.json').read_text())
+        check('combined_edition_and_primary_source_agree',
+              build['edition'] == source['edition'] == repo['edition'] == coordination['edition']
+              and build['checkpoint'] == source['checkpoint'] == repo['checkpoint']
+              and build['branch'] == repo['branch'] == coordination['primary_branch'] == 'main'
+              and build['qualification'] == source['qualification'] == repo['qualification']
+              == coordination['qualification'] == 'source_editor_checkpoint'
+              and build['combined_source']['reviewed_owner_commits'] ==
+              {d['workstream']: d['commit'] for d in coordination['selected_deliveries']})
     expected = json.loads((root/'PACKAGE-CONTENTS.json').read_text())
     check('current_payload_inventory_exact', inventory(root) == expected['files'])
     check('single_current_download_policy', build['current_download'] == 'downloads/dlv-ascendance-current.zip'
@@ -89,6 +99,10 @@ def verify(root=ROOT, archive=False):
           and sha(root/'historical-registry'/registry['source_workbook']) == registry['source_workbook_sha256'] == registry_meta['source_workbook_sha256'])
     check('all_109_personality_profiles_and_active_database_agree', len(profiles) == 109
           and sha(root/'Ascendance_AI/data/descr_campaign_ai_db_ex.xml') == sha(root/'data/descr_campaign_ai_db_ex.xml'))
+    if build.get('edition'):
+        from verify_current_matrix import verify as verify_matrix
+        matrix = verify_matrix(root)
+        check('current_matrix_matches_combined_registry_and_native_inputs', matrix['status'] == 'PASS', matrix)
     faiths = (root/'data/descr_religions_lookup.txt').read_text().split()
     check('twelve_religions_preserve_original_six_indices', len(faiths) == len(set(faiths)) == 12
           and faiths[:6] == ['catholic','orthodox','islam','judaism','pagan','heretic'])
@@ -151,6 +165,7 @@ def verify(root=ROOT, archive=False):
             check('archive_CRC_and_member_receipt', z.testzip() is None and received == {n:v['sha256'] for n,v in receipt['files'].items()})
     return {'status':'PASS' if all(checks.values()) else 'FAIL', 'checks':checks, 'details':details,
             'branch':build['branch'], 'source_commit':build['source_commit'], 'native_files':len(native),
+            'edition':build.get('edition'), 'qualification':build.get('qualification'),
             'runtime_tested':build['runtime_tested'],'runtime_verified_playable':False}
 
 

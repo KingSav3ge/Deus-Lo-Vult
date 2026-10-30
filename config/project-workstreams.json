@@ -1,62 +1,89 @@
 {
   "schema_version": 1,
-  "updated": "2026-10-29",
+  "updated": "2026-10-30",
   "assigned_by": "User",
   "workstreams": [
     {
       "id": "ai_personalities",
       "name": "AI personalities",
-      "owner_chat": "https://chatgpt.com/s/cx_6ae34f9af4148191ae4aab3ecc821b57",
+      "owner_chat": "codex://threads/01a18da0-917c-709f-a519-9704f008f0ec?hostId=durable",
       "expected_handoff": [
         "profiles",
         "canonical faction/era mappings",
         "behavior rationale",
         "validation"
-      ]
+      ],
+      "historical_owner_chats": [
+        "https://chatgpt.com/s/cx_6ae34f9af4148191ae4aab3ecc821b57"
+      ],
+      "owner_thread_id": "01a18da0-917c-709f-a519-9704f008f0ec",
+      "owner_identity_source": "user_supplied; live_thread_status_not_read",
+      "branch": "dlva/personalities/current-matrix-reconciliation",
+      "selected_commit": "6e8fdf2c19b95cc04fa11e03b5b51ffd356e601d"
     },
     {
       "id": "map_regions",
       "name": "Map regions",
-      "owner_chat": "https://chatgpt.com/s/cx_6ae34faf93588191bea0348703c9f68e",
+      "owner_chat": "codex://threads/01a18d9c-ffed-71b9-99b3-ef742c0a40c4?hostId=durable",
       "expected_handoff": [
         "native rasters",
         "region definitions",
         "stable ID crosswalks",
         "coordinates and geography evidence"
       ],
-      "active_map_fixes_chat": "https://chatgpt.com/s/cx_6ae3b0dd70f48191b70e004bf2c117e0",
-      "map_fix_handoff": "Versioned native rasters, definitions, ID crosswalk and baseline commit. Current consolidated data is byte-exact published world redraw V3; linked chats do not auto-synchronize.",
+      "map_fix_handoff": "Versioned native rasters, definitions, crosswalk, baseline and reversible delta. Retain runtime-map corrections followed by the separate one-pixel source refinement. Chats do not auto-synchronize.",
       "current_native_source": {
         "commit": "ede21662659ffbc1c99af6525df7245969a09404",
-        "archive_sha256": "9ffcf2958735b0e8d73190a39910baf60864963a6f782a269a7b2dfdb9eda5e5"
-      }
+        "archive_sha256": "9ffcf2958735b0e8d73190a39910baf60864963a6f782a269a7b2dfdb9eda5e5",
+        "provenance_role": "original_published_V3; current successor receipts are listed separately"
+      },
+      "historical_owner_chats": [
+        "https://chatgpt.com/s/cx_6ae34faf93588191bea0348703c9f68e",
+        "https://chatgpt.com/s/cx_6ae3b0dd70f48191b70e004bf2c117e0"
+      ],
+      "owner_thread_id": "01a18d9c-ffed-71b9-99b3-ef742c0a40c4",
+      "owner_identity_source": "user_supplied; live_thread_status_not_read",
+      "branch": "dlva/map/river-source-passage-audit",
+      "selected_commit": "44f92c752120861f9bbd288d551dd012f3271d72",
+      "successor_receipts": [
+        "validation/runtime-map-compatibility/changes.json",
+        "validation/map-refinement-v1/changes.json"
+      ]
     },
     {
       "id": "faction_registry",
       "name": "Faction registry",
-      "owner_chat": "https://chatgpt.com/share/6ae35068-be4c-83e9-a516-ea6891a90785",
+      "owner_chat": "codex://threads/01a18d9e-f82e-73e9-a1b5-3952b227e0fc?hostId=durable",
       "expected_handoff": [
         "canonical identities",
         "dated phases",
         "aliases and succession",
         "citations"
-      ]
+      ],
+      "historical_owner_chats": [
+        "https://chatgpt.com/share/6ae35068-be4c-83e9-a516-ea6891a90785"
+      ],
+      "owner_thread_id": "01a18d9e-f82e-73e9-a1b5-3952b227e0fc",
+      "owner_identity_source": "user_supplied; live_thread_status_not_read",
+      "branch": "dlva/registry/community-identities-0.3.0",
+      "selected_commit": "cef2bb9f8f4bbf00bd6f99474f18adadba3f08dd"
     },
     {
       "id": "systems_integration",
       "name": "Systems, integration and QA",
-      "owner_chat": "current development workspace",
+      "owner_chat": "current coordinator hub",
       "expected_handoff": [
         "source audits",
         "engine capability proof",
         "campaign systems",
         "event integration",
         "runtime and regression evidence"
-      ]
+      ],
+      "coordinator_instructions": "docs/COORDINATOR.md"
     }
   ],
   "synchronization": "Versioned file or commit handoffs; no automatic cross-chat content synchronization or messaging.",
-  "current_checkpoint": "world-redraw-v3-systems-v1",
+  "current_checkpoint": "dlva-source-edition-20261030.1",
   "support_policy": {
     "campaign_start": "1180 summer",
     "major_content_cutoff_year": 1780,
@@ -72,13 +99,20 @@
     "registry_snapshot_dates_are_fixed_campaign_starts": false
   },
   "historical_registry_reference": {
-    "version": "0.2.0",
-    "records": 351,
-    "source_workbook": "historical-registry/DLVA_Historical_Registry_v0.2.0.xlsx",
-    "source_sha256": "ab0fa536914457df154d051403b0bdf29e1137b472480655bb902c19bfc616ee",
+    "version": "0.3.0",
+    "records": 366,
+    "behavioural_phases": 42,
+    "formation_designs": 33,
+    "sources": 110,
+    "source_workbook": "historical-registry/DLVA_Historical_Registry_v0.3.0.xlsx",
+    "source_sha256": "f352642b4897ff0f488769b09d3a8bd787f8b77ff12397ccc9af4084b93e694f",
     "gameplay_actor_count": 93,
     "new_records_automatically_assigned": false
   },
   "campaign_bookmark_policy": "config/campaign-bookmarks.json",
-  "current_branch": "dlva/current"
+  "current_branch": "main",
+  "combined_edition": "2026.10.30.1",
+  "qualification": "source_editor_checkpoint",
+  "coordination_record": "config/dlva-coordination.json",
+  "build_version_policy": "docs/BUILD_VERSION_POLICY.md"
 }

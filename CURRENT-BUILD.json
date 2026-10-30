@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "branch": "dlva/map/river-source-passage-audit",
-  "checkpoint": "world-redraw-v3-river-source-refinement-20261030",
-  "status": "source_refined_runtime_retest_required",
+  "branch": "main",
+  "checkpoint": "dlva-source-edition-20261030.1",
+  "status": "source_editor_checkpoint_runtime_unqualified",
   "source_branch": "map-regions/world-redraw-review",
   "source_commit": "ede21662659ffbc1c99af6525df7245969a09404",
   "source_archive_sha256": "9ffcf2958735b0e8d73190a39910baf60864963a6f782a269a7b2dfdb9eda5e5",
@@ -1651,5 +1651,23 @@
       "save_reload_passed": false,
       "failure": "0xC00000FD in WORLD::determine_faction_status at world.cpp:6076/6101; user reports Castile start crash."
     }
+  },
+  "edition": "2026.10.30.1",
+  "qualification": "source_editor_checkpoint",
+  "components": {
+    "map": "river-source-refinement-v1",
+    "registry": "0.3.0",
+    "ai": "109 preserved profiles; matrix reconciled with registry 0.3.0",
+    "runtime_overlay": "recorded provisional overlay unchanged"
+  },
+  "combined_source": {
+    "previous_primary_commit": "e47832befd58fa5f21b938829d6bb6ac248d935d",
+    "owner_integration_commit": "bde86c4326a3260cee02c1b2d406d759cddf6478",
+    "reviewed_owner_commits": {
+      "map_regions": "44f92c752120861f9bbd288d551dd012f3271d72",
+      "ai_personalities": "6e8fdf2c19b95cc04fa11e03b5b51ffd356e601d",
+      "faction_registry": "cef2bb9f8f4bbf00bd6f99474f18adadba3f08dd"
+    },
+    "coordination_record": "config/dlva-coordination.json"
   }
 }

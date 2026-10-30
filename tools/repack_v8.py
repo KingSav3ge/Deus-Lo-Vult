@@ -28,5 +28,5 @@ def main():
 
 if __name__=='__main__':
  if (ROOT/'CURRENT-BUILD.json').exists():
-  raise SystemExit('Use python tools/package_current.py for dlva/current; V8 repacking requires its pinned historical checkout.')
+  raise SystemExit('Use python tools/package_current.py for the current consolidated tree; V8 repacking requires its pinned historical checkout.')
  main()

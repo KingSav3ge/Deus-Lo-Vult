@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "experiment": "dormant-faction-status",
+  "status": "PREPARED_UNTESTED_NATIVE_HYPOTHESIS",
+  "native_tested": false,
+  "campaign_start_verified": false,
+  "hypothesis": "Explicit dormant lifecycle state may affect faction-status recursion; this is not a verified fix.",
+  "placement": "After each empty faction denari option, before settlement data; confirm native syntax with the supplied stock campaign before testing.",
+  "source_overlay_manifest_sha256": "c034ac12001fe8f9eb47df364cc5927d80e2d934b0ce18613b55cfdea67d2b83",
+  "source_scenario": {
+    "path": "data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+    "bytes": 377599,
+    "sha256": "5b1da5af9f007fcafea600bbc9125789194902c3b28e3c9f9fe9518e0550ac85"
+  },
+  "candidate_scenario": {
+    "path": "data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+    "bytes": 378220,
+    "sha256": "88dadb01ffc2c619e9ec032cc8bd9a1c164b0c8cd7d5238b19fb1b7213b5f179"
+  },
+  "changes": [
+    {
+      "faction": "apachean",
+      "after_source_line": 149,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "armenia",
+      "after_source_line": 322,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "aztecs",
+      "after_source_line": 326,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "barons_alliance",
+      "after_source_line": 330,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "berbers",
+      "after_source_line": 334,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "bulgaria",
+      "after_source_line": 338,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "chichimeca",
+      "after_source_line": 2090,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "cumans",
+      "after_source_line": 2094,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "hedjaz",
+      "after_source_line": 3544,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "kalmar_union",
+      "after_source_line": 4855,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "karaman",
+      "after_source_line": 4859,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "kiev",
+      "after_source_line": 4863,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "kwarezm",
+      "after_source_line": 4867,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "makuria",
+      "after_source_line": 5088,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "miskito",
+      "after_source_line": 5462,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "mongols",
+      "after_source_line": 5466,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "moscow",
+      "after_source_line": 6039,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "persians",
+      "after_source_line": 6256,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "tarascans",
+      "after_source_line": 25645,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "teutons",
+      "after_source_line": 25649,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "tlaxcalans",
+      "after_source_line": 25790,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "utes",
+      "after_source_line": 25947,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "vladimir",
+      "after_source_line": 26184,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "dlva_spain_formed",
+      "after_source_line": 26277,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "dlva_timurid_empire",
+      "after_source_line": 26475,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "dlva_russia_formed",
+      "after_source_line": 26479,
+      "inserted_line": "dead_until_resurrected\n"
+    },
+    {
+      "faction": "dlva_ilkhanate",
+      "after_source_line": 27152,
+      "inserted_line": "dead_until_resurrected\n"
+    }
+  ],
+  "declarations_added": 27,
+  "faction_ids_preserved": [
+    "antioch",
+    "apachean",
+    "aragon",
+    "armenia",
+    "aztecs",
+    "barons_alliance",
+    "berbers",
+    "bulgaria",
+    "byzantium",
+    "chichimeca",
+    "cumans",
+    "denmark",
+    "egypt",
+    "elo",
+    "england",
+    "flanders",
+    "france",
+    "hedjaz",
+    "hre",
+    "hungary",
+    "ireland",
+    "kalmar_union",
+    "karaman",
+    "kiev",
+    "kwarezm",
+    "lit",
+    "makuria",
+    "mayans",
+    "milan",
+    "miskito",
+    "mongols",
+    "moors",
+    "moscow",
+    "norway",
+    "papal_states",
+    "persians",
+    "poland",
+    "portugal",
+    "russia",
+    "scotland",
+    "sicily",
+    "slave",
+    "spain",
+    "tarascans",
+    "teutons",
+    "timurids",
+    "tlaxcalans",
+    "turks",
+    "utes",
+    "venice",
+    "vladimir",
+    "wales",
+    "dlva_spain_formed",
+    "kingdom_of_leon",
+    "kingdom_of_navarre",
+    "dlva_timurid_empire",
+    "dlva_russia_formed",
+    "dlva_cahokia",
+    "dlva_caddo",
+    "dlva_wichita",
+    "dlva_pawnee",
+    "dlva_pueblo",
+    "dlva_haudenosaunee",
+    "dlva_mikmaq",
+    "dlva_abenaki",
+    "dlva_taino",
+    "dlva_timucua",
+    "sweden",
+    "dlva_cree",
+    "dlva_ojibwe",
+    "dlva_algonquin",
+    "dlva_innu",
+    "dlva_blackfoot",
+    "dlva_dakota",
+    "muisca",
+    "tairona",
+    "zenu",
+    "marajoara",
+    "dlva_ilkhanate",
+    "bohemia",
+    "serbia",
+    "bosnia",
+    "brittany",
+    "toulouse",
+    "genoa",
+    "florence",
+    "pisa",
+    "siena",
+    "iceland",
+    "abbasids",
+    "zengids_aleppo",
+    "zengids_mosul",
+    "tripoli"
+  ],
+  "exact_inverse_restoration_verified": true,
+  "source_or_installed_files_modified": false,
+  "requires": "Controlled native A/B testing against the same executable, installed asset hashes, launch configuration, selected faction and map cache."
+}

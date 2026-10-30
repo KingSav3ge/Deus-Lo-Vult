@@ -2,7 +2,7 @@
 
 Current content: 109 custom profiles, including 17 era variants, supporting 93 campaign entries with the native rebel profile. The active profile definitions and AI XML are exact copies of the validated V8 dataset. Existing profiles are not changed by this repository cleanup.
 
-`personalities.json` holds profile definitions; `canonical_mapping.json` and `canonical_personality_registry.csv` describe mappings and coverage. `canonical-faction-roster.csv` is the current editor roster with V8 ownership counts. The 309-row personality research table remains separate from the 351-row historical master.
+`personalities.json` holds profile definitions; `canonical_mapping.json` and `canonical_personality_registry.csv` describe mappings and coverage. `canonical-faction-roster.csv` is the current editor roster with V8 ownership counts. The 309-row personality research table remains separate from the current 366-record historical registry.
 
 The active database is `../data/descr_campaign_ai_db_ex.xml`; `data/descr_campaign_ai_db_ex.xml` is its identical personality-pack copy. `source/descr_campaign_ai_db_ex.xml` is the required builder input, not an alternative mod installation. `build.py` writes to a separate staging directory and requires an actual scenario path. `validate.py` performs offline structure and decision checks:
 
@@ -14,20 +14,30 @@ The campaign begins in summer 1180. Major-content cutoff: 1780. Limited event-su
 
 Personality design belongs to [the designated personality conversation](https://chatgpt.com/s/cx_6ae34f9af4148191ae4aab3ecc821b57). Hand off versioned profiles and canonical mappings for integration; numeric preferences must not become forced historical conquests.
 
-Current behavioural research: `../historical-registry/tables/behaviour.csv` (33 phases from registry 0.2.0). Use its source/interpretation fields when developing personality revisions; the present 109 profiles have not been rewritten from these research rows.
+Current behavioural research: `../historical-registry/tables/behaviour.csv` (42 phases from registry 0.3.0). Use its source/interpretation fields when developing personality revisions; the present 109 profiles have not been rewritten from these research rows.
 
 ## Personality review matrix
 
 Open [the V8 matrix workbook](matrix/Ascendance_V8_Personality_Matrix.xlsx). Its ten sheets and equivalent CSV files cover 93 actors, 109 profiles, 547 holdings, 8,556 directed preferences, 33 historical phases and 89 source records. All exported settings and holdings were independently checked. Workbook numeric formatting and formula-safe text quoting are preserved.
 
-This is the received export of the pinned `37f4e4a` V8 baseline. The current Ife/Benin map update preserves every actor assignment and installed profile, so the matrix remains applicable. Spreadsheet edits do not import into game files. Era changes, internal politics and geographic goals remain research/design data where runtime support is absent.
+This is the received export of the pinned `37f4e4a` V8 baseline. Its native actor settings remain useful as historical evidence, but its registry links and phase/source counts predate the current registry. Use the current matrix below for combined-source review. Spreadsheet edits do not import into game files. Era changes, internal politics and geographic goals remain research/design data where runtime support is absent.
 
 ## Current-baseline reconciliation
 
-The [current matrix](matrix/current/README.md) is regenerated from commit
-`e47832befd58fa5f21b938829d6bb6ac248d935d`, with hashed inputs and scoped validation.
-All 93 faction rows, 109 profile variants, directed preferences and 547 holding
-identities match the preserved V8 export. Current crosswalk owners and active
-regions were checked independently. See [reconciliation](matrix/current/RECONCILIATION.json).
-No personality settings or native game files changed. The 33 historical phases
-remain research; runtime switching still needs a verified M2EX mechanism.
+The [current matrix](matrix/current/README.md) is regenerated for DLVA Source
+Edition 2026.10.30.1 with exact source fingerprints. It includes 93 actors,
+109 preserved profiles, 8,556 directed preferences, 547 editor holdings,
+366 registry links, 42 historical phases and 110 sources. Its independent
+validator checks mappings, ownership, source references and every workbook data
+cell, and runs from either the checkout or an extracted package:
+
+```sh
+python3 -B tools/verify_current_matrix.py
+```
+
+The [original owner export](matrix/history/20261030-owner-6e8fdf2/README.md)
+retains its original e47832b/registry-0.2 input receipts and 33-phase evidence.
+The active [reconciliation](matrix/current/RECONCILIATION.json) identifies the
+combined export. No numeric personality settings or native AI files changed.
+Historical phases remain research; runtime switching needs a verified M2EX
+mechanism. Edition source qualification does not establish native gameplay.

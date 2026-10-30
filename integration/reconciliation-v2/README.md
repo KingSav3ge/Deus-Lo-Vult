@@ -1,4 +1,4 @@
-> Historical integration baseline. The accepted native module is included in the active V3 data on `dlva/current`. Use [the current download](../../downloads/dlv-ascendance-current.zip?raw=true). Reproduction below requires its pinned V8 source; do not apply it over the current map.
+> Historical integration baseline. The accepted native module is included in the current combined V3-successor data on `main`. Historical reproduction below retains its original branch and baseline scope. Use [the current download](../../downloads/dlv-ascendance-current.zip?raw=true). Reproduction below requires its pinned V8 source; do not apply it over the current map.
 
 # DLVA systems integration — first native candidate
 

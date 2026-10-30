@@ -186,7 +186,8 @@ inputs=['FACTION-ROSTER.csv',str(strat_path.relative_to(src)),str(xml_path.relat
  'Ascendance_AI/personalities.json','Ascendance_AI/canonical_mapping.json',
  'historical-registry/tables/behaviour.csv','historical-registry/registry-editor-crosswalk.csv',
  'historical-registry/tables/sources.csv','CAMPAIGN-SUPPORT-POLICY.json']
-if current:inputs+=['CURRENT-BUILD.json','CURRENT-REGION-CROSSWALK.json','repository-manifest.json']
+if current:inputs+=['CURRENT-BUILD.json','CURRENT-REGION-CROSSWALK.json','repository-manifest.json',
+ 'historical-registry/faction-registry.json','Ascendance_AI/data/descr_campaign_ai_db_ex.xml']
 fingerprints={name:hashlib.sha256((src/name).read_bytes()).hexdigest() for name in inputs}
 receipt=dict(source_kind=source_name,baseline_commit=baseline,files=fingerprints,
  exporter_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -194,13 +195,25 @@ receipt=dict(source_kind=source_name,baseline_commit=baseline,files=fingerprints
 if current:
  receipt['worktree_status']=subprocess.check_output(['git','-C',str(src),'status','--porcelain'],text=True).splitlines()
 (out/'SOURCE_RECEIPT.json').write_text(json.dumps(receipt,indent=2)+'\n')
+if current:
+ (out/'RECONCILIATION.json').write_text(json.dumps({
+  'baseline_commit':baseline,
+  'source_identity':'Input hashes bind this export to the actual combined source; HEAD is the collection context, not a runtime qualification.',
+  'registry_version':json.loads((src/'historical-registry/faction-registry.json').read_text())['registry_version'],
+  'counts':receipt['counts'],
+  'current_registry_reconciled':True,
+  'historical_owner_delivery':'Ascendance_AI/matrix/history/20261030-owner-6e8fdf2/',
+  'scope':'Source/editor matrix only; numeric personality settings and native game files are not changed by this export.',
+  'runtime_verified':False,
+  'validation':'Run python3 -B tools/verify_current_matrix.py for independent input, CSV and workbook verification.'
+ },indent=2)+'\n')
 (out/'README.md').write_text(f'''# Ascendance personality matrix
 
 Open {workbook_name}. Ten sheets cover actors, profiles, directed preferences, editor holdings, historical phases, registry links, sources and validation. Equivalent CSV exports are included.
 
 Source: {source_name}, baseline commit `{baseline}`. SOURCE_RECEIPT.json records input hashes and worktree status; Validation records the checks actually run. No archive verification is implied. Numeric settings are existing design choices, not historical measurements. This export does not change game files.
 
-Holdings describe the editing fixture, not a certified historical bookmark. Historical phases remain research, era alternatives are selected at build time, and runtime switching, ruler influences and named-region ambitions remain unimplemented. Current repository evidence reports map compilation and faction selection, but a blocked campaign start; this export performs no game runtime test.
+Holdings describe the editing fixture, not a certified historical bookmark. Historical phases remain research, era alternatives are selected at build time, and runtime switching, ruler influences and named-region ambitions remain unimplemented. Predecessor runtime evidence reports map compilation and faction selection, followed by a campaign-start crash. The current map successor requires a rebuilt cache and native retest; this export performs no game runtime test.
 
 Reproduce from the repository root:
 `python Ascendance_AI/matrix/create_matrix.py --source . --output /path/to/separate/output`

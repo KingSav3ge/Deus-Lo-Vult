@@ -1,32 +1,48 @@
-# DLVA current consolidated handoff
+# DLVA Source Edition 2026.10.30.1 — combined handoff
 
-Use `main` as the integration branch and `CURRENT-BUILD.json` as the source contract. Live GitHub and `git ls-remote --heads origin` verified `main` at `e47832befd58fa5f21b938829d6bb6ac248d935d`; the formerly recommended `dlva/current` branch is absent, and its content is already merged at that commit. The map successor is on `dlva/map/river-source-passage-audit` from that exact baseline. The active native tree has 391 files. The original runtime map corrections are followed by a separate one-pixel river-source repair; reversing both receipts reconstructs the exact original V3 rasters. Coast, height, ownership, regions and actor identities are unchanged. See [MAP_REFINEMENT_HANDOFF.md](MAP_REFINEMENT_HANDOFF.md).
+Use `main` as the authoritative combined branch and `CURRENT-BUILD.json` as the source contract. The edition is qualified as a `source_editor_checkpoint`, not a runnable release. The original consolidated baseline is `e47832befd58fa5f21b938829d6bb6ac248d935d`; live refs exposed `main` and the three owner branches, with no `dlva/current` branch. Original source receipts keep their historical names and hashes. See the [build policy](BUILD_VERSION_POLICY.md), [coordinator instructions](COORDINATOR.md) and [exact coordination record](../config/dlva-coordination.json).
 
-The native build already contains systems integration from `a8edf36e4d43105b7ed0c7ecd5c18440bd3407c8`: 12 religions, seven generated TGAs, the 42 user-approved proportional repairs, 19 guilds and 310 accepted triggers. Do not reapply older V8 raster overlays or run the pinned V8 migration against this newer region set.
+## Included source
 
-Current counts are 4080 × 2040 tiles, 1874 definitions, 1844 towns, 625 ports, 93 actors, 547 assigned towns and 109 AI profiles. The registry is 0.3.0 with 366 research records and 33 formation designs. New regional cores remain unowned editing identities; research dates and modern locator names do not establish campaign ownership or town foundations.
+The active tree has 391 native files, a 4080 × 2040 region canvas, 1874 region definitions, 1844 towns, 625 ports, 93 actors, 547 original assignments and 109 AI profiles. The registry is 0.3.0 with 366 research records, 42 behavioural phases, 33 formation designs and 110 sources. Research/community identities, geographic editing identities and playable engine factions have separate meanings. Undated or later research does not establish town founding, campaign ownership or summer-1180 certification.
 
-## Workstreams
+| Owner delivery | Exact selected commit | Included work |
+| --- | --- | --- |
+| Map | `44f92c752120861f9bbd288d551dd012f3271d72` | One-pixel river-source repair and physical/passage audits; preserved markers, ownership, terrain and reversible predecessor receipts. |
+| Personalities | `6e8fdf2c19b95cc04fa11e03b5b51ffd356e601d` | Current-source matrix generator and reconciliation; combined matrix regenerated for the integrated research inputs. Native AI profiles remain unchanged. |
+| Faction registry | `cef2bb9f8f4bbf00bd6f99474f18adadba3f08dd` | Registry 0.3.0 with explicit community/institution distinctions and dated research caveats; no new automatic gameplay actors or ownership. |
 
-| Workstream | Owner / handoff |
-| --- | --- |
-| AI personalities | [Personality chat](https://chatgpt.com/s/cx_6ae34f9af4148191ae4aab3ecc821b57); versioned profiles, mappings and rationale |
-| Map regions | [Region chat](https://chatgpt.com/s/cx_6ae34faf93588191bea0348703c9f68e), active [map fixes](https://chatgpt.com/s/cx_6ae3b0dd70f48191b70e004bf2c117e0); native layers, crosswalk and source baseline |
-| Historical registry | [Registry chat](https://chatgpt.com/share/6ae35068-be4c-83e9-a516-ea6891a90785); dated identities, sources and succession |
-| Systems / QA | Current workspace; dependency checks, engine adapter and runtime evidence |
+The native build already includes systems integration from `a8edf36e4d43105b7ed0c7ecd5c18440bd3407c8`: twelve religions, seven generated TGAs, 42 approved proportional repairs, nineteen guilds and 310 accepted triggers. Do not reapply older V8 raster overlays or pinned migrations against the newer region set.
 
-Chats do not auto-synchronize. Identify the baseline commit and submit versioned native files or commits. [Branch audit](../reports/consolidation/branch-audit.json) records every inspected branch and its disposition. [Earlier main handoff](../reference-only/consolidation/previous-main-handoff.md) retains the broader feature backlog and historical context; its V8 baseline claims do not describe this newer map.
+## Owner routing
 
-## Runtime target and next integration
+These chat IDs were supplied by the user. Their current live status has not been read; listing a work order is not dispatching it.
 
-The runtime target is the user-designated M2EX installation under `Build M2EX DLVA`, mod folder `mods/dlv_ascendance`. Rocc files supplied only the structural scaffold; its gameplay and art are not the DLVA baseline.
+| Workstream | Current owner chat | Boundary |
+| --- | --- | --- |
+| Map | [Map](codex://threads/01a18d9c-ffed-71b9-99b3-ef742c0a40c4?hostId=durable) | Native rasters, rivers/passages, crosswalks, markers, terrain/height and geographic evidence. |
+| AI personalities | [Personalities](codex://threads/01a18da0-917c-709f-a519-9704f008f0ec?hostId=durable) | Versioned profiles, faction mappings, matrix and behavioural assumptions. |
+| Historical registry | [Faction Registry](codex://threads/01a18d9e-f82e-73e9-a1b5-3952b227e0fc?hostId=durable) | Sourced dated identities, communities, institutions, succession and uncertainty. |
+| Systems / QA | Current coordinator hub | Native integration, dependency/adapters, controlled runtime diagnosis, cross-workstream QA, packaging and combined publication. |
 
-On the predecessor, the template was inspected and replaced locally, with its original contents backed up. Its native map cache compiled (613,719,939 bytes); the main menu and faction selection were observed. Castile start crashed with stack overflow in WORLD::determine_faction_status at world.cpp:6076/6101, even with the approved separate 64 MiB stack copy. The successor raster has not been installed, compiled, or tested in M2EX. Current runtime flags are false; the earlier observations are preserved under `previous_runtime_validation`. No executables or raw donor visual assets are included in this publication.
+Prior source-history conversations remain recorded: [personalities](https://chatgpt.com/s/cx_6ae34f9af4148191ae4aab3ecc821b57), [regions](https://chatgpt.com/s/cx_6ae34faf93588191bea0348703c9f68e), [map fixes](https://chatgpt.com/s/cx_6ae3b0dd70f48191b70e004bf2c117e0) and [registry](https://chatgpt.com/share/6ae35068-be4c-83e9-a516-ea6891a90785). They are not the current owner destinations.
 
-For map finalization, use the current canonical data/world/maps/base rasters and CURRENT-REGION-CROSSWALK.json. Preserve `validation/runtime-map-compatibility/changes.json` and chain `validation/map-refinement-v1/changes.json` after it. The original editor scenario retains all 547 assignments. Runtime gameplay adapters and the provisional 1180 sandbox remain separate under runtime-overlay. Coordinate any later installed-map changes with runtime work; this task does not authorize installation or game testing. See [recorded runtime evidence](RUNTIME_VALIDATION.md).
+Chats do not auto-synchronize. Deliver exact commits or versioned source and state the baseline, changed paths, dependencies and actual checks. The coordinator selects reviewed deliveries; it does not import every new owner tip. [Earlier branch audit](../reports/consolidation/branch-audit.json) and [previous main handoff](../reference-only/consolidation/previous-main-handoff.md) retain their original historical scope.
 
-Major content support ends at 1780, minimal events at January 1, 1800, with intended continued play afterward. The 1180 fixture and distant 9999 technical endpoint are not final historical bookmarks or evidence of unlimited engine calendars.
+## Canonical map and runtime boundary
 
-## Verification and delivery
+The original published map source is commit `ede21662659ffbc1c99af6525df7245969a09404`. Preserve `validation/runtime-map-compatibility/changes.json`, then chain `validation/map-refinement-v1/changes.json` after it. The latter changes only the river-source pixel at image `(3478,1021)`, game `(3478,1018)`, from blue to white. Reversing the successor reconstructs the runtime predecessor; reversing its unchanged receipt reconstructs original V3. Do not restore the removed secondary ports, river cycles or Scandinavian marker offset to match old totals. See [map refinement handoff](MAP_REFINEMENT_HANDOFF.md).
 
-Use `python tools/verify_current.py --archive` in a hydrated checkout, or omit `--archive` in the extracted current ZIP. This includes the new physical audit and chained runtime-map reconstruction. Source V3 checks and provenance remain under `validation/world-redraw-v3/`, with fresh current results at `reports/current-build-validation.json` and `validation/map-refinement-v1/physical-validation.json`. The method archive remains under `regional-maps/world-redraw-review/`; compact verified masks make the new audit usable without it. Engine results remain scoped to the predecessor.
+Use the canonical rasters with the matching PNG, crosswalk, physical-access and count contracts. The editor scenario retains all 547 assignments. The `runtime-overlay/` adapters and provisional 1180 sandbox remain separate; they do not replace the canonical editor fixture or certify a historical bookmark.
+
+The Windows target is the user-designated `Build M2EX DLVA`, mod folder `mods/dlv_ascendance`. On predecessor `e47832befd58fa5f21b938829d6bb6ac248d935d`, native map compilation produced a 613,719,939-byte cache and the menu/faction-selection screen were observed. Castile start crashed with stack overflow `0xC00000FD` in `WORLD::determine_faction_status` at `world.cpp:6076/6101`, including with the separately approved 64 MiB stack copy. These are inherited observations, not successor passes.
+
+No editor/game test has run on this combined edition. Rebuild the cache from the selected successor data before native qualification. The immediate investigation is dormant-faction lifecycle/status handling; any proposed declaration change is a controlled hypothesis until the exact native target has passed it. Preserve original executables, user assets and reversible backups. No executable or raw donor art is distributed here. See [runtime evidence](RUNTIME_VALIDATION.md) and the coordinator's bounded native-test handoff.
+
+Major content support ends at 1780, minimal events at January 1, 1800, with intended continuation afterward. The summer-1180 fixture and distant technical endpoint are not selected historical bookmarks or verified unlimited calendars.
+
+## Verification and publication
+
+In a hydrated checkout run `python -B tools/verify_current.py --archive`; omit `--archive` for a clean extraction of the named current ZIP. The map checks include `tools/verify_runtime_map.py`, `tools/verify_map_refinement.py` and `tools/audit_physical_refinement.py`; the portable verifier is `python -B verify_download.py --candidate .`. Matrix and registry checks must use the exact integrated inputs. Check [coordination state](../config/dlva-coordination.json) and [current validation](../reports/current-build-validation.json) for results actually executed on this edition.
+
+Build the replacement with `tools/package_current.py` in a separate candidate root; verify its archive and clean extraction before replacing the usable current ZIP. The external receipt identifies package bytes. Native campaign start, battle, end-turn and save/reload remain open gates and are required before any runnable/1.0 claim. Publishing an accurately labelled source checkpoint does not close them.

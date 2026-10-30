@@ -2,7 +2,7 @@
   "schema_version": 1,
   "status": "requirements_and_proposed_architecture_not_engine_implementation",
   "source_handoff_sha256": "a142c3a75f6c68e05cd376b877088068c5180bbf74594201b8e4ea9173a278e7",
-  "baseline": "current consolidated world redraw V3 source; runtime pending",
+  "baseline": "DLVA Source Edition 2026.10.30.1; consolidated V3 successor; native retest required",
   "principle": "History establishes starting conditions; current player and AI actions determine outcomes.",
   "preserve_existing_DLV_mechanics_pending_source_audit": true,
   "modules": [
@@ -203,10 +203,13 @@
   ],
   "superseded_old_immediate_task": "Support archive upload is no longer a retrieval blocker; do not repeat old email/amend/upload instructions.",
   "historical_registry_reference": {
-    "version": "0.2.0",
-    "records": 351,
-    "source_workbook": "historical-registry/DLVA_Historical_Registry_v0.2.0.xlsx",
-    "source_sha256": "ab0fa536914457df154d051403b0bdf29e1137b472480655bb902c19bfc616ee",
+    "version": "0.3.0",
+    "records": 366,
+    "behavioural_phases": 42,
+    "formation_designs": 33,
+    "sources": 110,
+    "source_workbook": "historical-registry/DLVA_Historical_Registry_v0.3.0.xlsx",
+    "source_sha256": "f352642b4897ff0f488769b09d3a8bd787f8b77ff12397ccc9af4084b93e694f",
     "gameplay_actor_count": 93,
     "new_records_automatically_assigned": false
   },
@@ -231,6 +234,29 @@
     "runtime_tested": false,
     "map_fix_workstream": "https://chatgpt.com/s/cx_6ae3b0dd70f48191b70e004bf2c117e0",
     "candidate_manifest": "integration/reconciliation-v2/INTEGRATION-MANIFEST.json",
-    "current_native_manifest": "CURRENT-BUILD.json"
+    "current_native_manifest": "CURRENT-BUILD.json",
+    "branch_role": "historical_combined_branch_name; not a current remote branch",
+    "current_integration_branch": "main"
+  },
+  "current_branch": "main",
+  "combined_edition": "2026.10.30.1",
+  "coordination_record": "config/dlva-coordination.json",
+  "immediate_functional_gate": {
+    "problem": "Reproduce and isolate the predecessor WORLD::determine_faction_status campaign-start failure on the exact successor installation.",
+    "hypothesis": "Dormant-faction lifecycle/status handling; not a confirmed cause or fix.",
+    "portable_role": "Controlled reversible data preparation and structural checks; cannot certify native campaign start.",
+    "native_gates": [
+      "campaign_start",
+      "battle",
+      "end_turn",
+      "save_reload"
+    ],
+    "native_status": "not_run_on_current_successor",
+    "preserve": [
+      "canonical editor ownership",
+      "original executables",
+      "runtime overlay separation",
+      "map successor receipts"
+    ]
   }
 }

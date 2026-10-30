@@ -1,29 +1,22 @@
 {
-  "baseline_commit": "e47832befd58fa5f21b938829d6bb6ac248d935d",
-  "comparison": "repository V8 matrix versus export from current checkout",
-  "equal_datasets": [
-    "faction_matrix",
-    "profile_variants",
-    "directed_relations"
-  ],
-  "holdings": "All 547 actor/name/region tuples identical; provenance text updated",
-  "crosswalk": "All holdings unique, active and owner matched; no extra owned crosswalk regions",
-  "canonical_mapping": "92 non-rebel actors mapped to matching profile families",
-  "xml": "Active and personality-pack XML identical; no duplicate labels",
-  "offline_validation": "109 profiles; 872 decision cases passed",
-  "runtime": "Not run; recorded campaign-start failure remains unresolved",
-  "game_files_changed": false,
-  "next_steps": [
-    "Review the 33 sourced phases for supported parameter changes, preserving uncertainty",
-    "Verify a label-switch mechanism against the actual M2EX API before runtime phase integration"
-  ],
-  "integration_branch_resolution": {
-    "verified_remote_heads": [
-      "main"
-    ],
-    "integration_branch": "main",
-    "remote_main_commit": "e47832befd58fa5f21b938829d6bb6ac248d935d",
-    "handoff_branch": "dlva/current",
-    "discrepancy": "Handoff branch absent from live remote; main contains the verified current baseline."
-  }
+  "baseline_commit": "bde86c4326a3260cee02c1b2d406d759cddf6478",
+  "source_identity": "Input hashes bind this export to the actual combined source; HEAD is the collection context, not a runtime qualification.",
+  "registry_version": "0.3.0",
+  "counts": {
+    "Faction Matrix": 93,
+    "Profile Variants": 109,
+    "Pairwise Preferences": 93,
+    "Directed Relations": 8556,
+    "Current Holdings": 547,
+    "Historical Phases": 42,
+    "Registry Links": 366,
+    "Validation": 11,
+    "Read Me": 15,
+    "Historical Sources": 110
+  },
+  "current_registry_reconciled": true,
+  "historical_owner_delivery": "Ascendance_AI/matrix/history/20261030-owner-6e8fdf2/",
+  "scope": "Source/editor matrix only; numeric personality settings and native game files are not changed by this export.",
+  "runtime_verified": false,
+  "validation": "Run python3 -B tools/verify_current_matrix.py for independent input, CSV and workbook verification."
 }
