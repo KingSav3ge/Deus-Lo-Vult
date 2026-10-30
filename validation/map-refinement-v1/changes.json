@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "e47832befd58fa5f21b938829d6bb6ac248d935d",
+  "integration_branch": "main",
+  "predecessor_build_sha256": "8f74965d5b2dd47591865b4da753aeaf5a3f956b38c7e6b47fa76986e069052b",
+  "runtime_amendment_receipt_sha256": "7cbc0e66c1f0149b9c7fb75c6732822d347d33b45dd08a7e7649debdb2823aca",
+  "frame": [
+    4080,
+    2040
+  ],
+  "maps": {
+    "map_features.tga": {
+      "predecessor_sha256": "03e93298ab00d7f7322f4e25c21a209c88ad765d1cc5cbc68667964a0bcf3005",
+      "current_sha256": "801a173e7a58eee729ddc04cee45bdc8eb107dba832e86695d645e47d74a1d88",
+      "pixel_changes": [
+        {
+          "image_xy": [
+            3478,
+            1021
+          ],
+          "game_xy": [
+            3478,
+            1018
+          ],
+          "before_RGB": [
+            0,
+            0,
+            255
+          ],
+          "after_RGB": [
+            255,
+            255,
+            255
+          ]
+        }
+      ]
+    }
+  },
+  "rationale": "The runtime routing cuts left a 42-cell river-only component without a white source. Its repaired endpoint is nearest an original source in the reconstructed pre-runtime graph. Preserve all removed routing pixels and all non-blue features.",
+  "endpoint_original_source_distance_steps": [
+    {
+      "image_xy": [
+        3462,
+        997
+      ],
+      "steps": 44
+    },
+    {
+      "image_xy": [
+        3472,
+        1012
+      ],
+      "steps": 19
+    },
+    {
+      "image_xy": [
+        3478,
+        1021
+      ],
+      "steps": 4
+    }
+  ],
+  "runtime_tested": false,
+  "previous_runtime_proof": "validation/runtime-map-compatibility/changes.json",
+  "physical_validation": "validation/map-refinement-v1/physical-validation.json",
+  "scope": "Native source refinement; rebuild and retest the map cache only under separate runtime authorization.",
+  "original_source_image_xy": [
+    3480,
+    1023
+  ],
+  "source_distance_graph": "Cardinal blue/cyan/white river pixels in reconstructed original V3; green army crossings excluded."
+}

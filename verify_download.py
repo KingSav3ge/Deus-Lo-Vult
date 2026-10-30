@@ -81,7 +81,8 @@ def run(folder):
     checks['HGT_bottom_up_exact_signed_TGA_decode']=different==bad_sign==0
     native_height=ht[1::2,1::2];native_land=np.all(native_height==native_height[...,:1],axis=2)&(native_height[...,0]>0);checks['region_and_height_native_land_agree']=np.array_equal(land,native_land)
     checks['physical_layer_dimensions']=all(Image.open(base/name).size==size for name,size in [('map_ground_types.tga',(nw,nh)),('map_climates.tga',(nw,nh)),('map_fog.tga',(nw,nh)),('map_features.tga',(w,h)),('map_trade_routes.tga',(w,h)),('map_roughness.tga',(2*w,2*h))])
-    result=dict(status='PASS' if all(checks.values()) else 'FAIL',checks=checks,manifest_file_failures=bad,marker_failures=failures,runtime_tested=True,runtime_verified_playable=False)
+    build=json.loads((folder/'CURRENT-BUILD.json').read_text(encoding='utf-8'))
+    result=dict(status='PASS' if all(checks.values()) else 'FAIL',checks=checks,manifest_file_failures=bad,marker_failures=failures,runtime_tested=build['runtime_tested'],runtime_verified_playable=False)
     print(json.dumps(result,indent=2))
     if result['status']!='PASS':raise SystemExit(1)
 if __name__=='__main__':

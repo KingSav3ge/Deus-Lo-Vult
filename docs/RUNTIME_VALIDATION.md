@@ -1,18 +1,24 @@
 # Runtime map correction and campaign-start handoff
 
+## Successor map source, not yet tested
+
+The current source adds a white river-source marker at image `(3478,1021)`, game `(3478,1018)`, after the runtime corrections recorded below. This repairs a 42-pixel river-only component without restoring any deleted routing pixels. `validation/map-refinement-v1/changes.json` reverses that one pixel to reconstruct the exact tested predecessor; the unchanged runtime receipt then reconstructs original V3. All terrain, ports, town markers, region IDs, and ownership remain exact. See [map refinement handoff](MAP_REFINEMENT_HANDOFF.md) and its fresh static physical checks. No editor or M2EX test was run for the successor. A rebuilt map cache and separately authorized engine testing are required before attributing any runtime result to it.
+
+## Predecessor observations
+
 The corrected map compiled in the supplied Windows M2EX build on 2026-10-30. The generated `map.rwm` was 613,719,939 bytes. The main menu and faction-selection screen were observed. **Campaign start still crashes; this is not runnable DLVA 1.0.** The user reported the failing faction as Castile (`spain`).
 
 ## Canonical map for the map workstream
 
 Use the current `data/world/maps/base/map_regions.tga`, `map_features.tga`, root `map_regions.native.png` and `CURRENT-REGION-CROSSWALK.json`. The canvas remains 4080 x 2040, with 1874 definitions, 1844 towns, 625 ports, 93 actors and 547 source-owned towns. Height, coast, terrain, climates, physical exclusion mask, faction identities and the `Ascendance_Editing` ownership fixture are unchanged.
 
-The exact amendments are in `validation/runtime-map-compatibility/changes.json`:
+The predecessor amendments remain unchanged in `validation/runtime-map-compatibility/changes.json`; the current source also carries the successor source-marker receipt described above:
 
 - Remove 542 redundant unmarked blue river pixels which formed routing cycles, then four one-pixel blue spurs at forbidden four-way river junctions. All non-blue feature pixels remain exact. There are still 660 river components, with no blue/cyan routing cycles or four-way nodes. The original crash was in `WORLD_MAP::route_river` at `world_map.cpp:4480/4497`.
 - Keep the user-selected primary port `(1475,994)` for Pinar_Lu / Ais_Town, removing its secondary white marker `(1505,1003)`; keep `(1033,891)` for Region_295 / Stadt_295, removing `(1024,899)`. Native M2EX reported that a region already had a port position. The removed pixels receive their existing province RGB, without changing land or sea.
 - Move the unowned placeholder `DLVA8_EA_Northern_Scandinavia_12_Centre` from `(2936,1806)` to `(2937,1806)`, one pixel east within its existing province. Its old marker preceded the province's first RGB pixel in native scan order. This resolves the native missing settlement position for runtime region index 78. It is not a researched town foundation or ownership decision.
 
-The original contracts and crosswalk remain under `reference-only/runtime-map-baseline/`. The current contract explicitly amends only these marker entries; it does not silently waive the old checks. `python tools/verify_runtime_map.py` reverses the recorded pixel edits and checks the exact original TGA SHA-256 values. It also verifies the amended contract against the archived original, all other native-file hashes, marker counts, crosswalk, river graph and original ownership scenario.
+The original contracts and crosswalk remain under `reference-only/runtime-map-baseline/`. The current contract explicitly amends only these marker entries; it does not silently waive the old checks. `python tools/verify_runtime_map.py` first reverses the successor source-marker delta, then the original runtime edits, checking both sets of exact SHA-256 values. It also verifies the amended contract against the archived original, every preserved native file, marker counts, crosswalk, current river graph and original ownership scenario.
 
 After an intentional map redesign, create a successor audit and package rather than silently editing expected hashes to pass this historical receipt. Preserve the engine's river-routing constraints and the user's port decisions. Regenerate the current PNG, crosswalk, manifests, archive and checksum sidecars together. Do not redeploy map changes into an active runtime test without coordinating the handoff. Generated `.rwm` caches must be rebuilt after native-map changes and are not versioned.
 

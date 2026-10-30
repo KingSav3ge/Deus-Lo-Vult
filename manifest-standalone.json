@@ -1,6 +1,6 @@
 {
-  "checkpoint": "world-redraw-v3-runtime-map-fixes-20261030",
-  "status": "MAP_CACHE_VERIFIED_CAMPAIGN_START_BLOCKED",
+  "checkpoint": "world-redraw-v3-river-source-refinement-20261030",
+  "status": "SOURCE_REFINED_RUNTIME_RETEST_REQUIRED",
   "counts": {
     "region_definitions": 1874,
     "retained_source_region_IDs": 1803,
@@ -33,7 +33,7 @@
   "baseline_V2_published": false,
   "region_validation_sha256": "cbdeaf86842e006f4c81acaf4266495e7785d5845724f465822daec1c4116a63",
   "physical_validation_sha256": "f753184fd2f65905928beaee76bc1ad673a87feba31c9adc59a8b668ce698faf",
-  "runtime_tested": true,
+  "runtime_tested": false,
   "inventory_excludes": [
     "PACKAGE-CONTENTS.json",
     "manifest-standalone.json",
@@ -1403,7 +1403,7 @@
     },
     "world/maps/base/map_features.tga": {
       "bytes": 24969644,
-      "sha256": "03e93298ab00d7f7322f4e25c21a209c88ad765d1cc5cbc68667964a0bcf3005"
+      "sha256": "801a173e7a58eee729ddc04cee45bdc8eb107dba832e86695d645e47d74a1d88"
     },
     "world/maps/base/map_heights.tga": {
       "bytes": 99915167,
@@ -1607,5 +1607,6 @@
     }
   },
   "runtime_verified_playable": false,
-  "runtime_map_compatibility": "validation/runtime-map-compatibility/changes.json"
+  "runtime_map_compatibility": "validation/runtime-map-compatibility/changes.json",
+  "map_refinement": "validation/map-refinement-v1/changes.json"
 }

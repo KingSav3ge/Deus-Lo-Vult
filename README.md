@@ -1,12 +1,12 @@
 # Deus Lo Vult: Ascendance — current consolidated branch
 
-**Use `dlva/current` for the latest combined DLVA source.** Its active `data/` tree is the published world-map V3 build, including the native religion/guild integration, current AI profiles and historical registry. The active tree retains 391 native files. Two map rasters now carry the declared runtime compatibility corrections; the original V3 metadata and marker contract remain archived for exact reconstruction.
+**The verified integration branch is `main`.** The earlier `dlva/current` content was merged into `main` at `e47832befd58fa5f21b938829d6bb6ac248d935d`; `dlva/current` is absent from the current remote branch list. This revision is developed on `dlva/map/river-source-passage-audit` from that exact baseline. Its active `data/` tree retains 391 native files, including the native religion/guild integration, current AI profiles and historical registry. The original runtime map corrections remain intact, followed by one separately audited river-source pixel repair.
 
-**[Download the current DLVA ZIP](https://github.com/KingSav3ge/Deus-Lo-Vult/blob/dlva/current/downloads/dlv-ascendance-current.zip?raw=true)** · [SHA-256](downloads/dlv-ascendance-current.zip.sha256) · [Editor instructions](OPEN-IN-EDITOR.txt) · [M2EX target](INSTALL-M2EX.txt)
+**[Download this map revision](https://github.com/KingSav3ge/Deus-Lo-Vult/blob/dlva/map/river-source-passage-audit/downloads/dlv-ascendance-current.zip?raw=true)** · [SHA-256](downloads/dlv-ascendance-current.zip.sha256) · [Editor instructions](OPEN-IN-EDITOR.txt) · [M2EX target](INSTALL-M2EX.txt)
 
 The ZIP extracts into `dlv_ascendance/` and contains real native files. Open its `data/` folder in Campaign Editor and select `Ascendance_Editing`. GitHub's green Code → Download ZIP can contain LFS pointers for the loose TGA/HGT files; use the named current ZIP for a ready-to-open source set.
 
-This is a **source build with a successfully compiled native map cache and observed faction selection**. Campaign start still crashes in `WORLD::determine_faction_status`; battle, end-turn and save/reload checks have not passed. A provisional local sandbox is supplied separately in [runtime-overlay](runtime-overlay/README.md). No runnable 1.0 or certified historical bookmark is claimed.
+This is a **source refinement requiring a fresh runtime test**. Its predecessor compiled a native map cache and reached faction selection, then crashed at campaign start in `WORLD::determine_faction_status`. Those observations do not validate the changed raster. Compilation, campaign start, movement, battle, end-turn and save/reload have not been run on this revision. A provisional local sandbox remains separate in [runtime-overlay](runtime-overlay/README.md). See the [map refinement handoff](docs/MAP_REFINEMENT_HANDOFF.md); no playable release or historical bookmark is certified.
 
 | Current content | Count |
 | --- | ---: |
@@ -24,7 +24,7 @@ This is a **source build with a successfully compiled native map cache and obser
 
 ## What was consolidated
 
-- Latest published [world-map V3](WORLD-REDRAW-V3-README.md), its matching physical layers, signed HGT, current crosswalk and physical-access contracts.
+- Published [world-map V3](WORLD-REDRAW-V3-README.md), its matching physical layers, signed HGT, current crosswalk and physical-access contracts, followed by the reversible runtime amendments and river-source refinement.
 - Native religion registration, seven generated TGA icons, the 42 approved proportional normalizations and dependency-gated guild module already carried by V3.
 - Registry **0.2.0**, editor identity links, current faction lists, 109 personality profiles and the personality matrix. Geographic editing identities do not automatically create or assign historical factions.
 - Current validation, source receipts and the integration queue. Conflicting donor definitions, unported scripts and unresolved assets remain explicit review items rather than installed overrides.
@@ -35,7 +35,7 @@ This is a **source build with a successfully compiled native map cache and obser
 
 The user-provided target is `C:\Users\ian_c\Desktop\Build M2EX DLVA\Medieval II Total War EX\mods\dlv_ascendance`.
 
-The original Rocc scaffold has been replaced locally with the DLVA assembly and preserved in a reversible backup. Its gameplay and art were not adopted. The inspected Oct 5 2026 M2EX build compiles the corrected 4080 x 2040 map and reaches faction selection. Castile campaign start crashes during faction-status initialization. See [runtime evidence and map handoff](docs/RUNTIME_VALIDATION.md). The supplied original executable remains unchanged; neither it nor the separately tested stack-reserve copy is published here.
+The predecessor's original Rocc scaffold was replaced locally with the DLVA assembly and preserved in a reversible backup. Its gameplay and art were not adopted. The inspected Oct 5 2026 M2EX build compiled the predecessor map and reached faction selection; Castile campaign start crashed during faction-status initialization. See [runtime evidence and map handoff](docs/RUNTIME_VALIDATION.md). The supplied original executable remains unchanged; neither it nor the separately tested stack-reserve copy is published here. The refined map has not been installed or tested in that environment.
 
 ## Layout and verification
 
@@ -46,12 +46,13 @@ The original Rocc scaffold has been replaced locally with the DLVA assembly and 
 - `reference-only/`, `integration/`, `validation/`, `reports/`: provenance, scoped earlier evidence and remaining integration work.
 - `runtime-overlay/`: exact local text/model-database adapters and hashed donor-input manifest, separate from the editor fixture.
 - `validation/runtime-map-compatibility/`: four region-marker pixel edits and 546 redundant river pixels, with original raster reconstruction checks.
+- `validation/map-refinement-v1/`: one successor source-marker repair, verified physical masks, and the complete disposition of 32 natural-shore edge flags. Reversing this delta reconstructs the runtime predecessor before replaying its unchanged receipt.
 
 For an editable Git clone:
 
 ```sh
 git lfs install
-git clone --branch dlva/current https://github.com/KingSav3ge/Deus-Lo-Vult.git
+git clone --branch dlva/map/river-source-passage-audit https://github.com/KingSav3ge/Deus-Lo-Vult.git
 cd Deus-Lo-Vult
 git lfs pull
 python -m pip install -r requirements-current.txt
@@ -59,6 +60,8 @@ python tools/verify_current.py --archive
 ```
 
 For an extracted current ZIP, install the same requirements and run `python tools/verify_current.py`. Run `python tools/verify_runtime_map.py` for the exact map amendments. The portable `python verify_download.py --candidate .` also checks region RGB, markers, retained metadata, physical access and the signed height pair. [Current validation](reports/current-build-validation.json) distinguishes fresh consolidation checks from the published source audits. Repack with `python tools/package_current.py`; `tools/verify_v8.py` routes this consolidated layout to the current verifier.
+
+Run `python tools/audit_physical_refinement.py` for current terrain, river-source and passage checks; it uses the same NumPy/Pillow dependencies and the compact masks shipped in the ZIP. `python tools/verify_map_refinement.py` verifies the successor receipt and every preserved native file. Neither command launches an editor or the game.
 
 ## Scope and workstreams
 
