@@ -5,11 +5,13 @@
     "all_391_native_files_match_current_declared_manifest": true,
     "current_native_manifest_agrees": true,
     "repository_metadata_describes_current_native_source": true,
+    "combined_edition_and_primary_source_agree": true,
     "current_payload_inventory_exact": true,
     "single_current_download_policy": true,
     "portable_native_checks": true,
-    "registry_020_351_records_preserved": true,
+    "registry_declared_release_and_preserved_ids_agree": true,
     "all_109_personality_profiles_and_active_database_agree": true,
+    "current_matrix_matches_combined_registry_and_native_inputs": true,
     "twelve_religions_preserve_original_six_indices": true,
     "all_1874_religion_vectors_cover_twelve_slots_and_total_100": true,
     "nineteen_guilds_and_310_accepted_triggers": true,
@@ -51,6 +53,47 @@
       "marker_failures": [],
       "runtime_tested": false,
       "runtime_verified_playable": false
+    },
+    "current_matrix_matches_combined_registry_and_native_inputs": {
+      "status": "PASS",
+      "checks": {
+        "all_input_fingerprints_current": true,
+        "exporter_fingerprint_current": true,
+        "runtime_qualification_not_claimed": true,
+        "receipt_counts_match_all_exports": true,
+        "registry_exports_exact": true,
+        "registry_actor_references_resolve": true,
+        "phase_and_source_references_resolve": true,
+        "native_actor_labels_and_mapping_resolve": true,
+        "actor_matrix_matches_native_and_registry": true,
+        "all_profile_variants_match_source": true,
+        "holdings_match_scenario_and_crosswalk": true,
+        "all_historical_phases_match_registry": true,
+        "all_directed_preferences_match_source": true,
+        "workbook_has_exact_dataset_sheets": true,
+        "every_workbook_data_cell_matches_csv": true,
+        "reconciliation_describes_current_registry": true
+      },
+      "details": {
+        "all_input_fingerprints_current": [],
+        "actor_matrix_matches_native_and_registry": [],
+        "all_profile_variants_match_source": [],
+        "all_directed_preferences_match_source": [],
+        "every_workbook_data_cell_matches_csv": []
+      },
+      "runtime_verified": false,
+      "counts": {
+        "Faction Matrix": 93,
+        "Profile Variants": 109,
+        "Pairwise Preferences": 93,
+        "Directed Relations": 8556,
+        "Current Holdings": 547,
+        "Historical Phases": 42,
+        "Registry Links": 366,
+        "Validation": 11,
+        "Read Me": 15,
+        "Historical Sources": 110
+      }
     },
     "current_physical_refinement_checks": {
       "status": "PASS",
@@ -555,9 +598,11 @@
       "runtime_playability_verified": false
     }
   },
-  "branch": "dlva/map/river-source-passage-audit",
+  "branch": "main",
   "source_commit": "ede21662659ffbc1c99af6525df7245969a09404",
   "native_files": 391,
+  "edition": "2026.10.30.1",
+  "qualification": "source_editor_checkpoint",
   "runtime_tested": false,
   "runtime_verified_playable": false
 }
