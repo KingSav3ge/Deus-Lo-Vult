@@ -6,9 +6,15 @@ from pathlib import Path
 from verify_current import ROOT, REPORT, inventory, payload_files, sha, verify
 
 
+def write_text(path,text):
+    # Preserve existing repository newline conventions across Windows/Linux.
+    ending='\r\n' if path.exists() and b'\r\n' in path.read_bytes() else '\n'
+    path.write_text(text,encoding='utf-8',newline=ending)
+
+
 def refresh_inventory(root):
     build = json.loads((root/'CURRENT-BUILD.json').read_text())
-    (root/'PACKAGE-CONTENTS.json').write_text(json.dumps({
+    write_text(root/'PACKAGE-CONTENTS.json',json.dumps({
         'checkpoint':build['checkpoint'], 'status':build['status'], 'counts':build['counts'],
         'frame':build['frame'], 'files':inventory(root),
         'inventory_excludes':['PACKAGE-CONTENTS.json', REPORT, '.git', 'downloads', 'regional-maps', '__pycache__', '.venv'],
@@ -27,7 +33,7 @@ def main():
     result = verify(root)
     if result['status'] != 'PASS':
         raise SystemExit(json.dumps(result,indent=2))
-    (root/REPORT).write_text(json.dumps(result,indent=2)+'\n')
+    write_text(root/REPORT,json.dumps(result,indent=2)+'\n')
     build = json.loads((root/'CURRENT-BUILD.json').read_text())
     output = root/build['current_download'];output.parent.mkdir(exist_ok=True)
     files = list(payload_files(root));prefix=build['download_root']+'/'
@@ -43,8 +49,8 @@ def main():
     receipt = {'status':'PASS','archive':output.name,'root':build['download_root'],'bytes':output.stat().st_size,
                'sha256':sha(output),'file_count':len(files),'native_files':len(build['native_data']),
                'all_member_hashes_and_CRC_verified':True,'files':expected}
-    output.with_suffix('.zip.receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
-    output.with_suffix('.zip.sha256').write_text(f"{receipt['sha256']}  {output.name}\n")
+    write_text(output.with_suffix('.zip.receipt.json'),json.dumps(receipt,indent=2)+'\n')
+    write_text(output.with_suffix('.zip.sha256'),f"{receipt['sha256']}  {output.name}\n")
     print(json.dumps({k:v for k,v in receipt.items() if k!='files'},indent=2))
 
 

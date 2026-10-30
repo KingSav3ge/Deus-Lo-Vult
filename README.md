@@ -1,12 +1,12 @@
 # Deus Lo Vult: Ascendance — current consolidated branch
 
-**Use `dlva/current` for the latest combined DLVA source.** Its active `data/` tree is the published world-map V3 build, including the native religion/guild integration, current AI profiles and historical registry. All 391 native files match the sealed V3 source exactly.
+**Use `dlva/current` for the latest combined DLVA source.** Its active `data/` tree is the published world-map V3 build, including the native religion/guild integration, current AI profiles and historical registry. The active tree retains 391 native files. Two map rasters now carry the declared runtime compatibility corrections; the original V3 metadata and marker contract remain archived for exact reconstruction.
 
 **[Download the current DLVA ZIP](https://github.com/KingSav3ge/Deus-Lo-Vult/blob/dlva/current/downloads/dlv-ascendance-current.zip?raw=true)** · [SHA-256](downloads/dlv-ascendance-current.zip.sha256) · [Editor instructions](OPEN-IN-EDITOR.txt) · [M2EX target](INSTALL-M2EX.txt)
 
 The ZIP extracts into `dlv_ascendance/` and contains real native files. Open its `data/` folder in Campaign Editor and select `Ascendance_Editing`. GitHub's green Code → Download ZIP can contain LFS pointers for the loose TGA/HGT files; use the named current ZIP for a ready-to-open source set.
 
-This is an **offline-verified editor/source build**. A successful load in the target Windows editor or M2EX runtime, movement/AI, end turns and save/reload still require testing. Twelve religions and the enlarged map need compatible expanded engine support. No complete playable campaign is claimed.
+This is a **source build with a successfully compiled native map cache and observed faction selection**. Campaign start still crashes in `WORLD::determine_faction_status`; battle, end-turn and save/reload checks have not passed. A provisional local sandbox is supplied separately in [runtime-overlay](runtime-overlay/README.md). No runnable 1.0 or certified historical bookmark is claimed.
 
 | Current content | Count |
 | --- | ---: |
@@ -14,7 +14,7 @@ This is an **offline-verified editor/source build**. A successful load in the ta
 | Native data files | 391 |
 | Region definitions / visible IDs | 1874 / 1848 |
 | Town markers / assigned towns | 1844 / 547 |
-| Physical port markers | 627 |
+| Physical port markers | 625 |
 | Faction entries, including rebels | 93 |
 | AI profiles | 109 |
 | Registered religions | 12 |
@@ -35,7 +35,7 @@ This is an **offline-verified editor/source build**. A successful load in the ta
 
 The user-provided target is `C:\Users\ian_c\Desktop\Build M2EX DLVA\Medieval II Total War EX\mods\dlv_ascendance`.
 
-Rocc's local mod files are authorized as a file/folder template and may be cleared, renamed and refilled. That template is **not present in the inspected repository branches**. This consolidation therefore supplies DLVA source data and records the target; it does not claim to have installed or adapted the local M2EX bootstrap. See [runtime target metadata](config/runtime-target.json).
+The original Rocc scaffold has been replaced locally with the DLVA assembly and preserved in a reversible backup. Its gameplay and art were not adopted. The inspected Oct 5 2026 M2EX build compiles the corrected 4080 x 2040 map and reaches faction selection. Castile campaign start crashes during faction-status initialization. See [runtime evidence and map handoff](docs/RUNTIME_VALIDATION.md). The supplied original executable remains unchanged; neither it nor the separately tested stack-reserve copy is published here.
 
 ## Layout and verification
 
@@ -44,6 +44,8 @@ Rocc's local mod files are authorized as a file/folder template and may be clear
 - `downloads/dlv-ascendance-current.zip`: the current standalone source package and its integrity sidecars.
 - `regional-maps/world-redraw-review/`: previews and the current V3 method/audit archive, kept separate from installation files.
 - `reference-only/`, `integration/`, `validation/`, `reports/`: provenance, scoped earlier evidence and remaining integration work.
+- `runtime-overlay/`: exact local text/model-database adapters and hashed donor-input manifest, separate from the editor fixture.
+- `validation/runtime-map-compatibility/`: four region-marker pixel edits and 546 redundant river pixels, with original raster reconstruction checks.
 
 For an editable Git clone:
 
@@ -56,7 +58,7 @@ python -m pip install -r requirements-current.txt
 python tools/verify_current.py --archive
 ```
 
-For an extracted current ZIP, install the same requirements and run `python tools/verify_current.py`. The portable `python verify_download.py --candidate .` also checks region RGB, markers, retained metadata, physical access and the signed height pair. [Current validation](reports/current-build-validation.json) distinguishes fresh consolidation checks from the published source audits. Repack with `python tools/package_current.py`; `tools/verify_v8.py` routes this consolidated layout to the current verifier.
+For an extracted current ZIP, install the same requirements and run `python tools/verify_current.py`. Run `python tools/verify_runtime_map.py` for the exact map amendments. The portable `python verify_download.py --candidate .` also checks region RGB, markers, retained metadata, physical access and the signed height pair. [Current validation](reports/current-build-validation.json) distinguishes fresh consolidation checks from the published source audits. Repack with `python tools/package_current.py`; `tools/verify_v8.py` routes this consolidated layout to the current verifier.
 
 ## Scope and workstreams
 

@@ -2,8 +2,8 @@
   "status": "PASS",
   "checks": {
     "all_delivery_bytes_materialized_no_LFS_pointers": true,
-    "all_391_native_files_exact_published_V3": true,
-    "sealed_V3_native_manifest_agrees": true,
+    "all_391_native_files_match_current_declared_manifest": true,
+    "current_native_manifest_agrees": true,
     "repository_metadata_describes_current_native_source": true,
     "current_payload_inventory_exact": true,
     "single_current_download_policy": true,
@@ -13,7 +13,9 @@
     "twelve_religions_preserve_original_six_indices": true,
     "all_1874_religion_vectors_cover_twelve_slots_and_total_100": true,
     "nineteen_guilds_and_310_accepted_triggers": true,
-    "M2EX_runtime_and_missing_local_template_reported": true,
+    "M2EX_runtime_attempts_and_unpassed_campaign_start_reported": true,
+    "exact_runtime_map_amendments_and_sealed_source_reconstruction": true,
+    "runtime_overlay_bytes_match_manifest": true,
     "eight_source_branches_dispositioned": true
   },
   "details": {
@@ -29,7 +31,7 @@
         "exact_registered_region_RGBs_only": true,
         "all_marker_positions_and_local_ID_votes": true,
         "owned_settlement_count": true,
-        "sealed_V2_marker_positions_and_metadata_exact": true,
+        "audited_marker_pins_with_explicit_runtime_amendments": true,
         "existing547owner_scenario_payload_exact": true,
         "all1835_V2_definition_IDs_ordered_prefix": true,
         "former_population_forest_exclusion_inactive": true,
@@ -45,11 +47,34 @@
       },
       "manifest_file_failures": [],
       "marker_failures": [],
-      "runtime_tested": false
+      "runtime_tested": true,
+      "runtime_verified_playable": false
+    },
+    "exact_runtime_map_amendments_and_sealed_source_reconstruction": {
+      "status": "PASS",
+      "checks": {
+        "map_regions.tga_current_sha256": true,
+        "map_regions.tga_reconstructs_exact_sealed_source": true,
+        "map_features.tga_current_sha256": true,
+        "map_features.tga_reconstructs_exact_sealed_source": true,
+        "only_two_declared_native_files_changed": true,
+        "exact_region_and_feature_delta_counts": true,
+        "features_only_remove_blue_pixels": true,
+        "canvas_town_and_port_counts": true,
+        "PNG_matches_native_TGA": true,
+        "crosswalk_has_only_approved_marker_edits": true,
+        "at_most_one_port_per_region": true,
+        "sealed_marker_contract_has_only_explicit_amendments": true,
+        "original_547_owner_editor_scenario_exact": true,
+        "river_components_preserved_and_crossroads_absent": true,
+        "blue_cyan_transit_is_acyclic": true
+      },
+      "runtime_playability_verified": false
     }
   },
   "branch": "dlva/current",
   "source_commit": "ede21662659ffbc1c99af6525df7245969a09404",
   "native_files": 391,
-  "runtime_tested": false
+  "runtime_tested": true,
+  "runtime_verified_playable": false
 }

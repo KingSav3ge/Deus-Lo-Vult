@@ -1,24 +1,22 @@
-DLVA M2EX TARGET
+DLVA M2EX RUNTIME STATUS
 
-Game root:
-C:\Users\ian_c\Desktop\Build M2EX DLVA\Medieval II Total War EX
+The current source is an editor/source checkpoint, with proven local native-map
+compilation and front-end/faction-selection access. Campaign start crashes in
+WORLD::determine_faction_status. It is not verified runnable 1.0.
 
-Intended mod root:
-C:\Users\ian_c\Desktop\Build M2EX DLVA\Medieval II Total War EX\mods\dlv_ascendance
+The inspected engine is development x64 078b01a2c (Oct 5 2026). Original SHA-256:
+4a4e204658a80067be9af737e4357a67b9109dc284f0c8df78acc12163cd408d
+A separately approved 64 MiB-stack test copy was used. Neither executable is
+published here. tools/prepare_m2ex_stack_copy.py reproduces the exact separate
+copy without modifying the original or launching anything. It does not fix the
+remaining faction-status recursion.
 
-The current ZIP extracts as dlv_ascendance and supplies DLVA's native data and
-source/audit files. It is a source checkpoint, not a verified complete M2EX mod.
+The local Rocc structural scaffold was replaced and backed up. No Rocc gameplay
+or Paradox assets were imported. Full faction art, recruitment, historical starts
+and dependency-held DLV/BB systems remain unfinished.
 
-The user has prepared Rocc's M2EX mod structure at that Windows location. Rocc
-content is a structural template and may be cleared, renamed and refilled for
-DLVA. The template has not been received in this repository, so its bootstrap,
-configuration and scripts have not been inspected or adapted here. This branch
-does not execute or invent a replacement launcher or runtime API integration.
+See runtime-overlay/README.md for staging the exact provisional local adapters
+with hash-verified user-supplied DLV and KU donor inputs. Raw donor assets are not
+redistributed in this package. Staging does not install or launch the game.
 
-Extract this ZIP separately for editor review. Before merging its data with the
-local template, retain a copy of that template's required M2EX structure. The
-actual template handoff is the next input needed for a reviewable runtime layout.
-
-Runtime checks still required: exact M2EX build capacity for 12 religions and the
-large map, editor/game loading, campaign start, movement/ports, guild offers,
-religion UI, end turns and save/reload.
+See docs/RUNTIME_VALIDATION.md for the map handoff and current crash evidence.

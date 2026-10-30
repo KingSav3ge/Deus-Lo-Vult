@@ -57,9 +57,9 @@ def verify(root=ROOT, archive=False):
                 'resolution':'Use downloads/dlv-ascendance-current.zip or run git lfs pull.'}
     native = {p.relative_to(root/'data').as_posix(): {'bytes':p.stat().st_size, 'sha256':sha(p)}
               for p in (root/'data').rglob('*') if p.is_file()}
-    check('all_391_native_files_exact_published_V3', native == build['native_data'] and len(native) == 391)
+    check('all_391_native_files_match_current_declared_manifest', native == build['native_data'] and len(native) == 391)
     source = json.loads((root/'manifest-standalone.json').read_text())
-    check('sealed_V3_native_manifest_agrees', source['active_data'] == native and source['counts'] == build['counts'])
+    check('current_native_manifest_agrees', source['active_data'] == native and source['counts'] == build['counts'])
     repo = json.loads((root/'repository-manifest.json').read_text())
     check('repository_metadata_describes_current_native_source', repo['checkpoint'] == build['checkpoint']
           and repo['native_source_commit'] == build['source_commit'] and repo['native_data_files'] == len(native))
@@ -99,8 +99,21 @@ def verify(root=ROOT, archive=False):
     check('nineteen_guilds_and_310_accepted_triggers', len(guild_ids) == len(set(guild_ids)) == 19
           and len(trigger_ids) == len(set(trigger_ids)) == 310)
     target = json.loads((root/'config/runtime-target.json').read_text())
-    check('M2EX_runtime_and_missing_local_template_reported', build['runtime_tested'] is False
-          and build['requires_expanded_M2EX_support'] is True and target['template_received'] is False)
+    check('M2EX_runtime_attempts_and_unpassed_campaign_start_reported', build['runtime_tested'] is True
+          and build['runtime_verified_playable'] is False and build['requires_expanded_M2EX_support'] is True
+          and target['template_received'] is True and target['runtime_verified_playable'] is False
+          and build['runtime_validation']['map_cache_compiled'] is True
+          and build['runtime_validation']['campaign_start_stable'] is False)
+    from verify_runtime_map import verify as verify_map_amendments
+    amendments=verify_map_amendments(root)
+    check('exact_runtime_map_amendments_and_sealed_source_reconstruction',amendments['status']=='PASS',amendments)
+    from prepare_runtime_overlay import validate_overlay
+    try:
+        overlay=validate_overlay(root)
+        check('runtime_overlay_bytes_match_manifest',overlay['historical_bookmark_certified'] is False
+              and overlay['status']=='PROVISIONAL_SANDBOX_CAMPAIGN_START_CRASH')
+    except (ValueError,OSError) as error:
+        check('runtime_overlay_bytes_match_manifest',False,str(error))
     audit = json.loads((root/'reports/consolidation/branch-audit.json').read_text())
     check('eight_source_branches_dispositioned', len(audit['branches']) == 8
           and all(row['commit'] and row['disposition'] for row in audit['branches']))
@@ -119,7 +132,7 @@ def verify(root=ROOT, archive=False):
             check('archive_CRC_and_member_receipt', z.testzip() is None and received == {n:v['sha256'] for n,v in receipt['files'].items()})
     return {'status':'PASS' if all(checks.values()) else 'FAIL', 'checks':checks, 'details':details,
             'branch':build['branch'], 'source_commit':build['source_commit'], 'native_files':len(native),
-            'runtime_tested':False}
+            'runtime_tested':True,'runtime_verified_playable':False}
 
 
 def main():

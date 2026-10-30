@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "branch": "dlva/current",
-  "checkpoint": "world-redraw-v3-systems-v1",
-  "status": "consolidated_editor_source_runtime_untested",
+  "checkpoint": "world-redraw-v3-runtime-map-fixes-20261030",
+  "status": "map_cache_verified_campaign_start_blocked",
   "source_branch": "map-regions/world-redraw-review",
   "source_commit": "ede21662659ffbc1c99af6525df7245969a09404",
   "source_archive_sha256": "9ffcf2958735b0e8d73190a39910baf60864963a6f782a269a7b2dfdb9eda5e5",
@@ -23,8 +23,8 @@
     "city_markers": 1844,
     "existing_city_markers": 1805,
     "new_city_markers": 39,
-    "port_markers": 627,
-    "existing_port_markers": 612,
+    "port_markers": 625,
+    "existing_port_markers": 610,
     "new_port_markers": 15,
     "owned_towns": 547,
     "townless_wasteland_definitions": 6,
@@ -1398,7 +1398,7 @@
     },
     "world/maps/base/map_features.tga": {
       "bytes": 24969644,
-      "sha256": "b05f6e0a53f5feac381ce5ac11eca90c17c6cab95c5db2ce5cb874d7cb5b303c"
+      "sha256": "03e93298ab00d7f7322f4e25c21a209c88ad765d1cc5cbc68667964a0bcf3005"
     },
     "world/maps/base/map_heights.tga": {
       "bytes": 99915167,
@@ -1422,7 +1422,7 @@
     },
     "world/maps/base/map_regions.tga": {
       "bytes": 24969644,
-      "sha256": "efdc5585f9eabc31e55efaacc4e341f168e855fca806b67e97f7569d97763b88"
+      "sha256": "ec1166297a0bfce02a06cc3ee2e87040a3c9e6274e8d7a2685f025664d23ec9c"
     },
     "world/maps/base/map_fog.tga": {
       "bytes": 133220208,
@@ -1606,8 +1606,8 @@
   "AI_profiles": 109,
   "registry_version": "0.2.0",
   "registry_records": 351,
-  "source_native_data_modified": false,
-  "runtime_tested": false,
+  "source_native_data_modified": true,
+  "runtime_tested": true,
   "requires_expanded_M2EX_support": true,
   "template_in_repository": false,
   "current_download": "downloads/dlv-ascendance-current.zip",
@@ -1621,5 +1621,18 @@
     ".venv",
     "reports/current-build-validation.json"
   ],
-  "validation_report": "reports/current-build-validation.json"
+  "validation_report": "reports/current-build-validation.json",
+  "runtime_verified_playable": false,
+  "runtime_map_compatibility": "validation/runtime-map-compatibility/changes.json",
+  "runtime_overlay": "runtime-overlay/OVERLAY.json",
+  "runtime_validation": {
+    "map_cache_compiled": true,
+    "front_end_observed": true,
+    "faction_selection_observed": true,
+    "campaign_start_stable": false,
+    "battle_test_passed": false,
+    "end_turn_passed": false,
+    "save_reload_passed": false,
+    "failure": "0xC00000FD in WORLD::determine_faction_status at world.cpp:6076/6101; user reports Castile start crash."
+  }
 }

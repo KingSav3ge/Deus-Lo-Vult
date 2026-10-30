@@ -1,3 +1,5 @@
+> Historical V3 method/audit document. Current native map corrections and counts are in CURRENT-BUILD.json and docs/RUNTIME_VALIDATION.md; this original method description is retained as provenance.
+
 # DLVA unified world-map review V3
 
 V3 applies the latest access rule to **the whole visible map**. Habitable land in eastern Eurasia, the northern margins, Africa, South America and offshore islands is assigned to normal regions. Forest, taiga, tundra, low modern population and missing archaeological observations do not independently make land inaccessible. The earlier 164-tile Amazon forest restriction is completely removed.

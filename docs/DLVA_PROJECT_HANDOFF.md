@@ -1,10 +1,10 @@
 # DLVA current consolidated handoff
 
-Use branch `dlva/current` and `CURRENT-BUILD.json` as the working source contract. The active 391-file native data set matches the published world-map V3 archive from commit `ede21662659ffbc1c99af6525df7245969a09404` exactly. This branch is a source consolidation; no coast, province, actor, ownership or physical layer was redesigned during consolidation.
+Use branch `dlva/current` and `CURRENT-BUILD.json` as the working source contract. The active 391-file native data set matches the published world-map V3 archive from commit `ede21662659ffbc1c99af6525df7245969a09404` except for the two declared runtime map rasters documented in [RUNTIME_VALIDATION.md](RUNTIME_VALIDATION.md). Original V3 metadata are archived under reference-only/runtime-map-baseline. Coast, height, ownership and actor identities are unchanged.
 
 The native build already contains systems integration from `a8edf36e4d43105b7ed0c7ecd5c18440bd3407c8`: 12 religions, seven generated TGAs, the 42 user-approved proportional repairs, 19 guilds and 310 accepted triggers. Do not reapply older V8 raster overlays or run the pinned V8 migration against this newer region set.
 
-Current counts are 4080 × 2040 tiles, 1874 definitions, 1844 towns, 627 ports, 93 actors, 547 assigned towns and 109 AI profiles. The registry remains 0.2.0 with 351 research records and 33 formation designs. New regional cores remain unowned editing identities; research dates and modern locator names do not establish campaign ownership or town foundations.
+Current counts are 4080 × 2040 tiles, 1874 definitions, 1844 towns, 625 ports, 93 actors, 547 assigned towns and 109 AI profiles. The registry remains 0.2.0 with 351 research records and 33 formation designs. New regional cores remain unowned editing identities; research dates and modern locator names do not establish campaign ownership or town foundations.
 
 ## Workstreams
 
@@ -19,12 +19,14 @@ Chats do not auto-synchronize. Identify the baseline commit and submit versioned
 
 ## Runtime target and next integration
 
-The intended mod root is `C:\Users\ian_c\Desktop\Build M2EX DLVA\Medieval II Total War EX\mods\dlv_ascendance`. Rocc's local files are a disposable structural template, authorized for clearing/renaming/refilling. They are absent from all inspected branches, so no runtime bootstrap integration is claimed. Preserve necessary M2EX layout after inspection and replace template-specific systems with DLVA definitions and scripts.
+The runtime target is the user-designated M2EX installation under `Build M2EX DLVA`, mod folder `mods/dlv_ascendance`. Rocc files supplied only the structural scaffold; its gameplay and art are not the DLVA baseline.
 
-Next gates are receiving that template, checking the exact M2EX build, wiring verified engine APIs, completing dependency-held military/character/event content, and running campaign start, movement, port, religion/guild UI, end-turn and save/reload tests. Foreign CK3 doctrine files are references only. The donor's unresolved unit/mount/trait/script alternatives are not accepted by bulk overwrite.
+The template has now been inspected and replaced locally, with its original contents backed up. The native map cache compiled (613,719,939 bytes); the main menu and faction selection were observed. Castile start still crashes with stack overflow in WORLD::determine_faction_status at world.cpp:6076/6101, even with the approved separate 64 MiB stack copy. Campaign, battle, end-turn and save/reload success remain unverified. No executables or raw donor visual assets are included in this publication.
+
+For map finalization, use the current canonical data/world/maps/base rasters and CURRENT-REGION-CROSSWALK.json. Preserve the explicit river-routing and marker amendments in validation/runtime-map-compatibility/changes.json. The original editor scenario retains all 547 assignments. Runtime gameplay adapters and the provisional 1180 sandbox remain separate under runtime-overlay. Coordinate any later installed-map changes with runtime testing. See [current runtime evidence](RUNTIME_VALIDATION.md).
 
 Major content support ends at 1780, minimal events at January 1, 1800, with intended continued play afterward. The 1180 fixture and distant 9999 technical endpoint are not final historical bookmarks or evidence of unlimited engine calendars.
 
 ## Verification and delivery
 
-Use `python tools/verify_current.py --archive` in a hydrated checkout, or omit `--archive` in the extracted current ZIP. Source V3 checks and provenance remain under `validation/world-redraw-v3/`, with the current consolidation result at `reports/current-build-validation.json`. The method archive remains under `regional-maps/world-redraw-review/`. No successful Windows editor or game runtime test is claimed.
+Use `python tools/verify_current.py --archive` in a hydrated checkout, or omit `--archive` in the extracted current ZIP. Source V3 checks and provenance remain under `validation/world-redraw-v3/`, with the current consolidation result at `reports/current-build-validation.json`. The method archive remains under `regional-maps/world-redraw-review/`. No successful Windows editor, stable campaign start, battle, end-turn or save/reload test is claimed. Native map compilation and faction selection have been observed.

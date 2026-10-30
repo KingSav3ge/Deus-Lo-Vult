@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "checkpoint": "world-redraw-v3-systems-v1",
+  "checkpoint": "world-redraw-v3-runtime-map-fixes-20261030",
   "branch": "dlva/current",
   "layout": "One active native data tree and one current standalone download",
   "native_source_commit": "ede21662659ffbc1c99af6525df7245969a09404",
   "native_source_archive_sha256": "9ffcf2958735b0e8d73190a39910baf60864963a6f782a269a7b2dfdb9eda5e5",
-  "active_data_unchanged_relative_to_published_V3": true,
+  "active_data_unchanged_relative_to_published_V3": false,
   "native_data_files": 391,
   "counts": {
     "region_definitions": 1874,
@@ -17,8 +17,8 @@
     "city_markers": 1844,
     "existing_city_markers": 1805,
     "new_city_markers": 39,
-    "port_markers": 627,
-    "existing_port_markers": 612,
+    "port_markers": 625,
+    "existing_port_markers": 610,
     "new_port_markers": 15,
     "owned_towns": 547,
     "townless_wasteland_definitions": 6,
@@ -51,6 +51,8 @@
     "source_archives_may_contain_lfs_placeholders": true
   },
   "branch_audit": "reports/consolidation/branch-audit.json",
-  "runtime_tested": false,
-  "local_M2EX_template_received": false
+  "runtime_tested": true,
+  "local_M2EX_template_received": true,
+  "runtime_verified_playable": false,
+  "runtime_map_compatibility": "validation/runtime-map-compatibility/changes.json"
 }

@@ -1,14 +1,17 @@
-DLVA CURRENT CONSOLIDATED SOURCE — WORLD MAP V3 + SYSTEMS
+DLVA CURRENT SOURCE - V3 WITH DECLARED RUNTIME MAP CORRECTIONS
 
-Download downloads/dlv-ascendance-current.zip and extract it to a fresh folder.
-The archive root is dlv_ascendance. Open its data folder in Campaign Editor and
-select Ascendance_Editing. Keep every physical layer and the signed HGT together.
+Use downloads/dlv-ascendance-current.zip, extract into a fresh directory, open
+its data folder in Campaign Editor and select Ascendance_Editing. Keep all
+physical layers and the signed HGT together. No editor success is claimed.
 
-The current source is 4080 x 2040, with 1874 region definitions, 1844 town markers,
-627 physical ports, 93 faction entries and 547 existing assignments.
+Current canvas: 4080 x 2040; 1874 definitions; 1844 towns; 625 ports; 93 faction
+entries; 547 source assignments. Runtime map construction now completes.
 
-The loose map files in a Git source download may be LFS text pointers. The named
-standalone ZIP contains real TGA/HGT bytes and requires no Git LFS extraction.
+Do not reapply V8 migrations. Read docs/RUNTIME_VALIDATION.md before finalizing
+this map: it records river-routing constraints, the user's primary ports and
+one corrected placeholder town anchor. Archived original marker contracts are
+retained; all amendments are explicit and validated against exact original bytes.
 
-Read WORLD-REDRAW-V3-README.md, CURRENT-BUILD.json and INSTALL-M2EX.txt. No successful
-Windows editor/game load, movement, end-turn or save/reload test is claimed.
+The loose Git source download may contain LFS pointers. The named current ZIP
+contains actual TGA/HGT bytes. Campaign start still crashes; no runnable 1.0,
+battle, end-turn or save/reload pass is claimed.

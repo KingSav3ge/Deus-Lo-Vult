@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "baseline_V2_archive_sha256": "6ab365f6301080e0c764bcdd72ff3ab62c38c9caa4d96009e1b21316fdda5360",
   "baseline_V2_published": false,
   "expected_counts": {
@@ -12,8 +12,8 @@
     "city_markers": 1844,
     "existing_city_markers": 1805,
     "new_city_markers": 39,
-    "port_markers": 627,
-    "existing_port_markers": 612,
+    "port_markers": 625,
+    "existing_port_markers": 610,
     "new_port_markers": 15,
     "owned_towns": 547,
     "townless_wasteland_definitions": 6,
@@ -17302,17 +17302,6 @@
       "kind": "port",
       "port_ordinal": 0,
       "game_xy": [
-        1505,
-        1003
-      ]
-    },
-    {
-      "region": "Pinar_Lu_province",
-      "settlement": "Ais_Town_settlement",
-      "owner": "",
-      "kind": "port",
-      "port_ordinal": 1,
-      "game_xy": [
         1475,
         994
       ]
@@ -17537,17 +17526,6 @@
       "owner": "",
       "kind": "port",
       "port_ordinal": 0,
-      "game_xy": [
-        1024,
-        899
-      ]
-    },
-    {
-      "region": "Region_295_province",
-      "settlement": "Stadt_295_settlement",
-      "owner": "",
-      "kind": "port",
-      "port_ordinal": 1,
       "game_xy": [
         1033,
         891
@@ -22812,7 +22790,7 @@
       "owner": "",
       "kind": "city",
       "game_xy": [
-        2936,
+        2937,
         1806
       ]
     },
@@ -26663,5 +26641,7 @@
     "DLVA9_Amazon_Remote_Forest_Wasteland_Region"
   ],
   "scenario_sha256": "1f2ffbe942bae3ddfd6f33d92ff0d1a4eff730bac18a61cc318123bbe8fd4bd3",
-  "inaccessibility_policy": "Physical inhospitability only. Forest, sparse population and absence of known archaeology alone are not physical exclusion criteria. Forest1835 must have zero raster cells; other existing townless IDs may remain only on a separately evidenced physical-barrier mask."
+  "inaccessibility_policy": "Physical inhospitability only. Forest, sparse population and absence of known archaeology alone are not physical exclusion criteria. Forest1835 must have zero raster cells; other existing townless IDs may remain only on a separately evidenced physical-barrier mask.",
+  "runtime_marker_amendments": "validation/runtime-map-compatibility/changes.json",
+  "original_sealed_contract": "reference-only/runtime-map-baseline/REGION-COUNT-CONTRACT.json"
 }
