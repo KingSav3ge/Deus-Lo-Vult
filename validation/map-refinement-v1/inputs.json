@@ -1,0 +1,36 @@
+{
+  "source_archive": {
+    "path": "regional-maps/world-redraw-review/DLVA-world-redraw-method-and-audit-v3.zip",
+    "sha256": "514b92eb7e6a1968a1c9d3cc85d00af5bcd2606c6b544d73067a7b4149ad21e8"
+  },
+  "frame": [
+    4080,
+    2040
+  ],
+  "masks": {
+    "gameplay-channel-water.png": {
+      "sha256": "36dd5d7b65257958667d0df164d385a9aa962757368b3fff69d68bf06ef5fd45",
+      "source_member": "grid/gameplay-channel-water.npy",
+      "source_member_sha256": "f01504d1118dcb5e44e9f3b8b9eb1a78a4600166ae549805490b8c9c732fb72c",
+      "mask_array_sha256": "4654c8685d49e04a847bc7c0ebefe4606960e320935c59c92c2a173077cc690c",
+      "white_cells": 600,
+      "encoding": "L, white255=true, black0=false"
+    },
+    "strategic-crossings.png": {
+      "sha256": "0eb952abe94d858e7158820c6c26e01bafeff6ada561fdde2f79249c0fbaa993",
+      "source_member": "grid/strategic-crossing-features.npy",
+      "source_member_sha256": "16ce3ec2e0ea2e1c8392095a8dd8467091393e5acb3d32bd3d9284fc281e5292",
+      "mask_array_sha256": "bf01a32cae482ac60792eb9a427f8b3c92131eb543f71587f5df93287fb445f3",
+      "white_cells": 677,
+      "encoding": "L, white255=true, black0=false"
+    },
+    "reference-land-with-lakes.png": {
+      "sha256": "c61bf2f1af1d7f72b99c39546559e1a697eedaa06da2e3f3dfaf233b491b0ffc",
+      "source_member": "grid/reference-land-with-lakes.npy",
+      "source_member_sha256": "ccf8f04054f4e5653e1aefa442dbba4624e62dd1db0a56216e8c54f2f93196c7",
+      "mask_array_sha256": "168f8a4f916e990cbead4c10bddc948d6ca6931e1eaaf77df0b447a0d42a9b92",
+      "white_cells": 3238345,
+      "encoding": "L, white255=true, black0=false"
+    }
+  }
+}

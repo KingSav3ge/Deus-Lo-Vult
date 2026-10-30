@@ -18,10 +18,25 @@ def verify(root=ROOT):
     oldroot=root/'reference-only/runtime-map-baseline'
     old=read(oldroot/'CURRENT-BUILD.json');current=read(root/'CURRENT-BUILD.json')
     base=root/'data/world/maps/base'
+    successor=None
+    if current.get('map_refinement'):
+        from verify_map_refinement import RECEIPT, restore_predecessor, tga_bytes, verify as verify_successor
+        successor=verify_successor(root)
+        check('successor_delta_reconstructs_exact_runtime_predecessor',successor['status']=='PASS')
+        successor_receipt=read(root/RECEIPT)
     arrays={}
     for name,item in proof['maps'].items():
         image=np.asarray(Image.open(base/name).convert('RGB'));arrays[name]=image
-        check(name+'_current_sha256',digest(base/name)==item['current_sha256'])
+        check(name+'_current_matches_native_manifest',digest(base/name)==current['native_data']['world/maps/base/'+name]['sha256'])
+        if successor and name=='map_features.tga':
+            try:
+                image=restore_predecessor(image,successor_receipt)
+            except ValueError:
+                return {'status':'FAIL','checks':checks,'successor':successor,'runtime_playability_verified':False}
+            predecessor_sha=hashlib.sha256(tga_bytes(image)).hexdigest()
+        else:
+            predecessor_sha=digest(base/name)
+        check(name+'_runtime_amendment_sha256',predecessor_sha==item['current_sha256'])
         restored=image.copy();seen=set()
         for row in item['pixel_changes']:
             x,y=row['image_xy'];assert (x,y) not in seen;seen.add((x,y))
@@ -71,7 +86,7 @@ def verify(root=ROOT):
     full=graph({0xff,0xffff,0xff00,0xffffff});transit=graph({0xff,0xffff})
     check('river_components_preserved_and_crossroads_absent',full[0]==660 and full[2]<=3)
     check('blue_cyan_transit_is_acyclic',transit[1]==0)
-    return {'status':'PASS' if all(checks.values()) else 'FAIL','checks':checks,'runtime_playability_verified':False}
+    return {'status':'PASS' if all(checks.values()) else 'FAIL','checks':checks,'successor':successor,'runtime_playability_verified':False}
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,default=ROOT);a=p.parse_args()

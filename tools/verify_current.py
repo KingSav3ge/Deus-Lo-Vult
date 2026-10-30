@@ -99,11 +99,25 @@ def verify(root=ROOT, archive=False):
     check('nineteen_guilds_and_310_accepted_triggers', len(guild_ids) == len(set(guild_ids)) == 19
           and len(trigger_ids) == len(set(trigger_ids)) == 310)
     target = json.loads((root/'config/runtime-target.json').read_text())
-    check('M2EX_runtime_attempts_and_unpassed_campaign_start_reported', build['runtime_tested'] is True
-          and build['runtime_verified_playable'] is False and build['requires_expanded_M2EX_support'] is True
-          and target['template_received'] is True and target['runtime_verified_playable'] is False
-          and build['runtime_validation']['map_cache_compiled'] is True
-          and build['runtime_validation']['campaign_start_stable'] is False)
+    if build.get('map_refinement'):
+        previous = build['previous_runtime_validation']
+        check('runtime_observations_scoped_to_exact_predecessor', build['runtime_tested'] is False
+              and not any(build['runtime_validation'].values())
+              and previous['baseline_commit'] == 'e47832befd58fa5f21b938829d6bb6ac248d935d'
+              and previous['results']['map_cache_compiled'] is True
+              and previous['results']['campaign_start_stable'] is False
+              and previous['map_features_sha256'] == target['tested_map_features_sha256']
+              and previous['map_features_sha256'] != native['world/maps/base/map_features.tga']['sha256'])
+        from audit_physical_refinement import audit as audit_physical
+        physical = audit_physical(root)
+        check('current_physical_refinement_checks', physical['status'] == 'PASS', physical)
+    else:
+        check('M2EX_runtime_attempts_and_unpassed_campaign_start_reported', build['runtime_tested'] is True
+              and build['runtime_validation']['map_cache_compiled'] is True
+              and build['runtime_validation']['campaign_start_stable'] is False)
+    check('runtime_target_and_unverified_playability_preserved',
+          build['runtime_verified_playable'] is False and build['requires_expanded_M2EX_support'] is True
+          and target['template_received'] is True and target['runtime_verified_playable'] is False)
     from verify_runtime_map import verify as verify_map_amendments
     amendments=verify_map_amendments(root)
     check('exact_runtime_map_amendments_and_sealed_source_reconstruction',amendments['status']=='PASS',amendments)
@@ -132,7 +146,7 @@ def verify(root=ROOT, archive=False):
             check('archive_CRC_and_member_receipt', z.testzip() is None and received == {n:v['sha256'] for n,v in receipt['files'].items()})
     return {'status':'PASS' if all(checks.values()) else 'FAIL', 'checks':checks, 'details':details,
             'branch':build['branch'], 'source_commit':build['source_commit'], 'native_files':len(native),
-            'runtime_tested':True,'runtime_verified_playable':False}
+            'runtime_tested':build['runtime_tested'],'runtime_verified_playable':False}
 
 
 def main():
