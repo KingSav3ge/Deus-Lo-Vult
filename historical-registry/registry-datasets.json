@@ -1,6 +1,6 @@
 {
-  "registry_version": "0.2.0",
-  "source_workbook_sha256": "ab0fa536914457df154d051403b0bdf29e1137b472480655bb902c19bfc616ee",
+  "registry_version": "0.3.0",
+  "source_workbook_sha256": "f352642b4897ff0f488769b09d3a8bd787f8b77ff12397ccc9af4084b93e694f",
   "tables": {
     "Master registry": [
       {
@@ -2660,7 +2660,7 @@
         "end_year": 1796,
         "emergence_date": null,
         "historical_end_date": null,
-        "start_precision": "year_inherited",
+        "start_precision": "year_ducal_title_milestone",
         "end_precision": "year_inherited",
         "cultural_context": null,
         "religious_context": null,
@@ -2671,12 +2671,18 @@
         "legacy_predecessor_text": "Visconti territories",
         "legacy_successor_text": "Cisalpine Republic",
         "legacy_temperament_unverified": "Po valley dominance, mercenary armies, court diplomacy",
-        "caution": "Habsburg rule in some periods",
-        "source_ids": [],
+        "caution": "Ducal title belongs to 1395 and later phases. DLVA-0365 is the Lombard League and DLVA-0366 the Commune of Milan; their shared editor reference does not merge institutions or backdate the duchy. Existing endpoint and later changes of rule remain under review.",
+        "source_ids": [
+          "S108",
+          "S109"
+        ],
         "legacy_source_url": "https://www.britannica.com/place/Italy/History",
         "legacy_confidence_label": "Working historical chronology",
-        "review_status": "unreviewed_inherited",
-        "verified_fields": [],
+        "review_status": "partial_review",
+        "verified_fields": [
+          "caution",
+          "start_precision"
+        ],
         "overall_confidence": "unassessed_as_complete_entry"
       },
       {
@@ -5637,12 +5643,16 @@
         "legacy_predecessor_text": "Atabeg regimes",
         "legacy_successor_text": "Ayyubids; Mongol successor states",
         "legacy_temperament_unverified": "Sunni military prestige, Syrian-Mesopotamian rivalry",
-        "caution": "Not one state throughout, branches ended at different dates",
-        "source_ids": [],
+        "caution": "Umbrella reference for distinct Zengid branches, including Syrian, Mosul and Sinjar governments. Branch periods and 1180 Mosul succession need individual evidence; the inherited 1250 endpoint is not recertified by this review.",
+        "source_ids": [
+          "S110"
+        ],
         "legacy_source_url": "https://www.britannica.com/place/Middle-East",
         "legacy_confidence_label": "Working historical chronology",
-        "review_status": "unreviewed_inherited",
-        "verified_fields": [],
+        "review_status": "partial_review",
+        "verified_fields": [
+          "caution"
+        ],
         "overall_confidence": "unassessed_as_complete_entry"
       },
       {
@@ -10997,6 +11007,588 @@
           "alternate_names"
         ],
         "overall_confidence": "unassessed_as_complete_entry"
+      },
+      {
+        "id": "DLVA-0352",
+        "canonical_name": "Caddo communities (reference category)",
+        "alternate_names": [],
+        "region": "Americas",
+        "classification": "Multiple Caddo political communities",
+        "record_scope": "community_reference",
+        "start_year": null,
+        "end_year": null,
+        "emergence_date": null,
+        "historical_end_date": null,
+        "start_precision": "not_established",
+        "end_precision": "not_established",
+        "cultural_context": "Caddo-speaking communities; regional diversity is retained.",
+        "religious_context": null,
+        "chronology_requires_review": true,
+        "cutoff_status": "not_independently_verified",
+        "formation_event_ids": [],
+        "associated_union_ids": [],
+        "legacy_predecessor_text": null,
+        "legacy_successor_text": null,
+        "legacy_temperament_unverified": null,
+        "caution": "Multiple named communities and ceremonial centres, not one Caddo state. Archaeological periodization does not identify the government represented by Chish_Bikeyand_province.",
+        "source_ids": [
+          "S090",
+          "S091"
+        ],
+        "legacy_source_url": null,
+        "legacy_confidence_label": null,
+        "review_status": "partial_review",
+        "verified_fields": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "overall_confidence": "reference_identification_supported_specific_polity_unresolved"
+      },
+      {
+        "id": "DLVA-0353",
+        "canonical_name": "Ancestral Wichita communities (reference category)",
+        "alternate_names": [],
+        "region": "Americas",
+        "classification": "Community and archaeological ancestry reference",
+        "record_scope": "archaeological_or_community_reference",
+        "start_year": null,
+        "end_year": null,
+        "emergence_date": null,
+        "historical_end_date": null,
+        "start_precision": "not_established",
+        "end_precision": "not_established",
+        "cultural_context": "Wichita / Kirikirʔi:s ancestry; specific affiliations remain qualified.",
+        "religious_context": null,
+        "chronology_requires_review": true,
+        "cutoff_status": "not_independently_verified",
+        "formation_event_ids": [],
+        "associated_union_ids": [],
+        "legacy_predecessor_text": null,
+        "legacy_successor_text": null,
+        "legacy_temperament_unverified": null,
+        "caution": "Possible Plains Village ancestry is not proof that every site was Wichita. Quivira contact in 1541 is not a 1541 foundation or evidence of one 1180 state.",
+        "source_ids": [
+          "S092"
+        ],
+        "legacy_source_url": null,
+        "legacy_confidence_label": null,
+        "review_status": "partial_review",
+        "verified_fields": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "overall_confidence": "reference_identification_supported_specific_polity_unresolved"
+      },
+      {
+        "id": "DLVA-0354",
+        "canonical_name": "Pawnee communities and ancestors (reference category)",
+        "alternate_names": [],
+        "region": "Americas",
+        "classification": "Multiple communities and ancestry reference",
+        "record_scope": "community_reference",
+        "start_year": null,
+        "end_year": null,
+        "emergence_date": null,
+        "historical_end_date": null,
+        "start_precision": "not_established",
+        "end_precision": "not_established",
+        "cultural_context": "Pawnee; Čawî’, Kitkahaki, Pitahawirata and Skidi are named in the tribal account.",
+        "religious_context": null,
+        "chronology_requires_review": true,
+        "cutoff_status": "not_independently_verified",
+        "formation_event_ids": [],
+        "associated_union_ids": [],
+        "legacy_predecessor_text": null,
+        "legacy_successor_text": null,
+        "legacy_temperament_unverified": null,
+        "caution": "Four-band identification in a modern historical account is not a dated certificate for each band in 1180. Broad antiquity and population claims are not exact foundation data.",
+        "source_ids": [
+          "S093"
+        ],
+        "legacy_source_url": null,
+        "legacy_confidence_label": null,
+        "review_status": "partial_review",
+        "verified_fields": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "overall_confidence": "reference_identification_supported_specific_polity_unresolved"
+      },
+      {
+        "id": "DLVA-0355",
+        "canonical_name": "Mi’kmaq communities (reference category)",
+        "alternate_names": [],
+        "region": "Americas",
+        "classification": "Multiple local and district political communities",
+        "record_scope": "community_reference",
+        "start_year": null,
+        "end_year": null,
+        "emergence_date": null,
+        "historical_end_date": null,
+        "start_precision": "not_established",
+        "end_precision": "not_established",
+        "cultural_context": "Mi’kmaq / Mi’kmaw; district and council chronology remains open.",
+        "religious_context": null,
+        "chronology_requires_review": true,
+        "cutoff_status": "not_independently_verified",
+        "formation_event_ids": [],
+        "associated_union_ids": [],
+        "legacy_predecessor_text": null,
+        "legacy_successor_text": null,
+        "legacy_temperament_unverified": null,
+        "caution": "Local chiefs, districts and councils must be distinguished. This source does not establish when a seven-district structure or grand council existed; do not impose it on summer 1180.",
+        "source_ids": [
+          "S094"
+        ],
+        "legacy_source_url": null,
+        "legacy_confidence_label": null,
+        "review_status": "partial_review",
+        "verified_fields": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "overall_confidence": "reference_identification_supported_specific_polity_unresolved"
+      },
+      {
+        "id": "DLVA-0356",
+        "canonical_name": "Abenaki communities (reference category)",
+        "alternate_names": [],
+        "region": "Americas",
+        "classification": "Multiple Abenaki political communities",
+        "record_scope": "community_reference",
+        "start_year": null,
+        "end_year": null,
+        "emergence_date": null,
+        "historical_end_date": null,
+        "start_precision": "not_established",
+        "end_precision": "not_established",
+        "cultural_context": "Abenaki; Odanak/Wôlinak histories are particular community histories.",
+        "religious_context": null,
+        "chronology_requires_review": true,
+        "cutoff_status": "not_independently_verified",
+        "formation_event_ids": [],
+        "associated_union_ids": [],
+        "legacy_predecessor_text": null,
+        "legacy_successor_text": null,
+        "legacy_temperament_unverified": null,
+        "caution": "Odanak’s early-modern settlement history neither dates all Abenaki origins nor identifies a single northern New England government in 1180. Abenaki is not synonymous with the wider Wabanaki coalition.",
+        "source_ids": [
+          "S095"
+        ],
+        "legacy_source_url": null,
+        "legacy_confidence_label": null,
+        "review_status": "partial_review",
+        "verified_fields": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "overall_confidence": "reference_identification_supported_specific_polity_unresolved"
+      },
+      {
+        "id": "DLVA-0357",
+        "canonical_name": "Timucua-speaking chiefdoms (reference category)",
+        "alternate_names": [],
+        "region": "Americas",
+        "classification": "Multiple independent chiefdoms sharing related speech",
+        "record_scope": "community_reference",
+        "start_year": null,
+        "end_year": null,
+        "emergence_date": null,
+        "historical_end_date": null,
+        "start_precision": "not_established",
+        "end_precision": "not_established",
+        "cultural_context": "Timucua dialect communities; language does not imply common sovereignty.",
+        "religious_context": null,
+        "chronology_requires_review": true,
+        "cutoff_status": "not_independently_verified",
+        "formation_event_ids": [],
+        "associated_union_ids": [],
+        "legacy_predecessor_text": null,
+        "legacy_successor_text": null,
+        "legacy_temperament_unverified": null,
+        "caution": "No unified Timucua kingdom. Seloy is a 1565 local ruler, not a medieval pan-Timucua sovereign. The Mayaimi_Lu_province assignment requires geographic/identity review by the map workstream.",
+        "source_ids": [
+          "S096",
+          "S097"
+        ],
+        "legacy_source_url": null,
+        "legacy_confidence_label": null,
+        "review_status": "partial_review",
+        "verified_fields": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "overall_confidence": "reference_identification_supported_specific_polity_unresolved"
+      },
+      {
+        "id": "DLVA-0358",
+        "canonical_name": "Eeyou / James Bay Cree communities (reference category)",
+        "alternate_names": [],
+        "region": "Americas",
+        "classification": "Multiple regional Cree communities",
+        "record_scope": "community_reference",
+        "start_year": null,
+        "end_year": null,
+        "emergence_date": null,
+        "historical_end_date": null,
+        "start_precision": "not_established",
+        "end_precision": "not_established",
+        "cultural_context": "Eeyou / Eenou; this reference is regional, not every Cree-speaking community.",
+        "religious_context": null,
+        "chronology_requires_review": true,
+        "cutoff_status": "not_independently_verified",
+        "formation_event_ids": [],
+        "associated_union_ids": [],
+        "legacy_predecessor_text": null,
+        "legacy_successor_text": null,
+        "legacy_temperament_unverified": null,
+        "caution": "Cree communities predate their present political institutions. The Grand Council was established in 1974 and is not the represented 1180 government; no medieval common ruler or founding year is assigned.",
+        "source_ids": [
+          "S098",
+          "S099"
+        ],
+        "legacy_source_url": null,
+        "legacy_confidence_label": null,
+        "review_status": "partial_review",
+        "verified_fields": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "overall_confidence": "reference_identification_supported_specific_polity_unresolved"
+      },
+      {
+        "id": "DLVA-0359",
+        "canonical_name": "Ojibwe and related Anishinaabe communities (reference category)",
+        "alternate_names": [],
+        "region": "Americas",
+        "classification": "Multiple related communities; institutional distinctions unresolved",
+        "record_scope": "community_reference",
+        "start_year": null,
+        "end_year": null,
+        "emergence_date": null,
+        "historical_end_date": null,
+        "start_precision": "not_established",
+        "end_precision": "not_established",
+        "cultural_context": "Ojibwe is distinct from the wider Anishinaabe reference; Odawa and Potawatomi retain separate identities.",
+        "religious_context": null,
+        "chronology_requires_review": true,
+        "cutoff_status": "not_independently_verified",
+        "formation_event_ids": [],
+        "associated_union_ids": [],
+        "legacy_predecessor_text": null,
+        "legacy_successor_text": null,
+        "legacy_temperament_unverified": null,
+        "caution": "The editor uses an Anishinaabe umbrella label. This link is a research association, not equivalence of Ojibwe, all Anishinaabe or the Three Fires. Migration traditions do not fix a government in 1180.",
+        "source_ids": [
+          "S100",
+          "S105"
+        ],
+        "legacy_source_url": null,
+        "legacy_confidence_label": null,
+        "review_status": "partial_review",
+        "verified_fields": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "overall_confidence": "reference_identification_supported_specific_polity_unresolved"
+      },
+      {
+        "id": "DLVA-0360",
+        "canonical_name": "Ottawa Valley Algonquin communities (reference category)",
+        "alternate_names": [],
+        "region": "Americas",
+        "classification": "Multiple Algonquin political communities",
+        "record_scope": "community_reference",
+        "start_year": null,
+        "end_year": null,
+        "emergence_date": null,
+        "historical_end_date": null,
+        "start_precision": "not_established",
+        "end_precision": "not_established",
+        "cultural_context": "Omàmiwinini / Algonquin; not a synonym for all Algonquian-speaking peoples.",
+        "religious_context": null,
+        "chronology_requires_review": true,
+        "cutoff_status": "not_independently_verified",
+        "formation_event_ids": [],
+        "associated_union_ids": [],
+        "legacy_predecessor_text": null,
+        "legacy_successor_text": null,
+        "legacy_temperament_unverified": null,
+        "caution": "Pikwàkanagàn’s account supports regional ancestry, not one ancient Ottawa Valley kingdom. The 1603 encounter is an attestation rather than an origin; later reserve organization is not projected backward.",
+        "source_ids": [
+          "S101"
+        ],
+        "legacy_source_url": null,
+        "legacy_confidence_label": null,
+        "review_status": "partial_review",
+        "verified_fields": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "overall_confidence": "reference_identification_supported_specific_polity_unresolved"
+      },
+      {
+        "id": "DLVA-0361",
+        "canonical_name": "Innu communities and ancestors (reference category)",
+        "alternate_names": [],
+        "region": "Americas",
+        "classification": "Multiple Innu communities and ancestry reference",
+        "record_scope": "community_reference",
+        "start_year": null,
+        "end_year": null,
+        "emergence_date": null,
+        "historical_end_date": null,
+        "start_precision": "not_established",
+        "end_precision": "not_established",
+        "cultural_context": "Innu; Montagnais is an older external designation. Innu and Inuit are distinct.",
+        "religious_context": null,
+        "chronology_requires_review": true,
+        "cutoff_status": "not_independently_verified",
+        "formation_event_ids": [],
+        "associated_union_ids": [],
+        "legacy_predecessor_text": null,
+        "legacy_successor_text": null,
+        "legacy_temperament_unverified": null,
+        "caution": "Long regional continuity does not establish a unified medieval government, exact ethnogenesis or particular band boundaries. Archaeological evidence and named community histories remain to be joined.",
+        "source_ids": [
+          "S102"
+        ],
+        "legacy_source_url": null,
+        "legacy_confidence_label": null,
+        "review_status": "partial_review",
+        "verified_fields": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "overall_confidence": "reference_identification_supported_specific_polity_unresolved"
+      },
+      {
+        "id": "DLVA-0362",
+        "canonical_name": "Niitsitapi / Blackfoot communities (reference category)",
+        "alternate_names": [],
+        "region": "Americas",
+        "classification": "Multiple communities; Northern Plains actor identification unresolved",
+        "record_scope": "community_reference",
+        "start_year": null,
+        "end_year": null,
+        "emergence_date": null,
+        "historical_end_date": null,
+        "start_precision": "not_established",
+        "end_precision": "not_established",
+        "cultural_context": "Niitsitapi / Blackfoot; source is specifically Siksika cultural interpretation.",
+        "religious_context": null,
+        "chronology_requires_review": true,
+        "cutoff_status": "not_independently_verified",
+        "formation_event_ids": [],
+        "associated_union_ids": [],
+        "legacy_predecessor_text": null,
+        "legacy_successor_text": null,
+        "legacy_temperament_unverified": null,
+        "caution": "The editor label is Northern Plains Communities, broader than Blackfoot. This is a candidate research association, not a certified ethnic owner mapping. Early-eighteenth-century horse use is not a medieval military characteristic.",
+        "source_ids": [
+          "S103"
+        ],
+        "legacy_source_url": null,
+        "legacy_confidence_label": null,
+        "review_status": "partial_review",
+        "verified_fields": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "overall_confidence": "reference_identification_supported_specific_polity_unresolved"
+      },
+      {
+        "id": "DLVA-0363",
+        "canonical_name": "Dakota communities (reference category)",
+        "alternate_names": [],
+        "region": "Americas",
+        "classification": "Multiple kin-linked Dakota political communities",
+        "record_scope": "community_reference",
+        "start_year": null,
+        "end_year": null,
+        "emergence_date": null,
+        "historical_end_date": null,
+        "start_precision": "not_established",
+        "end_precision": "not_established",
+        "cultural_context": "Dakota; broader Oceti Ŝakowiŋ and later Lakota distributions must be distinguished.",
+        "religious_context": null,
+        "chronology_requires_review": true,
+        "cutoff_status": "not_independently_verified",
+        "formation_event_ids": [],
+        "associated_union_ids": [],
+        "legacy_predecessor_text": null,
+        "legacy_successor_text": null,
+        "legacy_temperament_unverified": null,
+        "caution": "Upper Mississippi Communities is a broad editor label. Dakota origin traditions do not certify each medieval site or one unified Sioux state; later alliance and conflict periods are separate evidence.",
+        "source_ids": [
+          "S104",
+          "S105"
+        ],
+        "legacy_source_url": null,
+        "legacy_confidence_label": null,
+        "review_status": "partial_review",
+        "verified_fields": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "overall_confidence": "reference_identification_supported_specific_polity_unresolved"
+      },
+      {
+        "id": "DLVA-0364",
+        "canonical_name": "Marajoara archaeological communities (reference category)",
+        "alternate_names": [],
+        "region": "Americas",
+        "classification": "Archaeological phase and multiple chiefly communities",
+        "record_scope": "archaeological_or_community_reference",
+        "start_year": null,
+        "end_year": null,
+        "emergence_date": null,
+        "historical_end_date": null,
+        "start_precision": "not_established",
+        "end_precision": "not_established",
+        "cultural_context": "Marajoara archaeological category; no single language, ethnicity or island-wide sovereign is established here.",
+        "religious_context": null,
+        "chronology_requires_review": true,
+        "cutoff_status": "not_independently_verified",
+        "formation_event_ids": [],
+        "associated_union_ids": [],
+        "legacy_predecessor_text": null,
+        "legacy_successor_text": null,
+        "legacy_temperament_unverified": null,
+        "caution": "Read abstract/preview only. Multiple-chiefdom interpretation is a research model, not proof of one Marajoara kingdom. Phase bounds and site-specific 1000/1180/1320/1548 applicability remain unresolved.",
+        "source_ids": [
+          "S106",
+          "S107"
+        ],
+        "legacy_source_url": null,
+        "legacy_confidence_label": null,
+        "review_status": "partial_review",
+        "verified_fields": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "overall_confidence": "reference_identification_supported_specific_polity_unresolved"
+      },
+      {
+        "id": "DLVA-0365",
+        "canonical_name": "Lombard League",
+        "alternate_names": [
+          "Lega Lombarda"
+        ],
+        "region": "Italy",
+        "classification": "Intercommunal league",
+        "record_scope": "composite_framework",
+        "start_year": 1167,
+        "end_year": null,
+        "emergence_date": null,
+        "historical_end_date": null,
+        "start_precision": "year_institutional_milestone",
+        "end_precision": "after_1250_not_day_resolved",
+        "cultural_context": null,
+        "religious_context": null,
+        "chronology_requires_review": true,
+        "cutoff_status": "not_independently_verified",
+        "formation_event_ids": [],
+        "associated_union_ids": [],
+        "legacy_predecessor_text": null,
+        "legacy_successor_text": null,
+        "legacy_temperament_unverified": null,
+        "caution": "League of changing membership and renewals; not the Commune or Duchy of Milan. First and later leagues require episode research.",
+        "source_ids": [
+          "S108"
+        ],
+        "legacy_source_url": null,
+        "legacy_confidence_label": null,
+        "review_status": "partial_review",
+        "verified_fields": [
+          "1167_formation_year_only",
+          "1180_truce_context_only",
+          "institutional_identity",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "overall_confidence": "unassessed_as_complete_entry"
+      },
+      {
+        "id": "DLVA-0366",
+        "canonical_name": "Commune of Milan",
+        "alternate_names": [],
+        "region": "Italy",
+        "classification": "Urban commune",
+        "record_scope": "political_entity",
+        "start_year": null,
+        "end_year": null,
+        "emergence_date": null,
+        "historical_end_date": null,
+        "start_precision": "origin_disputed_requires_corroboration",
+        "end_precision": "gradual_signorial_transformation",
+        "cultural_context": null,
+        "religious_context": null,
+        "chronology_requires_review": true,
+        "cutoff_status": "not_independently_verified",
+        "formation_event_ids": [],
+        "associated_union_ids": [],
+        "legacy_predecessor_text": null,
+        "legacy_successor_text": null,
+        "legacy_temperament_unverified": null,
+        "caution": "Communal government with interruption and transformation; not the intercity league or later duchy. The secondary 1045 origin claim is not adopted without primary corroboration.",
+        "source_ids": [
+          "S108",
+          "S109"
+        ],
+        "legacy_source_url": null,
+        "legacy_confidence_label": null,
+        "review_status": "partial_review",
+        "verified_fields": [
+          "institutional_identity",
+          "reconstruction_and_1180_context_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "overall_confidence": "unassessed_as_complete_entry"
       }
     ],
     "1000-01-01": [
@@ -12173,6 +12765,239 @@
       },
       {
         "snapshot_date": "1000-01-01",
+        "entity_id": "DLVA-0353",
+        "canonical_name": "Ancestral Wichita communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "archaeological_or_community_reference",
+        "classification": "Community and archaeological ancestry reference",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Possible Plains Village ancestry is not proof that every site was Wichita. Quivira contact in 1541 is not a 1541 foundation or evidence of one 1180 state.",
+        "parent_ids": [],
+        "source_ids": [
+          "S092"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1000-01-01",
+        "entity_id": "DLVA-0354",
+        "canonical_name": "Pawnee communities and ancestors (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple communities and ancestry reference",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Four-band identification in a modern historical account is not a dated certificate for each band in 1180. Broad antiquity and population claims are not exact foundation data.",
+        "parent_ids": [],
+        "source_ids": [
+          "S093"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1000-01-01",
+        "entity_id": "DLVA-0355",
+        "canonical_name": "Mi’kmaq communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple local and district political communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Local chiefs, districts and councils must be distinguished. This source does not establish when a seven-district structure or grand council existed; do not impose it on summer 1180.",
+        "parent_ids": [],
+        "source_ids": [
+          "S094"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1000-01-01",
+        "entity_id": "DLVA-0356",
+        "canonical_name": "Abenaki communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple Abenaki political communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Odanak’s early-modern settlement history neither dates all Abenaki origins nor identifies a single northern New England government in 1180. Abenaki is not synonymous with the wider Wabanaki coalition.",
+        "parent_ids": [],
+        "source_ids": [
+          "S095"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1000-01-01",
+        "entity_id": "DLVA-0357",
+        "canonical_name": "Timucua-speaking chiefdoms (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple independent chiefdoms sharing related speech",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. No unified Timucua kingdom. Seloy is a 1565 local ruler, not a medieval pan-Timucua sovereign. The Mayaimi_Lu_province assignment requires geographic/identity review by the map workstream.",
+        "parent_ids": [],
+        "source_ids": [
+          "S096",
+          "S097"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1000-01-01",
+        "entity_id": "DLVA-0358",
+        "canonical_name": "Eeyou / James Bay Cree communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple regional Cree communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Cree communities predate their present political institutions. The Grand Council was established in 1974 and is not the represented 1180 government; no medieval common ruler or founding year is assigned.",
+        "parent_ids": [],
+        "source_ids": [
+          "S098",
+          "S099"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1000-01-01",
+        "entity_id": "DLVA-0359",
+        "canonical_name": "Ojibwe and related Anishinaabe communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple related communities; institutional distinctions unresolved",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. The editor uses an Anishinaabe umbrella label. This link is a research association, not equivalence of Ojibwe, all Anishinaabe or the Three Fires. Migration traditions do not fix a government in 1180.",
+        "parent_ids": [],
+        "source_ids": [
+          "S100",
+          "S105"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1000-01-01",
+        "entity_id": "DLVA-0360",
+        "canonical_name": "Ottawa Valley Algonquin communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple Algonquin political communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Pikwàkanagàn’s account supports regional ancestry, not one ancient Ottawa Valley kingdom. The 1603 encounter is an attestation rather than an origin; later reserve organization is not projected backward.",
+        "parent_ids": [],
+        "source_ids": [
+          "S101"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1000-01-01",
+        "entity_id": "DLVA-0361",
+        "canonical_name": "Innu communities and ancestors (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple Innu communities and ancestry reference",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Long regional continuity does not establish a unified medieval government, exact ethnogenesis or particular band boundaries. Archaeological evidence and named community histories remain to be joined.",
+        "parent_ids": [],
+        "source_ids": [
+          "S102"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1000-01-01",
+        "entity_id": "DLVA-0362",
+        "canonical_name": "Niitsitapi / Blackfoot communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple communities; Northern Plains actor identification unresolved",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. The editor label is Northern Plains Communities, broader than Blackfoot. This is a candidate research association, not a certified ethnic owner mapping. Early-eighteenth-century horse use is not a medieval military characteristic.",
+        "parent_ids": [],
+        "source_ids": [
+          "S103"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1000-01-01",
+        "entity_id": "DLVA-0363",
+        "canonical_name": "Dakota communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple kin-linked Dakota political communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Upper Mississippi Communities is a broad editor label. Dakota origin traditions do not certify each medieval site or one unified Sioux state; later alliance and conflict periods are separate evidence.",
+        "parent_ids": [],
+        "source_ids": [
+          "S104",
+          "S105"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1000-01-01",
+        "entity_id": "DLVA-0364",
+        "canonical_name": "Marajoara archaeological communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "archaeological_or_community_reference",
+        "classification": "Archaeological phase and multiple chiefly communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Read abstract/preview only. Multiple-chiefdom interpretation is a research model, not proof of one Marajoara kingdom. Phase bounds and site-specific 1000/1180/1320/1548 applicability remain unresolved.",
+        "parent_ids": [],
+        "source_ids": [
+          "S106",
+          "S107"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1000-01-01",
         "entity_id": "DLVA-0342",
         "canonical_name": "Noongar local political communities (reference category)",
         "region": "Australia",
@@ -12321,6 +13146,26 @@
         "parent_ids": [],
         "source_ids": [],
         "verification": "inherited_not_independently_verified",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1000-01-01",
+        "entity_id": "DLVA-0366",
+        "canonical_name": "Commune of Milan",
+        "region": "Italy",
+        "presence": "uncertain",
+        "political_status": "institutional_date_requires_review",
+        "record_scope": "political_entity",
+        "classification": "Urban commune",
+        "governing_authority": null,
+        "political_conditions": "No day-level institutional status established by this source batch.",
+        "parent_ids": [],
+        "source_ids": [
+          "S108",
+          "S109"
+        ],
+        "verification": "listed_claims_reviewed_only",
         "historical_calendar": "conventional_source_dates_not_automatically_converted",
         "gameplay_actor_mapping": "not_assigned"
       },
@@ -12525,6 +13370,26 @@
         "parent_ids": [],
         "source_ids": [],
         "verification": "inherited_not_independently_verified",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1000-01-01",
+        "entity_id": "DLVA-0352",
+        "canonical_name": "Caddo communities (reference category)",
+        "region": "Americas",
+        "presence": "reference_only",
+        "political_status": "community_reference_no_single_actor",
+        "record_scope": "community_reference",
+        "classification": "Multiple Caddo political communities",
+        "governing_authority": null,
+        "political_conditions": "Approximate Early Caddo archaeological context overlaps this research date; no single ruler, exact boundary or editor owner is established.",
+        "parent_ids": [],
+        "source_ids": [
+          "S090",
+          "S091"
+        ],
+        "verification": "listed_claims_reviewed_only",
         "historical_calendar": "conventional_source_dates_not_automatically_converted",
         "gameplay_actor_mapping": "not_assigned"
       },
@@ -15403,6 +16268,25 @@
       },
       {
         "snapshot_date": "1000-01-01",
+        "entity_id": "DLVA-0365",
+        "canonical_name": "Lombard League",
+        "region": "Italy",
+        "presence": "not_yet",
+        "political_status": "before_1167_league",
+        "record_scope": "composite_framework",
+        "classification": "Intercommunal league",
+        "governing_authority": null,
+        "political_conditions": "League formation milestone is later; northern Italian communities themselves already existed.",
+        "parent_ids": [],
+        "source_ids": [
+          "S108"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1000-01-01",
         "entity_id": "DLVA-0178",
         "canonical_name": "Abbasid Caliphate (Cairo)",
         "region": "Middle East and Central Asia",
@@ -17184,6 +18068,45 @@
       },
       {
         "snapshot_date": "1180-01-01",
+        "entity_id": "DLVA-0365",
+        "canonical_name": "Lombard League",
+        "region": "Italy",
+        "presence": "present",
+        "political_status": "league_during_truce",
+        "record_scope": "composite_framework",
+        "classification": "Intercommunal league",
+        "governing_authority": null,
+        "political_conditions": "Rebuilt Milan and the league are distinct institutions within the 1177–1183 truce context. The Peace of Constance is still future; individual officeholders and territorial jurisdiction remain unverified.",
+        "parent_ids": [],
+        "source_ids": [
+          "S108"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1180-01-01",
+        "entity_id": "DLVA-0366",
+        "canonical_name": "Commune of Milan",
+        "region": "Italy",
+        "presence": "present",
+        "political_status": "communal_government",
+        "record_scope": "political_entity",
+        "classification": "Urban commune",
+        "governing_authority": null,
+        "political_conditions": "Rebuilt Milan and the league are distinct institutions within the 1177–1183 truce context. The Peace of Constance is still future; individual officeholders and territorial jurisdiction remain unverified.",
+        "parent_ids": [],
+        "source_ids": [
+          "S108",
+          "S109"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1180-01-01",
         "entity_id": "DLVA-0181",
         "canonical_name": "Ayyubid Sultanate (Egypt)",
         "region": "Middle East and Central Asia",
@@ -18873,6 +19796,239 @@
       },
       {
         "snapshot_date": "1180-01-01",
+        "entity_id": "DLVA-0353",
+        "canonical_name": "Ancestral Wichita communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "archaeological_or_community_reference",
+        "classification": "Community and archaeological ancestry reference",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Possible Plains Village ancestry is not proof that every site was Wichita. Quivira contact in 1541 is not a 1541 foundation or evidence of one 1180 state.",
+        "parent_ids": [],
+        "source_ids": [
+          "S092"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1180-01-01",
+        "entity_id": "DLVA-0354",
+        "canonical_name": "Pawnee communities and ancestors (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple communities and ancestry reference",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Four-band identification in a modern historical account is not a dated certificate for each band in 1180. Broad antiquity and population claims are not exact foundation data.",
+        "parent_ids": [],
+        "source_ids": [
+          "S093"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1180-01-01",
+        "entity_id": "DLVA-0355",
+        "canonical_name": "Mi’kmaq communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple local and district political communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Local chiefs, districts and councils must be distinguished. This source does not establish when a seven-district structure or grand council existed; do not impose it on summer 1180.",
+        "parent_ids": [],
+        "source_ids": [
+          "S094"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1180-01-01",
+        "entity_id": "DLVA-0356",
+        "canonical_name": "Abenaki communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple Abenaki political communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Odanak’s early-modern settlement history neither dates all Abenaki origins nor identifies a single northern New England government in 1180. Abenaki is not synonymous with the wider Wabanaki coalition.",
+        "parent_ids": [],
+        "source_ids": [
+          "S095"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1180-01-01",
+        "entity_id": "DLVA-0357",
+        "canonical_name": "Timucua-speaking chiefdoms (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple independent chiefdoms sharing related speech",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. No unified Timucua kingdom. Seloy is a 1565 local ruler, not a medieval pan-Timucua sovereign. The Mayaimi_Lu_province assignment requires geographic/identity review by the map workstream.",
+        "parent_ids": [],
+        "source_ids": [
+          "S096",
+          "S097"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1180-01-01",
+        "entity_id": "DLVA-0358",
+        "canonical_name": "Eeyou / James Bay Cree communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple regional Cree communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Cree communities predate their present political institutions. The Grand Council was established in 1974 and is not the represented 1180 government; no medieval common ruler or founding year is assigned.",
+        "parent_ids": [],
+        "source_ids": [
+          "S098",
+          "S099"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1180-01-01",
+        "entity_id": "DLVA-0359",
+        "canonical_name": "Ojibwe and related Anishinaabe communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple related communities; institutional distinctions unresolved",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. The editor uses an Anishinaabe umbrella label. This link is a research association, not equivalence of Ojibwe, all Anishinaabe or the Three Fires. Migration traditions do not fix a government in 1180.",
+        "parent_ids": [],
+        "source_ids": [
+          "S100",
+          "S105"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1180-01-01",
+        "entity_id": "DLVA-0360",
+        "canonical_name": "Ottawa Valley Algonquin communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple Algonquin political communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Pikwàkanagàn’s account supports regional ancestry, not one ancient Ottawa Valley kingdom. The 1603 encounter is an attestation rather than an origin; later reserve organization is not projected backward.",
+        "parent_ids": [],
+        "source_ids": [
+          "S101"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1180-01-01",
+        "entity_id": "DLVA-0361",
+        "canonical_name": "Innu communities and ancestors (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple Innu communities and ancestry reference",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Long regional continuity does not establish a unified medieval government, exact ethnogenesis or particular band boundaries. Archaeological evidence and named community histories remain to be joined.",
+        "parent_ids": [],
+        "source_ids": [
+          "S102"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1180-01-01",
+        "entity_id": "DLVA-0362",
+        "canonical_name": "Niitsitapi / Blackfoot communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple communities; Northern Plains actor identification unresolved",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. The editor label is Northern Plains Communities, broader than Blackfoot. This is a candidate research association, not a certified ethnic owner mapping. Early-eighteenth-century horse use is not a medieval military characteristic.",
+        "parent_ids": [],
+        "source_ids": [
+          "S103"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1180-01-01",
+        "entity_id": "DLVA-0363",
+        "canonical_name": "Dakota communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple kin-linked Dakota political communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Upper Mississippi Communities is a broad editor label. Dakota origin traditions do not certify each medieval site or one unified Sioux state; later alliance and conflict periods are separate evidence.",
+        "parent_ids": [],
+        "source_ids": [
+          "S104",
+          "S105"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1180-01-01",
+        "entity_id": "DLVA-0364",
+        "canonical_name": "Marajoara archaeological communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "archaeological_or_community_reference",
+        "classification": "Archaeological phase and multiple chiefly communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Read abstract/preview only. Multiple-chiefdom interpretation is a research model, not proof of one Marajoara kingdom. Phase bounds and site-specific 1000/1180/1320/1548 applicability remain unresolved.",
+        "parent_ids": [],
+        "source_ids": [
+          "S106",
+          "S107"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1180-01-01",
         "entity_id": "DLVA-0342",
         "canonical_name": "Noongar local political communities (reference category)",
         "region": "Australia",
@@ -19157,6 +20313,26 @@
         "parent_ids": [],
         "source_ids": [],
         "verification": "inherited_not_independently_verified",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1180-01-01",
+        "entity_id": "DLVA-0352",
+        "canonical_name": "Caddo communities (reference category)",
+        "region": "Americas",
+        "presence": "reference_only",
+        "political_status": "community_reference_no_single_actor",
+        "record_scope": "community_reference",
+        "classification": "Multiple Caddo political communities",
+        "governing_authority": null,
+        "political_conditions": "Approximate Early Caddo archaeological context overlaps this research date; no single ruler, exact boundary or editor owner is established.",
+        "parent_ids": [],
+        "source_ids": [
+          "S090",
+          "S091"
+        ],
+        "verification": "listed_claims_reviewed_only",
         "historical_calendar": "conventional_source_dates_not_automatically_converted",
         "gameplay_actor_mapping": "not_assigned"
       },
@@ -25264,6 +26440,259 @@
       },
       {
         "snapshot_date": "1320-01-01",
+        "entity_id": "DLVA-0352",
+        "canonical_name": "Caddo communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple Caddo political communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Multiple named communities and ceremonial centres, not one Caddo state. Archaeological periodization does not identify the government represented by Chish_Bikeyand_province.",
+        "parent_ids": [],
+        "source_ids": [
+          "S090",
+          "S091"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1320-01-01",
+        "entity_id": "DLVA-0353",
+        "canonical_name": "Ancestral Wichita communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "archaeological_or_community_reference",
+        "classification": "Community and archaeological ancestry reference",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Possible Plains Village ancestry is not proof that every site was Wichita. Quivira contact in 1541 is not a 1541 foundation or evidence of one 1180 state.",
+        "parent_ids": [],
+        "source_ids": [
+          "S092"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1320-01-01",
+        "entity_id": "DLVA-0354",
+        "canonical_name": "Pawnee communities and ancestors (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple communities and ancestry reference",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Four-band identification in a modern historical account is not a dated certificate for each band in 1180. Broad antiquity and population claims are not exact foundation data.",
+        "parent_ids": [],
+        "source_ids": [
+          "S093"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1320-01-01",
+        "entity_id": "DLVA-0355",
+        "canonical_name": "Mi’kmaq communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple local and district political communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Local chiefs, districts and councils must be distinguished. This source does not establish when a seven-district structure or grand council existed; do not impose it on summer 1180.",
+        "parent_ids": [],
+        "source_ids": [
+          "S094"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1320-01-01",
+        "entity_id": "DLVA-0356",
+        "canonical_name": "Abenaki communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple Abenaki political communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Odanak’s early-modern settlement history neither dates all Abenaki origins nor identifies a single northern New England government in 1180. Abenaki is not synonymous with the wider Wabanaki coalition.",
+        "parent_ids": [],
+        "source_ids": [
+          "S095"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1320-01-01",
+        "entity_id": "DLVA-0357",
+        "canonical_name": "Timucua-speaking chiefdoms (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple independent chiefdoms sharing related speech",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. No unified Timucua kingdom. Seloy is a 1565 local ruler, not a medieval pan-Timucua sovereign. The Mayaimi_Lu_province assignment requires geographic/identity review by the map workstream.",
+        "parent_ids": [],
+        "source_ids": [
+          "S096",
+          "S097"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1320-01-01",
+        "entity_id": "DLVA-0358",
+        "canonical_name": "Eeyou / James Bay Cree communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple regional Cree communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Cree communities predate their present political institutions. The Grand Council was established in 1974 and is not the represented 1180 government; no medieval common ruler or founding year is assigned.",
+        "parent_ids": [],
+        "source_ids": [
+          "S098",
+          "S099"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1320-01-01",
+        "entity_id": "DLVA-0359",
+        "canonical_name": "Ojibwe and related Anishinaabe communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple related communities; institutional distinctions unresolved",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. The editor uses an Anishinaabe umbrella label. This link is a research association, not equivalence of Ojibwe, all Anishinaabe or the Three Fires. Migration traditions do not fix a government in 1180.",
+        "parent_ids": [],
+        "source_ids": [
+          "S100",
+          "S105"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1320-01-01",
+        "entity_id": "DLVA-0360",
+        "canonical_name": "Ottawa Valley Algonquin communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple Algonquin political communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Pikwàkanagàn’s account supports regional ancestry, not one ancient Ottawa Valley kingdom. The 1603 encounter is an attestation rather than an origin; later reserve organization is not projected backward.",
+        "parent_ids": [],
+        "source_ids": [
+          "S101"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1320-01-01",
+        "entity_id": "DLVA-0361",
+        "canonical_name": "Innu communities and ancestors (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple Innu communities and ancestry reference",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Long regional continuity does not establish a unified medieval government, exact ethnogenesis or particular band boundaries. Archaeological evidence and named community histories remain to be joined.",
+        "parent_ids": [],
+        "source_ids": [
+          "S102"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1320-01-01",
+        "entity_id": "DLVA-0362",
+        "canonical_name": "Niitsitapi / Blackfoot communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple communities; Northern Plains actor identification unresolved",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. The editor label is Northern Plains Communities, broader than Blackfoot. This is a candidate research association, not a certified ethnic owner mapping. Early-eighteenth-century horse use is not a medieval military characteristic.",
+        "parent_ids": [],
+        "source_ids": [
+          "S103"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1320-01-01",
+        "entity_id": "DLVA-0363",
+        "canonical_name": "Dakota communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple kin-linked Dakota political communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Upper Mississippi Communities is a broad editor label. Dakota origin traditions do not certify each medieval site or one unified Sioux state; later alliance and conflict periods are separate evidence.",
+        "parent_ids": [],
+        "source_ids": [
+          "S104",
+          "S105"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1320-01-01",
+        "entity_id": "DLVA-0364",
+        "canonical_name": "Marajoara archaeological communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "archaeological_or_community_reference",
+        "classification": "Archaeological phase and multiple chiefly communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Read abstract/preview only. Multiple-chiefdom interpretation is a research model, not proof of one Marajoara kingdom. Phase bounds and site-specific 1000/1180/1320/1548 applicability remain unresolved.",
+        "parent_ids": [],
+        "source_ids": [
+          "S106",
+          "S107"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1320-01-01",
         "entity_id": "DLVA-0342",
         "canonical_name": "Noongar local political communities (reference category)",
         "region": "Australia",
@@ -28723,6 +30152,45 @@
       },
       {
         "snapshot_date": "1320-01-01",
+        "entity_id": "DLVA-0365",
+        "canonical_name": "Lombard League",
+        "region": "Italy",
+        "presence": "ended_or_transformed",
+        "political_status": "later_institutional_phase",
+        "record_scope": "composite_framework",
+        "classification": "Intercommunal league",
+        "governing_authority": null,
+        "political_conditions": "League ceased after 1250; communal governance gave way to signorial rule. This does not date extinction of Milanese people or transfer league territory to the duchy.",
+        "parent_ids": [],
+        "source_ids": [
+          "S108"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1320-01-01",
+        "entity_id": "DLVA-0366",
+        "canonical_name": "Commune of Milan",
+        "region": "Italy",
+        "presence": "ended_or_transformed",
+        "political_status": "later_institutional_phase",
+        "record_scope": "political_entity",
+        "classification": "Urban commune",
+        "governing_authority": null,
+        "political_conditions": "League ceased after 1250; communal governance gave way to signorial rule. This does not date extinction of Milanese people or transfer league territory to the duchy.",
+        "parent_ids": [],
+        "source_ids": [
+          "S108",
+          "S109"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1320-01-01",
         "entity_id": "DLVA-0177",
         "canonical_name": "Abbasid Caliphate (Baghdad)",
         "region": "Middle East and Central Asia",
@@ -31114,6 +32582,220 @@
       },
       {
         "snapshot_date": "1548-01-01",
+        "entity_id": "DLVA-0352",
+        "canonical_name": "Caddo communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple Caddo political communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Multiple named communities and ceremonial centres, not one Caddo state. Archaeological periodization does not identify the government represented by Chish_Bikeyand_province.",
+        "parent_ids": [],
+        "source_ids": [
+          "S090",
+          "S091"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1548-01-01",
+        "entity_id": "DLVA-0354",
+        "canonical_name": "Pawnee communities and ancestors (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple communities and ancestry reference",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Four-band identification in a modern historical account is not a dated certificate for each band in 1180. Broad antiquity and population claims are not exact foundation data.",
+        "parent_ids": [],
+        "source_ids": [
+          "S093"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1548-01-01",
+        "entity_id": "DLVA-0355",
+        "canonical_name": "Mi’kmaq communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple local and district political communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Local chiefs, districts and councils must be distinguished. This source does not establish when a seven-district structure or grand council existed; do not impose it on summer 1180.",
+        "parent_ids": [],
+        "source_ids": [
+          "S094"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1548-01-01",
+        "entity_id": "DLVA-0356",
+        "canonical_name": "Abenaki communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple Abenaki political communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Odanak’s early-modern settlement history neither dates all Abenaki origins nor identifies a single northern New England government in 1180. Abenaki is not synonymous with the wider Wabanaki coalition.",
+        "parent_ids": [],
+        "source_ids": [
+          "S095"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1548-01-01",
+        "entity_id": "DLVA-0358",
+        "canonical_name": "Eeyou / James Bay Cree communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple regional Cree communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Cree communities predate their present political institutions. The Grand Council was established in 1974 and is not the represented 1180 government; no medieval common ruler or founding year is assigned.",
+        "parent_ids": [],
+        "source_ids": [
+          "S098",
+          "S099"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1548-01-01",
+        "entity_id": "DLVA-0359",
+        "canonical_name": "Ojibwe and related Anishinaabe communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple related communities; institutional distinctions unresolved",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. The editor uses an Anishinaabe umbrella label. This link is a research association, not equivalence of Ojibwe, all Anishinaabe or the Three Fires. Migration traditions do not fix a government in 1180.",
+        "parent_ids": [],
+        "source_ids": [
+          "S100",
+          "S105"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1548-01-01",
+        "entity_id": "DLVA-0360",
+        "canonical_name": "Ottawa Valley Algonquin communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple Algonquin political communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Pikwàkanagàn’s account supports regional ancestry, not one ancient Ottawa Valley kingdom. The 1603 encounter is an attestation rather than an origin; later reserve organization is not projected backward.",
+        "parent_ids": [],
+        "source_ids": [
+          "S101"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1548-01-01",
+        "entity_id": "DLVA-0361",
+        "canonical_name": "Innu communities and ancestors (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple Innu communities and ancestry reference",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Long regional continuity does not establish a unified medieval government, exact ethnogenesis or particular band boundaries. Archaeological evidence and named community histories remain to be joined.",
+        "parent_ids": [],
+        "source_ids": [
+          "S102"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1548-01-01",
+        "entity_id": "DLVA-0362",
+        "canonical_name": "Niitsitapi / Blackfoot communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple communities; Northern Plains actor identification unresolved",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. The editor label is Northern Plains Communities, broader than Blackfoot. This is a candidate research association, not a certified ethnic owner mapping. Early-eighteenth-century horse use is not a medieval military characteristic.",
+        "parent_ids": [],
+        "source_ids": [
+          "S103"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1548-01-01",
+        "entity_id": "DLVA-0363",
+        "canonical_name": "Dakota communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "community_reference",
+        "classification": "Multiple kin-linked Dakota political communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Upper Mississippi Communities is a broad editor label. Dakota origin traditions do not certify each medieval site or one unified Sioux state; later alliance and conflict periods are separate evidence.",
+        "parent_ids": [],
+        "source_ids": [
+          "S104",
+          "S105"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1548-01-01",
+        "entity_id": "DLVA-0364",
+        "canonical_name": "Marajoara archaeological communities (reference category)",
+        "region": "Americas",
+        "presence": "uncertain",
+        "political_status": "specific_date_political_identity_unresolved",
+        "record_scope": "archaeological_or_community_reference",
+        "classification": "Archaeological phase and multiple chiefly communities",
+        "governing_authority": null,
+        "political_conditions": "Reference identity only; reviewed sources do not establish a specific government or its boundaries at this January 1 date. Read abstract/preview only. Multiple-chiefdom interpretation is a research model, not proof of one Marajoara kingdom. Phase bounds and site-specific 1000/1180/1320/1548 applicability remain unresolved.",
+        "parent_ids": [],
+        "source_ids": [
+          "S106",
+          "S107"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1548-01-01",
         "entity_id": "DLVA-0342",
         "canonical_name": "Noongar local political communities (reference category)",
         "region": "Australia",
@@ -31296,6 +32978,45 @@
         "parent_ids": [],
         "source_ids": [],
         "verification": "inherited_not_independently_verified",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1548-01-01",
+        "entity_id": "DLVA-0353",
+        "canonical_name": "Ancestral Wichita communities (reference category)",
+        "region": "Americas",
+        "presence": "reference_only",
+        "political_status": "community_reference_no_single_actor",
+        "record_scope": "archaeological_or_community_reference",
+        "classification": "Community and archaeological ancestry reference",
+        "governing_authority": null,
+        "political_conditions": "Quiviran ancestors are documented at 1541 contact; this supports a regional community reference, not one sovereign or certified 1548 territorial allocation.",
+        "parent_ids": [],
+        "source_ids": [
+          "S092"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1548-01-01",
+        "entity_id": "DLVA-0357",
+        "canonical_name": "Timucua-speaking chiefdoms (reference category)",
+        "region": "Americas",
+        "presence": "reference_only",
+        "political_status": "community_reference_no_single_actor",
+        "record_scope": "community_reference",
+        "classification": "Multiple independent chiefdoms sharing related speech",
+        "governing_authority": null,
+        "political_conditions": "Sixteenth-century regional Timucua reference; local 1565 Seloy evidence is later than this snapshot and does not identify its ruler.",
+        "parent_ids": [],
+        "source_ids": [
+          "S096",
+          "S097"
+        ],
+        "verification": "listed_claims_reviewed_only",
         "historical_calendar": "conventional_source_dates_not_automatically_converted",
         "gameplay_actor_mapping": "not_assigned"
       },
@@ -34174,6 +35895,45 @@
       },
       {
         "snapshot_date": "1548-01-01",
+        "entity_id": "DLVA-0365",
+        "canonical_name": "Lombard League",
+        "region": "Italy",
+        "presence": "ended_or_transformed",
+        "political_status": "later_institutional_phase",
+        "record_scope": "composite_framework",
+        "classification": "Intercommunal league",
+        "governing_authority": null,
+        "political_conditions": "League ceased after 1250; communal governance gave way to signorial rule. This does not date extinction of Milanese people or transfer league territory to the duchy.",
+        "parent_ids": [],
+        "source_ids": [
+          "S108"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1548-01-01",
+        "entity_id": "DLVA-0366",
+        "canonical_name": "Commune of Milan",
+        "region": "Italy",
+        "presence": "ended_or_transformed",
+        "political_status": "later_institutional_phase",
+        "record_scope": "political_entity",
+        "classification": "Urban commune",
+        "governing_authority": null,
+        "political_conditions": "League ceased after 1250; communal governance gave way to signorial rule. This does not date extinction of Milanese people or transfer league territory to the duchy.",
+        "parent_ids": [],
+        "source_ids": [
+          "S108",
+          "S109"
+        ],
+        "verification": "listed_claims_reviewed_only",
+        "historical_calendar": "conventional_source_dates_not_automatically_converted",
+        "gameplay_actor_mapping": "not_assigned"
+      },
+      {
+        "snapshot_date": "1548-01-01",
         "entity_id": "DLVA-0177",
         "canonical_name": "Abbasid Caliphate (Baghdad)",
         "region": "Middle East and Central Asia",
@@ -35779,6 +37539,204 @@
         ],
         "confidence": "partial_source_supported_context",
         "interpretation_note": "Regnal period and listed circumstances only; priority wording is interpretation, not a decision rule."
+      },
+      {
+        "phase_id": "BH-0034",
+        "entity_id": "DLVA-0352",
+        "period_begin": "c.800",
+        "period_end": "c.1200",
+        "period_precision": "approximate_archaeological_period",
+        "governing_authority": null,
+        "political_identity": "Emerging and Early Caddo communities; ceremonial centres differ by site",
+        "religious_motivations": null,
+        "military_outlook": null,
+        "diplomatic_tendencies": null,
+        "expansion_priorities": null,
+        "defensive_priorities": null,
+        "major_threats": null,
+        "economic_interests": "Agriculture and exchange, with uneven archaeological coverage",
+        "change_from_previous": "Regional development from Late Woodland traditions; not one constitutional foundation.",
+        "source_ids": [
+          "S091"
+        ],
+        "confidence": "limited_source_scope_not_full_behaviour_review",
+        "interpretation_note": "Source-backed context only; dates at stated precision. Blank fields are unknown. No timeless group temperament or numeric AI behavior inferred."
+      },
+      {
+        "phase_id": "BH-0035",
+        "entity_id": "DLVA-0353",
+        "period_begin": "c.1350",
+        "period_end": "c.1450",
+        "period_precision": "approximate_transition_window",
+        "governing_authority": null,
+        "political_identity": "Washita River communities and possible ancestral Wichita connections",
+        "religious_motivations": null,
+        "military_outlook": null,
+        "diplomatic_tendencies": null,
+        "expansion_priorities": null,
+        "defensive_priorities": null,
+        "major_threats": null,
+        "economic_interests": "Changes in village form; some movement toward the Arkansas",
+        "change_from_previous": "Larger settlements and some fortifications appear; do not identify every site automatically.",
+        "source_ids": [
+          "S092"
+        ],
+        "confidence": "limited_source_scope_not_full_behaviour_review",
+        "interpretation_note": "Source-backed context only; dates at stated precision. Blank fields are unknown. No timeless group temperament or numeric AI behavior inferred."
+      },
+      {
+        "phase_id": "BH-0036",
+        "entity_id": "DLVA-0353",
+        "period_begin": "1541",
+        "period_end": "1750",
+        "period_precision": "year_attestation_then_source_narrative_window",
+        "governing_authority": null,
+        "political_identity": "Quiviran/Wichita communities during contact and expanding colonial exchange",
+        "religious_motivations": null,
+        "military_outlook": null,
+        "diplomatic_tendencies": null,
+        "expansion_priorities": null,
+        "defensive_priorities": null,
+        "major_threats": null,
+        "economic_interests": "Agriculture, hunting and trade; horses and European goods change mobility and exchange",
+        "change_from_previous": "Contact-era exchange introduces new opportunities; horse adoption is not dated to 1541.",
+        "source_ids": [
+          "S092"
+        ],
+        "confidence": "limited_source_scope_not_full_behaviour_review",
+        "interpretation_note": "Source-backed context only; dates at stated precision. Blank fields are unknown. No timeless group temperament or numeric AI behavior inferred."
+      },
+      {
+        "phase_id": "BH-0037",
+        "entity_id": "DLVA-0356",
+        "period_begin": "1676/1680",
+        "period_end": "early 1700s",
+        "period_precision": "migration_window_and_approximate_relocation",
+        "governing_authority": null,
+        "political_identity": "Abenaki communities described in Odanak’s history",
+        "religious_motivations": null,
+        "military_outlook": null,
+        "diplomatic_tendencies": null,
+        "expansion_priorities": null,
+        "defensive_priorities": null,
+        "major_threats": null,
+        "economic_interests": "Subsistence and relocation context; no region-wide capital inferred",
+        "change_from_previous": "Sillery, Chaudière and later Odanak/Wôlinak phases are different places and times.",
+        "source_ids": [
+          "S095"
+        ],
+        "confidence": "limited_source_scope_not_full_behaviour_review",
+        "interpretation_note": "Source-backed context only; dates at stated precision. Blank fields are unknown. No timeless group temperament or numeric AI behavior inferred."
+      },
+      {
+        "phase_id": "BH-0038",
+        "entity_id": "DLVA-0362",
+        "period_begin": "early 1700s",
+        "period_end": null,
+        "period_precision": "approximate_adoption_window_open_end",
+        "governing_authority": null,
+        "political_identity": "Siksika/Niitsitapi context within a wider unresolved Northern Plains reference",
+        "religious_motivations": null,
+        "military_outlook": "Source describes horses changing mobility in hunting and warfare; no numeric strength inferred.",
+        "diplomatic_tendencies": null,
+        "expansion_priorities": null,
+        "defensive_priorities": null,
+        "major_threats": null,
+        "economic_interests": "Horses expand transport and hunting range",
+        "change_from_previous": "Change from pedestrian buffalo hunting; no compulsory adoption event or medieval cavalry.",
+        "source_ids": [
+          "S103"
+        ],
+        "confidence": "limited_source_scope_not_full_behaviour_review",
+        "interpretation_note": "Source-backed context only; dates at stated precision. Blank fields are unknown. No timeless group temperament or numeric AI behavior inferred."
+      },
+      {
+        "phase_id": "BH-0039",
+        "entity_id": "DLVA-0363",
+        "period_begin": "1679",
+        "period_end": "1736",
+        "period_precision": "year_precision_not_exact_days",
+        "governing_authority": null,
+        "political_identity": "Dakota communities in a relationship with Ojibwe communities",
+        "religious_motivations": null,
+        "military_outlook": null,
+        "diplomatic_tendencies": "Dakota–Ojibwe alliance; local participation and precise geographical scope remain open.",
+        "expansion_priorities": null,
+        "defensive_priorities": null,
+        "major_threats": null,
+        "economic_interests": "Access and exchange within a negotiated regional relationship",
+        "change_from_previous": "Documented alliance counters assumptions of permanent hostility.",
+        "source_ids": [
+          "S105"
+        ],
+        "confidence": "limited_source_scope_not_full_behaviour_review",
+        "interpretation_note": "Source-backed context only; dates at stated precision. Blank fields are unknown. No timeless group temperament or numeric AI behavior inferred."
+      },
+      {
+        "phase_id": "BH-0040",
+        "entity_id": "DLVA-0363",
+        "period_begin": "1736",
+        "period_end": "1760",
+        "period_precision": "year_precision_not_exact_days",
+        "governing_authority": null,
+        "political_identity": "Dakota communities during renewed regional conflict",
+        "religious_motivations": null,
+        "military_outlook": "Increased territorial conflict with Ojibwe communities, described at regional scale.",
+        "diplomatic_tendencies": null,
+        "expansion_priorities": null,
+        "defensive_priorities": null,
+        "major_threats": null,
+        "economic_interests": "Territorial and resource context requires local study",
+        "change_from_previous": "A different phase from the earlier alliance, not an immutable ethnic rivalry.",
+        "source_ids": [
+          "S105"
+        ],
+        "confidence": "limited_source_scope_not_full_behaviour_review",
+        "interpretation_note": "Source-backed context only; dates at stated precision. Blank fields are unknown. No timeless group temperament or numeric AI behavior inferred."
+      },
+      {
+        "phase_id": "BH-0041",
+        "entity_id": "DLVA-0365",
+        "period_begin": "1177",
+        "period_end": "1183",
+        "period_precision": "year_bounded_truce_not_exact_day_interval",
+        "governing_authority": null,
+        "political_identity": "Intercommunal league within the truce with Frederick I",
+        "religious_motivations": null,
+        "military_outlook": null,
+        "diplomatic_tendencies": "Preserve communal liberties through alliance and negotiations; papal support is contextual, not proof of motives of every member.",
+        "expansion_priorities": null,
+        "defensive_priorities": null,
+        "major_threats": null,
+        "economic_interests": "Communal liberties and jurisdiction are negotiated",
+        "change_from_previous": "Post-Legnano truce differs from the later Peace of Constance settlement.",
+        "source_ids": [
+          "S108"
+        ],
+        "confidence": "limited_source_scope_not_full_behaviour_review",
+        "interpretation_note": "Source-backed context only; dates at stated precision. Blank fields are unknown. No timeless group temperament or numeric AI behavior inferred."
+      },
+      {
+        "phase_id": "BH-0042",
+        "entity_id": "DLVA-0365",
+        "period_begin": "1183",
+        "period_end": "1198",
+        "period_precision": "year_milestones_renewal_not_exhaustive",
+        "governing_authority": null,
+        "political_identity": "League and communes after the Peace of Constance",
+        "religious_motivations": null,
+        "military_outlook": null,
+        "diplomatic_tendencies": null,
+        "expansion_priorities": null,
+        "defensive_priorities": null,
+        "major_threats": null,
+        "economic_interests": "Communal jurisdiction recognized while imperial fealty continues",
+        "change_from_previous": "Negotiated accommodation changes the earlier confrontation; later renewals require separate episodes.",
+        "source_ids": [
+          "S108"
+        ],
+        "confidence": "limited_source_scope_not_full_behaviour_review",
+        "interpretation_note": "Source-backed context only; dates at stated precision. Blank fields are unknown. No timeless group temperament or numeric AI behavior inferred."
       }
     ],
     "Political episodes": [
@@ -41046,6 +43004,186 @@
         "conditional_gameplay_proposal": null,
         "caution": "Inherited endpoint or open interval only; causes and successors not verified.",
         "review_status": "unreviewed_inherited"
+      },
+      {
+        "dissolution_id": "DS-PENDING-0352",
+        "entity_id": "DLVA-0352",
+        "historical_milestone": null,
+        "date_precision": "not_established",
+        "historical_causes": null,
+        "successor_ids": [],
+        "source_ids": [],
+        "conditional_gameplay_proposal": null,
+        "caution": "Inherited endpoint or open interval only; causes and successors not verified.",
+        "review_status": "not_researched"
+      },
+      {
+        "dissolution_id": "DS-PENDING-0353",
+        "entity_id": "DLVA-0353",
+        "historical_milestone": null,
+        "date_precision": "not_established",
+        "historical_causes": null,
+        "successor_ids": [],
+        "source_ids": [],
+        "conditional_gameplay_proposal": null,
+        "caution": "Inherited endpoint or open interval only; causes and successors not verified.",
+        "review_status": "not_researched"
+      },
+      {
+        "dissolution_id": "DS-PENDING-0354",
+        "entity_id": "DLVA-0354",
+        "historical_milestone": null,
+        "date_precision": "not_established",
+        "historical_causes": null,
+        "successor_ids": [],
+        "source_ids": [],
+        "conditional_gameplay_proposal": null,
+        "caution": "Inherited endpoint or open interval only; causes and successors not verified.",
+        "review_status": "not_researched"
+      },
+      {
+        "dissolution_id": "DS-PENDING-0355",
+        "entity_id": "DLVA-0355",
+        "historical_milestone": null,
+        "date_precision": "not_established",
+        "historical_causes": null,
+        "successor_ids": [],
+        "source_ids": [],
+        "conditional_gameplay_proposal": null,
+        "caution": "Inherited endpoint or open interval only; causes and successors not verified.",
+        "review_status": "not_researched"
+      },
+      {
+        "dissolution_id": "DS-PENDING-0356",
+        "entity_id": "DLVA-0356",
+        "historical_milestone": null,
+        "date_precision": "not_established",
+        "historical_causes": null,
+        "successor_ids": [],
+        "source_ids": [],
+        "conditional_gameplay_proposal": null,
+        "caution": "Inherited endpoint or open interval only; causes and successors not verified.",
+        "review_status": "not_researched"
+      },
+      {
+        "dissolution_id": "DS-PENDING-0357",
+        "entity_id": "DLVA-0357",
+        "historical_milestone": null,
+        "date_precision": "not_established",
+        "historical_causes": null,
+        "successor_ids": [],
+        "source_ids": [],
+        "conditional_gameplay_proposal": null,
+        "caution": "Inherited endpoint or open interval only; causes and successors not verified.",
+        "review_status": "not_researched"
+      },
+      {
+        "dissolution_id": "DS-PENDING-0358",
+        "entity_id": "DLVA-0358",
+        "historical_milestone": null,
+        "date_precision": "not_established",
+        "historical_causes": null,
+        "successor_ids": [],
+        "source_ids": [],
+        "conditional_gameplay_proposal": null,
+        "caution": "Inherited endpoint or open interval only; causes and successors not verified.",
+        "review_status": "not_researched"
+      },
+      {
+        "dissolution_id": "DS-PENDING-0359",
+        "entity_id": "DLVA-0359",
+        "historical_milestone": null,
+        "date_precision": "not_established",
+        "historical_causes": null,
+        "successor_ids": [],
+        "source_ids": [],
+        "conditional_gameplay_proposal": null,
+        "caution": "Inherited endpoint or open interval only; causes and successors not verified.",
+        "review_status": "not_researched"
+      },
+      {
+        "dissolution_id": "DS-PENDING-0360",
+        "entity_id": "DLVA-0360",
+        "historical_milestone": null,
+        "date_precision": "not_established",
+        "historical_causes": null,
+        "successor_ids": [],
+        "source_ids": [],
+        "conditional_gameplay_proposal": null,
+        "caution": "Inherited endpoint or open interval only; causes and successors not verified.",
+        "review_status": "not_researched"
+      },
+      {
+        "dissolution_id": "DS-PENDING-0361",
+        "entity_id": "DLVA-0361",
+        "historical_milestone": null,
+        "date_precision": "not_established",
+        "historical_causes": null,
+        "successor_ids": [],
+        "source_ids": [],
+        "conditional_gameplay_proposal": null,
+        "caution": "Inherited endpoint or open interval only; causes and successors not verified.",
+        "review_status": "not_researched"
+      },
+      {
+        "dissolution_id": "DS-PENDING-0362",
+        "entity_id": "DLVA-0362",
+        "historical_milestone": null,
+        "date_precision": "not_established",
+        "historical_causes": null,
+        "successor_ids": [],
+        "source_ids": [],
+        "conditional_gameplay_proposal": null,
+        "caution": "Inherited endpoint or open interval only; causes and successors not verified.",
+        "review_status": "not_researched"
+      },
+      {
+        "dissolution_id": "DS-PENDING-0363",
+        "entity_id": "DLVA-0363",
+        "historical_milestone": null,
+        "date_precision": "not_established",
+        "historical_causes": null,
+        "successor_ids": [],
+        "source_ids": [],
+        "conditional_gameplay_proposal": null,
+        "caution": "Inherited endpoint or open interval only; causes and successors not verified.",
+        "review_status": "not_researched"
+      },
+      {
+        "dissolution_id": "DS-PENDING-0364",
+        "entity_id": "DLVA-0364",
+        "historical_milestone": null,
+        "date_precision": "not_established",
+        "historical_causes": null,
+        "successor_ids": [],
+        "source_ids": [],
+        "conditional_gameplay_proposal": null,
+        "caution": "Inherited endpoint or open interval only; causes and successors not verified.",
+        "review_status": "not_researched"
+      },
+      {
+        "dissolution_id": "DS-PENDING-0365",
+        "entity_id": "DLVA-0365",
+        "historical_milestone": null,
+        "date_precision": "after_1250_not_day_resolved",
+        "historical_causes": null,
+        "successor_ids": [],
+        "source_ids": [],
+        "conditional_gameplay_proposal": null,
+        "caution": "Inherited endpoint or open interval only; causes and successors not verified.",
+        "review_status": "not_researched"
+      },
+      {
+        "dissolution_id": "DS-PENDING-0366",
+        "entity_id": "DLVA-0366",
+        "historical_milestone": null,
+        "date_precision": "gradual_signorial_transformation",
+        "historical_causes": null,
+        "successor_ids": [],
+        "source_ids": [],
+        "conditional_gameplay_proposal": null,
+        "caution": "Inherited endpoint or open interval only; causes and successors not verified.",
+        "review_status": "not_researched"
       }
     ],
     "Territorial reference": [
@@ -41777,6 +43915,194 @@
         ],
         "geographic_precision": "regional_text_no_coordinates",
         "review_status": "partial_review"
+      },
+      {
+        "territorial_reference_id": "TR-0352",
+        "entity_id": "DLVA-0352",
+        "snapshot_date": null,
+        "political_centres": null,
+        "territorial_summary": "Ouachita, Red, Sabine and Neches river valleys in the southern woodlands.",
+        "overlord_or_composite_ids": [],
+        "claims_and_control_caution": "Multiple named communities and ceremonial centres, not one Caddo state. Archaeological periodization does not identify the government represented by Chish_Bikeyand_province. Locator context has no date-certified borders or province allocation.",
+        "source_ids": [
+          "S090",
+          "S091"
+        ],
+        "geographic_precision": "regional_locator_undated_not_owner_mapping",
+        "review_status": "partial_review"
+      },
+      {
+        "territorial_reference_id": "TR-0353",
+        "entity_id": "DLVA-0353",
+        "snapshot_date": null,
+        "political_centres": null,
+        "territorial_summary": "Central and southern Plains; Washita and Arkansas river traditions require local identification.",
+        "overlord_or_composite_ids": [],
+        "claims_and_control_caution": "Possible Plains Village ancestry is not proof that every site was Wichita. Quivira contact in 1541 is not a 1541 foundation or evidence of one 1180 state. Locator context has no date-certified borders or province allocation.",
+        "source_ids": [
+          "S092"
+        ],
+        "geographic_precision": "regional_locator_undated_not_owner_mapping",
+        "review_status": "partial_review"
+      },
+      {
+        "territorial_reference_id": "TR-0354",
+        "entity_id": "DLVA-0354",
+        "snapshot_date": null,
+        "political_centres": null,
+        "territorial_summary": "Central Plains; no fixed polygon or medieval capital established.",
+        "overlord_or_composite_ids": [],
+        "claims_and_control_caution": "Four-band identification in a modern historical account is not a dated certificate for each band in 1180. Broad antiquity and population claims are not exact foundation data. Locator context has no date-certified borders or province allocation.",
+        "source_ids": [
+          "S093"
+        ],
+        "geographic_precision": "regional_locator_undated_not_owner_mapping",
+        "review_status": "partial_review"
+      },
+      {
+        "territorial_reference_id": "TR-0355",
+        "entity_id": "DLVA-0355",
+        "snapshot_date": null,
+        "political_centres": null,
+        "territorial_summary": "Mi’kma’ki / Maritime region; local territorial histories need separate research.",
+        "overlord_or_composite_ids": [],
+        "claims_and_control_caution": "Local chiefs, districts and councils must be distinguished. This source does not establish when a seven-district structure or grand council existed; do not impose it on summer 1180. Locator context has no date-certified borders or province allocation.",
+        "source_ids": [
+          "S094"
+        ],
+        "geographic_precision": "regional_locator_undated_not_owner_mapping",
+        "review_status": "partial_review"
+      },
+      {
+        "territorial_reference_id": "TR-0356",
+        "entity_id": "DLVA-0356",
+        "snapshot_date": null,
+        "political_centres": null,
+        "territorial_summary": "Northern New England and connected St. Lawrence communities; movements are dated separately.",
+        "overlord_or_composite_ids": [],
+        "claims_and_control_caution": "Odanak’s early-modern settlement history neither dates all Abenaki origins nor identifies a single northern New England government in 1180. Abenaki is not synonymous with the wider Wabanaki coalition. Locator context has no date-certified borders or province allocation.",
+        "source_ids": [
+          "S095"
+        ],
+        "geographic_precision": "regional_locator_undated_not_owner_mapping",
+        "review_status": "partial_review"
+      },
+      {
+        "territorial_reference_id": "TR-0357",
+        "entity_id": "DLVA-0357",
+        "snapshot_date": null,
+        "political_centres": null,
+        "territorial_summary": "Northern Florida and southern Georgia; St. Augustine evidence is local.",
+        "overlord_or_composite_ids": [],
+        "claims_and_control_caution": "No unified Timucua kingdom. Seloy is a 1565 local ruler, not a medieval pan-Timucua sovereign. The Mayaimi_Lu_province assignment requires geographic/identity review by the map workstream. Locator context has no date-certified borders or province allocation.",
+        "source_ids": [
+          "S096",
+          "S097"
+        ],
+        "geographic_precision": "regional_locator_undated_not_owner_mapping",
+        "review_status": "partial_review"
+      },
+      {
+        "territorial_reference_id": "TR-0358",
+        "entity_id": "DLVA-0358",
+        "snapshot_date": null,
+        "political_centres": null,
+        "territorial_summary": "James Bay / Eeyou Istchee; current community geography is a locator only.",
+        "overlord_or_composite_ids": [],
+        "claims_and_control_caution": "Cree communities predate their present political institutions. The Grand Council was established in 1974 and is not the represented 1180 government; no medieval common ruler or founding year is assigned. Locator context has no date-certified borders or province allocation.",
+        "source_ids": [
+          "S098",
+          "S099"
+        ],
+        "geographic_precision": "regional_locator_undated_not_owner_mapping",
+        "review_status": "partial_review"
+      },
+      {
+        "territorial_reference_id": "TR-0359",
+        "entity_id": "DLVA-0359",
+        "snapshot_date": null,
+        "political_centres": null,
+        "territorial_summary": "Great Lakes and connected migration traditions; later distributions are not medieval boundaries.",
+        "overlord_or_composite_ids": [],
+        "claims_and_control_caution": "The editor uses an Anishinaabe umbrella label. This link is a research association, not equivalence of Ojibwe, all Anishinaabe or the Three Fires. Migration traditions do not fix a government in 1180. Locator context has no date-certified borders or province allocation.",
+        "source_ids": [
+          "S100",
+          "S105"
+        ],
+        "geographic_precision": "regional_locator_undated_not_owner_mapping",
+        "review_status": "partial_review"
+      },
+      {
+        "territorial_reference_id": "TR-0360",
+        "entity_id": "DLVA-0360",
+        "snapshot_date": null,
+        "political_centres": null,
+        "territorial_summary": "Ottawa Valley and connected waters; local communities and land use need dated research.",
+        "overlord_or_composite_ids": [],
+        "claims_and_control_caution": "Pikwàkanagàn’s account supports regional ancestry, not one ancient Ottawa Valley kingdom. The 1603 encounter is an attestation rather than an origin; later reserve organization is not projected backward. Locator context has no date-certified borders or province allocation.",
+        "source_ids": [
+          "S101"
+        ],
+        "geographic_precision": "regional_locator_undated_not_owner_mapping",
+        "review_status": "partial_review"
+      },
+      {
+        "territorial_reference_id": "TR-0361",
+        "entity_id": "DLVA-0361",
+        "snapshot_date": null,
+        "political_centres": null,
+        "territorial_summary": "Northeastern Quebec and Labrador; the three editor districts are not certified political borders.",
+        "overlord_or_composite_ids": [],
+        "claims_and_control_caution": "Long regional continuity does not establish a unified medieval government, exact ethnogenesis or particular band boundaries. Archaeological evidence and named community histories remain to be joined. Locator context has no date-certified borders or province allocation.",
+        "source_ids": [
+          "S102"
+        ],
+        "geographic_precision": "regional_locator_undated_not_owner_mapping",
+        "review_status": "partial_review"
+      },
+      {
+        "territorial_reference_id": "TR-0362",
+        "entity_id": "DLVA-0362",
+        "snapshot_date": null,
+        "political_centres": null,
+        "territorial_summary": "Northern Plains; no automatic attribution of every archaeological tradition to Blackfoot.",
+        "overlord_or_composite_ids": [],
+        "claims_and_control_caution": "The editor label is Northern Plains Communities, broader than Blackfoot. This is a candidate research association, not a certified ethnic owner mapping. Early-eighteenth-century horse use is not a medieval military characteristic. Locator context has no date-certified borders or province allocation.",
+        "source_ids": [
+          "S103"
+        ],
+        "geographic_precision": "regional_locator_undated_not_owner_mapping",
+        "review_status": "partial_review"
+      },
+      {
+        "territorial_reference_id": "TR-0363",
+        "entity_id": "DLVA-0363",
+        "snapshot_date": null,
+        "political_centres": null,
+        "territorial_summary": "Mni Sota / Upper Mississippi context; origin traditions and archaeology have distinct evidentiary roles.",
+        "overlord_or_composite_ids": [],
+        "claims_and_control_caution": "Upper Mississippi Communities is a broad editor label. Dakota origin traditions do not certify each medieval site or one unified Sioux state; later alliance and conflict periods are separate evidence. Locator context has no date-certified borders or province allocation.",
+        "source_ids": [
+          "S104",
+          "S105"
+        ],
+        "geographic_precision": "regional_locator_undated_not_owner_mapping",
+        "review_status": "partial_review"
+      },
+      {
+        "territorial_reference_id": "TR-0364",
+        "entity_id": "DLVA-0364",
+        "snapshot_date": null,
+        "political_centres": null,
+        "territorial_summary": "Marajó Island, Amazon mouth; Camutins is one studied mound group.",
+        "overlord_or_composite_ids": [],
+        "claims_and_control_caution": "Read abstract/preview only. Multiple-chiefdom interpretation is a research model, not proof of one Marajoara kingdom. Phase bounds and site-specific 1000/1180/1320/1548 applicability remain unresolved. Locator context has no date-certified borders or province allocation.",
+        "source_ids": [
+          "S106",
+          "S107"
+        ],
+        "geographic_precision": "regional_locator_undated_not_owner_mapping",
+        "review_status": "partial_review"
       }
     ],
     "Relationships": [
@@ -42168,6 +44494,21 @@
           "S001"
         ],
         "note": "Separate Scots law survives institutional union.",
+        "review_status": "partial_review"
+      },
+      {
+        "relationship_id": "RL-0030",
+        "subject_id": "DLVA-0366",
+        "object_id": "DLVA-0365",
+        "relationship_type": "member_commune_of_league",
+        "period_begin": "1167",
+        "period_end": null,
+        "date_precision": "year_membership_renewals_require_review",
+        "source_ids": [
+          "S108",
+          "S109"
+        ],
+        "note": "Membership does not imply annexation of the commune or automatic control of other league members.",
         "review_status": "partial_review"
       }
     ],
@@ -43148,8 +45489,11 @@
       {
         "entity_id": "DLVA-0084",
         "canonical_name": "Duchy of Milan",
-        "review_status": "unreviewed_inherited",
-        "fields_with_review": [],
+        "review_status": "partial_review",
+        "fields_with_review": [
+          "caution",
+          "start_precision"
+        ],
         "behavioural_phase_count": 0,
         "territorial_reference_count": 0,
         "behaviour_coverage": "not_researched",
@@ -44234,8 +46578,10 @@
       {
         "entity_id": "DLVA-0180",
         "canonical_name": "Zengid states",
-        "review_status": "unreviewed_inherited",
-        "fields_with_review": [],
+        "review_status": "partial_review",
+        "fields_with_review": [
+          "caution"
+        ],
         "behavioural_phase_count": 0,
         "territorial_reference_count": 0,
         "behaviour_coverage": "not_researched",
@@ -46233,6 +48579,264 @@
         "behaviour_coverage": "not_researched",
         "full_entry_verified": false,
         "priority": "P2"
+      },
+      {
+        "entity_id": "DLVA-0352",
+        "canonical_name": "Caddo communities (reference category)",
+        "review_status": "partial_review",
+        "fields_with_review": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "behavioural_phase_count": 1,
+        "territorial_reference_count": 1,
+        "behaviour_coverage": "partial",
+        "full_entry_verified": false,
+        "priority": "P2"
+      },
+      {
+        "entity_id": "DLVA-0353",
+        "canonical_name": "Ancestral Wichita communities (reference category)",
+        "review_status": "partial_review",
+        "fields_with_review": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "behavioural_phase_count": 2,
+        "territorial_reference_count": 1,
+        "behaviour_coverage": "partial",
+        "full_entry_verified": false,
+        "priority": "P2"
+      },
+      {
+        "entity_id": "DLVA-0354",
+        "canonical_name": "Pawnee communities and ancestors (reference category)",
+        "review_status": "partial_review",
+        "fields_with_review": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "behavioural_phase_count": 0,
+        "territorial_reference_count": 1,
+        "behaviour_coverage": "not_researched",
+        "full_entry_verified": false,
+        "priority": "P2"
+      },
+      {
+        "entity_id": "DLVA-0355",
+        "canonical_name": "Mi’kmaq communities (reference category)",
+        "review_status": "partial_review",
+        "fields_with_review": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "behavioural_phase_count": 0,
+        "territorial_reference_count": 1,
+        "behaviour_coverage": "not_researched",
+        "full_entry_verified": false,
+        "priority": "P2"
+      },
+      {
+        "entity_id": "DLVA-0356",
+        "canonical_name": "Abenaki communities (reference category)",
+        "review_status": "partial_review",
+        "fields_with_review": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "behavioural_phase_count": 1,
+        "territorial_reference_count": 1,
+        "behaviour_coverage": "partial",
+        "full_entry_verified": false,
+        "priority": "P2"
+      },
+      {
+        "entity_id": "DLVA-0357",
+        "canonical_name": "Timucua-speaking chiefdoms (reference category)",
+        "review_status": "partial_review",
+        "fields_with_review": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "behavioural_phase_count": 0,
+        "territorial_reference_count": 1,
+        "behaviour_coverage": "not_researched",
+        "full_entry_verified": false,
+        "priority": "P2"
+      },
+      {
+        "entity_id": "DLVA-0358",
+        "canonical_name": "Eeyou / James Bay Cree communities (reference category)",
+        "review_status": "partial_review",
+        "fields_with_review": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "behavioural_phase_count": 0,
+        "territorial_reference_count": 1,
+        "behaviour_coverage": "not_researched",
+        "full_entry_verified": false,
+        "priority": "P2"
+      },
+      {
+        "entity_id": "DLVA-0359",
+        "canonical_name": "Ojibwe and related Anishinaabe communities (reference category)",
+        "review_status": "partial_review",
+        "fields_with_review": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "behavioural_phase_count": 0,
+        "territorial_reference_count": 1,
+        "behaviour_coverage": "not_researched",
+        "full_entry_verified": false,
+        "priority": "P2"
+      },
+      {
+        "entity_id": "DLVA-0360",
+        "canonical_name": "Ottawa Valley Algonquin communities (reference category)",
+        "review_status": "partial_review",
+        "fields_with_review": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "behavioural_phase_count": 0,
+        "territorial_reference_count": 1,
+        "behaviour_coverage": "not_researched",
+        "full_entry_verified": false,
+        "priority": "P2"
+      },
+      {
+        "entity_id": "DLVA-0361",
+        "canonical_name": "Innu communities and ancestors (reference category)",
+        "review_status": "partial_review",
+        "fields_with_review": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "behavioural_phase_count": 0,
+        "territorial_reference_count": 1,
+        "behaviour_coverage": "not_researched",
+        "full_entry_verified": false,
+        "priority": "P2"
+      },
+      {
+        "entity_id": "DLVA-0362",
+        "canonical_name": "Niitsitapi / Blackfoot communities (reference category)",
+        "review_status": "partial_review",
+        "fields_with_review": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "behavioural_phase_count": 1,
+        "territorial_reference_count": 1,
+        "behaviour_coverage": "partial",
+        "full_entry_verified": false,
+        "priority": "P2"
+      },
+      {
+        "entity_id": "DLVA-0363",
+        "canonical_name": "Dakota communities (reference category)",
+        "review_status": "partial_review",
+        "fields_with_review": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "behavioural_phase_count": 2,
+        "territorial_reference_count": 1,
+        "behaviour_coverage": "partial",
+        "full_entry_verified": false,
+        "priority": "P2"
+      },
+      {
+        "entity_id": "DLVA-0364",
+        "canonical_name": "Marajoara archaeological communities (reference category)",
+        "review_status": "partial_review",
+        "fields_with_review": [
+          "reference_identity_and_scope_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "behavioural_phase_count": 0,
+        "territorial_reference_count": 1,
+        "behaviour_coverage": "not_researched",
+        "full_entry_verified": false,
+        "priority": "P2"
+      },
+      {
+        "entity_id": "DLVA-0365",
+        "canonical_name": "Lombard League",
+        "review_status": "partial_review",
+        "fields_with_review": [
+          "1167_formation_year_only",
+          "1180_truce_context_only",
+          "institutional_identity",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "behavioural_phase_count": 2,
+        "territorial_reference_count": 0,
+        "behaviour_coverage": "partial",
+        "full_entry_verified": false,
+        "priority": "P2"
+      },
+      {
+        "entity_id": "DLVA-0366",
+        "canonical_name": "Commune of Milan",
+        "review_status": "partial_review",
+        "fields_with_review": [
+          "institutional_identity",
+          "reconstruction_and_1180_context_only",
+          "snapshot_1000-01-01",
+          "snapshot_1180-01-01",
+          "snapshot_1320-01-01",
+          "snapshot_1548-01-01"
+        ],
+        "behavioural_phase_count": 0,
+        "territorial_reference_count": 0,
+        "behaviour_coverage": "not_researched",
+        "full_entry_verified": false,
+        "priority": "P2"
       }
     ],
     "Research queue": [
@@ -46560,6 +49164,173 @@
         "issue_type": "competing_chronologies",
         "finding": "Mayapán's inherited 1441 endpoint differs from INAH's c.1450 archaeological chronology",
         "required_action": "Distinguish revolt narratives, political fragmentation and archaeological abandonment rather than selecting an unsupported exact end.",
+        "status": "open"
+      },
+      {
+        "issue_id": "RQ-IDENTITY-0352",
+        "priority": "P1",
+        "record_ids": [
+          "DLVA-0352"
+        ],
+        "issue_type": "dated_community_identity",
+        "finding": "Reference category identified; local government, date-specific identity and represented territory remain unresolved.",
+        "required_action": "Use community and specialist evidence to identify local political units at each snapshot and the summer fixture; distinguish ancestry from institutions. Multiple named communities and ceremonial centres, not one Caddo state. Archaeological periodization does not identify the government represented by Chish_Bikeyand_province.",
+        "status": "open"
+      },
+      {
+        "issue_id": "RQ-IDENTITY-0353",
+        "priority": "P1",
+        "record_ids": [
+          "DLVA-0353"
+        ],
+        "issue_type": "dated_community_identity",
+        "finding": "Reference category identified; local government, date-specific identity and represented territory remain unresolved.",
+        "required_action": "Use community and specialist evidence to identify local political units at each snapshot and the summer fixture; distinguish ancestry from institutions. Possible Plains Village ancestry is not proof that every site was Wichita. Quivira contact in 1541 is not a 1541 foundation or evidence of one 1180 state.",
+        "status": "open"
+      },
+      {
+        "issue_id": "RQ-IDENTITY-0354",
+        "priority": "P1",
+        "record_ids": [
+          "DLVA-0354"
+        ],
+        "issue_type": "dated_community_identity",
+        "finding": "Reference category identified; local government, date-specific identity and represented territory remain unresolved.",
+        "required_action": "Use community and specialist evidence to identify local political units at each snapshot and the summer fixture; distinguish ancestry from institutions. Four-band identification in a modern historical account is not a dated certificate for each band in 1180. Broad antiquity and population claims are not exact foundation data.",
+        "status": "open"
+      },
+      {
+        "issue_id": "RQ-IDENTITY-0355",
+        "priority": "P1",
+        "record_ids": [
+          "DLVA-0355"
+        ],
+        "issue_type": "dated_community_identity",
+        "finding": "Reference category identified; local government, date-specific identity and represented territory remain unresolved.",
+        "required_action": "Use community and specialist evidence to identify local political units at each snapshot and the summer fixture; distinguish ancestry from institutions. Local chiefs, districts and councils must be distinguished. This source does not establish when a seven-district structure or grand council existed; do not impose it on summer 1180.",
+        "status": "open"
+      },
+      {
+        "issue_id": "RQ-IDENTITY-0356",
+        "priority": "P1",
+        "record_ids": [
+          "DLVA-0356"
+        ],
+        "issue_type": "dated_community_identity",
+        "finding": "Reference category identified; local government, date-specific identity and represented territory remain unresolved.",
+        "required_action": "Use community and specialist evidence to identify local political units at each snapshot and the summer fixture; distinguish ancestry from institutions. Odanak’s early-modern settlement history neither dates all Abenaki origins nor identifies a single northern New England government in 1180. Abenaki is not synonymous with the wider Wabanaki coalition.",
+        "status": "open"
+      },
+      {
+        "issue_id": "RQ-IDENTITY-0357",
+        "priority": "P1",
+        "record_ids": [
+          "DLVA-0357"
+        ],
+        "issue_type": "dated_community_identity",
+        "finding": "Reference category identified; local government, date-specific identity and represented territory remain unresolved.",
+        "required_action": "Use community and specialist evidence to identify local political units at each snapshot and the summer fixture; distinguish ancestry from institutions. No unified Timucua kingdom. Seloy is a 1565 local ruler, not a medieval pan-Timucua sovereign. The Mayaimi_Lu_province assignment requires geographic/identity review by the map workstream.",
+        "status": "open"
+      },
+      {
+        "issue_id": "RQ-IDENTITY-0358",
+        "priority": "P1",
+        "record_ids": [
+          "DLVA-0358"
+        ],
+        "issue_type": "dated_community_identity",
+        "finding": "Reference category identified; local government, date-specific identity and represented territory remain unresolved.",
+        "required_action": "Use community and specialist evidence to identify local political units at each snapshot and the summer fixture; distinguish ancestry from institutions. Cree communities predate their present political institutions. The Grand Council was established in 1974 and is not the represented 1180 government; no medieval common ruler or founding year is assigned.",
+        "status": "open"
+      },
+      {
+        "issue_id": "RQ-IDENTITY-0359",
+        "priority": "P1",
+        "record_ids": [
+          "DLVA-0359"
+        ],
+        "issue_type": "dated_community_identity",
+        "finding": "Reference category identified; local government, date-specific identity and represented territory remain unresolved.",
+        "required_action": "Use community and specialist evidence to identify local political units at each snapshot and the summer fixture; distinguish ancestry from institutions. The editor uses an Anishinaabe umbrella label. This link is a research association, not equivalence of Ojibwe, all Anishinaabe or the Three Fires. Migration traditions do not fix a government in 1180.",
+        "status": "open"
+      },
+      {
+        "issue_id": "RQ-IDENTITY-0360",
+        "priority": "P1",
+        "record_ids": [
+          "DLVA-0360"
+        ],
+        "issue_type": "dated_community_identity",
+        "finding": "Reference category identified; local government, date-specific identity and represented territory remain unresolved.",
+        "required_action": "Use community and specialist evidence to identify local political units at each snapshot and the summer fixture; distinguish ancestry from institutions. Pikwàkanagàn’s account supports regional ancestry, not one ancient Ottawa Valley kingdom. The 1603 encounter is an attestation rather than an origin; later reserve organization is not projected backward.",
+        "status": "open"
+      },
+      {
+        "issue_id": "RQ-IDENTITY-0361",
+        "priority": "P1",
+        "record_ids": [
+          "DLVA-0361"
+        ],
+        "issue_type": "dated_community_identity",
+        "finding": "Reference category identified; local government, date-specific identity and represented territory remain unresolved.",
+        "required_action": "Use community and specialist evidence to identify local political units at each snapshot and the summer fixture; distinguish ancestry from institutions. Long regional continuity does not establish a unified medieval government, exact ethnogenesis or particular band boundaries. Archaeological evidence and named community histories remain to be joined.",
+        "status": "open"
+      },
+      {
+        "issue_id": "RQ-IDENTITY-0362",
+        "priority": "P1",
+        "record_ids": [
+          "DLVA-0362"
+        ],
+        "issue_type": "dated_community_identity",
+        "finding": "Reference category identified; local government, date-specific identity and represented territory remain unresolved.",
+        "required_action": "Use community and specialist evidence to identify local political units at each snapshot and the summer fixture; distinguish ancestry from institutions. The editor label is Northern Plains Communities, broader than Blackfoot. This is a candidate research association, not a certified ethnic owner mapping. Early-eighteenth-century horse use is not a medieval military characteristic.",
+        "status": "open"
+      },
+      {
+        "issue_id": "RQ-IDENTITY-0363",
+        "priority": "P1",
+        "record_ids": [
+          "DLVA-0363"
+        ],
+        "issue_type": "dated_community_identity",
+        "finding": "Reference category identified; local government, date-specific identity and represented territory remain unresolved.",
+        "required_action": "Use community and specialist evidence to identify local political units at each snapshot and the summer fixture; distinguish ancestry from institutions. Upper Mississippi Communities is a broad editor label. Dakota origin traditions do not certify each medieval site or one unified Sioux state; later alliance and conflict periods are separate evidence.",
+        "status": "open"
+      },
+      {
+        "issue_id": "RQ-IDENTITY-0364",
+        "priority": "P1",
+        "record_ids": [
+          "DLVA-0364"
+        ],
+        "issue_type": "dated_community_identity",
+        "finding": "Reference category identified; local government, date-specific identity and represented territory remain unresolved.",
+        "required_action": "Use community and specialist evidence to identify local political units at each snapshot and the summer fixture; distinguish ancestry from institutions. Read abstract/preview only. Multiple-chiefdom interpretation is a research model, not proof of one Marajoara kingdom. Phase bounds and site-specific 1000/1180/1320/1548 applicability remain unresolved.",
+        "status": "open"
+      },
+      {
+        "issue_id": "RQ-INSTITUTION-0365",
+        "priority": "P1",
+        "record_ids": [
+          "DLVA-0084",
+          "DLVA-0365",
+          "DLVA-0366"
+        ],
+        "issue_type": "league_commune_duchy",
+        "finding": "Distinct institutional references added; first/renewed league episodes, communal origin and actual 1180 member jurisdiction still need primary evidence.",
+        "required_action": "Verify league instruments, contemporary consular records, 1183 treaty and 1395 diploma; do not accept 1045 as exact communal foundation from one overview.",
+        "status": "open"
+      },
+      {
+        "issue_id": "RQ-BRANCH-0180",
+        "priority": "P1",
+        "record_ids": [
+          "DLVA-0180"
+        ],
+        "issue_type": "zengid_branch_succession",
+        "finding": "Secondary overview confirms branches but does not resolve Mosul succession within 1180 or warrant recertifying the aggregate endpoint.",
+        "required_action": "Consult specialist/primary evidence for Aleppo, Mosul and Sinjar rulers and succession dates; preserve both editor governments and allocate branch IDs after sufficient verification.",
         "status": "open"
       },
       {
@@ -50610,6 +53381,216 @@
         "evidence_scope": "Ayyubid, Mamluk and Ottoman Egyptian political sequence.",
         "retrieval_ref": "turn10search11",
         "quality": "institutional_or_scholarly"
+      },
+      {
+        "source_id": "S090",
+        "title": "Tejas Main",
+        "url": "https://www.texasbeyondhistory.net/tejas/",
+        "publisher": "Texas Beyond History, University of Texas; developed with the Caddo Nation",
+        "verified_on": "2026-10-30",
+        "evidence_scope": "Multiple named Caddo groups and river-valley homeland; project credits document Caddo participation. No unified medieval state or editor province identification.",
+        "retrieval_ref": "source-access.json#S090",
+        "quality": "specialist_community_collaboration"
+      },
+      {
+        "source_id": "S091",
+        "title": "Tejas > Caddo Ancestors > Early Caddo",
+        "url": "https://www.texasbeyondhistory.net/tejas/ancestors/early.html",
+        "publisher": "Texas Beyond History, Caddo Ancestors",
+        "verified_on": "2026-10-30",
+        "evidence_scope": "Approximate Emerging/Early Caddo archaeological periods and ceremonial communities. Period boundaries are explicitly approximate, not government founding dates.",
+        "retrieval_ref": "source-access.json#S091",
+        "quality": "specialist_community_collaboration"
+      },
+      {
+        "source_id": "S092",
+        "title": "In the Beginning: 1540-1750 - Wichita and Affiliated Tribes",
+        "url": "https://wichitatribe.com/culture/history/in-the-beginning-1540-1750/",
+        "publisher": "Wichita and Affiliated Tribes",
+        "verified_on": "2026-10-30",
+        "evidence_scope": "Tribal account distinguishes possible Plains Village ancestry, Washita changes around 1350–1450, and Coronado contact in 1541; no certified 1180 polity or border.",
+        "retrieval_ref": "source-access.json#S092",
+        "quality": "Indigenous_institution_or_community_account"
+      },
+      {
+        "source_id": "S093",
+        "title": "Pawnee History | Pawnee Nation of Oklahoma",
+        "url": "https://pawneenation.org/pawnee-history/",
+        "publisher": "Pawnee Nation",
+        "verified_on": "2026-10-30",
+        "evidence_scope": "Pawnee self-history and four named bands; its broad antiquity narrative does not date each band or certify a Central Plains government in 1180. Population estimates are not adopted.",
+        "retrieval_ref": "source-access.json#S093",
+        "quality": "Indigenous_institution_or_community_account"
+      },
+      {
+        "source_id": "S094",
+        "title": "Mi'kmaw Daily Life - Organization",
+        "url": "https://www.muiniskw.org/pgCulture1b.htm",
+        "publisher": "Mi’kmaq Spirit, Muin’iskw and Crowfeather",
+        "verified_on": "2026-10-30",
+        "evidence_scope": "Community-authored account of local chiefs, districts and councils; used only for plurality of political organization. Institutional antiquity and a medieval seven-district configuration remain unverified.",
+        "retrieval_ref": "source-access.json#S094",
+        "quality": "community_authored_secondary_account"
+      },
+      {
+        "source_id": "S095",
+        "title": "History - Odanak Abenaki Council",
+        "url": "https://caodanak.com/en/history/",
+        "publisher": "Odanak Abenaki Council",
+        "verified_on": "2026-10-30",
+        "evidence_scope": "Abenaki movement to the Sillery area in 1676–1680, later Chaudière residence and early-eighteenth-century Odanak/Wôlinak settlement. These are community relocations, not founding or extinction of all Abenaki.",
+        "retrieval_ref": "source-access.json#S095",
+        "quality": "Indigenous_institution_or_community_account"
+      },
+      {
+        "source_id": "S096",
+        "title": "The Timucua: North Florida’s Early People - Timucuan Ecological & Historic Preserve (U.S. National Park Service)",
+        "url": "https://www.nps.gov/timu/learn/historyculture/timupeople.htm",
+        "publisher": "US National Park Service, Timucuan Preserve",
+        "verified_on": "2026-10-30",
+        "evidence_scope": "Timucua dialect communities were politically distinct in northern Florida/southern Georgia. Linguistic grouping does not identify a single state or establish Mayaimi ownership.",
+        "retrieval_ref": "source-access.json#S096",
+        "quality": "institutional_historical_summary"
+      },
+      {
+        "source_id": "S097",
+        "title": "The Timucua in St. Augustine – St. Augustine: America's Ancient City",
+        "url": "https://www.floridamuseum.ufl.edu/staugustine/timeline/the-timucua-in-st-augustine/",
+        "publisher": "Florida Museum of Natural History, University of Florida",
+        "verified_on": "2026-10-30",
+        "evidence_scope": "St. Augustine-area Timucua chiefdoms, archaeology and Seloy in 1565. Local evidence and later chief names must not be projected onto all Timucua or back to 1180.",
+        "retrieval_ref": "source-access.json#S097",
+        "quality": "specialist_archaeological_summary"
+      },
+      {
+        "source_id": "S098",
+        "title": "The Eeyou of Eeyou Istchee | The Grand Council of the Crees (Eeyou Istchee)",
+        "url": "https://www.cngov.ca/community-culture/communities/",
+        "publisher": "Cree Nation Government / Grand Council of the Crees (Eeyou Istchee)",
+        "verified_on": "2026-10-30",
+        "evidence_scope": "Eeyou Istchee self-identification, James Bay regional context and distinct community histories. Modern community lists and political organization are not a medieval map.",
+        "retrieval_ref": "source-access.json#S098",
+        "quality": "Indigenous_institution_or_community_account"
+      },
+      {
+        "source_id": "S099",
+        "title": "Timeline | The Grand Council of the Crees (Eeyou Istchee)",
+        "url": "https://www.cngov.ca/community-culture/timeline/",
+        "publisher": "Cree Nation Government / Grand Council of the Crees (Eeyou Istchee)",
+        "verified_on": "2026-10-30",
+        "evidence_scope": "Grand Council establishment in August 1974; explicitly excludes assigning that modern institution to the 1000–1799 registry interval. Does not date Cree origins.",
+        "retrieval_ref": "source-access.json#S099",
+        "quality": "Indigenous_institution_or_community_account"
+      },
+      {
+        "source_id": "S100",
+        "title": "About Us – anishinabek.ca",
+        "url": "https://www.anishinabek.ca/about-us/",
+        "publisher": "Anishinabek Nation",
+        "verified_on": "2026-10-30",
+        "evidence_scope": "Distinguishes Ojibway, Odawa and Potawatomi within the Three Fires; discusses seventeenth/eighteenth-century diplomacy. Modern secretariat dates and general precontact claims do not fix a 1180 confederacy date.",
+        "retrieval_ref": "source-access.json#S100",
+        "quality": "Indigenous_institution_or_community_account"
+      },
+      {
+        "source_id": "S101",
+        "title": "Our History | Algonquins of Pikwàkanagàn First Nation",
+        "url": "https://www.algonquinsofpikwakanagan.com/pikwakanagan/our-history/",
+        "publisher": "Algonquins of Pikwàkanagàn First Nation",
+        "verified_on": "2026-10-30",
+        "evidence_scope": "Community account of Ottawa Valley ancestry and Omàmiwinini self-identification; 1603 contact is an attestation, not a founding date. Archaeological antiquity does not establish one government.",
+        "retrieval_ref": "source-access.json#S101",
+        "quality": "Indigenous_institution_or_community_account"
+      },
+      {
+        "source_id": "S102",
+        "title": "Découvrir la culture innue | innu-aitun | Institut Tshakapesh",
+        "url": "https://www.tshakapesh.ca/culture/decouvrir-la-culture-innue/",
+        "publisher": "Institut Tshakapesh",
+        "verified_on": "2026-10-30",
+        "evidence_scope": "Innu cultural institution identifies long-standing communities of Labrador/northeastern Quebec and the older Montagnais label. Does not certify any particular medieval band or provincial boundary.",
+        "retrieval_ref": "source-access.json#S102",
+        "quality": "Indigenous_institution_or_community_account"
+      },
+      {
+        "source_id": "S103",
+        "title": "Our Culture - Blackfoot Crossing",
+        "url": "https://blackfootcrossing.ca/our-culture/",
+        "publisher": "Blackfoot Crossing Historical Park, Siksika",
+        "verified_on": "2026-10-30",
+        "evidence_scope": "Siksika/Niitsitapi cultural account distinguishes pedestrian buffalo hunting and later horse use, placed in the early 1700s. This is not evidence that all Northern Plains archaeology is Blackfoot.",
+        "retrieval_ref": "source-access.json#S103",
+        "quality": "Indigenous_institution_or_community_account"
+      },
+      {
+        "source_id": "S104",
+        "title": "The Dakota People | Minnesota Historical Society",
+        "url": "https://www.mnhs.org/fortsnelling/learn/native-americans/dakota-people",
+        "publisher": "Minnesota Historical Society",
+        "verified_on": "2026-10-30",
+        "evidence_scope": "Dakota origin traditions, multiple communities and kin-based governance. Current group geography and generalized historical practices do not fix the political identity of an Upper Mississippi site in 1180.",
+        "retrieval_ref": "source-access.json#S104",
+        "quality": "institutional_historical_summary"
+      },
+      {
+        "source_id": "S105",
+        "title": "The Ojibwe People | Minnesota Historical Society",
+        "url": "https://www.mnhs.org/fortsnelling/learn/native-americans/ojibwe-people",
+        "publisher": "Minnesota Historical Society",
+        "verified_on": "2026-10-30",
+        "evidence_scope": "Ojibwe migration as a multi-century process; 1679 Dakota alliance and later conflict in 1736–1760. Used for dated relationship context, not exact medieval migration or inherited national temperament.",
+        "retrieval_ref": "source-access.json#S105",
+        "quality": "institutional_historical_summary"
+      },
+      {
+        "source_id": "S106",
+        "title": "ETD | The Camutins Chiefdom: Rise and Development of Social Complexity on Marajo Island, Brazilian Amazon | ID: a5002c66-5b27-4bf6-8bb5-55a5a585e1e8 | Hyku Commons",
+        "url": "https://d-scholarship.pitt.edu/9161/",
+        "publisher": "Denise Pahl Schaan, University of Pittsburgh dissertation, 2004",
+        "verified_on": "2026-10-30",
+        "evidence_scope": "Read repository abstract only: Camutins mound cluster and a model of multiple competing chiefdoms. Dissertation PDF access failed; phase dates and site-level chronology have not been reviewed.",
+        "retrieval_ref": "source-access.json#S106",
+        "quality": "primary_archaeological_research_abstract"
+      },
+      {
+        "source_id": "S107",
+        "title": "The Nonagricultural Chiefdoms of Marajó Island | Springer Nature Link",
+        "url": "https://link.springer.com/chapter/10.1007/978-0-387-74907-5_19",
+        "publisher": "Denise Pahl Schaan, The Nonagricultural Chiefdoms of Marajó Island",
+        "verified_on": "2026-10-30",
+        "evidence_scope": "Accessible chapter introduction distinguishes Marajoara archaeological phase from other Marajó phases. Subscription body was not read; no political calendar or unified island government inferred.",
+        "retrieval_ref": "source-access.json#S107",
+        "quality": "specialist_research_preview"
+      },
+      {
+        "source_id": "S108",
+        "title": "Lombard League | Holy Roman Empire, Papal States, Guelfs | Britannica",
+        "url": "https://www.britannica.com/topic/Lombard-League",
+        "publisher": "Encyclopaedia Britannica",
+        "verified_on": "2026-10-30",
+        "evidence_scope": "League of communes, 1167 foundation, 1177–1183 truce, 1183 settlement, later renewals and disappearance after 1250. Narrow secondary summary; membership and treaty text still require primary verification.",
+        "retrieval_ref": "source-access.json#S108",
+        "quality": "edited_secondary_reference"
+      },
+      {
+        "source_id": "S109",
+        "title": "Milan - Roman, Medieval, Renaissance | Britannica",
+        "url": "https://www.britannica.com/place/Milan-Italy/History",
+        "publisher": "John Foot and Encyclopaedia Britannica editors",
+        "verified_on": "2026-10-30",
+        "evidence_scope": "Distinguishes Milanese commune, destruction/reconstruction, lordship and ducal title in 1395. The overview’s 1045 commune-origin assertion is not accepted as an exact founding date without corroboration.",
+        "retrieval_ref": "source-access.json#S109",
+        "quality": "edited_secondary_reference"
+      },
+      {
+        "source_id": "S110",
+        "title": "Zangid dynasty | History, Architecture, & Facts | Britannica",
+        "url": "https://www.britannica.com/topic/Zangid-dynasty",
+        "publisher": "Encyclopaedia Britannica",
+        "verified_on": "2026-10-30",
+        "evidence_scope": "Distinct Syrian, Mosul and Sinjar branches; overview chronology does not independently settle the 1180 Mosul succession or certify each editor assignment. Inherited endpoint remains under review.",
+        "retrieval_ref": "source-access.json#S110",
+        "quality": "edited_secondary_reference"
       }
     ],
     "Amendments": [
@@ -51000,8 +53981,8 @@
         "change_id": "CH-0033",
         "entity_id": "DLVA-0024",
         "field": "alternate_names",
-        "previous_value": null,
-        "revised_value": "Angevin Empire",
+        "previous_value": "[]",
+        "revised_value": "[\"Angevin Empire\"]",
         "reason": "Add a documented alternate label; aliases do not assert modern national identity.",
         "source_ids": [
           "S015"
@@ -51012,8 +53993,8 @@
         "change_id": "CH-0034",
         "entity_id": "DLVA-0154",
         "field": "alternate_names",
-        "previous_value": null,
-        "revised_value": "Empire of the Romans; Byzantium",
+        "previous_value": "[]",
+        "revised_value": "[\"Empire of the Romans\",\"Byzantium\"]",
         "reason": "Add a documented alternate label; aliases do not assert modern national identity.",
         "source_ids": [
           "S005"
@@ -51024,8 +54005,8 @@
         "change_id": "CH-0035",
         "entity_id": "DLVA-0333",
         "field": "alternate_names",
-        "previous_value": null,
-        "revised_value": "Ghana; Wagadu",
+        "previous_value": "[]",
+        "revised_value": "[\"Ghana\",\"Wagadu\"]",
         "reason": "Add a documented alternate label; aliases do not assert modern national identity.",
         "source_ids": [
           "S020"
@@ -51036,8 +54017,8 @@
         "change_id": "CH-0036",
         "entity_id": "DLVA-0346",
         "field": "alternate_names",
-        "previous_value": null,
-        "revised_value": "Lanna",
+        "previous_value": "[]",
+        "revised_value": "[\"Lanna\"]",
         "reason": "Add a documented alternate label; aliases do not assert modern national identity.",
         "source_ids": [
           "S065"
@@ -51048,11 +54029,48 @@
         "change_id": "CH-0037",
         "entity_id": "DLVA-0351",
         "field": "alternate_names",
-        "previous_value": null,
-        "revised_value": "Gaden Phodrang government",
+        "previous_value": "[]",
+        "revised_value": "[\"Gaden Phodrang government\"]",
         "reason": "Add a documented alternate label; aliases do not assert modern national identity.",
         "source_ids": [
           "S069"
+        ],
+        "verification_scope": "supported_field_amendment"
+      },
+      {
+        "change_id": "CH-0038",
+        "entity_id": "DLVA-0084",
+        "field": "caution",
+        "previous_value": "Habsburg rule in some periods",
+        "revised_value": "Ducal title belongs to 1395 and later phases. DLVA-0365 is the Lombard League and DLVA-0366 the Commune of Milan; their shared editor reference does not merge institutions or backdate the duchy. Existing endpoint and later changes of rule remain under review.",
+        "reason": "Separate league, commune and ducal title while preserving the stable inherited ID and editor placement.",
+        "source_ids": [
+          "S108",
+          "S109"
+        ],
+        "verification_scope": "supported_field_amendment"
+      },
+      {
+        "change_id": "CH-0039",
+        "entity_id": "DLVA-0084",
+        "field": "start_precision",
+        "previous_value": "year_inherited",
+        "revised_value": "year_ducal_title_milestone",
+        "reason": "1395 refers to acquisition of ducal title; day not established in this batch.",
+        "source_ids": [
+          "S109"
+        ],
+        "verification_scope": "supported_field_amendment"
+      },
+      {
+        "change_id": "CH-0040",
+        "entity_id": "DLVA-0180",
+        "field": "caution",
+        "previous_value": "Not one state throughout, branches ended at different dates",
+        "revised_value": "Umbrella reference for distinct Zengid branches, including Syrian, Mosul and Sinjar governments. Branch periods and 1180 Mosul succession need individual evidence; the inherited 1250 endpoint is not recertified by this review.",
+        "reason": "Record directly reviewed branch distinction without assigning rulers from an unresolved summer date.",
+        "source_ids": [
+          "S110"
         ],
         "verification_scope": "supported_field_amendment"
       }
@@ -51062,7 +54080,7 @@
         "dataset": "master_registry",
         "field": "id",
         "type": "string",
-        "definition": "Stable original DLVA ID; never recycled. New IDs append after DLVA-0330."
+        "definition": "Stable DLVA ID; never recycled. New allocations append after the last preserved release ID."
       },
       {
         "dataset": "master_registry",
@@ -51110,7 +54128,7 @@
         "dataset": "snapshots",
         "field": "presence",
         "type": "enum",
-        "definition": "present=listed sourced claims; provisional_present=inherited interval; uncertain=unresolved date; reference_only=not one territorial actor; not_yet; ended_or_transformed; not_as_separate_state."
+        "definition": "present=listed sourced claims; provisional_present=inherited interval; uncertain=unresolved date; reference_only=context applicable but not one territorial actor; not_yet; ended_or_transformed; not_as_separate_state. An undated reference may be uncertain at a snapshot."
       },
       {
         "dataset": "snapshots",

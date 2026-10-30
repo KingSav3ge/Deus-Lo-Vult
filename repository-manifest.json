@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "checkpoint": "world-redraw-v3-runtime-map-fixes-20261030",
-  "branch": "dlva/current",
+  "branch": "main",
   "layout": "One active native data tree and one current standalone download",
   "native_source_commit": "ede21662659ffbc1c99af6525df7245969a09404",
   "native_source_archive_sha256": "9ffcf2958735b0e8d73190a39910baf60864963a6f782a269a7b2dfdb9eda5e5",
@@ -32,19 +32,19 @@
     "AI_profiles": 109
   },
   "historical_registry": {
-    "version": "0.2.0",
-    "records": 351,
-    "behavioural_phases": 33,
+    "version": "0.3.0",
+    "records": 366,
+    "behavioural_phases": 42,
     "formation_designs": 33,
-    "sources": 89,
-    "source_workbook": "DLVA_Historical_Registry_v0.2.0.xlsx",
-    "source_workbook_sha256": "ab0fa536914457df154d051403b0bdf29e1137b472480655bb902c19bfc616ee",
-    "partial_review_entries": 64,
+    "sources": 110,
+    "source_workbook": "DLVA_Historical_Registry_v0.3.0.xlsx",
+    "source_workbook_sha256": "f352642b4897ff0f488769b09d3a8bd787f8b77ff12397ccc9af4084b93e694f",
+    "partial_review_entries": 81,
     "whole_entries_verified": 0,
     "automatic_gameplay_changes": false
   },
   "editor_download": {
-    "asset_url": "https://github.com/KingSav3ge/Deus-Lo-Vult/blob/dlva/current/downloads/dlv-ascendance-current.zip?raw=true",
+    "asset_url": "https://github.com/KingSav3ge/Deus-Lo-Vult/blob/main/downloads/dlv-ascendance-current.zip?raw=true",
     "git_storage": "regular_binary_blob_not_lfs_pointer",
     "contains_actual_native_bytes": true,
     "root": "dlv_ascendance",
@@ -54,5 +54,12 @@
   "runtime_tested": true,
   "local_M2EX_template_received": true,
   "runtime_verified_playable": false,
-  "runtime_map_compatibility": "validation/runtime-map-compatibility/changes.json"
+  "runtime_map_compatibility": "validation/runtime-map-compatibility/changes.json",
+  "source_identity_resolution": {
+    "verified_on": "2026-10-30",
+    "integration_baseline_commit": "e47832befd58fa5f21b938829d6bb6ac248d935d",
+    "previous_declared_branch": "dlva/current",
+    "previous_declared_branch_exists": false,
+    "task_branch": "dlva/registry/community-identities-0.3.0"
+  }
 }

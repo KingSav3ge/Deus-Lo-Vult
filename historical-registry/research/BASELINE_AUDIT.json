@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "inspected_on": "2026-10-30",
+  "repository": "KingSav3ge/Deus-Lo-Vult",
+  "integration_branch": "main",
+  "baseline_commit": "e47832befd58fa5f21b938829d6bb6ac248d935d",
+  "verified_remote_heads": {
+    "refs/heads/dlva/personalities/current-matrix-reconciliation": "6e8fdf2c19b95cc04fa11e03b5b51ffd356e601d",
+    "refs/heads/main": "e47832befd58fa5f21b938829d6bb6ac248d935d"
+  },
+  "branch_resolution": "Live Git and GitHub listings contain main and a separate personalities task branch, but no dlva/current. main remains e47832b; use main for integration and preserve other task branches.",
+  "checkout_resolution": "Managed environment supplied a clean checkout of the requested repository at live main; no duplicate clone or overwrite needed.",
+  "AGENTS_instructions": "No AGENTS.md found in checkout or workspace ancestors.",
+  "pinned_V8_commit": "37f4e4a5f7a3a7ea3cee656eaaddd5ead69d63c4",
+  "V8_archive": {
+    "path": "downloads/ascendance-geography-factions-v8.zip",
+    "bytes": 37813893,
+    "sha256": "a8edeed54bb3e4f7064a041373efe0ee09482d68c50f1beb0f98fa51b37ae14f",
+    "CRC_passed": true,
+    "git_object_recovered": true,
+    "method": "git show pinned_commit:path; full archive bytes inspected"
+  },
+  "current_native_manifest_matches": true,
+  "current_native_files": 391,
+  "current_editor_factions": 93,
+  "assigned_regions": 547,
+  "unique_assigned_regions": 547,
+  "V8_to_current_owner_assignments_exact": true,
+  "ownership_is_historically_certified": false,
+  "frozen_registry_020_workbook_sha256": "ab0fa536914457df154d051403b0bdf29e1137b472480655bb902c19bfc616ee",
+  "frozen_workbook_matches_repository": true,
+  "prior_original_workbook_audit": "Preserved integration-review.json reports legacy binary comparison; this session does not claim to have read the original unversioned workbook.",
+  "included_release_archives": [
+    {
+      "name": "DLVA_V8_Registry_Baseline_v0.1.0.zip",
+      "bytes": 153091,
+      "sha256": "57e49570309335d93e7a126fb7456dd4cc3de167ff6f76926a16189ee3c23509",
+      "CRC_passed": true
+    },
+    {
+      "name": "DLVA_Historical_Registry_v0.2.0.zip",
+      "bytes": 719883,
+      "sha256": "df08272d68a79d6cbfb3b6506bf5b55a82f40f25ec366606b93259067197641b",
+      "CRC_passed": true
+    }
+  ],
+  "native_assets": "Git LFS objects hydrated; native content matches CURRENT-BUILD.json.",
+  "runtime_tests": "Not run; offline research and structural validation only."
+}

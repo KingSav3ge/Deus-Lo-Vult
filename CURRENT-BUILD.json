@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "branch": "dlva/current",
+  "branch": "main",
   "checkpoint": "world-redraw-v3-runtime-map-fixes-20261030",
   "status": "map_cache_verified_campaign_start_blocked",
   "source_branch": "map-regions/world-redraw-review",
@@ -1604,8 +1604,8 @@
   "campaign": "Ascendance_Editing",
   "factions": 93,
   "AI_profiles": 109,
-  "registry_version": "0.2.0",
-  "registry_records": 351,
+  "registry_version": "0.3.0",
+  "registry_records": 366,
   "source_native_data_modified": true,
   "runtime_tested": true,
   "requires_expanded_M2EX_support": true,
@@ -1634,5 +1634,12 @@
     "end_turn_passed": false,
     "save_reload_passed": false,
     "failure": "0xC00000FD in WORLD::determine_faction_status at world.cpp:6076/6101; user reports Castile start crash."
+  },
+  "source_identity_resolution": {
+    "verified_on": "2026-10-30",
+    "integration_baseline_commit": "e47832befd58fa5f21b938829d6bb6ac248d935d",
+    "previous_declared_branch": "dlva/current",
+    "previous_declared_branch_exists": false,
+    "task_branch": "dlva/registry/community-identities-0.3.0"
   }
 }

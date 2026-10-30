@@ -1,45 +1,57 @@
-# Historical registry 0.2.0 — V8 integration
+# Historical registry 0.3.0
 
-The current source is **`DLVA_Historical_Registry_v0.2.0.xlsx`**, preserved byte for byte. It has 351 research records, retaining all 330 previous IDs and adding `DLVA-0331` through `DLVA-0351`. The older workbook is retained in Git history; only the latest workbook is in the current tree.
+The current workbook is **`DLVA_Historical_Registry_v0.3.0.xlsx`**. It has 366 research records, retaining all 351 IDs from 0.2.0 and the original 330 legacy rows. Scope remains worldwide political history, 1000–1799. Prior workbook binaries remain in Git history and the frozen handoff archives.
 
-| Current research table | Records |
+| Research table | Records |
 | --- | ---: |
-| Master registry | 351 |
-| Each January 1 snapshot: 1000, 1180, 1320, 1548 | 351 |
-| Behavioural phases | 33 |
-| Political episodes | 8 |
+| Master registry / each January 1 snapshot | 366 |
+| Behavioural phases / political episodes | 42 / 8 |
 | Formation designs | 33 |
-| Dissolution references | 352 |
-| Territorial references | 49 |
-| Relationships | 27 |
-| Sources | 89 |
-| Amendments | 37 |
-| Source research-queue issues | 316 |
+| Dissolution references, including unresolved placeholders | 367 |
+| Territorial references / relationships | 62 / 28 |
+| Sources / amendments | 110 / 40 |
+| Open research issues | 331 |
 
-**Review scope:** the workbook marks 64 entries as partially reviewed and 287 as unreviewed inherited records. No whole entry is certified as fully verified. Source citations and field-level review claims are imported as supplied; the structural importer does not independently recertify historical claims. `legacy_temperament_unverified` remains an inherited claim rather than a new personality instruction.
+**Review scope:** 81 entries have some reviewed claims; 285 remain entirely inherited. Zero whole entries are certified. All 316 earlier issues remain, with 15 new issues. A narrow field review does not close a full-entry issue. Legacy temperament text remains unverified.
 
-`faction-registry.json` combines the current master with explicit links to the 93-entry editor roster. `registry-datasets.json` contains normalized research tables, and `tables/` provides the additional CSV exports. The root `HISTORICAL-FACTION-REGISTRY.csv` exports the workbook's current Master registry sheet; `FORMATION-EVENTS.csv` exports its current Formations sheet. The snapshot CSVs now include every record and its reviewed, provisional, uncertain, reference-only or absent status. They are research views, not four playable campaigns.
+The [batch report](research/BATCH_REPORT.md) explains the fifteen additions and evidence limits. Thirteen placed community actors receive qualified research references. The Lombard League and Commune of Milan receive separate IDs while the later Duchy of Milan link remains. These links do not certify local governments, ethnic owner mappings or summer-1180 borders. The eight unplaced/unlinked nontechnical actors remain open tasks.
 
-The current registry schema uses `id` and `canonical_name` in place of the legacy master CSV's `ID` and `Polity`. The crosswalk uses `entity_id` and JSON-encoded `editor_faction_ids`. Arrays are native JSON arrays in JSON and JSON-encoded CSV cells. Unknown bounds remain null in JSON and blank in CSV. The received workbook retains the old 330-row registry and 33 formation rows in its explicitly labelled Legacy sheets.
+## Data and evidence
 
-`formation-event-designs.json` retains 33 design records with the new historical precision and explicit runtime limitations. Four supplied milestones have day-level dates; other `eligibility_date` values remain null. `reported_legacy_date` preserves older January 1 conventions as legacy data. A year, attested-by milestone or shared ruler does not automatically establish a founding date, annexation or state extinction.
+`faction-registry.json` combines the master with many-to-many references to the 93-entry editor roster. `registry-datasets.json` and `tables/` contain the normalized research tables. Root `HISTORICAL-FACTION-REGISTRY.csv` and `FORMATION-EVENTS.csv` export the master and formations. All four snapshots include every ID with explicit status. An undated community reference can remain uncertain at every snapshot.
 
-V8's 377 active data files, 93 faction entries, 547 placements and 109 personality profiles are unchanged. Existing editor links are carried forward by stable registry ID; the 21 added research identities receive no automatic engine slot. Later title phases and broad research references linked to existing actors are listed for review in `import-receipt.json`, rather than used to erase starting placements. The 33 behavioural phases are references for the personality workstream, not numeric AI settings or installed behavior changes.
+Arrays are native arrays in JSON and JSON-encoded cells in CSV/workbook. Older amendment list payloads now retain JSON instead of semicolon display text. Unknown years remain null/blank. Historical dates are source-calendar strings; year-only milestones do not become January 1 events. The workbook has 19 sheets, 18 sortable/filterable tables, frozen headers and static overview counts, with no formulas or external links.
 
-Import integrity and crosswalk review are in `import-receipt.json`. `integration-review.json` records the binary/legacy comparison resolving the old workbook-access question for this workspace while preserving the received research queue unchanged.
+`research/curation.json` preserves previous curation plus this batch. `research/legacy/` holds preserved CSV text extracts and provenance, not claimed original binary downloads. `research/source-access.json` records access limits and response hashes for S090–S110. Marajoara evidence was read only as a dissertation abstract and chapter introduction; phase dates remain open. Full source texts are not redistributed.
 
-The active campaign starts in summer 1180. Major-content cutoff is 1780; limited event support is scoped through January 1, 1800; play is intended to continue. Technical `end_date 9999 winter` is not proof of unbounded engine behavior.
+## Reproduce and validate
 
-Hawaii has seven geographic districts, with Niihau associated with Kauai and Kahoolawe with Maui. A unified Hawaiian kingdom is not installed in 1180. Cook's 1778 contact is noted rather than scripted. Hawaiian, Alaskan/Arctic and Norse Greenland political assignments require dated research. A culture tag or editing centre does not establish a sovereign medieval state or capital.
+Install `requirements-dev.txt`, then build into a new empty directory outside the checkout:
 
-Registry design belongs to [the faction-registry conversation](https://chatgpt.com/share/6ae35068-be4c-83e9-a516-ea6891a90785). Keep canonical IDs, aliases, dated phases and succession separate from engine slots and starting ownership.
+```sh
+python tools/build_registry_release.py --output /new/empty/release
+python tools/validate_registry_release.py --release /new/empty/release
+python -m unittest discover -s tests -p test_registry_import.py -v
+```
 
-To import a later agreed workbook, install `requirements-dev.txt` and run `python tools/import_registry.py --workbook /path/to/workbook.xlsx`. The importer rejects duplicate/missing IDs, unresolved entity/source references, incomplete snapshots and formulas in data tables. It retains source calendar/precision and never runs workbook formulas or changes `data/` or `Ascendance_AI/personalities.json`. Run `python tools/repack_v8.py` to refresh the package inventory and current standalone download after an agreed update; the repository verifier detects stale exports or packaging.
+The builder preserves stable IDs, original formation designs and prior issues. The independent validator reconciles CSV/JSON/workbook data cells and checks joins, snapshots, date precision, unknown community bounds and lack of whole-entry certification.
 
-The four January 1 dates are provisional research snapshots, not fixed campaign-start requirements. Significant events will anchor future bookmarks; their exact dates and before/after political situations remain undecided. See `../config/campaign-bookmarks.json`. The source workbook is unchanged even where its Overview labels these dates as campaign starts.
+For a later reviewed workbook:
 
-## V8 editor-identity supplement
+```sh
+python tools/import_registry.py --workbook /path/to/new-workbook.xlsx --editor-links /path/to/reviewed-reference-links.json
+```
 
-`editor-baseline/` contains the received version 0.1.0 editor alignment supplement, pinned to repository commit `37f4e4a` and the pre-split V8 archive. It is not a downgrade of historical registry 0.2.0. All 351 research IDs remain. The supplement covers 93 editor actors, 104 supplied historical links, 21 unmapped nontechnical actors and 33 research tasks. Thirteen unmapped actors already hold 15 regions; absent research links do not remove those communities or imply an invented unified state.
+The optional links must name existing historical IDs, editor slots and consulted sources, and explicitly deny automatic ownership/summer-1180 certification. Existing mappings are retained. The importer supports the consolidated `CURRENT-BUILD.json` native manifest and the pinned V8 format. It rejects broken joins/data formulas and checks that native data and personality profiles remain unchanged.
 
-The current Ife/Benin update changes unassigned geographic districts only. The supplement's 547 ownership assignments and actor identities still match. Its source hashes describe the pinned baseline; current integration evidence is in `../validation/workstream-handoffs-integration.json`. League/commune/duchy distinctions, legacy engine aliases, aggregate references and January/summer chronology gaps remain explicit research work.
+Refresh the current package with `python tools/package_current.py`, then run `python tools/verify_current.py --archive`. Do not use the historical V8 repacker on this V3 source. Structural/archive passes are not historical certificates or game-runtime tests.
+
+## Baseline and handoff
+
+`research/BASELINE_AUDIT.json` pins live `main` at `e47832b` and resolves the absent `dlva/current` reference. The V3 native build is preserved. The designated older V8 ZIP was independently checked for size, SHA-256 and CRC. All 93 actors and 547 unique assignments agree with its placement fixture, without historical certification. `editor-baseline/` remains the unchanged dated V8 supplement; its original task/unmapped counts are historical evidence, not current totals.
+
+`integration-review.json` preserves the prior original-workbook/legacy comparison. RQ-0013 remains historical queue text and does not invalidate that later audit. `import-receipt.json` records this release's import.
+
+For **Map**, new undated locators are research leads. Existing owners, slots, RGB values and coordinates are preserved. Caddo/Wichita labels and the Timucua–Mayaimi association need local review. For **Personalities**, nine new phases describe particular contexts; local political actors and dated rulers still need research before implementation. Blank fields are unknown. No AI profiles, algorithms, runtime scripts or game-runtime tests are included.
+
+Summer 1180 remains an editor fixture. The four January 1 dates are research views, not locked campaign starts. Content/event support policy is separate from the 1000–1799 registry interval; see `config/campaign-bookmarks.json`. Formation and dissolution are never forced by a date. Chats do not synchronize automatically; transfer the branch/PR or versioned exports explicitly.

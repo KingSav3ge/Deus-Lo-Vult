@@ -80,8 +80,13 @@ def verify(root=ROOT, archive=False):
 
     registry = json.loads((root/'historical-registry/faction-registry.json').read_text())
     profiles = json.loads((root/'Ascendance_AI/personalities.json').read_text())
-    check('registry_020_351_records_preserved', registry['registry_version'] == '0.2.0'
-          and len(registry['records']) == 351 and len({r['id'] for r in registry['records']}) == 351)
+    registry_ids = {r['id'] for r in registry['records']}
+    registry_meta = repo['historical_registry']
+    check('registry_declared_release_and_preserved_ids_agree',
+          registry['registry_version'] == build['registry_version'] == registry_meta['version']
+          and len(registry['records']) == len(registry_ids) == build['registry_records'] == registry_meta['records']
+          and {f'DLVA-{n:04}' for n in range(1,352)} <= registry_ids
+          and sha(root/'historical-registry'/registry['source_workbook']) == registry['source_workbook_sha256'] == registry_meta['source_workbook_sha256'])
     check('all_109_personality_profiles_and_active_database_agree', len(profiles) == 109
           and sha(root/'Ascendance_AI/data/descr_campaign_ai_db_ex.xml') == sha(root/'data/descr_campaign_ai_db_ex.xml'))
     faiths = (root/'data/descr_religions_lookup.txt').read_text().split()

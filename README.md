@@ -1,8 +1,8 @@
 # Deus Lo Vult: Ascendance — current consolidated branch
 
-**Use `dlva/current` for the latest combined DLVA source.** Its active `data/` tree is the published world-map V3 build, including the native religion/guild integration, current AI profiles and historical registry. The active tree retains 391 native files. Two map rasters now carry the declared runtime compatibility corrections; the original V3 metadata and marker contract remain archived for exact reconstruction.
+**Use `main` as the verified integration branch.** Live branch checks on 2026-10-30 found no `dlva/current`; earlier consolidation references to that branch are provenance. The active `data/` tree is the published world-map V3 build, including the native religion/guild integration, current AI profiles and historical registry. The active tree retains 391 native files. Two map rasters carry the declared runtime compatibility corrections; the original V3 metadata and marker contract remain archived for exact reconstruction.
 
-**[Download the current DLVA ZIP](https://github.com/KingSav3ge/Deus-Lo-Vult/blob/dlva/current/downloads/dlv-ascendance-current.zip?raw=true)** · [SHA-256](downloads/dlv-ascendance-current.zip.sha256) · [Editor instructions](OPEN-IN-EDITOR.txt) · [M2EX target](INSTALL-M2EX.txt)
+**[Download the current DLVA ZIP](https://github.com/KingSav3ge/Deus-Lo-Vult/blob/main/downloads/dlv-ascendance-current.zip?raw=true)** · [SHA-256](downloads/dlv-ascendance-current.zip.sha256) · [Editor instructions](OPEN-IN-EDITOR.txt) · [M2EX target](INSTALL-M2EX.txt)
 
 The ZIP extracts into `dlv_ascendance/` and contains real native files. Open its `data/` folder in Campaign Editor and select `Ascendance_Editing`. GitHub's green Code → Download ZIP can contain LFS pointers for the loose TGA/HGT files; use the named current ZIP for a ready-to-open source set.
 
@@ -20,14 +20,16 @@ This is a **source build with a successfully compiled native map cache and obser
 | Registered religions | 12 |
 | Guilds / accepted guild triggers | 19 / 310 |
 | Geographic catalogue rows | 551 |
-| Historical research records / formation designs | 351 / 33 |
+| Historical research records / formation designs | 366 / 33 |
 
 ## What was consolidated
 
 - Latest published [world-map V3](WORLD-REDRAW-V3-README.md), its matching physical layers, signed HGT, current crosswalk and physical-access contracts.
 - Native religion registration, seven generated TGA icons, the 42 approved proportional normalizations and dependency-gated guild module already carried by V3.
-- Registry **0.2.0**, editor identity links, current faction lists, 109 personality profiles and the personality matrix. Geographic editing identities do not automatically create or assign historical factions.
+- Registry **0.3.0**, editor reference links, current faction lists, 109 personality profiles and the personality matrix. The [registry research report](historical-registry/research/BATCH_REPORT.md) records 15 new identities, evidence limits and remaining date-specific gaps. Geographic editing identities do not automatically create or assign historical factions.
 - Current validation, source receipts and the integration queue. Conflicting donor definitions, unported scripts and unresolved assets remain explicit review items rather than installed overrides.
+
+The [registry-only 0.3.0 release](downloads/DLVA_Historical_Registry_v0.3.0.zip) contains the Excel workbook, UTF-8 CSV/JSON exports, research evidence and portable builders; [SHA-256](downloads/DLVA_Historical_Registry_v0.3.0.zip.sha256).
 
 [Branch reconciliation](reports/consolidation/branch-audit.json) records the disposition of all eight inspected branches. Older user imports, support collections and the ducal pilot are source history; their later accepted changes are already represented. Earlier binary downloads were removed from this branch's current tree; Git history retains them. Existing remote branches and `main` were not rewritten or deleted.
 
@@ -51,7 +53,7 @@ For an editable Git clone:
 
 ```sh
 git lfs install
-git clone --branch dlva/current https://github.com/KingSav3ge/Deus-Lo-Vult.git
+git clone --branch main https://github.com/KingSav3ge/Deus-Lo-Vult.git
 cd Deus-Lo-Vult
 git lfs pull
 python -m pip install -r requirements-current.txt

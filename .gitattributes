@@ -20,3 +20,6 @@ regional-maps/world-redraw-review/** -filter -diff -merge -text
 # Current native height pair and editor-ready consolidated download.
 *.hgt filter=lfs diff=lfs merge=lfs -text
 downloads/dlv-ascendance-current.zip -filter -diff -merge -text
+
+# Versioned research-only registry releases contain actual downloadable bytes.
+downloads/DLVA_Historical_Registry_v*.zip -filter -diff -merge -text

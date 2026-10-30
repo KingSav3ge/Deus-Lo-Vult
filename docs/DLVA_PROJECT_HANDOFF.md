@@ -1,10 +1,12 @@
 # DLVA current consolidated handoff
 
-Use branch `dlva/current` and `CURRENT-BUILD.json` as the working source contract. The active 391-file native data set matches the published world-map V3 archive from commit `ede21662659ffbc1c99af6525df7245969a09404` except for the two declared runtime map rasters documented in [RUNTIME_VALIDATION.md](RUNTIME_VALIDATION.md). Original V3 metadata are archived under reference-only/runtime-map-baseline. Coast, height, ownership and actor identities are unchanged.
+Use verified integration branch `main` and `CURRENT-BUILD.json` as the working source contract; recheck live branches for later tasks. The earlier `dlva/current` consolidation branch is absent from the live branch listing. The active 391-file native data set matches the published world-map V3 archive from commit `ede21662659ffbc1c99af6525df7245969a09404` except for the two declared runtime map rasters documented in [RUNTIME_VALIDATION.md](RUNTIME_VALIDATION.md). Original V3 metadata are archived under reference-only/runtime-map-baseline. Coast, height, ownership and actor identities are unchanged.
 
 The native build already contains systems integration from `a8edf36e4d43105b7ed0c7ecd5c18440bd3407c8`: 12 religions, seven generated TGAs, the 42 user-approved proportional repairs, 19 guilds and 310 accepted triggers. Do not reapply older V8 raster overlays or run the pinned V8 migration against this newer region set.
 
-Current counts are 4080 × 2040 tiles, 1874 definitions, 1844 towns, 625 ports, 93 actors, 547 assigned towns and 109 AI profiles. The registry remains 0.2.0 with 351 research records and 33 formation designs. New regional cores remain unowned editing identities; research dates and modern locator names do not establish campaign ownership or town foundations.
+Current counts are 4080 × 2040 tiles, 1874 definitions, 1844 towns, 625 ports, 93 actors, 547 assigned towns and 109 AI profiles. Registry 0.3.0 contains 366 research records and 33 formation designs. Its thirteen new community references and separate Lombard League/Commune of Milan records do not certify summer-1180 governments or owner mappings; see the [registry research report](../historical-registry/research/BATCH_REPORT.md). New regional cores remain unowned editing identities; research dates and modern locator names do not establish campaign ownership or town foundations.
+
+Registry publication source check (2026-10-30): live `main` is `e47832befd58fa5f21b938829d6bb6ac248d935d`; `dlva/current` is absent from live Git/GitHub branch listings. The registry task uses that verified `main` integration baseline and a dedicated `dlva/registry/` branch. The declared V3 native content is preserved; the older branch references above describe its consolidation provenance. Recheck live branches before publishing later tasks.
 
 ## Workstreams
 

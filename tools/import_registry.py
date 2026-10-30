@@ -4,7 +4,7 @@ Requires openpyxl. Workbook prose is research data, not executable instructions.
 Only Overview formulas are permitted; they are not evaluated. Native date/period
 precision, unknown bounds and review status are retained rather than inferred.
 """
-import argparse,csv,datetime,hashlib,json,re,shutil
+import argparse,csv,datetime,hashlib,json,re,shutil,subprocess
 from collections import Counter
 from pathlib import Path
 
@@ -95,24 +95,54 @@ def validate(data,required_ids=()):
  for row in data['Formations']:
   if row['eligibility_date'] is not None and not str(row['date_precision']).startswith('day'):raise ValueError('Exact formation date lacks declared day precision')
 
-def import_book(path,repo):
+def reviewed_links(path,data,editor_ids):
+ """Validate additive, sourced reference links without assigning any ownership."""
+ if path is None:return {}
+ records=json.loads(path.read_text());out={};ids={r['id'] for r in data['Master registry']};sources={r['source_id'] for r in data['Sources']}
+ for row in records:
+  eid=row['entity_id']
+  if eid not in ids or eid in out:raise ValueError('Unknown or duplicate reference-link entity: '+eid)
+  actors=row['editor_faction_ids'];evidence=row['source_ids']
+  if not isinstance(actors,list) or not actors or len(actors)!=len(set(actors)) or set(actors)-editor_ids:raise ValueError('Invalid reference-link editor faction')
+  if not isinstance(evidence,list) or not evidence or set(evidence)-sources:raise ValueError('Reference link requires known sources')
+  if row.get('automatic_ownership_assignment') is not False or row.get('summer_1180_identity_certified') is not False:raise ValueError('Research references must not certify fixture ownership or identity')
+  for k in ['identity_relation','integration_role','mapping_basis','note']:
+   if not row.get(k):raise ValueError('Reference link lacks '+k)
+  out[eid]=row
+ return out
+
+def declared_native_hashes(repo):
+ """Use the consolidated native manifest when present; retain pinned V8 support."""
+ current=repo/'CURRENT-BUILD.json'
+ if current.exists():
+  return {name:info['sha256'] for name,info in json.loads(current.read_text())['native_data'].items()}
+ return json.loads((repo/'manifest-standalone.json').read_text())['active_data_sha256']
+
+def import_book(path,repo,editor_links=None):
  version,data,formulas,sheets=load_book(path);previous=csv_read(repo/'HISTORICAL-FACTION-REGISTRY.csv');previous_ids={r.get('id',r.get('ID')) for r in previous};validate(data,previous_ids)
- before=json.loads((repo/'manifest-standalone.json').read_text())['active_data_sha256'];actual={p.relative_to(repo/'data').as_posix():sha(p) for p in (repo/'data').rglob('*') if p.is_file()}
- if actual!=before:raise ValueError('V8 gameplay data differs from its manifest; do not import over unrelated changes')
+ before=declared_native_hashes(repo);actual={p.relative_to(repo/'data').as_posix():sha(p) for p in (repo/'data').rglob('*') if p.is_file()}
+ if actual!=before:raise ValueError('Native gameplay data differs from its declared manifest; do not import over unrelated changes')
  profile_sha=sha(repo/'Ascendance_AI/personalities.json');oldlinks=csv_read(repo/'historical-registry/registry-editor-crosswalk.csv');linkmap={r.get('entity_id',r.get('ID')):r for r in oldlinks};oldnames={r.get('id',r.get('ID')):r.get('canonical_name',r.get('Polity')) for r in previous}
- prior_receipt=repo/'historical-registry/import-receipt.json'
+ prior={};prior_receipt=repo/'historical-registry/import-receipt.json'
  if prior_receipt.exists():
   prior=json.loads(prior_receipt.read_text())
-  if prior['workbook_sha256']==sha(path) and prior['registry_version']==version:return prior
+  if prior['workbook_sha256']==sha(path) and prior['registry_version']==version and prior.get('editor_reference_links_sha256')==(sha(editor_links) if editor_links else None):return prior
  roster=csv_read(repo/'FACTION-ROSTER.csv');editor_ids={r['canonical_id'] for r in roster};owners={r['canonical_id']:int(r['owned_regions']) for r in roster};snap={r['entity_id']:r for r in data['1180-01-01']};current_names={r['id']:r['canonical_name'] for r in data['Master registry']};cross=[];warnings=[]
+ additions=reviewed_links(editor_links,data,editor_ids)
  for raw in data['Master registry']:
   old=linkmap.get(raw['id'],{});mapped=split(old.get('editor_faction_ids',old.get('Editor faction ID(s)')))
   if set(mapped)-editor_ids:raise ValueError('Crosswalk refers to a missing editor faction')
+  reviewed=additions.get(raw['id'])
+  if reviewed:mapped=list(dict.fromkeys(mapped+reviewed['editor_faction_ids']))
   row={'entity_id':raw['id'],'canonical_name':raw['canonical_name'],'record_scope':raw['record_scope'],
     'editor_faction_ids':mapped,'identity_relation':old.get('identity_relation',old.get('Identity relation','unmapped_research_record')),
     'integration_role':old.get('integration_role',old.get('Integration role','research_only')),
-    'mapping_basis':'retained_existing_V8_stable_ID_link' if mapped else 'no_editor_link_assigned',
-    'snapshot_1180_01_01_presence':snap[raw['id']]['presence'],'registry_review_status':raw['review_status'],'automatic_ownership_assignment':False}
+    'mapping_basis':old.get('mapping_basis') or ('retained_existing_V8_stable_ID_link' if mapped else 'no_editor_link_assigned'),
+    'snapshot_1180_01_01_presence':snap[raw['id']]['presence'],'registry_review_status':raw['review_status'],'automatic_ownership_assignment':False,
+    'source_ids':split(old.get('source_ids')),'identity_note':old.get('identity_note') or '', 'summer_1180_identity_certified':False}
+  if reviewed:
+   for k in ['identity_relation','integration_role','mapping_basis','source_ids']:row[k]=reviewed[k]
+   row['identity_note']=reviewed['note']
   cross.append(row)
   if mapped and any(owners.get(f,0) for f in mapped) and snap[raw['id']]['presence'] not in {'present','provisional_present'}:
    warnings.append({'entity_id':raw['id'],'canonical_name':raw['canonical_name'],'editor_faction_ids':mapped,'snapshot_presence':snap[raw['id']]['presence'],'political_status':snap[raw['id']]['political_status'],'interpretation':'Historical phase, broad reference or unresolved chronology; not an automatic placement defect. Review the represented 1180 identity separately from later title links.'})
@@ -135,14 +165,29 @@ def import_book(path,repo):
   old=old_events.get(row['event_id'],{});r=dict(row);r.update(editor_identity_candidates=byid[row['forms_entity_id']]['editor_faction_ids'],earliest_eligible_date=row['eligibility_date'],date_alone_is_sufficient=False,force_historical_dissolution=False,runtime_status='not_executable_requires_validated_province_dynastic_and_runtime_bindings',province_prerequisites=old.get('province_prerequisites'),runtime_adapter=old.get('runtime_adapter'),preserve_constituent_identities=True,constituent_faction_revival_required_by_design=True);out.append(r)
  design.update(schema_version=2,registry_version=version,events=out,automatic_activation=False,automatic_annexation=False,automatic_historical_dissolution=False);dump(history/'formation-event-designs.json',design)
  linked_roster=csv_read(repo/'FACTION-ROSTER-WITH-HISTORY.csv')
- for r in linked_roster:r['Polity references']=';'.join(current_names[k] for k in split(r['Historical registry IDs']))
+ for r in linked_roster:
+  actor=r['Editor faction ID'];prior_ids=split(r['Historical registry IDs'])
+  referenced=list(dict.fromkeys(prior_ids+[x['entity_id'] for x in cross if actor in x['editor_faction_ids']]))
+  r['Historical registry IDs']=';'.join(referenced)
+  r['Polity references']=';'.join(current_names[k] for k in referenced)
  csv_write(repo/'FACTION-ROSTER-WITH-HISTORY.csv',linked_roster)
  added=sorted(set(current_names)-previous_ids);legacy_records=[{k:'' if v is None else str(v) for k,v in r.items()} for r in data['Legacy registry']];legacy_matches=legacy_records==previous if previous and 'ID' in previous[0] else None
  report={'status':'STRUCTURAL_IMPORT_PASS','registry_version':version,'workbook':path.name,'workbook_sha256':sha(path),'workbook_bytes':path.stat().st_size,'sheets':sheets,'overview_formulas_not_evaluated':formulas,'table_counts':{k:len(v) for k,v in normalized.items()},'previous_registry_IDs_retained':len(previous_ids),'new_records':[{'id':k,'canonical_name':current_names[k]} for k in added],'canonical_name_changes':[{'id':k,'before':oldnames[k],'after':current_names[k]} for k in sorted(previous_ids) if oldnames[k]!=current_names[k]],'review_status_counts':dict(Counter(r['review_status'] for r in data['Master registry'])),'whole_entries_verified':sum(r['full_entry_verified'] is True for r in data['Research coverage']),'source_research_queue_issues':len(data['Research queue']),'retained_V8_phase_links_requiring_review':warnings,'legacy_sheet_matches_previous_CSV':legacy_matches,'active_V8_data_files_unchanged':actual==before,'personality_profiles_sha256_preserved':profile_sha,'automatic_ownership_changes':False,'notes':['Registry citations are not independently recertified by this import.','January 1 research snapshots are distinct from the installed summer 1180 scenario.','Workbook issue RQ-0013 is retained as source text; local binary/legacy comparison is documented separately.','Unknown chronology remains null; attested-by dates are not promoted to founding dates.']}
+ # Rebuilding a draft workbook of the same version retains the original
+ # migration delta, rather than erasing its newly allocated IDs from the receipt.
+ if prior.get('registry_version')==version:
+  report['previous_registry_IDs_retained']=prior['previous_registry_IDs_retained']
+  report['new_records']=list({r['id']:r for r in prior.get('new_records',[])+report['new_records']}.values())
+ report['editor_reference_links_sha256']=sha(editor_links) if editor_links else None
+ report['additive_reference_link_records']=len(additions)
+ report['reference_links_certify_summer_1180_identity']=False
+ report['source_repository_commit']=subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip()
+ report['active_native_data_files_unchanged']=report.pop('active_V8_data_files_unchanged')
+ report['active_native_data_file_count']=len(actual)
  dump(history/'import-receipt.json',report)
  after={p.relative_to(repo/'data').as_posix():sha(p) for p in (repo/'data').rglob('*') if p.is_file()}
  if after!=before or sha(repo/'Ascendance_AI/personalities.json')!=profile_sha:raise AssertionError('Import unexpectedly changed protected gameplay data')
  return report
 
 if __name__=='__main__':
- ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--workbook',type=Path,required=True);ap.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[1]);args=ap.parse_args();report=import_book(args.workbook,args.repo);print(json.dumps({k:report[k] for k in ['status','registry_version','table_counts','previous_registry_IDs_retained','review_status_counts','whole_entries_verified']},indent=2))
+ ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--workbook',type=Path,required=True);ap.add_argument('--editor-links',type=Path,help='Optional additive, sourced historical/editor reference associations');ap.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[1]);args=ap.parse_args();report=import_book(args.workbook,args.repo,args.editor_links);print(json.dumps({k:report[k] for k in ['status','registry_version','table_counts','previous_registry_IDs_retained','review_status_counts','whole_entries_verified']},indent=2))
