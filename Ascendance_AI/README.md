@@ -21,3 +21,13 @@ Current behavioural research: `../historical-registry/tables/behaviour.csv` (33 
 Open [the V8 matrix workbook](matrix/Ascendance_V8_Personality_Matrix.xlsx). Its ten sheets and equivalent CSV files cover 93 actors, 109 profiles, 547 holdings, 8,556 directed preferences, 33 historical phases and 89 source records. All exported settings and holdings were independently checked. Workbook numeric formatting and formula-safe text quoting are preserved.
 
 This is the received export of the pinned `37f4e4a` V8 baseline. The current Ife/Benin map update preserves every actor assignment and installed profile, so the matrix remains applicable. Spreadsheet edits do not import into game files. Era changes, internal politics and geographic goals remain research/design data where runtime support is absent.
+
+## Current-baseline reconciliation
+
+The [current matrix](matrix/current/README.md) is regenerated from commit
+`e47832befd58fa5f21b938829d6bb6ac248d935d`, with hashed inputs and scoped validation.
+All 93 faction rows, 109 profile variants, directed preferences and 547 holding
+identities match the preserved V8 export. Current crosswalk owners and active
+regions were checked independently. See [reconciliation](matrix/current/RECONCILIATION.json).
+No personality settings or native game files changed. The 33 historical phases
+remain research; runtime switching still needs a verified M2EX mechanism.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Export the personality matrix from an extracted V8 checkpoint; no game files changed."""
-import argparse,csv,hashlib,json,re,zipfile
+"""Export a personality matrix with receipts from current source or a V8 reference."""
+import argparse,csv,hashlib,json,re,zipfile,subprocess
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from collections import defaultdict
@@ -11,6 +11,12 @@ from openpyxl.utils import get_column_letter
 
 ap=argparse.ArgumentParser();ap.add_argument('--source',type=Path,required=True);ap.add_argument('--output',type=Path,required=True)
 a=ap.parse_args();src=a.source;out=a.output;out.mkdir(parents=True,exist_ok=True)
+current = (src/'CURRENT-BUILD.json').is_file()
+workbook_name = 'Ascendance_Current_Personality_Matrix.xlsx' if current else 'Ascendance_V8_Personality_Matrix.xlsx'
+baseline = None
+if current:
+ baseline = subprocess.check_output(['git','-C',str(src),'rev-parse','HEAD'],text=True).strip()
+source_name = 'current checkout' if current else 'V8 reference'
 def read_csv(path):
  with path.open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
 def export(name,rows):
@@ -31,6 +37,26 @@ for i,m in enumerate(blocks):
 assert set(campaign)==set(ids)
 xml_path=src/'data/descr_campaign_ai_db_ex.xml'
 root=ET.parse(xml_path).getroot();labels={n.get('name'):n for n in root.findall('faction_ai_label')}
+assert len(labels)==len(root.findall('faction_ai_label')), 'Duplicate XML labels'
+if current:
+ region_rows=json.loads((src/'CURRENT-REGION-CROSSWALK.json').read_text())
+ regions={r['region']:r for r in region_rows}
+ assert len(regions)==len(region_rows), 'Duplicate crosswalk regions'
+ assigned={}
+ for actor,entry in campaign.items():
+  for region in entry['regions']:
+   region=region.strip()
+   assert region not in assigned, ('Duplicate holding',region)
+   assert region in regions and regions[region]['active'], ('Missing/inactive holding',region)
+   assert regions[region]['owner']==actor, ('Crosswalk owner mismatch',region,actor)
+   assigned[region]=actor
+ assert {r['region']:r['owner'] for r in region_rows if r.get('owner')}==assigned, 'Crosswalk holdings differ'
+ mapping=json.loads((src/'Ascendance_AI/canonical_mapping.json').read_text())
+ assert set(mapping)==set(ids)-{'slave'}, 'Canonical mapping coverage differs'
+ for actor,key in mapping.items():
+  assert key in profiles and profiles[key]['family']==actor, ('Canonical identity mismatch',actor,key)
+ assert (src/'Ascendance_AI/data/descr_campaign_ai_db_ex.xml').read_bytes()==xml_path.read_bytes(), 'Pack/active XML differ'
+
 entity_links=defaultdict(list)
 for r in crosswalk:
  for f in json.loads(r['editor_faction_ids'] or '[]'):
@@ -59,7 +85,7 @@ for r in roster:
     succession_and_emergence='not_executable_in_checkpoint',internal_politics_status='design_text_only',
     geography_status='current holdings exported; no named-region targeting encoded')
  faction_rows.append(row)
- for region in region_ids:ownership.append(dict(canonical_id=k,display_name=r['display_name'],region_id=region,basis='V8 descr_strat current editor ownership; not a historical claim'))
+ for region in region_ids:ownership.append(dict(canonical_id=k,display_name=r['display_name'],region_id=region,basis=source_name+' descr_strat editor ownership; not a historical claim'))
 for key,p in profiles.items():
  assert p['family'] in ids,(key,p['family'])
  label='asc_'+key;assert label in labels,label
@@ -100,17 +126,19 @@ for key,p in profiles.items():
  assert any(v.get('invade_priority')==str(p['invasion_priority']) for v in attrs),key
  assert any(e.find('min_entry') is not None and e.find('min_entry').get('frontline_balance')==str(p['strength_required']) for e in rules),key
  assert any(e.find('max_entry') is not None and e.find('max_entry').get('num_turns_ceasfire')==str(p['truce_turns']) for e in rules),key
-checks=[dict(check='archive_SHA256',result='PASS',detail='Verified before extraction against published SHA256'),
+checks=[dict(check='source_identity',result='RECORDED',detail=source_name+'; input hashes in SOURCE_RECEIPT.json'),
  dict(check='roster_campaign_identity_match',result='PASS',detail=str(len(ids))+' exact IDs'),
  dict(check='assigned_labels_resolve',result='PASS',detail=str(len(ids))+' assignments'),
  dict(check='all_profile_labels_resolve',result='PASS',detail=str(len(profiles))+' profiles'),
  dict(check='owned_region_counts_match',result='PASS',detail=str(len(ownership))+' region assignments'),
- dict(check='rival_partner_targets_resolve',result='PASS',detail='All targets are canonical V8 IDs'),
+ dict(check='rival_partner_targets_resolve',result='PASS',detail='All targets are canonical source IDs'),
  dict(check='profile_thresholds_present_in_XML',result='PASS',detail='Priority, frontline threshold and truce duration checked for every profile'),
  dict(check='in_game_execution',result='NOT_TESTED',detail='No game runtime available')]
-notes=[dict(topic='Source',meaning='V8 ZIP from KingSav3ge/Deus-Lo-Vult downloads, SHA256 a8edeed54bb3e4f7064a041373efe0ee09482d68c50f1beb0f98fa51b37ae14f'),
+if current:
+ checks.extend([dict(check='current_region_crosswalk',result='PASS',detail='Unique active holdings and exact owner agreement'),dict(check='canonical_mapping',result='PASS',detail='All non-rebel actors resolve to their canonical profile family'),dict(check='pack_active_XML_match',result='PASS',detail='Exact byte match')])
+notes=[dict(topic='Source',meaning=source_name+'; baseline '+str(baseline)+'; see SOURCE_RECEIPT.json'),
  dict(topic='Counts',meaning=f'{len(ids)} campaign entries, {len(profiles)} custom profiles, {len(phases)} historical behaviour phases; Rebels uses native profile.'),
- dict(topic='Authority',meaning='Names, placements, profiles, era alternatives and registry links are extracted from V8. Earlier V6 matrix is superseded.'),
+ dict(topic='Authority',meaning='Names, placements, profiles, era alternatives and registry links are extracted from the recorded source. Older matrices are reference only.'),
  dict(topic='Calendar',meaning=json.dumps(policy,ensure_ascii=False)),
  dict(topic='Placement',meaning='Owned/zero-region status is editor state. It is not certification of a playable 1180 political settlement or an emergence trigger.'),
  dict(topic='Ratios',meaning='Elective frontline threshold is our frontline strength / target frontline strength; military, production and free-force requirements still apply.'),
@@ -120,9 +148,9 @@ notes=[dict(topic='Source',meaning='V8 ZIP from KingSav3ge/Deus-Lo-Vult download
  dict(topic='Technical Rebels',meaning='Native slave_faction rules; no national personality assigned.'),
  dict(topic='Era alternatives',meaning='Scenario builder alternatives only; no automatic runtime switches or date-triggered polity creation.'),
  dict(topic='Historical phases',meaning='Research interpretations with original source IDs and confidence retained. Crosswalk relations can be broader than exact polity identity.'),
- dict(topic='Tuning',meaning='Numbers are design choices from the V8 profile source. No 0–100 historical precision invented.'),
+ dict(topic='Tuning',meaning='Numbers are design choices from the recorded profile source. No 0–100 historical precision invented.'),
  dict(topic='Implementation limits',meaning='Internal pressures and named geographic goals remain prose. Event, ruler, succession and region-target integrations are pending.'),
- dict(topic='Matrix editing',meaning='This is an export, not an importer. To change gameplay, edit V8 Ascendance_AI/personalities.json, rebuild and validate the scenario. Spreadsheet edits alone do not affect game files.')]
+ dict(topic='Matrix editing',meaning='This is an export, not an importer. To change gameplay, edit Ascendance_AI/personalities.json, rebuild and validate the scenario. Spreadsheet edits alone do not affect game files.')]
 datasets={'Faction Matrix':faction_rows,'Profile Variants':profile_rows,'Pairwise Preferences':wide,'Directed Relations':pair_rows,'Current Holdings':ownership,'Historical Phases':phase_rows,'Registry Links':crosswalk,'Validation':checks,'Read Me':notes,'Historical Sources':read_csv(src/'historical-registry/tables/sources.csv')}
 for name,rows in datasets.items():export(name.lower().replace(' ','_'),rows)
 wb=Workbook();wb.remove(wb.active)
@@ -152,9 +180,31 @@ wb._sheets.insert(0, wb._sheets.pop(wb.sheetnames.index('Read Me')))
 for sheet in wb:
  if sheet.title in ['Faction Matrix','Profile Variants','Historical Phases','Read Me']:
   for i in range(2,sheet.max_row+1):sheet.row_dimensions[i].height=100 if sheet.title in ['Faction Matrix','Profile Variants'] else 65
-wb.save(out/'Ascendance_V8_Personality_Matrix.xlsx')
-assert load_workbook(out/'Ascendance_V8_Personality_Matrix.xlsx',read_only=True)['Faction Matrix'].max_row==len(ids)+1
-fingerprints={str(f.relative_to(src)):hashlib.sha256(f.read_bytes()).hexdigest() for f in [src/'FACTION-ROSTER.csv',strat_path,xml_path,src/'Ascendance_AI/personalities.json',src/'historical-registry/tables/behaviour.csv',src/'historical-registry/registry-editor-crosswalk.csv']}
-(out/'SOURCE_RECEIPT.json').write_text(json.dumps(dict(source_url='https://github.com/KingSav3ge/Deus-Lo-Vult/blob/main/downloads/ascendance-geography-factions-v8.zip',archive_sha256='a8edeed54bb3e4f7064a041373efe0ee09482d68c50f1beb0f98fa51b37ae14f',files=fingerprints,counts={name:len(rows) for name,rows in datasets.items()}),indent=2)+'\n')
-(out/'README.md').write_text('# Ascendance V8 personality matrix\n\nOpen Ascendance_V8_Personality_Matrix.xlsx. Its ten sheets cover all 93 current campaign entries, 109 profile definitions, directed preferences, current region ownership, 33 sourced behaviour phases, registry links, 89 source records and validation. Equivalent CSV files are included. The first row and ID column are frozen; sheets have filters. Pairwise preferences use red for rivals, green for partners and grey for self.\n\nV8 is the source of truth. Profile definitions and game files were not changed. All numbers are existing design settings, not historical measurements. Matrix edits do not update the game: edit personalities.json and rebuild to apply changes.\n\nHistorical phases are research records, not executable switches. The source calendar permits major content through 1780 and limited events through January 1, 1800, with a distant technical end date; it is not restricted to the earlier 1680 scope. Ownership is editor state, not proof of playable historical placement. Internal politics, emergence, ruler changes, named-region priorities and runtime phase switching still need implementation.\n\nThe archive was SHA256-verified. All IDs, labels, ownership counts, preference targets, exposed priority/frontline/truce settings and workbook row counts were checked. Game runtime remains untested. SOURCE_RECEIPT.json records source hashes.\n\nReproduce with Python 3.9+ and openpyxl: python create_matrix.py --source /path/to/extracted/ascendance-geography-factions-v8 --output /path/to/output\n')
-print(json.dumps({name:len(rows) for name,rows in datasets.items()},indent=2))
+wb.save(out/workbook_name)
+assert load_workbook(out/workbook_name,read_only=True)['Faction Matrix'].max_row==len(ids)+1
+inputs=['FACTION-ROSTER.csv',str(strat_path.relative_to(src)),str(xml_path.relative_to(src)),
+ 'Ascendance_AI/personalities.json','Ascendance_AI/canonical_mapping.json',
+ 'historical-registry/tables/behaviour.csv','historical-registry/registry-editor-crosswalk.csv',
+ 'historical-registry/tables/sources.csv','CAMPAIGN-SUPPORT-POLICY.json']
+if current:inputs+=['CURRENT-BUILD.json','CURRENT-REGION-CROSSWALK.json','repository-manifest.json']
+fingerprints={name:hashlib.sha256((src/name).read_bytes()).hexdigest() for name in inputs}
+receipt=dict(source_kind=source_name,baseline_commit=baseline,files=fingerprints,
+ exporter_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+ counts={name:len(rows) for name,rows in datasets.items()},runtime_verified=False)
+if current:
+ receipt['worktree_status']=subprocess.check_output(['git','-C',str(src),'status','--porcelain'],text=True).splitlines()
+(out/'SOURCE_RECEIPT.json').write_text(json.dumps(receipt,indent=2)+'\n')
+(out/'README.md').write_text(f'''# Ascendance personality matrix
+
+Open {workbook_name}. Ten sheets cover actors, profiles, directed preferences, editor holdings, historical phases, registry links, sources and validation. Equivalent CSV exports are included.
+
+Source: {source_name}, baseline commit `{baseline}`. SOURCE_RECEIPT.json records input hashes and worktree status; Validation records the checks actually run. No archive verification is implied. Numeric settings are existing design choices, not historical measurements. This export does not change game files.
+
+Holdings describe the editing fixture, not a certified historical bookmark. Historical phases remain research, era alternatives are selected at build time, and runtime switching, ruler influences and named-region ambitions remain unimplemented. Current repository evidence reports map compilation and faction selection, but a blocked campaign start; this export performs no game runtime test.
+
+Reproduce from the repository root:
+`python Ascendance_AI/matrix/create_matrix.py --source . --output /path/to/separate/output`
+
+Requires Python 3.9+ and openpyxl. Edit personalities.json and rebuild to change game behavior; workbook edits are not imported.
+''')
+print(json.dumps(receipt['counts'],indent=2))
