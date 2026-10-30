@@ -1,0 +1,28 @@
+{
+  "utc": "2026-10-30T12:53:13.228080+00:00",
+  "source_base_commit": "17379c04e1803f8449ef85eb790955cc295180c3",
+  "status": "map_cache_verified_campaign_start_blocked",
+  "executable": "development x64 078b01a2c (Oct 5 2026)",
+  "original_executable_sha256": "4a4e204658a80067be9af737e4357a67b9109dc284f0c8df78acc12163cd408d",
+  "approved_stack_copy_sha256": "89e6e573406ebf0e35fad3a8232ac225ff394d094ac27b1427adddb8c49278aa",
+  "map_cache_bytes": 613719939,
+  "map_cache_generated_not_published": true,
+  "front_end_and_faction_selection_observed": true,
+  "user_crashing_faction": "Castile (spain)",
+  "native_failure": {
+    "exception": "0xC00000FD",
+    "fault_RVA": "0x19193c2",
+    "recursive_return_RVA": "0x1919516",
+    "function": "WORLD::determine_faction_status",
+    "file": "src/game/world.cpp",
+    "lines": [
+      6076,
+      6101
+    ],
+    "effective_stack_reserve_bytes": 67108864
+  },
+  "campaign_start_stable": false,
+  "battle_end_turn_save_reload_not_passed": true,
+  "deadline_outcome": "Runnable 1.0 not achieved",
+  "next_investigation": "Dormant faction lifecycle and succession/status recursion; no speculative disabling or faction removal performed."
+}

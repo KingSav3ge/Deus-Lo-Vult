@@ -1,0 +1,5672 @@
+{
+  "status": "PASS",
+  "checks": {
+    "exactly39_approved_new_IDs": true,
+    "exactly1844_cities_and627_ports": true,
+    "all1805_old_city_and612_port_ID_coordinates_owner_pins": true,
+    "all547_original_owned_towns_preserved": true,
+    "all1835_V2_ID_RGB_settlement_owner_metadata_preserved": true,
+    "all39_new_cities_previously_context_normal_same_body": true,
+    "all39_new_markers_affiliated_and_no_nearby_barrier": true,
+    "all39_new_centres_unowned_no_source_positions": true,
+    "all39_actual_city_moves_within3_tiles": true,
+    "exactly15_new_coast_ports": true,
+    "all15_new_ports_strict_marker_carriers": true,
+    "all627_ports_same_ID_city_movement_path": true,
+    "all145_reviewed_affiliations_implemented": true,
+    "all145_affiliations_whole_body_correct_recipient": true,
+    "no_unsupported_detached_normal_patches": true,
+    "all_visible_habitable_land_has_active_normal_ID": true,
+    "all_barriers_exactly_evidenced_land118108": true,
+    "all_barrier_region_pixels_townless": true,
+    "no_context_and_no_forest_restriction": true,
+    "all164_previous_forest_cells_reopened": true,
+    "all_previous_context_and_wasteland_open_unless_physical_barrier": true,
+    "physical_geography_and_frame_unchanged": true,
+    "raw_raster_exactly_matches_registered_palette_and_markers": true,
+    "raw_region_water_exactly_matches_physical_land": true,
+    "all_region_changes_inside64_tile_scope": true,
+    "original_SA_horizontal_cut_stays_removed": true,
+    "audit_input_hashes_stable_during_run": true
+  },
+  "input_hashes": {
+    "grid\\land.npy": "42eaa93966ce37454806cfcf8a5ad0cb3f9b4e2216656719f27d692aa17ac8b7",
+    "grid\\region-index.npy": "9eeee8ef11087e77b47dc17701328a1afb1be09b1ab34c243431405272f23299",
+    "grid\\city-placement.json": "69d2259865299ec9c6f336ff4d0ff818ec8ff08d6507b38fef96aaec3fb5bc59",
+    "world-candidate-v3\\map_regions.native.png": "b3596a20fe5d20673c466fce087c47355c023c16ae55ceac8f6569c92b5d3c83",
+    "world-extension-v3\\archipelago-affinity-mask.npy": "c4b8b2f47a72fa7e4bd1a67868805026baf3c4b6558fc35d6129028e0e8de14d",
+    "grid\\wasteland.npy": "2400fa0b21467a9c4ea38861b3c683e27268d86e376ea8c3032cfa009aadc437"
+  },
+  "counts": {
+    "new_cities": 39,
+    "new_ports": 15,
+    "all_cities": 1844,
+    "all_ports": 627,
+    "owned_towns": 547,
+    "physical_normal_bodies": 747,
+    "normal_tiles": 3116866,
+    "barrier_tiles": 118108,
+    "opened_previous_context_tiles": 275739,
+    "reopened_previous_wasteland_tiles": 240271,
+    "whole_affinity_bodies": 145,
+    "affinity_tiles": 8555
+  },
+  "new_towns": [
+    {
+      "region": "DLVA9_East_Balkh_Region",
+      "index": 1836,
+      "label": "Balkh",
+      "target_image_xy": [
+        4056,
+        886
+      ],
+      "target_lonlat": [
+        66.90876098389442,
+        36.788720561589635
+      ],
+      "planned_lonlat": [
+        66.9,
+        36.766667
+      ],
+      "distance_from_original_anchor_tiles": 0.4606354358132271,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "H01",
+        "N01"
+      ],
+      "phase_note": "Distinct medieval oasis core; no duplicate Mazar province.",
+      "historical_frontier_certified": false,
+      "region_tiles": 2513,
+      "same_ID_city_movement_body_tiles": 2513,
+      "off_city_land_tiles": 0,
+      "off_city_components": []
+    },
+    {
+      "region": "DLVA9_East_Ghor_Region",
+      "index": 1837,
+      "label": "Ghor / Jam",
+      "target_image_xy": [
+        4036,
+        936
+      ],
+      "target_lonlat": [
+        64.48846831148708,
+        34.377095382567894
+      ],
+      "planned_lonlat": [
+        64.516,
+        34.397
+      ],
+      "distance_from_original_anchor_tiles": 0.5145437735375601,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "H02",
+        "N01"
+      ],
+      "phase_note": "Use the archaeological Jam locus; probable Firuzkuh association remains qualified.",
+      "historical_frontier_certified": false,
+      "region_tiles": 2483,
+      "same_ID_city_movement_body_tiles": 2483,
+      "off_city_land_tiles": 0,
+      "off_city_components": []
+    },
+    {
+      "region": "DLVA9_East_Kech_Region",
+      "index": 1838,
+      "label": "Kech / eastern Makran",
+      "target_image_xy": [
+        4069,
+        1110
+      ],
+      "target_lonlat": [
+        63.04499602178934,
+        25.996088901018755
+      ],
+      "planned_lonlat": [
+        63.05,
+        26.0
+      ],
+      "distance_from_original_anchor_tiles": 0.10624254998432993,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "H07",
+        "N01"
+      ],
+      "phase_note": "Modern Turbat locates Kech valley; local historical rulers reused across phases.",
+      "historical_frontier_certified": false,
+      "region_tiles": 1908,
+      "same_ID_city_movement_body_tiles": 1908,
+      "off_city_land_tiles": 0,
+      "off_city_components": []
+    },
+    {
+      "region": "DLVA9_East_Samarkand_Region",
+      "index": 1839,
+      "label": "Samarkand",
+      "target_image_xy": [
+        4028,
+        827
+      ],
+      "target_lonlat": [
+        66.95500834614356,
+        39.64196907029518
+      ],
+      "planned_lonlat": [
+        66.96,
+        39.66
+      ],
+      "distance_from_original_anchor_tiles": 0.3876945737729057,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "H03",
+        "N01"
+      ],
+      "phase_note": "Important simultaneous political/cultural core distinct from Bukhara.",
+      "historical_frontier_certified": false,
+      "region_tiles": 3347,
+      "same_ID_city_movement_body_tiles": 3347,
+      "off_city_land_tiles": 0,
+      "off_city_components": []
+    },
+    {
+      "region": "DLVA9_East_Kesh_Region",
+      "index": 1840,
+      "label": "Kesh / Shakhrisyabz",
+      "target_image_xy": [
+        4032,
+        839
+      ],
+      "target_lonlat": [
+        66.82835924466494,
+        39.06076409196209
+      ],
+      "planned_lonlat": [
+        66.83333,
+        39.05
+      ],
+      "distance_from_original_anchor_tiles": 0.29688710843891297,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "H04",
+        "N01"
+      ],
+      "phase_note": "Important ducal/county exception distinct from nearby Samarkand.",
+      "historical_frontier_certified": false,
+      "region_tiles": 1656,
+      "same_ID_city_movement_body_tiles": 1656,
+      "off_city_land_tiles": 0,
+      "off_city_components": []
+    },
+    {
+      "region": "DLVA9_East_Termez_Region",
+      "index": 1841,
+      "label": "Termez",
+      "target_image_xy": [
+        4058,
+        876
+      ],
+      "target_lonlat": [
+        67.29639098696624,
+        37.271628616694436
+      ],
+      "planned_lonlat": [
+        67.27,
+        37.22
+      ],
+      "distance_from_original_anchor_tiles": 1.0700266377486798,
+      "distance_from_approved_candidate_tiles": 1.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "H06",
+        "N01"
+      ],
+      "phase_note": "Oxus regional crossing/core distinct from Balkh, not one province for every dynasty.",
+      "historical_frontier_certified": false,
+      "region_tiles": 1855,
+      "same_ID_city_movement_body_tiles": 1855,
+      "off_city_land_tiles": 0,
+      "off_city_components": []
+    },
+    {
+      "region": "DLVA9_East_Sygnak_Region",
+      "index": 1842,
+      "label": "Sygnak / middle Syr Darya",
+      "target_image_xy": [
+        3976,
+        734
+      ],
+      "target_lonlat": [
+        66.99531875365548,
+        44.167235577203584
+      ],
+      "planned_lonlat": [
+        66.98,
+        44.15
+      ],
+      "distance_from_original_anchor_tiles": 0.3548307324806559,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "H05",
+        "N01"
+      ],
+      "phase_note": "Representative medieval Syr Darya core; approximate site locator.",
+      "historical_frontier_certified": false,
+      "region_tiles": 5313,
+      "same_ID_city_movement_body_tiles": 5313,
+      "off_city_land_tiles": 0,
+      "off_city_components": []
+    },
+    {
+      "region": "DLVA9_East_Yassy_Region",
+      "index": 1843,
+      "label": "Yassy / Turkestan",
+      "target_image_xy": [
+        4007,
+        752
+      ],
+      "target_lonlat": [
+        68.21447453269148,
+        43.28806392786035
+      ],
+      "planned_lonlat": [
+        68.25,
+        43.3
+      ],
+      "distance_from_original_anchor_tiles": 0.5064983767189424,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "H05",
+        "N01"
+      ],
+      "phase_note": "Religious/political core; not modern national-border subdivision.",
+      "historical_frontier_certified": false,
+      "region_tiles": 6586,
+      "same_ID_city_movement_body_tiles": 6520,
+      "off_city_land_tiles": 66,
+      "off_city_components": [
+        {
+          "region": "DLVA9_East_Yassy_Region",
+          "tiles": 66,
+          "first_image_xy": [
+            4079,
+            688
+          ],
+          "physical_bodies": [
+            361
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "region": "DLVA9_East_Otrar_Region",
+      "index": 1844,
+      "label": "Otrar",
+      "target_image_xy": [
+        4014,
+        761
+      ],
+      "target_lonlat": [
+        68.31366798910987,
+        42.8491303030967
+      ],
+      "planned_lonlat": [
+        68.3,
+        42.85
+      ],
+      "distance_from_original_anchor_tiles": 0.23869225769435276,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "H05",
+        "N01"
+      ],
+      "phase_note": "Important contemporaneous city/county exception; retain Syr Darya access.",
+      "historical_frontier_certified": false,
+      "region_tiles": 3202,
+      "same_ID_city_movement_body_tiles": 3202,
+      "off_city_land_tiles": 0,
+      "off_city_components": []
+    },
+    {
+      "region": "DLVA9_East_Tobol_Irtysh_Region",
+      "index": 1845,
+      "label": "Tobol-Irtysh / Sibir",
+      "target_image_xy": [
+        3788,
+        453
+      ],
+      "target_lonlat": [
+        68.3039960946319,
+        58.264632944359406
+      ],
+      "planned_lonlat": [
+        68.26,
+        58.2
+      ],
+      "distance_from_original_anchor_tiles": 1.3275029283962692,
+      "distance_from_approved_candidate_tiles": 1.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "S01",
+        "N01"
+      ],
+      "phase_note": "Tobolsk geographic locator; later1587 town, not an1180 Russian foundation or precise Kashlyk coordinate.",
+      "historical_frontier_certified": false,
+      "region_tiles": 5015,
+      "same_ID_city_movement_body_tiles": 5015,
+      "off_city_land_tiles": 0,
+      "off_city_components": []
+    },
+    {
+      "region": "DLVA9_East_Tara_Region",
+      "index": 1846,
+      "label": "Tara / middle Irtysh",
+      "target_image_xy": [
+        3903,
+        478
+      ],
+      "target_lonlat": [
+        74.46552901133778,
+        56.97003428278492
+      ],
+      "planned_lonlat": [
+        74.37,
+        56.9
+      ],
+      "distance_from_original_anchor_tiles": 1.3716776828098642,
+      "distance_from_approved_candidate_tiles": 1.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "S02",
+        "N01"
+      ],
+      "phase_note": "Later1594 centre within older inhabited forest-steppe landscape.",
+      "historical_frontier_certified": false,
+      "region_tiles": 12464,
+      "same_ID_city_movement_body_tiles": 12463,
+      "off_city_land_tiles": 1,
+      "off_city_components": [
+        {
+          "region": "DLVA9_East_Tara_Region",
+          "tiles": 1,
+          "first_image_xy": [
+            3981,
+            518
+          ],
+          "physical_bodies": [
+            272
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "region": "DLVA9_East_Surgut_Region",
+      "index": 1847,
+      "label": "Surgut / middle Ob",
+      "target_image_xy": [
+        3809,
+        396
+      ],
+      "target_lonlat": [
+        73.42000918569593,
+        61.25857278060145
+      ],
+      "planned_lonlat": [
+        73.42,
+        61.25
+      ],
+      "distance_from_original_anchor_tiles": 0.22791863596373485,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "S03",
+        "N01"
+      ],
+      "phase_note": "Local Indigenous settlement landscape precedes1594 Russian fort.",
+      "historical_frontier_certified": false,
+      "region_tiles": 8149,
+      "same_ID_city_movement_body_tiles": 8149,
+      "off_city_land_tiles": 0,
+      "off_city_components": []
+    },
+    {
+      "region": "DLVA9_East_Narym_Region",
+      "index": 1848,
+      "label": "Narym / Ob-Ket",
+      "target_image_xy": [
+        3974,
+        440
+      ],
+      "target_lonlat": [
+        81.67792843894077,
+        58.942082031595135
+      ],
+      "planned_lonlat": [
+        81.6,
+        58.9
+      ],
+      "distance_from_original_anchor_tiles": 0.874387799789246,
+      "distance_from_approved_candidate_tiles": 1.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "S04",
+        "N01"
+      ],
+      "phase_note": "Modern locus is regional locator; exact original fort sites moved under floods.",
+      "historical_frontier_certified": false,
+      "region_tiles": 15257,
+      "same_ID_city_movement_body_tiles": 15257,
+      "off_city_land_tiles": 0,
+      "off_city_components": []
+    },
+    {
+      "region": "DLVA9_East_Tom_Region",
+      "index": 1849,
+      "label": "Tom / Eushta",
+      "target_image_xy": [
+        4070,
+        486
+      ],
+      "target_lonlat": [
+        85.03333682636651,
+        56.55792922366586
+      ],
+      "planned_lonlat": [
+        84.97,
+        56.5
+      ],
+      "distance_from_original_anchor_tiles": 1.1357581173171767,
+      "distance_from_approved_candidate_tiles": 1.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "S05",
+        "N01"
+      ],
+      "phase_note": "Eushta Tatar regional core; Tomsk1604 is a later phase, not1180 city name.",
+      "historical_frontier_certified": false,
+      "region_tiles": 9070,
+      "same_ID_city_movement_body_tiles": 9070,
+      "off_city_land_tiles": 0,
+      "off_city_components": []
+    },
+    {
+      "region": "DLVA9_East_Mangazeya_Region",
+      "index": 1850,
+      "label": "Taz / Mangazeya",
+      "target_image_xy": [
+        3825,
+        295
+      ],
+      "target_lonlat": [
+        82.34561143389628,
+        66.7420912027138
+      ],
+      "planned_lonlat": [
+        82.25,
+        66.67
+      ],
+      "distance_from_original_anchor_tiles": 1.3142811684660076,
+      "distance_from_approved_candidate_tiles": 1.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "S06",
+        "N01"
+      ],
+      "phase_note": "Approximate archaeological Mangazeya regional locator; do not substitute modern Tazovsky.",
+      "historical_frontier_certified": false,
+      "region_tiles": 4636,
+      "same_ID_city_movement_body_tiles": 4636,
+      "off_city_land_tiles": 0,
+      "off_city_components": []
+    },
+    {
+      "region": "DLVA9_East_Turukhan_Region",
+      "index": 1851,
+      "label": "Turukhan / lower Yenisei",
+      "target_image_xy": [
+        3919,
+        312
+      ],
+      "target_lonlat": [
+        87.71106630277127,
+        65.80023833143728
+      ],
+      "planned_lonlat": [
+        87.65,
+        65.78
+      ],
+      "distance_from_original_anchor_tiles": 0.5448875581029238,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "S07",
+        "N01"
+      ],
+      "phase_note": "Approximate Staroturukhansk/NewMangazeya locus; not a claim modern Turukhansk was the1607 site.",
+      "historical_frontier_certified": false,
+      "region_tiles": 17822,
+      "same_ID_city_movement_body_tiles": 17822,
+      "off_city_land_tiles": 0,
+      "off_city_components": []
+    },
+    {
+      "region": "DLVA9_East_Nadym_Region",
+      "index": 1852,
+      "label": "Nadym basin",
+      "target_image_xy": [
+        3714,
+        317
+      ],
+      "target_lonlat": [
+        72.48207138275635,
+        65.5248432877326
+      ],
+      "planned_lonlat": [
+        72.52,
+        65.53
+      ],
+      "distance_from_original_anchor_tiles": 0.43516217871566654,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "N01"
+      ],
+      "phase_note": "Geographic river-basin centre; modern city foundation is not used as medieval habitation evidence.",
+      "historical_frontier_certified": false,
+      "region_tiles": 6654,
+      "same_ID_city_movement_body_tiles": 6653,
+      "off_city_land_tiles": 1,
+      "off_city_components": [
+        {
+          "region": "DLVA9_East_Nadym_Region",
+          "tiles": 1,
+          "first_image_xy": [
+            3678,
+            296
+          ],
+          "physical_bodies": [
+            143
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "region": "DLVA9_East_Pur_Region",
+      "index": 1853,
+      "label": "Pur basin",
+      "target_image_xy": [
+        3800,
+        328
+      ],
+      "target_lonlat": [
+        77.80880721222981,
+        64.9214155680949
+      ],
+      "planned_lonlat": [
+        77.8,
+        64.9
+      ],
+      "distance_from_original_anchor_tiles": 0.4986840423983599,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "N01"
+      ],
+      "phase_note": "Geographic tributary/interfluve counterpart; no surveyed historical capital or fixed ethnic border claimed.",
+      "historical_frontier_certified": false,
+      "region_tiles": 5656,
+      "same_ID_city_movement_body_tiles": 5656,
+      "off_city_land_tiles": 0,
+      "off_city_components": []
+    },
+    {
+      "region": "DLVA9_East_Lower_Yenisei_Region",
+      "index": 1854,
+      "label": "Lower Yenisei / Dudinka",
+      "target_image_xy": [
+        3818,
+        248
+      ],
+      "target_lonlat": [
+        86.13583270512414,
+        69.39574885987376
+      ],
+      "planned_lonlat": [
+        86.18,
+        69.41
+      ],
+      "distance_from_original_anchor_tiles": 0.36264963648480814,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "N01"
+      ],
+      "phase_note": "Modern primary gazetteer locator only; historical town-date not independently certified in bounded pass.",
+      "historical_frontier_certified": false,
+      "region_tiles": 29434,
+      "same_ID_city_movement_body_tiles": 29434,
+      "off_city_land_tiles": 0,
+      "off_city_components": []
+    },
+    {
+      "region": "DLVA9_East_Khatanga_Region",
+      "index": 1855,
+      "label": "Khatanga basin",
+      "target_image_xy": [
+        3968,
+        204
+      ],
+      "target_lonlat": [
+        102.40305816109668,
+        71.9584061602425
+      ],
+      "planned_lonlat": [
+        102.47,
+        71.98
+      ],
+      "distance_from_original_anchor_tiles": 0.4655346197067495,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "N01"
+      ],
+      "phase_note": "Sparse inhabited northern regional landscape remains open; locator is not proof of a dense medieval city.",
+      "historical_frontier_certified": false,
+      "region_tiles": 27559,
+      "same_ID_city_movement_body_tiles": 24817,
+      "off_city_land_tiles": 2742,
+      "off_city_components": [
+        {
+          "region": "DLVA9_East_Khatanga_Region",
+          "tiles": 1591,
+          "first_image_xy": [
+            3609,
+            59
+          ],
+          "physical_bodies": [
+            8
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Khatanga_Region",
+          "tiles": 45,
+          "first_image_xy": [
+            3553,
+            60
+          ],
+          "physical_bodies": [
+            11
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Khatanga_Region",
+          "tiles": 768,
+          "first_image_xy": [
+            3741,
+            85
+          ],
+          "physical_bodies": [
+            28
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Khatanga_Region",
+          "tiles": 15,
+          "first_image_xy": [
+            3828,
+            101
+          ],
+          "physical_bodies": [
+            38
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Khatanga_Region",
+          "tiles": 30,
+          "first_image_xy": [
+            3835,
+            103
+          ],
+          "physical_bodies": [
+            39
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Khatanga_Region",
+          "tiles": 17,
+          "first_image_xy": [
+            3658,
+            116
+          ],
+          "physical_bodies": [
+            51
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Khatanga_Region",
+          "tiles": 12,
+          "first_image_xy": [
+            3871,
+            116
+          ],
+          "physical_bodies": [
+            52
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Khatanga_Region",
+          "tiles": 34,
+          "first_image_xy": [
+            3746,
+            118
+          ],
+          "physical_bodies": [
+            53
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Khatanga_Region",
+          "tiles": 2,
+          "first_image_xy": [
+            3771,
+            126
+          ],
+          "physical_bodies": [
+            61
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Khatanga_Region",
+          "tiles": 7,
+          "first_image_xy": [
+            3773,
+            127
+          ],
+          "physical_bodies": [
+            62
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Khatanga_Region",
+          "tiles": 2,
+          "first_image_xy": [
+            3736,
+            136
+          ],
+          "physical_bodies": [
+            66
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Khatanga_Region",
+          "tiles": 32,
+          "first_image_xy": [
+            3617,
+            145
+          ],
+          "physical_bodies": [
+            71
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Khatanga_Region",
+          "tiles": 1,
+          "first_image_xy": [
+            3686,
+            157
+          ],
+          "physical_bodies": [
+            75
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Khatanga_Region",
+          "tiles": 131,
+          "first_image_xy": [
+            4016,
+            160
+          ],
+          "physical_bodies": [
+            78
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Khatanga_Region",
+          "tiles": 12,
+          "first_image_xy": [
+            3676,
+            161
+          ],
+          "physical_bodies": [
+            81
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Khatanga_Region",
+          "tiles": 3,
+          "first_image_xy": [
+            3882,
+            162
+          ],
+          "physical_bodies": [
+            82
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Khatanga_Region",
+          "tiles": 1,
+          "first_image_xy": [
+            3886,
+            163
+          ],
+          "physical_bodies": [
+            83
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Khatanga_Region",
+          "tiles": 2,
+          "first_image_xy": [
+            3887,
+            164
+          ],
+          "physical_bodies": [
+            84
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Khatanga_Region",
+          "tiles": 34,
+          "first_image_xy": [
+            3657,
+            167
+          ],
+          "physical_bodies": [
+            86
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Khatanga_Region",
+          "tiles": 2,
+          "first_image_xy": [
+            4044,
+            170
+          ],
+          "physical_bodies": [
+            88
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Khatanga_Region",
+          "tiles": 1,
+          "first_image_xy": [
+            4047,
+            171
+          ],
+          "physical_bodies": [
+            89
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "region": "DLVA9_East_Upper_Irtysh_Region",
+      "index": 1856,
+      "label": "Upper Irtysh visible reach",
+      "target_image_xy": [
+        4022,
+        569
+      ],
+      "target_lonlat": [
+        77.01602056095783,
+        52.33709700389903
+      ],
+      "planned_lonlat": [
+        76.97,
+        52.29
+      ],
+      "distance_from_original_anchor_tiles": 0.9379594484344541,
+      "distance_from_approved_candidate_tiles": 1.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "N01"
+      ],
+      "phase_note": "Modern Pavlodar locates river reach; no1180 Pavlodar foundation claim. Farther Semipalatinsk is off-frame.",
+      "historical_frontier_certified": false,
+      "region_tiles": 17971,
+      "same_ID_city_movement_body_tiles": 17971,
+      "off_city_land_tiles": 0,
+      "off_city_components": []
+    },
+    {
+      "region": "DLVA9_East_Old_Kandahar_Region",
+      "index": 1857,
+      "label": "Old Kandahar / Arghandab edge",
+      "target_image_xy": [
+        4078,
+        994
+      ],
+      "target_lonlat": [
+        65.59725879586168,
+        31.583224226081562
+      ],
+      "planned_lonlat": [
+        65.675,
+        31.6
+      ],
+      "distance_from_original_anchor_tiles": 1.281146400811159,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "H09",
+        "N01"
+      ],
+      "phase_note": "Approximate old-core locus west of modern city. Permit no more than3native-tile interior proxy to retain a marker carrier; no frame/coast change or exactsite claim.",
+      "historical_frontier_certified": false,
+      "region_tiles": 1190,
+      "same_ID_city_movement_body_tiles": 1190,
+      "off_city_land_tiles": 0,
+      "off_city_components": []
+    },
+    {
+      "region": "DLVA9_East_Lower_Anadyr_Region",
+      "index": 1858,
+      "label": "Lower Anadyr basin",
+      "target_image_xy": [
+        166,
+        331
+      ],
+      "target_lonlat": [
+        -182.60863730842811,
+        64.75741699458361
+      ],
+      "planned_lonlat": [
+        -182.5,
+        64.733
+      ],
+      "distance_from_original_anchor_tiles": 1.1693041392016925,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 4,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 2,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "B01",
+        "N01"
+      ],
+      "phase_note": "Unwrapped177.5E geographic regional locator; modernAnadyr is not a1649 fort or medievalcapital.",
+      "historical_frontier_certified": false,
+      "region_tiles": 5667,
+      "same_ID_city_movement_body_tiles": 5667,
+      "off_city_land_tiles": 0,
+      "off_city_components": []
+    },
+    {
+      "region": "DLVA9_East_Upper_Anadyr_Region",
+      "index": 1859,
+      "label": "Upper Anadyr / Markovo reach",
+      "target_image_xy": [
+        81,
+        326
+      ],
+      "target_lonlat": [
+        -189.0639334728471,
+        65.03089568736104
+      ],
+      "planned_lonlat": [
+        -189.0,
+        64.98
+      ],
+      "distance_from_original_anchor_tiles": 0.9320844508639782,
+      "distance_from_approved_candidate_tiles": 1.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "B01",
+        "N01"
+      ],
+      "phase_note": "Unwrapped171E representative traditional/river landscape; exactAnadyrfortsite remains uncertain and is not equated with currentMarkovo.",
+      "historical_frontier_certified": false,
+      "region_tiles": 9248,
+      "same_ID_city_movement_body_tiles": 9248,
+      "off_city_land_tiles": 0,
+      "off_city_components": []
+    },
+    {
+      "region": "DLVA9_East_Chaun_Region",
+      "index": 1860,
+      "label": "Chaun / eastern Kolyma coast",
+      "target_image_xy": [
+        168,
+        243
+      ],
+      "target_lonlat": [
+        -189.3148567545411,
+        69.6828605013449
+      ],
+      "planned_lonlat": [
+        -189.35,
+        69.7
+      ],
+      "distance_from_original_anchor_tiles": 0.3213568719178919,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "N01"
+      ],
+      "phase_note": "Unwrapped170.65E representative coastal basin. ModernPevek is only a locator; no1180 mining town claimed.",
+      "historical_frontier_certified": false,
+      "region_tiles": 6451,
+      "same_ID_city_movement_body_tiles": 5860,
+      "off_city_land_tiles": 591,
+      "off_city_components": [
+        {
+          "region": "DLVA9_East_Chaun_Region",
+          "tiles": 456,
+          "first_image_xy": [
+            328,
+            210
+          ],
+          "physical_bodies": [
+            100
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Chaun_Region",
+          "tiles": 11,
+          "first_image_xy": [
+            59,
+            221
+          ],
+          "physical_bodies": [
+            106
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Chaun_Region",
+          "tiles": 124,
+          "first_image_xy": [
+            139,
+            237
+          ],
+          "physical_bodies": [
+            118
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "region": "DLVA9_East_Anyuy_Region",
+      "index": 1861,
+      "label": "Anyuy / eastern Kolyma fringe",
+      "target_image_xy": [
+        20,
+        294
+      ],
+      "target_lonlat": [
+        -195.99283440250522,
+        66.79776967218095
+      ],
+      "planned_lonlat": [
+        -196,
+        66.8
+      ],
+      "distance_from_original_anchor_tiles": 0.06616996861279777,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "B01",
+        "N01"
+      ],
+      "phase_note": "Unwrapped164E broad traditional river-landscape counterpart, not a fixed ethnic frontier or invented namedmedievalcapital. Penzhina itself is off-frame and not substituted here.",
+      "historical_frontier_certified": false,
+      "region_tiles": 8793,
+      "same_ID_city_movement_body_tiles": 8421,
+      "off_city_land_tiles": 372,
+      "off_city_components": [
+        {
+          "region": "DLVA9_East_Anyuy_Region",
+          "tiles": 30,
+          "first_image_xy": [
+            60,
+            125
+          ],
+          "physical_bodies": [
+            59
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Anyuy_Region",
+          "tiles": 8,
+          "first_image_xy": [
+            91,
+            134
+          ],
+          "physical_bodies": [
+            63
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Anyuy_Region",
+          "tiles": 2,
+          "first_image_xy": [
+            0,
+            144
+          ],
+          "physical_bodies": [
+            70
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_East_Anyuy_Region",
+          "tiles": 332,
+          "first_image_xy": [
+            7,
+            146
+          ],
+          "physical_bodies": [
+            72
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "region": "DLVA9_Islands_Jamaica_Region",
+      "index": 1862,
+      "label": "Jamaica / Xaymaca",
+      "target_image_xy": [
+        1569,
+        1276
+      ],
+      "target_lonlat": [
+        -77.1253863060704,
+        17.999865171059646
+      ],
+      "planned_lonlat": [
+        -77.12,
+        17.99
+      ],
+      "distance_from_original_anchor_tiles": 0.22465897473631435,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "I01"
+      ],
+      "phase_note": "393-tile whole island; distinct major core. SpanishTown1534 is a later phase on previously cultivated Indigenous landscape.",
+      "historical_frontier_certified": false,
+      "region_tiles": 405,
+      "same_ID_city_movement_body_tiles": 393,
+      "off_city_land_tiles": 12,
+      "off_city_components": [
+        {
+          "region": "DLVA9_Islands_Jamaica_Region",
+          "tiles": 12,
+          "first_image_xy": [
+            1492,
+            1247
+          ],
+          "physical_bodies": [
+            605
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "region": "DLVA9_Islands_Puerto_Rico_Region",
+      "index": 1863,
+      "label": "Puerto Rico / Boriken",
+      "target_image_xy": [
+        1768,
+        1267
+      ],
+      "target_lonlat": [
+        -66.11860206213673,
+        18.433393706957588
+      ],
+      "planned_lonlat": [
+        -66.1,
+        18.45
+      ],
+      "distance_from_original_anchor_tiles": 0.48348527791628465,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "I02"
+      ],
+      "phase_note": "314-tile whole island; distinct Indigenous/colonial regional core. Caparra1508 and laterSanJuan are not an1180 Spanish city.",
+      "historical_frontier_certified": false,
+      "region_tiles": 368,
+      "same_ID_city_movement_body_tiles": 314,
+      "off_city_land_tiles": 54,
+      "off_city_components": [
+        {
+          "region": "DLVA9_Islands_Puerto_Rico_Region",
+          "tiles": 5,
+          "first_image_xy": [
+            1798,
+            1260
+          ],
+          "physical_bodies": [
+            611
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Puerto_Rico_Region",
+          "tiles": 5,
+          "first_image_xy": [
+            1798,
+            1265
+          ],
+          "physical_bodies": [
+            614
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Puerto_Rico_Region",
+          "tiles": 11,
+          "first_image_xy": [
+            1794,
+            1266
+          ],
+          "physical_bodies": [
+            615
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Puerto_Rico_Region",
+          "tiles": 6,
+          "first_image_xy": [
+            1787,
+            1268
+          ],
+          "physical_bodies": [
+            616
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Puerto_Rico_Region",
+          "tiles": 10,
+          "first_image_xy": [
+            1779,
+            1272
+          ],
+          "physical_bodies": [
+            619
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Puerto_Rico_Region",
+          "tiles": 4,
+          "first_image_xy": [
+            1735,
+            1273
+          ],
+          "physical_bodies": [
+            620
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Puerto_Rico_Region",
+          "tiles": 13,
+          "first_image_xy": [
+            1790,
+            1280
+          ],
+          "physical_bodies": [
+            623
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "region": "DLVA9_Islands_Bahamas_Region",
+      "index": 1864,
+      "label": "Bahamas / Lucayan archipelago",
+      "target_image_xy": [
+        1569,
+        1129
+      ],
+      "target_lonlat": [
+        -77.34852885465607,
+        25.08079121922706
+      ],
+      "planned_lonlat": [
+        -77.35,
+        25.06
+      ],
+      "distance_from_original_anchor_tiles": 0.433495480857675,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 5,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 3,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "N01"
+      ],
+      "phase_note": "Nassau11-tile carrier plus larger79-tileAbaco/33-tileAndros and nearby islands; explicit coherent archipelago exception. No artificial land bridge.",
+      "historical_frontier_certified": false,
+      "region_tiles": 190,
+      "same_ID_city_movement_body_tiles": 11,
+      "off_city_land_tiles": 179,
+      "off_city_components": [
+        {
+          "region": "DLVA9_Islands_Bahamas_Region",
+          "tiles": 1,
+          "first_image_xy": [
+            1796,
+            977
+          ],
+          "physical_bodies": [
+            497
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Bahamas_Region",
+          "tiles": 4,
+          "first_image_xy": [
+            1795,
+            978
+          ],
+          "physical_bodies": [
+            498
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Bahamas_Region",
+          "tiles": 79,
+          "first_image_xy": [
+            1561,
+            1090
+          ],
+          "physical_bodies": [
+            533
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Bahamas_Region",
+          "tiles": 9,
+          "first_image_xy": [
+            1580,
+            1118
+          ],
+          "physical_bodies": [
+            543
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Bahamas_Region",
+          "tiles": 33,
+          "first_image_xy": [
+            1583,
+            1122
+          ],
+          "physical_bodies": [
+            546
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Bahamas_Region",
+          "tiles": 18,
+          "first_image_xy": [
+            1598,
+            1136
+          ],
+          "physical_bodies": [
+            556
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Bahamas_Region",
+          "tiles": 10,
+          "first_image_xy": [
+            1603,
+            1145
+          ],
+          "physical_bodies": [
+            567
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Bahamas_Region",
+          "tiles": 12,
+          "first_image_xy": [
+            1619,
+            1148
+          ],
+          "physical_bodies": [
+            569
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Bahamas_Region",
+          "tiles": 10,
+          "first_image_xy": [
+            1592,
+            1158
+          ],
+          "physical_bodies": [
+            570
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Bahamas_Region",
+          "tiles": 3,
+          "first_image_xy": [
+            1596,
+            1162
+          ],
+          "physical_bodies": [
+            572
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "region": "DLVA9_Islands_Guadeloupe_Region",
+      "index": 1865,
+      "label": "Guadeloupe",
+      "target_image_xy": [
+        1847,
+        1318
+      ],
+      "target_lonlat": [
+        -61.73746599955558,
+        15.976721801671514
+      ],
+      "planned_lonlat": [
+        -61.73,
+        16.0
+      ],
+      "distance_from_original_anchor_tiles": 0.5021401645025558,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 4,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 2,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "N01"
+      ],
+      "phase_note": "67-tile principal component; geographical core, precise medieval capital/colonial foundation not certified.",
+      "historical_frontier_certified": false,
+      "region_tiles": 143,
+      "same_ID_city_movement_body_tiles": 67,
+      "off_city_land_tiles": 76,
+      "off_city_components": [
+        {
+          "region": "DLVA9_Islands_Guadeloupe_Region",
+          "tiles": 7,
+          "first_image_xy": [
+            1823,
+            1270
+          ],
+          "physical_bodies": [
+            617
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Guadeloupe_Region",
+          "tiles": 8,
+          "first_image_xy": [
+            1823,
+            1273
+          ],
+          "physical_bodies": [
+            621
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Guadeloupe_Region",
+          "tiles": 4,
+          "first_image_xy": [
+            1826,
+            1277
+          ],
+          "physical_bodies": [
+            622
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Guadeloupe_Region",
+          "tiles": 9,
+          "first_image_xy": [
+            1845,
+            1281
+          ],
+          "physical_bodies": [
+            624
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Guadeloupe_Region",
+          "tiles": 2,
+          "first_image_xy": [
+            1819,
+            1283
+          ],
+          "physical_bodies": [
+            625
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Guadeloupe_Region",
+          "tiles": 3,
+          "first_image_xy": [
+            1824,
+            1285
+          ],
+          "physical_bodies": [
+            627
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Guadeloupe_Region",
+          "tiles": 15,
+          "first_image_xy": [
+            1827,
+            1288
+          ],
+          "physical_bodies": [
+            629
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Guadeloupe_Region",
+          "tiles": 14,
+          "first_image_xy": [
+            1845,
+            1293
+          ],
+          "physical_bodies": [
+            631
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Guadeloupe_Region",
+          "tiles": 7,
+          "first_image_xy": [
+            1838,
+            1300
+          ],
+          "physical_bodies": [
+            634
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Guadeloupe_Region",
+          "tiles": 7,
+          "first_image_xy": [
+            1855,
+            1317
+          ],
+          "physical_bodies": [
+            644
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "region": "DLVA9_Islands_Martinique_Region",
+      "index": 1866,
+      "label": "Martinique",
+      "target_image_xy": [
+        1857,
+        1344
+      ],
+      "target_lonlat": [
+        -61.18380083217529,
+        14.724305673059316
+      ],
+      "planned_lonlat": [
+        -61.17,
+        14.74
+      ],
+      "distance_from_original_anchor_tiles": 0.4113408293890331,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 7,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 3,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "N01"
+      ],
+      "phase_note": "49-tile island component; geographical regional counterpart with source-independent period naming still required.",
+      "historical_frontier_certified": false,
+      "region_tiles": 49,
+      "same_ID_city_movement_body_tiles": 49,
+      "off_city_land_tiles": 0,
+      "off_city_components": []
+    },
+    {
+      "region": "DLVA9_Islands_Dominica_Region",
+      "index": 1867,
+      "label": "Dominica / Waitukubuli",
+      "target_image_xy": [
+        1853,
+        1330
+      ],
+      "target_lonlat": [
+        -61.40534492845644,
+        15.39867996115592
+      ],
+      "planned_lonlat": [
+        -61.4,
+        15.4
+      ],
+      "distance_from_original_anchor_tiles": 0.1008266785475722,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 8,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "N01"
+      ],
+      "phase_note": "32-tile main island; do not assume inaccessible tropical forest or a European city in1180.",
+      "historical_frontier_certified": false,
+      "region_tiles": 32,
+      "same_ID_city_movement_body_tiles": 32,
+      "off_city_land_tiles": 0,
+      "off_city_components": []
+    },
+    {
+      "region": "DLVA9_Islands_Saint_Lucia_Region",
+      "index": 1868,
+      "label": "Saint Lucia",
+      "target_image_xy": [
+        1861,
+        1361
+      ],
+      "target_lonlat": [
+        -60.9625453084728,
+        13.905417788808073
+      ],
+      "planned_lonlat": [
+        -60.98,
+        13.9
+      ],
+      "distance_from_original_anchor_tiles": 0.3367974629145329,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "N01"
+      ],
+      "phase_note": "24-tile principal island; strategic island exception to normal ducal size.",
+      "historical_frontier_certified": false,
+      "region_tiles": 24,
+      "same_ID_city_movement_body_tiles": 24,
+      "off_city_land_tiles": 0,
+      "off_city_components": []
+    },
+    {
+      "region": "DLVA9_Islands_Barbados_Region",
+      "index": 1869,
+      "label": "Barbados",
+      "target_image_xy": [
+        1886,
+        1376
+      ],
+      "target_lonlat": [
+        -59.58783693861529,
+        13.18287090411863
+      ],
+      "planned_lonlat": [
+        -59.6,
+        13.2
+      ],
+      "distance_from_original_anchor_tiles": 0.41892714513257456,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "N01"
+      ],
+      "phase_note": "16-tile island; strategic island/county exception. Modern and colonial settlement phases must remain separate.",
+      "historical_frontier_certified": false,
+      "region_tiles": 16,
+      "same_ID_city_movement_body_tiles": 16,
+      "off_city_land_tiles": 0,
+      "off_city_components": []
+    },
+    {
+      "region": "DLVA9_Islands_Cape_Verde_Region",
+      "index": 1870,
+      "label": "Cape Verde / Santiago",
+      "target_image_xy": [
+        2539,
+        1339
+      ],
+      "target_lonlat": [
+        -23.620724547140156,
+        14.965155395809319
+      ],
+      "planned_lonlat": [
+        -23.605194,
+        14.915139
+      ],
+      "distance_from_original_anchor_tiles": 1.0885817129378907,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 6,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 3,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "I03"
+      ],
+      "phase_note": "44-tileSantiago plus neighbouringCapeVerde islands; coherent archipelago region. Fifteenth-century colonial core is not an1180 foundation.",
+      "historical_frontier_certified": false,
+      "region_tiles": 175,
+      "same_ID_city_movement_body_tiles": 44,
+      "off_city_land_tiles": 131,
+      "off_city_components": [
+        {
+          "region": "DLVA9_Islands_Cape_Verde_Region",
+          "tiles": 32,
+          "first_image_xy": [
+            2509,
+            1292
+          ],
+          "physical_bodies": [
+            630
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Cape_Verde_Region",
+          "tiles": 13,
+          "first_image_xy": [
+            2512,
+            1298
+          ],
+          "physical_bodies": [
+            633
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Cape_Verde_Region",
+          "tiles": 12,
+          "first_image_xy": [
+            2548,
+            1300
+          ],
+          "physical_bodies": [
+            635
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Cape_Verde_Region",
+          "tiles": 16,
+          "first_image_xy": [
+            2523,
+            1303
+          ],
+          "physical_bodies": [
+            636
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Cape_Verde_Region",
+          "tiles": 26,
+          "first_image_xy": [
+            2550,
+            1312
+          ],
+          "physical_bodies": [
+            640
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Cape_Verde_Region",
+          "tiles": 12,
+          "first_image_xy": [
+            2546,
+            1331
+          ],
+          "physical_bodies": [
+            653
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Cape_Verde_Region",
+          "tiles": 20,
+          "first_image_xy": [
+            2524,
+            1337
+          ],
+          "physical_bodies": [
+            654
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "region": "DLVA9_Islands_Tahiti_Region",
+      "index": 1871,
+      "label": "Tahiti",
+      "target_image_xy": [
+        260,
+        2014
+      ],
+      "target_lonlat": [
+        -149.4901049703033,
+        -17.54941836330855
+      ],
+      "planned_lonlat": [
+        -149.5,
+        -17.55
+      ],
+      "distance_from_original_anchor_tiles": 0.17785566617980356,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "N01"
+      ],
+      "phase_note": "42-tile physical island; geographic Indigenous island core, not nineteenth-centuryPapeete foundation.",
+      "historical_frontier_certified": false,
+      "region_tiles": 125,
+      "same_ID_city_movement_body_tiles": 42,
+      "off_city_land_tiles": 83,
+      "off_city_components": [
+        {
+          "region": "DLVA9_Islands_Tahiti_Region",
+          "tiles": 6,
+          "first_image_xy": [
+            334,
+            1976
+          ],
+          "physical_bodies": [
+            729
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Tahiti_Region",
+          "tiles": 4,
+          "first_image_xy": [
+            382,
+            1982
+          ],
+          "physical_bodies": [
+            730
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Tahiti_Region",
+          "tiles": 7,
+          "first_image_xy": [
+            326,
+            1983
+          ],
+          "physical_bodies": [
+            731
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Tahiti_Region",
+          "tiles": 2,
+          "first_image_xy": [
+            329,
+            1988
+          ],
+          "physical_bodies": [
+            732
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Tahiti_Region",
+          "tiles": 5,
+          "first_image_xy": [
+            221,
+            1993
+          ],
+          "physical_bodies": [
+            733
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Tahiti_Region",
+          "tiles": 1,
+          "first_image_xy": [
+            362,
+            1993
+          ],
+          "physical_bodies": [
+            734
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Tahiti_Region",
+          "tiles": 9,
+          "first_image_xy": [
+            363,
+            1994
+          ],
+          "physical_bodies": [
+            735
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Tahiti_Region",
+          "tiles": 9,
+          "first_image_xy": [
+            222,
+            1997
+          ],
+          "physical_bodies": [
+            737
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Tahiti_Region",
+          "tiles": 8,
+          "first_image_xy": [
+            252,
+            2012
+          ],
+          "physical_bodies": [
+            740
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Tahiti_Region",
+          "tiles": 10,
+          "first_image_xy": [
+            419,
+            2016
+          ],
+          "physical_bodies": [
+            742
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Tahiti_Region",
+          "tiles": 7,
+          "first_image_xy": [
+            415,
+            2024
+          ],
+          "physical_bodies": [
+            743
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Tahiti_Region",
+          "tiles": 3,
+          "first_image_xy": [
+            486,
+            2028
+          ],
+          "physical_bodies": [
+            744
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Tahiti_Region",
+          "tiles": 4,
+          "first_image_xy": [
+            419,
+            2030
+          ],
+          "physical_bodies": [
+            745
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Tahiti_Region",
+          "tiles": 1,
+          "first_image_xy": [
+            488,
+            2030
+          ],
+          "physical_bodies": [
+            746
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Tahiti_Region",
+          "tiles": 7,
+          "first_image_xy": [
+            497,
+            2032
+          ],
+          "physical_bodies": [
+            747
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "region": "DLVA9_Islands_Marquesas_Region",
+      "index": 1872,
+      "label": "Marquesas / Hiva Oa",
+      "target_image_xy": [
+        435,
+        1853
+      ],
+      "target_lonlat": [
+        -139.06465831303822,
+        -9.794073415270756
+      ],
+      "planned_lonlat": [
+        -139.03,
+        -9.8
+      ],
+      "distance_from_original_anchor_tiles": 0.6514707167274322,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 6,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 2,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "N01"
+      ],
+      "phase_note": "20-tileHivaOa and nearbyMarquesas components; coherent archipelago exception. Exact historic capital not certified.",
+      "historical_frontier_certified": false,
+      "region_tiles": 59,
+      "same_ID_city_movement_body_tiles": 20,
+      "off_city_land_tiles": 39,
+      "off_city_components": [
+        {
+          "region": "DLVA9_Islands_Marquesas_Region",
+          "tiles": 16,
+          "first_image_xy": [
+            412,
+            1831
+          ],
+          "physical_bodies": [
+            715
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Marquesas_Region",
+          "tiles": 9,
+          "first_image_xy": [
+            423,
+            1833
+          ],
+          "physical_bodies": [
+            716
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Marquesas_Region",
+          "tiles": 8,
+          "first_image_xy": [
+            414,
+            1843
+          ],
+          "physical_bodies": [
+            717
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Marquesas_Region",
+          "tiles": 1,
+          "first_image_xy": [
+            439,
+            1851
+          ],
+          "physical_bodies": [
+            719
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Marquesas_Region",
+          "tiles": 5,
+          "first_image_xy": [
+            442,
+            1866
+          ],
+          "physical_bodies": [
+            720
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "region": "DLVA9_Islands_Spitsbergen_Region",
+      "index": 1873,
+      "label": "Spitsbergen coast",
+      "target_image_xy": [
+        2692,
+        82
+      ],
+      "target_lonlat": [
+        10.973930692234225,
+        79.64366185185314
+      ],
+      "planned_lonlat": [
+        11,
+        79.666667
+      ],
+      "distance_from_original_anchor_tiles": 0.3292314213981118,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 9,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 4,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "I04"
+      ],
+      "phase_note": "Primaryseventeenth-centurywhaling landscape, about200seasonalworkers rather than mythic20000city. Preserve ice-free landing/coast; no dense1180city claim.",
+      "historical_frontier_certified": false,
+      "region_tiles": 4883,
+      "same_ID_city_movement_body_tiles": 2936,
+      "off_city_land_tiles": 1947,
+      "off_city_components": [
+        {
+          "region": "DLVA9_Islands_Spitsbergen_Region",
+          "tiles": 1203,
+          "first_image_xy": [
+            2778,
+            70
+          ],
+          "physical_bodies": [
+            16
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Spitsbergen_Region",
+          "tiles": 41,
+          "first_image_xy": [
+            2934,
+            73
+          ],
+          "physical_bodies": [
+            20
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Spitsbergen_Region",
+          "tiles": 40,
+          "first_image_xy": [
+            2903,
+            91
+          ],
+          "physical_bodies": [
+            30
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Spitsbergen_Region",
+          "tiles": 54,
+          "first_image_xy": [
+            2697,
+            92
+          ],
+          "physical_bodies": [
+            31
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Spitsbergen_Region",
+          "tiles": 14,
+          "first_image_xy": [
+            2883,
+            94
+          ],
+          "physical_bodies": [
+            34
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Spitsbergen_Region",
+          "tiles": 539,
+          "first_image_xy": [
+            2824,
+            97
+          ],
+          "physical_bodies": [
+            36
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Spitsbergen_Region",
+          "tiles": 16,
+          "first_image_xy": [
+            2858,
+            161
+          ],
+          "physical_bodies": [
+            80
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Spitsbergen_Region",
+          "tiles": 40,
+          "first_image_xy": [
+            2549,
+            217
+          ],
+          "physical_bodies": [
+            104
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "region": "DLVA9_Islands_Line_Islands_Region",
+      "index": 1874,
+      "label": "Line Islands / Kiritimati",
+      "target_image_xy": [
+        92,
+        1608
+      ],
+      "target_lonlat": [
+        -157.44384692664858,
+        2.0075009921610607
+      ],
+      "planned_lonlat": [
+        -157.479555556,
+        1.993333333
+      ],
+      "distance_from_original_anchor_tiles": 0.7234585617202589,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "on_previously_context": true,
+      "same_approved_physical_body": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 6,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 3,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "new_unowned": true,
+      "no_source_coordinate_fabrication": true,
+      "source_ids": [
+        "I05",
+        "I06",
+        "N01"
+      ],
+      "phase_note": "Actual LineIslands regional core on Kiritimati. Modern official locator only; no1180London foundation or exact medieval settlement claimed. Northern/southernLineIslands share their own geographic region rather than unrelatedHawaii/Tahiti dependencies.",
+      "historical_frontier_certified": false,
+      "region_tiles": 39,
+      "same_ID_city_movement_body_tiles": 16,
+      "off_city_land_tiles": 23,
+      "off_city_components": [
+        {
+          "region": "DLVA9_Islands_Line_Islands_Region",
+          "tiles": 8,
+          "first_image_xy": [
+            57,
+            1568
+          ],
+          "physical_bodies": [
+            684
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Line_Islands_Region",
+          "tiles": 3,
+          "first_image_xy": [
+            90,
+            1609
+          ],
+          "physical_bodies": [
+            687
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Line_Islands_Region",
+          "tiles": 2,
+          "first_image_xy": [
+            95,
+            1613
+          ],
+          "physical_bodies": [
+            688
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Line_Islands_Region",
+          "tiles": 4,
+          "first_image_xy": [
+            137,
+            1733
+          ],
+          "physical_bodies": [
+            709
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Line_Islands_Region",
+          "tiles": 2,
+          "first_image_xy": [
+            122,
+            1766
+          ],
+          "physical_bodies": [
+            712
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        },
+        {
+          "region": "DLVA9_Islands_Line_Islands_Region",
+          "tiles": 4,
+          "first_image_xy": [
+            204,
+            1886
+          ],
+          "physical_bodies": [
+            722
+          ],
+          "explicit_complete_body_affinity": true,
+          "positive_V2_normal_overlap": false,
+          "supported": true
+        }
+      ]
+    }
+  ],
+  "new_ports": [
+    {
+      "region": "DLVA9_East_Kech_Region",
+      "target_image_xy": [
+        4060,
+        1127
+      ],
+      "target_lonlat": [
+        62.306812187088035,
+        25.177137324407315
+      ],
+      "same_ID_city_path_land_or_wetgreen": true,
+      "on_cardinal_ocean_coast": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 5,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 2,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "planned_lonlat": [
+        62.32,
+        25.13
+      ],
+      "distance_from_original_anchor_tiles": 1.0835178067892184,
+      "distance_from_approved_candidate_tiles": 0.0,
+      "historical_harbour_claim": false
+    },
+    {
+      "region": "DLVA9_East_Lower_Anadyr_Region",
+      "target_image_xy": [
+        165,
+        328
+      ],
+      "target_lonlat": [
+        -182.89117416505627,
+        64.9214155680949
+      ],
+      "same_ID_city_path_land_or_wetgreen": true,
+      "on_cardinal_ocean_coast": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 6,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 3,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "planned_lonlat": [
+        -182.5,
+        64.733
+      ],
+      "distance_from_original_anchor_tiles": 4.026215622006605,
+      "distance_from_approved_candidate_tiles": 2.23606797749979,
+      "historical_harbour_claim": false
+    },
+    {
+      "region": "DLVA9_Islands_Jamaica_Region",
+      "target_image_xy": [
+        1568,
+        1279
+      ],
+      "target_lonlat": [
+        -77.1766676716522,
+        17.855355411683405
+      ],
+      "same_ID_city_path_land_or_wetgreen": true,
+      "on_cardinal_ocean_coast": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 6,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 2,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "planned_lonlat": [
+        -77.12,
+        17.99
+      ],
+      "distance_from_original_anchor_tiles": 3.001062818787381,
+      "distance_from_approved_candidate_tiles": 1.4142135623730951,
+      "historical_harbour_claim": false
+    },
+    {
+      "region": "DLVA9_Islands_Puerto_Rico_Region",
+      "target_image_xy": [
+        1765,
+        1266
+      ],
+      "target_lonlat": [
+        -66.2852203898468,
+        18.481563468522285
+      ],
+      "same_ID_city_path_land_or_wetgreen": true,
+      "on_cardinal_ocean_coast": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 6,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 3,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "planned_lonlat": [
+        -66.1,
+        18.45
+      ],
+      "distance_from_original_anchor_tiles": 3.4026695084917393,
+      "distance_from_approved_candidate_tiles": 3.0,
+      "historical_harbour_claim": false
+    },
+    {
+      "region": "DLVA9_Islands_Bahamas_Region",
+      "target_image_xy": [
+        1566,
+        1129
+      ],
+      "target_lonlat": [
+        -77.51668906972542,
+        25.08079121922706
+      ],
+      "same_ID_city_path_land_or_wetgreen": true,
+      "on_cardinal_ocean_coast": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 6,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 3,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "planned_lonlat": [
+        -77.35,
+        25.06
+      ],
+      "distance_from_original_anchor_tiles": 2.9907619949946755,
+      "distance_from_approved_candidate_tiles": 2.0,
+      "historical_harbour_claim": false
+    },
+    {
+      "region": "DLVA9_Islands_Guadeloupe_Region",
+      "target_image_xy": [
+        1846,
+        1315
+      ],
+      "target_lonlat": [
+        -61.793008043593176,
+        16.1212322957807
+      ],
+      "same_ID_city_path_land_or_wetgreen": true,
+      "on_cardinal_ocean_coast": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 6,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 3,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "planned_lonlat": [
+        -61.73,
+        16.0
+      ],
+      "distance_from_original_anchor_tiles": 2.7614346802556327,
+      "distance_from_approved_candidate_tiles": 2.23606797749979,
+      "historical_harbour_claim": false
+    },
+    {
+      "region": "DLVA9_Islands_Martinique_Region",
+      "target_image_xy": [
+        1859,
+        1347
+      ],
+      "target_lonlat": [
+        -61.07347424228381,
+        14.579795919552629
+      ],
+      "same_ID_city_path_land_or_wetgreen": true,
+      "on_cardinal_ocean_coast": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 8,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 3,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "planned_lonlat": [
+        -61.17,
+        14.74
+      ],
+      "distance_from_original_anchor_tiles": 3.757618536745164,
+      "distance_from_approved_candidate_tiles": 2.8284271247461903,
+      "historical_harbour_claim": false
+    },
+    {
+      "region": "DLVA9_Islands_Dominica_Region",
+      "target_image_xy": [
+        1853,
+        1333
+      ],
+      "target_lonlat": [
+        -61.40505939974135,
+        15.254169578826277
+      ],
+      "same_ID_city_path_land_or_wetgreen": true,
+      "on_cardinal_ocean_coast": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 4,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 2,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "planned_lonlat": [
+        -61.4,
+        15.4
+      ],
+      "distance_from_original_anchor_tiles": 3.0289582508296258,
+      "distance_from_approved_candidate_tiles": 2.0,
+      "historical_harbour_claim": false
+    },
+    {
+      "region": "DLVA9_Islands_Saint_Lucia_Region",
+      "target_image_xy": [
+        1862,
+        1358
+      ],
+      "target_lonlat": [
+        -60.90770608736765,
+        14.049927295254825
+      ],
+      "same_ID_city_path_land_or_wetgreen": true,
+      "on_cardinal_ocean_coast": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 5,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 2,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "planned_lonlat": [
+        -60.98,
+        13.9
+      ],
+      "distance_from_original_anchor_tiles": 3.3798215174700834,
+      "distance_from_approved_candidate_tiles": 3.0,
+      "historical_harbour_claim": false
+    },
+    {
+      "region": "DLVA9_Islands_Barbados_Region",
+      "target_image_xy": [
+        1885,
+        1373
+      ],
+      "target_lonlat": [
+        -59.64273194632298,
+        13.327380202534647
+      ],
+      "same_ID_city_path_land_or_wetgreen": true,
+      "on_cardinal_ocean_coast": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 5,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 2,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "planned_lonlat": [
+        -59.6,
+        13.2
+      ],
+      "distance_from_original_anchor_tiles": 2.756622159642067,
+      "distance_from_approved_candidate_tiles": 3.0,
+      "historical_harbour_claim": false
+    },
+    {
+      "region": "DLVA9_Islands_Cape_Verde_Region",
+      "target_image_xy": [
+        2541,
+        1336
+      ],
+      "target_lonlat": [
+        -23.503333365553477,
+        15.109659245143861
+      ],
+      "same_ID_city_path_land_or_wetgreen": true,
+      "on_cardinal_ocean_coast": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 5,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 2,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "planned_lonlat": [
+        -23.605194,
+        14.915139
+      ],
+      "distance_from_original_anchor_tiles": 4.371191634019782,
+      "distance_from_approved_candidate_tiles": 3.1622776601683795,
+      "historical_harbour_claim": false
+    },
+    {
+      "region": "DLVA9_Islands_Tahiti_Region",
+      "target_image_xy": [
+        257,
+        2013
+      ],
+      "target_lonlat": [
+        -149.6490424299565,
+        -17.501248349425993
+      ],
+      "same_ID_city_path_land_or_wetgreen": true,
+      "on_cardinal_ocean_coast": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 4,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 2,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "planned_lonlat": [
+        -149.5,
+        -17.55
+      ],
+      "distance_from_original_anchor_tiles": 2.99851797822168,
+      "distance_from_approved_candidate_tiles": 3.0,
+      "historical_harbour_claim": false
+    },
+    {
+      "region": "DLVA9_Islands_Marquesas_Region",
+      "target_image_xy": [
+        434,
+        1856
+      ],
+      "target_lonlat": [
+        -139.1288393215406,
+        -9.938582297289205
+      ],
+      "same_ID_city_path_land_or_wetgreen": true,
+      "on_cardinal_ocean_coast": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 6,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 2,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "planned_lonlat": [
+        -139.03,
+        -9.8
+      ],
+      "distance_from_original_anchor_tiles": 3.3114489205235658,
+      "distance_from_approved_candidate_tiles": 4.47213595499958,
+      "historical_harbour_claim": false
+    },
+    {
+      "region": "DLVA9_Islands_Spitsbergen_Region",
+      "target_image_xy": [
+        2689,
+        81
+      ],
+      "target_lonlat": [
+        10.795221222168028,
+        79.71367965823362
+      ],
+      "same_ID_city_path_land_or_wetgreen": true,
+      "on_cardinal_ocean_coast": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 7,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 3,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "planned_lonlat": [
+        11,
+        79.666667
+      ],
+      "distance_from_original_anchor_tiles": 3.059638141595722,
+      "distance_from_approved_candidate_tiles": 2.8284271247461903,
+      "historical_harbour_claim": false
+    },
+    {
+      "region": "DLVA9_Islands_Line_Islands_Region",
+      "target_image_xy": [
+        93,
+        1611
+      ],
+      "target_lonlat": [
+        -157.38589609114788,
+        1.8629918929365983
+      ],
+      "same_ID_city_path_land_or_wetgreen": true,
+      "on_cardinal_ocean_coast": true,
+      "carrier": {
+        "raw_marker_correct": true,
+        "own_index": true,
+        "normal_land": true,
+        "no_barrier_in3x3": true,
+        "local_land_cells": 7,
+        "clear_cardinal_registered_RGB": true,
+        "own_cardinal_registered_votes": 3,
+        "unique8_neighbour_registered_RGB": true
+      },
+      "planned_lonlat": [
+        -157.479555556,
+        1.993333333
+      ],
+      "distance_from_original_anchor_tiles": 3.174999333775255,
+      "distance_from_approved_candidate_tiles": 2.23606797749979,
+      "historical_harbour_claim": false
+    }
+  ],
+  "affiliations": [
+    {
+      "physical_component": 4,
+      "region": "DLVA8_Petermann_Coast_East_District_Region",
+      "body_tiles": 5,
+      "newly_opened_tiles": 5,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "greenland-offshore"
+    },
+    {
+      "physical_component": 5,
+      "region": "DLVA8_EA_Northern_Russia_19_Region",
+      "body_tiles": 430,
+      "newly_opened_tiles": 430,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "franz-josef"
+    },
+    {
+      "physical_component": 6,
+      "region": "DLVA8_EA_Northern_Russia_19_Region",
+      "body_tiles": 41,
+      "newly_opened_tiles": 41,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "franz-josef"
+    },
+    {
+      "physical_component": 7,
+      "region": "DLVA8_EA_Northern_Russia_19_Region",
+      "body_tiles": 21,
+      "newly_opened_tiles": 21,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "franz-josef"
+    },
+    {
+      "physical_component": 8,
+      "region": "DLVA9_East_Khatanga_Region",
+      "body_tiles": 1591,
+      "newly_opened_tiles": 1591,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "severnaya-zemlya"
+    },
+    {
+      "physical_component": 9,
+      "region": "DLVA8_EA_Northern_Russia_19_Region",
+      "body_tiles": 16,
+      "newly_opened_tiles": 16,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "franz-josef"
+    },
+    {
+      "physical_component": 10,
+      "region": "DLVA8_EA_Northern_Russia_19_Region",
+      "body_tiles": 152,
+      "newly_opened_tiles": 152,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "franz-josef"
+    },
+    {
+      "physical_component": 11,
+      "region": "DLVA9_East_Khatanga_Region",
+      "body_tiles": 45,
+      "newly_opened_tiles": 45,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "severnaya-zemlya"
+    },
+    {
+      "physical_component": 12,
+      "region": "DLVA8_EA_Northern_Russia_19_Region",
+      "body_tiles": 213,
+      "newly_opened_tiles": 213,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "franz-josef"
+    },
+    {
+      "physical_component": 13,
+      "region": "DLVA8_EA_Northern_Russia_18_Region",
+      "body_tiles": 43,
+      "newly_opened_tiles": 43,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "russian-arctic-openings"
+    },
+    {
+      "physical_component": 14,
+      "region": "DLVA8_EA_Northern_Russia_19_Region",
+      "body_tiles": 433,
+      "newly_opened_tiles": 433,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "franz-josef"
+    },
+    {
+      "physical_component": 15,
+      "region": "DLVA8_EA_Northern_Russia_19_Region",
+      "body_tiles": 22,
+      "newly_opened_tiles": 22,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "franz-josef"
+    },
+    {
+      "physical_component": 16,
+      "region": "DLVA9_Islands_Spitsbergen_Region",
+      "body_tiles": 1203,
+      "newly_opened_tiles": 1203,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "svalbard"
+    },
+    {
+      "physical_component": 17,
+      "region": "DLVA8_EA_Northern_Russia_19_Region",
+      "body_tiles": 160,
+      "newly_opened_tiles": 160,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "franz-josef"
+    },
+    {
+      "physical_component": 18,
+      "region": "DLVA8_EA_Northern_Russia_19_Region",
+      "body_tiles": 54,
+      "newly_opened_tiles": 54,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "franz-josef"
+    },
+    {
+      "physical_component": 19,
+      "region": "DLVA8_EA_Northern_Russia_19_Region",
+      "body_tiles": 12,
+      "newly_opened_tiles": 12,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "franz-josef"
+    },
+    {
+      "physical_component": 20,
+      "region": "DLVA9_Islands_Spitsbergen_Region",
+      "body_tiles": 41,
+      "newly_opened_tiles": 41,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "svalbard"
+    },
+    {
+      "physical_component": 21,
+      "region": "DLVA8_EA_Northern_Russia_19_Region",
+      "body_tiles": 23,
+      "newly_opened_tiles": 23,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "franz-josef"
+    },
+    {
+      "physical_component": 23,
+      "region": "DLVA8_EA_Northern_Russia_19_Region",
+      "body_tiles": 35,
+      "newly_opened_tiles": 35,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "franz-josef"
+    },
+    {
+      "physical_component": 24,
+      "region": "DLVA8_EA_Northern_Russia_19_Region",
+      "body_tiles": 32,
+      "newly_opened_tiles": 32,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "franz-josef"
+    },
+    {
+      "physical_component": 25,
+      "region": "DLVA8_Northeast_Greenland_Coast_Region",
+      "body_tiles": 83,
+      "newly_opened_tiles": 74,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "preserved-V2-body-25"
+    },
+    {
+      "physical_component": 27,
+      "region": "DLVA8_EA_Northern_Russia_18_Region",
+      "body_tiles": 47,
+      "newly_opened_tiles": 47,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "russian-arctic-openings"
+    },
+    {
+      "physical_component": 28,
+      "region": "DLVA9_East_Khatanga_Region",
+      "body_tiles": 768,
+      "newly_opened_tiles": 768,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "severnaya-zemlya"
+    },
+    {
+      "physical_component": 30,
+      "region": "DLVA9_Islands_Spitsbergen_Region",
+      "body_tiles": 40,
+      "newly_opened_tiles": 40,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "svalbard"
+    },
+    {
+      "physical_component": 31,
+      "region": "DLVA9_Islands_Spitsbergen_Region",
+      "body_tiles": 54,
+      "newly_opened_tiles": 54,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "svalbard"
+    },
+    {
+      "physical_component": 34,
+      "region": "DLVA9_Islands_Spitsbergen_Region",
+      "body_tiles": 14,
+      "newly_opened_tiles": 14,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "svalbard"
+    },
+    {
+      "physical_component": 35,
+      "region": "DLVA8_Ellesmere_East_Region",
+      "body_tiles": 5,
+      "newly_opened_tiles": 5,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "canadian-arctic-openings"
+    },
+    {
+      "physical_component": 36,
+      "region": "DLVA9_Islands_Spitsbergen_Region",
+      "body_tiles": 539,
+      "newly_opened_tiles": 539,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "svalbard"
+    },
+    {
+      "physical_component": 38,
+      "region": "DLVA9_East_Khatanga_Region",
+      "body_tiles": 15,
+      "newly_opened_tiles": 15,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "severnaya-zemlya"
+    },
+    {
+      "physical_component": 39,
+      "region": "DLVA9_East_Khatanga_Region",
+      "body_tiles": 30,
+      "newly_opened_tiles": 30,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "severnaya-zemlya"
+    },
+    {
+      "physical_component": 51,
+      "region": "DLVA9_East_Khatanga_Region",
+      "body_tiles": 17,
+      "newly_opened_tiles": 17,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "severnaya-zemlya"
+    },
+    {
+      "physical_component": 52,
+      "region": "DLVA9_East_Khatanga_Region",
+      "body_tiles": 12,
+      "newly_opened_tiles": 12,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "severnaya-zemlya"
+    },
+    {
+      "physical_component": 53,
+      "region": "DLVA9_East_Khatanga_Region",
+      "body_tiles": 34,
+      "newly_opened_tiles": 34,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "taimyr-kara-offshore"
+    },
+    {
+      "physical_component": 59,
+      "region": "DLVA9_East_Anyuy_Region",
+      "body_tiles": 30,
+      "newly_opened_tiles": 30,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "new-siberian-islands"
+    },
+    {
+      "physical_component": 61,
+      "region": "DLVA9_East_Khatanga_Region",
+      "body_tiles": 2,
+      "newly_opened_tiles": 2,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "taimyr-kara-offshore"
+    },
+    {
+      "physical_component": 62,
+      "region": "DLVA9_East_Khatanga_Region",
+      "body_tiles": 7,
+      "newly_opened_tiles": 7,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "taimyr-kara-offshore"
+    },
+    {
+      "physical_component": 63,
+      "region": "DLVA9_East_Anyuy_Region",
+      "body_tiles": 8,
+      "newly_opened_tiles": 8,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "new-siberian-islands"
+    },
+    {
+      "physical_component": 66,
+      "region": "DLVA9_East_Khatanga_Region",
+      "body_tiles": 2,
+      "newly_opened_tiles": 2,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "taimyr-kara-offshore"
+    },
+    {
+      "physical_component": 70,
+      "region": "DLVA9_East_Anyuy_Region",
+      "body_tiles": 2,
+      "newly_opened_tiles": 2,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "new-siberian-islands"
+    },
+    {
+      "physical_component": 71,
+      "region": "DLVA9_East_Khatanga_Region",
+      "body_tiles": 32,
+      "newly_opened_tiles": 32,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "taimyr-kara-offshore"
+    },
+    {
+      "physical_component": 72,
+      "region": "DLVA9_East_Anyuy_Region",
+      "body_tiles": 332,
+      "newly_opened_tiles": 332,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "new-siberian-islands"
+    },
+    {
+      "physical_component": 75,
+      "region": "DLVA9_East_Khatanga_Region",
+      "body_tiles": 1,
+      "newly_opened_tiles": 1,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "taimyr-kara-offshore"
+    },
+    {
+      "physical_component": 78,
+      "region": "DLVA9_East_Khatanga_Region",
+      "body_tiles": 131,
+      "newly_opened_tiles": 131,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "taimyr-kara-offshore"
+    },
+    {
+      "physical_component": 80,
+      "region": "DLVA9_Islands_Spitsbergen_Region",
+      "body_tiles": 16,
+      "newly_opened_tiles": 16,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "svalbard"
+    },
+    {
+      "physical_component": 81,
+      "region": "DLVA9_East_Khatanga_Region",
+      "body_tiles": 12,
+      "newly_opened_tiles": 12,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "taimyr-kara-offshore"
+    },
+    {
+      "physical_component": 82,
+      "region": "DLVA9_East_Khatanga_Region",
+      "body_tiles": 3,
+      "newly_opened_tiles": 3,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "taimyr-kara-offshore"
+    },
+    {
+      "physical_component": 83,
+      "region": "DLVA9_East_Khatanga_Region",
+      "body_tiles": 1,
+      "newly_opened_tiles": 1,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "taimyr-kara-offshore"
+    },
+    {
+      "physical_component": 84,
+      "region": "DLVA9_East_Khatanga_Region",
+      "body_tiles": 2,
+      "newly_opened_tiles": 2,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "taimyr-kara-offshore"
+    },
+    {
+      "physical_component": 86,
+      "region": "DLVA9_East_Khatanga_Region",
+      "body_tiles": 34,
+      "newly_opened_tiles": 34,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "taimyr-kara-offshore"
+    },
+    {
+      "physical_component": 88,
+      "region": "DLVA9_East_Khatanga_Region",
+      "body_tiles": 2,
+      "newly_opened_tiles": 2,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "taimyr-kara-offshore"
+    },
+    {
+      "physical_component": 89,
+      "region": "DLVA9_East_Khatanga_Region",
+      "body_tiles": 1,
+      "newly_opened_tiles": 1,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "taimyr-kara-offshore"
+    },
+    {
+      "physical_component": 93,
+      "region": "DLVA8_EA_Northern_Russia_24_Region",
+      "body_tiles": 29,
+      "newly_opened_tiles": 29,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "yamal-kara-offshore"
+    },
+    {
+      "physical_component": 94,
+      "region": "DLVA8_EA_Northern_Russia_24_Region",
+      "body_tiles": 2,
+      "newly_opened_tiles": 2,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "yamal-kara-offshore"
+    },
+    {
+      "physical_component": 97,
+      "region": "DLVA8_EA_Northern_Russia_24_Region",
+      "body_tiles": 39,
+      "newly_opened_tiles": 39,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "yamal-kara-offshore"
+    },
+    {
+      "physical_component": 98,
+      "region": "DLVA8_EA_Northern_Russia_24_Region",
+      "body_tiles": 63,
+      "newly_opened_tiles": 63,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "yamal-kara-offshore"
+    },
+    {
+      "physical_component": 100,
+      "region": "DLVA9_East_Chaun_Region",
+      "body_tiles": 456,
+      "newly_opened_tiles": 456,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "wrangel-herald"
+    },
+    {
+      "physical_component": 104,
+      "region": "DLVA9_Islands_Spitsbergen_Region",
+      "body_tiles": 40,
+      "newly_opened_tiles": 40,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "jan-mayen"
+    },
+    {
+      "physical_component": 106,
+      "region": "DLVA9_East_Chaun_Region",
+      "body_tiles": 11,
+      "newly_opened_tiles": 11,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "chukotka-mainland-context"
+    },
+    {
+      "physical_component": 118,
+      "region": "DLVA9_East_Chaun_Region",
+      "body_tiles": 124,
+      "newly_opened_tiles": 124,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "chaun-offshore"
+    },
+    {
+      "physical_component": 128,
+      "region": "DLVA8_Sermilik_Fjords_Region",
+      "body_tiles": 56,
+      "newly_opened_tiles": 24,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "preserved-V2-body-128"
+    },
+    {
+      "physical_component": 143,
+      "region": "DLVA9_East_Nadym_Region",
+      "body_tiles": 1,
+      "newly_opened_tiles": 1,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "russian-arctic-openings"
+    },
+    {
+      "physical_component": 272,
+      "region": "DLVA9_East_Tara_Region",
+      "body_tiles": 1,
+      "newly_opened_tiles": 1,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "eurasian-mainland-context"
+    },
+    {
+      "physical_component": 361,
+      "region": "DLVA9_East_Yassy_Region",
+      "body_tiles": 66,
+      "newly_opened_tiles": 66,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "eurasian-mainland-context"
+    },
+    {
+      "physical_component": 423,
+      "region": "Azores",
+      "body_tiles": 11,
+      "newly_opened_tiles": 11,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "azores"
+    },
+    {
+      "physical_component": 444,
+      "region": "DLVA8_Northern_Great_Basin_West_District_Region",
+      "body_tiles": 2,
+      "newly_opened_tiles": 2,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "california-offshore"
+    },
+    {
+      "physical_component": 460,
+      "region": "Azores",
+      "body_tiles": 7,
+      "newly_opened_tiles": 7,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "azores"
+    },
+    {
+      "physical_component": 477,
+      "region": "Moron_Lu_province",
+      "body_tiles": 8,
+      "newly_opened_tiles": 8,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "outer-banks"
+    },
+    {
+      "physical_component": 481,
+      "region": "Moron_Lu_province",
+      "body_tiles": 6,
+      "newly_opened_tiles": 6,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "outer-banks"
+    },
+    {
+      "physical_component": 482,
+      "region": "Moron_Lu_province",
+      "body_tiles": 2,
+      "newly_opened_tiles": 2,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "outer-banks"
+    },
+    {
+      "physical_component": 483,
+      "region": "Moron_Lu_province",
+      "body_tiles": 2,
+      "newly_opened_tiles": 2,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "outer-banks"
+    },
+    {
+      "physical_component": 484,
+      "region": "Moron_Lu_province",
+      "body_tiles": 5,
+      "newly_opened_tiles": 5,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "outer-banks"
+    },
+    {
+      "physical_component": 486,
+      "region": "Moron_Lu_province",
+      "body_tiles": 1,
+      "newly_opened_tiles": 1,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "outer-banks"
+    },
+    {
+      "physical_component": 487,
+      "region": "Moron_Lu_province",
+      "body_tiles": 1,
+      "newly_opened_tiles": 1,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "outer-banks"
+    },
+    {
+      "physical_component": 488,
+      "region": "Moron_Lu_province",
+      "body_tiles": 1,
+      "newly_opened_tiles": 1,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "outer-banks"
+    },
+    {
+      "physical_component": 489,
+      "region": "DLVA8_Northern_Great_Basin_West_District_Region",
+      "body_tiles": 18,
+      "newly_opened_tiles": 18,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "california-offshore"
+    },
+    {
+      "physical_component": 490,
+      "region": "DLVA8_Northern_Great_Basin_West_District_Region",
+      "body_tiles": 11,
+      "newly_opened_tiles": 11,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "california-offshore"
+    },
+    {
+      "physical_component": 491,
+      "region": "DLVA8_Northern_Great_Basin_West_District_Region",
+      "body_tiles": 14,
+      "newly_opened_tiles": 14,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "california-offshore"
+    },
+    {
+      "physical_component": 492,
+      "region": "DLVA8_Northern_Great_Basin_West_District_Region",
+      "body_tiles": 8,
+      "newly_opened_tiles": 8,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "california-offshore"
+    },
+    {
+      "physical_component": 493,
+      "region": "DLVA8_Northern_Great_Basin_West_District_Region",
+      "body_tiles": 4,
+      "newly_opened_tiles": 4,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "california-offshore"
+    },
+    {
+      "physical_component": 494,
+      "region": "DLVA8_Northern_Great_Basin_West_District_Region",
+      "body_tiles": 5,
+      "newly_opened_tiles": 5,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "california-offshore"
+    },
+    {
+      "physical_component": 497,
+      "region": "DLVA9_Islands_Bahamas_Region",
+      "body_tiles": 1,
+      "newly_opened_tiles": 1,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "bermuda-dependency"
+    },
+    {
+      "physical_component": 498,
+      "region": "DLVA9_Islands_Bahamas_Region",
+      "body_tiles": 4,
+      "newly_opened_tiles": 4,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "bermuda-dependency"
+    },
+    {
+      "physical_component": 517,
+      "region": "Tesuque_Bikeyand_province",
+      "body_tiles": 17,
+      "newly_opened_tiles": 17,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "baja-pacific-offshore"
+    },
+    {
+      "physical_component": 520,
+      "region": "Canarias",
+      "body_tiles": 69,
+      "newly_opened_tiles": 36,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "preserved-V2-body-520"
+    },
+    {
+      "physical_component": 524,
+      "region": "Tesuque_Bikeyand_province",
+      "body_tiles": 20,
+      "newly_opened_tiles": 20,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "baja-pacific-offshore"
+    },
+    {
+      "physical_component": 533,
+      "region": "DLVA9_Islands_Bahamas_Region",
+      "body_tiles": 79,
+      "newly_opened_tiles": 79,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "bahamas"
+    },
+    {
+      "physical_component": 543,
+      "region": "DLVA9_Islands_Bahamas_Region",
+      "body_tiles": 9,
+      "newly_opened_tiles": 9,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "bahamas"
+    },
+    {
+      "physical_component": 546,
+      "region": "DLVA9_Islands_Bahamas_Region",
+      "body_tiles": 33,
+      "newly_opened_tiles": 33,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "bahamas"
+    },
+    {
+      "physical_component": 556,
+      "region": "DLVA9_Islands_Bahamas_Region",
+      "body_tiles": 18,
+      "newly_opened_tiles": 18,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "bahamas"
+    },
+    {
+      "physical_component": 567,
+      "region": "DLVA9_Islands_Bahamas_Region",
+      "body_tiles": 10,
+      "newly_opened_tiles": 10,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "bahamas"
+    },
+    {
+      "physical_component": 569,
+      "region": "DLVA9_Islands_Bahamas_Region",
+      "body_tiles": 12,
+      "newly_opened_tiles": 12,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "bahamas"
+    },
+    {
+      "physical_component": 570,
+      "region": "DLVA9_Islands_Bahamas_Region",
+      "body_tiles": 10,
+      "newly_opened_tiles": 10,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "bahamas"
+    },
+    {
+      "physical_component": 572,
+      "region": "DLVA9_Islands_Bahamas_Region",
+      "body_tiles": 3,
+      "newly_opened_tiles": 3,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "bahamas"
+    },
+    {
+      "physical_component": 605,
+      "region": "DLVA9_Islands_Jamaica_Region",
+      "body_tiles": 12,
+      "newly_opened_tiles": 12,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "cayman-dependency"
+    },
+    {
+      "physical_component": 607,
+      "region": "Region_315_province",
+      "body_tiles": 10,
+      "newly_opened_tiles": 10,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "revillagigedo"
+    },
+    {
+      "physical_component": 611,
+      "region": "DLVA9_Islands_Puerto_Rico_Region",
+      "body_tiles": 5,
+      "newly_opened_tiles": 5,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "virgin-islands-dependency"
+    },
+    {
+      "physical_component": 614,
+      "region": "DLVA9_Islands_Puerto_Rico_Region",
+      "body_tiles": 5,
+      "newly_opened_tiles": 5,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "virgin-islands-dependency"
+    },
+    {
+      "physical_component": 615,
+      "region": "DLVA9_Islands_Puerto_Rico_Region",
+      "body_tiles": 11,
+      "newly_opened_tiles": 11,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "virgin-islands-dependency"
+    },
+    {
+      "physical_component": 616,
+      "region": "DLVA9_Islands_Puerto_Rico_Region",
+      "body_tiles": 6,
+      "newly_opened_tiles": 6,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "virgin-islands-dependency"
+    },
+    {
+      "physical_component": 617,
+      "region": "DLVA9_Islands_Guadeloupe_Region",
+      "body_tiles": 7,
+      "newly_opened_tiles": 7,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "northern-leeward-dependency"
+    },
+    {
+      "physical_component": 619,
+      "region": "DLVA9_Islands_Puerto_Rico_Region",
+      "body_tiles": 10,
+      "newly_opened_tiles": 10,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "puerto-rico"
+    },
+    {
+      "physical_component": 620,
+      "region": "DLVA9_Islands_Puerto_Rico_Region",
+      "body_tiles": 4,
+      "newly_opened_tiles": 4,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "puerto-rico"
+    },
+    {
+      "physical_component": 621,
+      "region": "DLVA9_Islands_Guadeloupe_Region",
+      "body_tiles": 8,
+      "newly_opened_tiles": 8,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "northern-leeward-dependency"
+    },
+    {
+      "physical_component": 622,
+      "region": "DLVA9_Islands_Guadeloupe_Region",
+      "body_tiles": 4,
+      "newly_opened_tiles": 4,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "northern-leeward-dependency"
+    },
+    {
+      "physical_component": 623,
+      "region": "DLVA9_Islands_Puerto_Rico_Region",
+      "body_tiles": 13,
+      "newly_opened_tiles": 13,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "virgin-islands-dependency"
+    },
+    {
+      "physical_component": 624,
+      "region": "DLVA9_Islands_Guadeloupe_Region",
+      "body_tiles": 9,
+      "newly_opened_tiles": 9,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "northern-leeward-dependency"
+    },
+    {
+      "physical_component": 625,
+      "region": "DLVA9_Islands_Guadeloupe_Region",
+      "body_tiles": 2,
+      "newly_opened_tiles": 2,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "northern-leeward-dependency"
+    },
+    {
+      "physical_component": 627,
+      "region": "DLVA9_Islands_Guadeloupe_Region",
+      "body_tiles": 3,
+      "newly_opened_tiles": 3,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "northern-leeward-dependency"
+    },
+    {
+      "physical_component": 629,
+      "region": "DLVA9_Islands_Guadeloupe_Region",
+      "body_tiles": 15,
+      "newly_opened_tiles": 15,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "northern-leeward-dependency"
+    },
+    {
+      "physical_component": 630,
+      "region": "DLVA9_Islands_Cape_Verde_Region",
+      "body_tiles": 32,
+      "newly_opened_tiles": 32,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "cape-verde"
+    },
+    {
+      "physical_component": 631,
+      "region": "DLVA9_Islands_Guadeloupe_Region",
+      "body_tiles": 14,
+      "newly_opened_tiles": 14,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "northern-leeward-dependency"
+    },
+    {
+      "physical_component": 633,
+      "region": "DLVA9_Islands_Cape_Verde_Region",
+      "body_tiles": 13,
+      "newly_opened_tiles": 13,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "cape-verde"
+    },
+    {
+      "physical_component": 634,
+      "region": "DLVA9_Islands_Guadeloupe_Region",
+      "body_tiles": 7,
+      "newly_opened_tiles": 7,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "northern-leeward-dependency"
+    },
+    {
+      "physical_component": 635,
+      "region": "DLVA9_Islands_Cape_Verde_Region",
+      "body_tiles": 12,
+      "newly_opened_tiles": 12,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "cape-verde"
+    },
+    {
+      "physical_component": 636,
+      "region": "DLVA9_Islands_Cape_Verde_Region",
+      "body_tiles": 16,
+      "newly_opened_tiles": 16,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "cape-verde"
+    },
+    {
+      "physical_component": 640,
+      "region": "DLVA9_Islands_Cape_Verde_Region",
+      "body_tiles": 26,
+      "newly_opened_tiles": 26,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "cape-verde"
+    },
+    {
+      "physical_component": 644,
+      "region": "DLVA9_Islands_Guadeloupe_Region",
+      "body_tiles": 7,
+      "newly_opened_tiles": 7,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "guadeloupe"
+    },
+    {
+      "physical_component": 653,
+      "region": "DLVA9_Islands_Cape_Verde_Region",
+      "body_tiles": 12,
+      "newly_opened_tiles": 12,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "cape-verde"
+    },
+    {
+      "physical_component": 654,
+      "region": "DLVA9_Islands_Cape_Verde_Region",
+      "body_tiles": 20,
+      "newly_opened_tiles": 20,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "cape-verde"
+    },
+    {
+      "physical_component": 684,
+      "region": "DLVA9_Islands_Line_Islands_Region",
+      "body_tiles": 8,
+      "newly_opened_tiles": 8,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "northern-line-islands"
+    },
+    {
+      "physical_component": 687,
+      "region": "DLVA9_Islands_Line_Islands_Region",
+      "body_tiles": 3,
+      "newly_opened_tiles": 3,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "northern-line-islands"
+    },
+    {
+      "physical_component": 688,
+      "region": "DLVA9_Islands_Line_Islands_Region",
+      "body_tiles": 2,
+      "newly_opened_tiles": 2,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "northern-line-islands"
+    },
+    {
+      "physical_component": 709,
+      "region": "DLVA9_Islands_Line_Islands_Region",
+      "body_tiles": 4,
+      "newly_opened_tiles": 4,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "southern-line-islands"
+    },
+    {
+      "physical_component": 712,
+      "region": "DLVA9_Islands_Line_Islands_Region",
+      "body_tiles": 2,
+      "newly_opened_tiles": 2,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "southern-line-islands"
+    },
+    {
+      "physical_component": 715,
+      "region": "DLVA9_Islands_Marquesas_Region",
+      "body_tiles": 16,
+      "newly_opened_tiles": 16,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "marquesas"
+    },
+    {
+      "physical_component": 716,
+      "region": "DLVA9_Islands_Marquesas_Region",
+      "body_tiles": 9,
+      "newly_opened_tiles": 9,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "marquesas"
+    },
+    {
+      "physical_component": 717,
+      "region": "DLVA9_Islands_Marquesas_Region",
+      "body_tiles": 8,
+      "newly_opened_tiles": 8,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "marquesas"
+    },
+    {
+      "physical_component": 719,
+      "region": "DLVA9_Islands_Marquesas_Region",
+      "body_tiles": 1,
+      "newly_opened_tiles": 1,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "marquesas"
+    },
+    {
+      "physical_component": 720,
+      "region": "DLVA9_Islands_Marquesas_Region",
+      "body_tiles": 5,
+      "newly_opened_tiles": 5,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "marquesas"
+    },
+    {
+      "physical_component": 722,
+      "region": "DLVA9_Islands_Line_Islands_Region",
+      "body_tiles": 4,
+      "newly_opened_tiles": 4,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "southern-line-islands"
+    },
+    {
+      "physical_component": 729,
+      "region": "DLVA9_Islands_Tahiti_Region",
+      "body_tiles": 6,
+      "newly_opened_tiles": 6,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "tuamotu"
+    },
+    {
+      "physical_component": 730,
+      "region": "DLVA9_Islands_Tahiti_Region",
+      "body_tiles": 4,
+      "newly_opened_tiles": 4,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "tuamotu"
+    },
+    {
+      "physical_component": 731,
+      "region": "DLVA9_Islands_Tahiti_Region",
+      "body_tiles": 7,
+      "newly_opened_tiles": 7,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "tuamotu"
+    },
+    {
+      "physical_component": 732,
+      "region": "DLVA9_Islands_Tahiti_Region",
+      "body_tiles": 2,
+      "newly_opened_tiles": 2,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "tuamotu"
+    },
+    {
+      "physical_component": 733,
+      "region": "DLVA9_Islands_Tahiti_Region",
+      "body_tiles": 5,
+      "newly_opened_tiles": 5,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "society-islands"
+    },
+    {
+      "physical_component": 734,
+      "region": "DLVA9_Islands_Tahiti_Region",
+      "body_tiles": 1,
+      "newly_opened_tiles": 1,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "tuamotu"
+    },
+    {
+      "physical_component": 735,
+      "region": "DLVA9_Islands_Tahiti_Region",
+      "body_tiles": 9,
+      "newly_opened_tiles": 9,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "tuamotu"
+    },
+    {
+      "physical_component": 737,
+      "region": "DLVA9_Islands_Tahiti_Region",
+      "body_tiles": 9,
+      "newly_opened_tiles": 9,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "society-islands"
+    },
+    {
+      "physical_component": 740,
+      "region": "DLVA9_Islands_Tahiti_Region",
+      "body_tiles": 8,
+      "newly_opened_tiles": 8,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "society-islands"
+    },
+    {
+      "physical_component": 742,
+      "region": "DLVA9_Islands_Tahiti_Region",
+      "body_tiles": 10,
+      "newly_opened_tiles": 10,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "tuamotu"
+    },
+    {
+      "physical_component": 743,
+      "region": "DLVA9_Islands_Tahiti_Region",
+      "body_tiles": 7,
+      "newly_opened_tiles": 7,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "tuamotu"
+    },
+    {
+      "physical_component": 744,
+      "region": "DLVA9_Islands_Tahiti_Region",
+      "body_tiles": 3,
+      "newly_opened_tiles": 3,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "tuamotu"
+    },
+    {
+      "physical_component": 745,
+      "region": "DLVA9_Islands_Tahiti_Region",
+      "body_tiles": 4,
+      "newly_opened_tiles": 4,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "tuamotu"
+    },
+    {
+      "physical_component": 746,
+      "region": "DLVA9_Islands_Tahiti_Region",
+      "body_tiles": 1,
+      "newly_opened_tiles": 1,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "tuamotu"
+    },
+    {
+      "physical_component": 747,
+      "region": "DLVA9_Islands_Tahiti_Region",
+      "body_tiles": 7,
+      "newly_opened_tiles": 7,
+      "complete_same_region": true,
+      "complete_affinity_mask": true,
+      "correct_reviewed_recipient": true,
+      "native_bbox_matches": true,
+      "tile_count_matches": true,
+      "within_explicit_geographic_bounds": true,
+      "source_group": "tuamotu"
+    }
+  ],
+  "unsupported_detached_components": [],
+  "unchanged_old_full_records": 2417,
+  "pin_failures": [],
+  "old_opening_interfaces": {
+    "horizontal": {
+      "old_normal_to_new_opening_interfaces": 18354,
+      "different_ID_edges_before": 18354,
+      "different_ID_edges_after": 307,
+      "fraction_removed": 0.9832734008935382
+    },
+    "vertical": {
+      "old_normal_to_new_opening_interfaces": 13951,
+      "different_ID_edges_before": 13951,
+      "different_ID_edges_after": 204,
+      "fraction_removed": 0.9853773923016271
+    }
+  },
+  "SA_former_seam": {
+    "before": {
+      "row": 1858,
+      "different_ID_edges": 769,
+      "longest_straight_run": 769
+    },
+    "after": {
+      "row": 1858,
+      "different_ID_edges": 8,
+      "longest_straight_run": 3
+    },
+    "reduction_fraction": 0.9895968790637191
+  },
+  "approved_plan": {
+    "path": "C:\\Users\\ian_c\\Documents\\DLVA\\artifacts\\world-map-redraw\\region-audit\\eastern-context-proposal\\combined-global-core-plan.json",
+    "sha256": "92b375b157dace01b3fae3d8023c522e0e21cb828102790f539f629162f0c068",
+    "sources": {
+      "eastern": {
+        "N01": {
+          "url": "https://github.com/nvkelso/natural-earth-vector/tree/693f11422f4e08d2da4566b854dda53eb7c39fb3/geojson",
+          "kind": "primary geographic dataset",
+          "limit": "Modern places/rivers locate landscapes; they do not establish medieval capitals or borders."
+        },
+        "H01": {
+          "url": "https://whc.unesco.org/en/tentativelists/1928",
+          "kind": "Afghanistan official state-party submission",
+          "basis": "Balkh urban/oasis landscape; medieval and later architectural remains; tentative listing, not an inscription."
+        },
+        "H02": {
+          "url": "https://whc.unesco.org/en/list/211/",
+          "kind": "UNESCO/state-party record",
+          "basis": "Twelfth-century Ghurid Jam and surrounding settlements. Identification with Firuzkuh is probable, not certain; modern Firozkoh is not substituted as the medieval capital."
+        },
+        "H03": {
+          "url": "https://whc.unesco.org/en/list/603/",
+          "kind": "UNESCO/state-party record",
+          "basis": "Samarkand oasis, ancient Afrosiab and Timurid capital; separate historic phases, not one timeless border."
+        },
+        "H04": {
+          "url": "https://whc.unesco.org/en/list/885/",
+          "kind": "UNESCO/state-party record",
+          "basis": "Shakhrisyabz/Kesh distinct fourteenth–fifteenth-century political core."
+        },
+        "H05": {
+          "url": "https://whc.unesco.org/document/226090",
+          "kind": "ICOMOS primary nomination evaluation2026",
+          "basis": "Syr Darya corridor nodes Otrar,Yassy,Sauran,Syganak and regional caravan connections. This is positive settlement/corridor evidence, not territorial-frontier reconstruction."
+        },
+        "H06": {
+          "url": "https://whc.unesco.org/document/162399",
+          "kind": "Uzbekistan state-party heritage report",
+          "basis": "Termez grouped archaeological and Islamic sites; establishes regional cultural core, not exact city boundary."
+        },
+        "H07": {
+          "url": "https://smeda.org/index.php?Itemid=1024&download=2017%3Adistrict-profile-of-kech-mar-2023&id=2%3Abalochistan-district-economic-profiles&option=com_phocadownload&view=category",
+          "kind": "Pakistan SMEDA official district profile",
+          "basis": "Kech as regional locus and historical rulership reported from Arab geographers. Legendary early chronology is not used as fact."
+        },
+        "H08": {
+          "url": "https://pjhc.nihcr.edu.pk/wp-content/uploads/2023/02/10-Mansoor-Ahmed.pdf",
+          "kind": "Pakistan NIHCR scholarly institutional publication",
+          "basis": "Makran/Kech regional rulers and maritime commercial role; no exact medieval province frontier certified."
+        },
+        "S01": {
+          "url": "https://www.prlib.ru/history/619312",
+          "kind": "Presidential Library historical record",
+          "basis": "Tobolsk founded1587. Geographic Tobol-Irtysh core also supports earlier Sibir phases; do not call the Russian town medieval1180."
+        },
+        "S02": {
+          "url": "https://sciact.archaeology.nsc.ru/public/article/2052",
+          "kind": "Russian Academy primary archaeological research catalogue",
+          "basis": "Tara1594 frontier fort, Irtysh agricultural/strategic regional role."
+        },
+        "S03": {
+          "url": "https://slib.ru/kraevedenie/o-gorode/o-gorode",
+          "kind": "Surgut central municipal library, archival order quoted",
+          "basis": "Surgut1594 order explicitly refers to local settlements and Indigenous assistance. Forest was inhabited before the Russian fort."
+        },
+        "S04": {
+          "url": "https://tomskmuseum.ru/nmps/nvtnarymzns/npep/nptp003/",
+          "kind": "Tomsk regional museum primary historical interpretation",
+          "basis": "Narym foundation1595–1598 uncertainty and local Selkup land/settlement; Ob transit region."
+        },
+        "S05": {
+          "url": "https://old.tomskmuseum.ru/ru/53/current/138/",
+          "kind": "Tomsk regional museum exhibition",
+          "basis": "Tomsk1604 and earlier Eush­ta Tatar community/Toian; do not erase Indigenous core before colonial foundation."
+        },
+        "S06": {
+          "url": "https://nav.shm.ru/exhibits/1646/",
+          "kind": "State Historical Museum excavated-object record",
+          "basis": "Mangazeya1601 fort and seventeenth-century fur-trade port. Modern Tazovsky is not substituted for archaeological Mangazeya."
+        },
+        "S07": {
+          "url": "https://nasledie-journal.ru/ru/journals/45/391.html",
+          "kind": "Institute of Heritage primary archaeological research",
+          "basis": "Mangazeya and later NewMangazeya/Turukhan settlements, navigational landscape; Staroturukhansk differs from modern Turukhansk."
+        },
+        "S08": {
+          "url": "https://elib.slib.ru/docs/collectugra/dolgix_rodovoj_i_plemennoj_sostav.pdf",
+          "kind": "primary archival/ethnographic regional research",
+          "basis": "Ob, tributary and interfluvial Khanty/Selkup/Ket settlement geography. Ethnographic groups are not equated with fixed duchy borders."
+        },
+        "S09": {
+          "url": "https://archaeology.nsc.ru/izdatelstvo/jr-aeae-ru/48-4/annot-16/",
+          "kind": "RAS Institute primary archaeology",
+          "basis": "Middle Irtysh southern-taiga cemetery evidence fifth–thirteenth centuries; forest-zone habitation, not a continuous named modern town."
+        },
+        "S10": {
+          "url": "https://archaeology.nsc.ru/en/publications/jr-aeae-en/26-54-2/annot-08/",
+          "kind": "RAS Institute primary archaeology",
+          "basis": "Early-medieval western Siberian forts and agrarian/trade-linked Tobol/Ishim settlements; phases precede1180, no continuous capital assumption."
+        },
+        "H09": {
+          "url": "https://isac.uchicago.edu/sites/default/files/uploads/shared/docs/Research/Fisher%20and%20Stolper%202015%20ARTA%20copy.pdf",
+          "kind": "University of Chicago primary excavation research",
+          "basis": "OldKandahar ridge approximately3km west of eighteenth-century modern town. This justifies a near-edge old-core proxy, not a survey-grade latitude/longitude."
+        },
+        "H10": {
+          "url": "https://www.iranicaonline.org/articles/dival-e-kodaydad/",
+          "kind": "Primary field archaeologist KlausFischer report",
+          "basis": "Helmand/Khashrud irrigated estate31.25–31.2667N62.10–62.15E has eleventh–fifteenth-century ceramic evidence. Exact textual site-name identification unresolved; no named medieval capital invented."
+        },
+        "B01": {
+          "url": "https://journal.kunstkamera.ru/archive/2019_3/bereznickij_sv_metodika_sbora_etnograficheskih_materialov_komandira_anadyrskogo_ostroga_fridriha_plenisnera_v_xviii_v",
+          "kind": "Kunstkamera primary archival/ethnographic research",
+          "basis": "Anadyr fort1649–1771 and eighteenth-century northeastern Siberian peoples; supports inhabited landscape, not exact1180 capitals."
+        },
+        "O01": {
+          "url": "https://whc.unesco.org/en/list/750",
+          "kind": "UNESCO/state-party record",
+          "basis": "Ouadane,Chinguetti,Tichitt,Oualata eleventh–twelfth-century caravan towns and linked nomadic trading landscape."
+        },
+        "O02": {
+          "url": "https://whc.unesco.org/en/list/362",
+          "kind": "UNESCO/state-party record",
+          "basis": "Ghadames living oasis/trans-Saharan network; harsh desert is not uniformly uninhabitable."
+        },
+        "O03": {
+          "url": "https://whc.unesco.org/en/list/1563",
+          "kind": "UNESCO/state-party record",
+          "basis": "Al-Ahsa living oasis, Islamic settlement and water-management landscape."
+        },
+        "O04": {
+          "url": "https://whc.unesco.org/en/tentativelists/6575/",
+          "kind": "Saudi state-party tentative-list submission",
+          "basis": "Tayma,DumatJandal,AlHait caravan-station network through Islamic phases; no exact route polyline certified."
+        }
+      },
+      "islands": {
+        "N01": "Primary NaturalEarth geographic land/place data at pinned commit693f11422f4e08d2da4566b854dda53eb7c39fb3; geographic only, no medieval border claim.",
+        "I01": {
+          "url": "https://jnht.gov.jm/site_spanish_town.php",
+          "kind": "Jamaica NationalHeritageTrust",
+          "basis": "SpanishTown/Villa­del­aVega1534 capital and later phases"
+        },
+        "I02": {
+          "url": "https://www.nps.gov/saju/learn/historyculture/index.htm?mobile-app=true&theme=wiki",
+          "kind": "USNationalParkService",
+          "basis": "PuertoRico1508 Spanish settlement and historicSanJuan; not precolonialabsence"
+        },
+        "I03": {
+          "url": "https://whc.unesco.org/en/list/1310/",
+          "kind": "UNESCO/state-party record",
+          "basis": "RibeiraGrande/CidadeVelha fifteenth–eighteenth-centurycolonial/trading core"
+        },
+        "I04": {
+          "url": "https://cruise-handbook.npolar.no/en/nordvesthjornet/smeerenburg.html",
+          "kind": "NorwegianPolarInstitute, archaeological expedition research synthesis",
+          "basis": "Seventeenth-centurySmeerenburgwhaling station and realistic seasonalsettlementscale; primaryheading79°40N11°E is a regionallocator rather than surveyGCP"
+        },
+        "I05": {
+          "url": "https://www.spc.int/sites/default/files/tenderfiles/2025-06/RFP25-7874_EPC%20Hybrid%20Power%20Supply%20Kiritimati%20-%20v2.pdf",
+          "kind": "PacificCommunity intergovernmental primary project locator",
+          "basis": "Ronton power station,Kiritimati;1degree59minutes36secondsN157degrees28minutes46.4secondsW. Modern geographic locator only, no1180 settlement claim."
+        },
+        "I06": {
+          "url": "https://immigration.mfai.gov.ki/contact-us/",
+          "kind": "Kiribati MinistryForeignAffairs official locator",
+          "basis": "Identifies London,KiritimatiIsland as LineIslands branch location. Modernphase only."
+        }
+      }
+    }
+  },
+  "limits": "Read-only independent geographic/data audit. Existing wet-green links are movement abstractions and remain water. Positive V2 overlap or explicit complete-body geography supports offshore affiliations; neither certifies historic state borders. New centres have date-phase limits, modern locators are not1180 foundation claims. No actual game-engine launch or save/reload certification."
+}

@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "status": "requirements_and_proposed_architecture_not_engine_implementation",
+  "source_handoff_sha256": "a142c3a75f6c68e05cd376b877088068c5180bbf74594201b8e4ea9173a278e7",
+  "baseline": "v8 editor placement dataset",
+  "principle": "History establishes starting conditions; current player and AI actions determine outcomes.",
+  "preserve_existing_DLV_mechanics_pending_source_audit": true,
+  "modules": [
+    {
+      "id": "historical_event_director",
+      "priority": "critical",
+      "responsibility": "Eligibility, execution, persistence and resolution",
+      "runtime_status": "not_established_by_v8_editor_release",
+      "feasibility_gate": "Audit source and actual installed M2EX commands/APIs, persistence and limits before implementation."
+    },
+    {
+      "id": "chronology_manager",
+      "priority": "critical",
+      "responsibility": "Turn/date mapping, start scenarios and event windows",
+      "runtime_status": "not_established_by_v8_editor_release",
+      "feasibility_gate": "Audit source and actual installed M2EX commands/APIs, persistence and limits before implementation."
+    },
+    {
+      "id": "region_registry",
+      "priority": "critical",
+      "responsibility": "Canonical geography, connectivity and stable crosswalks",
+      "runtime_status": "not_established_by_v8_editor_release",
+      "feasibility_gate": "Audit source and actual installed M2EX commands/APIs, persistence and limits before implementation."
+    },
+    {
+      "id": "political_simulation",
+      "priority": "high",
+      "responsibility": "Succession, consolidation, fragmentation and civil war",
+      "runtime_status": "not_established_by_v8_editor_release",
+      "feasibility_gate": "Audit source and actual installed M2EX commands/APIs, persistence and limits before implementation."
+    },
+    {
+      "id": "religious_simulation",
+      "priority": "high",
+      "responsibility": "Conditional religious conflict, conversion and reform",
+      "runtime_status": "not_established_by_v8_editor_release",
+      "feasibility_gate": "Audit source and actual installed M2EX commands/APIs, persistence and limits before implementation."
+    },
+    {
+      "id": "economic_simulation",
+      "priority": "high",
+      "responsibility": "Trade, agriculture, population and recovery",
+      "runtime_status": "not_established_by_v8_editor_release",
+      "feasibility_gate": "Audit source and actual installed M2EX commands/APIs, persistence and limits before implementation."
+    },
+    {
+      "id": "military_development",
+      "priority": "high",
+      "responsibility": "Recruitment, modernization, invasions and logistics",
+      "runtime_status": "not_established_by_v8_editor_release",
+      "feasibility_gate": "Audit source and actual installed M2EX commands/APIs, persistence and limits before implementation."
+    },
+    {
+      "id": "maritime_simulation",
+      "priority": "high",
+      "responsibility": "Exploration, navigation and conditional contact",
+      "runtime_status": "not_established_by_v8_editor_release",
+      "feasibility_gate": "Audit source and actual installed M2EX commands/APIs, persistence and limits before implementation."
+    },
+    {
+      "id": "diplomatic_development",
+      "priority": "high",
+      "responsibility": "Claims, alliances, rivalries and interests",
+      "runtime_status": "not_established_by_v8_editor_release",
+      "feasibility_gate": "Audit source and actual installed M2EX commands/APIs, persistence and limits before implementation."
+    },
+    {
+      "id": "cultural_development",
+      "priority": "medium",
+      "responsibility": "Identity, resistance and assimilation",
+      "runtime_status": "not_established_by_v8_editor_release",
+      "feasibility_gate": "Audit source and actual installed M2EX commands/APIs, persistence and limits before implementation."
+    },
+    {
+      "id": "historical_objectives",
+      "priority": "medium",
+      "responsibility": "Adaptive faction ambitions and missions",
+      "runtime_status": "not_established_by_v8_editor_release",
+      "feasibility_gate": "Audit source and actual installed M2EX commands/APIs, persistence and limits before implementation."
+    },
+    {
+      "id": "testing_diagnostics",
+      "priority": "critical",
+      "responsibility": "Event traces, persistence, regressions and runtime testing",
+      "runtime_status": "not_established_by_v8_editor_release",
+      "feasibility_gate": "Audit source and actual installed M2EX commands/APIs, persistence and limits before implementation."
+    }
+  ],
+  "event_classes": {
+    "A": "External world event",
+    "B": "Historical pressure",
+    "C": "Conditional historical event",
+    "D": "Emergent alternative history",
+    "E": "Reactive event"
+  },
+  "event_families": [
+    {
+      "id": "mongol_expansion",
+      "candidate_classes": [
+        "B",
+        "D"
+      ],
+      "status": "design_backlog"
+    },
+    {
+      "id": "black_death_and_recovery",
+      "candidate_classes": [
+        "B",
+        "E"
+      ],
+      "status": "design_backlog"
+    },
+    {
+      "id": "crusading_religious_conflict",
+      "candidate_classes": [
+        "C",
+        "E"
+      ],
+      "status": "design_backlog"
+    },
+    {
+      "id": "dynastic_succession",
+      "candidate_classes": [
+        "C",
+        "D",
+        "E"
+      ],
+      "status": "design_backlog"
+    },
+    {
+      "id": "consolidation_fragmentation",
+      "candidate_classes": [
+        "C",
+        "D",
+        "E"
+      ],
+      "status": "design_backlog"
+    },
+    {
+      "id": "technological_military_change",
+      "candidate_classes": [
+        "C",
+        "E"
+      ],
+      "status": "design_backlog"
+    },
+    {
+      "id": "exploration_contact",
+      "candidate_classes": [
+        "C",
+        "E"
+      ],
+      "status": "design_backlog"
+    },
+    {
+      "id": "environmental_agricultural_crises",
+      "candidate_classes": [
+        "A",
+        "B",
+        "E"
+      ],
+      "status": "design_backlog"
+    }
+  ],
+  "prototype": {
+    "id": "dynamic_political_transformation",
+    "theatre": "Anatolia and Byzantine frontier",
+    "status": "proposed_not_implemented",
+    "required_outcomes": [
+      "eligible Turkish consolidation",
+      "Byzantine recovery",
+      "continued independent polities",
+      "another eligible regional dominant power",
+      "fragmentation or collapse"
+    ],
+    "acceptance": [
+      "AI/player parity",
+      "prerequisite validation and suppression",
+      "save/reload persistence",
+      "no duplicate activation",
+      "eliminated/active faction checks",
+      "simultaneous claimant resolution",
+      "failure leaves no partial transition"
+    ]
+  },
+  "installed_start": "1180 summer",
+  "implementation_gates": [
+    "pin DLV and actual M2EX runtime",
+    "validate faction/region/chronology contracts",
+    "prove read-only director and persistence fixture",
+    "enable one verified political effect",
+    "expand event families and balance"
+  ],
+  "unconfirmed_investigations": [
+    "civil-war activation",
+    "recruitment references",
+    "Aztec recruitment"
+  ],
+  "superseded_old_immediate_task": "Support archive upload is no longer a retrieval blocker; do not repeat old email/amend/upload instructions.",
+  "historical_registry_reference": {
+    "version": "0.2.0",
+    "records": 351,
+    "source_workbook": "historical-registry/DLVA_Historical_Registry_v0.2.0.xlsx",
+    "source_sha256": "ab0fa536914457df154d051403b0bdf29e1137b472480655bb902c19bfc616ee",
+    "gameplay_actor_count": 93,
+    "new_records_automatically_assigned": false
+  },
+  "registry_research_snapshot_years": [
+    1000,
+    1180,
+    1320,
+    1548
+  ],
+  "campaign_bookmark_policy": "config/campaign-bookmarks.json",
+  "installed_start_purpose": "V8 editor fixture; final event-based campaign bookmarks unselected"
+}

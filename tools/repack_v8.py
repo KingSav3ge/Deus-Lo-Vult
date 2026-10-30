@@ -26,4 +26,7 @@ def main():
  if result['status']!='PASS':raise AssertionError([k for k,v in result['checks'].items() if not v])
  result.update(root='repository_root',standalone_package_sha256=digest);archive.with_suffix('.zip.validation.json').write_text(json.dumps(result,indent=2)+'\n');print('Current standalone V8:',digest,archive.stat().st_size,'bytes')
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+ if (ROOT/'CURRENT-BUILD.json').exists():
+  raise SystemExit('Use python tools/package_current.py for dlva/current; V8 repacking requires its pinned historical checkout.')
+ main()

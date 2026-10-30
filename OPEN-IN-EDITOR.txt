@@ -1,29 +1,17 @@
-OPEN V8 NORMALLY
+DLVA CURRENT SOURCE - V3 WITH DECLARED RUNTIME MAP CORRECTIONS
 
-Standalone download:
-1. Download this editor-ready standalone ZIP:
-   https://github.com/KingSav3ge/Deus-Lo-Vult/blob/main/downloads/ascendance-geography-factions-v8.zip?raw=true
-2. Extract into a NEW folder. It contains ascendance-geography-factions-v8/data/.
-3. In Campaign Editor 0.35.4, browse to that data folder.
-4. Select Ascendance_Editing.
+Use downloads/dlv-ascendance-current.zip, extract into a fresh directory, open
+its data folder in Campaign Editor and select Ascendance_Editing. Keep all
+physical layers and the signed HGT together. No editor success is claimed.
 
-Use the named standalone ZIP above. Code > Download ZIP is a source archive
-whose data folder can contain Git LFS text placeholders instead of map images.
-A newly downloaded source archive includes the real standalone ZIP in its
-downloads folder. Extract that ZIP into a separate folder, then open its data
-folder. Older source archives may contain a placeholder for the ZIP as well.
-Use a fresh download. No Git installation or scripts are needed.
+Current canvas: 4080 x 2040; 1874 definitions; 1844 towns; 625 ports; 93 faction
+entries; 547 source assignments. Runtime map construction now completes.
 
-If you see "unsupported TGA (type 114, 103 bpp)":
-The editor has read a Git LFS text placeholder, not a TGA image. Download and
-extract the standalone ZIP above and open its data folder. Keep any edited
-folder separately until your work has been recovered; do not overwrite it.
-The actual V8 map_regions.tga is 12,594,764 bytes, type 2, 24 bpp, 2762 x 1520.
+Do not reapply V8 migrations. Read docs/RUNTIME_VALIDATION.md before finalizing
+this map: it records river-routing constraints, the user's primary ports and
+one corrected placeholder town anchor. Archived original marker contracts are
+retained; all amendments are explicit and validated against exact original bytes.
 
-Git checkout:
-1. Clone with Git LFS installed and run git lfs pull.
-2. Run python tools/verify_v8.py from the repository root.
-3. Browse to this repository's data folder in Campaign Editor.
-
-No patch, apply script or previous mod folder is required.
-This is an editor placement checkpoint; full game loading remains untested.
+The loose Git source download may contain LFS pointers. The named current ZIP
+contains actual TGA/HGT bytes. Campaign start still crashes; no runnable 1.0,
+battle, end-turn or save/reload pass is claimed.

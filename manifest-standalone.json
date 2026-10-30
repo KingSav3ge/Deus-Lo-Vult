@@ -1,471 +1,1611 @@
 {
-  "schema_version": 2,
-  "checkpoint": "ascendance-geography-factions-v8",
-  "campaign": "Ascendance_Editing",
-  "dates": {
-    "start": "1180 summer",
-    "end": "9999 winter"
-  },
-  "canvas": [
-    2762,
-    1520
-  ],
-  "translation_x": 432,
-  "existing_continents_scaled": false,
-  "Hawaii_regional_scale": 2,
-  "campaign_support_policy": {
-    "campaign_start": "1180 summer",
-    "major_content_cutoff_year": 1780,
-    "minimal_event_support_through": "1800-01-01",
-    "hard_stop_at_content_cutoffs": false,
-    "intended_play": "open-ended continuation",
-    "technical_engine_end_date": "9999 winter",
-    "technical_end_date_note": "Distant scenario placeholder to avoid a victory deadline at either content cutoff; not a claim that engine calendars are mathematically unbounded. Actual M2EX continuation requires runtime testing.",
-    "event_support_status": "Scope policy; full historical event implementation remains pending. No automatic stop, annexation or faction deletion is scheduled at either date.",
-    "campaign_start_status": "editor_fixture_not_a_selected_playable_bookmark",
-    "future_campaign_bookmarks": "provisional_event_based_start_points",
-    "bookmark_policy_reference": "config/campaign-bookmarks.json",
-    "registry_snapshot_dates_are_fixed_campaign_starts": false
-  },
+  "checkpoint": "world-redraw-v3-runtime-map-fixes-20261030",
+  "status": "MAP_CACHE_VERIFIED_CAMPAIGN_START_BLOCKED",
   "counts": {
-    "factions": 93,
-    "owned_regions": 547,
-    "region_definitions": 1803,
-    "city_markers": 1781,
-    "physical_ports": 608,
-    "new_geographic_districts": 482,
-    "AI_profiles": 109
+    "region_definitions": 1874,
+    "retained_source_region_IDs": 1803,
+    "retained_sealed_V2_region_IDs": 1835,
+    "inactive_existing_region_IDs": 26,
+    "newly_inactive_wasteland_IDs": 2,
+    "visible_region_IDs": 1848,
+    "city_markers": 1844,
+    "existing_city_markers": 1805,
+    "new_city_markers": 39,
+    "port_markers": 625,
+    "existing_port_markers": 610,
+    "new_port_markers": 15,
+    "owned_towns": 547,
+    "townless_wasteland_definitions": 6,
+    "active_townless_wasteland_IDs": 4,
+    "religions": 12,
+    "guilds": 19,
+    "accepted_guild_triggers": 310,
+    "newgeo_rows": 551,
+    "native_data_files": 391
   },
-  "source_checkpoint": "ascendance-geography-factions-v7",
-  "source_commit": "e4142aa51374fb73b3c932c7b13fc2c71ea8a8d6",
-  "AI_overlay_commit": "54bbae231656d1db85cf278e77c430c668d01425",
-  "support_archive_commit": "a32dd81d954c55e7ea40ce0b378b94ebe9c2cfba",
-  "regional_proposals_commit": "c2a66143a1c79d4638a3ab4a43373ded2db632fa",
-  "all_545_previous_town_payloads_preserved_exact": true,
-  "personalities_unchanged_from_v7": true,
-  "new_geographic_districts_require_ownership_review": true,
-  "validation_checks_passed": 58,
-  "active_data_sha256": {
-    "descr_arrow_trail_effects.txt": "1eeaea17d2ff3ab5d962e2fbf45446e51c1790d8e1ae5401d92de1a06d8d54f3",
-    "descr_artillery_effects.txt": "b5a98273b30902d7baae8696d0081bd7d9c5cd77d38331ced3eb65de1923a900",
-    "descr_banners_new.xml": "473c64cb8cbae99b91ca5f8811b4d62e8536cb774e9e62fa18f1d67b2f296e68",
-    "descr_boiling_oil.txt": "49ba8e55e7b70e0c11042e717248e197a91ae8acea8c5cdea7aa9a4d7183bb16",
-    "descr_building_battle.txt": "48b2c3f6da64939948f1acdda10e6181d24ab193ea2d966ee471a5f76dc3934f",
-    "descr_burning_men_effect.txt": "bb33943f014b2c0d40949315649013920b22eb9397bc3d3755524147c8e76bf6",
-    "descr_campaign_ai_db_ex.xml": "97d4aa69e2c59d3251b4f22fc44f258a7edab59c0391efdf93301144bb9055e4",
-    "descr_character.txt": "98b35c788441aed35fb2a1fc61bf709128e753466e34f48fc1ceb1ea44bd98cf",
-    "descr_climates.txt": "1a4061aae26e10bc8afb1bea00fcccc4699166b1147f2b5c48ca9b84e222e614",
-    "descr_cultures.txt": "a44550e5876af8bdbb494c21ecf960adbf232767f76fa0dce73d7674af8aee53",
-    "descr_effect_impacts.txt": "a5b8203fdef9f47f9f0f4bd9df4bf8156c6884602f557f3886545a3bdd606254",
-    "descr_effects.txt": "912bcc960a3249e0f6697c082416f62721542f0df2d363fb0c5771e58af4756f",
-    "descr_engine_skeleton.txt": "9d413f18edbf7fa44a2eb0791f385b31f533453ddbec761bdd7ad125f1d2ba6e",
-    "descr_engine_torch_effects.txt": "0ad80ea15f3e6a00f38273e4d47d47859f8152249150a3e7d8883299682135ae",
-    "descr_engines.txt": "77431263c77e98a523e4e7fa08cde350ff45d8804efa63a507c2e364546e7582",
-    "descr_event_effects.txt": "1bdd7522aec71cd89854767b807996ed9378219ffe4c02152452be28736a278b",
-    "descr_ex.txt": "ee112741ce9258e9d3901e6acdc731ca2e46924cac9a0b0a3175a6dfd7a13535",
-    "descr_flaming_projectiles.txt": "146c2be90926d2a14873cc8719e15eb5feea93d2a1304f393dab7821e26340b8",
-    "descr_model_strat.txt": "6439a1626287b7a3dcbe0a41b77806c4b05920311787d495993def9bfe795160",
-    "descr_mount.txt": "d4a77ce609745d12b1246c87a546c10db6558fa8a29b7c0b675e58e46bc33bc4",
-    "descr_movies_tracks.xml": "430ffbfc9fbc1175bc98582f9168febf470e3373161b40177c3c4cf22271a3dc",
-    "descr_muzzle_flash.txt": "edda7bf3d352912a64d0aa4dfbd391fc18746205a0531fa6a6e3ac714da01ef6",
-    "descr_names.txt": "3f724aacfa2cc84bd820eaa8c96833b50de8caa71fc2c58935f647b1d11adece",
-    "descr_names_lookup.txt": "1eda1e83141065a4ead86702e2f1ad8ed7b25719e47893b30735e1e173a0d793",
-    "descr_offmap_models.txt": "aba668671a8d6dd91bb25efea85ed7268a068290ae546f0cf9a463fe2430c2d4",
-    "descr_projectile.txt": "c6387db55a335f294d3f7593df47d9e827d3c16200f29a2cf0229891ccb600c2",
-    "descr_rebel_factions.txt": "bbc3a2a9f1744be66b9e29c1bc9961cd16ff18c18156705a323c52db79d60f37",
-    "descr_religions.txt": "214cb43cfc63578985ff2e012e64f976059889da41e788b4a1d6008a9549a8da",
-    "descr_skeleton.txt": "b6c56e3244acdc245912deb9292b05ec18542072bdc73ef80ef9de36973910f6",
-    "descr_sm_factions.txt": "90c7e3ed2b1c8c927b55818e5294477a2c9e8707d6ca729117d51c5587b5fa91",
-    "descr_sm_resources.txt": "672f1233758bd249493f1c2aa292fd48bd20916ad6c0968aa8f51a8f5c77e928",
-    "descr_sounds_accents.txt": "6bbe04fec103ecb015ddf578a6a7e38c42a89edc4ad9530b4cb59922b0995ce7",
-    "descr_sounds_db.xml": "5575ce6a2277dd35db0a3aef768911638405bc89222d65d279f46f5913bd8e1b",
-    "descr_torch_fire.txt": "a18b799c28770705f7ce4b35a95e10b9e643bc5851245783e19802241685c0e7",
-    "export_descr_ancillaries.txt": "20669b5898383ca3fa78c6da8669311a93898c111e9f90e967c60dc849a6179d",
-    "export_descr_buildings.txt": "67811f694b87e0b935927f14f6af015f17bc53dff84b7bc51cb294b0969eee7a",
-    "export_descr_character_traits.txt": "58a062babf2c567ed4bf165b2366d3f7aaf32fb4a739fb11012bc6fcc69f4b15",
-    "export_descr_unit.txt": "d6461fd3402b7336c7834119028048293847bf4cad177ea57d221e79c3dcfaa5",
-    "banners/holy_banner_crusade.mesh": "2d51130cc975843537c6f9622a6097dde67b131f344dab297c86791ea4f3cb09",
-    "banners/holy_banner_crusade_cavalry.mesh": "748dfc145819494d0fa634618da9757a020310e69cea1b79ce10d6024002bce4",
-    "banners/holy_banner_jihad.mesh": "bd204f7849a9f43cffbed54e1a435aa207bf55cdffeefbdac0987cd214e511fc",
-    "banners/holy_banner_jihad_cavalry.mesh": "e441a5e76ae9cd51e1c0d4e0d1f55309bb6417b9111787b613314c12e9fe5c93",
-    "banners/main_cavalry.mesh": "2218ecc3dcfa1d0a3f270af5a87570931aff9704e839c679d37892e5134769c7",
-    "banners/main_general.mesh": "d94504b2762f150c2808654ca4154d57e9165296d5783a33f0e202ae6eeaf11c",
-    "banners/main_infantry.mesh": "56f4e9a2ee5170bfd64ad395b3ce772ad9c033a60a8f7f813c1a48d1631097bc",
-    "banners/main_missile.mesh": "75e7ad2d014b26f66e6e99ca838531380f3ba8cdde6e1c2f70262a32ef19b28a",
-    "banners/main_royal.mesh": "cf5e030a59cc717c6bede0a89d5b24012a5615023b99448728bb2362a6ed0241",
-    "banners/main_spear.mesh": "de0dd4527a4752275bfef82c88e766ebd42e09f7fa713e97333585a47ab2d918",
-    "banners/mini_cavalry.mesh": "610410bfa14786289b1e50e9a03a46446a2a7def1fcd08d585576c3559a5c925",
-    "banners/mini_infantry.mesh": "9788369d8dc8118ec3da7bcecac79d40ffbecd741ff152e5c7b94463edb1910a",
-    "banners/mini_missile.mesh": "bd35b1f47bdafeea7becb5052d446816ac70ee47d87c11876d71661e9f71205b",
-    "banners/mini_spear.mesh": "42d160c7ad5e626a183d415795bde9937e267688a68a6a0202e1540da0dcd5cb",
-    "banners/secondary_dragon_standard.mesh": "0be5fa0d488b109dbd6aa0a705ffc9be1de098877ebeb3cf80ce5e4abd7d1a04",
-    "banners/special_unit_hospitallers.mesh": "efe1f0ea10c1bfbb5bb7a154b72b71f86b16a314e8f5f225ca457f4eefc36265",
-    "banners/special_unit_santiago.mesh": "61c5e40662c30ce16251094d3cb27b7f23cdcdfe5483f0b607a8046dd32de8b2",
-    "banners/special_unit_templars.mesh": "fc6b62564f85daffc6be9bd951952ae7dce1222dcfda92d506addd043f3faa02",
-    "banners/special_unit_teutonic.mesh": "b1f9f0db09975ef174a2395777a24c692a1f31bd52b059a87fd1f052a5a28ffe",
-    "models_strat/resource_amber.cas": "dad0e02c76905b3216c2a107f407e4b9aa616380fdaa0b0d7e97cea1fc944adb",
-    "models_strat/resource_camels.CAS": "25d7cfa1f7cf033e4db343298a0aaeee05686a1413541ac6e0f6f01267288d80",
-    "models_strat/resource_copper.cas": "d1d6d3da077275b25f7884847b038ab3470593708b032448ded490d61d603632",
-    "models_strat/resource_elephants.CAS": "4d84395b52fc20e1219267648f3563e1e747586e7ce282fd731167818d7eafa5",
-    "models_strat/resource_glass.CAS": "32192135d98131b48b22f7f2bd798ac68eb2858b227d16168903abac910989f1",
-    "models_strat/resource_gold.cas": "a427ce7c6c89df60e651ece55f981a20a097a6c074a35a6aa03545baada320b1",
-    "models_strat/resource_hides.CAS": "bde12b2834e473295cc3a5b55e57e42f8d9ad3901366cc4f15af1c0065e8d8d8",
-    "models_strat/resource_incense.cas": "e37d4b4d7a59cc4068ef5000cb835ecc64b94bc59e3e853ddc87601d71349fa6",
-    "models_strat/resource_iron.cas": "82c23c890797ade2793956bd21065a0524712a8a14baa0c95a6707bd16ea432d",
-    "models_strat/resource_lead.cas": "bf701aa5f3681469d4899f06ff540f336fefdd5daf5b45b2284128ff07b50dd5",
-    "models_strat/resource_marble.cas": "7e1b5ea296a14fa6eb8c3ae57491242c1c7b177ba6dda14d10f6c5a5076aad08",
-    "models_strat/resource_mine.cas": "c1d87ab839d3b26efc75b9af5d968a3035a4cd4f97ec905259a8e4a692e07992",
-    "models_strat/resource_olive_oil.CAS": "24fc4aa3891d63edd6906add909185e8458066835589b40f07dfdc2251d096a8",
-    "models_strat/resource_pottery.cas": "7904198869c629f6a03bdbd53e7693a34a729fa4ff9e24cf4e36b3c16eff1ba5",
-    "models_strat/resource_purple_dye.cas": "92af0ed9c886e64e1cbd422d53ab22c2196a9cf1c70088523a25c1ecbcb27fed",
-    "models_strat/resource_salt.CAS": "b024bb18e71a1ed27007e2bfe14ad1c3107b7ae13b8557b932fb1398740d7d77",
-    "models_strat/resource_silk.cas": "cf26ee583d61900bf4392d5ab2e20c054590e5e3a47990b199d8a783758f193a",
-    "models_strat/resource_silver.cas": "38bf4568fcb2e2e8b767af92fc5c98eeb867b74fd5c4443d60bef6a49f191e18",
-    "models_strat/resource_slaves.CAS": "52a1bd768ef3480cb631481a453de4b2fd0dbb2e1716383a24b9da8c51f94f2d",
-    "models_strat/resource_textiles.CAS": "8d4a0c0bd6680c164ad652a122600410c8b11fc62ea4a2bef1237973fad90ed3",
-    "models_strat/resource_timber.cas": "51d5c1a58f7250ad530bbf9c2a5997dc70e8511e010176fc3c0d071359db0174",
-    "models_strat/resource_tin.cas": "fcb52c1c471488bd7a84ce7e23078102bf4ac634693777e2198b9e2f040a8e6c",
-    "models_strat/resource_wild_animals.CAS": "e5fedd6c2a0d1e33f2cbb317034ea9a1d6ef440127c6eeb03704a5bc51ef9939",
-    "models_strat/resource_wine.CAS": "0c3944fe53aca17cdba825cacdc345888825563a959112f3643e491adbb699dc",
-    "models_strat/symbol_armenia.cas": "b9ee0cd1d30d9aff8743adcccf1bcf54740f4fb6282c21186f3b02fd69a84e33",
-    "models_strat/symbol_aztecs.cas": "0842d789e580bb7a6910f248870b684da18ed90955557fb8d054e386b9b59443",
-    "models_strat/symbol_brutii.CAS": "ba18d16512c7d0b974de8184df181ab83689ca349311ed5993f1201e6c991f89",
-    "models_strat/symbol_byzantium.cas": "a6240a9962ed5f001c6fe62a0e73834499571d68dc85f3e3eba9b17000edb045",
-    "models_strat/symbol_denmark.cas": "2c2248653d2362ac0c5a1da6d3d408fc3aceae9cba7ff1b7e277818297530946",
-    "models_strat/symbol_egypt.cas": "6b36f79a0dba6fb4af6d740f47fe41c9847ce21042852ec75850a34ffcf73cec",
-    "models_strat/symbol_elo.cas": "95818ed769da4328e0b51e3a1e36a57ad439ae4b2333569cea7154f5b5809939",
-    "models_strat/symbol_england.cas": "4483465086378a63fcf4f82ba95779909fe0e3bf5a7c0de1beeb0eb423fba4ac",
-    "models_strat/symbol_flanders.cas": "ba3684269b1b13efe36273886a6e57d57b57c97cafc79b6c569923ad145ae51f",
-    "models_strat/symbol_france.cas": "c4c6999ca47fe36457042c79ed085908a86ddec2838e298ad687375fa4ee7044",
-    "models_strat/symbol_hedjaz.cas": "f7f9494e9ec7cea74d37e84796b37b88e23ddabc92b09ec5f08b9b2606408939",
-    "models_strat/symbol_hre.cas": "840fa13b1ba40cb4efcd794f8b7fff52ad5154324e3d5191a25b849b21a07a32",
-    "models_strat/symbol_hungary.cas": "2f59bed97be32bfb526abea157a40097ccb816194cba71c895d58eea11501cc3",
-    "models_strat/symbol_ireland.cas": "0adc5d6bb733cc5c7674cd05d13add038a4421a1ea152e44c4574bdf79fb484a",
-    "models_strat/symbol_kiev.cas": "a8d5268846f8c37c9859e156877338f5e53b9f7f41aeeb270fea3ac676e1d888",
-    "models_strat/symbol_lit.cas": "77e400f718849e2c2bf380ea0b71b210cb8314cf08c49cce01be7a0db04c1d5d",
-    "models_strat/symbol_milan.cas": "694af69ca5a8fdc93e21d150985dbebcdc5c53488af719dcb10a046ee280d90d",
-    "models_strat/symbol_mongols.cas": "e7fe49f714967cb5b052d3f670f405aa6ad80b024ad4f5c9737ce4d178b6fdf7",
-    "models_strat/symbol_moors.cas": "cfab459a66c9f885f41a48bd9282a7fdfb05932d989a7694611ca2e6d42ee1a8",
-    "models_strat/symbol_norway.cas": "882f3efc12ced0642eca133c6196679f862b8564e31c10f2dcc6dbae324f0066",
-    "models_strat/symbol_papal_states.cas": "0fcdbb9ad2c96a1c786f0303c492acba6014fc71638be9c10dfa9d63734b2576",
-    "models_strat/symbol_poland.cas": "a7f451cd61cada6ad86c6fe477163f5ebc8996c1baee0e0bf44bc04ee6814c07",
-    "models_strat/symbol_portugal.cas": "712aaa114f1f369e84a066db1192aa0d5f8d5bae751a6b42ffdb09dc972c08e4",
-    "models_strat/symbol_rebels.cas": "e6420010c49067e813f4ee3832f2f39c62a94796900187cb0f2162f5ff6d360c",
-    "models_strat/symbol_russia.cas": "147a751edbd5706ef778a0297fc9cc80cf70a81a7c74cfe3b3e1834f85c22e0d",
-    "models_strat/symbol_scotland.cas": "b61360c27ff9d6fcd3fbe6590da8be16307ca2e6f1eb36eb162f5dc996e4773b",
-    "models_strat/symbol_sicily.cas": "f41053a625c430c8f2645cdfb3976b12c542199f10fbea854c61b48b1f3ddd8d",
-    "models_strat/symbol_slave.cas": "270db438664cefa574cbb780891c15092ea500e433b705fe5ffbe37a91260ef6",
-    "models_strat/symbol_spain.cas": "724891803afac18c4d6e3565b3145d0744ccd843ce1de8646a1f1dfd6d8497fe",
-    "models_strat/symbol_teutons.cas": "c77a3454241a6211c8edb0eddce7c88380227d9939b149adbdb02961f55397d8",
-    "models_strat/symbol_timurids.cas": "73ddcd8892b53e2efe3f9b55f2c9f116edcf171b1490cc903c30e5a8c94548e0",
-    "models_strat/symbol_turks.cas": "3385770774c8f590aca2c9e6f375ff76db9d7ff6779b9671380a8441269a2ea5",
-    "models_strat/symbol_venice.cas": "94241ce30bffe37b3ab4e68ad802d23650a8d5d7a091b264f7fe960b4bdab4d3",
-    "text/Kopie von historic_events.txt": "decafd104f914cc4cf6ce651af47ad790d30aca062de34946845329e68d91954",
-    "text/battle.txt": "7ef928973bb7adbc63592a762fed6f003130d514fee566de352a8788887554f3",
-    "text/building_battle.txt": "d16fb49949e0c516e2cec6d8ebe9f89429f27fcaad4105d0adea7d700c562c8e",
-    "text/campaign_descriptions.txt": "00ff104717d1822094a7fe71e5466b804f3056eddd79600f0201ec53f6a05a95",
-    "text/convert_all.bat": "926dae5e5e5e299096386daf67e4c019b856ecd99b9fe6207d619001d16daab5",
-    "text/cursor_action_tooltips.txt": "fd0bd0693709426e7af7172891f2204977e78260ae0439aaae70dd10083030cf",
-    "text/event_strings.txt": "e6844c2cb724b73db47a1af6deffe26cae3fe6331ddbfb72dc33ff01e23be33c",
-    "text/event_titles.txt": "182e7174234a6b936e7761b9f7bcfd9742a2d279799a057741922a05b67a6f87",
-    "text/expanded.txt": "0693edbec431be0ca5354f23930f3390364c7de4713fdba0240e9ec7f068246a",
-    "text/expanded_geo.txt": "3759a01859c722c2be4d090ec725f4ede85aab6652ea909ea427ecaee99fda2c",
-    "text/export_VnVs.txt": "78ad5abdbe8f4bfbdfecda17b1cb9aeaca9c2a09c39f713ddf17a9ab3d112700",
-    "text/export_advice.txt": "fdc440f3040d05faedf1701937b37c6fc35663a4b7ed488406b113e3886b8adc",
-    "text/export_ancillaries.txt": "a88ffd2e6c7df9cd90160dd2b2331f6c5c8f9c1a673e232c0871925afbdb508f",
-    "text/export_buildings.txt": "3ec160dfc430952f3ddab51962eed05e9b7793b4e0923e23648d45e3b9dbfec6",
-    "text/export_buildings_corrct.txt": "ef52331db4778a199f99fefa4655a7f24839ad1228496f3f6661bf4761e14e9d",
-    "text/export_descr_buildings.txt": "4371111aba3f461f409cd498864c1b658c9b62c3cedd916fb1fa6fa2f858c937",
-    "text/export_units.txt": "7cc8c53fd707b956c624a4e9868a2240752fef3a8f423b431f8473f4cbb90145",
-    "text/export_units_german.txt": "fa4d4cf53f596bdcef577975f5ba4767d63cc89966e805c67f444fa665e96d40",
-    "text/historic_events.txt": "35636a60fc825ac2794389c0fa90de4919cbbdaed2bc3896769088e8841f9a87",
-    "text/historical_campaign_regions_and_settlement_names.txt": "ecfc66e8972082c3103702762180c992e2f8614b4aacabd341a283c13eab0cf0",
-    "text/imperial_campaign_regions_and_settlement_names.txt": "bf5aac92a6456581c24fe47136ce0ae858f177a6c689b481467b1b40475ba32b",
-    "text/menu_english.txt": "72d97a037dd9055fc87f014eb9679ddd2e55cf0d6fd0734fc53a33d615fa331d",
-    "text/name_verifier.exe": "7b0cb6c292bfb325b0aa582a5c590e100d77b768aeed57fbf06b1312dfc3efd2",
-    "text/names.txt": "8448a077609696c80354882476df4665de43098d6fa4fe8d82ecf4c196dbd83d",
-    "text/nogarrison_dlv_campaign_regions_and_settlement_names.txt": "5c2abd0af81938e00af09fe83783fb212bc6c3f73d1d72bd641bc82cf7d83f98",
-    "text/rebel_faction_descr.txt": "2a262c16a60c73e7b171772dc94a5c13b25785a37382aab41cdfe9afbd2219dd",
-    "text/religions.txt": "0a66d9bab06e6bf57c522daa83c43d6b1784e3021fdff1adb74397873f495662",
-    "text/shared.txt": "eb1f2d66e30cde7233a27d68dd8c68a06d1db357c7febe157de6cfeffe9458c0",
-    "text/strat.txt": "f078370f398688b6245bafb36b8395d949b8f41226eca3a4dc63a3199e55a5ae",
-    "text/strings_bin_converter.py": "30a3483bb3d57d0bf999f8c0616d36b4dd51a999f33f5f586e8f2f20fe730ee6",
-    "text/tooltips.txt": "80c2e2201b221ce4a36a22f5830919daf6a8872ad65d9e258ed622a8ceea75e1",
-    "text/vanillastyle_dlv_campaign_regions_and_settlement_names.txt": "5c2abd0af81938e00af09fe83783fb212bc6c3f73d1d72bd641bc82cf7d83f98",
-    "unit_models/EDITOR-MEDIEVAL2-IDENTIFIER.txt": "4aca74508bfabfa90e396323b1a1496b150885a00220dfadeccf12e03e43da64",
-    "banners/textures/Faction_banner_ally0.texture": "57e9b82cb00bd021af404fe954c13a1155a06339681d193336ea2763d53a1c3d",
-    "banners/textures/Faction_banner_ally1.texture": "2820df127530315de19cedc891a29e1bcab2822ba0e8ecec49d970cc932b7cc3",
-    "banners/textures/Faction_banner_ally2.texture": "dc1e491d627a1952d10ad6011f057655fe4342d426cfad8c06684f565ad526be",
-    "banners/textures/Faction_banner_ally3.texture": "add2b57c16c0adf8da482a4b44a1c942892b3121f5f3184829443d976f006860",
-    "banners/textures/Faction_banner_ally4.texture": "a6da13d2e06426e8e920bdd5247dc722f12fc86a4e7ec68d0b3d24e29a1c8c27",
-    "banners/textures/Faction_banner_ally5.texture": "48b5a3a17252c8c857f0b4bda681aae701228a84538a6c017af0913f13796757",
-    "banners/textures/Faction_banner_armenia.texture": "3cc5d9129d8af23738f4863fe22333cf4c8bf63c743a25821090370a03aad74f",
-    "banners/textures/Faction_banner_armenia_trans.texture": "c1637be8dffce4841b22cc658045087dfd4ac54fc0f9c58e475ccb01d8e3203e",
-    "banners/textures/Faction_banner_aztecs.texture": "55184c8f69a2af7619e3e42d0f9927f2bfa394f0b587bdc2c5e464d1991a4607",
-    "banners/textures/Faction_banner_aztecs_trans.texture": "d0b6ea3976008f00e7c8261e82f646eb0a05faedb3edfa495ca231c1606d5551",
-    "banners/textures/Faction_banner_byzantium.texture": "aeac9cf6fcaba10551ad29a2c0c8ca1ecd1207d8766633579d3f3063902c013e",
-    "banners/textures/Faction_banner_byzantium_trans.texture": "86ebf69bebc70ca95f428d6f557ea655de50e56feded64eaefa08a5bc2651a9c",
-    "banners/textures/Faction_banner_denmark.texture": "d48d4bf2e4b16afb93901b33855475fae4538b7d033bba38507ca392ee58da32",
-    "banners/textures/Faction_banner_denmark_trans.texture": "b38f09862b14e0f1a40f297682b2265e3728dd63c72f4bd1b3caf3646ed66bcc",
-    "banners/textures/Faction_banner_egypt.texture": "1bec0f1a58e06e0a90004c04a4d8edd8062f9b5e99a7515cd5830ec490afc86d",
-    "banners/textures/Faction_banner_egypt_trans.texture": "d308be381705d1977054d15faf2b1b226ea6df86410e9ccf785b1a39110f6322",
-    "banners/textures/Faction_banner_elo.texture": "519cd3fe5c5a747f09e0a006a4be6cfffed0ec4aa313089fc3a7db5cde94618d",
-    "banners/textures/Faction_banner_elo_trans.texture": "df1ab865c36e79248dafdb7374385a6b6f6350313470f926268d0dda6c4a9abe",
-    "banners/textures/Faction_banner_enemy0.texture": "535be83d4606618abeb3588db0c18ce5e1a8de9fac76836068fcf55ea96c567a",
-    "banners/textures/Faction_banner_enemy1.texture": "edd9f46252d1387b8b065ef4fa12b813a07a00918ca121838faa75e690726865",
-    "banners/textures/Faction_banner_enemy2.texture": "a8a777cacf601afa03b1d99d32dcf9ffa4b3d4c8198667e0b052cf9c26ffe3cb",
-    "banners/textures/Faction_banner_enemy3.texture": "1c3130040017c73a5ee769b9f6771eb8c3765ad68e0b3a4d200f54fe7b5e5b71",
-    "banners/textures/Faction_banner_enemy4.texture": "3ea45e326038a2dfc2d588d3ffad8874eb1a2fe75896e1f299c952ae22e3b4c8",
-    "banners/textures/Faction_banner_enemy5.texture": "f0f6286b4a2140a700db44b18ec4254e1bd6df3c68d12c3849b6f7b58c5122c6",
-    "banners/textures/Faction_banner_enemy6.texture": "fd11a4be3de8b34e9fabe0015346512320e4a09ee86cdc307f532b527862ebf4",
-    "banners/textures/Faction_banner_england.texture": "985d59066ce5d81e0c6c16be1473baa3142129a0f30a26a5cbe7667e5196a0ac",
-    "banners/textures/Faction_banner_england_trans.texture": "9f33c691ed006011ee82a40aaa007bc6c921b90a369a957edffb6fe28ae1ca4a",
-    "banners/textures/Faction_banner_flanders.texture": "6d29a819d25190217c166353961e13efaed3917fca8ab9ab8b291cb77c980f8b",
-    "banners/textures/Faction_banner_flanders_trans.texture": "93a07b9a96f26f24078d85f07ac708e9dff4b43625ffcc5ba5ae7f45f14fa42e",
-    "banners/textures/Faction_banner_france.texture": "745d5aa0fe6bd0889d36214a0f5d9f7e7dc5eab77c195868d1ba2dbf603e77e5",
-    "banners/textures/Faction_banner_france_trans.texture": "2855c0a8d545ed673d461edf79770f2b1d5f1aed7c3eb0ec4299738acaa043e3",
-    "banners/textures/Faction_banner_georgia.texture": "983b1571cc8f5ba643bb81d523d5913fdd2d23a24eb3f6ee2b48e23ec5632c60",
-    "banners/textures/Faction_banner_georgia_trans.texture": "92af75c308705aca4ff95b7974c2e5372a9a9d33d09761babcfecbe066b356a2",
-    "banners/textures/Faction_banner_hedjaz.texture": "d7b5f7053937d1cf682228806f3aa48b50177c22d75460e7353a9cbae15c6fcb",
-    "banners/textures/Faction_banner_hedjaz_trans.texture": "2b1f21384b4b94a1b718ec3761ecb92e52be16b97ccb4682d17422f61b21dfed",
-    "banners/textures/Faction_banner_hre.texture": "7aa77650e54872c4e091bd4b3d901acc3a8b4ce7289eebb3cd46dabeea3f5cc6",
-    "banners/textures/Faction_banner_hre_trans.texture": "4040307c9277b271efaf63904b4f6d8fae84b3501f3b2cd5c71bcc2bbab6335e",
-    "banners/textures/Faction_banner_hungary.texture": "03b3068d10e33a579b26278d84d945d0056e0f445e7f0d939b516aabc3eaab7c",
-    "banners/textures/Faction_banner_hungary_trans.texture": "9d4831e152408b5ac909d4bcb97fadc326c6e82446aa661ebccc964fca11e2cc",
-    "banners/textures/Faction_banner_ireland.texture": "e8fdcc046be9eb1f32c5bee3238bf1bf5ba4b9551edc247df7787a6213a14dce",
-    "banners/textures/Faction_banner_ireland_trans.texture": "f81962c554ff150ed68996a6f313bd0d95c961b93fbfabf60aa39ba87cc66d14",
-    "banners/textures/Faction_banner_kiev.texture": "238cf7c452dd49d68c9fdbd33afa3d74487d39e5e93fa34207f1afebf7a5de2e",
-    "banners/textures/Faction_banner_kiev_trans.texture": "c969f51a35e5eb36b8dc4ed09bb294d348cd36b5f7907d05ce400380293aa8f5",
-    "banners/textures/Faction_banner_lit.texture": "67efaeab36840f2c53f8c846c199a96aad63a7235d2da67eca3081c6abb95425",
-    "banners/textures/Faction_banner_lit_trans.texture": "ba01a712c0697c94fba1372474bda06df210ffcdb433de495921a529beb068da",
-    "banners/textures/Faction_banner_milan.texture": "cf56ad725eee9bd3f226c80407fa976f8efa9c64ba01cdd36a6cd88174d3cb72",
-    "banners/textures/Faction_banner_milan_trans.texture": "cc63e04c901340bfaf0beef2dd7288237a1931aa8af175d0411077e662f951e7",
-    "banners/textures/Faction_banner_mongols.texture": "1c31eeb2f218a9d05dbd0f660b541f69c6b5f3bac97ba6f7a22f09fc5ba40ae5",
-    "banners/textures/Faction_banner_mongols_trans.texture": "8c8735e232f5943532c90966c6f02be49715b439e26349d0702ad32a161ac51d",
-    "banners/textures/Faction_banner_moors.texture": "8d72d91cd3a91f90953f101066ef53e6b401d9e06f6a906285698444ab21840a",
-    "banners/textures/Faction_banner_moors_trans.texture": "373db874d4f0165cf7145d290336f6f87257eaff994d7f6c7d0bfd31b6a7c545",
-    "banners/textures/Faction_banner_norway.texture": "04627cfed07d8d345762def13b3a4d356fcc27c5d96b0a19721391be443cd883",
-    "banners/textures/Faction_banner_norway_trans.texture": "5146ee0a2a4148033783de746e802aee8d722eba7b609e389c7bfb42fc3607a6",
-    "banners/textures/Faction_banner_papal_states.texture": "37c446f4729575abd4e78eef588018980491dc2fd37d466f92ab4fc86477f30e",
-    "banners/textures/Faction_banner_papal_states_trans.texture": "24d88b4b867109309bc7a3f29964c0aa811a2d2421390884a3b2af6bdd70e416",
-    "banners/textures/Faction_banner_poland.texture": "bef49468c16864ec5dafcbfa7bfb76da1d2764e3c6c8af5be4835fd6d23008c0",
-    "banners/textures/Faction_banner_poland_trans.texture": "4b2651ac80aadf50b40c403d3c7d7fd737f67432af6af875d7c88f5f8b107b8c",
-    "banners/textures/Faction_banner_portugal.texture": "8c61c2e029b27880079ae2058c0f9de8dfaa283971952e558a8f2146cdbb3c87",
-    "banners/textures/Faction_banner_portugal_trans.texture": "86c1239ae395ee650519434fbb2be13439e6afd9b5d8f4e26f06babd0bfcbe58",
-    "banners/textures/Faction_banner_rebels.texture": "79a230d23c0612c9103fbdeb1c6e61d996d23601606f098ede95dcb8c468d133",
-    "banners/textures/Faction_banner_rebels_trans.texture": "8163764bf3a514336af8ddab696c4a1ee8b6e19ff0e1b108af6308583d7e4913",
-    "banners/textures/Faction_banner_russia.texture": "4e04ff5522bebbcc906a9732d456868c005d24662fbe1b5366f39013e96b0bfd",
-    "banners/textures/Faction_banner_russia_trans.texture": "3f0b3165e6899605efbcdd32c743feea429d0ca40aa9b069598c8b6b17c6e2e9",
-    "banners/textures/Faction_banner_scotland.texture": "1105206fbdd6de77a2e18f6bf3f0c61e53b12f80a9508de6c9f9e729152c6e33",
-    "banners/textures/Faction_banner_scotland_trans.texture": "dae18040ba9e3709b3765abc97b96bc43d258e98e00c51826f3837d043b957bb",
-    "banners/textures/Faction_banner_sicily.texture": "d0d6b53fb4daa283dddd8496cc4be123230889db42b7795ca27367fefd2f0dad",
-    "banners/textures/Faction_banner_sicily_trans.texture": "89aa7dab3009acd22239d7e07f5a5b0f12778ec5cf7de541ce8ddddaf45a7752",
-    "banners/textures/Faction_banner_spain.texture": "2deae6dfb6aac766522881d2325b78f5dca09d73e1ec987aff4b76cc8d6f413e",
-    "banners/textures/Faction_banner_spain_trans.texture": "c2fa8cab6cc106c214342310ad8ff302f912b681a7acebf198e8e3cda312224f",
-    "banners/textures/Faction_banner_teutons.texture": "8fac6e6e4e7e8fcf17343df61909a644918c10b1afc8db732e69fd4c0c49b370",
-    "banners/textures/Faction_banner_teutons_trans.texture": "b96b07e31aeebad724bd710123dceb31b042dca6f55eee1c66fb897a41eae68d",
-    "banners/textures/Faction_banner_turks.texture": "670c9afaa44508af23024844e8dcc2ecefcf8be73ad5210c62e8c786a945b228",
-    "banners/textures/Faction_banner_turks_trans.texture": "418eca6a4c724399cd989ea5b3f1052932d9e974fb0c55de86ca62ab80b4da55",
-    "banners/textures/Faction_banner_venice.texture": "3089693f25a387849f24bbe81e4edae7ca1b0866d6cd6cafce3bf4a36a5e9e21",
-    "banners/textures/Faction_banner_venice_trans.texture": "f7bc0f3dd27b902b7ef80457f11acc5e868059ed037551919498949601ee6938",
-    "banners/textures/dragon_standard.texture": "8ac2cfb14fe4df97caf50f80b7d596f0aa16b14b0cfa0aeb9cc7b9e08be53342",
-    "banners/textures/dragon_standard_trans.texture": "01e99ab8a3d6dc3bdb8e8a902e1a22b3002a22a0318eaf0148b0837f589f62c0",
-    "banners/textures/holy_banner_crusade.texture": "2c4c3c2f3a45e0f492fd0ea9f3a8f190d0c9800caa322133aaa2545ada1a445d",
-    "banners/textures/holy_banner_crusade_cavalry.texture": "fe14e012e1f0f4f9f563ff0622bb0e1bdd175a66e589535d05c89e73611d6745",
-    "banners/textures/holy_banner_crusade_cavalry_trans.texture": "ea8303156fcb7201f7062843803309e00f8a04230546fe00c0245c422289df36",
-    "banners/textures/holy_banner_crusade_trans.texture": "728ba27ba13cc976fa2f9be765109c2b738432a8db2202efeabfc1b89b2470de",
-    "banners/textures/holy_banner_jihad.texture": "a1791aaa9c2a0ae27f1373f0a98a833508a72a8101cc5efe3e5716ec046e3505",
-    "banners/textures/holy_banner_jihad_cavalry.texture": "04a552af53bded5337f25c99b7f2e472eacecd74de30f6e13ff4fb6f772e333d",
-    "banners/textures/holy_banner_jihad_cavalry_trans.texture": "692402cbbb2c758338ac2b1c10ec6d1df82e301ddf8e82a228a88017c183a0f8",
-    "banners/textures/holy_banner_jihad_trans.texture": "e7f7ac1913f8792a54f670ad36c0e2b4006e30bf8a123582522fc59867c736d9",
-    "banners/textures/royal_banner_aztecs.texture": "abf190eef08167d6bb2ee47e3043708848978f1c723ba4f62d2de74f56985e28",
-    "banners/textures/royal_banner_byzantium.texture": "a629a39473afd7639f02c8329618a74cdabc2cda0fbf18616ed0ab491283d76e",
-    "banners/textures/royal_banner_denmark.texture": "32295e00fce87279a3d862c8ff351bd3d7dbb7028b5c1f7c8c87df4a6ca2cdb6",
-    "banners/textures/royal_banner_egypt.texture": "640c6fab6a181b3f0b0b948601bc66beba93f369d5bcebec0ee8e7ce72f19e15",
-    "banners/textures/royal_banner_elo.texture": "072e62b21352d09b04e5829e79cccf9c0e3d2c5342e26c0b8269bf09a2cd7f93",
-    "banners/textures/royal_banner_england.texture": "079eabc5cf6a3724c87e810ad161b1e9b6bb75244fbb45db3dbdc124d8598ab6",
-    "banners/textures/royal_banner_flanders.texture": "404afdd62eabff792950c0bf2d3ec8498a298d31337d212168034894e98d750c",
-    "banners/textures/royal_banner_france.texture": "add0179cb883d1e0aaac39d98e2dc6e4f8fb3760d44f76f9f870fcf4d02a617d",
-    "banners/textures/royal_banner_georgia.texture": "ab7d24762a6c6b08a3d6963b7bf26fe5633bda70c00b377b83b9594dd6b463ed",
-    "banners/textures/royal_banner_hre.texture": "9501eb04f8de6c6229c1765d61ccb3913edcc91121e66eb71c2f08d5b47ffb2f",
-    "banners/textures/royal_banner_hungary.texture": "e128700643d0a34c188e688e2da49464eeba760b2c1b7f14f6e29dd0d66f4316",
-    "banners/textures/royal_banner_kiev.texture": "24f61ba7857fba1f54c9f3f40510d3e209124d214b38fd54331f4582e16666f8",
-    "banners/textures/royal_banner_lit.texture": "cf71338f5cd216bfc06db92d2d52bfd511581653dcf7c12a944af8e9f4871063",
-    "banners/textures/royal_banner_milan.texture": "0449220b7516ad84f684b07e841dd65760cef5e928378dcee525e98bc3732b8e",
-    "banners/textures/royal_banner_mongols.texture": "98e266fc63c45e38aee3898955176deb750088d9568fb5a30722e5f1d77d1289",
-    "banners/textures/royal_banner_moors.texture": "041df6d8946ab3474a7dae7dbf0da9c2c8b5a43bd549c00daf8d8be540eba52b",
-    "banners/textures/royal_banner_norway.texture": "4b43b3bf0dec73d41e0fe7966747676863d360160e628c1ef358d99416121fc5",
-    "banners/textures/royal_banner_papal_states.texture": "331d4328f22c3d258b963b1809d81319d17b847c2bd9a1ba88b76637b60b9685",
-    "banners/textures/royal_banner_poland.texture": "f19b0ab8b96910936330733b9df2ce1452faf748ca1c9ca65017afd763e64ad7",
-    "banners/textures/royal_banner_portugal.texture": "e1aebe99427c6a470b7ecdb508c3d0e37954efa6e6e22d90a70af2d6c2155628",
-    "banners/textures/royal_banner_rebels.texture": "0eeed3366821dac68ec6b21ab7a461bf3454abec45326dde0f5169da3725f9b7",
-    "banners/textures/royal_banner_russia.texture": "5920ced2aef3d417390ad9109ff098787e01205dd876b616679ee1e8894d80fc",
-    "banners/textures/royal_banner_scotland.texture": "c87b09732fa96038a2b62d4aa93460f275ec4508a7cf791f7a3e401e81a3325e",
-    "banners/textures/royal_banner_sicily.texture": "9e9391c519adc1fe753024604b23dc18fa0db75bee0e5f98c68d3fec19aae472",
-    "banners/textures/royal_banner_spain.texture": "9230cc5f15e0adeaab9b078977d5a22fecd748774871eae20d06c72d024ad616",
-    "banners/textures/royal_banner_teutons.texture": "f9488d92cb52d656061514840bd2cc5c8c4c53061f2803d17a6cffa51d7bfc8a",
-    "banners/textures/royal_banner_trans.texture": "ae540e96c4ec4b61f24b608e5e881eff3f8ad7e9ddcbf1852104035146accb40",
-    "banners/textures/royal_banner_turks.texture": "82fd993970c6bc4b6d7165b36c840d6eb98f81264aabf49f667d406533586e83",
-    "banners/textures/royal_banner_venice.texture": "9d4d8e7b09e967d6ae10f0e19a7661da3fa12f9962c770445ac9379a9b4666bd",
-    "banners/textures/special_unit_hospitaller.texture": "dbb0df6948e8df43c96e7b0b52f5a215b81e312ad5462e0432903c0a23a944d4",
-    "banners/textures/special_unit_hospitaller_trans.texture": "3953e46f27314265f721cff62e651ea026264d266cfccbe1ac2af21286033da6",
-    "banners/textures/special_unit_santiago.texture": "30728c5f32940817ec0fcaa1160051c0d02407a93ea0606623da3bec4c8e5cee",
-    "banners/textures/special_unit_santiago_trans.texture": "882112943d91a603d4265bdc56cfdf3931be42dc254a0ac31c328d8e8a9a5716",
-    "banners/textures/special_unit_templars.texture": "b5c7ef9e8c4bc6130f34d1b4d7e6a66341573f8732a54fabae337e2487307d77",
-    "banners/textures/special_unit_templars_trans.texture": "5f35b477d13b03b425eab5f6ff0534c3b74423b89c02d6dc409008becef84e83",
-    "banners/textures/special_unit_teutonic.texture": "b9920fb53da71106377acdd960c7380bff700110bd7aaef195357bd00b731c8a",
-    "banners/textures/special_unit_teutonic_trans.texture": "1c86ad841a6ac0d22828fdad1e9bc6405600a15e7e877bc3518347c3cc5350b2",
-    "loading_screen/symbols/symbol128_armenia.tga": "10f6c01d9af80e8bf301e1e9b94735f88b5ea04a36966a980ad0926a45c6886e",
-    "loading_screen/symbols/symbol128_aztecs.tga": "1b02b2e9b10568bc8766351536eecc75736889e5f63c6e6ccded40fd57f3b5d1",
-    "loading_screen/symbols/symbol128_byzantium.tga": "cc3b122894baa6cfcfda652a1c184260306c354c9047cfd2cc8da42eca6a1736",
-    "loading_screen/symbols/symbol128_denmark.tga": "0c0393cdcf6b262faf3a6cb28410cbdcbe7de35a3f02d56ff012e8887696fdec",
-    "loading_screen/symbols/symbol128_egypt.tga": "b72425494a7f92fa543031aedfe6aebb490fa28cf3e6bcbb6b9d0b829a8494d0",
-    "loading_screen/symbols/symbol128_elo.tga": "1be85f9da73237fbbb370623dfb29135d1b6a72c785d0c649e87f9be172a7ef1",
-    "loading_screen/symbols/symbol128_england.tga": "6fc25571da09aac1ba1eb19f1ad22631d5832005c1d7605aed525668218062ba",
-    "loading_screen/symbols/symbol128_flanders.tga": "549fa5e57246c4d6f475e42491db94c79a56b904da316cf77b52299731eda235",
-    "loading_screen/symbols/symbol128_france.tga": "d59736172ce0fd22c1aa99a1edfb0a8161c72fbba6391e0179a9f814f4803c0d",
-    "loading_screen/symbols/symbol128_hedjaz.tga": "08b0fd5de71bc4a42e44ace621ad1e06a67229a87e6a8f5ba3e6bccdf46342f3",
-    "loading_screen/symbols/symbol128_hre.tga": "150efb4961d4da907e4cac523ab59d95fb8e8a5570acccd453830dc4161d9e39",
-    "loading_screen/symbols/symbol128_hungary.tga": "dadbdd33d7cea65ac6e745edf04e70026157f9bc7db4e1c1519ea1a71b123afa",
-    "loading_screen/symbols/symbol128_ireland.tga": "92ce95f0188cd3704646d231f64555b427640265ef5272175adba928b1535940",
-    "loading_screen/symbols/symbol128_kiev.tga": "a1d3d738506871d87c9f61645b1d0e97cc163f11b05a9c88cc65e6f52795bea3",
-    "loading_screen/symbols/symbol128_lit.tga": "f10369bd79e820e71d0df0f369a3ea6a17b6142d6aedecce4883f9cf040b4d89",
-    "loading_screen/symbols/symbol128_milan.tga": "55d40de4f90f2aa7601401cc7ff019d1501038153dbdd5f1b01cd9be4dd6a9fb",
-    "loading_screen/symbols/symbol128_mongols.tga": "f591e08d1e0db6182df86bbe4de3551140e423ba13b8009ba2632f3f4312131f",
-    "loading_screen/symbols/symbol128_moors.tga": "b68ca903f6aeef288a033714cf291d9f4d9d5ee5caaa6c8de8420e5de5e01211",
-    "loading_screen/symbols/symbol128_norway.tga": "ea0501d7fff2ec577ec8b79d860163f50a822abebe63e7064530945a091cf1fd",
-    "loading_screen/symbols/symbol128_papal_states.tga": "3bfc2158aa381aef365f67279fb1e041d2806721e0e5f4a332452fe20c069b8d",
-    "loading_screen/symbols/symbol128_poland.tga": "f8edf112201fec9a53e30531b226e5f9fadb82c1b52deb36a093efa7ef827ebc",
-    "loading_screen/symbols/symbol128_portugal.tga": "8facad2aa97be6ce801af3277ddac6c757344c6da7d568b061c866dbc27e2366",
-    "loading_screen/symbols/symbol128_russia.tga": "a16298e4d2a185bbd3efddd40dfeb3d4d36ac8d726711b0cd9d78d129549588f",
-    "loading_screen/symbols/symbol128_scotland.tga": "4531d7dbb09a80a0207af0af541bf6b4c08a64f9837fe063f6458b5c6dc99693",
-    "loading_screen/symbols/symbol128_sicily.tga": "5d9e46914f8fa20f9d89e11cc0e900c9c0d77038c5f1cc905e224d40fda473cf",
-    "loading_screen/symbols/symbol128_slave.tga": "8d8599073d587a5c29791d4d7390776b4e2b75d9a873823dc20a254337fb435e",
-    "loading_screen/symbols/symbol128_spain.tga": "ce00124e412c1189fef3d92d80f5ca6c96bdd60eecd8bd3f058e7e9b33a7c399",
-    "loading_screen/symbols/symbol128_teutons.tga": "3bd3190822cc0c786cd11f8ede066e7e228a77bfe84c46819eeae76ec94393de",
-    "loading_screen/symbols/symbol128_timurids.tga": "16eb7ffc67efe11019f9655de1c58cc6ad0ed1d2794b5c24a20cd5054b560085",
-    "loading_screen/symbols/symbol128_turks.tga": "57a7beda882d3fa7c09337086881aead4010fb79ef96646218c4482a49ac2a87",
-    "loading_screen/symbols/symbol128_venice.tga": "7af655f13fe5dda001c9dfadf46aac27b433bc5087852358a547e2109bfee193",
-    "models_strat/textures/#banner_symbol_armenia.tga": "10f6c01d9af80e8bf301e1e9b94735f88b5ea04a36966a980ad0926a45c6886e",
-    "models_strat/textures/#banner_symbol_aztecs.tga": "1b02b2e9b10568bc8766351536eecc75736889e5f63c6e6ccded40fd57f3b5d1",
-    "models_strat/textures/#banner_symbol_byzantium.tga": "cc3b122894baa6cfcfda652a1c184260306c354c9047cfd2cc8da42eca6a1736",
-    "models_strat/textures/#banner_symbol_denmark.tga": "0c0393cdcf6b262faf3a6cb28410cbdcbe7de35a3f02d56ff012e8887696fdec",
-    "models_strat/textures/#banner_symbol_egypt.tga": "b72425494a7f92fa543031aedfe6aebb490fa28cf3e6bcbb6b9d0b829a8494d0",
-    "models_strat/textures/#banner_symbol_elo.tga": "1be85f9da73237fbbb370623dfb29135d1b6a72c785d0c649e87f9be172a7ef1",
-    "models_strat/textures/#banner_symbol_england.tga": "6fc25571da09aac1ba1eb19f1ad22631d5832005c1d7605aed525668218062ba",
-    "models_strat/textures/#banner_symbol_flanders.tga": "549fa5e57246c4d6f475e42491db94c79a56b904da316cf77b52299731eda235",
-    "models_strat/textures/#banner_symbol_france.tga": "d59736172ce0fd22c1aa99a1edfb0a8161c72fbba6391e0179a9f814f4803c0d",
-    "models_strat/textures/#banner_symbol_hedjaz.tga": "08b0fd5de71bc4a42e44ace621ad1e06a67229a87e6a8f5ba3e6bccdf46342f3",
-    "models_strat/textures/#banner_symbol_hre.tga": "150efb4961d4da907e4cac523ab59d95fb8e8a5570acccd453830dc4161d9e39",
-    "models_strat/textures/#banner_symbol_hungary.tga": "dadbdd33d7cea65ac6e745edf04e70026157f9bc7db4e1c1519ea1a71b123afa",
-    "models_strat/textures/#banner_symbol_ireland.tga": "92ce95f0188cd3704646d231f64555b427640265ef5272175adba928b1535940",
-    "models_strat/textures/#banner_symbol_kiev.tga": "a1d3d738506871d87c9f61645b1d0e97cc163f11b05a9c88cc65e6f52795bea3",
-    "models_strat/textures/#banner_symbol_lit.tga": "f10369bd79e820e71d0df0f369a3ea6a17b6142d6aedecce4883f9cf040b4d89",
-    "models_strat/textures/#banner_symbol_milan.tga": "55d40de4f90f2aa7601401cc7ff019d1501038153dbdd5f1b01cd9be4dd6a9fb",
-    "models_strat/textures/#banner_symbol_mongols.tga": "f591e08d1e0db6182df86bbe4de3551140e423ba13b8009ba2632f3f4312131f",
-    "models_strat/textures/#banner_symbol_moors.tga": "b68ca903f6aeef288a033714cf291d9f4d9d5ee5caaa6c8de8420e5de5e01211",
-    "models_strat/textures/#banner_symbol_norway.tga": "ea0501d7fff2ec577ec8b79d860163f50a822abebe63e7064530945a091cf1fd",
-    "models_strat/textures/#banner_symbol_papal_states.tga": "3bfc2158aa381aef365f67279fb1e041d2806721e0e5f4a332452fe20c069b8d",
-    "models_strat/textures/#banner_symbol_poland.tga": "f8edf112201fec9a53e30531b226e5f9fadb82c1b52deb36a093efa7ef827ebc",
-    "models_strat/textures/#banner_symbol_portugal.tga": "8facad2aa97be6ce801af3277ddac6c757344c6da7d568b061c866dbc27e2366",
-    "models_strat/textures/#banner_symbol_rebels.tga": "8d8599073d587a5c29791d4d7390776b4e2b75d9a873823dc20a254337fb435e",
-    "models_strat/textures/#banner_symbol_russia.tga": "a16298e4d2a185bbd3efddd40dfeb3d4d36ac8d726711b0cd9d78d129549588f",
-    "models_strat/textures/#banner_symbol_scotland.tga": "4531d7dbb09a80a0207af0af541bf6b4c08a64f9837fe063f6458b5c6dc99693",
-    "models_strat/textures/#banner_symbol_sicily.tga": "5d9e46914f8fa20f9d89e11cc0e900c9c0d77038c5f1cc905e224d40fda473cf",
-    "models_strat/textures/#banner_symbol_slave.tga": "8d8599073d587a5c29791d4d7390776b4e2b75d9a873823dc20a254337fb435e",
-    "models_strat/textures/#banner_symbol_spain.tga": "ce00124e412c1189fef3d92d80f5ca6c96bdd60eecd8bd3f058e7e9b33a7c399",
-    "models_strat/textures/#banner_symbol_teutons.tga": "3bd3190822cc0c786cd11f8ede066e7e228a77bfe84c46819eeae76ec94393de",
-    "models_strat/textures/#banner_symbol_timurids.tga": "16eb7ffc67efe11019f9655de1c58cc6ad0ed1d2794b5c24a20cd5054b560085",
-    "models_strat/textures/#banner_symbol_turks.tga": "57a7beda882d3fa7c09337086881aead4010fb79ef96646218c4482a49ac2a87",
-    "models_strat/textures/#banner_symbol_venice.tga": "7af655f13fe5dda001c9dfadf46aac27b433bc5087852358a547e2109bfee193",
-    "models_strat/textures/guide_aztecs.tga": "50e32a2ba93ea6ad19de499dd87396a910c6436aa9bbe2893105eb837bf7ae09",
-    "models_strat/textures/meso_assassin_aztecs.tga": "a5d3d127fc8e81e6f691b841cfc4c07ab3e76499300a018080528a273773a352",
-    "models_strat/textures/meso_diplomat_aztecs.tga": "aafc12f153804ee6b0c09a93d443c1bb360641a8a8e1c4a8ddad723c2eaae554",
-    "models_strat/textures/meso_spy_aztecs.tga": "142038df87f4c4b60c5cbbb2edbddf558d65446077883daaa6e3525831d165ab",
-    "models_strat/textures/mtw2_az_body_suit_cayote.tga": "2a0fdc5d5d42e8b575eb16cc2471264b80ca63e2d2b18ae06dff19f40c21866c",
-    "models_strat/textures/resource_amber.tga.dds": "41fcd7bad3ab23a0ce916f73e804f0c5fbb076c8fbad4de9d7167d6df787724a",
-    "models_strat/textures/resource_camels.tga.dds": "3b77692da689d14ba25bfc0e524713dd6f455a2aa6cffd35e795b73498ed2472",
-    "models_strat/textures/resource_copper.tga.dds": "616ea310dad659a31e6c688ffdfe2deffce02f486faa95144c66f4f559a993db",
-    "models_strat/textures/resource_elephants.tga.dds": "8d822e1c1856f341b06ff7afe57dbfa8d048963d3fe0e7d30cf77e1b77cc5dc4",
-    "models_strat/textures/resource_glass.tga.dds": "1f0da8bc9c6fb2e749c185a0cb29acdfd81fb0ab7be019056af15bca58649195",
-    "models_strat/textures/resource_gold.tga.dds": "9e9fd1f95b5532e14cba3071596bd6a23cca013829b657c75bd743e9ce328428",
-    "models_strat/textures/resource_hides.tga.dds": "f25b6a6960d1ac920483f850cda215585e7f1fd658236c00a12cd8118d880ffe",
-    "models_strat/textures/resource_incense.tga.dds": "63f4d36ffbddebf819c675b19e26c35975e6cf60daeabdec7e48a839d1e33b74",
-    "models_strat/textures/resource_iron.tga.dds": "ad1b372093eae423fc13ec30619cfc545205eeaaabf8158aaf9c10f336efdf40",
-    "models_strat/textures/resource_lead.tga.dds": "e30c5e4d19d8b829e41a40ed87b48a401159663dc9153afaffd120da59157a8d",
-    "models_strat/textures/resource_marble.tga.dds": "803337d7214003d556e75945ff109515d41f81f35fa358a84b2fd43527d96705",
-    "models_strat/textures/resource_mine.tga.dds": "44065d25b666bc81bd96ae27663cf5a204ee14acf88a319a2f543f6eb7118e33",
-    "models_strat/textures/resource_olive_oil.tga.dds": "ef9565c3d3798b467d935ccab4ff964b700e56fe5f3bdd62b1f1f9b00c7fd4c4",
-    "models_strat/textures/resource_pottery.TGA.dds": "39f4c5b2117cace47c56eed6a9b2de4730ed1dec65ca1c8e61f6cd58faf95c6b",
-    "models_strat/textures/resource_purple_dye.tga.dds": "d9d4d03f74fda8892f45208b34b352631f763aa11b4c07c57a4a943b5bff38ab",
-    "models_strat/textures/resource_salt.tga.dds": "682573897141d276b297b3b583706ea2ce58c31617a7f54eebc5ad71e6c4f67f",
-    "models_strat/textures/resource_silk.tga.dds": "8ed6fad9911b8dd2e2528e52bf88365cea25978355a38fd1481b6251998b2f8d",
-    "models_strat/textures/resource_silver.tga.dds": "da6a18c582efaf63e240861b277c337b7a1c1ea3bb3785a1ea787f563c59c4e1",
-    "models_strat/textures/resource_slaves.tga.dds": "c196fada306f613cbe44aab1e8c414d3f819329b6575ad61c314c200afe6a2d9",
-    "models_strat/textures/resource_textiles.tga.dds": "799e2b9dea4c19ddf4994fc21e1b117720b9ef8ea40d40c35906c453fe6c0600",
-    "models_strat/textures/resource_timber.tga.dds": "5d459e8cc3b8103912080d0aeed8f4e7f23f7601cdb82ce00cfeff86ff6ad153",
-    "models_strat/textures/resource_tin.tga.dds": "a00c4046a4e476d2c75b3efecc652e09f4204995ca417015b338aa79f3652480",
-    "models_strat/textures/resource_wild_animals.tga.dds": "ae1e988d0c6b66490455dad78fe77aef6920cf2334c4ad2a40b88cce4ee32a5c",
-    "models_strat/textures/resource_wine.tga.dds": "4a404e2a9e0c31886aaa916ec6d9895cdef5aa312e44838d6055e0e642d345c7",
-    "models_strat/textures/russia_general_armenia.tga": "dd87baaddef3b0a809628feda17a3cd01be3fd5707a496beac7d8099ed9cd8f8",
-    "models_strat/textures/russia_general_georgia.tga": "858baf1c4703bc072038d625abdea0f192a44b38deb3e6f3cb64016bee2b04ec",
-    "models_strat/textures/southern_european_village.tga": "0ce8b6dc185e0268624e3ffc14cb1a9444cdee6a0d5d8634a7bb2e30394a4d3b",
-    "models_strat/textures/spy_lit.tga.dds": "aedd4924df8a4e9ab469a958ffd87d5eb5d095fd6f24f7789a3ace2c67c9dc10",
-    "world/maps/base/descr_regions.txt": "bd4efe06dd8fb91b7d13c28c04427001a8d12c4cd9b28675b40f06f3fad612f3",
-    "world/maps/base/descr_terrain.txt": "dc533bd71054f9ef0e735d987dc207f95bac831159c9792c65d7599f860df0f4",
-    "world/maps/base/map_climates.tga": "a5034ce77ed3c6546cecf7cae3749a69ff3b6ec014c3da4f66f88738a34cd1f5",
-    "world/maps/base/map_features.tga": "c0d01692a9e5407d93a95adb8240e266da10168a6e1e67a0c66c2fdee7c2a2c0",
-    "world/maps/base/map_fog.tga": "fbe74ac298d3734247e04a74a0b38e620ba589b3aff21506f9f27f8ff2c9ca84",
-    "world/maps/base/map_ground_types.tga": "23591d97654858cbf5975977312d592cb440f67fe97fd78c256d081d94e5b6cf",
-    "world/maps/base/map_heights.tga": "07aef34366f26826c73a8e7795c75bdfbc8ce42e55f669b17de0c7e2ba24fc68",
-    "world/maps/base/map_regions.tga": "1b10638599055bf97fd8a78329433c1dac934ce9690a0838721b9d894159dccd",
-    "world/maps/base/map_roughness.tga": "2458e7608f8466ca9b4dc82750e590f7cd38dd9aae054972b32aa8fa2bc2cd44",
-    "world/maps/base/map_trade_routes.tga": "32a7d253911f8ba3f1e3379316e90d8c7ad8b0b1db04dc57646f950d828ffe57",
-    "world/maps/campaign/Ascendance_Editing/descr_regions_and_settlement_name_lookup.txt": "328ab1909c2d1ded1a298db18571af2c9354244766228a04b72e77e30f1dbba9",
-    "world/maps/campaign/Ascendance_Editing/descr_strat.txt": "e5ecff50d2c0c99782a4ba6a48442eec4ccb4d5b29bb279a7967d2eac3cbc9fb"
+  "frame": {
+    "width": 4080,
+    "height": 2040,
+    "crop_left": 0,
+    "crop_top": 0
   },
-  "validation_report_sha256": "18a417e306882d59eb77246a0c5426c4dbdd9ed2cc78351457acf3c68b0cb899",
-  "Windows_GUI_tested": false,
-  "game_runtime_tested": false,
-  "formation_runtime_implemented": false,
-  "historical_registry": {
-    "version": "0.2.0",
-    "records": 351,
-    "behavioural_phases": 33,
-    "formation_designs": 33,
-    "sources": 89,
-    "source_workbook": "DLVA_Historical_Registry_v0.2.0.xlsx",
-    "source_workbook_sha256": "ab0fa536914457df154d051403b0bdf29e1137b472480655bb902c19bfc616ee",
-    "partial_review_entries": 64,
-    "whole_entries_verified": 0,
-    "automatic_gameplay_changes": false
+  "baseline_V2_archive_sha256": "6ab365f6301080e0c764bcdd72ff3ab62c38c9caa4d96009e1b21316fdda5360",
+  "baseline_V2_published": false,
+  "region_validation_sha256": "cbdeaf86842e006f4c81acaf4266495e7785d5845724f465822daec1c4116a63",
+  "physical_validation_sha256": "f753184fd2f65905928beaee76bc1ad673a87feba31c9adc59a8b668ce698faf",
+  "runtime_tested": true,
+  "inventory_excludes": [
+    "PACKAGE-CONTENTS.json",
+    "manifest-standalone.json",
+    "repository-manifest.json"
+  ],
+  "inventory_policy": "These three inventory files exclude themselves to avoid circular hashes; an external ZIP receipt must hash every archive member.",
+  "active_data": {
+    "descr_climates.txt": {
+      "bytes": 7094,
+      "sha256": "1a4061aae26e10bc8afb1bea00fcccc4699166b1147f2b5c48ca9b84e222e614"
+    },
+    "descr_arrow_trail_effects.txt": {
+      "bytes": 48949,
+      "sha256": "1eeaea17d2ff3ab5d962e2fbf45446e51c1790d8e1ae5401d92de1a06d8d54f3"
+    },
+    "descr_sm_factions.txt": {
+      "bytes": 83063,
+      "sha256": "90c7e3ed2b1c8c927b55818e5294477a2c9e8707d6ca729117d51c5587b5fa91"
+    },
+    "descr_flaming_projectiles.txt": {
+      "bytes": 17857,
+      "sha256": "146c2be90926d2a14873cc8719e15eb5feea93d2a1304f393dab7821e26340b8"
+    },
+    "descr_character.txt": {
+      "bytes": 34949,
+      "sha256": "98b35c788441aed35fb2a1fc61bf709128e753466e34f48fc1ceb1ea44bd98cf"
+    },
+    "descr_ex.txt": {
+      "bytes": 172,
+      "sha256": "ee112741ce9258e9d3901e6acdc731ca2e46924cac9a0b0a3175a6dfd7a13535"
+    },
+    "descr_boiling_oil.txt": {
+      "bytes": 5708,
+      "sha256": "49ba8e55e7b70e0c11042e717248e197a91ae8acea8c5cdea7aa9a4d7183bb16"
+    },
+    "descr_event_effects.txt": {
+      "bytes": 3113,
+      "sha256": "1bdd7522aec71cd89854767b807996ed9378219ffe4c02152452be28736a278b"
+    },
+    "descr_religions_lookup.txt": {
+      "bytes": 104,
+      "sha256": "cccadf062bfcc6c4172df130486b36bd3b4a68c180719b310c4361537c88efaf"
+    },
+    "descr_projectile.txt": {
+      "bytes": 75951,
+      "sha256": "c6387db55a335f294d3f7593df47d9e827d3c16200f29a2cf0229891ccb600c2"
+    },
+    "descr_muzzle_flash.txt": {
+      "bytes": 28669,
+      "sha256": "edda7bf3d352912a64d0aa4dfbd391fc18746205a0531fa6a6e3ac714da01ef6"
+    },
+    "descr_burning_men_effect.txt": {
+      "bytes": 4941,
+      "sha256": "bb33943f014b2c0d40949315649013920b22eb9397bc3d3755524147c8e76bf6"
+    },
+    "descr_engines.txt": {
+      "bytes": 58538,
+      "sha256": "77431263c77e98a523e4e7fa08cde350ff45d8804efa63a507c2e364546e7582"
+    },
+    "descr_mount.txt": {
+      "bytes": 7496,
+      "sha256": "d4a77ce609745d12b1246c87a546c10db6558fa8a29b7c0b675e58e46bc33bc4"
+    },
+    "descr_names_lookup.txt": {
+      "bytes": 78354,
+      "sha256": "1eda1e83141065a4ead86702e2f1ad8ed7b25719e47893b30735e1e173a0d793"
+    },
+    "descr_movies_tracks.xml": {
+      "bytes": 27358,
+      "sha256": "430ffbfc9fbc1175bc98582f9168febf470e3373161b40177c3c4cf22271a3dc"
+    },
+    "export_descr_ancillaries.txt": {
+      "bytes": 938257,
+      "sha256": "20669b5898383ca3fa78c6da8669311a93898c111e9f90e967c60dc849a6179d"
+    },
+    "descr_campaign_ai_db_ex.xml": {
+      "bytes": 1352550,
+      "sha256": "97d4aa69e2c59d3251b4f22fc44f258a7edab59c0391efdf93301144bb9055e4"
+    },
+    "descr_rebel_factions.txt": {
+      "bytes": 16585,
+      "sha256": "bbc3a2a9f1744be66b9e29c1bc9961cd16ff18c18156705a323c52db79d60f37"
+    },
+    "descr_sm_resources.txt": {
+      "bytes": 3967,
+      "sha256": "672f1233758bd249493f1c2aa292fd48bd20916ad6c0968aa8f51a8f5c77e928"
+    },
+    "descr_sounds_db.xml": {
+      "bytes": 1308,
+      "sha256": "5575ce6a2277dd35db0a3aef768911638405bc89222d65d279f46f5913bd8e1b"
+    },
+    "descr_offmap_models.txt": {
+      "bytes": 13512,
+      "sha256": "aba668671a8d6dd91bb25efea85ed7268a068290ae546f0cf9a463fe2430c2d4"
+    },
+    "descr_building_battle.txt": {
+      "bytes": 21662,
+      "sha256": "48b2c3f6da64939948f1acdda10e6181d24ab193ea2d966ee471a5f76dc3934f"
+    },
+    "export_descr_character_traits.txt": {
+      "bytes": 1080212,
+      "sha256": "58a062babf2c567ed4bf165b2366d3f7aaf32fb4a739fb11012bc6fcc69f4b15"
+    },
+    "descr_engine_torch_effects.txt": {
+      "bytes": 2195,
+      "sha256": "0ad80ea15f3e6a00f38273e4d47d47859f8152249150a3e7d8883299682135ae"
+    },
+    "descr_banners_new.xml": {
+      "bytes": 125910,
+      "sha256": "473c64cb8cbae99b91ca5f8811b4d62e8536cb774e9e62fa18f1d67b2f296e68"
+    },
+    "export_descr_buildings.txt": {
+      "bytes": 497462,
+      "sha256": "a8323b5f27316d4e77bd7806ac2c5acf0221c5f91053fac0d7bd940a56d25758"
+    },
+    "export_descr_unit.txt": {
+      "bytes": 633653,
+      "sha256": "d6461fd3402b7336c7834119028048293847bf4cad177ea57d221e79c3dcfaa5"
+    },
+    "descr_names.txt": {
+      "bytes": 336715,
+      "sha256": "3f724aacfa2cc84bd820eaa8c96833b50de8caa71fc2c58935f647b1d11adece"
+    },
+    "descr_artillery_effects.txt": {
+      "bytes": 38067,
+      "sha256": "b5a98273b30902d7baae8696d0081bd7d9c5cd77d38331ced3eb65de1923a900"
+    },
+    "export_descr_guilds.txt": {
+      "bytes": 69600,
+      "sha256": "05f9ffa7fa6f242585166f61c06bb16cf2f41798bcaa4d666ca05ccaeba3d83c"
+    },
+    "descr_effect_impacts.txt": {
+      "bytes": 108333,
+      "sha256": "a5b8203fdef9f47f9f0f4bd9df4bf8156c6884602f557f3886545a3bdd606254"
+    },
+    "descr_sounds_accents.txt": {
+      "bytes": 592,
+      "sha256": "6bbe04fec103ecb015ddf578a6a7e38c42a89edc4ad9530b4cb59922b0995ce7"
+    },
+    "descr_torch_fire.txt": {
+      "bytes": 14756,
+      "sha256": "a18b799c28770705f7ce4b35a95e10b9e643bc5851245783e19802241685c0e7"
+    },
+    "descr_cultures.txt": {
+      "bytes": 21874,
+      "sha256": "a44550e5876af8bdbb494c21ecf960adbf232767f76fa0dce73d7674af8aee53"
+    },
+    "descr_skeleton.txt": {
+      "bytes": 1146059,
+      "sha256": "b6c56e3244acdc245912deb9292b05ec18542072bdc73ef80ef9de36973910f6"
+    },
+    "descr_religions.txt": {
+      "bytes": 857,
+      "sha256": "2d240628e6b481615c136ee266c76bf6eea9780c2698c10997b1b9c066b1c8d9"
+    },
+    "descr_engine_skeleton.txt": {
+      "bytes": 36162,
+      "sha256": "9d413f18edbf7fa44a2eb0791f385b31f533453ddbec761bdd7ad125f1d2ba6e"
+    },
+    "descr_effects.txt": {
+      "bytes": 497,
+      "sha256": "912bcc960a3249e0f6697c082416f62721542f0df2d363fb0c5771e58af4756f"
+    },
+    "descr_model_strat.txt": {
+      "bytes": 94927,
+      "sha256": "6439a1626287b7a3dcbe0a41b77806c4b05920311787d495993def9bfe795160"
+    },
+    "unit_models/EDITOR-MEDIEVAL2-IDENTIFIER.txt": {
+      "bytes": 133,
+      "sha256": "4aca74508bfabfa90e396323b1a1496b150885a00220dfadeccf12e03e43da64"
+    },
+    "banners/holy_banner_jihad.mesh": {
+      "bytes": 30955,
+      "sha256": "bd204f7849a9f43cffbed54e1a435aa207bf55cdffeefbdac0987cd214e511fc"
+    },
+    "banners/special_unit_hospitallers.mesh": {
+      "bytes": 22761,
+      "sha256": "efe1f0ea10c1bfbb5bb7a154b72b71f86b16a314e8f5f225ca457f4eefc36265"
+    },
+    "banners/secondary_dragon_standard.mesh": {
+      "bytes": 72135,
+      "sha256": "0be5fa0d488b109dbd6aa0a705ffc9be1de098877ebeb3cf80ce5e4abd7d1a04"
+    },
+    "banners/mini_infantry.mesh": {
+      "bytes": 69289,
+      "sha256": "9788369d8dc8118ec3da7bcecac79d40ffbecd741ff152e5c7b94463edb1910a"
+    },
+    "banners/main_infantry.mesh": {
+      "bytes": 70091,
+      "sha256": "56f4e9a2ee5170bfd64ad395b3ce772ad9c033a60a8f7f813c1a48d1631097bc"
+    },
+    "banners/special_unit_teutonic.mesh": {
+      "bytes": 41763,
+      "sha256": "b1f9f0db09975ef174a2395777a24c692a1f31bd52b059a87fd1f052a5a28ffe"
+    },
+    "banners/mini_spear.mesh": {
+      "bytes": 24473,
+      "sha256": "42d160c7ad5e626a183d415795bde9937e267688a68a6a0202e1540da0dcd5cb"
+    },
+    "banners/mini_missile.mesh": {
+      "bytes": 42181,
+      "sha256": "bd35b1f47bdafeea7becb5052d446816ac70ee47d87c11876d71661e9f71205b"
+    },
+    "banners/main_general.mesh": {
+      "bytes": 118869,
+      "sha256": "d94504b2762f150c2808654ca4154d57e9165296d5783a33f0e202ae6eeaf11c"
+    },
+    "banners/holy_banner_crusade_cavalry.mesh": {
+      "bytes": 59583,
+      "sha256": "748dfc145819494d0fa634618da9757a020310e69cea1b79ce10d6024002bce4"
+    },
+    "banners/main_cavalry.mesh": {
+      "bytes": 59441,
+      "sha256": "2218ecc3dcfa1d0a3f270af5a87570931aff9704e839c679d37892e5134769c7"
+    },
+    "banners/special_unit_templars.mesh": {
+      "bytes": 63873,
+      "sha256": "fc6b62564f85daffc6be9bd951952ae7dce1222dcfda92d506addd043f3faa02"
+    },
+    "banners/main_missile.mesh": {
+      "bytes": 34865,
+      "sha256": "75e7ad2d014b26f66e6e99ca838531380f3ba8cdde6e1c2f70262a32ef19b28a"
+    },
+    "banners/main_spear.mesh": {
+      "bytes": 51473,
+      "sha256": "de0dd4527a4752275bfef82c88e766ebd42e09f7fa713e97333585a47ab2d918"
+    },
+    "banners/special_unit_santiago.mesh": {
+      "bytes": 57969,
+      "sha256": "61c5e40662c30ce16251094d3cb27b7f23cdcdfe5483f0b607a8046dd32de8b2"
+    },
+    "banners/mini_cavalry.mesh": {
+      "bytes": 46529,
+      "sha256": "610410bfa14786289b1e50e9a03a46446a2a7def1fcd08d585576c3559a5c925"
+    },
+    "banners/holy_banner_crusade.mesh": {
+      "bytes": 27131,
+      "sha256": "2d51130cc975843537c6f9622a6097dde67b131f344dab297c86791ea4f3cb09"
+    },
+    "banners/main_royal.mesh": {
+      "bytes": 131527,
+      "sha256": "cf5e030a59cc717c6bede0a89d5b24012a5615023b99448728bb2362a6ed0241"
+    },
+    "banners/holy_banner_jihad_cavalry.mesh": {
+      "bytes": 63179,
+      "sha256": "e441a5e76ae9cd51e1c0d4e0d1f55309bb6417b9111787b613314c12e9fe5c93"
+    },
+    "models_strat/symbol_byzantium.cas": {
+      "bytes": 918,
+      "sha256": "a6240a9962ed5f001c6fe62a0e73834499571d68dc85f3e3eba9b17000edb045"
+    },
+    "models_strat/symbol_portugal.cas": {
+      "bytes": 917,
+      "sha256": "712aaa114f1f369e84a066db1192aa0d5f8d5bae751a6b42ffdb09dc972c08e4"
+    },
+    "models_strat/resource_incense.cas": {
+      "bytes": 11433,
+      "sha256": "e37d4b4d7a59cc4068ef5000cb835ecc64b94bc59e3e853ddc87601d71349fa6"
+    },
+    "models_strat/resource_tin.cas": {
+      "bytes": 35578,
+      "sha256": "fcb52c1c471488bd7a84ce7e23078102bf4ac634693777e2198b9e2f040a8e6c"
+    },
+    "models_strat/resource_hides.CAS": {
+      "bytes": 22230,
+      "sha256": "bde12b2834e473295cc3a5b55e57e42f8d9ad3901366cc4f15af1c0065e8d8d8"
+    },
+    "models_strat/symbol_teutons.cas": {
+      "bytes": 916,
+      "sha256": "c77a3454241a6211c8edb0eddce7c88380227d9939b149adbdb02961f55397d8"
+    },
+    "models_strat/symbol_moors.cas": {
+      "bytes": 914,
+      "sha256": "cfab459a66c9f885f41a48bd9282a7fdfb05932d989a7694611ca2e6d42ee1a8"
+    },
+    "models_strat/resource_pottery.cas": {
+      "bytes": 42693,
+      "sha256": "7904198869c629f6a03bdbd53e7693a34a729fa4ff9e24cf4e36b3c16eff1ba5"
+    },
+    "models_strat/resource_copper.cas": {
+      "bytes": 11001,
+      "sha256": "d1d6d3da077275b25f7884847b038ab3470593708b032448ded490d61d603632"
+    },
+    "models_strat/symbol_hedjaz.cas": {
+      "bytes": 915,
+      "sha256": "f7f9494e9ec7cea74d37e84796b37b88e23ddabc92b09ec5f08b9b2606408939"
+    },
+    "models_strat/resource_mine.cas": {
+      "bytes": 49743,
+      "sha256": "c1d87ab839d3b26efc75b9af5d968a3035a4cd4f97ec905259a8e4a692e07992"
+    },
+    "models_strat/symbol_lit.cas": {
+      "bytes": 912,
+      "sha256": "77e400f718849e2c2bf380ea0b71b210cb8314cf08c49cce01be7a0db04c1d5d"
+    },
+    "models_strat/resource_slaves.CAS": {
+      "bytes": 52300,
+      "sha256": "52a1bd768ef3480cb631481a453de4b2fd0dbb2e1716383a24b9da8c51f94f2d"
+    },
+    "models_strat/resource_silver.cas": {
+      "bytes": 11001,
+      "sha256": "38bf4568fcb2e2e8b767af92fc5c98eeb867b74fd5c4443d60bef6a49f191e18"
+    },
+    "models_strat/resource_amber.cas": {
+      "bytes": 87223,
+      "sha256": "dad0e02c76905b3216c2a107f407e4b9aa616380fdaa0b0d7e97cea1fc944adb"
+    },
+    "models_strat/symbol_poland.cas": {
+      "bytes": 915,
+      "sha256": "a7f451cd61cada6ad86c6fe477163f5ebc8996c1baee0e0bf44bc04ee6814c07"
+    },
+    "models_strat/resource_gold.cas": {
+      "bytes": 10999,
+      "sha256": "a427ce7c6c89df60e651ece55f981a20a097a6c074a35a6aa03545baada320b1"
+    },
+    "models_strat/symbol_russia.cas": {
+      "bytes": 915,
+      "sha256": "147a751edbd5706ef778a0297fc9cc80cf70a81a7c74cfe3b3e1834f85c22e0d"
+    },
+    "models_strat/resource_olive_oil.CAS": {
+      "bytes": 23991,
+      "sha256": "24fc4aa3891d63edd6906add909185e8458066835589b40f07dfdc2251d096a8"
+    },
+    "models_strat/resource_timber.cas": {
+      "bytes": 40490,
+      "sha256": "51d5c1a58f7250ad530bbf9c2a5997dc70e8511e010176fc3c0d071359db0174"
+    },
+    "models_strat/symbol_hungary.cas": {
+      "bytes": 916,
+      "sha256": "2f59bed97be32bfb526abea157a40097ccb816194cba71c895d58eea11501cc3"
+    },
+    "models_strat/symbol_kiev.cas": {
+      "bytes": 913,
+      "sha256": "a8d5268846f8c37c9859e156877338f5e53b9f7f41aeeb270fea3ac676e1d888"
+    },
+    "models_strat/symbol_denmark.cas": {
+      "bytes": 916,
+      "sha256": "2c2248653d2362ac0c5a1da6d3d408fc3aceae9cba7ff1b7e277818297530946"
+    },
+    "models_strat/symbol_spain.cas": {
+      "bytes": 914,
+      "sha256": "724891803afac18c4d6e3565b3145d0744ccd843ce1de8646a1f1dfd6d8497fe"
+    },
+    "models_strat/symbol_brutii.CAS": {
+      "bytes": 980,
+      "sha256": "ba18d16512c7d0b974de8184df181ab83689ca349311ed5993f1201e6c991f89"
+    },
+    "models_strat/symbol_milan.cas": {
+      "bytes": 914,
+      "sha256": "694af69ca5a8fdc93e21d150985dbebcdc5c53488af719dcb10a046ee280d90d"
+    },
+    "models_strat/symbol_timurids.cas": {
+      "bytes": 917,
+      "sha256": "73ddcd8892b53e2efe3f9b55f2c9f116edcf171b1490cc903c30e5a8c94548e0"
+    },
+    "models_strat/symbol_hre.cas": {
+      "bytes": 912,
+      "sha256": "840fa13b1ba40cb4efcd794f8b7fff52ad5154324e3d5191a25b849b21a07a32"
+    },
+    "models_strat/resource_wine.CAS": {
+      "bytes": 59034,
+      "sha256": "0c3944fe53aca17cdba825cacdc345888825563a959112f3643e491adbb699dc"
+    },
+    "models_strat/resource_wild_animals.CAS": {
+      "bytes": 45205,
+      "sha256": "e5fedd6c2a0d1e33f2cbb317034ea9a1d6ef440127c6eeb03704a5bc51ef9939"
+    },
+    "models_strat/symbol_scotland.cas": {
+      "bytes": 917,
+      "sha256": "b61360c27ff9d6fcd3fbe6590da8be16307ca2e6f1eb36eb162f5dc996e4773b"
+    },
+    "models_strat/resource_elephants.CAS": {
+      "bytes": 74675,
+      "sha256": "4d84395b52fc20e1219267648f3563e1e747586e7ce282fd731167818d7eafa5"
+    },
+    "models_strat/symbol_rebels.cas": {
+      "bytes": 915,
+      "sha256": "e6420010c49067e813f4ee3832f2f39c62a94796900187cb0f2162f5ff6d360c"
+    },
+    "models_strat/symbol_france.cas": {
+      "bytes": 915,
+      "sha256": "c4c6999ca47fe36457042c79ed085908a86ddec2838e298ad687375fa4ee7044"
+    },
+    "models_strat/symbol_venice.cas": {
+      "bytes": 915,
+      "sha256": "94241ce30bffe37b3ab4e68ad802d23650a8d5d7a091b264f7fe960b4bdab4d3"
+    },
+    "models_strat/symbol_flanders.cas": {
+      "bytes": 917,
+      "sha256": "ba3684269b1b13efe36273886a6e57d57b57c97cafc79b6c569923ad145ae51f"
+    },
+    "models_strat/symbol_egypt.cas": {
+      "bytes": 914,
+      "sha256": "6b36f79a0dba6fb4af6d740f47fe41c9847ce21042852ec75850a34ffcf73cec"
+    },
+    "models_strat/symbol_turks.cas": {
+      "bytes": 914,
+      "sha256": "3385770774c8f590aca2c9e6f375ff76db9d7ff6779b9671380a8441269a2ea5"
+    },
+    "models_strat/resource_silk.cas": {
+      "bytes": 20199,
+      "sha256": "cf26ee583d61900bf4392d5ab2e20c054590e5e3a47990b199d8a783758f193a"
+    },
+    "models_strat/resource_camels.CAS": {
+      "bytes": 76753,
+      "sha256": "25d7cfa1f7cf033e4db343298a0aaeee05686a1413541ac6e0f6f01267288d80"
+    },
+    "models_strat/resource_purple_dye.cas": {
+      "bytes": 19198,
+      "sha256": "92af0ed9c886e64e1cbd422d53ab22c2196a9cf1c70088523a25c1ecbcb27fed"
+    },
+    "models_strat/resource_iron.cas": {
+      "bytes": 10999,
+      "sha256": "82c23c890797ade2793956bd21065a0524712a8a14baa0c95a6707bd16ea432d"
+    },
+    "models_strat/symbol_aztecs.cas": {
+      "bytes": 915,
+      "sha256": "0842d789e580bb7a6910f248870b684da18ed90955557fb8d054e386b9b59443"
+    },
+    "models_strat/symbol_elo.cas": {
+      "bytes": 912,
+      "sha256": "95818ed769da4328e0b51e3a1e36a57ad439ae4b2333569cea7154f5b5809939"
+    },
+    "models_strat/symbol_ireland.cas": {
+      "bytes": 916,
+      "sha256": "0adc5d6bb733cc5c7674cd05d13add038a4421a1ea152e44c4574bdf79fb484a"
+    },
+    "models_strat/symbol_slave.cas": {
+      "bytes": 914,
+      "sha256": "270db438664cefa574cbb780891c15092ea500e433b705fe5ffbe37a91260ef6"
+    },
+    "models_strat/resource_marble.cas": {
+      "bytes": 18898,
+      "sha256": "7e1b5ea296a14fa6eb8c3ae57491242c1c7b177ba6dda14d10f6c5a5076aad08"
+    },
+    "models_strat/resource_textiles.CAS": {
+      "bytes": 25765,
+      "sha256": "8d4a0c0bd6680c164ad652a122600410c8b11fc62ea4a2bef1237973fad90ed3"
+    },
+    "models_strat/symbol_mongols.cas": {
+      "bytes": 916,
+      "sha256": "e7fe49f714967cb5b052d3f670f405aa6ad80b024ad4f5c9737ce4d178b6fdf7"
+    },
+    "models_strat/resource_lead.cas": {
+      "bytes": 25778,
+      "sha256": "bf701aa5f3681469d4899f06ff540f336fefdd5daf5b45b2284128ff07b50dd5"
+    },
+    "models_strat/symbol_armenia.cas": {
+      "bytes": 916,
+      "sha256": "b9ee0cd1d30d9aff8743adcccf1bcf54740f4fb6282c21186f3b02fd69a84e33"
+    },
+    "models_strat/symbol_sicily.cas": {
+      "bytes": 915,
+      "sha256": "f41053a625c430c8f2645cdfb3976b12c542199f10fbea854c61b48b1f3ddd8d"
+    },
+    "models_strat/resource_glass.CAS": {
+      "bytes": 44164,
+      "sha256": "32192135d98131b48b22f7f2bd798ac68eb2858b227d16168903abac910989f1"
+    },
+    "models_strat/symbol_papal_states.cas": {
+      "bytes": 921,
+      "sha256": "0fcdbb9ad2c96a1c786f0303c492acba6014fc71638be9c10dfa9d63734b2576"
+    },
+    "models_strat/resource_salt.CAS": {
+      "bytes": 8107,
+      "sha256": "b024bb18e71a1ed27007e2bfe14ad1c3107b7ae13b8557b932fb1398740d7d77"
+    },
+    "models_strat/symbol_norway.cas": {
+      "bytes": 915,
+      "sha256": "882f3efc12ced0642eca133c6196679f862b8564e31c10f2dcc6dbae324f0066"
+    },
+    "models_strat/symbol_england.cas": {
+      "bytes": 916,
+      "sha256": "4483465086378a63fcf4f82ba95779909fe0e3bf5a7c0de1beeb0eb423fba4ac"
+    },
+    "text/shared.txt": {
+      "bytes": 31198,
+      "sha256": "eb1f2d66e30cde7233a27d68dd8c68a06d1db357c7febe157de6cfeffe9458c0"
+    },
+    "text/imperial_campaign_regions_and_settlement_names.txt": {
+      "bytes": 164948,
+      "sha256": "4789395e718e9227184b2f91c7048aad5b5c01aaf8929fdda0688bdfe0d22006"
+    },
+    "text/event_strings.txt": {
+      "bytes": 612576,
+      "sha256": "e6844c2cb724b73db47a1af6deffe26cae3fe6331ddbfb72dc33ff01e23be33c"
+    },
+    "text/event_titles.txt": {
+      "bytes": 19606,
+      "sha256": "182e7174234a6b936e7761b9f7bcfd9742a2d279799a057741922a05b67a6f87"
+    },
+    "text/rebel_faction_descr.txt": {
+      "bytes": 2738,
+      "sha256": "2a262c16a60c73e7b171772dc94a5c13b25785a37382aab41cdfe9afbd2219dd"
+    },
+    "text/names.txt": {
+      "bytes": 618554,
+      "sha256": "8448a077609696c80354882476df4665de43098d6fa4fe8d82ecf4c196dbd83d"
+    },
+    "text/convert_all.bat": {
+      "bytes": 28,
+      "sha256": "926dae5e5e5e299096386daf67e4c019b856ecd99b9fe6207d619001d16daab5"
+    },
+    "text/vanillastyle_dlv_campaign_regions_and_settlement_names.txt": {
+      "bytes": 162814,
+      "sha256": "04d67c04112c1b1e7359782f115a5ca95e0e2df58ce5ca677639775aad31e93d"
+    },
+    "text/tooltips.txt": {
+      "bytes": 58590,
+      "sha256": "80c2e2201b221ce4a36a22f5830919daf6a8872ad65d9e258ed622a8ceea75e1"
+    },
+    "text/historical_campaign_regions_and_settlement_names.txt": {
+      "bytes": 162820,
+      "sha256": "c3c8e0de0ac6e9f71171aa7e496c1b26987b0a634065830a67ce84b0e2eeea37"
+    },
+    "text/strings_bin_converter.py": {
+      "bytes": 1819,
+      "sha256": "30a3483bb3d57d0bf999f8c0616d36b4dd51a999f33f5f586e8f2f20fe730ee6"
+    },
+    "text/campaign_descriptions.txt": {
+      "bytes": 198916,
+      "sha256": "00ff104717d1822094a7fe71e5466b804f3056eddd79600f0201ec53f6a05a95"
+    },
+    "text/cursor_action_tooltips.txt": {
+      "bytes": 6328,
+      "sha256": "fd0bd0693709426e7af7172891f2204977e78260ae0439aaae70dd10083030cf"
+    },
+    "text/battle.txt": {
+      "bytes": 33318,
+      "sha256": "7ef928973bb7adbc63592a762fed6f003130d514fee566de352a8788887554f3"
+    },
+    "text/export_descr_buildings.txt": {
+      "bytes": 376557,
+      "sha256": "4371111aba3f461f409cd498864c1b658c9b62c3cedd916fb1fa6fa2f858c937"
+    },
+    "text/building_battle.txt": {
+      "bytes": 14376,
+      "sha256": "d16fb49949e0c516e2cec6d8ebe9f89429f27fcaad4105d0adea7d700c562c8e"
+    },
+    "text/expanded.txt": {
+      "bytes": 209250,
+      "sha256": "0693edbec431be0ca5354f23930f3390364c7de4713fdba0240e9ec7f068246a"
+    },
+    "text/nogarrison_dlv_campaign_regions_and_settlement_names.txt": {
+      "bytes": 162814,
+      "sha256": "04d67c04112c1b1e7359782f115a5ca95e0e2df58ce5ca677639775aad31e93d"
+    },
+    "text/menu_english.txt": {
+      "bytes": 133948,
+      "sha256": "72d97a037dd9055fc87f014eb9679ddd2e55cf0d6fd0734fc53a33d615fa331d"
+    },
+    "text/export_units.txt": {
+      "bytes": 582286,
+      "sha256": "7cc8c53fd707b956c624a4e9868a2240752fef3a8f423b431f8473f4cbb90145"
+    },
+    "text/export_advice.txt": {
+      "bytes": 429862,
+      "sha256": "fdc440f3040d05faedf1701937b37c6fc35663a4b7ed488406b113e3886b8adc"
+    },
+    "text/export_VnVs.txt": {
+      "bytes": 788834,
+      "sha256": "78ad5abdbe8f4bfbdfecda17b1cb9aeaca9c2a09c39f713ddf17a9ab3d112700"
+    },
+    "text/historic_events.txt": {
+      "bytes": 1729542,
+      "sha256": "35636a60fc825ac2794389c0fa90de4919cbbdaed2bc3896769088e8841f9a87"
+    },
+    "text/export_units_german.txt": {
+      "bytes": 455734,
+      "sha256": "fa4d4cf53f596bdcef577975f5ba4767d63cc89966e805c67f444fa665e96d40"
+    },
+    "text/Kopie von historic_events.txt": {
+      "bytes": 1015322,
+      "sha256": "decafd104f914cc4cf6ce651af47ad790d30aca062de34946845329e68d91954"
+    },
+    "text/name_verifier.exe": {
+      "bytes": 34495,
+      "sha256": "7b0cb6c292bfb325b0aa582a5c590e100d77b768aeed57fbf06b1312dfc3efd2"
+    },
+    "text/export_buildings_corrct.txt": {
+      "bytes": 1159694,
+      "sha256": "ef52331db4778a199f99fefa4655a7f24839ad1228496f3f6661bf4761e14e9d"
+    },
+    "text/export_buildings.txt": {
+      "bytes": 1949918,
+      "sha256": "eccbefcf3516ae8edac26745970bd351385744d0c34eb41c27c080926bace22c"
+    },
+    "text/export_ancillaries.txt": {
+      "bytes": 329280,
+      "sha256": "a88ffd2e6c7df9cd90160dd2b2331f6c5c8f9c1a673e232c0871925afbdb508f"
+    },
+    "text/expanded_geo.txt": {
+      "bytes": 175388,
+      "sha256": "3759a01859c722c2be4d090ec725f4ede85aab6652ea909ea427ecaee99fda2c"
+    },
+    "text/strat.txt": {
+      "bytes": 191458,
+      "sha256": "f078370f398688b6245bafb36b8395d949b8f41226eca3a4dc63a3199e55a5ae"
+    },
+    "text/religions.txt": {
+      "bytes": 560,
+      "sha256": "d3d1ff2ca3ebd5f9d2a442a281e8e67e7725acb3f214e91776753fb4741451e7"
+    },
+    "banners/textures/royal_banner_trans.texture": {
+      "bytes": 87584,
+      "sha256": "ae540e96c4ec4b61f24b608e5e881eff3f8ad7e9ddcbf1852104035146accb40"
+    },
+    "banners/textures/royal_banner_hungary.texture": {
+      "bytes": 43880,
+      "sha256": "e128700643d0a34c188e688e2da49464eeba760b2c1b7f14f6e29dd0d66f4316"
+    },
+    "banners/textures/special_unit_hospitaller.texture": {
+      "bytes": 87584,
+      "sha256": "dbb0df6948e8df43c96e7b0b52f5a215b81e312ad5462e0432903c0a23a944d4"
+    },
+    "banners/textures/Faction_banner_kiev.texture": {
+      "bytes": 699264,
+      "sha256": "238cf7c452dd49d68c9fdbd33afa3d74487d39e5e93fa34207f1afebf7a5de2e"
+    },
+    "banners/textures/royal_banner_venice.texture": {
+      "bytes": 43880,
+      "sha256": "9d4d8e7b09e967d6ae10f0e19a7661da3fa12f9962c770445ac9379a9b4666bd"
+    },
+    "banners/textures/Faction_banner_enemy3.texture": {
+      "bytes": 699264,
+      "sha256": "1c3130040017c73a5ee769b9f6771eb8c3765ad68e0b3a4d200f54fe7b5e5b71"
+    },
+    "banners/textures/Faction_banner_denmark.texture": {
+      "bytes": 699264,
+      "sha256": "d48d4bf2e4b16afb93901b33855475fae4538b7d033bba38507ca392ee58da32"
+    },
+    "banners/textures/special_unit_teutonic_trans.texture": {
+      "bytes": 43880,
+      "sha256": "1c86ad841a6ac0d22828fdad1e9bc6405600a15e7e877bc3518347c3cc5350b2"
+    },
+    "banners/textures/royal_banner_aztecs.texture": {
+      "bytes": 87584,
+      "sha256": "abf190eef08167d6bb2ee47e3043708848978f1c723ba4f62d2de74f56985e28"
+    },
+    "banners/textures/Faction_banner_sicily_trans.texture": {
+      "bytes": 699264,
+      "sha256": "89aa7dab3009acd22239d7e07f5a5b0f12778ec5cf7de541ce8ddddaf45a7752"
+    },
+    "banners/textures/Faction_banner_venice_trans.texture": {
+      "bytes": 699264,
+      "sha256": "f7bc0f3dd27b902b7ef80457f11acc5e868059ed037551919498949601ee6938"
+    },
+    "banners/textures/Faction_banner_hungary_trans.texture": {
+      "bytes": 699264,
+      "sha256": "9d4831e152408b5ac909d4bcb97fadc326c6e82446aa661ebccc964fca11e2cc"
+    },
+    "banners/textures/Faction_banner_ally4.texture": {
+      "bytes": 699264,
+      "sha256": "a6da13d2e06426e8e920bdd5247dc722f12fc86a4e7ec68d0b3d24e29a1c8c27"
+    },
+    "banners/textures/Faction_banner_kiev_trans.texture": {
+      "bytes": 699264,
+      "sha256": "c969f51a35e5eb36b8dc4ed09bb294d348cd36b5f7907d05ce400380293aa8f5"
+    },
+    "banners/textures/royal_banner_moors.texture": {
+      "bytes": 43880,
+      "sha256": "041df6d8946ab3474a7dae7dbf0da9c2c8b5a43bd549c00daf8d8be540eba52b"
+    },
+    "banners/textures/royal_banner_portugal.texture": {
+      "bytes": 43880,
+      "sha256": "e1aebe99427c6a470b7ecdb508c3d0e37954efa6e6e22d90a70af2d6c2155628"
+    },
+    "banners/textures/Faction_banner_teutons_trans.texture": {
+      "bytes": 699264,
+      "sha256": "b96b07e31aeebad724bd710123dceb31b042dca6f55eee1c66fb897a41eae68d"
+    },
+    "banners/textures/royal_banner_byzantium.texture": {
+      "bytes": 87584,
+      "sha256": "a629a39473afd7639f02c8329618a74cdabc2cda0fbf18616ed0ab491283d76e"
+    },
+    "banners/textures/royal_banner_france.texture": {
+      "bytes": 43880,
+      "sha256": "add0179cb883d1e0aaac39d98e2dc6e4f8fb3760d44f76f9f870fcf4d02a617d"
+    },
+    "banners/textures/Faction_banner_spain.texture": {
+      "bytes": 699264,
+      "sha256": "2deae6dfb6aac766522881d2325b78f5dca09d73e1ec987aff4b76cc8d6f413e"
+    },
+    "banners/textures/Faction_banner_rebels.texture": {
+      "bytes": 699264,
+      "sha256": "79a230d23c0612c9103fbdeb1c6e61d996d23601606f098ede95dcb8c468d133"
+    },
+    "banners/textures/royal_banner_poland.texture": {
+      "bytes": 43880,
+      "sha256": "f19b0ab8b96910936330733b9df2ce1452faf748ca1c9ca65017afd763e64ad7"
+    },
+    "banners/textures/Faction_banner_denmark_trans.texture": {
+      "bytes": 699264,
+      "sha256": "b38f09862b14e0f1a40f297682b2265e3728dd63c72f4bd1b3caf3646ed66bcc"
+    },
+    "banners/textures/Faction_banner_hedjaz.texture": {
+      "bytes": 699264,
+      "sha256": "d7b5f7053937d1cf682228806f3aa48b50177c22d75460e7353a9cbae15c6fcb"
+    },
+    "banners/textures/Faction_banner_mongols.texture": {
+      "bytes": 699264,
+      "sha256": "1c31eeb2f218a9d05dbd0f660b541f69c6b5f3bac97ba6f7a22f09fc5ba40ae5"
+    },
+    "banners/textures/Faction_banner_mongols_trans.texture": {
+      "bytes": 699264,
+      "sha256": "8c8735e232f5943532c90966c6f02be49715b439e26349d0702ad32a161ac51d"
+    },
+    "banners/textures/holy_banner_jihad_cavalry.texture": {
+      "bytes": 87584,
+      "sha256": "04a552af53bded5337f25c99b7f2e472eacecd74de30f6e13ff4fb6f772e333d"
+    },
+    "banners/textures/Faction_banner_scotland.texture": {
+      "bytes": 699264,
+      "sha256": "1105206fbdd6de77a2e18f6bf3f0c61e53b12f80a9508de6c9f9e729152c6e33"
+    },
+    "banners/textures/royal_banner_turks.texture": {
+      "bytes": 87584,
+      "sha256": "82fd993970c6bc4b6d7165b36c840d6eb98f81264aabf49f667d406533586e83"
+    },
+    "banners/textures/royal_banner_papal_states.texture": {
+      "bytes": 43880,
+      "sha256": "331d4328f22c3d258b963b1809d81319d17b847c2bd9a1ba88b76637b60b9685"
+    },
+    "banners/textures/royal_banner_egypt.texture": {
+      "bytes": 43880,
+      "sha256": "640c6fab6a181b3f0b0b948601bc66beba93f369d5bcebec0ee8e7ce72f19e15"
+    },
+    "banners/textures/royal_banner_elo.texture": {
+      "bytes": 87568,
+      "sha256": "072e62b21352d09b04e5829e79cccf9c0e3d2c5342e26c0b8269bf09a2cd7f93"
+    },
+    "banners/textures/royal_banner_flanders.texture": {
+      "bytes": 87584,
+      "sha256": "404afdd62eabff792950c0bf2d3ec8498a298d31337d212168034894e98d750c"
+    },
+    "banners/textures/Faction_banner_hedjaz_trans.texture": {
+      "bytes": 699264,
+      "sha256": "2b1f21384b4b94a1b718ec3761ecb92e52be16b97ccb4682d17422f61b21dfed"
+    },
+    "banners/textures/royal_banner_russia.texture": {
+      "bytes": 87568,
+      "sha256": "5920ced2aef3d417390ad9109ff098787e01205dd876b616679ee1e8894d80fc"
+    },
+    "banners/textures/Faction_banner_moors.texture": {
+      "bytes": 699264,
+      "sha256": "8d72d91cd3a91f90953f101066ef53e6b401d9e06f6a906285698444ab21840a"
+    },
+    "banners/textures/Faction_banner_ally3.texture": {
+      "bytes": 699264,
+      "sha256": "add2b57c16c0adf8da482a4b44a1c942892b3121f5f3184829443d976f006860"
+    },
+    "banners/textures/Faction_banner_portugal_trans.texture": {
+      "bytes": 699264,
+      "sha256": "86c1239ae395ee650519434fbb2be13439e6afd9b5d8f4e26f06babd0bfcbe58"
+    },
+    "banners/textures/royal_banner_rebels.texture": {
+      "bytes": 43880,
+      "sha256": "0eeed3366821dac68ec6b21ab7a461bf3454abec45326dde0f5169da3725f9b7"
+    },
+    "banners/textures/Faction_banner_poland.texture": {
+      "bytes": 699264,
+      "sha256": "bef49468c16864ec5dafcbfa7bfb76da1d2764e3c6c8af5be4835fd6d23008c0"
+    },
+    "banners/textures/royal_banner_kiev.texture": {
+      "bytes": 87568,
+      "sha256": "24f61ba7857fba1f54c9f3f40510d3e209124d214b38fd54331f4582e16666f8"
+    },
+    "banners/textures/Faction_banner_byzantium.texture": {
+      "bytes": 699264,
+      "sha256": "aeac9cf6fcaba10551ad29a2c0c8ca1ecd1207d8766633579d3f3063902c013e"
+    },
+    "banners/textures/holy_banner_crusade_cavalry_trans.texture": {
+      "bytes": 43880,
+      "sha256": "ea8303156fcb7201f7062843803309e00f8a04230546fe00c0245c422289df36"
+    },
+    "banners/textures/Faction_banner_elo.texture": {
+      "bytes": 699216,
+      "sha256": "519cd3fe5c5a747f09e0a006a4be6cfffed0ec4aa313089fc3a7db5cde94618d"
+    },
+    "banners/textures/royal_banner_milan.texture": {
+      "bytes": 43880,
+      "sha256": "0449220b7516ad84f684b07e841dd65760cef5e928378dcee525e98bc3732b8e"
+    },
+    "banners/textures/Faction_banner_ally5.texture": {
+      "bytes": 699264,
+      "sha256": "48b5a3a17252c8c857f0b4bda681aae701228a84538a6c017af0913f13796757"
+    },
+    "banners/textures/Faction_banner_georgia.texture": {
+      "bytes": 699264,
+      "sha256": "983b1571cc8f5ba643bb81d523d5913fdd2d23a24eb3f6ee2b48e23ec5632c60"
+    },
+    "banners/textures/Faction_banner_venice.texture": {
+      "bytes": 2796416,
+      "sha256": "3089693f25a387849f24bbe81e4edae7ca1b0866d6cd6cafce3bf4a36a5e9e21"
+    },
+    "banners/textures/Faction_banner_russia_trans.texture": {
+      "bytes": 699216,
+      "sha256": "3f0b3165e6899605efbcdd32c743feea429d0ca40aa9b069598c8b6b17c6e2e9"
+    },
+    "banners/textures/special_unit_teutonic.texture": {
+      "bytes": 87584,
+      "sha256": "b9920fb53da71106377acdd960c7380bff700110bd7aaef195357bd00b731c8a"
+    },
+    "banners/textures/special_unit_santiago_trans.texture": {
+      "bytes": 43880,
+      "sha256": "882112943d91a603d4265bdc56cfdf3931be42dc254a0ac31c328d8e8a9a5716"
+    },
+    "banners/textures/royal_banner_denmark.texture": {
+      "bytes": 87584,
+      "sha256": "32295e00fce87279a3d862c8ff351bd3d7dbb7028b5c1f7c8c87df4a6ca2cdb6"
+    },
+    "banners/textures/royal_banner_sicily.texture": {
+      "bytes": 43880,
+      "sha256": "9e9391c519adc1fe753024604b23dc18fa0db75bee0e5f98c68d3fec19aae472"
+    },
+    "banners/textures/Faction_banner_scotland_trans.texture": {
+      "bytes": 699264,
+      "sha256": "dae18040ba9e3709b3765abc97b96bc43d258e98e00c51826f3837d043b957bb"
+    },
+    "banners/textures/Faction_banner_france.texture": {
+      "bytes": 699264,
+      "sha256": "745d5aa0fe6bd0889d36214a0f5d9f7e7dc5eab77c195868d1ba2dbf603e77e5"
+    },
+    "banners/textures/Faction_banner_sicily.texture": {
+      "bytes": 699264,
+      "sha256": "d0d6b53fb4daa283dddd8496cc4be123230889db42b7795ca27367fefd2f0dad"
+    },
+    "banners/textures/Faction_banner_papal_states.texture": {
+      "bytes": 699264,
+      "sha256": "37c446f4729575abd4e78eef588018980491dc2fd37d466f92ab4fc86477f30e"
+    },
+    "banners/textures/Faction_banner_enemy1.texture": {
+      "bytes": 699264,
+      "sha256": "edd9f46252d1387b8b065ef4fa12b813a07a00918ca121838faa75e690726865"
+    },
+    "banners/textures/Faction_banner_lit.texture": {
+      "bytes": 699264,
+      "sha256": "67efaeab36840f2c53f8c846c199a96aad63a7235d2da67eca3081c6abb95425"
+    },
+    "banners/textures/Faction_banner_ally2.texture": {
+      "bytes": 699264,
+      "sha256": "dc1e491d627a1952d10ad6011f057655fe4342d426cfad8c06684f565ad526be"
+    },
+    "banners/textures/Faction_banner_milan_trans.texture": {
+      "bytes": 699264,
+      "sha256": "cc63e04c901340bfaf0beef2dd7288237a1931aa8af175d0411077e662f951e7"
+    },
+    "banners/textures/special_unit_hospitaller_trans.texture": {
+      "bytes": 43880,
+      "sha256": "3953e46f27314265f721cff62e651ea026264d266cfccbe1ac2af21286033da6"
+    },
+    "banners/textures/Faction_banner_enemy0.texture": {
+      "bytes": 699264,
+      "sha256": "535be83d4606618abeb3588db0c18ce5e1a8de9fac76836068fcf55ea96c567a"
+    },
+    "banners/textures/royal_banner_teutons.texture": {
+      "bytes": 87584,
+      "sha256": "f9488d92cb52d656061514840bd2cc5c8c4c53061f2803d17a6cffa51d7bfc8a"
+    },
+    "banners/textures/Faction_banner_armenia_trans.texture": {
+      "bytes": 699264,
+      "sha256": "c1637be8dffce4841b22cc658045087dfd4ac54fc0f9c58e475ccb01d8e3203e"
+    },
+    "banners/textures/Faction_banner_egypt_trans.texture": {
+      "bytes": 699264,
+      "sha256": "d308be381705d1977054d15faf2b1b226ea6df86410e9ccf785b1a39110f6322"
+    },
+    "banners/textures/holy_banner_crusade_cavalry.texture": {
+      "bytes": 87584,
+      "sha256": "fe14e012e1f0f4f9f563ff0622bb0e1bdd175a66e589535d05c89e73611d6745"
+    },
+    "banners/textures/Faction_banner_england_trans.texture": {
+      "bytes": 699264,
+      "sha256": "9f33c691ed006011ee82a40aaa007bc6c921b90a369a957edffb6fe28ae1ca4a"
+    },
+    "banners/textures/royal_banner_georgia.texture": {
+      "bytes": 87584,
+      "sha256": "ab7d24762a6c6b08a3d6963b7bf26fe5633bda70c00b377b83b9594dd6b463ed"
+    },
+    "banners/textures/Faction_banner_armenia.texture": {
+      "bytes": 699264,
+      "sha256": "3cc5d9129d8af23738f4863fe22333cf4c8bf63c743a25821090370a03aad74f"
+    },
+    "banners/textures/Faction_banner_elo_trans.texture": {
+      "bytes": 699216,
+      "sha256": "df1ab865c36e79248dafdb7374385a6b6f6350313470f926268d0dda6c4a9abe"
+    },
+    "banners/textures/Faction_banner_ireland.texture": {
+      "bytes": 699264,
+      "sha256": "e8fdcc046be9eb1f32c5bee3238bf1bf5ba4b9551edc247df7787a6213a14dce"
+    },
+    "banners/textures/Faction_banner_enemy4.texture": {
+      "bytes": 699264,
+      "sha256": "3ea45e326038a2dfc2d588d3ffad8874eb1a2fe75896e1f299c952ae22e3b4c8"
+    },
+    "banners/textures/Faction_banner_egypt.texture": {
+      "bytes": 699264,
+      "sha256": "1bec0f1a58e06e0a90004c04a4d8edd8062f9b5e99a7515cd5830ec490afc86d"
+    },
+    "banners/textures/Faction_banner_russia.texture": {
+      "bytes": 699216,
+      "sha256": "4e04ff5522bebbcc906a9732d456868c005d24662fbe1b5366f39013e96b0bfd"
+    },
+    "banners/textures/Faction_banner_papal_states_trans.texture": {
+      "bytes": 699264,
+      "sha256": "24d88b4b867109309bc7a3f29964c0aa811a2d2421390884a3b2af6bdd70e416"
+    },
+    "banners/textures/Faction_banner_enemy5.texture": {
+      "bytes": 699264,
+      "sha256": "f0f6286b4a2140a700db44b18ec4254e1bd6df3c68d12c3849b6f7b58c5122c6"
+    },
+    "banners/textures/Faction_banner_hungary.texture": {
+      "bytes": 699264,
+      "sha256": "03b3068d10e33a579b26278d84d945d0056e0f445e7f0d939b516aabc3eaab7c"
+    },
+    "banners/textures/royal_banner_scotland.texture": {
+      "bytes": 87584,
+      "sha256": "c87b09732fa96038a2b62d4aa93460f275ec4508a7cf791f7a3e401e81a3325e"
+    },
+    "banners/textures/Faction_banner_norway_trans.texture": {
+      "bytes": 699264,
+      "sha256": "5146ee0a2a4148033783de746e802aee8d722eba7b609e389c7bfb42fc3607a6"
+    },
+    "banners/textures/Faction_banner_ally0.texture": {
+      "bytes": 699264,
+      "sha256": "57e9b82cb00bd021af404fe954c13a1155a06339681d193336ea2763d53a1c3d"
+    },
+    "banners/textures/Faction_banner_aztecs_trans.texture": {
+      "bytes": 699264,
+      "sha256": "d0b6ea3976008f00e7c8261e82f646eb0a05faedb3edfa495ca231c1606d5551"
+    },
+    "banners/textures/special_unit_santiago.texture": {
+      "bytes": 87584,
+      "sha256": "30728c5f32940817ec0fcaa1160051c0d02407a93ea0606623da3bec4c8e5cee"
+    },
+    "banners/textures/holy_banner_jihad_cavalry_trans.texture": {
+      "bytes": 43880,
+      "sha256": "692402cbbb2c758338ac2b1c10ec6d1df82e301ddf8e82a228a88017c183a0f8"
+    },
+    "banners/textures/Faction_banner_flanders_trans.texture": {
+      "bytes": 699264,
+      "sha256": "93a07b9a96f26f24078d85f07ac708e9dff4b43625ffcc5ba5ae7f45f14fa42e"
+    },
+    "banners/textures/special_unit_templars.texture": {
+      "bytes": 87584,
+      "sha256": "b5c7ef9e8c4bc6130f34d1b4d7e6a66341573f8732a54fabae337e2487307d77"
+    },
+    "banners/textures/Faction_banner_portugal.texture": {
+      "bytes": 699264,
+      "sha256": "8c61c2e029b27880079ae2058c0f9de8dfaa283971952e558a8f2146cdbb3c87"
+    },
+    "banners/textures/special_unit_templars_trans.texture": {
+      "bytes": 43880,
+      "sha256": "5f35b477d13b03b425eab5f6ff0534c3b74423b89c02d6dc409008becef84e83"
+    },
+    "banners/textures/Faction_banner_milan.texture": {
+      "bytes": 699264,
+      "sha256": "cf56ad725eee9bd3f226c80407fa976f8efa9c64ba01cdd36a6cd88174d3cb72"
+    },
+    "banners/textures/Faction_banner_hre.texture": {
+      "bytes": 699264,
+      "sha256": "7aa77650e54872c4e091bd4b3d901acc3a8b4ce7289eebb3cd46dabeea3f5cc6"
+    },
+    "banners/textures/Faction_banner_ireland_trans.texture": {
+      "bytes": 699264,
+      "sha256": "f81962c554ff150ed68996a6f313bd0d95c961b93fbfabf60aa39ba87cc66d14"
+    },
+    "banners/textures/Faction_banner_spain_trans.texture": {
+      "bytes": 699264,
+      "sha256": "c2fa8cab6cc106c214342310ad8ff302f912b681a7acebf198e8e3cda312224f"
+    },
+    "banners/textures/Faction_banner_byzantium_trans.texture": {
+      "bytes": 699264,
+      "sha256": "86ebf69bebc70ca95f428d6f557ea655de50e56feded64eaefa08a5bc2651a9c"
+    },
+    "banners/textures/holy_banner_crusade_trans.texture": {
+      "bytes": 43880,
+      "sha256": "728ba27ba13cc976fa2f9be765109c2b738432a8db2202efeabfc1b89b2470de"
+    },
+    "banners/textures/holy_banner_crusade.texture": {
+      "bytes": 87584,
+      "sha256": "2c4c3c2f3a45e0f492fd0ea9f3a8f190d0c9800caa322133aaa2545ada1a445d"
+    },
+    "banners/textures/royal_banner_spain.texture": {
+      "bytes": 43880,
+      "sha256": "9230cc5f15e0adeaab9b078977d5a22fecd748774871eae20d06c72d024ad616"
+    },
+    "banners/textures/Faction_banner_enemy6.texture": {
+      "bytes": 699264,
+      "sha256": "fd11a4be3de8b34e9fabe0015346512320e4a09ee86cdc307f532b527862ebf4"
+    },
+    "banners/textures/Faction_banner_rebels_trans.texture": {
+      "bytes": 699264,
+      "sha256": "8163764bf3a514336af8ddab696c4a1ee8b6e19ff0e1b108af6308583d7e4913"
+    },
+    "banners/textures/Faction_banner_turks.texture": {
+      "bytes": 699264,
+      "sha256": "670c9afaa44508af23024844e8dcc2ecefcf8be73ad5210c62e8c786a945b228"
+    },
+    "banners/textures/royal_banner_lit.texture": {
+      "bytes": 87584,
+      "sha256": "cf71338f5cd216bfc06db92d2d52bfd511581653dcf7c12a944af8e9f4871063"
+    },
+    "banners/textures/Faction_banner_turks_trans.texture": {
+      "bytes": 699264,
+      "sha256": "418eca6a4c724399cd989ea5b3f1052932d9e974fb0c55de86ca62ab80b4da55"
+    },
+    "banners/textures/holy_banner_jihad.texture": {
+      "bytes": 87584,
+      "sha256": "a1791aaa9c2a0ae27f1373f0a98a833508a72a8101cc5efe3e5716ec046e3505"
+    },
+    "banners/textures/Faction_banner_norway.texture": {
+      "bytes": 699264,
+      "sha256": "04627cfed07d8d345762def13b3a4d356fcc27c5d96b0a19721391be443cd883"
+    },
+    "banners/textures/royal_banner_norway.texture": {
+      "bytes": 43880,
+      "sha256": "4b43b3bf0dec73d41e0fe7966747676863d360160e628c1ef358d99416121fc5"
+    },
+    "banners/textures/holy_banner_jihad_trans.texture": {
+      "bytes": 43880,
+      "sha256": "e7f7ac1913f8792a54f670ad36c0e2b4006e30bf8a123582522fc59867c736d9"
+    },
+    "banners/textures/Faction_banner_lit_trans.texture": {
+      "bytes": 699264,
+      "sha256": "ba01a712c0697c94fba1372474bda06df210ffcdb433de495921a529beb068da"
+    },
+    "banners/textures/Faction_banner_aztecs.texture": {
+      "bytes": 699264,
+      "sha256": "55184c8f69a2af7619e3e42d0f9927f2bfa394f0b587bdc2c5e464d1991a4607"
+    },
+    "banners/textures/Faction_banner_moors_trans.texture": {
+      "bytes": 699264,
+      "sha256": "373db874d4f0165cf7145d290336f6f87257eaff994d7f6c7d0bfd31b6a7c545"
+    },
+    "banners/textures/dragon_standard.texture": {
+      "bytes": 87584,
+      "sha256": "8ac2cfb14fe4df97caf50f80b7d596f0aa16b14b0cfa0aeb9cc7b9e08be53342"
+    },
+    "banners/textures/dragon_standard_trans.texture": {
+      "bytes": 43880,
+      "sha256": "01e99ab8a3d6dc3bdb8e8a902e1a22b3002a22a0318eaf0148b0837f589f62c0"
+    },
+    "banners/textures/Faction_banner_hre_trans.texture": {
+      "bytes": 699264,
+      "sha256": "4040307c9277b271efaf63904b4f6d8fae84b3501f3b2cd5c71bcc2bbab6335e"
+    },
+    "banners/textures/Faction_banner_flanders.texture": {
+      "bytes": 699264,
+      "sha256": "6d29a819d25190217c166353961e13efaed3917fca8ab9ab8b291cb77c980f8b"
+    },
+    "banners/textures/Faction_banner_france_trans.texture": {
+      "bytes": 699264,
+      "sha256": "2855c0a8d545ed673d461edf79770f2b1d5f1aed7c3eb0ec4299738acaa043e3"
+    },
+    "banners/textures/royal_banner_mongols.texture": {
+      "bytes": 43880,
+      "sha256": "98e266fc63c45e38aee3898955176deb750088d9568fb5a30722e5f1d77d1289"
+    },
+    "banners/textures/Faction_banner_england.texture": {
+      "bytes": 699264,
+      "sha256": "985d59066ce5d81e0c6c16be1473baa3142129a0f30a26a5cbe7667e5196a0ac"
+    },
+    "banners/textures/Faction_banner_poland_trans.texture": {
+      "bytes": 699264,
+      "sha256": "4b2651ac80aadf50b40c403d3c7d7fd737f67432af6af875d7c88f5f8b107b8c"
+    },
+    "banners/textures/royal_banner_hre.texture": {
+      "bytes": 43880,
+      "sha256": "9501eb04f8de6c6229c1765d61ccb3913edcc91121e66eb71c2f08d5b47ffb2f"
+    },
+    "banners/textures/royal_banner_england.texture": {
+      "bytes": 335536,
+      "sha256": "079eabc5cf6a3724c87e810ad161b1e9b6bb75244fbb45db3dbdc124d8598ab6"
+    },
+    "banners/textures/Faction_banner_enemy2.texture": {
+      "bytes": 699264,
+      "sha256": "a8a777cacf601afa03b1d99d32dcf9ffa4b3d4c8198667e0b052cf9c26ffe3cb"
+    },
+    "banners/textures/Faction_banner_teutons.texture": {
+      "bytes": 699264,
+      "sha256": "8fac6e6e4e7e8fcf17343df61909a644918c10b1afc8db732e69fd4c0c49b370"
+    },
+    "banners/textures/Faction_banner_georgia_trans.texture": {
+      "bytes": 699264,
+      "sha256": "92af75c308705aca4ff95b7974c2e5372a9a9d33d09761babcfecbe066b356a2"
+    },
+    "banners/textures/Faction_banner_ally1.texture": {
+      "bytes": 699264,
+      "sha256": "2820df127530315de19cedc891a29e1bcab2822ba0e8ecec49d970cc932b7cc3"
+    },
+    "models_strat/textures/#banner_symbol_mongols.tga": {
+      "bytes": 51502,
+      "sha256": "f591e08d1e0db6182df86bbe4de3551140e423ba13b8009ba2632f3f4312131f"
+    },
+    "models_strat/textures/#banner_symbol_egypt.tga": {
+      "bytes": 52949,
+      "sha256": "b72425494a7f92fa543031aedfe6aebb490fa28cf3e6bcbb6b9d0b829a8494d0"
+    },
+    "models_strat/textures/#banner_symbol_venice.tga": {
+      "bytes": 52417,
+      "sha256": "7af655f13fe5dda001c9dfadf46aac27b433bc5087852358a547e2109bfee193"
+    },
+    "models_strat/textures/#banner_symbol_slave.tga": {
+      "bytes": 53087,
+      "sha256": "8d8599073d587a5c29791d4d7390776b4e2b75d9a873823dc20a254337fb435e"
+    },
+    "models_strat/textures/resource_timber.tga.dds": {
+      "bytes": 43920,
+      "sha256": "5d459e8cc3b8103912080d0aeed8f4e7f23f7601cdb82ce00cfeff86ff6ad153"
+    },
+    "models_strat/textures/resource_textiles.tga.dds": {
+      "bytes": 22000,
+      "sha256": "799e2b9dea4c19ddf4994fc21e1b117720b9ef8ea40d40c35906c453fe6c0600"
+    },
+    "models_strat/textures/#banner_symbol_rebels.tga": {
+      "bytes": 53087,
+      "sha256": "8d8599073d587a5c29791d4d7390776b4e2b75d9a873823dc20a254337fb435e"
+    },
+    "models_strat/textures/#banner_symbol_byzantium.tga": {
+      "bytes": 52820,
+      "sha256": "cc3b122894baa6cfcfda652a1c184260306c354c9047cfd2cc8da42eca6a1736"
+    },
+    "models_strat/textures/#banner_symbol_portugal.tga": {
+      "bytes": 52897,
+      "sha256": "8facad2aa97be6ce801af3277ddac6c757344c6da7d568b061c866dbc27e2366"
+    },
+    "models_strat/textures/southern_european_village.tga": {
+      "bytes": 20597,
+      "sha256": "0ce8b6dc185e0268624e3ffc14cb1a9444cdee6a0d5d8634a7bb2e30394a4d3b"
+    },
+    "models_strat/textures/resource_hides.tga.dds": {
+      "bytes": 43856,
+      "sha256": "f25b6a6960d1ac920483f850cda215585e7f1fd658236c00a12cd8118d880ffe"
+    },
+    "models_strat/textures/#banner_symbol_timurids.tga": {
+      "bytes": 53071,
+      "sha256": "16eb7ffc67efe11019f9655de1c58cc6ad0ed1d2794b5c24a20cd5054b560085"
+    },
+    "models_strat/textures/spy_lit.tga.dds": {
+      "bytes": 87520,
+      "sha256": "aedd4924df8a4e9ab469a958ffd87d5eb5d095fd6f24f7789a3ace2c67c9dc10"
+    },
+    "models_strat/textures/resource_slaves.tga.dds": {
+      "bytes": 22000,
+      "sha256": "c196fada306f613cbe44aab1e8c414d3f819329b6575ad61c314c200afe6a2d9"
+    },
+    "models_strat/textures/#banner_symbol_teutons.tga": {
+      "bytes": 52095,
+      "sha256": "3bd3190822cc0c786cd11f8ede066e7e228a77bfe84c46819eeae76ec94393de"
+    },
+    "models_strat/textures/#banner_symbol_poland.tga": {
+      "bytes": 53136,
+      "sha256": "f8edf112201fec9a53e30531b226e5f9fadb82c1b52deb36a093efa7ef827ebc"
+    },
+    "models_strat/textures/resource_mine.tga.dds": {
+      "bytes": 87536,
+      "sha256": "44065d25b666bc81bd96ae27663cf5a204ee14acf88a319a2f543f6eb7118e33"
+    },
+    "models_strat/textures/#banner_symbol_spain.tga": {
+      "bytes": 53170,
+      "sha256": "ce00124e412c1189fef3d92d80f5ca6c96bdd60eecd8bd3f058e7e9b33a7c399"
+    },
+    "models_strat/textures/resource_wild_animals.tga.dds": {
+      "bytes": 22000,
+      "sha256": "ae1e988d0c6b66490455dad78fe77aef6920cf2334c4ad2a40b88cce4ee32a5c"
+    },
+    "models_strat/textures/resource_elephants.tga.dds": {
+      "bytes": 87536,
+      "sha256": "8d822e1c1856f341b06ff7afe57dbfa8d048963d3fe0e7d30cf77e1b77cc5dc4"
+    },
+    "models_strat/textures/#banner_symbol_turks.tga": {
+      "bytes": 52370,
+      "sha256": "57a7beda882d3fa7c09337086881aead4010fb79ef96646218c4482a49ac2a87"
+    },
+    "models_strat/textures/guide_aztecs.tga": {
+      "bytes": 910867,
+      "sha256": "50e32a2ba93ea6ad19de499dd87396a910c6436aa9bbe2893105eb837bf7ae09"
+    },
+    "models_strat/textures/meso_spy_aztecs.tga": {
+      "bytes": 897217,
+      "sha256": "142038df87f4c4b60c5cbbb2edbddf558d65446077883daaa6e3525831d165ab"
+    },
+    "models_strat/textures/#banner_symbol_papal_states.tga": {
+      "bytes": 52764,
+      "sha256": "3bfc2158aa381aef365f67279fb1e041d2806721e0e5f4a332452fe20c069b8d"
+    },
+    "models_strat/textures/resource_glass.tga.dds": {
+      "bytes": 22000,
+      "sha256": "1f0da8bc9c6fb2e749c185a0cb29acdfd81fb0ab7be019056af15bca58649195"
+    },
+    "models_strat/textures/#banner_symbol_sicily.tga": {
+      "bytes": 51053,
+      "sha256": "5d9e46914f8fa20f9d89e11cc0e900c9c0d77038c5f1cc905e224d40fda473cf"
+    },
+    "models_strat/textures/#banner_symbol_russia.tga": {
+      "bytes": 51648,
+      "sha256": "a16298e4d2a185bbd3efddd40dfeb3d4d36ac8d726711b0cd9d78d129549588f"
+    },
+    "models_strat/textures/#banner_symbol_hedjaz.tga": {
+      "bytes": 51890,
+      "sha256": "08b0fd5de71bc4a42e44ace621ad1e06a67229a87e6a8f5ba3e6bccdf46342f3"
+    },
+    "models_strat/textures/russia_general_georgia.tga": {
+      "bytes": 1048620,
+      "sha256": "858baf1c4703bc072038d625abdea0f192a44b38deb3e6f3cb64016bee2b04ec"
+    },
+    "models_strat/textures/resource_wine.tga.dds": {
+      "bytes": 22000,
+      "sha256": "4a404e2a9e0c31886aaa916ec6d9895cdef5aa312e44838d6055e0e642d345c7"
+    },
+    "models_strat/textures/#banner_symbol_aztecs.tga": {
+      "bytes": 53308,
+      "sha256": "1b02b2e9b10568bc8766351536eecc75736889e5f63c6e6ccded40fd57f3b5d1"
+    },
+    "models_strat/textures/resource_camels.tga.dds": {
+      "bytes": 87536,
+      "sha256": "3b77692da689d14ba25bfc0e524713dd6f455a2aa6cffd35e795b73498ed2472"
+    },
+    "models_strat/textures/#banner_symbol_denmark.tga": {
+      "bytes": 53326,
+      "sha256": "0c0393cdcf6b262faf3a6cb28410cbdcbe7de35a3f02d56ff012e8887696fdec"
+    },
+    "models_strat/textures/resource_purple_dye.tga.dds": {
+      "bytes": 43856,
+      "sha256": "d9d4d03f74fda8892f45208b34b352631f763aa11b4c07c57a4a943b5bff38ab"
+    },
+    "models_strat/textures/#banner_symbol_hungary.tga": {
+      "bytes": 52552,
+      "sha256": "dadbdd33d7cea65ac6e745edf04e70026157f9bc7db4e1c1519ea1a71b123afa"
+    },
+    "models_strat/textures/#banner_symbol_milan.tga": {
+      "bytes": 53207,
+      "sha256": "55d40de4f90f2aa7601401cc7ff019d1501038153dbdd5f1b01cd9be4dd6a9fb"
+    },
+    "models_strat/textures/resource_pottery.TGA.dds": {
+      "bytes": 43920,
+      "sha256": "39f4c5b2117cace47c56eed6a9b2de4730ed1dec65ca1c8e61f6cd58faf95c6b"
+    },
+    "models_strat/textures/#banner_symbol_kiev.tga": {
+      "bytes": 53306,
+      "sha256": "a1d3d738506871d87c9f61645b1d0e97cc163f11b05a9c88cc65e6f52795bea3"
+    },
+    "models_strat/textures/resource_tin.tga.dds": {
+      "bytes": 87536,
+      "sha256": "a00c4046a4e476d2c75b3efecc652e09f4204995ca417015b338aa79f3652480"
+    },
+    "models_strat/textures/resource_silk.tga.dds": {
+      "bytes": 22000,
+      "sha256": "8ed6fad9911b8dd2e2528e52bf88365cea25978355a38fd1481b6251998b2f8d"
+    },
+    "models_strat/textures/resource_incense.tga.dds": {
+      "bytes": 22000,
+      "sha256": "63f4d36ffbddebf819c675b19e26c35975e6cf60daeabdec7e48a839d1e33b74"
+    },
+    "models_strat/textures/#banner_symbol_ireland.tga": {
+      "bytes": 52709,
+      "sha256": "92ce95f0188cd3704646d231f64555b427640265ef5272175adba928b1535940"
+    },
+    "models_strat/textures/#banner_symbol_england.tga": {
+      "bytes": 53045,
+      "sha256": "6fc25571da09aac1ba1eb19f1ad22631d5832005c1d7605aed525668218062ba"
+    },
+    "models_strat/textures/meso_assassin_aztecs.tga": {
+      "bytes": 895906,
+      "sha256": "a5d3d127fc8e81e6f691b841cfc4c07ab3e76499300a018080528a273773a352"
+    },
+    "models_strat/textures/#banner_symbol_norway.tga": {
+      "bytes": 53216,
+      "sha256": "ea0501d7fff2ec577ec8b79d860163f50a822abebe63e7064530945a091cf1fd"
+    },
+    "models_strat/textures/resource_olive_oil.tga.dds": {
+      "bytes": 22000,
+      "sha256": "ef9565c3d3798b467d935ccab4ff964b700e56fe5f3bdd62b1f1f9b00c7fd4c4"
+    },
+    "models_strat/textures/meso_diplomat_aztecs.tga": {
+      "bytes": 923977,
+      "sha256": "aafc12f153804ee6b0c09a93d443c1bb360641a8a8e1c4a8ddad723c2eaae554"
+    },
+    "models_strat/textures/resource_copper.tga.dds": {
+      "bytes": 87536,
+      "sha256": "616ea310dad659a31e6c688ffdfe2deffce02f486faa95144c66f4f559a993db"
+    },
+    "models_strat/textures/resource_silver.tga.dds": {
+      "bytes": 22000,
+      "sha256": "da6a18c582efaf63e240861b277c337b7a1c1ea3bb3785a1ea787f563c59c4e1"
+    },
+    "models_strat/textures/#banner_symbol_hre.tga": {
+      "bytes": 53003,
+      "sha256": "150efb4961d4da907e4cac523ab59d95fb8e8a5570acccd453830dc4161d9e39"
+    },
+    "models_strat/textures/#banner_symbol_lit.tga": {
+      "bytes": 53280,
+      "sha256": "f10369bd79e820e71d0df0f369a3ea6a17b6142d6aedecce4883f9cf040b4d89"
+    },
+    "models_strat/textures/mtw2_az_body_suit_cayote.tga": {
+      "bytes": 907888,
+      "sha256": "2a0fdc5d5d42e8b575eb16cc2471264b80ca63e2d2b18ae06dff19f40c21866c"
+    },
+    "models_strat/textures/#banner_symbol_armenia.tga": {
+      "bytes": 52547,
+      "sha256": "10f6c01d9af80e8bf301e1e9b94735f88b5ea04a36966a980ad0926a45c6886e"
+    },
+    "models_strat/textures/resource_lead.tga.dds": {
+      "bytes": 87536,
+      "sha256": "e30c5e4d19d8b829e41a40ed87b48a401159663dc9153afaffd120da59157a8d"
+    },
+    "models_strat/textures/russia_general_armenia.tga": {
+      "bytes": 1048620,
+      "sha256": "dd87baaddef3b0a809628feda17a3cd01be3fd5707a496beac7d8099ed9cd8f8"
+    },
+    "models_strat/textures/resource_marble.tga.dds": {
+      "bytes": 87536,
+      "sha256": "803337d7214003d556e75945ff109515d41f81f35fa358a84b2fd43527d96705"
+    },
+    "models_strat/textures/resource_amber.tga.dds": {
+      "bytes": 87536,
+      "sha256": "41fcd7bad3ab23a0ce916f73e804f0c5fbb076c8fbad4de9d7167d6df787724a"
+    },
+    "models_strat/textures/#banner_symbol_france.tga": {
+      "bytes": 52999,
+      "sha256": "d59736172ce0fd22c1aa99a1edfb0a8161c72fbba6391e0179a9f814f4803c0d"
+    },
+    "models_strat/textures/resource_gold.tga.dds": {
+      "bytes": 87536,
+      "sha256": "9e9fd1f95b5532e14cba3071596bd6a23cca013829b657c75bd743e9ce328428"
+    },
+    "models_strat/textures/#banner_symbol_elo.tga": {
+      "bytes": 53169,
+      "sha256": "1be85f9da73237fbbb370623dfb29135d1b6a72c785d0c649e87f9be172a7ef1"
+    },
+    "models_strat/textures/#banner_symbol_flanders.tga": {
+      "bytes": 49277,
+      "sha256": "549fa5e57246c4d6f475e42491db94c79a56b904da316cf77b52299731eda235"
+    },
+    "models_strat/textures/resource_salt.tga.dds": {
+      "bytes": 22000,
+      "sha256": "682573897141d276b297b3b583706ea2ce58c31617a7f54eebc5ad71e6c4f67f"
+    },
+    "models_strat/textures/#banner_symbol_scotland.tga": {
+      "bytes": 53245,
+      "sha256": "4531d7dbb09a80a0207af0af541bf6b4c08a64f9837fe063f6458b5c6dc99693"
+    },
+    "models_strat/textures/resource_iron.tga.dds": {
+      "bytes": 87536,
+      "sha256": "ad1b372093eae423fc13ec30619cfc545205eeaaabf8158aaf9c10f336efdf40"
+    },
+    "models_strat/textures/#banner_symbol_moors.tga": {
+      "bytes": 46246,
+      "sha256": "b68ca903f6aeef288a033714cf291d9f4d9d5ee5caaa6c8de8420e5de5e01211"
+    },
+    "world/maps/base/map_ground_types.tga": {
+      "bytes": 99915167,
+      "sha256": "db758c9fd23ce0bcb3920b7dbe3cd13bf9d219f70c89db9574d271d2631a7433"
+    },
+    "world/maps/base/descr_regions.txt": {
+      "bytes": 490636,
+      "sha256": "60351a8a3ff33fde3832f008bbc6a8e53f57b6afea92f3af9dd19138ad7de0e4"
+    },
+    "world/maps/base/map_climates.tga": {
+      "bytes": 99915167,
+      "sha256": "e32c24522f74affed57ae34b227de9b9bf806cd8592e2553da12c9efb2e96a2a"
+    },
+    "world/maps/base/descr_terrain.txt": {
+      "bytes": 245,
+      "sha256": "7c22c383b64af933a306d6a50d262fbdc4686e0b3bdfea774e0a08b5977df65e"
+    },
+    "world/maps/base/map_features.tga": {
+      "bytes": 24969644,
+      "sha256": "03e93298ab00d7f7322f4e25c21a209c88ad765d1cc5cbc68667964a0bcf3005"
+    },
+    "world/maps/base/map_heights.tga": {
+      "bytes": 99915167,
+      "sha256": "9486277b38fcbd6165354ff7cc798658c4deea0d6c331c26d9948516dbac4c52"
+    },
+    "world/maps/base/height-pair-report.json": {
+      "bytes": 1170,
+      "sha256": "27b7fbab07219c3ac924e75238870a4cb100461cad14480756f6a9c5502a339f"
+    },
+    "world/maps/base/water_surface.tga": {
+      "bytes": 196652,
+      "sha256": "80859372ca34176683f125366e96427b22221089edd122ec1c424ebe77e49888"
+    },
+    "world/maps/base/map_trade_routes.tga": {
+      "bytes": 24969644,
+      "sha256": "7a4073494c4ac4250c3a5440b0df1236e8c40b0f6fc8bbffea5ad1f158affa59"
+    },
+    "world/maps/base/map_heights.hgt": {
+      "bytes": 133220172,
+      "sha256": "b2db66a8062c38bfe1c5b47fac7d8c20b1b6ca5e41e243d85467189ca948b732"
+    },
+    "world/maps/base/map_regions.tga": {
+      "bytes": 24969644,
+      "sha256": "ec1166297a0bfce02a06cc3ee2e87040a3c9e6274e8d7a2685f025664d23ec9c"
+    },
+    "world/maps/base/map_fog.tga": {
+      "bytes": 133220208,
+      "sha256": "11ac0d9fa25f10faf4aee2f2bc82a9544f55b9c1e202df6c32e5d059e36bc365"
+    },
+    "world/maps/base/map_roughness.tga": {
+      "bytes": 99878444,
+      "sha256": "8c57661a1cd6266531209a52d718663809167b09f8b52340f05a00f6e4c789d1"
+    },
+    "world/maps/campaign/Ascendance_Editing/descr_strat.txt": {
+      "bytes": 81722,
+      "sha256": "1f2ffbe942bae3ddfd6f33d92ff0d1a4eff730bac18a61cc318123bbe8fd4bd3"
+    },
+    "world/maps/campaign/Ascendance_Editing/radar_map1.tga": {
+      "bytes": 500044,
+      "sha256": "9e84e0f487d417378c7e246456ec490a967ae96aeccc7edd55fa2d85e42e4c97"
+    },
+    "world/maps/campaign/Ascendance_Editing/descr_regions_and_settlement_name_lookup.txt": {
+      "bytes": 77882,
+      "sha256": "5e563a6d11a854e613c17844bdf150fe9a4e0a487dc2b46df5a14f6aaef8f4be"
+    },
+    "world/maps/campaign/Ascendance_Editing/radar_map2.tga": {
+      "bytes": 1500044,
+      "sha256": "bf5141340ea4242f10c4e057e9cff08a6f27830a0cb4fe565c4c260c33ec8da7"
+    },
+    "ui/pips/pip_spirit.tga": {
+      "bytes": 812,
+      "sha256": "febd11ef4e0d65027dc2741f3e969a809cb7c4e7eeed3234369580ba2a30d8ae"
+    },
+    "ui/pips/pip_protestant.tga": {
+      "bytes": 812,
+      "sha256": "42942cbb174eea01710af69fe6c458b34d6762e6226014bf506012308925a280"
+    },
+    "ui/pips/pip_tengriism.tga": {
+      "bytes": 812,
+      "sha256": "f0fd485b6d61f3d3e6062433374909a3b8d9faa82cd8311267832bc7c1b4a3c2"
+    },
+    "ui/pips/pip_sun.tga": {
+      "bytes": 812,
+      "sha256": "cfa8eeec7a3625e0c4f517a340cbdbc01a2e0ea53139fff8c109437177c4b76f"
+    },
+    "ui/pips/pip_judaism.tga": {
+      "bytes": 812,
+      "sha256": "a1fa7afed80a5a6ee1ddc8ac00dcd605e414720454043d14f89443f910ac277e"
+    },
+    "ui/pips/pip_shia.tga": {
+      "bytes": 812,
+      "sha256": "c68f2685ac2966ad0da6fc171aee01802841fa0983aa99a3de1b974d9d0ffe88"
+    },
+    "ui/pips/pip_oriental.tga": {
+      "bytes": 812,
+      "sha256": "57fce44deae65a260be8b2c0dbfa89c1dd196558913e327a26dad63e4befa456"
+    },
+    "loading_screen/symbols/symbol128_flanders.tga": {
+      "bytes": 49277,
+      "sha256": "549fa5e57246c4d6f475e42491db94c79a56b904da316cf77b52299731eda235"
+    },
+    "loading_screen/symbols/symbol128_hre.tga": {
+      "bytes": 53003,
+      "sha256": "150efb4961d4da907e4cac523ab59d95fb8e8a5570acccd453830dc4161d9e39"
+    },
+    "loading_screen/symbols/symbol128_spain.tga": {
+      "bytes": 53170,
+      "sha256": "ce00124e412c1189fef3d92d80f5ca6c96bdd60eecd8bd3f058e7e9b33a7c399"
+    },
+    "loading_screen/symbols/symbol128_byzantium.tga": {
+      "bytes": 52820,
+      "sha256": "cc3b122894baa6cfcfda652a1c184260306c354c9047cfd2cc8da42eca6a1736"
+    },
+    "loading_screen/symbols/symbol128_venice.tga": {
+      "bytes": 52417,
+      "sha256": "7af655f13fe5dda001c9dfadf46aac27b433bc5087852358a547e2109bfee193"
+    },
+    "loading_screen/symbols/symbol128_scotland.tga": {
+      "bytes": 53245,
+      "sha256": "4531d7dbb09a80a0207af0af541bf6b4c08a64f9837fe063f6458b5c6dc99693"
+    },
+    "loading_screen/symbols/symbol128_kiev.tga": {
+      "bytes": 53306,
+      "sha256": "a1d3d738506871d87c9f61645b1d0e97cc163f11b05a9c88cc65e6f52795bea3"
+    },
+    "loading_screen/symbols/symbol128_slave.tga": {
+      "bytes": 53087,
+      "sha256": "8d8599073d587a5c29791d4d7390776b4e2b75d9a873823dc20a254337fb435e"
+    },
+    "loading_screen/symbols/symbol128_lit.tga": {
+      "bytes": 53280,
+      "sha256": "f10369bd79e820e71d0df0f369a3ea6a17b6142d6aedecce4883f9cf040b4d89"
+    },
+    "loading_screen/symbols/symbol128_france.tga": {
+      "bytes": 52999,
+      "sha256": "d59736172ce0fd22c1aa99a1edfb0a8161c72fbba6391e0179a9f814f4803c0d"
+    },
+    "loading_screen/symbols/symbol128_timurids.tga": {
+      "bytes": 53071,
+      "sha256": "16eb7ffc67efe11019f9655de1c58cc6ad0ed1d2794b5c24a20cd5054b560085"
+    },
+    "loading_screen/symbols/symbol128_turks.tga": {
+      "bytes": 52370,
+      "sha256": "57a7beda882d3fa7c09337086881aead4010fb79ef96646218c4482a49ac2a87"
+    },
+    "loading_screen/symbols/symbol128_elo.tga": {
+      "bytes": 53169,
+      "sha256": "1be85f9da73237fbbb370623dfb29135d1b6a72c785d0c649e87f9be172a7ef1"
+    },
+    "loading_screen/symbols/symbol128_ireland.tga": {
+      "bytes": 52709,
+      "sha256": "92ce95f0188cd3704646d231f64555b427640265ef5272175adba928b1535940"
+    },
+    "loading_screen/symbols/symbol128_sicily.tga": {
+      "bytes": 51053,
+      "sha256": "5d9e46914f8fa20f9d89e11cc0e900c9c0d77038c5f1cc905e224d40fda473cf"
+    },
+    "loading_screen/symbols/symbol128_england.tga": {
+      "bytes": 53045,
+      "sha256": "6fc25571da09aac1ba1eb19f1ad22631d5832005c1d7605aed525668218062ba"
+    },
+    "loading_screen/symbols/symbol128_portugal.tga": {
+      "bytes": 52897,
+      "sha256": "8facad2aa97be6ce801af3277ddac6c757344c6da7d568b061c866dbc27e2366"
+    },
+    "loading_screen/symbols/symbol128_moors.tga": {
+      "bytes": 46246,
+      "sha256": "b68ca903f6aeef288a033714cf291d9f4d9d5ee5caaa6c8de8420e5de5e01211"
+    },
+    "loading_screen/symbols/symbol128_poland.tga": {
+      "bytes": 53136,
+      "sha256": "f8edf112201fec9a53e30531b226e5f9fadb82c1b52deb36a093efa7ef827ebc"
+    },
+    "loading_screen/symbols/symbol128_milan.tga": {
+      "bytes": 53207,
+      "sha256": "55d40de4f90f2aa7601401cc7ff019d1501038153dbdd5f1b01cd9be4dd6a9fb"
+    },
+    "loading_screen/symbols/symbol128_teutons.tga": {
+      "bytes": 52095,
+      "sha256": "3bd3190822cc0c786cd11f8ede066e7e228a77bfe84c46819eeae76ec94393de"
+    },
+    "loading_screen/symbols/symbol128_mongols.tga": {
+      "bytes": 51502,
+      "sha256": "f591e08d1e0db6182df86bbe4de3551140e423ba13b8009ba2632f3f4312131f"
+    },
+    "loading_screen/symbols/symbol128_norway.tga": {
+      "bytes": 53216,
+      "sha256": "ea0501d7fff2ec577ec8b79d860163f50a822abebe63e7064530945a091cf1fd"
+    },
+    "loading_screen/symbols/symbol128_hedjaz.tga": {
+      "bytes": 51890,
+      "sha256": "08b0fd5de71bc4a42e44ace621ad1e06a67229a87e6a8f5ba3e6bccdf46342f3"
+    },
+    "loading_screen/symbols/symbol128_russia.tga": {
+      "bytes": 51648,
+      "sha256": "a16298e4d2a185bbd3efddd40dfeb3d4d36ac8d726711b0cd9d78d129549588f"
+    },
+    "loading_screen/symbols/symbol128_egypt.tga": {
+      "bytes": 52949,
+      "sha256": "b72425494a7f92fa543031aedfe6aebb490fa28cf3e6bcbb6b9d0b829a8494d0"
+    },
+    "loading_screen/symbols/symbol128_papal_states.tga": {
+      "bytes": 52764,
+      "sha256": "3bfc2158aa381aef365f67279fb1e041d2806721e0e5f4a332452fe20c069b8d"
+    },
+    "loading_screen/symbols/symbol128_armenia.tga": {
+      "bytes": 52547,
+      "sha256": "10f6c01d9af80e8bf301e1e9b94735f88b5ea04a36966a980ad0926a45c6886e"
+    },
+    "loading_screen/symbols/symbol128_hungary.tga": {
+      "bytes": 52552,
+      "sha256": "dadbdd33d7cea65ac6e745edf04e70026157f9bc7db4e1c1519ea1a71b123afa"
+    },
+    "loading_screen/symbols/symbol128_aztecs.tga": {
+      "bytes": 53308,
+      "sha256": "1b02b2e9b10568bc8766351536eecc75736889e5f63c6e6ccded40fd57f3b5d1"
+    },
+    "loading_screen/symbols/symbol128_denmark.tga": {
+      "bytes": 53326,
+      "sha256": "0c0393cdcf6b262faf3a6cb28410cbdcbe7de35a3f02d56ff012e8887696fdec"
+    }
   },
-  "campaign_bookmark_policy": "config/campaign-bookmarks.json",
-  "dates_role": "Installed editor-fixture dates; not approved final campaign bookmarks",
-  "map_revision": {
-    "id": "v8-ife-benin-cores-1",
-    "baseline_commit": "37f4e4a5f7a3a7ea3cee656eaaddd5ead69d63c4",
-    "baseline_archive_sha256": "a8edeed54bb3e4f7064a041373efe0ee09482d68c50f1beb0f98fa51b37ae14f",
-    "approved_as_default_by_user": true,
-    "scope": "Two unassigned Ife and Benin core editing districts within the existing unassigned Gold Coast/Bight 07 parent.",
-    "active_files_changed": [
-      "text/expanded_geo.txt",
-      "text/historical_campaign_regions_and_settlement_names.txt",
-      "text/imperial_campaign_regions_and_settlement_names.txt",
-      "text/nogarrison_dlv_campaign_regions_and_settlement_names.txt",
-      "text/vanillastyle_dlv_campaign_regions_and_settlement_names.txt",
-      "world/maps/base/descr_regions.txt",
-      "world/maps/base/map_regions.tga",
-      "world/maps/campaign/Ascendance_Editing/descr_regions_and_settlement_name_lookup.txt"
-    ],
-    "changed_pixels": 1358,
-    "all_547_ownership_assignments_preserved": true,
-    "all_547_town_payloads_preserved": true,
-    "all_physical_layers_unchanged": true,
-    "AI_profiles_and_database_unchanged": true,
-    "historical_frontier_certified": false,
-    "windows_editor_and_game_runtime_tested": false,
-    "integration_validation": "validation/workstream-handoffs-integration.json"
-  },
-  "original_v8_validation_checks_passed": 40
+  "runtime_verified_playable": false,
+  "runtime_map_compatibility": "validation/runtime-map-compatibility/changes.json"
 }

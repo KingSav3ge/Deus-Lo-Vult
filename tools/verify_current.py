@@ -1,0 +1,154 @@
+"""Verify the consolidated checkout and its optional editor-ready archive."""
+import argparse
+import contextlib
+import hashlib
+import io
+import json
+import re
+import runpy
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+EXCLUDED_DIRS = {'.git', 'downloads', 'regional-maps', '__pycache__', '.venv'}
+REPORT = 'reports/current-build-validation.json'
+
+
+def sha(path):
+    with path.open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def payload_files(root=ROOT):
+    for p in sorted(root.rglob('*')):
+        rel = p.relative_to(root)
+        if any(part in EXCLUDED_DIRS for part in rel.parts) or p.name == '.git':
+            continue
+        if p.is_symlink():
+            raise ValueError(f'Symlink in delivery: {rel}')
+        if p.is_file() and p.suffix not in {'.pyc', '.pyo'}:
+            yield p
+
+
+def inventory(root=ROOT):
+    return {p.relative_to(root).as_posix(): {'bytes':p.stat().st_size, 'sha256':sha(p)}
+            for p in payload_files(root)
+            if p.relative_to(root).as_posix() not in {'PACKAGE-CONTENTS.json', REPORT}}
+
+
+def verify(root=ROOT, archive=False):
+    build = json.loads((root/'CURRENT-BUILD.json').read_text())
+    checks = {}
+    details = {}
+    def check(name, good, detail=None):
+        checks[name] = bool(good)
+        if detail is not None:
+            details[name] = detail
+
+    pointers = []
+    for p in payload_files(root):
+        with p.open('rb') as f:
+            if f.read(64).startswith(b'version https://git-lfs.github.com/spec/v1'):
+                pointers.append(p.relative_to(root).as_posix())
+    check('all_delivery_bytes_materialized_no_LFS_pointers', not pointers, pointers)
+    if pointers:
+        return {'status':'FAIL','checks':checks,'details':details,
+                'resolution':'Use downloads/dlv-ascendance-current.zip or run git lfs pull.'}
+    native = {p.relative_to(root/'data').as_posix(): {'bytes':p.stat().st_size, 'sha256':sha(p)}
+              for p in (root/'data').rglob('*') if p.is_file()}
+    check('all_391_native_files_match_current_declared_manifest', native == build['native_data'] and len(native) == 391)
+    source = json.loads((root/'manifest-standalone.json').read_text())
+    check('current_native_manifest_agrees', source['active_data'] == native and source['counts'] == build['counts'])
+    repo = json.loads((root/'repository-manifest.json').read_text())
+    check('repository_metadata_describes_current_native_source', repo['checkpoint'] == build['checkpoint']
+          and repo['native_source_commit'] == build['source_commit'] and repo['native_data_files'] == len(native))
+    expected = json.loads((root/'PACKAGE-CONTENTS.json').read_text())
+    check('current_payload_inventory_exact', inventory(root) == expected['files'])
+    check('single_current_download_policy', build['current_download'] == 'downloads/dlv-ascendance-current.zip'
+          and not list((root/'downloads').glob('ascendance-*.zip')))
+
+    # The inspected, published V3 checker validates native RGB, markers, access and HGT.
+    capture = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(capture):
+            runpy.run_path(str(root/'verify_download.py'))['run'](root)
+        portable = json.loads(capture.getvalue())
+        check('portable_native_checks', portable['status'] == 'PASS' and len(portable['checks']) == 21, portable)
+    except SystemExit:
+        check('portable_native_checks', False, capture.getvalue())
+
+    registry = json.loads((root/'historical-registry/faction-registry.json').read_text())
+    profiles = json.loads((root/'Ascendance_AI/personalities.json').read_text())
+    check('registry_020_351_records_preserved', registry['registry_version'] == '0.2.0'
+          and len(registry['records']) == 351 and len({r['id'] for r in registry['records']}) == 351)
+    check('all_109_personality_profiles_and_active_database_agree', len(profiles) == 109
+          and sha(root/'Ascendance_AI/data/descr_campaign_ai_db_ex.xml') == sha(root/'data/descr_campaign_ai_db_ex.xml'))
+    faiths = (root/'data/descr_religions_lookup.txt').read_text().split()
+    check('twelve_religions_preserve_original_six_indices', len(faiths) == len(set(faiths)) == 12
+          and faiths[:6] == ['catholic','orthodox','islam','judaism','pagan','heretic'])
+    vectors = re.findall(r'(?m)^\s*religions\s+([^\r\n;]+)', (root/'data/world/maps/base/descr_regions.txt').read_text())
+    parsed = [dict((k,int(v)) for k,v in re.findall(r'(\w+)\s+(\d+)', line)) for line in vectors]
+    check('all_1874_religion_vectors_cover_twelve_slots_and_total_100', len(parsed) == 1874
+          and all(set(v) == set(faiths) and sum(v.values()) == 100 for v in parsed))
+    guild_text = (root/'data/export_descr_guilds.txt').read_text()
+    from integrate_reconciliation import sections
+    guild_records = sections(guild_text, ['Guild', 'Trigger'])
+    guild_ids = [r['id'] for r in guild_records if r['kind'] == 'guild']
+    trigger_ids = [r['id'] for r in guild_records if r['kind'] == 'trigger']
+    check('nineteen_guilds_and_310_accepted_triggers', len(guild_ids) == len(set(guild_ids)) == 19
+          and len(trigger_ids) == len(set(trigger_ids)) == 310)
+    target = json.loads((root/'config/runtime-target.json').read_text())
+    check('M2EX_runtime_attempts_and_unpassed_campaign_start_reported', build['runtime_tested'] is True
+          and build['runtime_verified_playable'] is False and build['requires_expanded_M2EX_support'] is True
+          and target['template_received'] is True and target['runtime_verified_playable'] is False
+          and build['runtime_validation']['map_cache_compiled'] is True
+          and build['runtime_validation']['campaign_start_stable'] is False)
+    from verify_runtime_map import verify as verify_map_amendments
+    amendments=verify_map_amendments(root)
+    check('exact_runtime_map_amendments_and_sealed_source_reconstruction',amendments['status']=='PASS',amendments)
+    from prepare_runtime_overlay import validate_overlay
+    try:
+        overlay=validate_overlay(root)
+        check('runtime_overlay_bytes_match_manifest',overlay['historical_bookmark_certified'] is False
+              and overlay['status']=='PROVISIONAL_SANDBOX_CAMPAIGN_START_CRASH')
+    except (ValueError,OSError) as error:
+        check('runtime_overlay_bytes_match_manifest',False,str(error))
+    audit = json.loads((root/'reports/consolidation/branch-audit.json').read_text())
+    check('eight_source_branches_dispositioned', len(audit['branches']) == 8
+          and all(row['commit'] and row['disposition'] for row in audit['branches']))
+    if archive:
+        p = root/build['current_download']
+        receipt = json.loads(p.with_suffix('.zip.receipt.json').read_text())
+        check('archive_checksum_and_size', sha(p) == receipt['sha256'] and p.stat().st_size == receipt['bytes'])
+        files = {p.relative_to(root).as_posix():p for p in payload_files(root)}
+        with zipfile.ZipFile(p) as z:
+            prefix = build['download_root']+'/'
+            names = z.namelist()
+            check('archive_single_safe_root_and_unique_paths', all(n.startswith(prefix) and '..' not in Path(n).parts for n in names)
+                  and len(names) == len(set(n.casefold() for n in names)))
+            received = {n.removeprefix(prefix):hashlib.sha256(z.read(n)).hexdigest() for n in names}
+            check('every_archive_member_matches_current_checkout', received == {n:sha(p) for n,p in files.items()})
+            check('archive_CRC_and_member_receipt', z.testzip() is None and received == {n:v['sha256'] for n,v in receipt['files'].items()})
+    return {'status':'PASS' if all(checks.values()) else 'FAIL', 'checks':checks, 'details':details,
+            'branch':build['branch'], 'source_commit':build['source_commit'], 'native_files':len(native),
+            'runtime_tested':True,'runtime_verified_playable':False}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--root',type=Path,default=ROOT)
+    p.add_argument('--archive',action='store_true')
+    p.add_argument('--output',type=Path)
+    a = p.parse_args()
+    result = verify(a.root.resolve(), a.archive)
+    text = json.dumps(result,indent=2)+'\n'
+    if a.output:
+        a.output.parent.mkdir(parents=True,exist_ok=True)
+        a.output.write_text(text)
+    print(text,end='')
+    return 0 if result['status'] == 'PASS' else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

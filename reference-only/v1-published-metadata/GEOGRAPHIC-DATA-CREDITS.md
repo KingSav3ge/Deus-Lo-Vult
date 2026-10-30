@@ -1,0 +1,10 @@
+# Geographic data credits
+
+The new rasters are derived game encodings. They are reprojected, generalized, quantized and modified for the declared gameplay waterways, impassable context and town platforms; they are not survey products or medieval climate reconstructions.
+
+- **Elevation:** public [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), Terrarium format, zoom5. See the included [provider attribution](docs/world-redraw/terrain-provider-attribution.md) for ArcticDEM, Canadian, European, USGS, NOAA, INEGI and other source credits. Decoded metres were reprojected before game-height quantization. No proprietary CK3 or base-game height pixels are distributed here.
+- **Coasts, natural hydrography, glaciers, geographic locators:** [Natural Earth](https://www.naturalearthdata.com/), public-domain geographic data. Pinned source versions/hashes and the distinction between50m general geometry and10m local strait evidence are in the method archive. Modern reservoir polygons are excluded.
+- **Climate:** derived from the [Beck et al.1991–2020 Köppen–Geiger map figure](https://commons.wikimedia.org/wiki/File:Koppen-Geiger_Map_v2_World_1991%E2%80%932020.svg), [CC BY4.0](https://creativecommons.org/licenses/by/4.0/). Citation: [Beck et al.(2023), High-resolution(1km) Köppen–Geiger maps for1901–2099 based on constrained CMIP6 projections](https://doi.org/10.1038/s41597-023-02549-6). This build uses the figure's0.1° embedded raster, corrects its SVG south-up orientation, reprojects its categories and maps them to engine climate classes. It does not claim new1km source detail.
+- **Volcanic landforms:** cited [Smithsonian Global Volcanism Program](https://volcano.si.edu/) geographic records; the sparse-feature ledger distinguishes identified landforms from inferred associations with anonymous source pixels. No medieval eruption chronology is implied.
+
+Original DLVA region identities, scenario content and mod assets retain their existing authorship. The map-source receipts identify all inputs and transformations. The campaign editor executable, CK3 assets and original base-game radar/sea images are not included.

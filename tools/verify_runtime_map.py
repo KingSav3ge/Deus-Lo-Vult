@@ -1,0 +1,78 @@
+"""Verify exact map amendments and reconstruct the sealed V3 raster bytes."""
+import argparse
+import copy
+import hashlib
+import io
+import json
+from pathlib import Path
+import numpy as np
+from PIL import Image
+
+ROOT=Path(__file__).resolve().parents[1]
+def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def read(p):return json.loads(p.read_text(encoding='utf-8'))
+def verify(root=ROOT):
+    checks={}
+    def check(key,value):checks[key]=bool(value)
+    proof=read(root/'validation/runtime-map-compatibility/changes.json')
+    oldroot=root/'reference-only/runtime-map-baseline'
+    old=read(oldroot/'CURRENT-BUILD.json');current=read(root/'CURRENT-BUILD.json')
+    base=root/'data/world/maps/base'
+    arrays={}
+    for name,item in proof['maps'].items():
+        image=np.asarray(Image.open(base/name).convert('RGB'));arrays[name]=image
+        check(name+'_current_sha256',digest(base/name)==item['current_sha256'])
+        restored=image.copy();seen=set()
+        for row in item['pixel_changes']:
+            x,y=row['image_xy'];assert (x,y) not in seen;seen.add((x,y))
+            assert list(image[y,x])==row['after_RGB'],(name,x,y)
+            restored[y,x]=row['before_RGB']
+        out=io.BytesIO();Image.fromarray(restored).save(out,format='TGA',compression=None)
+        check(name+'_reconstructs_exact_sealed_source',hashlib.sha256(out.getvalue()).hexdigest()==item['baseline_sha256']==old['native_data']['world/maps/base/'+name]['sha256'])
+    changed={k for k,v in current['native_data'].items() if v!=old['native_data'].get(k)}
+    check('only_two_declared_native_files_changed',set(current['native_data'])==set(old['native_data']) and changed=={'world/maps/base/map_regions.tga','world/maps/base/map_features.tga'})
+    regions=arrays['map_regions.tga'];features=arrays['map_features.tga'];h,w=regions.shape[:2]
+    check('exact_region_and_feature_delta_counts',len(proof['maps']['map_regions.tga']['pixel_changes'])==4 and len(proof['maps']['map_features.tga']['pixel_changes'])==546)
+    check('features_only_remove_blue_pixels',all(r['before_RGB']==[0,0,255] and r['after_RGB']==[0,0,0] for r in proof['maps']['map_features.tga']['pixel_changes']))
+    check('canvas_town_and_port_counts',(w,h)==(4080,2040) and int(np.all(regions==0,axis=2).sum())==1844 and int(np.all(regions==255,axis=2).sum())==625)
+    check('PNG_matches_native_TGA',np.array_equal(regions,np.asarray(Image.open(root/'map_regions.native.png').convert('RGB'))))
+    sourcecw=read(oldroot/'CURRENT-REGION-CROSSWALK.json');expected=copy.deepcopy(sourcecw)
+    for p in proof['port_selections']:next(r for r in expected if r['region']==p['region'])['ports_game_xy']=[p['kept_port_game_xy']]
+    town=proof['town_anchor'];next(r for r in expected if r['region']==town['region'])['city_game_xy']=town['runtime_city_game_xy']
+    actual=read(root/'CURRENT-REGION-CROSSWALK.json')
+    check('crosswalk_has_only_approved_marker_edits',actual==expected)
+    check('at_most_one_port_per_region',all(len(r['ports_game_xy'])<=1 for r in actual))
+    original_contract=read(oldroot/'REGION-COUNT-CONTRACT.json');expected_contract=copy.deepcopy(original_contract)
+    expected_contract['schema_version']=4;expected_contract['expected_counts'].update({'port_markers':625,'existing_port_markers':610})
+    pins=[]
+    for row in expected_contract['baseline_marker_pins']:
+        if any(row['region']==p['region'] and row['kind']=='port' and row['game_xy']==p['removed_secondary_marker_game_xy'] for p in proof['port_selections']):continue
+        if row['kind']=='port' and any(row['region']==p['region'] for p in proof['port_selections']):row['port_ordinal']=0
+        if row['region']==town['region'] and row['kind']=='city':row['game_xy']=town['runtime_city_game_xy']
+        pins.append(row)
+    expected_contract['baseline_marker_pins']=pins
+    expected_contract['runtime_marker_amendments']='validation/runtime-map-compatibility/changes.json'
+    expected_contract['original_sealed_contract']='reference-only/runtime-map-baseline/REGION-COUNT-CONTRACT.json'
+    check('sealed_marker_contract_has_only_explicit_amendments',read(root/'REGION-COUNT-CONTRACT.json')==expected_contract)
+    check('original_547_owner_editor_scenario_exact',digest(root/'data/world/maps/campaign/Ascendance_Editing/descr_strat.txt')==original_contract['scenario_sha256'])
+    # Audit the same cardinal routing graph which caused the native recursion.
+    code=features[:,:,0].astype(np.uint32)*65536+features[:,:,1].astype(np.uint32)*256+features[:,:,2]
+    def graph(colors):
+        y,x=np.where(np.isin(code,list(colors)));nodes={int(yy)*w+int(xx) for yy,xx in zip(y,x)}
+        unseen=set(nodes);components=edges=0;maxdegree=0
+        while unseen:
+            components+=1;stack=[unseen.pop()]
+            while stack:
+                p=stack.pop();neighbors=[q for q in (p-w,p+w,p-1 if p%w else -1,p+1 if p%w<w-1 else -1) if q in nodes]
+                edges+=len(neighbors);maxdegree=max(maxdegree,len(neighbors))
+                for q in neighbors:
+                    if q in unseen:unseen.remove(q);stack.append(q)
+        return components,edges//2-len(nodes)+components,maxdegree
+    full=graph({0xff,0xffff,0xff00,0xffffff});transit=graph({0xff,0xffff})
+    check('river_components_preserved_and_crossroads_absent',full[0]==660 and full[2]<=3)
+    check('blue_cyan_transit_is_acyclic',transit[1]==0)
+    return {'status':'PASS' if all(checks.values()) else 'FAIL','checks':checks,'runtime_playability_verified':False}
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,default=ROOT);a=p.parse_args()
+    r=verify(a.root.resolve());print(json.dumps(r,indent=2));raise SystemExit(r['status']!='PASS')
