@@ -56,8 +56,10 @@ For **Map**, new undated locators are research leads. Existing owners, slots, RG
 
 Summer 1180 remains an editor fixture. The four January 1 dates are research views, not locked campaign starts. Content/event support policy is separate from the 1000–1799 registry interval; see `config/campaign-bookmarks.json`. Formation and dissolution are never forced by a date. Chats do not synchronize automatically; transfer the branch/PR or versioned exports explicitly.
 
-## Combined workstream responsibility
+## Coordinated registry/personality research
 
-The Faction Registry and Personality Matrix are now assigned together. Follow
-[the combined instructions](../docs/FACTION_REGISTRY_PERSONALITY_WORKSTREAM.md)
-for the joint evidence queue, source boundaries and acceptance checks.
+The delivered research packet reports combined scope; this hub has not independently
+read that live assignment. Follow [the coordinated research scope](../docs/FACTION_REGISTRY_PERSONALITY_WORKSTREAM.md)
+for the joint evidence queue and separate research/profile/native contracts.
+The existing Map, Personalities and Faction Registry owner registrations remain;
+no new combined chat, automatic synchronization or dispatch is implied.

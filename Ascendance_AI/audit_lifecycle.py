@@ -42,6 +42,19 @@ RELATIONSHIP_RECORDS = {'relative', 'relatives', 'relationship', 'relationships'
                         'faction_relationships', 'family_tree'}
 
 
+def same_json_value(left, right):
+    """Compare source facts without treating booleans/floats as integer counts."""
+    if type(left) is not type(right):
+        return False
+    if isinstance(left, dict):
+        return left.keys() == right.keys() and all(
+            same_json_value(left[key], right[key]) for key in left)
+    if isinstance(left, list):
+        return len(left) == len(right) and all(
+            same_json_value(a, b) for a, b in zip(left, right))
+    return left == right
+
+
 def fingerprint(raw):
     return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(),
             'git_blob_sha1': hashlib.sha1(
@@ -107,7 +120,8 @@ def audit(root, baseline_sha):
 
         def matches(name, expected):
             return isinstance(expected, dict) and all(
-                expected.get(key) == receipts[name][key] for key in ('bytes', 'sha256'))
+                same_json_value(expected.get(key), receipts[name][key])
+                for key in ('bytes', 'sha256'))
 
         native_inputs = (EDITOR, CANONICAL_FACTIONS, 'data/descr_campaign_ai_db_ex.xml')
         bad_native = [name for name in native_inputs
@@ -195,7 +209,8 @@ def audit(root, baseline_sha):
                 'editor_towns': len(source.get('settlements', [])),
                 'runtime_towns': len(current.get('settlements', [])),
             }
-            different = [key for key, value in observed.items() if old.get(actor, {}).get(key) != value]
+            different = [key for key, value in observed.items()
+                         if not same_json_value(old.get(actor, {}).get(key), value)]
             if different:
                 inventory_errors.append({'actor': actor, 'fields': different})
             actors.append(dict(observed,
@@ -230,7 +245,7 @@ def audit(root, baseline_sha):
             'runtime_selection_counts': {key: len(value) for key, value in runtime['selections'].items()},
         }
         aggregate_errors = [key for key, value in aggregate.items()
-                            if published['details']['observed_counts'].get(key) != value]
+                            if not same_json_value(published['details']['observed_counts'].get(key), value)]
         check('published_aggregate_inventory_agrees', not aggregate_errors, aggregate_errors)
         observations['counts'] = {
             'actors': len(actors), 'runtime_characters': sum(a['characters'] for a in actors),

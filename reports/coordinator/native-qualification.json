@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "edition": "2026.10.30.2",
+  "edition": "2026.10.30.3",
   "state": "not_run_missing_intended_windows_target",
   "native_tested_this_run": false,
   "current_map_features_sha256": "801a173e7a58eee729ddc04cee45bdc8eb107dba832e86695d645e47d74a1d88",
@@ -19,12 +19,14 @@
   },
   "inherited_failure_commit": "e47832befd58fa5f21b938829d6bb6ac248d935d",
   "handoff": "docs/FACTION_STATUS_TEST_HANDOFF.md",
-  "control_cache_policy": "Exact edition.1/edition.2 rasters match; reuse only a proven matching successor cache. Old e47832b cache predates the refinement; never infer native use from a file timestamp.",
+  "control_cache_policy": "Exact edition.1/.2/.3 rasters match; reuse only a proven matching successor cache. The e47832b cache predates refinement; file timestamps do not prove native use.",
   "runtime_source_preflight": {
     "control_checks_passed": 31,
     "external_hypothesis_checks_passed": 32,
     "report": "reports/coordinator/runtime-source-preflight.json"
   },
   "installation_identity_capture": "not_run_missing_intended_windows_installation_and_executable",
-  "native_inputs_changed_from_prior_edition": false
+  "native_inputs_changed_from_prior_edition": false,
+  "source_lifecycle_evidence": "Ascendance_AI/audits/lifecycle-current/audit.json",
+  "new_native_change_or_cause_proposed": false
 }

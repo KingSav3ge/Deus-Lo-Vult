@@ -120,6 +120,46 @@ class LifecycleAuditTests(unittest.TestCase):
         self.assertFalse(result['checks']['published_aggregate_inventory_agrees'])
         self.assertTrue(result['checks']['live_non_rebel_actors_have_one_leader'])
 
+    def test_published_boolean_or_float_leader_count_is_not_an_integer_observation(self):
+        prior = self.read_json(PUBLISHED)
+        for invalid in (True, 1.0):
+            with self.subTest(invalid=invalid, scalar_type=type(invalid).__name__):
+                changed = json.loads(json.dumps(prior))
+                actor = next(row for row in changed['details']['actors'] if row['id'] == 'abbasids')
+                self.assertEqual(actor['leaders'], 1)
+                actor['leaders'] = invalid
+                self.write_json(PUBLISHED, changed)
+                result = self.report()
+                self.assertEqual(result['status'], 'FAIL')
+                self.assertFalse(result['checks']['published_actor_inventory_agrees'])
+                self.assertTrue(result['checks']['live_non_rebel_actors_have_one_leader'])
+
+    def test_published_aggregate_count_types_are_preserved_recursively(self):
+        prior = self.read_json(PUBLISHED)
+        for nested in (False, True):
+            with self.subTest(nested=nested):
+                changed = json.loads(json.dumps(prior))
+                counts = changed['details']['observed_counts']
+                if nested:
+                    self.assertEqual(counts['runtime_selection_counts']['unlockable'], 0)
+                    counts['runtime_selection_counts']['unlockable'] = False
+                else:
+                    counts['characters'] = float(counts['characters'])
+                self.write_json(PUBLISHED, changed)
+                result = self.report()
+                self.assertEqual(result['status'], 'FAIL')
+                self.assertFalse(result['checks']['published_aggregate_inventory_agrees'])
+
+    def test_published_fingerprint_byte_count_must_remain_an_integer(self):
+        prior = self.read_json(PUBLISHED)
+        original = prior['inputs']['FACTION-ROSTER.csv']['bytes']
+        self.assertIs(type(original), int)
+        prior['inputs']['FACTION-ROSTER.csv']['bytes'] = float(original)
+        self.write_json(PUBLISHED, prior)
+        result = self.report()
+        self.assertEqual(result['status'], 'FAIL')
+        self.assertFalse(result['checks']['read_inputs_match_published_inventory_fingerprints'])
+
     def test_native_and_overlay_changes_fail_fingerprints_even_if_syntax_unchanged(self):
         path = self.root / 'data/descr_sm_factions.txt'
         path.write_bytes(path.read_bytes() + b'\n; unexpected bytes\n')
