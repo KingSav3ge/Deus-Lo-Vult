@@ -1,0 +1,199 @@
+{
+  "status": "UNPROMOTED_CUMULATIVE_NATIVE_SOURCE_CANDIDATE",
+  "format_version": 2,
+  "id": "04-carpathians",
+  "index": 4,
+  "title": "Carpathians",
+  "baseline_commit": "61422607177de62a4ea4b076778196146d21be43",
+  "baseline_edition": "2026.10.30.3",
+  "baseline_build_sha256": "3062e41dc69fde3f2a678f6d2f97fe0a893df5eeeea59d7a14904d93e40e5ef1",
+  "parent_delivery_commit": "86873ada7f342d9e2d1ebc98b7dec2f188ebcbd7",
+  "parent_candidate_manifest_sha256": "cfcd2cd62ed84cddb8f87e4218f16bb6cc73199ef0a553e326bc0116ac3bca6d",
+  "source_receipt_sha256": "b81ad7f87c22f6308ab2f04484c7994678e763f67a4943fc3c09bed90796f378",
+  "maps": {
+    "map_heights.tga": {
+      "before_sha256": "9486277b38fcbd6165354ff7cc798658c4deea0d6c331c26d9948516dbac4c52",
+      "parent_sha256": "4070630ac1f175e76b66f3bfa7b3a869249de37552c9943867f17c4114ce4903",
+      "after_sha256": "9e4d943fd57141df60c14bff289a700e6424d681ef19885b0425233fc3895911",
+      "bytes": 99915167
+    },
+    "map_heights.hgt": {
+      "before_sha256": "b2db66a8062c38bfe1c5b47fac7d8c20b1b6ca5e41e243d85467189ca948b732",
+      "parent_sha256": "82ac0dce68b31ae66b091a544e228a5fe619fd3ad919fc4e279b441680c9e6ba",
+      "after_sha256": "5238893d67b07e1f523240edd8a506bf3d031bfa4bf2c2161acf53d25daaf903",
+      "bytes": 133220172
+    },
+    "map_roughness.tga": {
+      "before_sha256": "8c57661a1cd6266531209a52d718663809167b09f8b52340f05a00f6e4c789d1",
+      "parent_sha256": "da0cfc54065d1e237def15c14a38459268f03b0123986cbeb63e75c0defb63cf",
+      "after_sha256": "a478d0d8c5dc157c36b37b9d27c663334a1716a795cee5ed1a5cdfdcc94e972e",
+      "bytes": 99878444
+    }
+  },
+  "refinement_chain": [
+    {
+      "id": "01-alps",
+      "title": "Alps",
+      "scope": [
+        5,
+        43.5,
+        17,
+        48.5
+      ],
+      "apron": 0.5,
+      "box": [
+        5740,
+        1270,
+        6370,
+        1550
+      ],
+      "delta_path": "regional-maps/old-world-physical-v1/evidence/native-delta.npz",
+      "delta_sha256": "24abe9986d1812bcec6499264b94b72105138fd019b5d6cfd2183e2af07484b6",
+      "maps": {
+        "map_heights.tga": {
+          "before_sha256": "9486277b38fcbd6165354ff7cc798658c4deea0d6c331c26d9948516dbac4c52",
+          "after_sha256": "8d47cd1bbd86a64843acd058533d5f6ba42547e7e2b393dc27c0b49f4ca48339",
+          "bytes": 99915167
+        },
+        "map_heights.hgt": {
+          "before_sha256": "b2db66a8062c38bfe1c5b47fac7d8c20b1b6ca5e41e243d85467189ca948b732",
+          "after_sha256": "441e0536ba559042750a7fc8954f699528a70632876992169d3c94210d6edc00",
+          "bytes": 133220172
+        },
+        "map_roughness.tga": {
+          "before_sha256": "8c57661a1cd6266531209a52d718663809167b09f8b52340f05a00f6e4c789d1",
+          "after_sha256": "b0978a8f8917529418fd34f579c975f017884d50341ccdfafbd06abb9e2cbc10",
+          "bytes": 99878444
+        }
+      }
+    },
+    {
+      "id": "02-pyrenees",
+      "title": "Pyrenees",
+      "scope": [
+        -2.5,
+        41.5,
+        4.5,
+        44.5
+      ],
+      "apron": 0.5,
+      "box": [
+        5636,
+        1438,
+        5938,
+        1596
+      ],
+      "delta_path": "regional-maps/old-world-physical-sequence/increments/02-pyrenees/evidence/native-delta.npz",
+      "delta_sha256": "1ef3d59fa6a564fdd936700d7953c164b8949f516a7290aa5f459f10f027938d",
+      "maps": {
+        "map_heights.tga": {
+          "before_sha256": "8d47cd1bbd86a64843acd058533d5f6ba42547e7e2b393dc27c0b49f4ca48339",
+          "after_sha256": "e10976179f7cc039385c43c6fcde0a41c589019add66a1fd4e80fff80600c05e",
+          "bytes": 99915167
+        },
+        "map_heights.hgt": {
+          "before_sha256": "441e0536ba559042750a7fc8954f699528a70632876992169d3c94210d6edc00",
+          "after_sha256": "6bcc196d7d06606ba440bf48e798aa8936e7e673b65d734e8d86dc1449556edb",
+          "bytes": 133220172
+        },
+        "map_roughness.tga": {
+          "before_sha256": "b0978a8f8917529418fd34f579c975f017884d50341ccdfafbd06abb9e2cbc10",
+          "after_sha256": "828f67d58551d742bddc89ed7d227a371704030814c644340947a1da046df178",
+          "bytes": 99878444
+        }
+      }
+    },
+    {
+      "id": "03-balkans",
+      "title": "Balkans",
+      "scope": [
+        13,
+        36,
+        29,
+        46
+      ],
+      "apron": 0.5,
+      "box": [
+        6126,
+        1378,
+        6840,
+        1822
+      ],
+      "delta_path": "regional-maps/old-world-physical-sequence/increments/03-balkans/evidence/native-delta.npz",
+      "delta_sha256": "668aba2d3ec48bba61bdac1adb4e7571a106bafaacebdef03efcebc495f93cbd",
+      "maps": {
+        "map_heights.tga": {
+          "before_sha256": "e10976179f7cc039385c43c6fcde0a41c589019add66a1fd4e80fff80600c05e",
+          "after_sha256": "4070630ac1f175e76b66f3bfa7b3a869249de37552c9943867f17c4114ce4903",
+          "bytes": 99915167
+        },
+        "map_heights.hgt": {
+          "before_sha256": "6bcc196d7d06606ba440bf48e798aa8936e7e673b65d734e8d86dc1449556edb",
+          "after_sha256": "82ac0dce68b31ae66b091a544e228a5fe619fd3ad919fc4e279b441680c9e6ba",
+          "bytes": 133220172
+        },
+        "map_roughness.tga": {
+          "before_sha256": "828f67d58551d742bddc89ed7d227a371704030814c644340947a1da046df178",
+          "after_sha256": "da0cfc54065d1e237def15c14a38459268f03b0123986cbeb63e75c0defb63cf",
+          "bytes": 99878444
+        }
+      }
+    },
+    {
+      "id": "04-carpathians",
+      "title": "Carpathians",
+      "scope": [
+        16,
+        44,
+        27,
+        50.5
+      ],
+      "apron": 0.5,
+      "box": [
+        6152,
+        1196,
+        6652,
+        1492
+      ],
+      "delta_path": "regional-maps/old-world-physical-sequence/increments/04-carpathians/evidence/native-delta.npz",
+      "delta_sha256": "3252a95fc1b447bfbe1a1cf3a95fe4c818806b1c119a09a90d18cebe2b7531bc",
+      "maps": {
+        "map_heights.tga": {
+          "before_sha256": "4070630ac1f175e76b66f3bfa7b3a869249de37552c9943867f17c4114ce4903",
+          "after_sha256": "9e4d943fd57141df60c14bff289a700e6424d681ef19885b0425233fc3895911",
+          "bytes": 99915167
+        },
+        "map_heights.hgt": {
+          "before_sha256": "82ac0dce68b31ae66b091a544e228a5fe619fd3ad919fc4e279b441680c9e6ba",
+          "after_sha256": "5238893d67b07e1f523240edd8a506bf3d031bfa4bf2c2161acf53d25daaf903",
+          "bytes": 133220172
+        },
+        "map_roughness.tga": {
+          "before_sha256": "da0cfc54065d1e237def15c14a38459268f03b0123986cbeb63e75c0defb63cf",
+          "after_sha256": "a478d0d8c5dc157c36b37b9d27c663334a1716a795cee5ed1a5cdfdcc94e972e",
+          "bytes": 99878444
+        }
+      }
+    }
+  ],
+  "increment_height_RGB_pixels_changed": 31401,
+  "increment_roughness_RGB_pixels_changed": 42723,
+  "held_out_zoom8_new_interior": {
+    "samples": 54835,
+    "before": {
+      "mean_absolute_metres": 44.298860349469926,
+      "RMS_metres": 72.44167393740733,
+      "maximum_absolute_metres": 606.0823974609375
+    },
+    "after": {
+      "mean_absolute_metres": 15.517552849004444,
+      "RMS_metres": 21.848000362579448,
+      "maximum_absolute_metres": 182.1424560546875
+    }
+  },
+  "all_other_388_native_files_exact": true,
+  "packet_application": "Cumulative packet starts only from pinned main 6142260 and already includes Alps. Incremental delta starts only from the named parent. Never stack full-raster packets.",
+  "published_tree_unchanged": true,
+  "native_runtime_tested": false,
+  "cache_plan": "Preserve the original runtime control. Promote only in a separately identified combined source; refresh manifests and chained receipts, validate its package and fresh extraction, then rebuild a separate test cache and run editor/movement/ports/crossings/campaign/battle/end-turn/save-reload gates."
+}

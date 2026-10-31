@@ -7,6 +7,7 @@ This sequence continues the Europe-first physical work from the [Alpine delivery
 | [01 — Alps](../old-world-physical-v1/README.md) | Published baseline | 44,621 / 52,369 | 151.53 → 29.18 m |
 | [02 — Pyrenees](increments/02-pyrenees/README.md) | Exact 01 candidate | 13,313 / 16,733 | 91.44 → 21.85 m |
 | [03 — Balkans and Adriatic neighbours](increments/03-balkans/README.md) | Exact 02 candidate | 72,861 / 85,381 | 88.16 → 20.34 m |
+| [04 — Carpathians](increments/04-carpathians/README.md) | Exact 03 candidate | 31,401 / 42,723 | 44.30 → 15.52 m |
 
 These values measure agreement within one public terrain provider hierarchy. They do not establish independent surveyed accuracy or historical terrain reconstruction. Editor, map compilation, movement, ports/crossings, campaign, battle, end-turn and save/reload checks remain unrun. The Castile crash is not addressed or certified resolved.
 
@@ -26,6 +27,8 @@ In the Pyrenees window, the current native land mask agrees exactly with the pin
 
 The Arctic wedge and angular desert patches retain the findings from the first handoff: authored navigation/access masks, rather than demonstrated source corruption. Region redesign and the Americas remain deferred.
 
+The read-only [coast provenance audit](coast-evidence/provenance.json) accounts for **all 3,371** inherited natural-land-to-water differences in the current frame, in both directions: every actual cut is declared and every in-frame declaration is realized. There are **zero** natural-water-to-native-land additions. Of these cuts, **3,208** fall in the existing Old World geographic domain: 3,024 river-port cuts, 177 passage cuts and seven island-strait repairs. Source archive, natural mask and ledger hashes are pinned; original ledger coordinates translate by the documented −521 image columns. Five dedicated provenance regressions join the seven sequence regressions. This checks source fidelity and explicit amendments, not independent or historical coastline accuracy, and it changes no land/water cell.
+
 ## Area selection and source consistency
 
 The [area study](area-study.json) used the same projection, physical-node sampling, quantization, protected platforms/shore bands and held-out zoom-8 comparison for three predefined windows:
@@ -36,7 +39,7 @@ The [area study](area-study.json) used the same projection, physical-node sampli
 | Balkans | 91,883 | 85.76 m | 20.26 m | 65.50 m |
 | Carpathians | 66,633 | 47.41 m | 15.66 m | 31.76 m |
 
-Pyrenees was selected for the largest mean reduction per interior node and the smallest, nonoverlapping next scope. Balkans followed, with its actual increment measurement excluding already fully refined Alpine nodes. Different study-window sizes mean these are not a survey of all possible areas or a proof of a global optimum. Carpathians remains an evidence-backed next candidate. The study itself contains measurements only; applied results are recorded per increment.
+Pyrenees was selected for the largest mean reduction per interior node and the smallest, nonoverlapping next scope. Balkans and Carpathians followed, with actual increment measurements excluding already fully refined parent nodes. Different study-window sizes mean these are not a survey of all possible areas or a proof of a global optimum. The study itself contains measurements only; applied results are recorded per increment. Further areas are compared before application.
 
 Every increment pins raw tile URLs, hashes and lengths, projected coordinates, sampled zoom-5/7/8 arrays, the original source edition and its parent. Zoom 8 is held out of the output recipe. The original zoom-5 region-centre samples are checked against the pinned method archive to detect projection or half-pixel mistakes. The same [Terrarium encoding](https://github.com/tilezen/joerd/blob/master/docs/formats.md), [Robinson projection](https://proj.org/en/stable/operations/projections/robin.html) and [provider attribution](../../docs/world-redraw/terrain-provider-attribution.md) apply throughout.
 
