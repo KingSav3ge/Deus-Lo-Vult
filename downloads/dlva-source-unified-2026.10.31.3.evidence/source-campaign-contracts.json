@@ -1,0 +1,224 @@
+{
+  "status": "PASS source contracts only",
+  "tested_source_commit": "6a2e646b73f9696343a4f5eb5a892b8f5d076b86",
+  "source_root": "/workspace/dlva-unified-source-20261031-3",
+  "commands": [
+    {
+      "name": "union",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/workspace/dlva-unified-source-20261031-3/tools/verify_union_design_matrix.py"
+      ],
+      "cwd": "/workspace/dlva-unified-source-20261031-3",
+      "exit_code": 0,
+      "duration_seconds": 0.055,
+      "stdout_sha256": "56688fd81c4175e08662370882e8210a3be1b2646bbc9a9ab7c3efe23ecfa37f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-validator",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/workspace/dlva-unified-source-20261031-3/tools/build_campaign_candidates.py",
+        "--root",
+        "/workspace/dlva-unified-source-20261031-3"
+      ],
+      "cwd": "/workspace/dlva-unified-source-20261031-3",
+      "exit_code": 0,
+      "duration_seconds": 0.106,
+      "stdout_sha256": "ab4f3ba771165c84b25bb321ef891f053a8db5c1b0ff76a327b361307efef779",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build_a",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/workspace/dlva-unified-source-20261031-3/tools/build_campaign_candidates.py",
+        "--root",
+        "/workspace/dlva-unified-source-20261031-3",
+        "--output",
+        "/workspace/dlva-unification-20261031-3/source-qa/campaign/build_a"
+      ],
+      "cwd": "/workspace/dlva-unified-source-20261031-3",
+      "exit_code": 0,
+      "duration_seconds": 0.116,
+      "stdout_sha256": "8c4dbacfe4b760c51825d50852798283e3592a0d0a85b835731a69fd8c2ebacb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "audit_a",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/workspace/dlva-unified-source-20261031-3/tools/audit_campaign_build.py",
+        "--root",
+        "/workspace/dlva-unified-source-20261031-3",
+        "--output",
+        "/workspace/dlva-unification-20261031-3/source-qa/campaign/build_a"
+      ],
+      "cwd": "/workspace/dlva-unified-source-20261031-3",
+      "exit_code": 0,
+      "duration_seconds": 0.095,
+      "stdout_sha256": "0ec75d68bacfb13e8bce98f8c0604a72cc9cac9b16e96f05389bf05f9dd64911",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "audit_a_retained",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/workspace/dlva-unified-source-20261031-3/tools/audit_campaign_build.py",
+        "--root",
+        "/workspace/dlva-unified-source-20261031-3",
+        "--output",
+        "/workspace/dlva-unification-20261031-3/source-qa/campaign/build_a",
+        "--receipt",
+        "/workspace/dlva-unification-20261031-3/source-qa/campaign/build_a/BUILD.json"
+      ],
+      "cwd": "/workspace/dlva-unified-source-20261031-3",
+      "exit_code": 0,
+      "duration_seconds": 0.096,
+      "stdout_sha256": "0ec75d68bacfb13e8bce98f8c0604a72cc9cac9b16e96f05389bf05f9dd64911",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build_b",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/workspace/dlva-unified-source-20261031-3/tools/build_campaign_candidates.py",
+        "--root",
+        "/workspace/dlva-unified-source-20261031-3",
+        "--output",
+        "/workspace/dlva-unification-20261031-3/source-qa/campaign/build_b"
+      ],
+      "cwd": "/workspace/dlva-unified-source-20261031-3",
+      "exit_code": 0,
+      "duration_seconds": 0.108,
+      "stdout_sha256": "8c4dbacfe4b760c51825d50852798283e3592a0d0a85b835731a69fd8c2ebacb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "audit_b",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/workspace/dlva-unified-source-20261031-3/tools/audit_campaign_build.py",
+        "--root",
+        "/workspace/dlva-unified-source-20261031-3",
+        "--output",
+        "/workspace/dlva-unification-20261031-3/source-qa/campaign/build_b"
+      ],
+      "cwd": "/workspace/dlva-unified-source-20261031-3",
+      "exit_code": 0,
+      "duration_seconds": 0.093,
+      "stdout_sha256": "0ec75d68bacfb13e8bce98f8c0604a72cc9cac9b16e96f05389bf05f9dd64911",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "audit_b_retained",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/workspace/dlva-unified-source-20261031-3/tools/audit_campaign_build.py",
+        "--root",
+        "/workspace/dlva-unified-source-20261031-3",
+        "--output",
+        "/workspace/dlva-unification-20261031-3/source-qa/campaign/build_b",
+        "--receipt",
+        "/workspace/dlva-unification-20261031-3/source-qa/campaign/build_b/BUILD.json"
+      ],
+      "cwd": "/workspace/dlva-unified-source-20261031-3",
+      "exit_code": 0,
+      "duration_seconds": 0.093,
+      "stdout_sha256": "0ec75d68bacfb13e8bce98f8c0604a72cc9cac9b16e96f05389bf05f9dd64911",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "union": {
+    "status": "PASS",
+    "factions": 5,
+    "phase_rows": 16,
+    "fingerprinted_inputs": 15,
+    "errors": [],
+    "limits": "Checks local evidence consistency only; no external quotation verification, historical certification or native execution."
+  },
+  "campaign_validator": {
+    "scenarios": 9,
+    "events": 22,
+    "audit": {
+      "observed_start": "1180 summer",
+      "observed_timescale": "0.50",
+      "turn_mapping": "half-year numeric increment suggested; day/season scheduling not native-verified",
+      "native_adapter": null,
+      "native_adapter_blocked": true,
+      "native_runtime": "not_run"
+    }
+  },
+  "research_packets": 18,
+  "complete_raw_inputs": 36,
+  "output_bundles": 9,
+  "two_builds_all10_files_identical": true,
+  "build_file_hashes": {
+    "BUILD.json": {
+      "bytes": 5416,
+      "sha256": "d96d26b64ecab541572f469a4e5587dc323424eb0849c2b9491d07d0f4fe3f7d"
+    },
+    "campaign_1066/scenario-inputs.json": {
+      "bytes": 21600,
+      "sha256": "7f0e100c96aa54505327cdbbf2fe304b591edb36de2c7b8e1662454447a2064e"
+    },
+    "campaign_1096/scenario-inputs.json": {
+      "bytes": 9023,
+      "sha256": "ff6541ce32a5822aa321eb1d4cecb3a0cc4478f30f00a3a3fe39c9f6d09cb12d"
+    },
+    "campaign_1185/scenario-inputs.json": {
+      "bytes": 17947,
+      "sha256": "dcf0fcd1a1061bee3cb1a79c38b8eed0ce1a64d88f803948b1361981eeecf565"
+    },
+    "campaign_1220/scenario-inputs.json": {
+      "bytes": 9089,
+      "sha256": "c173a5064302c291e969b7e44914efde062913fd94ec3fae094a816f68ece5e0"
+    },
+    "campaign_1280/scenario-inputs.json": {
+      "bytes": 10703,
+      "sha256": "8db31407c2a9b9b2d94e1855dfc938a58e664a24716f736351fa5e407be1a8b8"
+    },
+    "campaign_1337/scenario-inputs.json": {
+      "bytes": 22459,
+      "sha256": "8423a78bfc08182ef0f70699860cd0b4f0164697949883532a320e4ece62489b"
+    },
+    "campaign_1378/scenario-inputs.json": {
+      "bytes": 14320,
+      "sha256": "882a5115ebafeed853fb73be96b54f76f0b5197022065ead83736a68936bda62"
+    },
+    "campaign_1415/scenario-inputs.json": {
+      "bytes": 19526,
+      "sha256": "82a42c5fe6773b345a86713fa6dd129f7397abe873a12ed48d1e81c2108d2acc"
+    },
+    "campaign_1444/scenario-inputs.json": {
+      "bytes": 16266,
+      "sha256": "a37813206cee2a4d831207571307002a12a435956df3611ed8ef22d3b9c5b260"
+    }
+  },
+  "all_input_output_hashes_verified": true,
+  "four_audit_controls_pass": true,
+  "null_fields": {
+    "starting_state": 54,
+    "actual_dates": 9,
+    "engine_seasons": 9
+  },
+  "native_adapters_blocked": true,
+  "inert_effects_only": true,
+  "native_runtime_tested": false,
+  "all_source_files_unchanged": 1781,
+  "guard_invoked": false,
+  "full_suites_run_in_this_script": false,
+  "limits": [
+    "Uses actual available system3.13 and linked pure-Python spreadsheet dependencies; pinned requirements-audit environment reproduction not claimed.",
+    "No receipt guard, current source verifier repeat, native game/Windows/runtime or source writes."
+  ]
+}

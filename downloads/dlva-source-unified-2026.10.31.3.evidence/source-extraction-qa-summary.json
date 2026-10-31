@@ -1,0 +1,115 @@
+{
+  "schema": "dlva-unified-source-extraction-executed-QA/1",
+  "status": "PASS",
+  "sealed_source_commit": "6a2e646b73f9696343a4f5eb5a892b8f5d076b86",
+  "archive_sha256": "8ba84e0e12841895fd4795f4d33b1f811554396c96c2e95326a5aea4ab90eb13",
+  "archive_bytes": 394070488,
+  "payload_files": 1781,
+  "source_tests": {
+    "executed": 467,
+    "passed": 467,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 46.377,
+    "payload_unchanged": true,
+    "invocations": 1
+  },
+  "source_campaign_contract": {
+    "scenarios": 9,
+    "events": 22,
+    "research_packets": 18,
+    "complete_raw_inputs": 36,
+    "outputs": 9,
+    "two_builds_all10_files_identical": true,
+    "four_audits_passed": true,
+    "null_fields": {
+      "starting_state": 54,
+      "actual_dates": 9,
+      "engine_seasons": 9
+    },
+    "source_payload_unchanged": true
+  },
+  "source_union": {
+    "status": "PASS",
+    "factions": 5,
+    "phase_rows": 16,
+    "fingerprinted_inputs": 15,
+    "errors": [],
+    "limits": "Checks local evidence consistency only; no external quotation verification, historical certification or native execution."
+  },
+  "independent_archive": {
+    "checks_passed": 239,
+    "members": 1781,
+    "raw_Git_blobs": 1681,
+    "materialized_LFS": 100,
+    "native_files_exact614": 391,
+    "source_unchanged": true,
+    "safe_extraction": "/workspace/dlva-unified-31_3-extracted-hamh_zm6/dlv_ascendance",
+    "header_profile": "local ZIP64, classic central/EOCD"
+  },
+  "extraction_tests": {
+    "executed": 467,
+    "passed": 467,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 43.403,
+    "payload_unchanged": true,
+    "invocations": 1
+  },
+  "extraction_current_verifier": {
+    "checks_passed": 24,
+    "checks_total": 24,
+    "status": "PASS",
+    "payload_unchanged": true
+  },
+  "evidence": {
+    "source_units": {
+      "path": "/workspace/dlva-unification-20261031-3/source-qa/source-unit-tests.json",
+      "sha256": "d071a37ebfc9c8626064f058d12cb06a1020e927579f86a56bef50416472cc73"
+    },
+    "source_campaign_union": {
+      "path": "/workspace/dlva-unification-20261031-3/source-qa/campaign/qa.json",
+      "sha256": "4508988246f2831e16b5e8a4af5b5c3a51a96b6e38ac3c18abd51463b6fcc7f7"
+    },
+    "archive": {
+      "path": "/workspace/dlva-unification-20261031-3/independent-unified-archive-qa-final.json",
+      "sha256": "14a6c96a7a72bd99620ef54b621e2d514b782ff4b6ca9c429786006e939f4b2b"
+    },
+    "archive_summary": {
+      "path": "/workspace/dlva-unification-20261031-3/independent-unified-archive-summary.json",
+      "sha256": "0382a8e0c6f208988c4e2ffef267f41311ae098fe08e8c625d163302066466be"
+    },
+    "extraction_units": {
+      "path": "/workspace/dlva-unification-20261031-3/extraction-qa/extraction-unit-tests.json",
+      "sha256": "4b321ff4b258da8bf3262a1974a91e3d2afcb25cd089a4b8571db96809644508"
+    },
+    "extraction_qa": {
+      "path": "/workspace/dlva-unification-20261031-3/extraction-qa/qa.json",
+      "sha256": "c79e8e3e55cc39d1cd83604e504ab2c6da3c79e0422a767941ed0c30f9f26fb5"
+    },
+    "extraction_current": {
+      "path": "/workspace/dlva-unification-20261031-3/extraction-qa/current-verifier.json",
+      "sha256": "dc2c5c6730ede49d3c53cf0991a8dbee5dbdda5d9d99563487423ae4e2eb32d6"
+    }
+  },
+  "runtime_versions": {
+    "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+    "numpy": "2.2.4",
+    "Pillow": "11.1.0",
+    "SciPy": "1.15.3",
+    "PyProj": "3.7.1",
+    "openpyxl": "3.1.5",
+    "et_xmlfile": "2.0.0"
+  },
+  "runtime_environment_limit": "Actual available versions satisfy requirements-current; requirements-audit exact pinned-environment reproduction is not claimed.",
+  "failed_checker_attempt": "Original independent-unified-archive-qa.json remains unchanged; its KeyError was a checker schema assumption, not a source/archive defect. Final checker corrected CONTENTS schema without modifying source/archive.",
+  "native_runtime_tested": false,
+  "guard_invoked": false,
+  "limits": [
+    "No source/owner/candidate edits, featurework, native/Windows/runtime execution or publication performed by this QA role.",
+    "Root stage/archive28, deterministic second packaging and later publication/readback evidence are separate root-owned checks.",
+    "Exactly one full suite per sealed source and clean extraction; no component-suite or guard repetition."
+  ]
+}

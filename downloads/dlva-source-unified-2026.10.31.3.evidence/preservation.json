@@ -1,0 +1,231 @@
+{
+  "schema": "dlva-unified-source-independent-preservation-check/1",
+  "observed_at_utc": "2026-10-31T12:42:58.325747+00:00",
+  "status": "PASS",
+  "candidate_root": "/workspace/dlva-unified-source-20261031-3",
+  "candidate_HEAD_before": "235bcf79f284188150ff21403bac9d71e568381f",
+  "candidate_HEAD_after": "235bcf79f284188150ff21403bac9d71e568381f",
+  "working_candidate_unsealed": true,
+  "baseline": "61422607177de62a4ea4b076778196146d21be43",
+  "merged_review_source_baseline": "8e4ba57525628fe1b90dde069320ab0758678154",
+  "scope": "Read-only historical-download, canonical native/overlay/contract/profile/registry and merged regional-review byte preservation. No suites, archive writes or native execution.",
+  "historical_downloads": {
+    "declared_files": 5,
+    "exactly_five": true,
+    "all_actual_files_match": true,
+    "qualified_2_and_1_fixed_identities": {
+      "2026.10.31.2": true,
+      "2026.10.31.1": true
+    },
+    "files": [
+      {
+        "path": "downloads/history/dlv-ascendance-source-2026.10.31.2.zip",
+        "edition": "2026.10.31.2",
+        "expected_bytes": 82544405,
+        "expected_sha256": "d6a92208a8874109ff4e124c00158b47311c884614a294e46f45ce6d34f969c4",
+        "actual": {
+          "bytes": 82544405,
+          "sha256": "d6a92208a8874109ff4e124c00158b47311c884614a294e46f45ce6d34f969c4"
+        },
+        "matches": true
+      },
+      {
+        "path": "downloads/history/dlv-ascendance-source-2026.10.31.1.zip",
+        "edition": "2026.10.31.1",
+        "expected_bytes": 81642444,
+        "expected_sha256": "53b2ac6f880b8b5b531008ccd3fe6d630d69911191a1eaa918f1e3c52fc693e1",
+        "actual": {
+          "bytes": 81642444,
+          "sha256": "53b2ac6f880b8b5b531008ccd3fe6d630d69911191a1eaa918f1e3c52fc693e1"
+        },
+        "matches": true
+      },
+      {
+        "path": "downloads/history/dlv-ascendance-source-2026.10.30.3.zip",
+        "edition": "2026.10.30.3",
+        "expected_bytes": 80809530,
+        "expected_sha256": "ac37bde34ba540700b52128e9d67947203c2739e37201d97e3b96949cc1fcd9d",
+        "actual": {
+          "bytes": 80809530,
+          "sha256": "ac37bde34ba540700b52128e9d67947203c2739e37201d97e3b96949cc1fcd9d"
+        },
+        "matches": true
+      },
+      {
+        "path": "downloads/DLVA-Morning-Handoff-2026-10-31.tar.gz",
+        "edition": null,
+        "expected_bytes": 29368268,
+        "expected_sha256": "36e274a32e74126c3864626dc861bfe85533a9a884da40c64995af7dd8b51446",
+        "actual": {
+          "bytes": 29368268,
+          "sha256": "36e274a32e74126c3864626dc861bfe85533a9a884da40c64995af7dd8b51446"
+        },
+        "matches": true
+      },
+      {
+        "path": "downloads/DLVA-Morning-Handoff-Readiness-Addendum-2026-10-31.tar.gz",
+        "edition": null,
+        "expected_bytes": 3333,
+        "expected_sha256": "244ecc261d37a7978cd5533dd18298a6e3d3b1e95dab48124d9959fa1d68f500",
+        "actual": {
+          "bytes": 3333,
+          "sha256": "244ecc261d37a7978cd5533dd18298a6e3d3b1e95dab48124d9959fa1d68f500"
+        },
+        "matches": true
+      }
+    ],
+    "HISTORY_sha256_before": "396976259e28549e71fd704bf9c409e7563eabe141f899dd4c28275496875149",
+    "HISTORY_sha256_after": "396976259e28549e71fd704bf9c409e7563eabe141f899dd4c28275496875149"
+  },
+  "canonical_native": {
+    "baseline_CURRENT_BUILD_git_blob": "ac56d01028cabf8128fdbd9ce08da5344ecfc791",
+    "baseline_CURRENT_BUILD_sha256": "3062e41dc69fde3f2a678f6d2f97fe0a893df5eeeea59d7a14904d93e40e5ef1",
+    "manifest_equality": true,
+    "exact391_file_inventory": true,
+    "actual_byte_hashes_match": true,
+    "files_checked": 391,
+    "bytes_checked": 833797914,
+    "mismatches": []
+  },
+  "protected_source": {
+    "baseline": "61422607177de62a4ea4b076778196146d21be43",
+    "scopes": [
+      "entire runtime-overlay",
+      "four map contract/crosswalk/preview files",
+      "FACTION-ROSTER.csv",
+      "three canonical personality/roster JSON/CSV inputs",
+      "canonical AI XML copy",
+      "historical-registry/faction-registry.json"
+    ],
+    "runtime_overlay_inventory_exact": true,
+    "files_checked": 54,
+    "bytes_checked": 25128834,
+    "materialized_LFS_files": 2,
+    "differences": [],
+    "protected_paths": [
+      "Ascendance_AI/canonical-faction-roster.csv",
+      "Ascendance_AI/canonical_mapping.json",
+      "Ascendance_AI/data/descr_campaign_ai_db_ex.xml",
+      "Ascendance_AI/personalities.json",
+      "CURRENT-REGION-CROSSWALK.json",
+      "FACTION-ROSTER.csv",
+      "PHYSICAL-ACCESS-CONTRACT.json",
+      "REGION-COUNT-CONTRACT.json",
+      "historical-registry/faction-registry.json",
+      "map_regions.native.png",
+      "runtime-overlay/ASSET-DEPENDENCIES.json",
+      "runtime-overlay/OVERLAY.json",
+      "runtime-overlay/README.md",
+      "runtime-overlay/files/data/descr_character.txt",
+      "runtime-overlay/files/data/descr_model_strat.txt",
+      "runtime-overlay/files/data/descr_sm_factions.txt",
+      "runtime-overlay/files/data/descr_sounds_accents.txt",
+      "runtime-overlay/files/data/descr_sounds_advice.txt",
+      "runtime-overlay/files/data/export_descr_advice.txt",
+      "runtime-overlay/files/data/export_descr_advice_timing.txt",
+      "runtime-overlay/files/data/export_descr_character_traits.txt",
+      "runtime-overlay/files/data/export_descr_sounds_advice.txt",
+      "runtime-overlay/files/data/export_descr_unit.txt",
+      "runtime-overlay/files/data/scripts/city_view.txt",
+      "runtime-overlay/files/data/text/english/battle.txt",
+      "runtime-overlay/files/data/text/english/campaign_descriptions.txt",
+      "runtime-overlay/files/data/text/english/event_strings.txt",
+      "runtime-overlay/files/data/text/english/event_titles.txt",
+      "runtime-overlay/files/data/text/english/expanded.txt",
+      "runtime-overlay/files/data/text/english/expanded_geo.txt",
+      "runtime-overlay/files/data/text/english/export_VnVs.txt",
+      "runtime-overlay/files/data/text/english/export_advice.txt",
+      "runtime-overlay/files/data/text/english/export_ancillaries.txt",
+      "runtime-overlay/files/data/text/english/export_buildings.txt",
+      "runtime-overlay/files/data/text/english/export_units.txt",
+      "runtime-overlay/files/data/text/english/imperial_campaign_regions_and_settlement_names.txt",
+      "runtime-overlay/files/data/text/english/menu_english.txt",
+      "runtime-overlay/files/data/text/english/names.txt",
+      "runtime-overlay/files/data/text/english/religions.txt",
+      "runtime-overlay/files/data/text/english/shared.txt",
+      "runtime-overlay/files/data/text/english/strat.txt",
+      "runtime-overlay/files/data/text/english/tooltips.txt",
+      "runtime-overlay/files/data/text/imperial_campaign_regions_and_settlement_names.txt",
+      "runtime-overlay/files/data/unit_models/battle_models.modeldb",
+      "runtime-overlay/files/data/world/maps/base/descr_regions.txt",
+      "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_events.txt",
+      "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_mercenaries.txt",
+      "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_regions_and_settlement_name_lookup.txt",
+      "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+      "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_win_conditions.txt",
+      "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/description.txt",
+      "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/radar_map1.tga",
+      "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/radar_map2.tga",
+      "runtime-overlay/files/dlva.cfg"
+    ]
+  },
+  "regional_review": {
+    "baseline": "8e4ba57525628fe1b90dde069320ab0758678154",
+    "files_checked": 177,
+    "bytes_checked": 286154015,
+    "materialized_LFS_files": 0,
+    "differences": [],
+    "added_paths": [
+      "regional-maps/HELD-REVIEW-ONLY.md"
+    ],
+    "removed_paths": [],
+    "changed_existing_paths": [],
+    "all_differences_are_markdown": true,
+    "held_review_label_present": true,
+    "canonical_rasters_activated": false,
+    "activation_basis": "Canonical data inventory and all391baseline-native byte hashes remain exact; merged regional code is labeled held review only."
+  },
+  "expected_out_of_scope_derived_AI_changes": {
+    "paths_count": 44,
+    "scope": "Audit/matrix exports and retained history, not canonical personalities/roster/AI XML source payloads",
+    "paths": [
+      "Ascendance_AI/audits/history/2026.10.30.3/lifecycle-current/README.md",
+      "Ascendance_AI/audits/history/2026.10.30.3/lifecycle-current/actors.csv",
+      "Ascendance_AI/audits/history/2026.10.30.3/lifecycle-current/audit.json",
+      "Ascendance_AI/audits/history/2026.10.30.3/lifecycle-current/validation.json",
+      "Ascendance_AI/audits/history/2026.10.31.1/lifecycle-current/README.md",
+      "Ascendance_AI/audits/history/2026.10.31.1/lifecycle-current/actors.csv",
+      "Ascendance_AI/audits/history/2026.10.31.1/lifecycle-current/audit.json",
+      "Ascendance_AI/audits/history/2026.10.31.1/lifecycle-current/validation.json",
+      "Ascendance_AI/audits/lifecycle-current/README.md",
+      "Ascendance_AI/audits/lifecycle-current/audit.json",
+      "Ascendance_AI/audits/lifecycle-current/validation.json",
+      "Ascendance_AI/matrix/current/Ascendance_Current_Personality_Matrix.xlsx",
+      "Ascendance_AI/matrix/current/README.md",
+      "Ascendance_AI/matrix/current/RECONCILIATION.json",
+      "Ascendance_AI/matrix/current/SOURCE_RECEIPT.json",
+      "Ascendance_AI/matrix/current/read_me.csv",
+      "Ascendance_AI/matrix/history/2026.10.30.3/Ascendance_Current_Personality_Matrix.xlsx",
+      "Ascendance_AI/matrix/history/2026.10.30.3/README.md",
+      "Ascendance_AI/matrix/history/2026.10.30.3/RECONCILIATION.json",
+      "Ascendance_AI/matrix/history/2026.10.30.3/SOURCE_RECEIPT.json",
+      "Ascendance_AI/matrix/history/2026.10.30.3/current_holdings.csv",
+      "Ascendance_AI/matrix/history/2026.10.30.3/directed_relations.csv",
+      "Ascendance_AI/matrix/history/2026.10.30.3/faction_matrix.csv",
+      "Ascendance_AI/matrix/history/2026.10.30.3/historical_phases.csv",
+      "Ascendance_AI/matrix/history/2026.10.30.3/historical_sources.csv",
+      "Ascendance_AI/matrix/history/2026.10.30.3/pairwise_preferences.csv",
+      "Ascendance_AI/matrix/history/2026.10.30.3/profile_variants.csv",
+      "Ascendance_AI/matrix/history/2026.10.30.3/read_me.csv",
+      "Ascendance_AI/matrix/history/2026.10.30.3/registry_links.csv",
+      "Ascendance_AI/matrix/history/2026.10.30.3/validation.csv",
+      "Ascendance_AI/matrix/history/2026.10.31.1/Ascendance_Current_Personality_Matrix.xlsx",
+      "Ascendance_AI/matrix/history/2026.10.31.1/README.md",
+      "Ascendance_AI/matrix/history/2026.10.31.1/RECONCILIATION.json",
+      "Ascendance_AI/matrix/history/2026.10.31.1/SOURCE_RECEIPT.json",
+      "Ascendance_AI/matrix/history/2026.10.31.1/current_holdings.csv",
+      "Ascendance_AI/matrix/history/2026.10.31.1/directed_relations.csv",
+      "Ascendance_AI/matrix/history/2026.10.31.1/faction_matrix.csv",
+      "Ascendance_AI/matrix/history/2026.10.31.1/historical_phases.csv",
+      "Ascendance_AI/matrix/history/2026.10.31.1/historical_sources.csv",
+      "Ascendance_AI/matrix/history/2026.10.31.1/pairwise_preferences.csv",
+      "Ascendance_AI/matrix/history/2026.10.31.1/profile_variants.csv",
+      "Ascendance_AI/matrix/history/2026.10.31.1/read_me.csv",
+      "Ascendance_AI/matrix/history/2026.10.31.1/registry_links.csv",
+      "Ascendance_AI/matrix/history/2026.10.31.1/validation.csv"
+    ]
+  },
+  "input_manifests_stable_during_check": true,
+  "source_files_modified_by_reviewer": false,
+  "discrepancies": []
+}
