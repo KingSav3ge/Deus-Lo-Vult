@@ -81,3 +81,32 @@ activation, merge, release qualification or main push occurred. Further feature
 implementation requires scoped source recovery and exact-target runtime/API
 evidence. The original full donor package is a separate input; this pass did
 not open it or re-run its source composition outputs.
+
+## Follow-up source-audit evidence
+
+Private Library `libfile_a1b340f9667c8191a31a54e5e244fe0c`, version 0,
+`DLVA-GR-Dependency-Evidence-20261031T023949Z.zip`, is 15,938 bytes with SHA-256
+`fb2b2c1dcffc8e7111e1bc479b8fe52535f8a3c42f455a5ec0da182b3319d3fc`.
+The consumer verified its archive hash, four member hashes, 81 source-ID/hash
+joins to the original mechanics metadata and all six AI module mappings. The
+upstream audit reports rehashing 88 original inputs; those originals were not
+rehashable from this metadata-only packet in the consumer executor.
+
+That source audit locates the absent satellite input in `GrimReality.txt:77`.
+No satellite token or literal require is present in any of the 32 supplied
+Squirrel files. This confirms the launcher source gap and narrows the supplied
+corpus evidence; aliases, reflection, implicit engine loading, external code
+and launcher missing-file behavior remain untested. Satellite runtime requirement
+and fatality remain **unknown**, without an optional or fatal classification.
+
+The starting-states hook remains separately optional/error-handled at
+`bgrv_political_manager.nut:25993`, with an explicit optional comment at line
+25990. All six AiExtended source mappings match the prior exact hashes. These
+findings support the existing classifications and require no validator change.
+
+`GR_Readme.txt:3` targets the Late SS6.4 campaign; lines 6–9 specify SS6.4
+installation into `mods/SS6.3` and enabling both profiles. The folder/header
+label alone is therefore insufficient evidence of a conflicting baseline.
+This source context establishes no compatibility with the DLVA target or its
+M2EX APIs. Runtime compatibility remains **untested**. The follow-up changes
+only this handoff; the 42-test implementation remains at `adf4f26`.
