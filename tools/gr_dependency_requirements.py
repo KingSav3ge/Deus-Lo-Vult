@@ -1,8 +1,8 @@
-"""Conservative load-context annotations for a lexical Squirrel inventory.
+"""Conservative structural load-context annotations for a Squirrel inventory.
 
-Only literal true/false guards are evaluated. Function bodies, flag expressions,
-catch rethrows and unmodelled scopes retain uncertainty; this is not a parser or
-an assertion about the engine's execution path.
+Compound statement boundaries are walked separately from expressions so a loop,
+handler or deferred body cannot change the following statement's classification.
+This is a lexical inventory, not a compiler, interpreter or runtime path proof.
 """
 from absorb_campaign_features import PortError
 
@@ -29,7 +29,7 @@ def combine(inherited, local):
 
 
 def annotate_imports(parsed):
-    """Return literal/dynamic calls with scope evidence and conservative states."""
+    """Inventory calls with explicit statement extents and load-context evidence."""
     pairs, stack = {}, []
     for i, (kind, value, line) in enumerate(parsed):
         if kind == "symbol" and value in ("(", "{", "["):
@@ -37,103 +37,190 @@ def annotate_imports(parsed):
         elif kind == "symbol" and value in (")", "}", "]"):
             if not stack or parsed[stack[-1]][1] != {")": "(", "}": "{", "]": "["}[value]:
                 raise PortError(f"Unbalanced Squirrel delimiter at line {line}")
-            start = stack.pop()
-            pairs[start] = i
+            pairs[stack.pop()] = i
     if stack:
         raise PortError("Unclosed Squirrel delimiter")
     found, dynamic = [], []
 
     def value(i):
-        return parsed[i][1] if i < len(parsed) else None
+        return parsed[i][1] if 0 <= i < len(parsed) else None
+
+    def symbol(i, token):
+        return 0 <= i < len(parsed) and parsed[i][0] == "symbol" and value(i) == token
+
+    def header(start, end):
+        if not symbol(start, "(") or pairs[start] >= end:
+            raise PortError("Missing or incomplete control-flow header")
+        return (start + 1, pairs[start]), pairs[start] + 1
+
+    def generic_end(start, end):
+        stop = start
+        while stop < end:
+            if stop > start and parsed[stop][0] == "identifier" and value(stop) in ("else", "catch", "case", "default"):
+                break
+            if stop > start and parsed[stop][2] > parsed[stop-1][2]:
+                if value(stop-1) not in ("=", "<", "-", ",", ".") and not any(symbol(stop, s) for s in ("{", "(")):
+                    break
+            if symbol(stop, ";"):
+                return stop + 1
+            if any(symbol(stop, s) for s in ("(", "{", "[")):
+                stop = pairs[stop] + 1
+            else:
+                stop += 1
+        return max(start + 1, stop)
+
+    def sequence(start, end):
+        nodes = []
+        while start < end:
+            item = statement(start, end)
+            nodes.append(item)
+            start = item["end"]
+        return nodes
+
+    def statement(start, end):
+        if start >= end:
+            raise PortError("Missing statement body")
+        first = value(start)
+        node = {"start": start}
+        if symbol(start, ";"):
+            return {**node, "kind": "empty", "end": start + 1}
+        if symbol(start, "{"):
+            close = pairs[start]
+            return {**node, "kind": "block", "end": close + 1, "children": sequence(start+1, close)}
+        if first == "if" and parsed[start][0] == "identifier":
+            condition, body_start = header(start+1, end)
+            body = statement(body_start, end)
+            after = body["end"]
+            other = None
+            if value(after) == "else":
+                other = statement(after+1, end)
+                after = other["end"]
+            return {**node, "kind": "if", "end": after, "condition": condition, "body": body, "other": other}
+        if first in ("for", "foreach", "while") and parsed[start][0] == "identifier":
+            condition, body_start = header(start+1, end)
+            body = statement(body_start, end)
+            return {**node, "kind": "loop", "end": body["end"], "condition": condition, "body": body}
+        if first == "do" and parsed[start][0] == "identifier":
+            body = statement(start+1, end)
+            after = body["end"]
+            if value(after) != "while":
+                raise PortError("Missing do/while condition")
+            condition, after = header(after+1, end)
+            return {**node, "kind": "loop", "end": after + int(symbol(after, ";")), "condition": condition, "body": body}
+        if first == "switch" and parsed[start][0] == "identifier":
+            condition, body_start = header(start+1, end)
+            if not symbol(body_start, "{"):
+                raise PortError("Missing switch body")
+            body = statement(body_start, end)
+            return {**node, "kind": "loop", "end": body["end"], "condition": condition, "body": body}
+        if first in ("case", "default") and parsed[start][0] == "identifier":
+            stop = start + 1
+            while stop < end and not symbol(stop, ":"):
+                if any(symbol(stop, s) for s in ("(", "{", "[")):
+                    stop = pairs[stop] + 1
+                else:
+                    stop += 1
+            if stop >= end:
+                raise PortError("Missing switch label colon")
+            return {**node, "kind": "expression", "end": stop + 1, "span": (start+1, stop)}
+        if first == "try" and parsed[start][0] == "identifier":
+            body = statement(start+1, end)
+            after = body["end"]
+            if value(after) != "catch":
+                raise PortError("Missing try/catch handler")
+            _, handler_start = header(after+1, end)
+            handler = statement(handler_start, end)
+            rethrow = any(t[0] == "identifier" and t[1] == "throw" for t in parsed[handler["start"]:handler["end"]])
+            return {**node, "kind": "try", "end": handler["end"], "body": body, "handler": handler,
+                    "catch_line": parsed[after][2], "rethrow": rethrow}
+        if first == "function" and parsed[start][0] == "identifier":
+            params = start + 1
+            while params < end and not symbol(params, "("):
+                params += 1
+            arguments, body_start = header(params, end)
+            body = statement(body_start, end)
+            return {**node, "kind": "deferred", "end": body["end"], "condition": arguments, "body": body}
+        if first == "class" and parsed[start][0] == "identifier":
+            body_start = start + 1
+            while body_start < end and not symbol(body_start, "{"):
+                if any(symbol(body_start, s) for s in ("(", "[")):
+                    body_start = pairs[body_start] + 1
+                else:
+                    body_start += 1
+            if body_start >= end:
+                raise PortError("Missing class body")
+            body = statement(body_start, end)
+            return {**node, "kind": "deferred", "end": body["end"], "condition": (start+1, body_start), "body": body}
+        stop = generic_end(start, end)
+        return {**node, "kind": "expression", "end": stop, "span": (start, stop)}
 
     def call(i, context):
         kind, name, line = parsed[i]
-        if kind != "identifier" or name != "require" or value(i+1) != "(":
+        if kind != "identifier" or name != "require" or not symbol(i+1, "("):
             return
-        if i and value(i-1) in (".", ":"):
-            return  # Member methods are not established loader calls.
+        if symbol(i-1, "."):
+            return  # Object methods do not establish loader calls.
+        root = symbol(i-1, ":") and symbol(i-2, ":")
         evidence = context or [{"kind": "top_level", "reason": "uncaught literal load-context call"}]
-        record = {"line": line, "requirement": requirement(context), "evidence": evidence}
+        record = {"line": line, "requirement": requirement(context), "evidence": evidence,
+                  "call_form": "root_qualified" if root else "unqualified"}
         if pairs[i+1] == i+3 and parsed[i+2][0] == "string":
             found.append({"name": value(i+2), **record})
         else:
             dynamic.append({**record, "status": "dynamic_or_nonliteral_require_needs_review"})
 
     def expression(start, end, context):
-        if any(parsed[i][0] == "symbol" and value(i) == "@" for i in range(start, end)):
+        # Do not borrow operators or lambdas from a nested/deferred brace scope.
+        surface, i = [], start
+        while i < end:
+            if symbol(i, "{"):
+                i = pairs[i] + 1
+            else:
+                surface.append(i)
+                i += 1
+        if any(symbol(i, "@") for i in surface):
             context = context + [{"kind": "unknown", "reason": "lambda invocation path not evaluated"}]
-        # Short-circuit and ternary execution is not evaluated.
-        if any(parsed[i][0] == "symbol" and value(i) in ("?", "&", "|") for i in range(start, end)):
+        if any(any(symbol(i, s) for s in ("?", "&", "|")) for i in surface):
             context = context + [{"kind": "guard", "value": None, "reason": "unevaluated expression control flow"}]
         i = start
         while i < end:
             call(i, context)
-            if parsed[i][0] == "symbol" and value(i) == "{":
-                sequence(i+1, pairs[i], context + [{"kind": "unknown", "reason": "function/table/nested scope not evaluated"}])
+            if symbol(i, "{"):
+                nested = context + [{"kind": "unknown", "reason": "function/table/nested scope not evaluated"}]
+                for child in sequence(i+1, pairs[i]):
+                    annotate(child, nested)
                 i = pairs[i] + 1
             else:
                 i += 1
 
-    def sequence(start, end, context):
-        while start < end:
-            start = statement(start, end, context)
-
-    def statement(start, end, context):
-        first = value(start)
-        if first == ";":
-            return start + 1
-        if first == "{" and parsed[start][0] == "symbol":
-            sequence(start+1, pairs[start], context)
-            return pairs[start] + 1
-        if first == "if" and value(start+1) == "(":
-            close = pairs[start+1]
-            expression(start+2, close, context)
-            condition = parsed[start+2:close]
+    def annotate(node, context):
+        kind = node["kind"]
+        if kind == "block":
+            for child in node["children"]:
+                annotate(child, context)
+        elif kind == "expression":
+            expression(*node["span"], context)
+        elif kind == "if":
+            expression(*node["condition"], context)
+            condition = parsed[slice(*node["condition"])]
             literal = None
             if len(condition) == 1 and condition[0][0] == "identifier":
                 literal = {"true": True, "false": False}.get(condition[0][1])
-            guard = {"kind": "guard", "value": literal,
-                     "expression": " ".join(t[1] for t in condition), "line": parsed[start][2]}
-            after = statement(close+1, end, context + [guard])
-            if value(after) == "else":
-                other = {**guard, "value": None if literal is None else not literal, "branch": "else"}
-                after = statement(after+1, end, context + [other])
-            return after
-        if first == "try" and value(start+1) == "{":
-            close = pairs[start+1]
-            catch = close + 1
-            if value(catch) == "catch" and value(catch+1) == "(":
-                body = pairs[catch+1] + 1
-                if value(body) == "{":
-                    catch_end = pairs[body]
-                    rethrow = any(t[0] == "identifier" and t[1] == "throw" for t in parsed[body+1:catch_end])
-                    handling = {"kind": "unknown" if rethrow else "caught", "line": parsed[catch][2],
-                                "reason": "catch may rethrow" if rethrow else "catch without lexical throw; fallback outcome untested"}
-                    sequence(start+2, close, context + [handling])
-                    sequence(body+1, catch_end, context + [{"kind": "guard", "value": None, "reason": "catch executes on exception"}])
-                    return catch_end + 1
-            sequence(start+2, close, context + [{"kind": "unknown", "reason": "unmodelled try handler"}])
-            return close + 1
-        # Treat a generic statement's nested braces as unknown invocation scopes.
-        if first in ("for", "foreach", "while", "do", "switch", "class"):
-            context = context + [{"kind": "unknown", "reason": "unmodelled control-flow statement"}]
-        stop = start
-        while stop < end:
-            if stop > start and parsed[stop][0] == "identifier" and value(stop) == "else":
-                break
-            if stop > start and parsed[stop][2] > parsed[stop-1][2]:
-                # Multiline declarations/calls inside delimiters are skipped below.
-                if value(stop-1) not in ("=", "<", "-", ",", ".") and value(stop) not in ("{", "("):
-                    break
-            if parsed[stop][0] == "symbol" and value(stop) == ";":
-                stop += 1
-                break
-            if parsed[stop][0] == "symbol" and value(stop) in ("(", "{", "["):
-                stop = pairs[stop] + 1
-            else:
-                stop += 1
-        expression(start, stop, context)
-        return max(start+1, stop)
+            guard = {"kind": "guard", "value": literal, "expression": " ".join(t[1] for t in condition),
+                     "line": parsed[node["start"]][2]}
+            annotate(node["body"], context + [guard])
+            if node["other"]:
+                annotate(node["other"], context + [{**guard, "value": None if literal is None else not literal, "branch": "else"}])
+        elif kind in ("loop", "deferred"):
+            scope = context + [{"kind": "unknown", "reason": "unmodelled control-flow statement" if kind == "loop" else "function/class invocation not evaluated"}]
+            expression(*node["condition"], scope)
+            annotate(node["body"], scope)
+        elif kind == "try":
+            handling = {"kind": "unknown" if node["rethrow"] else "caught", "line": node["catch_line"],
+                        "reason": "catch may rethrow" if node["rethrow"] else "catch without lexical throw; fallback outcome untested"}
+            annotate(node["body"], context + [handling])
+            annotate(node["handler"], context + [{"kind": "guard", "value": None, "reason": "catch executes on exception"}])
 
-    sequence(0, len(parsed), [])
+    for node in sequence(0, len(parsed)):
+        annotate(node, [])
     return found, dynamic
