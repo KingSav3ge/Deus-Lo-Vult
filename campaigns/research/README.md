@@ -212,3 +212,16 @@ A June-wide window preserves the disagreement;21June remains an uninspected
 Ayala's loss-population caution prevents turning reported totals into units.
 No forced outcome, institutional merger or exact Moclín region join is emitted.
 Full chronicle/manuscript and Arabic comparison remain open. Next1337 anchors.
+
+## Batch014:1337 Aquitaine documentary preparation
+
+Gascon RollC61/49 m40 entries1–2 supply two document dates; the calendar is
+separate from its editorial introduction. Shipping authority and victuals office
+appointment establish neither sailing nor deliveries or continuous office.
+A secondary confiscation account remains year-level context pending the actual
+instrument. Legal declaration, notification, possession and conquest are distinct.
+No force is spawned and no war/ownership/title state changes. Southampton host
+timed out; the project's gasconrolls.org edition text was accessible. Manuscript
+images/Latin and confiscation instruments remain uninspected. Next1378 schism.
+Raw-overlay provenance correction013 stays separately pinned and its coordinator
+exact-repro follow-up remains open. New builds verify actual raw overlay bytes.

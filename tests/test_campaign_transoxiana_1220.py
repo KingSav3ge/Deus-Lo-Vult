@@ -29,7 +29,7 @@ class TransoxianaTests(unittest.TestCase):
         with self.assertRaises(ValueError):b.build(self.root,out)
         self.assertFalse(out.exists())
     def test_build_preserves_nine_starts_and_new_research(self):
-        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,7))
+        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,9))
         d=b.read(out,'campaign_1220/scenario-inputs.json');self.assertEqual(d['historical_research'][0]['packet']['id'],self.packet()['id'])
         self.assertIsNone(d['scenario']['exact_start_date']);self.assertTrue(all(x is None for x in d['scenario']['starting_state'].values()))
         self.assertTrue(self.packet()['native_adapter_blocked'])
