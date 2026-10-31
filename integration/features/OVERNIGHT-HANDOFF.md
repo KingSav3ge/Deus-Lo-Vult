@@ -1,5 +1,8 @@
 # DLVA feature tooling and private source review
 
+For the scoped dependency-validator successor, see
+[DEPENDENCY-VALIDATION-HANDOFF.md](DEPENDENCY-VALIDATION-HANDOFF.md).
+
 Selected baseline: main `61422607177de62a4ea4b076778196146d21be43`, Source Edition `2026.10.30.3`.
 
 This branch adds independently authored source-inspection, candidate-composition and reference-packaging tools plus 20 passing regression tests. It changes no native game files, installed game, executable, default loader or engine setting. Native runtime testing remains stopped.
