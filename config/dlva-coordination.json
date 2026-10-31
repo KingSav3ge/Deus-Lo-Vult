@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "edition": "2026.10.31.4",
+  "edition": "2026.10.31.5",
   "qualification": "source_editor_checkpoint",
   "primary_branch": "main",
   "previous_primary_commit": "8e4ba57525628fe1b90dde069320ab0758678154",
@@ -272,7 +272,7 @@
   "checks": {
     "status": "Actual new source/archive/extraction outcomes recorded externally",
     "report": "reports/coordinator/qualification.json",
-    "external_candidate_qualification": "downloads/dlva-source-unified-2026.10.31.4.qualification.json",
+    "external_candidate_qualification": "downloads/dlva-source-only-2026.10.31.5.qualification.json",
     "native_tested": false
   },
   "native_qualification": {
@@ -300,7 +300,7 @@
   "publication": {
     "actual_branch": "main",
     "authority": "Ian12:08/12:18/12:20/12:21 explicitly authorizes unifiedmain andsource workspace parity; no runtime orPRapproval",
-    "receipt": "downloads/dlva-source-unified-2026.10.31.4.qualification.json"
+    "receipt": "downloads/dlva-source-only-2026.10.31.5.qualification.json"
   },
   "cycle_scope": {
     "type": "all_completed_source_unification",
@@ -321,12 +321,24 @@
   ],
   "distribution_origin": {
     "actual_branch": "main",
-    "preparation_branch": "dlva/integration/source-sync-20261031-4",
-    "canonical_main_before_unification": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5",
+    "preparation_branch": "dlva/integration/source-sync-20261031-5",
+    "canonical_main_before_unification": "2a1a29f399e667917f46456db9054938c9b698c5",
     "integration_anchor": "5ce60ecea1dd18ccc4a0919d4a717383648a266e",
-    "state": "reconciled_source_only_distribution",
+    "state": "hydrated_source_only_no_new_archives",
     "publication_identity": "Final source/artifact/main identities recorded externally after sealing; no self-reference",
-    "prior_qualified_source_artifact": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5"
+    "prior_qualified_source_artifact": "2a1a29f399e667917f46456db9054938c9b698c5"
   },
-  "windows_validation_status": "docs/WINDOWS-VALIDATION-STATUS.json"
+  "windows_validation_status": "docs/WINDOWS-VALIDATION-STATUS.json",
+  "source_distribution": {
+    "kind": "hydrated_git_checkout",
+    "repository": "https://github.com/KingSav3ge/Deus-Lo-Vult.git",
+    "branch": "main",
+    "editor_data_directory": "data",
+    "campaign": "Ascendance_Editing",
+    "requires_LFS_hydration": true,
+    "archive_required": false,
+    "retained_optional_archives": [
+      "optional-review/J04/DLVA-J04-conservative-old-world.zip"
+    ]
+  }
 }

@@ -291,7 +291,10 @@ def verify(root=ROOT):
         require(type(inventory['files']) is dict and set(inventory['files']) == {
             p.relative_to(root/folder).as_posix() for p in (root/folder).rglob('*') if p.is_file()
             and p.relative_to(root/folder).as_posix() != 'CONTENTS.json'}, 'J04 attachment file set differs')
+        source_only = b.get('source_distribution', {}).get('kind') == 'hydrated_git_checkout'
         for relative, record in inventory['files'].items():
+            if source_only and relative == 'DLVA-J04-conservative-old-world.zip':
+                continue
             match(folder+'/'+safe_relative(relative), record)
         candidate = load(folder+'/CANDIDATE.json')
         require(fingerprint(folder+'/CANDIDATE.json')['sha256'] == J04_MANIFEST
@@ -299,20 +302,43 @@ def verify(root=ROOT):
                 'J04 candidate identity differs')
         false_flags(candidate, ['promotable', 'native_runtime_tested'])
         packet = folder+'/DLVA-J04-conservative-old-world.zip'
-        require(fingerprint(packet)['sha256'] == J04_PACKET, 'J04 packet differs')
-        with zipfile.ZipFile(path(packet)) as archive:
-            members = zip_members(archive)
-            expected = {'CANDIDATE.json'} | {'data/world/maps/base/'+n for n in candidate['maps']}
+        if source_only:
+            # A completed optional archive is retained by immutable identity only.
+            # Source checkout never needs to hydrate or unpack it for the editor.
+            p = path(packet)
+            record = hash_record(inventory['files']['DLVA-J04-conservative-old-world.zip'])
+            with p.open('rb') as stream:
+                head = stream.read(256)
+                if head.startswith(b'version https://git-lfs.github.com/spec/v1'):
+                    pointer = re.fullmatch(rb'version https://git-lfs.github.com/spec/v1\noid sha256:([0-9a-f]{64})\nsize ([0-9]+)\n', head)
+                    require(pointer is not None and p.stat().st_size == len(head)
+                            and pointer[1].decode() == record['sha256'] == J04_PACKET
+                            and int(pointer[2]) == record['bytes'], 'held archive pointer identity differs')
+                else:
+                    stream.seek(0)
+                    require(stream_record(stream) == record and record['sha256'] == J04_PACKET,
+                            'retained archive bytes differ')
             require(set(candidate['maps']) == {'map_heights.tga', 'map_heights.hgt', 'map_roughness.tga'}
-                    and set(members) == expected, 'J04 ZIP member set differs')
-            require(archive.read('CANDIDATE.json') == path(folder+'/CANDIDATE.json').read_bytes(), 'J04 ZIP manifest differs')
-            for name, row in candidate['maps'].items():
-                member = 'data/world/maps/base/'+name
-                require(row['before_sha256'] == native['world/maps/base/'+name]['sha256'], 'J04 requires different active baseline bytes')
-                with archive.open(member) as stream:
-                    actual = stream_record(stream)
-                require(actual == hash_record({'bytes': row['bytes'], 'sha256': row['after_sha256']}), 'J04 ZIP terrain bytes differ')
-        finish(stage, {'attachment_files': len(inventory['files']), 'ZIP_members': len(members), 'applied': False})
+                    and all(row['before_sha256'] == native['world/maps/base/'+name]['sha256']
+                            for name, row in candidate['maps'].items()), 'held packet baseline differs')
+            finish(stage, {'attachment_files': len(inventory['files']),
+                           'historical_packet_sha256': J04_PACKET, 'archive_hydration_required': False,
+                           'archive_unpacked': False, 'applied': False})
+        else:
+            require(fingerprint(packet)['sha256'] == J04_PACKET, 'J04 packet differs')
+            with zipfile.ZipFile(path(packet)) as archive:
+                members = zip_members(archive)
+                expected = {'CANDIDATE.json'} | {'data/world/maps/base/'+n for n in candidate['maps']}
+                require(set(candidate['maps']) == {'map_heights.tga', 'map_heights.hgt', 'map_roughness.tga'}
+                        and set(members) == expected, 'J04 ZIP member set differs')
+                require(archive.read('CANDIDATE.json') == path(folder+'/CANDIDATE.json').read_bytes(), 'J04 ZIP manifest differs')
+                for name, row in candidate['maps'].items():
+                    member = 'data/world/maps/base/'+name
+                    require(row['before_sha256'] == native['world/maps/base/'+name]['sha256'], 'J04 requires different active baseline bytes')
+                    with archive.open(member) as stream:
+                        actual = stream_record(stream)
+                    require(actual == hash_record({'bytes': row['bytes'], 'sha256': row['after_sha256']}), 'J04 ZIP terrain bytes differ')
+            finish(stage, {'attachment_files': len(inventory['files']), 'ZIP_members': len(members), 'applied': False})
 
         stage = 'readiness_provenance_and_correction_limits'
         provenance = load(m['source_library_provenance'])
@@ -339,7 +365,7 @@ def verify(root=ROOT):
         if 'source_portability_correction' in m:
             stage = 'portable_source_correction_and_retained_windows_hold'
             correction = m['source_portability_correction']
-            require(correction['baseline'] == m['prior_canonical_main']
+            require(correction['baseline'] == m.get('portability_baseline', m['prior_canonical_main'])
                     and correction['editor_diagnostic_owner_pin'] == m['selected_sources']['editor_diagnostics'],
                     'source correction provenance differs')
             false_flags(correction, ['Windows_execution_rerun', 'runtime_identity_guard_changed',

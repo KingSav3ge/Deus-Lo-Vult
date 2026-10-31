@@ -1,17 +1,12 @@
-DLVA SOURCE EDITION2026.10.31.4 — EDITOR SOURCE, RENDER NOT YET VERIFIED
+DLVA SOURCE EDITION2026.10.31.5 — USE THE HYDRATED SOURCE DIRECTORY
 
-Download the one hydrated ZIP from README.md and extract into a fresh directory.
-When Campaign Editor asks for the data directory, select <extracted>/dlv_ascendance/data,
-then campaign Ascendance_Editing. Its scenario is data/world/maps/campaign/Ascendance_Editing/descr_strat.txt;
-base images are together under data/world/maps/base. Verify the actual selected/resolved paths with the existing Windows owner.
-Preserve unsaved editor work; no automatic reload, close or replacement of a working mod is instructed.
+No new ZIP/archive is required or produced. Use the main Git checkout with required GitLFS assets hydrated.
+An actual map_regions.tga must be type2/24bpp/4080x2040, not133-byte pointer text; heights are8161x4081 with the original signedfloat32HGT.
 
-Keep the TGA physical layers and original signed-float32 HGT together. Current canonical regions4080x2040,
-heights8161x4081. Actual source headers and manifest hashes are checked, not an observed GUI render.
-GitHub Code/Download ZIP can contain LFS pointer text. Use the primary ZIP or an exactly hydrated Git checkout.
-Do not convert pointers to images or substitute another candidate. J04 remains OPTIONAL REVIEW only; do not apply it here.
+The existing Windows task reports this Steam copy is fully hydrated and all391native hashes match:
+C:\Program Files (x86)\Steam\steamapps\common\Medieval II Total War\mods\Deus-Lo-Vult-main\data
+Select that data folder and campaign Ascendance_Editing. For a separate exact hydrated source checkout, its data subfolder is the corresponding editor input. Protect unsaved work before changing selections.
 
-Read docs/editor-diagnostics/EDITOR-LOAD-INCIDENT.md and docs/WINDOWS-VALIDATION-STATUS.md.
-The separate old editor-copy99-asset repair is complete by Windows relay, but its reload/render is unobserved.
-Python portability corrections do not clear the retained Windows capture-identity/symlink failures or establish native playability.
-No game launch, install/config/cache change, broad desktop cutover or source-library change is instructed.
+The old screenshot’s C:\Modding\...\Medieval II Total War EX map paths were reported absent at17:05UTC. Do not use that stale path as evidence about the repaired Steam copy or modify the migration tree. No current editor process or actual render was observed; desktop control initialization failed twice with kernel-assets path os error3. The existing Windows/map owners coordinate the minimal manual open/select step.
+
+Keep all physical layers and signedHGT together. Do not apply/stack J04. Optional and historical ZIP pointers are not editor images and need no hydration for this source workflow. Required TGA/HGT pointers are rejected. Read docs/WINDOWS-VALIDATION-STATUS.md: old failed results remain failed and current full Windows validation is unrun. Editor loading does not certify native game/campaign playability.

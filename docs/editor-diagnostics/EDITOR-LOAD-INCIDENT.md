@@ -94,3 +94,7 @@ close/discard/restart the editor merely to test a hypothesis.
 No editor load or bounded repair has been observed by this owner yet. The next
 required action is the read-only Windows bridge capture and actual selected-path
 verification. Native campaign/gameplay remains outside this incident.
+
+## Coordinator relay —17:04/17:05UTC
+
+The existing Windows bridge parsed/executed the PR15script and restored99pointers in the exact Steam mod. All391native hashes match;98TGAs decode; signedHGT is finite. Before/after1861files show exactly99changes,0added/deleted/unexpected;2historicalZIPpointers were left untouched. The screenshot’s separateC:\Modding\...\Medieval II Total War EX map files are now absent. No editor process or render was observed. Desktop UI initialization failed twice with kernel-assets path os error3; a minimal manual selection of the repaired Steam data folder plus Ascendance_Editing was requested. These are delegated host facts, not cloud execution or full Windows-suite clearance. ZIP delivery is retired.

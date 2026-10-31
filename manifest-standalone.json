@@ -1,5 +1,5 @@
 {
-  "checkpoint": "dlva-source-edition-20261031.4",
+  "checkpoint": "dlva-source-edition-20261031.5",
   "status": "source_editor_checkpoint_Windows_and_render_unqualified",
   "counts": {
     "region_definitions": 1874,
@@ -40,9 +40,10 @@
     "downloads",
     "__pycache__",
     ".venv",
-    "reports/current-build-validation.json"
+    "reports/current-build-validation.json",
+    "optional-review/J04/DLVA-J04-conservative-old-world.zip"
   ],
-  "inventory_policy": "active_data describes native bytes. PACKAGE-CONTENTS.json is the actual source payload inventory; it excludes itself and reports/current-build-validation.json to avoid cycles. The external ZIP receipt hashes every packaged member including both.",
+  "inventory_policy": "Required hydrated source bytes are inventoried; self/current report, downloads/history and the retained optional J04 archive reference are excluded. Verify working bytes against Git/LFS identities.",
   "active_data": {
     "descr_climates.txt": {
       "bytes": 7094,
@@ -1612,7 +1613,7 @@
   "runtime_verified_playable": false,
   "runtime_map_compatibility": "validation/runtime-map-compatibility/changes.json",
   "map_refinement": "validation/map-refinement-v1/changes.json",
-  "edition": "2026.10.31.4",
+  "edition": "2026.10.31.5",
   "qualification": "source_editor_checkpoint",
   "components": {
     "map": "river-source-refinement-v1",
@@ -1634,12 +1635,24 @@
   "native_data_changed_from_previous_edition": false,
   "distribution_origin": {
     "actual_branch": "main",
-    "preparation_branch": "dlva/integration/source-sync-20261031-4",
-    "canonical_main_before_unification": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5",
+    "preparation_branch": "dlva/integration/source-sync-20261031-5",
+    "canonical_main_before_unification": "2a1a29f399e667917f46456db9054938c9b698c5",
     "integration_anchor": "5ce60ecea1dd18ccc4a0919d4a717383648a266e",
-    "state": "reconciled_source_only_distribution",
+    "state": "hydrated_source_only_no_new_archives",
     "publication_identity": "Final source/artifact/main identities recorded externally after sealing; no self-reference",
-    "prior_qualified_source_artifact": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5"
+    "prior_qualified_source_artifact": "2a1a29f399e667917f46456db9054938c9b698c5"
   },
-  "windows_validation_status": "docs/WINDOWS-VALIDATION-STATUS.json"
+  "windows_validation_status": "docs/WINDOWS-VALIDATION-STATUS.json",
+  "source_distribution": {
+    "kind": "hydrated_git_checkout",
+    "repository": "https://github.com/KingSav3ge/Deus-Lo-Vult.git",
+    "branch": "main",
+    "editor_data_directory": "data",
+    "campaign": "Ascendance_Editing",
+    "requires_LFS_hydration": true,
+    "archive_required": false,
+    "retained_optional_archives": [
+      "optional-review/J04/DLVA-J04-conservative-old-world.zip"
+    ]
+  }
 }

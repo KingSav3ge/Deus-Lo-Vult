@@ -1,4 +1,4 @@
-# Unified source readiness — 2026.10.31.4
+# Unified source readiness — 2026.10.31.5
 
 Use the [root README](../README.md) for the current main commit, ZIP and actual qualification/publication record. Main becomes authoritative for this edition after publication. Merged PR history and inherited `.30.3` metadata do not themselves qualify the merged tree. This delivery is source-only; playability remains unverified.
 
@@ -37,3 +37,7 @@ The read-only desktop inventory at approximately 12:38Z reports that the full-pa
 ## Current source reconciliation
 
 This edition includes reviewed diagnostic source at `5ce60ecea1dd18ccc4a0919d4a717383648a266e`, the restored data-folder/campaign guide, and confirmed UTF-8/POSIX receipt corrections. [Windows validation status](WINDOWS-VALIDATION-STATUS.md) preserves the failed `.3` run (467tests,5failures,43errors) and the archive error. This edition has not run on Windows; identity/symlink holds and editor-render uncertainty remain. No native files, game installs, SourceLibrary files or desktop cutover were changed by this source reconciliation.
+
+## Source delivery and latest editor status
+
+The active source is the hydrated main checkout; no newZIP/archive is generated. Previously completed archives are historical only. The17:04Windows relay verifies391native files and99exact-OIDhydrations in the Steam copy; all98TGAs decode and signedHGT is finite. The screenshot’s C:\Modding path is absent at17:05. Actual editor render remains unobserved and desktop automation cannot initialize. Follow OPEN-IN-EDITOR.txt for the minimal manual data-folder/campaign selection. See WINDOWS-VALIDATION-STATUS.md for unchanged full-suite/cutover holds.

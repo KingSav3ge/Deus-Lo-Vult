@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED_DIRS = {'.git', 'downloads', '__pycache__', '.venv'}
 REPORT = 'reports/current-build-validation.json'
+RETAINED_OPTIONAL_ARCHIVE = 'optional-review/J04/DLVA-J04-conservative-old-world.zip'
 
 
 def sha(path):
@@ -21,9 +22,14 @@ def sha(path):
 
 
 def payload_files(root=ROOT):
+    build_path = root/'CURRENT-BUILD.json'
+    source_only = (build_path.is_file() and json.loads(build_path.read_text(encoding='utf-8'))
+                   .get('source_distribution', {}).get('kind') == 'hydrated_git_checkout')
     for p in sorted(root.rglob('*')):
         rel = p.relative_to(root)
         if any(part in EXCLUDED_DIRS for part in rel.parts) or p.name == '.git':
+            continue
+        if source_only and rel.as_posix() == RETAINED_OPTIONAL_ARCHIVE:
             continue
         if p.is_symlink():
             raise ValueError(f'Symlink in delivery: {rel}')
@@ -75,8 +81,19 @@ def verify(root=ROOT, archive=False):
               {d['workstream']: d['commit'] for d in coordination['selected_deliveries']})
     expected = json.loads((root/'PACKAGE-CONTENTS.json').read_text(encoding='utf-8'))
     check('current_payload_inventory_exact', inventory(root) == expected['files'])
-    check('single_current_download_policy', build['current_download'] == 'downloads/dlv-ascendance-current.zip'
-          and not list((root/'downloads').glob('ascendance-*.zip')))
+    distribution = build.get('source_distribution', {})
+    if distribution.get('kind') == 'hydrated_git_checkout':
+        check('single_authoritative_hydrated_source_policy',
+              distribution == source.get('source_distribution') == repo.get('source_distribution')
+              == coordination.get('source_distribution')
+              and distribution.get('branch') == 'main'
+              and distribution.get('archive_required') is False
+              and distribution.get('requires_LFS_hydration') is True
+              and distribution.get('retained_optional_archives') == [RETAINED_OPTIONAL_ARCHIVE]
+              and 'current_download' not in build)
+    else:
+        check('single_current_download_policy', build['current_download'] == 'downloads/dlv-ascendance-current.zip'
+              and not list((root/'downloads').glob('ascendance-*.zip')))
 
     # The inspected, published V3 checker validates native RGB, markers, access and HGT.
     capture = io.StringIO()
@@ -171,7 +188,10 @@ def verify(root=ROOT, archive=False):
     audit = json.loads((root/'reports/consolidation/branch-audit.json').read_text(encoding='utf-8'))
     check('eight_source_branches_dispositioned', len(audit['branches']) == 8
           and all(row['commit'] and row['disposition'] for row in audit['branches']))
-    if archive:
+    if archive and distribution.get('archive_required') is False:
+        check('no_active_archive_in_hydrated_source_workflow', False,
+              'Use source verification without --archive; existing archives are historical only.')
+    elif archive:
         p = root/build['current_download']
         receipt = json.loads(p.with_suffix('.zip.receipt.json').read_text(encoding='utf-8'))
         check('archive_checksum_and_size', sha(p) == receipt['sha256'] and p.stat().st_size == receipt['bytes'])

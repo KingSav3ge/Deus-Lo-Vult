@@ -1,23 +1,24 @@
-# Deus Lo Vult: Ascendance — Unified Source Edition 2026.10.31.4
+# Deus Lo Vult: Ascendance — Source Edition 2026.10.31.5
 
-**Main is the single authoritative source branch. This is a source/editor checkpoint, not a playable game release.**
+**Main is the authoritative hydrated source. This is source/editor work; native playability and current Windows tool qualification remain unverified.**
 
-[DOWNLOAD THE ONE HYDRATED SOURCE ZIP](https://github.com/KingSav3ge/Deus-Lo-Vult/blob/main/downloads/dlv-ascendance-current.zip?raw=true) · [SHA-256](downloads/dlv-ascendance-current.zip.sha256) · [member receipt](downloads/dlv-ascendance-current.zip.receipt.json) · [actual qualification](downloads/dlva-source-unified-2026.10.31.4.qualification.json)
+Use this repository checkout directly. ZIP delivery is retired at Ian’s request. Existing completed archives and receipts are historical; a second compressed source copy is not needed.
 
-Start with [included/excluded pins](integration/coordinator/UNIFIED-SOURCE-MANIFEST.json), [readiness](docs/UNIFIED_READINESS.md), [campaign research](campaigns/README.md), [union research/design](historical-registry/research/union-faction-design/README.md), and [source-library provenance](docs/SOURCE_LIBRARY_PROVENANCE.md). Everything needed for the completed SOURCE work is in this single ZIP; old supplemental archives are historical, not a required chain.
+```sh
+git clone --branch main https://github.com/KingSav3ge/Deus-Lo-Vult.git
+cd Deus-Lo-Vult
+git status --short
+git lfs pull --exclude="downloads/**,optional-review/J04/*.zip"
+```
 
-Accepted campaign batches 025–027 retain their evidence limits, 18 research packets and 22 inert event contexts. The nine start dates and seasons and 54 starting-state fields remain null; no playable bookmark is established. Dependency tooling at `0f1e52e` retains its bounded static contract and `dependency_closure_verified=false`. Trait tooling includes the documented AntiTraits-tab correction. The union comparison covers five factions and 16 phases as attributed research/design, separate from the 109 canonical personality profiles and native ownership.
+For an existing checkout, inspect its status and current handoff before changing branches or files. Preserve local work and synchronize against the exact reviewed main commit; do not reset/clean the legacy57bf donor checkout. This private repository requires existing authorized access and GitLFS for actual image/height assets. Generic GitHub source exports can contain pointer text.
 
-Ian's main merges at `8e4ba57525628fe1b90dde069320ab0758678154` and previous integration `17cbbca3514a994a5b7ceae774050034c6e61159` remain ancestors. The unqualified campaign guard at publication `837a519` / implementation `f49cef8` is preserved byte-exact as held reference and excluded from active tools/tests. The owner's 243-test report and failed/superseded history remain; the guard has no independent clearance.
+Read [OPEN-IN-EDITOR.txt](OPEN-IN-EDITOR.txt), [included/excluded sources](integration/coordinator/UNIFIED-SOURCE-MANIFEST.json), [Windows status](docs/WINDOWS-VALIDATION-STATUS.md), and [current source verification](downloads/dlva-source-only-2026.10.31.5.qualification.json).
 
-All 391 active canonical native files remain identical to baseline `61422607177de62a4ea4b076778196146d21be43`. [J04 OPTIONAL REVIEW](optional-review/J04/README.md) is included with `promotable=false`. Its packet applies ONCE only to that exact baseline with CURRENT-BUILD SHA-256 `3062e41dc69fde3f2a678f6d2f97fe0a893df5eeeea59d7a14904d93e40e5ef1`; never stack it or apply it to this unified tree. The 105 platform-edge and three accumulated-rise holds remain. Merged older terrain work is held workstream/QA source; it has not replaced the active native map.
+The Windows task reports the repaired Steam `mods\Deus-Lo-Vult-main\data` matches all391native hashes, all98TGAs decode, and the signedHGT is finite. Select that **data** folder and campaign **Ascendance_Editing** in the editor, preserving unsaved work. The old `C:\Modding\...\Medieval II Total War EX` screenshot path is now reported absent. No current editor process/render was observed; host desktop control failed to initialize. Asset integrity does not establish GUI loading.
 
-**Use the primary ZIP, not GitHub Code → Download ZIP.** The latter can contain LFS pointer text which editors misread as TGA headers. This distribution verifies actual binary bytes, exact OIDs/source identities, native layouts and archive manifests. A full Git checkout requires Git LFS hydration at the exact source identity; never convert pointer text to an image or substitute another candidate's assets.
+This source reconciles user main merges, owner5ce diagnostics, and confirmed UTF-8/portable receipt-path corrections. Actual source tests and byte bindings are recorded separately; simulations are not Windows execution. The earlier Windows467-test run failed5/43 and its archive validation failed. Capture-identity/symlink holds remain; no legacy desktop cutover, game launch or install/config/cache change is performed by this repository update.
 
-The Steam loose BASE files are NOT a clean control, separate from mods/dlv_ascendance Edition .3. Read the incorporated [exact readiness addendum](docs/readiness/READINESS-ADDENDUM.md). No unchanged-control launch proposal before a clean-baseline/restoration-plan review. Native editor/engine/access/campaign/battle/end-turn/save qualification remains unrun.
+All391canonical native files remain exact baseline61422607177de62a4ea4b076778196146d21be43. J04 remains OPTIONAL REVIEW, promotable=false, exact-baseline-once-only, never applied or stacked on this source. Its completed archive may remain an unhydrated historical reference; editor data and other required assets must be real bytes. The unqualified receipt guard remains held outside active tooling. Nine dates/seasons and54starting-state fields stay null; dependency_closure_verified=false and native APIs remain untested.
 
-[Historical archives](downloads/HISTORY.json) and reports/coordinator/history preserve prior .1/.2/source packages and failed evidence byte-exact. This edition publishes no restricted donor/source-library payload, executable, game cache or private report. Metadata/Library pauses and physical-Escape runtime pause remain.
-
-See [opening instructions](OPEN-IN-EDITOR.txt) and [Windows validation status](docs/WINDOWS-VALIDATION-STATUS.md). This edition incorporates diagnostic owner `5ce60ece` and confirmed UTF-8/receipt-path corrections; the recorded Windows failures are not cleared by the two simulated portability regressions. The map owner and Windows task still need actual selected-path and render evidence.
-
-Use ordinary source tests, build_campaign_candidates.py/audit_campaign_build.py, verify_current.py and verify_unified_source.py. Final source/archive/extraction/reproducibility evidence is tied to one sealed source and recorded externally to avoid circular identities. [Next bounded work](docs/NEXT-BOUNDED-WORK.md) starts only after main and actual canonical cloud/desktop FULL-source parity is proven.
+The source-library candidate can be assessed after current tasks finish; no donor/private content is imported here. Existing owner history, failed evidence and prior source artifacts remain preserved. Cloud-environment publication is separate and is not performed.

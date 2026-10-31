@@ -1,5 +1,5 @@
-# One current source download
+# Historical artifacts and source verification records
 
-Use [dlv-ascendance-current.zip](https://github.com/KingSav3ge/Deus-Lo-Vult/blob/main/downloads/dlv-ascendance-current.zip?raw=true), its SHA-256/member receipt, and `dlva-source-unified-2026.10.31.4.qualification.json`. This is the only active full-source distribution. The primary asset uses Git LFS; download actual binary bytes through the primary link, never save its pointer text.
+The active delivery is the hydrated Git checkout on main; see the root README. There is no currentZIP download and no new archive is required. Ian withdrew ZIP delivery after the `.4` archive had already completed and published at `2a1a29f399e667917f46456db9054938c9b698c5`. That exact existing artifact, sidecars and previous receipts remain historical; nothing was recompressed.
 
-Every other archive, prior edition qualification/publication record, evidence directory and morning-handoff folder here is historical or a component research receipt. They preserve prior bytes and failed/superseded history; none replaces the current full-source ZIP. See [HISTORY.json](HISTORY.json). Runtime and native playability remain unqualified.
+All archive files here are historical, not installation requirements. DefaultLFS hydration excludes downloads and the retained optionalJ04archive. Current source-only verification records remain ordinary JSON/log files.

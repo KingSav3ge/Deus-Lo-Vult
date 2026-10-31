@@ -33,3 +33,6 @@ downloads/dlv-ascendance-current.zip filter=lfs diff=lfs merge=lfs -text
 
 # Preserve the larger published .3 ZIP by exact LFS OID; historical bytes remain unchanged.
 downloads/history/dlv-ascendance-source-2026.10.31.3.zip filter=lfs diff=lfs merge=lfs -text
+
+# Completed .4 archive is historical; preserve its exact existing LFS object.
+downloads/history/2026.10.31.4/*.zip filter=lfs diff=lfs merge=lfs -text

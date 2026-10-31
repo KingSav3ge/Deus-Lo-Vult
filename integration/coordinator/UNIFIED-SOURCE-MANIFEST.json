@@ -1,12 +1,12 @@
 {
   "schema": "dlva-unified-source-inclusion/1",
-  "edition": "2026.10.31.4",
+  "edition": "2026.10.31.5",
   "authoritative_branch": "main",
-  "prior_canonical_main": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5",
-  "prior_integration": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5",
+  "prior_canonical_main": "2a1a29f399e667917f46456db9054938c9b698c5",
+  "prior_integration": "2a1a29f399e667917f46456db9054938c9b698c5",
   "integration_anchor": "5ce60ecea1dd18ccc4a0919d4a717383648a266e",
-  "prior_qualified_artifact": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5",
-  "prior_qualified_payload": "6a2e646b73f9696343a4f5eb5a892b8f5d076b86",
+  "prior_qualified_artifact": "2a1a29f399e667917f46456db9054938c9b698c5",
+  "prior_qualified_payload": "4a2bf60b92e1cec1fbc1bb2b9fa06606d7109aca",
   "selected_sources": {
     "map_regions": "44f92c752120861f9bbd288d551dd012f3271d72",
     "ai_personalities": "6e8fdf2c19b95cc04fa11e03b5b51ffd356e601d",
@@ -72,7 +72,8 @@
     "promotable": false,
     "native_tested": false,
     "platform_edge_increases": 105,
-    "accumulated_rise_increases": 3
+    "accumulated_rise_increases": 3,
+    "archive_hydration_required": false
   },
   "held_guard": {
     "publication": "837a519d3b2b65a8091a5cd6395d701cf3dafb0b",
@@ -125,8 +126,8 @@
         "sha256": "221df06c67f0c04cdb8249a132a2b83603ee2eeab7bdf82ba4694392399753b7"
       },
       "tools/verify_current.py": {
-        "bytes": 12474,
-        "sha256": "6bb83bad62665125219524421e8dd990ffa19d14df468aa4d830e5274c78f56d"
+        "bytes": 13805,
+        "sha256": "5efcea34494450d1f421503ed44d6c29842214f018bebeb3c3b017ba1c8bf3ba"
       },
       "tests/test_faction_status_experiment.py": {
         "bytes": 11152,
@@ -158,5 +159,26 @@
       }
     }
   },
-  "windows_validation_status": "docs/WINDOWS-VALIDATION-STATUS.json"
+  "windows_validation_status": "docs/WINDOWS-VALIDATION-STATUS.json",
+  "source_distribution": {
+    "kind": "hydrated_git_checkout",
+    "repository": "https://github.com/KingSav3ge/Deus-Lo-Vult.git",
+    "branch": "main",
+    "editor_data_directory": "data",
+    "campaign": "Ascendance_Editing",
+    "requires_LFS_hydration": true,
+    "archive_required": false,
+    "retained_optional_archives": [
+      "optional-review/J04/DLVA-J04-conservative-old-world.zip"
+    ]
+  },
+  "portability_baseline": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5",
+  "source_delivery_override": {
+    "user_request": "Scratch the zip",
+    "new_archive_creation": false,
+    "prior_completed_artifact": "2a1a29f399e667917f46456db9054938c9b698c5",
+    "prior_archive_sha256": "c7ccdc79eea0e6025b6775b412d9f49d4806767d93a1011498676081a1a9a886",
+    "prior_archive_preserved_unchanged": "downloads/history/2026.10.31.4/dlv-ascendance-current.zip",
+    "current_entrypoint": "README.md"
+  }
 }

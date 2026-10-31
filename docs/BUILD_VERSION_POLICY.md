@@ -27,3 +27,7 @@ A candidate is not published merely because its edition is assigned. Record prep
 6. Retain one current generated distributable after its replacement passes and is published. Preserve original supplied archives, valid historical evidence, Git history, user saves, personal settings and reversible backups. Do not delete owner branches or unpublished work.
 
 See [COORDINATOR.md](COORDINATOR.md) for owner delivery and monitoring duties. The coordinator owns combined publication; a watcher report, saved PID, work order or green historical report cannot merge source, reload the game or certify new native behaviour.
+
+## User source-delivery override — 2026-10-31
+
+Ian withdrew compressed delivery: **“Scratch the zip.”** From Source Edition2026.10.31.5 onward, the single authoritative delivery is the hydrated Git source checkout. Do not create a replacementZIP/archive or repeat compressed/uncompressed deliveries. Already completed archives and receipts remain historical and recoverable. Current verification uses the source inventory, actual Git/LFS byte bindings and appropriate source tests; archive/extraction checks are not required for a nonexistent new archive. The old package_current command now accepts inventory-only maintenance and rejects archive creation before writing anything. Main edition increments and preservation/provenance requirements remain.
