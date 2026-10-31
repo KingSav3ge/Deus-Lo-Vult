@@ -177,3 +177,11 @@ manuscript checks, and Mayer2010 re-edition comparison, remain open. Do not
 describe this as completed critical/manuscript collation. Next obtain the May1185
 charter or critical regency/guardianship discussion before adopting a death or
 accession terminus; otherwise advance the scoped1096 actor queue.
+
+## Batch010: reported May attestations and chronology limits
+
+CES-023 is Mayer's1959/60 study, with pp183–185 text and pp184–185 images inspected.
+Two reported16May attestations remain separate from primary charter collation.
+His argument distinguishes title use from appointment and replacement from death;
+the earlier narrative date conflict remains unresolved. No death/start bound is
+changed. Delaborde43, newer criticism and guardianship evidence remain open.
