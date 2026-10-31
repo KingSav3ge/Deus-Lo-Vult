@@ -1,0 +1,104 @@
+{
+  "baseline_commit": "61422607177de62a4ea4b076778196146d21be43",
+  "parent_candidate_commit": "b06ad6f57eec191771abcc8f3d66616f1ddaeb4e",
+  "acquired_at_utc": "2026-10-31T01:43:48.806697+00:00",
+  "areas": [
+    {
+      "area": "Pyrenees",
+      "scope": [
+        -2.5,
+        41.5,
+        4.5,
+        44.5
+      ],
+      "box": [
+        5636,
+        1438,
+        5938,
+        1596
+      ],
+      "quality": {
+        "samples": 13785,
+        "before": {
+          "mean_absolute_metres": 91.44438602387646,
+          "RMS_metres": 149.2792416005608,
+          "maximum_absolute_metres": 1120.4261474609375
+        },
+        "after": {
+          "mean_absolute_metres": 21.847061082478618,
+          "RMS_metres": 32.29643423512175,
+          "maximum_absolute_metres": 315.24609375
+        }
+      },
+      "mean_absolute_reduction_metres": 69.59732494139784,
+      "changed_height_nodes": 13313,
+      "tiles": 41,
+      "parent_to_raw_coarse_difference_over_50m_nodes": 42
+    },
+    {
+      "area": "Carpathians",
+      "scope": [
+        16,
+        44,
+        27,
+        50.5
+      ],
+      "box": [
+        6152,
+        1196,
+        6652,
+        1492
+      ],
+      "quality": {
+        "samples": 66633,
+        "before": {
+          "mean_absolute_metres": 47.4142227909651,
+          "RMS_metres": 78.60009121589815,
+          "maximum_absolute_metres": 818.8282470703125
+        },
+        "after": {
+          "mean_absolute_metres": 15.658690402382298,
+          "RMS_metres": 22.213165612656,
+          "maximum_absolute_metres": 187.78009033203125
+        }
+      },
+      "mean_absolute_reduction_metres": 31.7555323885828,
+      "changed_height_nodes": 42822,
+      "tiles": 148,
+      "parent_to_raw_coarse_difference_over_50m_nodes": 1084
+    },
+    {
+      "area": "Balkans",
+      "scope": [
+        13,
+        36,
+        29,
+        46
+      ],
+      "box": [
+        6126,
+        1378,
+        6840,
+        1822
+      ],
+      "quality": {
+        "samples": 91883,
+        "before": {
+          "mean_absolute_metres": 85.76457163068731,
+          "RMS_metres": 134.0592685486462,
+          "maximum_absolute_metres": 1146.41162109375
+        },
+        "after": {
+          "mean_absolute_metres": 20.262800386947255,
+          "RMS_metres": 28.832059732662657,
+          "maximum_absolute_metres": 356.806396484375
+        }
+      },
+      "mean_absolute_reduction_metres": 65.50177124374005,
+      "changed_height_nodes": 73788,
+      "tiles": 242,
+      "parent_to_raw_coarse_difference_over_50m_nodes": 3259
+    }
+  ],
+  "interpretation": "Predefined windows compared per protected interior land node. Same provider hierarchy; differences over 50m from raw zoom5 can include preserved platforms and land encoding clamps, not just Alpine overlap. Pyrenees selected for largest mean absolute reduction and small nonoverlapping scope."
+}

@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "checks": {
+    "existing_16_physical_checks_pass_before_elevation": true,
+    "reference_land_water_sentinels_match": true,
+    "Serbia_Thessaly_and_Attica_connected_on_land_or_existing_crossings": true
+  },
+  "points": [
+    {
+      "name": "Adriatic water",
+      "lon_lat": [
+        16,
+        42
+      ],
+      "image_xy": [
+        3149,
+        778
+      ],
+      "expected_land": false,
+      "actual_land": false,
+      "pass": true
+    },
+    {
+      "name": "Aegean water",
+      "lon_lat": [
+        25,
+        38.5
+      ],
+      "image_xy": [
+        3326,
+        851
+      ],
+      "expected_land": false,
+      "actual_land": false,
+      "pass": true
+    },
+    {
+      "name": "Serbian mainland",
+      "lon_lat": [
+        20.3,
+        44.5
+      ],
+      "image_xy": [
+        3202,
+        727
+      ],
+      "expected_land": true,
+      "actual_land": true,
+      "pass": true
+    },
+    {
+      "name": "Thessaly mainland",
+      "lon_lat": [
+        21,
+        39.5
+      ],
+      "image_xy": [
+        3251,
+        830
+      ],
+      "expected_land": true,
+      "actual_land": true,
+      "pass": true
+    },
+    {
+      "name": "Attica interior",
+      "lon_lat": [
+        23.5,
+        38.2
+      ],
+      "image_xy": [
+        3302,
+        857
+      ],
+      "expected_land": true,
+      "actual_land": true,
+      "pass": true
+    }
+  ],
+  "reference_land_to_authored_water_cells_in_window": 392,
+  "reference_water_to_retained_land_cells_in_window": 0,
+  "coastline_disposition": "Unchanged: no verified coastline defect found in this bounded pass. Current geography is the pinned generalized Natural Earth land/lake source with declared gameplay water cuts and retained marker carriers. Land-water sentinels, shared-node signs and mainland/crossing connectivity pass. This does not certify every local or medieval shoreline.",
+  "native_runtime_tested": false
+}
