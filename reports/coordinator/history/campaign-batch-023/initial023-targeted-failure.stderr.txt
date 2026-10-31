@@ -1,0 +1,18 @@
+test_access_limit_survives_build_and_notices_have_no_effects (test_campaign_documents_1415.Documents1415Tests.test_access_limit_survives_build_and_notices_have_no_effects) ... FAIL
+
+======================================================================
+FAIL: test_access_limit_survives_build_and_notices_have_no_effects (test_campaign_documents_1415.Documents1415Tests.test_access_limit_survives_build_and_notices_have_no_effects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/dlva-campaign-newer-qa-20261031/provenance-history/failed023-ywhfgi1t/tests/test_campaign_documents_1415.py", line 27, in test_access_limit_survives_build_and_notices_have_no_effects
+    self.assertEqual(x['event']['kind'],'dated_notice');self.assertEqual(x['event']['execution']['effects'],[]);self.assertIsNone(x['event']['execution']['adapter'])
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'historical_context' != 'dated_notice'
+- historical_context
++ dated_notice
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.062s
+
+FAILED (failures=1)

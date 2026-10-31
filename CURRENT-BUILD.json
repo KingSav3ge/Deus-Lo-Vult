@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "checkpoint": "dlva-source-edition-20261031.1-candidate.1",
+  "checkpoint": "dlva-source-edition-20261031.2-candidate.1",
   "status": "source_editor_checkpoint_runtime_unqualified",
   "source_branch": "map-regions/world-redraw-review",
   "source_commit": "ede21662659ffbc1c99af6525df7245969a09404",
@@ -1636,7 +1636,7 @@
   },
   "map_refinement": "validation/map-refinement-v1/changes.json",
   "implementation_base_commit": "e47832befd58fa5f21b938829d6bb6ac248d935d",
-  "integration_branch": "dlva/integration/source-review-20261031",
+  "integration_branch": "dlva/integration/source-review-20261031-2",
   "previous_runtime_validation": {
     "baseline_commit": "e47832befd58fa5f21b938829d6bb6ac248d935d",
     "map_regions_sha256": "ec1166297a0bfce02a06cc3ee2e87040a3c9e6274e8d7a2685f025664d23ec9c",
@@ -1652,7 +1652,7 @@
       "failure": "0xC00000FD in WORLD::determine_faction_status at world.cpp:6076/6101; user reports Castile start crash."
     }
   },
-  "edition": "2026.10.31.1",
+  "edition": "2026.10.31.2",
   "qualification": "source_editor_checkpoint",
   "components": {
     "map": "river-source-refinement-v1",
@@ -1661,11 +1661,12 @@
     "runtime_overlay": "recorded provisional overlay unchanged",
     "research_evidence": "13-actor triage;5 Kyiv/Armenia field-scoped claims with5 packet-local sources",
     "dependency_tooling": "Bounded literal-import/source-metadata tooling; full closure false, APIs untested",
-    "campaign_review_inputs": "Nine inert review inputs, strict validation, uncertain dated research; null actual starts and starting states"
+    "campaign_review_inputs": "Nine inert review inputs,16 layered research packets,22 inert events; exact input completeness, uncertainty and null starts/states retained",
+    "campaign_input_completeness": "Known builder input inventory and raw byte audit at f73/4bd; supplied source, not automatic remote attestation"
   },
   "combined_source": {
     "previous_primary_commit": "61422607177de62a4ea4b076778196146d21be43",
-    "owner_integration_commit": "aec37063ebd4ca49d16b3c6794a9a45f1d749173",
+    "owner_integration_commit": "d1edab06317a14f8d9cc0739cfb8e9edd5012ccf",
     "reviewed_owner_commits": {
       "map_regions": "44f92c752120861f9bbd288d551dd012f3271d72",
       "ai_personalities": "6e8fdf2c19b95cc04fa11e03b5b51ffd356e601d",
@@ -1673,11 +1674,13 @@
       "ai_lifecycle": "e16ed496a463e29e4d52300af93864e04ae24d8a",
       "registry_personality_research": "777d7b329a28422d88441251d47478ea250bd281",
       "dependency_tooling": "0f1e52e748ecc43680b0afce5f2a24dd0b8d1354",
-      "campaign_source": "7cf0f46b1081b43b173eef5aa04d573fa2367b67"
+      "campaign_source": "33f3f87c18fc5e2c2813fdbf5ed68245da4fed89",
+      "campaign_input_completeness": "f73a52063f83a2481a30c95968c77d6e8f96ce44"
     },
     "coordination_record": "config/dlva-coordination.json",
-    "input_anchor_commit": "5b2aea446b659d673368a41a5e6ab9f9eae8ed81",
-    "candidate_manifest": "integration/coordinator/SOURCE-CANDIDATE-20261031.json"
+    "input_anchor_commit": "d1edab06317a14f8d9cc0739cfb8e9edd5012ccf",
+    "candidate_manifest": "integration/coordinator/SOURCE-CANDIDATE-20261031.json",
+    "previous_qualified_candidate_commit": "b7a58d19d5ba70f83b5a3b350f4e7dbb0b63f836"
   },
   "runtime_source_preflight": "reports/coordinator/runtime-source-preflight.json",
   "runtime_identity_capture": "tools/capture_runtime_identity.py",
@@ -1688,14 +1691,15 @@
     "historical-registry/research/dated-identity-review"
   ],
   "distribution_origin": {
-    "candidate_id": "source-review-20261031.1",
+    "candidate_id": "source-review-20261031.2",
     "state": "candidate_branch_only_main_unpublished",
-    "actual_branch": "dlva/integration/source-review-20261031",
+    "actual_branch": "dlva/integration/source-review-20261031-2",
     "authoritative_primary_branch": "main",
     "unchanged_main_baseline": "61422607177de62a4ea4b076778196146d21be43",
-    "input_integration_commit": "5b2aea446b659d673368a41a5e6ab9f9eae8ed81",
+    "previous_qualified_candidate": "b7a58d19d5ba70f83b5a3b350f4e7dbb0b63f836",
+    "input_integration_commit": "d1edab06317a14f8d9cc0739cfb8e9edd5012ccf",
     "final_payload_source_commit": "Recorded externally after sealing to avoid self-reference.",
-    "candidate_package_qualification": "Separate external archive and clean-extraction receipts record actual outcomes.",
+    "candidate_package_qualification": "Actual source/archive/extraction outcomes are recorded externally after execution.",
     "native_runtime_tested": false
   }
 }

@@ -1,64 +1,59 @@
-# Deus Lo Vult: Ascendance — Source Candidate 2026.10.31.1
+# Deus Lo Vult: Ascendance — Source Candidate 2026.10.31.2
 
-**Source-only candidate. Main remains on Source Edition 2026.10.30.3.** This
-candidate is prepared and qualified on `dlva/integration/source-review-20261031`;
-it has not been merged into main and makes no native/runtime readiness claim.
+**Source-only candidate on `dlva/integration/source-review-20261031-2`. Main remains edition 2026.10.30.3.**
+This candidate consolidates accepted research and known-input completeness; it is
+prepared for separate qualification and has not been merged into main.
 
-[Candidate source ZIP](https://github.com/KingSav3ge/Deus-Lo-Vult/blob/dlva/integration/source-review-20261031/downloads/dlv-ascendance-current.zip?raw=true)
+[Candidate ZIP](https://github.com/KingSav3ge/Deus-Lo-Vult/blob/dlva/integration/source-review-20261031-2/downloads/dlv-ascendance-current.zip?raw=true)
 · [checksum](downloads/dlv-ascendance-current.zip.sha256)
-· [all-member receipt](downloads/dlv-ascendance-current.zip.receipt.json)
-· [external qualification evidence](downloads/dlva-source-candidate-2026.10.31.1.qualification.json)
-· [exact source pins](integration/coordinator/SOURCE-CANDIDATE-20261031.json).
+· [member inventory](downloads/dlv-ascendance-current.zip.receipt.json)
+· [actual qualification](downloads/dlva-source-candidate-2026.10.31.2.qualification.json)
+· [exact included pins](integration/coordinator/SOURCE-CANDIDATE-20261031.json).
 
-The archive is rebuilt from this candidate's actual payload and refreshed
-inventory. The final exact payload source commit, ZIP size/SHA-256, member
-inventory and source/archive/extraction outcomes are recorded outside the payload
-to avoid circular identities. Read those receipts before treating any candidate
-as qualified. Assignment of an edition is preparation, not a main publication.
+The prior qualified .31.1 package stays unchanged at immutable commit `b7a58d19d5ba70f83b5a3b350f4e7dbb0b63f836`
+on its original branch. Its [ZIP](https://github.com/KingSav3ge/Deus-Lo-Vult/blob/b7a58d19d5ba70f83b5a3b350f4e7dbb0b63f836/downloads/dlv-ascendance-current.zip?raw=true)
+and original receipts describe that old package. Exact prior metadata/exports are
+archived under [history](reports/coordinator/history/2026.10.31.1/ARCHIVE.json).
+Final current payload commit/archive hashes stay external to avoid circular identities.
 
-## Selected source
+## Included source and preserved ownership
 
-- Dependency tooling `0f1e52e748ecc43680b0afce5f2a24dd0b8d1354`, retaining the original
-  feature stack `1c45b05cc7b3f3acf79ff490d376b6b3dd399a85`. Static literal imports and
-  metadata assertions retain conditional/optional/unknown evidence. Full closure,
-  alias/member resolution, constant folding and invocation analysis are unverified;
-  `dependency_closure_verified=false` and API compatibility remains untested.
-- Campaign policy `1b0170366e5bdb98115f23211e0abaa0cd349f44`, Acre research
-  `7cf0f46b1081b43b173eef5aa04d573fa2367b67`, distinct receipt
-  `271333fd443ac219f192d34ac8cfee52892256ae`. Nine bundles are independent review
-  inputs, not native campaigns. All actual dates/seasons and 54 starting-state
-  fields remain null; no ruler, holdings or gameplay event is automatically assigned.
-- The source integration input is `5b2aea446b659d673368a41a5e6ab9f9eae8ed81` based on
-  main `61422607177de62a4ea4b076778196146d21be43`. Exact merged ownership and receipt
-  history are preserved. Post-baseline map candidates are excluded.
+- Dependency source `0f1e52e748ecc43680b0afce5f2a24dd0b8d1354` and its original
+  feature stack remain intact. Bounded literal/static checks retain
+  `dependency_closure_verified=false`; engine/API compatibility is untested.
+- Campaign owner `01a18fab-c95d-768d-bfc0-51c2ba9810ef` retains all research history.
+  Complete-input auditor `f73a52063f83a2481a30c95968c77d6e8f96ce44` /
+  `4bd3036e24d6265ab23fd0359f2477e3524373b2` is included. Latest source is corrected
+  `33f3f87c18fc5e2c2813fdbf5ed68245da4fed89`, distinct receipt `ba1d6adbcb642e618d97fb75c8b8929611143fee`.
+- New dossiers are 1337 `41c77824a684711c54da59edcd7d860718d5febd`,1444
+  `8a63f67f0cb4c449c184d75c5b8bea02a05ac542`, and corrected 1415 `33f3f87c18fc5e2c2813fdbf5ed68245da4fed89`.
+  Earlier 1378/1415/1444/1337 increments keep separate exact pins and receipts.
+- Nine scenarios remain review inputs: 16 layered packets and 22 inert contexts,
+  null actual campaign dates/seasons and 54 starting-state fields. Uncertain
+  dates, derivative documents, allegations and access limits are preserved.
+  No rulers, holdings, deployed armies, allegiance or executable events are assigned.
 
-All 391 native files, the 4080×2040 region canvas, 1874 definitions, 1844 towns,
-625 ports, 93 actor entries, 547 assignments, canonical registry and 109 AI profiles
-remain unchanged. The default runtime overlay remains separate from the canonical
-editor fixture. Refreshed matrix/lifecycle exports describe source evidence only;
-profiles, map files and native faction declarations are not rewritten.
+## Failed evidence stays visible
 
-## Qualification and limits
+Initial batch 023 at `f0537aa2236b14391ee4cacf2272c2cdebd2ca65` failed a test.
+Receipt `5ceded06c9ce2c8edce7086301366baf85021262` falsely reported a pass and is
+explicitly superseded. Its raw receipt and independently reproduced failure are
+[preserved unchanged](reports/coordinator/history/campaign-batch-023/README.md),
+alongside the owner's original failure/supersession records. Only corrected 33f/ba1
+qualifies; the failed run is never relabelled as passing.
 
-The intended tier is `source_editor_checkpoint`, explicitly runtime-unqualified.
-Use the actual external qualification receipt for fresh executed outcomes; old
-owner reports and inherited green build receipts are historical evidence.
+## Source and native boundaries
 
-Historical windows, coronation/regency attestations, editorial headings and access
-limits do not certify exact starting rulers, tenure endpoints or native calendar
-semantics. Private donor bundles, recovered donor source and detailed private
-reports are excluded. Public tooling/tests contain authored generic logic and
-synthetic fixtures only. No executable is distributed.
+All 391 native files, maps, ownership/547-assignment editor fixture, canonical
+registry, 109 AI profiles and default runtime overlay remain exact to B/main614.
+Post-baseline physical/F01/F02 map candidates are excluded. F01 southern-bend
+source-coverage, river-centre and Chur native-access holds remain unresolved;
+later F02 is not qualified by this package. No private donor code or source-library
+payload is included.
 
-The inherited predecessor compiled a map cache and reached faction selection,
-then crashed on Castile campaign start in `WORLD::determine_faction_status`.
-That failure is unresolved; this candidate has no native campaign, battle,
-end-turn or save/reload pass. See [runtime limits](docs/RUNTIME_VALIDATION.md).
-No game, Wine or Docker execution is part of this package qualification.
-
-See [current handoff](docs/DLVA_PROJECT_HANDOFF.md),
-[candidate packaging scope](integration/coordinator/SOURCE-CANDIDATE-20261031.md)
-and [build policy](docs/BUILD_VERSION_POLICY.md). Exact published `.3` metadata,
-guides and evidence are preserved under
-[history](reports/coordinator/history/2026.10.30.3/ARCHIVE.json), and its original
-ZIP remains available at the immutable main-baseline source commit.
+The tier is source/editor only. The inherited Castile campaign-start crash remains
+unresolved; campaign, battle, end-turn, save/reload and engine/API/native behavior
+are unqualified. No game, editor, Wine, Docker or cache run occurred for packaging.
+Use the actual external qualification record for executed checks, rather than old
+green reports. See [handoff](docs/DLVA_PROJECT_HANDOFF.md) and
+[build policy](docs/BUILD_VERSION_POLICY.md).

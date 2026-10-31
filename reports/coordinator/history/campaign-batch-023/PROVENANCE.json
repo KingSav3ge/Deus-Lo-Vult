@@ -1,0 +1,42 @@
+{
+  "initial_implementation": "f0537aa2236b14391ee4cacf2272c2cdebd2ca65",
+  "false_PASS_receipt": "5ceded06c9ce2c8edce7086301366baf85021262",
+  "false_PASS_source_path": "campaigns/audit/batch-023-validation.json",
+  "false_PASS_raw_sha256": "1ff4251494f1285cf96b8c798436f46759f823601d56a65b9d66598aa2955f96",
+  "false_PASS_is_current_qualification": false,
+  "owner_acknowledged_initial_full_suite": {
+    "executed": 189,
+    "passed": 188,
+    "failed": 1,
+    "independently_reexecuted_as_full_suite_here": false
+  },
+  "independent_initial_failure_reproduction": {
+    "scope": "One targeted exact old test, not a full189-suite rerun",
+    "exit_code": 1,
+    "test": "test_campaign_documents_1415.Documents1415Tests.test_access_limit_survives_build_and_notices_have_no_effects",
+    "error": "AssertionError: 'historical_context' != 'dated_notice'",
+    "files": {
+      "initial023-targeted-failure.json": {
+        "bytes": 17577,
+        "sha256": "a3f6b6470ed8d6b61b4512466a1820d26572c32c035f700d24f2e9e8714b1aaf"
+      },
+      "initial023-targeted-failure.stdout.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "initial023-targeted-failure.stderr.txt": {
+        "bytes": 1167,
+        "sha256": "407209681f12220029e636d0cfd265a6317552ed0d1c68047fb6125e0674a66d"
+      }
+    }
+  },
+  "corrected_implementation": "33f3f87c18fc5e2c2813fdbf5ed68245da4fed89",
+  "qualifying_receipt": "ba1d6adbcb642e618d97fb75c8b8929611143fee",
+  "fresh_corrected_campaign_suite": {
+    "passed": 189,
+    "total": 189,
+    "source": "Independent per-pin QA, not the superseded old claim."
+  },
+  "owner_supersession_record": "campaigns/audit/batch-023-initial-result.json",
+  "policy": "Preserve the original false claim and failure evidence. Never relabel f053/5ced as passing. Only corrected33f/ba1 qualifies."
+}
