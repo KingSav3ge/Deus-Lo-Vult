@@ -35,7 +35,8 @@ def render(source, parent, specpath, candidate, output):
                     else 'Before: exact feature parent '+r['parent_manifest']['id'])
     after_title = r['spec'].get('preview_title', 'After: F01 geometry-only overlay')
     for title, path in [(before_title, r['old_path']), (after_title, r['new_path'])]:
-        fig, ax = plt.subplots(figsize=(9, 5.2), layout='constrained')
+        has_secondary = bool(r.get('secondary_references'))
+        fig, ax = plt.subplots(figsize=(10.5, 7) if has_secondary else (9, 5.2), layout='constrained')
         ax.set_facecolor('#d7e5ee')
         picture = ax.imshow(np.ma.masked_where(surface <= 0, surface), origin='upper',
             extent=[x1-.75, x2-.25, y2-.25, y1-.75], interpolation='nearest',
@@ -45,6 +46,12 @@ def render(source, parent, specpath, candidate, output):
         for index, line in enumerate(lines):
             ax.plot(line[:, 0], line[:, 1], color='#172a40', ls='--', lw=1,
                     label=r['spec'].get('source_label', 'Pinned NE 1:10 million reference') if index == 0 else None)
+        for secondary in r.get('secondary_references', []):
+            secondary = secondary/r['spec']['reference_fixed_units_per_regional_tile']
+            secondary_lines = [secondary] if secondary.ndim == 2 else secondary
+            for index, line in enumerate(secondary_lines):
+                ax.plot(line[:, 0], line[:, 1], color='#8e3f2f', ls=':', lw=1.3,
+                        label='Pinned original NE 1:10 million reference' if index == 0 else None)
         points = np.asarray(path)
         ax.plot(points[:, 0], points[:, 1], 'o-', color='#164bb0', lw=2, ms=3,
                 label='Native feature-pixel centres')
@@ -63,7 +70,11 @@ def render(source, parent, specpath, candidate, output):
                        linewidths=.7, zorder=6, label=label)
         ax.set(xlim=(x1-.5, x2-.5), ylim=(y2-.5, y1-.5), xlabel='Current region image x',
                ylabel='Current region image y', title=title)
-        ax.set_aspect('equal'); ax.legend(fontsize=7, loc='lower left')
+        ax.set_aspect('equal')
+        if has_secondary:
+            ax.legend(fontsize=7, loc='upper center', bbox_to_anchor=(.5, -.12), ncol=2)
+        else:
+            ax.legend(fontsize=7, loc='lower left')
         fig.colorbar(picture, ax=ax, shrink=.8, label='Unchanged native terrain height (m)')
         credit = ' '.join(r['spec'].get('source_attributions', []))
         fig.supxlabel((credit+' | ' if credit else '')+'Source-derived preview, not a game screenshot. Heights, coast, town/port carriers and nonblue features stay exact.\n'

@@ -72,8 +72,8 @@ def independent_path(pixels):
     return np.asarray(path, dtype='int64')*1000000
 
 
-def independent_coverage(points, path):
-    if (points.shape != (1284, 2) or not np.all(points >= [2963500000, 682500000])
+def independent_coverage(points, path, expected_samples=1284):
+    if (points.shape != (expected_samples, 2) or not np.all(points >= [2963500000, 682500000])
             or not np.all(points <= [2994500000, 698500000])):
         raise ValueError('Coverage samples differ from the bounded fixed source frame')
     a, b = path[:-1], path[1:]

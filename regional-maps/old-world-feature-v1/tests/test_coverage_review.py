@@ -65,3 +65,22 @@ class CoverageReviewTests(unittest.TestCase):
         after, _ = model.reroute(features, regions, path, [0, 0, 7, 5], np.ones((5, 7), dtype='int64'),
                                  np.zeros((5, 7), bool), preserve_original_blue=True)
         np.testing.assert_array_equal(after, features)
+
+    def test_second_reference_prevents_a_primary_only_shortcut(self):
+        path = [(1, 1), (1, 2), (1, 3), (2, 3), (3, 3), (4, 3), (5, 3), (5, 2), (5, 1)]
+        features = np.zeros((5, 7, 3), dtype='uint8')
+        for x, y in path:
+            features[y, x] = model.BLUE
+        features[1, 1] = model.WHITE; features[1, 5] = (0, 255, 255)
+        regions = np.full(features.shape, (90, 110, 80), dtype='uint8')
+        primary = np.array([[1, 1], [5, 1]])*1000000
+        secondary = np.asarray(path)*1000000
+        cost = np.ones((5, 7), dtype='int64'); within = np.ones((5, 7), bool)
+        shortcut, _, _ = model.reroute_with_coverage(features, regions, path, [0, 0, 7, 5], cost,
+            within, primary, 1000000)
+        self.assertFalse(np.array_equal(shortcut, features))
+        after, _, receipt = model.reroute_with_coverage(features, regions, path, [0, 0, 7, 5], cost,
+            within, primary, 1000000, [secondary])
+        np.testing.assert_array_equal(after, features)
+        self.assertEqual(receipt['separate_reference_sample_counts'], [81, 161])
+        self.assertTrue(receipt['exact_pointwise_nonworsening'])

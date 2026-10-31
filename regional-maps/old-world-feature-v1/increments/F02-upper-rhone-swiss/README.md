@@ -1,5 +1,7 @@
 # Upper Rhône F02 — preserve the bend against Swiss reference
 
+**Historical candidate held for broader reference fidelity.** F02 restores the southern bend and passes every Swiss source sample, but has 64 local regressions against the original Natural Earth curve. It is superseded by [F03](../F03-two-reference-rhone/README.md), which retains both reference sets pointwise. Keep F02 only as its exact reversible parent; its structural checks do not remove this geography hold.
+
 **Source-review candidate; native access and river rendering remain unrun.** F02 applies after exact feature parent F01 at `06f8049de691303648a001b16ad07b6296d2fe63`, manifest `7a404de3c38b63d2cc930ffc2aaa2f8b72bc272e9775b02be762f13259d54a18`. Both use exact terrain control C06 at `b3cdae8ecab3286646d4af6c2730234249730cc6`, manifest `5c34e7199f4f86cde897b060c3edcd51acaeff973012b232b811836c40a2ced1`. Qualified published source stays `61422607177de62a4ea4b076778196146d21be43`, Edition 2026.10.30.3.
 
 ![Before F01 and after F02 on identical terrain](evidence/upper-rhone-before-after.png)

@@ -85,7 +85,11 @@ def load(source, parent, specpath):
         required = {'mode': 'bounded-exact-pointwise-c06-v1',
             'control_feature_sha256': '801a173e7a58eee729ddc04cee45bdc8eb107dba832e86695d645e47d74a1d88',
             'sampling_step_fixed_units': 50000, 'sampling_cover_bound_fixed_units': 40000}
-        if spec['source_curve_coverage_policy'] != required or spec['index'] != 2:
+        secondary = spec.get('source_curve_secondary_reference')
+        supported = (spec['index'] == 2 and secondary is None) or (spec['index'] == 3 and secondary == {
+            'source_receipt_path': 'regional-maps/old-world-feature-v1/inputs/sources.json',
+            'source_receipt_sha256': chain[0]['source_receipt_sha256'], 'source_kind': 'natural-earth-archive-v1'})
+        if spec['source_curve_coverage_policy'] != required or not supported:
             raise ValueError('Unsupported or weakened primary-curve coverage policy')
     return spec, build, control, manifest, chain
 
@@ -227,6 +231,21 @@ def geometry_measurements_agree(observed, recorded):
 def recipe(source, parent, specpath):
     spec, build, control, parent_manifest, chain = load(source, parent, specpath)
     fixed, config = reference(source, specpath, spec)
+    secondary_references = []
+    if spec.get('source_curve_secondary_reference'):
+        item = spec['source_curve_secondary_reference']; relative = Path(item['source_receipt_path'])
+        if relative.is_absolute() or '..' in relative.parts:
+            raise ValueError('Secondary source receipt must stay within the repository')
+        path = source/relative
+        if c.sha(path) != item['source_receipt_sha256']:
+            raise ValueError('Pinned original Natural Earth source receipt differs')
+        secondary_spec = json.loads(path.read_text())
+        if (secondary_spec.get('source_kind', 'natural-earth-archive-v1') != item['source_kind']
+                or secondary_spec['projection_sha256'] != spec['projection_sha256']
+                or secondary_spec['reference_fixed_units_per_regional_tile'] != spec['reference_fixed_units_per_regional_tile']):
+            raise ValueError('Secondary reference kind or fixed native frame differs')
+        secondary_fixed, _ = reference(source, path, secondary_spec)
+        secondary_references.append(secondary_fixed)
     before = c.rgb(parent/BASE/FEATURE); regions = c.rgb(parent/BASE/'map_regions.tga')
     box = spec['region_box_half_open']; x1, y1, x2, y2 = box
     if not (0 <= x1 < x2 <= regions.shape[1] and 0 <= y1 < y2 <= regions.shape[0]):
@@ -246,7 +265,7 @@ def recipe(source, parent, specpath):
         routing_before[y1:y2, x1:x2] = c.rgb(original_path)[y1:y2, x1:x2]
         routing_path = component_path(routing_before, spec['source_component_anchor_image_xy'])
         after, routes, coverage = reroute_with_coverage(routing_before, regions, routing_path,
-            box, cost, within, fixed, units)
+            box, cost, within, fixed, units, secondary_references)
     else:
         after, routes = reroute(before, regions, old_path, box, cost, within)
     new_path = component_path(after, spec['source_component_anchor_image_xy'])
@@ -267,7 +286,8 @@ def recipe(source, parent, specpath):
         'chain': chain, 'fixed': fixed, 'config': config, 'box': box, 'regions': regions,
         'before': before, 'after': after, 'old_path': old_path, 'new_path': new_path,
         'within': within, 'routes': routes, 'whole_path_before': path_metrics(old_path, distances, box, units, resolution),
-        'whole_path_after': path_metrics(new_path, distances, box, units, resolution), 'source_curve_coverage': coverage}
+        'whole_path_after': path_metrics(new_path, distances, box, units, resolution),
+        'source_curve_coverage': coverage, 'secondary_references': secondary_references}
 
 
 def build(source, parent, specpath, output, evidence):
@@ -355,6 +375,11 @@ def verify(source, parent, specpath, output, evidence):
     protected = ndi.binary_dilation(marker, structure=np.ones((3, 3), bool))
     new_blue = changed & np.all(features == BLUE, axis=2)
     removed_blue = changed & np.all(r['before'] == BLUE, axis=2)
+    restored_qualified_blue = np.zeros(new_blue.shape, dtype=bool)
+    if r['spec'].get('source_curve_secondary_reference'):
+        original_features = c.rgb(source/BASE/FEATURE)
+        restored_qualified_blue = new_blue & np.all(original_features == BLUE, axis=2)
+    novel_blue = new_blue & ~restored_qualified_blue
     x1, y1, x2, y2 = r['box']; outside = changed.copy(); outside[y1:y2, x1:x2] = False
     geometry = json.loads((evidence/'geometry-review.json').read_text())
     report_exact = (len(geometry['routes']) == len(r['routes']) and all(
@@ -382,7 +407,10 @@ def verify(source, parent, specpath, output, evidence):
         'baseline_parent_result_map_hashes_pinned': all(row['before_sha256'] == c.sha(source/BASE/name) and row['parent_sha256'] == c.sha(parent/BASE/name) for name, row in manifest['maps'].items()),
         'only_blue_black_changes_inside_bounded_review': not outside.any() and np.all(new_blue | removed_blue | ~changed) and np.all(r['before'][new_blue] == 0) and np.all(features[removed_blue] == 0),
         'all_nonblue_features_sources_fords_crossings_and_town_port_feature_pixels_exact': np.array_equal(features[nonblue | marker], r['before'][nonblue | marker]),
-        'new_blue_avoids_unchanged_marker_buffer_and_remains_inside_reference_bound': not np.any(new_blue & protected) and not np.any(new_blue[y1:y2, x1:x2] & ~r['within']),
+        ('novel_geometry_blue_avoids_unchanged_marker_buffer_and_remains_inside_reference_bound'
+         if r['spec'].get('source_curve_secondary_reference') else
+         'new_blue_avoids_unchanged_marker_buffer_and_remains_inside_reference_bound'):
+            not np.any(novel_blue & protected) and not np.any(novel_blue[y1:y2, x1:x2] & ~r['within']),
         'all_519_components_keep_one_exact_inherited_white_source': len(groups) == len(whites) == 519 and all(len(group & whites) == 1 for group in groups),
         'prior_accepted_river_source_repair_exact': bool(np.array_equal(features[1021, 3478], WHITE)),
         'geometry_report_reproduces_with_only_scalar_measurement_tolerance': report_exact,
@@ -399,6 +427,16 @@ def verify(source, parent, specpath, output, evidence):
             coverage['exact_pointwise_nonworsening'] is True
             and geometry.get('source_curve_coverage') == coverage
             and all(int(b) <= int(a) for a, b in zip(coverage['before_squared_fixed_units'], coverage['after_squared_fixed_units'])))
+        if r['spec'].get('source_curve_secondary_reference'):
+            checks['both_Swiss1284_and_original_NaturalEarth533_samples_are_retained'] = coverage.get('separate_reference_sample_counts') == [1284, 533] and len(coverage['sample_points_microtiles']) == 1817
+            checks['restored_out_of_cap_blue_is_exact_qualified_baseline_geometry_only'] = (
+                bool(np.array_equal(features[restored_qualified_blue], original_features[restored_qualified_blue])
+                and np.all(r['before'][restored_qualified_blue] == 0)))
+            cumulative_novel_blue = np.all(features == BLUE, axis=2) & ~np.all(original_features == BLUE, axis=2)
+            novel_outside = cumulative_novel_blue.copy(); novel_outside[y1:y2, x1:x2] = False
+            checks['every_cumulative_novel_blue_pixel_keeps_the_original_reference_marker_and_box_constraints'] = (
+                not bool(novel_outside.any()) and not bool(np.any(cumulative_novel_blue & protected))
+                and not bool(np.any(cumulative_novel_blue[y1:y2, x1:x2] & ~r['within'])))
     for key in ('source_attributions', 'source_quality_holds'):
         required = set(r['parent_manifest'].get(key, [])+r['spec'].get(key, []))
         if required:

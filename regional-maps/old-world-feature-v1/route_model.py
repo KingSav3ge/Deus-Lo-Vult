@@ -151,7 +151,7 @@ def reroute(features, regions, path, box, cost, within, extra_anchors=(), preser
     return output, routes
 
 
-def reroute_with_coverage(features, regions, path, box, cost, within, reference, units):
+def reroute_with_coverage(features, regions, path, box, cost, within, reference, units, secondary_references=()):
     """Keep sampled primary-curve coverage at least as close as original C06.
 
     Every exact source sample must have a nonincreasing squared distance to the
@@ -161,6 +161,13 @@ def reroute_with_coverage(features, regions, path, box, cost, within, reference,
     """
     from coverage_review import bounded_reference_samples, path_distances
     points = bounded_reference_samples(reference, box, units, 50000)
+    reference_counts = [len(points)]
+    if secondary_references:
+        combined = set(points)
+        for secondary in secondary_references:
+            samples = bounded_reference_samples(secondary, box, units, 50000)
+            reference_counts.append(len(samples)); combined.update(samples)
+        points = sorted(combined)
     old = path_distances(points, path, units)
     native = np.asarray(path, dtype='int64')*units
     extra, held = set(), []
@@ -171,10 +178,13 @@ def reroute_with_coverage(features, regions, path, box, cost, within, reference,
         changes = [b-a for a, b in zip(old, new)]
         index = max(range(len(points)), key=lambda i: changes[i])
         if changes[index] <= 0:
-            return output, runs, {'sample_points_microtiles': [list(p) for p in points],
+            receipt = {'sample_points_microtiles': [list(p) for p in points],
                 'before_squared_fixed_units': list(map(str, old)), 'after_squared_fixed_units': list(map(str, new)),
                 'sampling_cover_bound_fixed_units': 40000, 'exact_pointwise_nonworsening': True,
                 'retained_original_edges': held}
+            if secondary_references:
+                receipt['separate_reference_sample_counts'] = reference_counts
+            return output, runs, receipt
         edge = min(range(len(path)-1), key=lambda i:
                    squared_distance(points[index], native[i:i+2]))
         additions = {edge, edge+1}-extra
