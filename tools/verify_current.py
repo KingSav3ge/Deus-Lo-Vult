@@ -91,7 +91,8 @@ def verify(root=ROOT, archive=False):
               and distribution.get('branch') == 'main'
               and distribution.get('archive_required') is False
               and distribution.get('requires_LFS_hydration') is True
-              and distribution.get('retained_optional_archives') == [RETAINED_OPTIONAL_ARCHIVE]
+              and distribution.get('retained_optional_archives') == [RETAINED_OPTIONAL_ARCHIVE,
+                  'regional-maps/old-world-conservative-v2/evidence/DLVA-J04-conservative-old-world.zip']
               and 'current_download' not in build)
     else:
         check('single_current_download_policy', build['current_download'] == 'downloads/dlv-ascendance-current.zip'

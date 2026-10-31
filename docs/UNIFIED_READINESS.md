@@ -1,6 +1,6 @@
 # Unified source readiness — 2026.10.31.5
 
-Use the [root README](../README.md) for the current main commit, ZIP and actual qualification/publication record. Main becomes authoritative for this edition after publication. Merged PR history and inherited `.30.3` metadata do not themselves qualify the merged tree. This delivery is source-only; playability remains unverified.
+Use the [root README](../README.md) for the hydrated source workflow and actual qualification/publication record. Main becomes authoritative for this edition after publication. Merged PR history and inherited `.30.3` metadata do not themselves qualify the merged tree. This delivery is source-only; playability remains unverified.
 
 The reconciliation records all **391 canonical native files**, default runtime overlay and map/ownership contracts as byte-identical to baseline `61422607177de62a4ea4b076778196146d21be43`. Merged regional-review code and evidence do not activate its candidate rasters. The selected native map remains that baseline. Nine historical starts retain null dates/seasons and **54 null starting-state fields**. Native APIs remain untested and `dependency_closure_verified=false`.
 
@@ -24,7 +24,7 @@ The October27 log predates the `.30.3` mod, does not reliably identify the human
 
 ## Campaign Editor pointer hold
 
-The latest relay diagnoses the exact editor mod path **`mods\Deus-Lo-Vult-main`**: all **98 TGA files and one HGT file** are Git LFS pointers rather than materialized native data. Reported **133-byte map files** have `byte[2]=114` and `byte[16]=103`; these are pointer-text bytes, not valid native TGA header values. The Windows relay records completion at12:51:56Z:99 exact-OID assets restored,0 pointers, exactly99 of1607files changed. Its report SHA-256 is ef542e69b6ce42adfe7dea0dab2c8694db103602dc1203000825320a2568aea4. Actual editor reload/render and latest-main installation are not observed; desktop parity is not established. This editor-path diagnosis is separate from Steam loose BASE, `_SourceLibrary` and the inherited Castile failure; this update changes none of those locations.
+The earlier pointer incident concerned the exact editor mod path **`mods\Deus-Lo-Vult-main`**: all **98 TGA files and one HGT file** were Git LFS pointers rather than materialized native data. Reported **133-byte map files** have `byte[2]=114` and `byte[16]=103`; these are pointer-text bytes, not valid native TGA header values. The Windows relay records completion at12:51:56Z:99 exact-OID assets restored,0 pointers, exactly99 of1607files changed. Its report SHA-256 is ef542e69b6ce42adfe7dea0dab2c8694db103602dc1203000825320a2568aea4. Actual editor reload/render and latest-main installation are not observed; desktop parity is not established. This editor-path diagnosis is separate from Steam loose BASE, `_SourceLibrary` and the inherited Castile failure; this update changes none of those locations.
 
 ## Optional review and source parity
 
@@ -36,7 +36,7 @@ The read-only desktop inventory at approximately 12:38Z reports that the full-pa
 
 ## Current source reconciliation
 
-This edition includes reviewed diagnostic source at `5ce60ecea1dd18ccc4a0919d4a717383648a266e`, the restored data-folder/campaign guide, and confirmed UTF-8/POSIX receipt corrections. [Windows validation status](WINDOWS-VALIDATION-STATUS.md) preserves the failed `.3` run (467tests,5failures,43errors) and the archive error. This edition has not run on Windows; identity/symlink holds and editor-render uncertainty remain. No native files, game installs, SourceLibrary files or desktop cutover were changed by this source reconciliation.
+This edition includes reviewed diagnostic source and its PR16 capture-label correction at `2da8dc524bc776ac9597148eee5fc1d7f5f18360`, the restored data-folder/campaign guide, and confirmed UTF-8/POSIX receipt corrections. [Windows validation status](WINDOWS-VALIDATION-STATUS.md) preserves the failed `.3` run (467tests,5failures,43errors) and the archive error. This edition has not run on Windows; identity/symlink holds and editor-render uncertainty remain. No native files, game installs, SourceLibrary files or desktop cutover were changed by this source reconciliation.
 
 ## Source delivery and latest editor status
 
