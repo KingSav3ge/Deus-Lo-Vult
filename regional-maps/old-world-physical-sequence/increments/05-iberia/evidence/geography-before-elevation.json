@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "checks": {
+    "existing_16_physical_checks_pass_before_elevation": true,
+    "reference_land_water_sentinels_match": true,
+    "Duero_plateau_and_Sierra_Nevada_connected_on_land_or_existing_crossings": true
+  },
+  "points": [
+    {
+      "name": "Atlantic water",
+      "lon_lat": [
+        -10.5,
+        40
+      ],
+      "image_xy": [
+        2715,
+        820
+      ],
+      "expected_land": false,
+      "actual_land": false,
+      "pass": true
+    },
+    {
+      "name": "Alboran water",
+      "lon_lat": [
+        -2,
+        35.5
+      ],
+      "image_xy": [
+        2879,
+        913
+      ],
+      "expected_land": false,
+      "actual_land": false,
+      "pass": true
+    },
+    {
+      "name": "Duero basin interior",
+      "lon_lat": [
+        -4.5,
+        41.5
+      ],
+      "image_xy": [
+        2809,
+        789
+      ],
+      "expected_land": true,
+      "actual_land": true,
+      "pass": true
+    },
+    {
+      "name": "Central Iberian plateau",
+      "lon_lat": [
+        -3.5,
+        40
+      ],
+      "image_xy": [
+        2833,
+        820
+      ],
+      "expected_land": true,
+      "actual_land": true,
+      "pass": true
+    },
+    {
+      "name": "Sierra Nevada interior",
+      "lon_lat": [
+        -3.3,
+        37.1
+      ],
+      "image_xy": [
+        2850,
+        880
+      ],
+      "expected_land": true,
+      "actual_land": true,
+      "pass": true
+    }
+  ],
+  "reference_land_to_authored_water_cells_in_window": 25,
+  "reference_water_to_retained_land_cells_in_window": 0,
+  "coastline_disposition": "Unchanged: no verified coastline defect found in this bounded pass. Current geography is the pinned generalized Natural Earth land/lake source with declared gameplay water cuts and retained marker carriers. Land-water sentinels, shared-node signs and mainland/crossing connectivity pass. This does not certify every local or medieval shoreline.",
+  "native_runtime_tested": false
+}

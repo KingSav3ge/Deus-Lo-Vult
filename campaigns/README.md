@@ -121,3 +121,36 @@ Batch021 adds a derivative1337confiscation dossier:inventory-reported royal lett
 Batch022 adds1444ratification review and22Septemberroyal letter. Annal15Augustlabel does not itself certify all-party ratification; Engel’s15AugustVárad reconstruction and Łukasiewicz’s4Augustconfirmation/antedating hypothesis remain separate.2007fulltext restricted,primaryannal/letter excerpts only throughEngel. Royal allegations do not adjudicate performance or trigger war/ownership; priorJune12document/request remain unchanged.
 
 Batch023 adds qualified1415Tunstall service and Bohemian Protest reception. Academic retinue total24includesTunstall; originalmuster/accounts uninspected and apparentbattleattendance staysqualified. SeparateLancashirecompany is not added without overlap/strength evidence. EdinburghdatesProtest2September; translateddefense is an attributedclaim,not universalreligion. Foxe’s54sealtransmission differsfromEdinburgh100sealcopy; no aggregation/fullLatin certification. Nativefields remainnull/blocked.
+
+Batch024 adds tools/run_campaign_qa.py for process-gated, source-pinned offline
+success receipts. Use campaigns/audit/QA_RECEIPT_WORKFLOW_024.md; copy generated
+SUCCESS.json unchanged, derive ledger counts from it, and retain failed RUN.json
+as failure evidence. No manual success/count flag exists. Batch023's initial
+false receipt remains preserved/superseded; corrected reception evidence and
+all native blocking are unchanged. This is a QA script, not a scheduled task.
+
+Batch025 resolves the publisherPDF access gap through the ADS mirror of Small.
+Relevant Latin clauses and subscription support two additional attributed assertions;
+printed-version comparison remains separate. No new event execution is added.
+Manuscript/signatory collation, damaged OCR and original muster remain open.
+Checks use the024process-gated receipt workflow; all starting states remain null.
+
+Batch026 adds1378curial-justice review inputs from Zutshi Appendix4–5.
+Three assertions separate petition,conditional relief and hearing from outcomes.
+Written9/17June labels are not certified issue/receipt dates; the editor’s
+production warning and internal date discrepancy remain explicit. No event or
+native ownership/tax/office instruction is added. Guard024awaits independentQA.
+
+Batch027 adds1280institutional context:an earlier copied fiscal directive and
+a later reported master-title attestation. Temporary demand restrictions retain
+exceptions; neither establishes actual compliance or continuous1280office.
+Original copies/charters and merger chronology remain open; exact starts null.
+
+Batch028corrects the receipt guard:isolated standard-library/module resolution
+and parent-validated completion of every discovered test. Test-written result
+JSON is retained as untrusted evidence,not accepted counts. Read the028trusted
+contract; independent QA remains pending and prior research receipts stay separate.
+
+Batch029obtains/replays the exact coordinator fixtures and rejects repository
+bytecode caches,which -B alone does not prevent reading.028cache counterexample
+and024false-success evidence remain historical failures; independentQA pending.

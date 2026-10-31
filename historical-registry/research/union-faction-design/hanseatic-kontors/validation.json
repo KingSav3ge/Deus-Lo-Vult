@@ -1,0 +1,35 @@
+{
+  "baseline_sha": "61422607177de62a4ea4b076778196146d21be43",
+  "checks": {
+    "six_unique_claims": true,
+    "two_source_joins_resolve": true,
+    "source_specific_excerpts_found": true,
+    "csv_json_agree": true,
+    "four_major_four_smaller_relations": true,
+    "unique_place_names": true,
+    "all_office_dates_unknown": true,
+    "no_membership_or_ownership_certification": true
+  },
+  "native_tested": false,
+  "historical_claims_independently_certified": false,
+  "existing_evidence_checks": [
+    {
+      "command": "python -B tools/verify_union_design_matrix.py",
+      "status": "PASS",
+      "scope": "Checks local evidence consistency only; no external quotation verification, historical certification or native execution.",
+      "counts": {
+        "phase_rows": 16,
+        "checks": 0
+      }
+    },
+    {
+      "command": "python -B tools/verify_research_packets.py",
+      "status": "PASS",
+      "scope": "Existing integrated triage/DIR evidence.",
+      "counts": {
+        "phase_rows": null,
+        "checks": 29
+      }
+    }
+  ]
+}

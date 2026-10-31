@@ -1,0 +1,1694 @@
+{
+  "baseline_commit": "61422607177de62a4ea4b076778196146d21be43",
+  "baseline_edition": "2026.10.30.3",
+  "baseline_build_sha256": "3062e41dc69fde3f2a678f6d2f97fe0a893df5eeeea59d7a14904d93e40e5ef1",
+  "method_archive_sha256": "514b92eb7e6a1968a1c9d3cc85d00af5bcd2606c6b544d73067a7b4149ad21e8",
+  "terrarium_formula": "R*256 + G + B/256 - 32768 metres; decode before bilinear interpolation at XYZ source pixel centres",
+  "projection_note": "Projection origin already includes original crop [521,4601); do not subtract 521 again. Physical node (i,j) = edge+(i,-j)*resolution/2; region centre (x,y)=(2x+1,2y+1).",
+  "source_urls": {
+    "format": "https://github.com/tilezen/joerd/blob/master/docs/formats.md",
+    "attribution": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "projection": "https://proj.org/en/stable/operations/projections/robin.html"
+  },
+  "source_zoom": 5,
+  "candidate_zoom": 7,
+  "validation_zoom": 8,
+  "projection_sha256": "91930c4453ce83ce23076bd32f57bfebb841d5e42901aa78537d2570cb4a4a3a",
+  "id": "04-carpathians",
+  "index": 4,
+  "title": "Carpathians",
+  "geographic_scope_degrees": [
+    16,
+    44,
+    27,
+    50.5
+  ],
+  "geographic_apron_degrees": 0.5,
+  "physical_node_box_half_open": [
+    6152,
+    1196,
+    6652,
+    1492
+  ],
+  "sample_array_sha256": "57a1cffd5e77bf264c8a73329c217a964bbe8d567bd4ef33ebef8fc157b2982c",
+  "tiles": [
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/5/17/10.png",
+      "path": "terrarium/5/17/10.png",
+      "bytes": 59906,
+      "sha256": "f8aeedef358c0636dabcf09a7ec22b65bb27cbef9dbe24a6d935eb5acf0fbd67",
+      "headers": {
+        "last-modified": "Wed, 29 Nov 2017 22:25:04 GMT",
+        "etag": "\"7650b7e9799d37acef3abbed696c371b\"",
+        "content-length": "59906"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/5/17/11.png",
+      "path": "terrarium/5/17/11.png",
+      "bytes": 84490,
+      "sha256": "0898fa7319fa284b5626510d6ab7fabf033ded3feaad74166402a39da96d4e25",
+      "headers": {
+        "last-modified": "Wed, 29 Nov 2017 22:25:04 GMT",
+        "etag": "\"7fe39d75b8098daa04b110417f06a2cb\"",
+        "content-length": "84490"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/5/18/10.png",
+      "path": "terrarium/5/18/10.png",
+      "bytes": 49614,
+      "sha256": "a22a906aa41f88c790a8d7d5bf0c4c8ce3f2696e32fbf2820863ed62f0ba4891",
+      "headers": {
+        "last-modified": "Wed, 29 Nov 2017 22:25:59 GMT",
+        "etag": "\"a83eb8016c7e2f280bd8e9f60c193fba\"",
+        "content-length": "49614"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/5/18/11.png",
+      "path": "terrarium/5/18/11.png",
+      "bytes": 78984,
+      "sha256": "623e755f9809f7637deb945ac663ba04b328bc28c84c9ada4eb44aafa8434041",
+      "headers": {
+        "last-modified": "Wed, 29 Nov 2017 22:25:59 GMT",
+        "etag": "\"1f3824ff802ebfc3d2c6915ec74084a5\"",
+        "content-length": "78984"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/68/44.png",
+      "path": "terrarium/7/68/44.png",
+      "bytes": 91188,
+      "sha256": "6d792ac2ce4a128cb51a42bfbc0f95464b9fd79384e05a4ff451287cd1394545",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 02:05:35 GMT",
+        "etag": "\"9fea21e8aa5c192e1e0a96e8eaf7f65f\"",
+        "content-length": "91188"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/68/45.png",
+      "path": "terrarium/7/68/45.png",
+      "bytes": 85700,
+      "sha256": "88016b820ac555e8ccd06ee9a924fc4ef938e8cc82ed34787610679b72e63dd1",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 02:05:34 GMT",
+        "etag": "\"5b0374f47f619a5da1c2678143c0ca09\"",
+        "content-length": "85700"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/68/46.png",
+      "path": "terrarium/7/68/46.png",
+      "bytes": 61431,
+      "sha256": "55ac01f5cc4cbccc58b336135fcd64b4457e2cd35c47a4e5e54d1e9a7d0951aa",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 02:05:33 GMT",
+        "etag": "\"ac36229a25ca0a0440bfaee5d78c650e\"",
+        "content-length": "61431"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/69/42.png",
+      "path": "terrarium/7/69/42.png",
+      "bytes": 65544,
+      "sha256": "9d5afde903449040e7755574a96cec878755fdc6eaa8a2f4c2f9c995b85c7862",
+      "headers": {
+        "content-length": "65544",
+        "last-modified": "Thu, 16 Nov 2017 04:43:06 GMT",
+        "etag": "\"64fccec476acf4b41111799a77ba3488\""
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/69/43.png",
+      "path": "terrarium/7/69/43.png",
+      "bytes": 82491,
+      "sha256": "4d6ccce6e0fc12ed622f30fa8efdfdb61c70f9e5c113b8924b023d6251709b3f",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 04:43:06 GMT",
+        "etag": "\"52d945a3887c6bfbc9d4cbca8621050e\"",
+        "content-length": "82491"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/69/44.png",
+      "path": "terrarium/7/69/44.png",
+      "bytes": 91133,
+      "sha256": "b0f14b9449de422144ba39c2f43b5d200e287185f96ab4ba7799f2a18d2dd3cd",
+      "headers": {
+        "content-length": "91133",
+        "last-modified": "Thu, 16 Nov 2017 04:43:07 GMT",
+        "etag": "\"c007a9ad4132bb6c15efd5dd0d84d9b5\""
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/69/45.png",
+      "path": "terrarium/7/69/45.png",
+      "bytes": 89795,
+      "sha256": "8314d52d4bdfb32fca04058f40241d1cca02784e504fb9b83169e1b29a3008d3",
+      "headers": {
+        "content-length": "89795",
+        "last-modified": "Thu, 16 Nov 2017 04:44:07 GMT",
+        "etag": "\"3b45c01c957da7f71e2a662dc9d1d0f0\""
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/69/46.png",
+      "path": "terrarium/7/69/46.png",
+      "bytes": 71853,
+      "sha256": "6699da605e82f6df52dc11977b233b771ec7f92151d1b7a6b6f776cf24c576c9",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 04:44:06 GMT",
+        "etag": "\"acbc072973c17edc0fc01320dab911b2\"",
+        "content-length": "71853"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/70/42.png",
+      "path": "terrarium/7/70/42.png",
+      "bytes": 56189,
+      "sha256": "fe865038f35d1fe09617a8ca2f1b83334f8a09716873d7b21bbb0b556932fbf0",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 07:19:38 GMT",
+        "etag": "\"10c6f72be4203c3e20dca6c6519d2fda\"",
+        "content-length": "56189"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/70/43.png",
+      "path": "terrarium/7/70/43.png",
+      "bytes": 84249,
+      "sha256": "b43679dafae2861877ec81afb9eb50452863e5f86f23666d465e873711276965",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 07:20:37 GMT",
+        "etag": "\"f5ee9b060e2699a3754e22d400f7ed97\"",
+        "content-length": "84249"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/70/44.png",
+      "path": "terrarium/7/70/44.png",
+      "bytes": 76364,
+      "sha256": "f546c13d41bc167ab24df94c07a19436958245203de18bbb8bb410b758c0fafc",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 07:21:38 GMT",
+        "etag": "\"314036a5d30a7dfd699f01d623e4db23\"",
+        "content-length": "76364"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/70/45.png",
+      "path": "terrarium/7/70/45.png",
+      "bytes": 64769,
+      "sha256": "e3f5e62ee8231342dc73aab44ad9257519cba64d372ce194d0962c0c942f2a08",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 07:21:39 GMT",
+        "etag": "\"27c5b7c723eb497265878f7cbc427479\"",
+        "content-length": "64769"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/70/46.png",
+      "path": "terrarium/7/70/46.png",
+      "bytes": 95423,
+      "sha256": "13f0ed8ccb87c2fc75dabc1d87c9c9d4b3d16ec4fd5f4d6ebd50c6ce2df7cdf3",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 07:25:39 GMT",
+        "etag": "\"46ec62aa996d8dc3f2a082f52ff40a51\"",
+        "content-length": "95423"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/71/42.png",
+      "path": "terrarium/7/71/42.png",
+      "bytes": 59159,
+      "sha256": "963c79914f135a3f27e77b030915e547479dbd37bfd9cd905c37bcea987bcd29",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 09:58:10 GMT",
+        "etag": "\"fdc5c387daf3a1d52cadda9b968f4b93\"",
+        "content-length": "59159"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/71/43.png",
+      "path": "terrarium/7/71/43.png",
+      "bytes": 82498,
+      "sha256": "9017c64d73551fb2eaa292805517813459f7a8f1935a1f74a1ccbc81c68fe66a",
+      "headers": {
+        "content-length": "82498",
+        "last-modified": "Thu, 16 Nov 2017 09:58:10 GMT",
+        "etag": "\"d798c4e114142797b228348dce786fe7\""
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/71/44.png",
+      "path": "terrarium/7/71/44.png",
+      "bytes": 67708,
+      "sha256": "e5eefbaab46f35106f406dcd0a3dd248fe814c96b6ca969e1861180106828673",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 09:58:09 GMT",
+        "etag": "\"a9163c79ecbc403908f3693ce4aedf41\"",
+        "content-length": "67708"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/71/45.png",
+      "path": "terrarium/7/71/45.png",
+      "bytes": 59654,
+      "sha256": "0056509394eda1a15bb85e8346dc1c0ad7057b20e825133edf1a8e469870c600",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 10:02:18 GMT",
+        "etag": "\"a0bf6b7c2e74018d304c827bbda2fca5\"",
+        "content-length": "59654"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/71/46.png",
+      "path": "terrarium/7/71/46.png",
+      "bytes": 90010,
+      "sha256": "9dae703bbe44e0157e9de37b661cbcbe67002e9b55545049474d23f89d1b3dbc",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 10:05:11 GMT",
+        "etag": "\"8fe01b562e13e5a2eb3039bd6c7a95bf\"",
+        "content-length": "90010"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/72/42.png",
+      "path": "terrarium/7/72/42.png",
+      "bytes": 54963,
+      "sha256": "0d862f53a82db58eaac85b07335562d6e5f668f8cec7c66f3d254af5bb82eaf5",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 12:31:31 GMT",
+        "etag": "\"7e60e8fc61027f358fa59456e61355f2\"",
+        "content-length": "54963"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/72/43.png",
+      "path": "terrarium/7/72/43.png",
+      "bytes": 74161,
+      "sha256": "18b023a169bd24d55e481ce0aaef61d6abfaeeac321f6b6014e3a8d863a0e638",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 12:31:34 GMT",
+        "etag": "\"326f95fb2b7880c9aa2398b86a000997\"",
+        "content-length": "74161"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/72/44.png",
+      "path": "terrarium/7/72/44.png",
+      "bytes": 93811,
+      "sha256": "16867310ee512f03a5b3b93734002a81ae4ba7a22d1e163e7b8a85d0774acd22",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 12:32:28 GMT",
+        "etag": "\"7d5541ae426b6e2d1b00bd5cf54b34f4\"",
+        "content-length": "93811"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/72/45.png",
+      "path": "terrarium/7/72/45.png",
+      "bytes": 96847,
+      "sha256": "41f3e2023a1843749d649d1f23f464f27d0b65d8a632decdad233a1e8affa124",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 12:40:39 GMT",
+        "etag": "\"1fae4bb3143309dc89661eaaefab4163\"",
+        "content-length": "96847"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/72/46.png",
+      "path": "terrarium/7/72/46.png",
+      "bytes": 76540,
+      "sha256": "da3facec9d6ca18b00e83b4f65290e9bd6c4e5413e8a2d97ac69ff3600c4fc24",
+      "headers": {
+        "content-length": "76540",
+        "last-modified": "Thu, 16 Nov 2017 12:44:37 GMT",
+        "etag": "\"d7d64723e7976e9f5d58dfc9c7a3fadd\""
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/73/42.png",
+      "path": "terrarium/7/73/42.png",
+      "bytes": 50593,
+      "sha256": "cf1d83276c3c91d261db0c90b87cecf3a52c854c822153215c9c00854daa70c7",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 19:54:11 GMT",
+        "etag": "\"da6f8c09687ecc316dbf79b04a4ace6f\"",
+        "content-length": "50593"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/73/43.png",
+      "path": "terrarium/7/73/43.png",
+      "bytes": 67343,
+      "sha256": "46904d456a2ca33f2259611ba0802763ece13f2cfc19e843a10c4dda6171d281",
+      "headers": {
+        "content-length": "67343",
+        "last-modified": "Thu, 16 Nov 2017 19:54:09 GMT",
+        "etag": "\"3a96790446e5529db7f272381706fde0\""
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/73/44.png",
+      "path": "terrarium/7/73/44.png",
+      "bytes": 84162,
+      "sha256": "c1244378d3506bf3210a217594a3312e146c1da59b7e81a70decc11731e9f1f8",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 19:55:11 GMT",
+        "etag": "\"51a79e923c5c0c9954da46647ab772b7\"",
+        "content-length": "84162"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/73/45.png",
+      "path": "terrarium/7/73/45.png",
+      "bytes": 88973,
+      "sha256": "dc7cd4d3977e6e0c582b3935dd16fdc7151ab26d62542201c88311700390a845",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 19:59:13 GMT",
+        "etag": "\"57e1d6ccbe47067a12ab1b5b54aed5a0\"",
+        "content-length": "88973"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/73/46.png",
+      "path": "terrarium/7/73/46.png",
+      "bytes": 66655,
+      "sha256": "e9e5c7cf9d8648fb484ca6dc277879e9699314b7061e7d71b07ea712fa408dcc",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 20:01:15 GMT",
+        "etag": "\"ee5244d951fb9a15a44e7ab7b1b15fe2\"",
+        "content-length": "66655"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/74/42.png",
+      "path": "terrarium/7/74/42.png",
+      "bytes": 54397,
+      "sha256": "f463ba32982f62fc12d3e7b63db4d907152c8ef1c54c271faa7a44a92d24aeb3",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 22:31:45 GMT",
+        "etag": "\"0563427fea572b82c3ab0a79011e3262\"",
+        "content-length": "54397"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/74/43.png",
+      "path": "terrarium/7/74/43.png",
+      "bytes": 63614,
+      "sha256": "94e4ec253c3813080b0e6e99d9c932aabbcd5156027093c470ef45e63cf5e823",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 22:33:45 GMT",
+        "etag": "\"3119262f602eee17dd0406f0b8fe6ff1\"",
+        "content-length": "63614"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/74/44.png",
+      "path": "terrarium/7/74/44.png",
+      "bytes": 76922,
+      "sha256": "ba2f6db6b09454d366165d3b7e6369e57eea26b43d15e6adaa5e06c8d5d5972c",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 22:33:45 GMT",
+        "etag": "\"42c0766dd42c3c8a52e37f18eb4098f5\"",
+        "content-length": "76922"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/74/45.png",
+      "path": "terrarium/7/74/45.png",
+      "bytes": 59938,
+      "sha256": "d8a0f6b4c453f53fa2399e1204b270d3ee49806274b6f58836ad3e740377141a",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 22:35:46 GMT",
+        "etag": "\"9cc396e605fe982dd58fc8f6248bac5c\"",
+        "content-length": "59938"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/75/42.png",
+      "path": "terrarium/7/75/42.png",
+      "bytes": 55218,
+      "sha256": "2734a91882d069b1e3709681b49887ebbd4276d7f974cf73ae3698375a8356bf",
+      "headers": {
+        "last-modified": "Fri, 17 Nov 2017 01:02:36 GMT",
+        "etag": "\"9937e109e6ea8d6dea7e07d19a1d0582\"",
+        "content-length": "55218"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/75/43.png",
+      "path": "terrarium/7/75/43.png",
+      "bytes": 58919,
+      "sha256": "d0b890b74111cdebb2b687d4663d6a425b1bcf46fff237e673ac99cc7d48d623",
+      "headers": {
+        "last-modified": "Fri, 17 Nov 2017 01:15:31 GMT",
+        "etag": "\"6d610626676832d8a168c9db0272a451\"",
+        "content-length": "58919"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/136/92.png",
+      "path": "terrarium/8/136/92.png",
+      "bytes": 67594,
+      "sha256": "c37ba87175e69c2e07105ec101095682be6e1995b0c9666701fa3bd171ac0584",
+      "headers": {
+        "content-length": "67594",
+        "last-modified": "Thu, 16 Nov 2017 02:05:33 GMT",
+        "etag": "\"def1164b85f913ad0fd6cde217aa4804\""
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/136/93.png",
+      "path": "terrarium/8/136/93.png",
+      "bytes": 91450,
+      "sha256": "fa83d39da5cd79edb667902361d066a07192cc1b567f8afc3300d48f0cd7a119",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 02:22:39 GMT",
+        "etag": "\"21d40a0e1e75f5093c0b6045bcf4369f\"",
+        "content-length": "91450"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/137/89.png",
+      "path": "terrarium/8/137/89.png",
+      "bytes": 97984,
+      "sha256": "a88f8be1383d5f48095894b576b6ce216f527dae39b8d4b8490e170e0fdee0c6",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 02:18:32 GMT",
+        "etag": "\"72eb6ba250a051fbe6a2ac6ea109f43d\"",
+        "content-length": "97984"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/137/90.png",
+      "path": "terrarium/8/137/90.png",
+      "bytes": 99575,
+      "sha256": "e5e6fe050a7ae941c86ac4901a9b1940a0e93a70053dbc3113d14c471dddee9e",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 02:12:38 GMT",
+        "etag": "\"0b8071c1d8f0d9993f39264213c8aa5d\"",
+        "content-length": "99575"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/137/91.png",
+      "path": "terrarium/8/137/91.png",
+      "bytes": 80513,
+      "sha256": "76a2fe4bd3d2aae9cf0e6baa6ca2a603ec1d9b9b259d43b16dc6186078908b90",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 02:19:40 GMT",
+        "etag": "\"81270d58de3dda65b63857e37b995966\"",
+        "content-length": "80513"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/137/92.png",
+      "path": "terrarium/8/137/92.png",
+      "bytes": 79544,
+      "sha256": "3530e1a9b6d410d995d8ba13bd072bd51708fbc93f7d0b68efca9854e8b43efd",
+      "headers": {
+        "content-length": "79544",
+        "last-modified": "Thu, 16 Nov 2017 02:11:42 GMT",
+        "etag": "\"77b40db6b71d14608e18f2730250fa58\""
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/137/93.png",
+      "path": "terrarium/8/137/93.png",
+      "bytes": 94966,
+      "sha256": "a804e54fe868d5c23be5b34db9625cb027884defd2fefaa2a1e0f287d07b545e",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 02:16:45 GMT",
+        "etag": "\"a0e7f82bb718584950d9507cafca5a35\"",
+        "content-length": "94966"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/138/86.png",
+      "path": "terrarium/8/138/86.png",
+      "bytes": 66529,
+      "sha256": "87533404837044d21e8a48742160ddddd7e1d940c3e5d6ac8236990cd95bc9da",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 04:43:06 GMT",
+        "etag": "\"0a66a3af79b45d9936a6edcc21efab26\"",
+        "content-length": "66529"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/138/87.png",
+      "path": "terrarium/8/138/87.png",
+      "bytes": 72330,
+      "sha256": "56c64ca80de0fc53ed3cee5ef855a17b52fc9e76ad89be550b31a23f7e087b74",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 05:00:55 GMT",
+        "etag": "\"c3d95e1a13675f092e7977153cd7e80d\"",
+        "content-length": "72330"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/138/88.png",
+      "path": "terrarium/8/138/88.png",
+      "bytes": 79340,
+      "sha256": "d2222c6706c10df3c11c2c23a734b27005fe07f9c01a5215790eba7d226c5cd6",
+      "headers": {
+        "content-length": "79340",
+        "last-modified": "Thu, 16 Nov 2017 04:43:07 GMT",
+        "etag": "\"7d9fa63c9035c49a7e88ca85cadf78bc\""
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/138/89.png",
+      "path": "terrarium/8/138/89.png",
+      "bytes": 100346,
+      "sha256": "bb7107191bcd5cc45fad039f3bd0daf00dcc9ba2187f465f07d2962cbcc98a11",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 05:02:03 GMT",
+        "etag": "\"fead4522515fd69cbac785c142ab5f17\"",
+        "content-length": "100346"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/138/90.png",
+      "path": "terrarium/8/138/90.png",
+      "bytes": 94221,
+      "sha256": "d58173108a8e49c5eb35fc88310327ee5069550cb7cd150959dd5313aecaea14",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 04:44:08 GMT",
+        "etag": "\"8c1e469d14e7ce1d033512ed1ecff384\"",
+        "content-length": "94221"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/138/91.png",
+      "path": "terrarium/8/138/91.png",
+      "bytes": 91793,
+      "sha256": "89e593e682dd23e1b03c9b0ee136dc11084fcd71cf7f1a7a9c5ea288afcf1bcb",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 05:03:08 GMT",
+        "etag": "\"a6484edbbd32292547eaa98c1abf943e\"",
+        "content-length": "91793"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/138/92.png",
+      "path": "terrarium/8/138/92.png",
+      "bytes": 106009,
+      "sha256": "edb0c04c7e32825a7a3140e1d6726719c4d184392eca7001b479dd7a07b3d011",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 04:44:07 GMT",
+        "etag": "\"b307ece75a8b6e8a594060bdc1f2e893\"",
+        "content-length": "106009"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/138/93.png",
+      "path": "terrarium/8/138/93.png",
+      "bytes": 102301,
+      "sha256": "732d7fd99a22eeda0c7753de354e9945f9292620bf51f2c04dbb707087d4f79a",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 05:01:42 GMT",
+        "etag": "\"cde8073b4694b1a5a09b69a43905e537\"",
+        "content-length": "102301"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/139/85.png",
+      "path": "terrarium/8/139/85.png",
+      "bytes": 58230,
+      "sha256": "d76ace342f4cf911354c2aa6c19233b6b44e2727474836a448e5fadc140d0fd2",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 04:54:41 GMT",
+        "etag": "\"b72e60adefc289e099f5c908b757c30e\"",
+        "content-length": "58230"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/139/86.png",
+      "path": "terrarium/8/139/86.png",
+      "bytes": 73795,
+      "sha256": "f015349a14a326fe9c0578f747f19508cc596a52db81dcf66d202cd077e92c88",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 04:49:01 GMT",
+        "etag": "\"15a5bd5b4b18152c56f2579035999fd2\"",
+        "content-length": "73795"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/139/87.png",
+      "path": "terrarium/8/139/87.png",
+      "bytes": 75277,
+      "sha256": "ab9a32147161da1647fe3ba40be2a26cbb34ffd30f3e3fe6ac0124c53e770d5e",
+      "headers": {
+        "content-length": "75277",
+        "last-modified": "Thu, 16 Nov 2017 04:54:54 GMT",
+        "etag": "\"7d23a18b9a95a4463e5e9cc4a21fadf2\""
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/139/88.png",
+      "path": "terrarium/8/139/88.png",
+      "bytes": 71449,
+      "sha256": "4707cdc697457572254d651466e3613d0d673aa33cac0bccf13b025a2ec866c1",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 04:49:26 GMT",
+        "etag": "\"fa7bb50098c80ad01e0a0eb29c88e0d3\"",
+        "content-length": "71449"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/139/89.png",
+      "path": "terrarium/8/139/89.png",
+      "bytes": 82441,
+      "sha256": "5bcd74774fdd73502a0b8ce8f4d4446b186e2de276c35daa756f56e7abdf6a94",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 04:55:37 GMT",
+        "etag": "\"782cf02b48d1e88a8f47851cdb137813\"",
+        "content-length": "82441"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/139/90.png",
+      "path": "terrarium/8/139/90.png",
+      "bytes": 75770,
+      "sha256": "54d7231b3d28a97f165f022d5ace7a47dbc157050535ba50ff3bbf7bc6d80940",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 04:50:37 GMT",
+        "etag": "\"5ef19d0456b072fa2a5c409a1442d8a2\"",
+        "content-length": "75770"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/139/91.png",
+      "path": "terrarium/8/139/91.png",
+      "bytes": 73381,
+      "sha256": "59188846bd64cebdf07bda87e7dcb59fcee881693906e8b647c3dc32434b3429",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 04:56:48 GMT",
+        "etag": "\"902e7fa75a6e4b8e6b2c8d3640437794\"",
+        "content-length": "73381"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/139/92.png",
+      "path": "terrarium/8/139/92.png",
+      "bytes": 90602,
+      "sha256": "fdb8c623e4105657ecd371288abb2e4380cdd3fbcf192915860dcccab9da6eeb",
+      "headers": {
+        "content-length": "90602",
+        "last-modified": "Thu, 16 Nov 2017 04:49:44 GMT",
+        "etag": "\"9b8b110ccb0e889b0a377f41b7fe0ebd\""
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/139/93.png",
+      "path": "terrarium/8/139/93.png",
+      "bytes": 101087,
+      "sha256": "253cbffaad0a348b634760ac86989e8f1c4d10250284de2129f61e6dc56bbe7b",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 04:55:59 GMT",
+        "etag": "\"4ce1c183089d001bd8b317cbb8906968\"",
+        "content-length": "101087"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/140/85.png",
+      "path": "terrarium/8/140/85.png",
+      "bytes": 46122,
+      "sha256": "bc70b3e11dbd74794048a1f1574efd3db1096957c404c5c1316ab5bc06bcf579",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 07:36:21 GMT",
+        "etag": "\"c65b7458e34815636bb5736252e0fafa\"",
+        "content-length": "46122"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/140/86.png",
+      "path": "terrarium/8/140/86.png",
+      "bytes": 66704,
+      "sha256": "d8c4e01f576ab5f9d789bd8f4a58860f8e6bc43079946d301471694a6098ab3e",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 07:20:37 GMT",
+        "etag": "\"9e63d265927f892c3a7f3a6bc2116298\"",
+        "content-length": "66704"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/140/87.png",
+      "path": "terrarium/8/140/87.png",
+      "bytes": 79155,
+      "sha256": "259f64b86d2f3b1e57dff401791599866917bc9d14287ddb6c0a9e9f72a7b0c0",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 07:38:09 GMT",
+        "etag": "\"8f6f4b8b67d7d38142a1078782841e17\"",
+        "content-length": "79155"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/140/88.png",
+      "path": "terrarium/8/140/88.png",
+      "bytes": 66304,
+      "sha256": "23a39f03c4c4922b91a8aa8b9b65b17179814430f9e63031c8b01505cbd0f88e",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 07:21:38 GMT",
+        "etag": "\"69eb3b0d84f67a81662f53015ac58b94\"",
+        "content-length": "66304"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/140/89.png",
+      "path": "terrarium/8/140/89.png",
+      "bytes": 54587,
+      "sha256": "b4c31c4d3336d04d43259340d82ea33f38ba785cfdcd5956214978b2072f18c4",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 07:39:20 GMT",
+        "etag": "\"5d6dec614ef0dc2ec3360b21aa80bdc4\"",
+        "content-length": "54587"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/140/90.png",
+      "path": "terrarium/8/140/90.png",
+      "bytes": 63934,
+      "sha256": "223b3d0b05b6ad27e07d63e281191d4b8061c9938cdd4f26740ac383cb155ce5",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 07:21:39 GMT",
+        "etag": "\"16afc8a0f319d78cc540b25acf258a4b\"",
+        "content-length": "63934"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/140/91.png",
+      "path": "terrarium/8/140/91.png",
+      "bytes": 67635,
+      "sha256": "3875698b069af218fab1691f3e00994b5c0cb4bfcc08ceb4ff85551b12d0a52d",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 07:38:55 GMT",
+        "etag": "\"bdee871887c0a37cf0ac3705c0a2183a\"",
+        "content-length": "67635"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/140/92.png",
+      "path": "terrarium/8/140/92.png",
+      "bytes": 89763,
+      "sha256": "d72e5a2c20c199f8d0b5cbc07b92c8b9e7b1d72df26937f2dcf3e54236e59de0",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 07:25:39 GMT",
+        "etag": "\"ab6e85d2e8f56f6a2cb869c8f058fa90\"",
+        "content-length": "89763"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/140/93.png",
+      "path": "terrarium/8/140/93.png",
+      "bytes": 94990,
+      "sha256": "1da8f94c6f76731a11afcc9d07b2dcb6ccf97f0d45bfd2145140c2484f3c9838",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 07:43:19 GMT",
+        "etag": "\"bc6b0bf084faff4296b81246414391eb\"",
+        "content-length": "94990"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/141/85.png",
+      "path": "terrarium/8/141/85.png",
+      "bytes": 48514,
+      "sha256": "ab614f8a5fc07a6c58b60643b946dedc167791ff0fa04e28e5be31bc9155e33f",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 07:30:45 GMT",
+        "etag": "\"234f489f8348e7e4d1a0c573b8a501f4\"",
+        "content-length": "48514"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/141/86.png",
+      "path": "terrarium/8/141/86.png",
+      "bytes": 57101,
+      "sha256": "eaab2fbfa6e50690da0e8eaba43837e0db67455dc1bb7383dd6994198b82d7fb",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 07:26:26 GMT",
+        "etag": "\"5c7be589fafd7ec23107327f559d0a32\"",
+        "content-length": "57101"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/141/87.png",
+      "path": "terrarium/8/141/87.png",
+      "bytes": 91538,
+      "sha256": "237af096e04e2714d411290ef500f1518ba21ba6b00f5bb58546788353ae1a26",
+      "headers": {
+        "content-length": "91538",
+        "last-modified": "Thu, 16 Nov 2017 07:32:04 GMT",
+        "etag": "\"4cd84ead6c658de5a883945876e38995\""
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/141/88.png",
+      "path": "terrarium/8/141/88.png",
+      "bytes": 85058,
+      "sha256": "a595a3038e62d2773bfe9d3e52f6059323a1599284bbfa6ed28af5aa2a7426f9",
+      "headers": {
+        "content-length": "85058",
+        "last-modified": "Thu, 16 Nov 2017 07:27:34 GMT",
+        "etag": "\"d4ca4eae6c581eb93883a09f994d3d7a\""
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/141/89.png",
+      "path": "terrarium/8/141/89.png",
+      "bytes": 66673,
+      "sha256": "accb3102c45f5046a19c6643918838b4b8c8c1434617208623b72bfe9a802daf",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 07:33:32 GMT",
+        "etag": "\"e992c7f8483f12a0bf6cef3a1d4fba4e\"",
+        "content-length": "66673"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/141/90.png",
+      "path": "terrarium/8/141/90.png",
+      "bytes": 52895,
+      "sha256": "db33fc2160c7e6177f6972de4874c0c4b6e288b0404161173d30178b3d0305b5",
+      "headers": {
+        "content-length": "52895",
+        "last-modified": "Thu, 16 Nov 2017 07:27:34 GMT",
+        "etag": "\"599639c3ba669aed64e333d04771f0a0\""
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/141/91.png",
+      "path": "terrarium/8/141/91.png",
+      "bytes": 46144,
+      "sha256": "e0c117bf92e36f5cdec256d5e821ccb625694f97c2fa750ce8ccaf65f4fee7a9",
+      "headers": {
+        "content-length": "46144",
+        "last-modified": "Thu, 16 Nov 2017 07:33:15 GMT",
+        "etag": "\"9875b9ce7b40bdc622bd7edc19ff9846\""
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/141/92.png",
+      "path": "terrarium/8/141/92.png",
+      "bytes": 77582,
+      "sha256": "7acfe1503572c480e8ed8263bb100535875b48f3792e2ae1e4c37a06e26e76b9",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 07:31:37 GMT",
+        "etag": "\"994b8170ce5a2defb77621c136fea825\"",
+        "content-length": "77582"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/141/93.png",
+      "path": "terrarium/8/141/93.png",
+      "bytes": 96884,
+      "sha256": "5671d3843f9b71db1efced3e41624f3ebbf62376b1a00730e07ed1611d30bc52",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 07:37:24 GMT",
+        "etag": "\"c1018e741f25e42d58a60c5dd33994e3\"",
+        "content-length": "96884"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/142/85.png",
+      "path": "terrarium/8/142/85.png",
+      "bytes": 54212,
+      "sha256": "3283edeb2cc0f876a8c5d1f8493b10c591da6d8a3decd3df361e591f81232b4e",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 10:14:45 GMT",
+        "etag": "\"123a1c9c7f765b075a5b8265a1332553\"",
+        "content-length": "54212"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/142/86.png",
+      "path": "terrarium/8/142/86.png",
+      "bytes": 59520,
+      "sha256": "c48eae203f380ea1a1ce36891019db5733e73f38b87a25c5da0fdd3adeced43b",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 09:58:10 GMT",
+        "etag": "\"4c454eb95542a1751bf1fad4c6e90133\"",
+        "content-length": "59520"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/142/87.png",
+      "path": "terrarium/8/142/87.png",
+      "bytes": 89393,
+      "sha256": "ae12b51c14acc4ca2530d7b64018d3c6e0fbaab0dbb2d5de44e718ac49b11748",
+      "headers": {
+        "content-length": "89393",
+        "last-modified": "Thu, 16 Nov 2017 10:15:26 GMT",
+        "etag": "\"9e468b1918ecce9b304ab50226f60d6c\""
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/142/88.png",
+      "path": "terrarium/8/142/88.png",
+      "bytes": 87189,
+      "sha256": "468f7758a9febc423479d89d1ed732ea2dc4816a81d52546c1fbc4a5e8f56997",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 09:58:10 GMT",
+        "etag": "\"5bd4b59cc7c530dac107bcf420174885\"",
+        "content-length": "87189"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/142/89.png",
+      "path": "terrarium/8/142/89.png",
+      "bytes": 46318,
+      "sha256": "76412b3a75754dfe45cd360f79bc341f0d12ebcc800c5170030883116ee38553",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 10:15:36 GMT",
+        "etag": "\"513656722cba88d6a8f9ccbe2a018a92\"",
+        "content-length": "46318"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/142/90.png",
+      "path": "terrarium/8/142/90.png",
+      "bytes": 36274,
+      "sha256": "82bfe49c0138b8687e33d776e38e0870bd0182c3fb408d75f0021813186cbd01",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 10:02:18 GMT",
+        "etag": "\"8deaa46cb9508ea43addb7d19a60b812\"",
+        "content-length": "36274"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/142/91.png",
+      "path": "terrarium/8/142/91.png",
+      "bytes": 38170,
+      "sha256": "fb109e70ce394df03c621f0b0a0682b1ea3f2003264031ec3680afc70c97206e",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 10:19:28 GMT",
+        "etag": "\"f52e283850b9143bffedbf33f6b24679\"",
+        "content-length": "38170"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/142/92.png",
+      "path": "terrarium/8/142/92.png",
+      "bytes": 65765,
+      "sha256": "1e4c8b9475b8c110ec8bd81f8054df1245bc5bdab3d7ac6320a6bbd42b9c5e11",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 10:05:11 GMT",
+        "etag": "\"4312faa327e33b69a3e75e7f7c54d748\"",
+        "content-length": "65765"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/142/93.png",
+      "path": "terrarium/8/142/93.png",
+      "bytes": 93748,
+      "sha256": "70e975fc86d3d6638e4a0d22111bb6ca28188c3d12318dd1be282584c2705b24",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 10:22:42 GMT",
+        "etag": "\"a090e4b2917e60d87ed87c2f8c22f885\"",
+        "content-length": "93748"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/143/85.png",
+      "path": "terrarium/8/143/85.png",
+      "bytes": 50614,
+      "sha256": "b29e668a979315343ca473d6bbe59ad519e383205663868f298608f16a5ba8b3",
+      "headers": {
+        "content-length": "50614",
+        "last-modified": "Thu, 16 Nov 2017 10:09:15 GMT",
+        "etag": "\"70ae8c21497f7c44c8e3a32500335fd3\""
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/143/86.png",
+      "path": "terrarium/8/143/86.png",
+      "bytes": 54687,
+      "sha256": "59f2364e9fa4b5ac50bfcfa570af3d2418eeca57cafddc985e0e4fded7b1a592",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 10:03:52 GMT",
+        "etag": "\"ffacd5105133af0f13c61933752e8130\"",
+        "content-length": "54687"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/143/87.png",
+      "path": "terrarium/8/143/87.png",
+      "bytes": 85207,
+      "sha256": "ae41f24b3ee8daa765e53e6ae235c14a7bf49de5d2512cb915839b9e755f6bf6",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 10:09:28 GMT",
+        "etag": "\"837d74f36a77a9100fe82221ad35bfcc\"",
+        "content-length": "85207"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/143/88.png",
+      "path": "terrarium/8/143/88.png",
+      "bytes": 62676,
+      "sha256": "f10d44871ce4343f995f311ef90019c16f00632c355caa38a26a93631970435f",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 10:04:14 GMT",
+        "etag": "\"7849a39f2056c8dbecd8446f254c629d\"",
+        "content-length": "62676"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/143/89.png",
+      "path": "terrarium/8/143/89.png",
+      "bytes": 47997,
+      "sha256": "03154095485ebb49ef522b161da0600dd9720dec33408e1594050ed942aad5cc",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 10:09:59 GMT",
+        "etag": "\"e3948cd69ff1a246820c48254e868a6a\"",
+        "content-length": "47997"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/143/90.png",
+      "path": "terrarium/8/143/90.png",
+      "bytes": 62701,
+      "sha256": "33ea59e4402970c2305127a99db5dc4da75b820630a1553b1bcd6e3cf2b3ba8d",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 10:07:54 GMT",
+        "etag": "\"8820b94e569caf8511f46eae654910c9\"",
+        "content-length": "62701"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/143/91.png",
+      "path": "terrarium/8/143/91.png",
+      "bytes": 74896,
+      "sha256": "ea8eff6c46292d4a5772a92cef19d29168ce179c53c719cbbe2089d203b609b3",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 10:13:39 GMT",
+        "etag": "\"8e4846cab877ee798db9b94a4a612799\"",
+        "content-length": "74896"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/143/92.png",
+      "path": "terrarium/8/143/92.png",
+      "bytes": 85942,
+      "sha256": "2f83ccfb90193864fc0cc1c1044c3d7333e82d5aaac723ef71af32418e48bf9a",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 10:10:55 GMT",
+        "etag": "\"1c5c27ba105c7e912bd4deff696554a5\"",
+        "content-length": "85942"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/143/93.png",
+      "path": "terrarium/8/143/93.png",
+      "bytes": 88357,
+      "sha256": "66f10e900db453e36a8717f04eab41f47d9f0ae3ca726d4c5bb90638b11f021f",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 10:16:46 GMT",
+        "etag": "\"1dc83a458f874dc883a803014b7c9a27\"",
+        "content-length": "88357"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/144/85.png",
+      "path": "terrarium/8/144/85.png",
+      "bytes": 50895,
+      "sha256": "5366c251fb9d116ea5044d17a18536135015efe3d7bf344663dd38854f2f7dbc",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 12:48:19 GMT",
+        "etag": "\"2dd97a9d542adf09723a01f4d6e3b42d\"",
+        "content-length": "50895"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/144/86.png",
+      "path": "terrarium/8/144/86.png",
+      "bytes": 54878,
+      "sha256": "c4c256bb94166925276ae902af643bf2d600700c535852f6d35b3d61001da764",
+      "headers": {
+        "content-length": "54878",
+        "last-modified": "Thu, 16 Nov 2017 12:31:33 GMT",
+        "etag": "\"3590198c81e0fed94e5178b6a2b50b60\""
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/144/87.png",
+      "path": "terrarium/8/144/87.png",
+      "bytes": 79730,
+      "sha256": "c2edd4a25398393973b2129c71e06d24de591ddad62588840b7bf89eb08ddea5",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 12:48:40 GMT",
+        "etag": "\"ac42ee1c6cb3d4afce41b7a0a3fdce13\"",
+        "content-length": "79730"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/144/88.png",
+      "path": "terrarium/8/144/88.png",
+      "bytes": 87013,
+      "sha256": "8f50deb2cec239217d427da8425246ea55aeedbcc20d8a66cb1bf6e5af47b848",
+      "headers": {
+        "content-length": "87013",
+        "last-modified": "Thu, 16 Nov 2017 12:32:28 GMT",
+        "etag": "\"116db4c1f41d5fd1ffec37c587c3471f\""
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/144/89.png",
+      "path": "terrarium/8/144/89.png",
+      "bytes": 76248,
+      "sha256": "8d811849502a8869add083c7245ad9ef3dd306d2c3b84737ed8a3d841dc4afbe",
+      "headers": {
+        "content-length": "76248",
+        "last-modified": "Thu, 16 Nov 2017 12:50:41 GMT",
+        "etag": "\"fc74c4b0a3138445ce2da2e7233e3003\""
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/144/90.png",
+      "path": "terrarium/8/144/90.png",
+      "bytes": 91702,
+      "sha256": "71080cc9ff0b96417e40d9c193ab861d3d4a2b8227c8c4efab3cb275e280b842",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 12:40:39 GMT",
+        "etag": "\"b3f853150bc760970ab0884e0b02416a\"",
+        "content-length": "91702"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/144/91.png",
+      "path": "terrarium/8/144/91.png",
+      "bytes": 94070,
+      "sha256": "09d84bccdaf72307c97718226b7fa3ea40413e614b3c015e58a8e95eb4d2201e",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 12:58:15 GMT",
+        "etag": "\"43cca557bd59fcf16bbc4f3f4253c4cd\"",
+        "content-length": "94070"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/144/92.png",
+      "path": "terrarium/8/144/92.png",
+      "bytes": 75105,
+      "sha256": "b7272f2885522c266889ca98a9dd880799401858fad60c513a972a08d4e4d958",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 12:44:37 GMT",
+        "etag": "\"48146df483c10a2d19095fa0a0512965\"",
+        "content-length": "75105"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/144/93.png",
+      "path": "terrarium/8/144/93.png",
+      "bytes": 74456,
+      "sha256": "82249cc2bac66cfff541f2834e4c3417e94e958ee0cef648aaf2d536d5da9ebb",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 13:01:06 GMT",
+        "etag": "\"b2a19970e8e413cabb02863b63c930cf\"",
+        "content-length": "74456"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/145/85.png",
+      "path": "terrarium/8/145/85.png",
+      "bytes": 43239,
+      "sha256": "26438b6a1704c43cbdc46f4a8cd0b649992eae12d5c38f1a510ad4e45ca14373",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 12:42:43 GMT",
+        "etag": "\"c8d24c71ac54a7c98beeb189a0f9bffa\"",
+        "content-length": "43239"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/145/86.png",
+      "path": "terrarium/8/145/86.png",
+      "bytes": 51215,
+      "sha256": "5b46a9ec03755ff09ccfbf4a0616a2cc3a56eb53ee74f51045275345a80b18ab",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 12:37:11 GMT",
+        "etag": "\"7c291ab936a8af0767c07988523b2ef7\"",
+        "content-length": "51215"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/145/87.png",
+      "path": "terrarium/8/145/87.png",
+      "bytes": 69393,
+      "sha256": "5e7eb25fe9c97bfb502f788a2bcc38313f912cdc15a8d0ed52e0e786b770f987",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 12:42:45 GMT",
+        "etag": "\"c7ac6fe26eb41c6189e3c9df7b868e9d\"",
+        "content-length": "69393"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/145/88.png",
+      "path": "terrarium/8/145/88.png",
+      "bytes": 88725,
+      "sha256": "70177cc224dad389d1e47f0a12267332365cfa73220108d322014c1e2e323901",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 12:38:33 GMT",
+        "etag": "\"8a20fbcb7efef2d80d90d1aed5aed139\"",
+        "content-length": "88725"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/145/89.png",
+      "path": "terrarium/8/145/89.png",
+      "bytes": 95723,
+      "sha256": "6e07c95bebce4dc8c9a28a0ea099ed8d839ea1bb9e7e34255c449cda6e60cf3f",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 12:44:42 GMT",
+        "etag": "\"3f889934137a7737f821174aabf46d9b\"",
+        "content-length": "95723"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/145/90.png",
+      "path": "terrarium/8/145/90.png",
+      "bytes": 84420,
+      "sha256": "d81596348bd4ffcd0e7e638800e12a630666f5e5dd449700150668641ec3d4bc",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 12:46:44 GMT",
+        "etag": "\"b1309ee19fe613d3ed1c0ea539947b04\"",
+        "content-length": "84420"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/145/91.png",
+      "path": "terrarium/8/145/91.png",
+      "bytes": 91495,
+      "sha256": "465b43dc16b4a4d68be7dfdeefcf13b802e996431989c5dff20c2b30a1aac196",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 12:52:35 GMT",
+        "etag": "\"6aec81158535b099510e4d34b07ac42d\"",
+        "content-length": "91495"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/145/92.png",
+      "path": "terrarium/8/145/92.png",
+      "bytes": 63643,
+      "sha256": "b00580171396cb49c2bc0e430ce7fcaffc5b41156ad9aceda365904d8ca17076",
+      "headers": {
+        "content-length": "63643",
+        "last-modified": "Thu, 16 Nov 2017 12:50:19 GMT",
+        "etag": "\"3e6e3e98c50da63a83872593ad20fe24\""
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/145/93.png",
+      "path": "terrarium/8/145/93.png",
+      "bytes": 60921,
+      "sha256": "552f3c8123f40a7136819432bff9314966e8cce0e0f1749e652082e5b5d0e8cb",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 12:55:42 GMT",
+        "etag": "\"53d0cc5616c596b629217d7afff27766\"",
+        "content-length": "60921"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/146/85.png",
+      "path": "terrarium/8/146/85.png",
+      "bytes": 44151,
+      "sha256": "b3ce88be15f9fec14d8a252aa85654d5b970418518804151166f9113124929b5",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 20:12:33 GMT",
+        "etag": "\"847d71853b0e5dbb20ee40f494162df3\"",
+        "content-length": "44151"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/146/86.png",
+      "path": "terrarium/8/146/86.png",
+      "bytes": 58233,
+      "sha256": "ef9a74b9b33e661ce06c826a34b72a852b08b36b219e4ac2f614654579af9252",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 19:54:10 GMT",
+        "etag": "\"309ae3fc0d7def2500f2a41881dd659d\"",
+        "content-length": "58233"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/146/87.png",
+      "path": "terrarium/8/146/87.png",
+      "bytes": 62853,
+      "sha256": "934bf3cb8b63e755502c38bf4b4e9848bf36a841fd91112a61c04d357f4bd41b",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 20:12:34 GMT",
+        "etag": "\"67b6250a3d6891f9e187a88ca696005f\"",
+        "content-length": "62853"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/146/88.png",
+      "path": "terrarium/8/146/88.png",
+      "bytes": 72971,
+      "sha256": "ddcd3048934f8ac2591ac26d9fbd2d9e14d7cc846e4950059593787c22fd1a7f",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 19:55:11 GMT",
+        "etag": "\"d83279e67f22f4ae811ac608fdbd3ea3\"",
+        "content-length": "72971"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/146/89.png",
+      "path": "terrarium/8/146/89.png",
+      "bytes": 86432,
+      "sha256": "35b29c0a85379a65f77675abb54b3c1ac870ab8030dbef9f09bf5099a2eb9222",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 20:13:23 GMT",
+        "etag": "\"f13a333f51317b93d4164f63438cda58\"",
+        "content-length": "86432"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/146/90.png",
+      "path": "terrarium/8/146/90.png",
+      "bytes": 92245,
+      "sha256": "55f512c5b064eb966e075ecdf255cfe5cdc7373145a9ce1ad011cd42ad005844",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 19:59:13 GMT",
+        "etag": "\"2d3c550b0b6258955ca8fefc0b966d93\"",
+        "content-length": "92245"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/146/91.png",
+      "path": "terrarium/8/146/91.png",
+      "bytes": 90577,
+      "sha256": "d84c9679a28f40d5cccf0049d732a14b6612fed675cfb1132ced637922d41e34",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 20:17:44 GMT",
+        "etag": "\"23938c598ef6e92716c5342d2f121f09\"",
+        "content-length": "90577"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/146/92.png",
+      "path": "terrarium/8/146/92.png",
+      "bytes": 51090,
+      "sha256": "775f64d4f5be3a496884df7e7516fb20e27911309fcbb1cd00012e30adaabb36",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 20:01:15 GMT",
+        "etag": "\"5265b0ee6aea9dedba18d0951564d724\"",
+        "content-length": "51090"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/146/93.png",
+      "path": "terrarium/8/146/93.png",
+      "bytes": 70524,
+      "sha256": "089713de7d403f08abc5d8d08326ac0dc22d0671616a2dd636395feb113ec52b",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 20:18:50 GMT",
+        "etag": "\"df14210ccebd022c023677197b0f4796\"",
+        "content-length": "70524"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/147/85.png",
+      "path": "terrarium/8/147/85.png",
+      "bytes": 43500,
+      "sha256": "71204e9a6f4aa0084bd77d5886dfad10b3b1ec3c3f00ac04b5b86c10cd65dcde",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 20:06:18 GMT",
+        "etag": "\"56c82b1071b9a5685ac94eb04c0b6dd0\"",
+        "content-length": "43500"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/147/86.png",
+      "path": "terrarium/8/147/86.png",
+      "bytes": 48095,
+      "sha256": "dca25f338b687436532956eb239e8041ad81e9d9faee8534ad466db3ce33b795",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 20:00:21 GMT",
+        "etag": "\"52099e3f78acb796731e51cb360b5680\"",
+        "content-length": "48095"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/147/87.png",
+      "path": "terrarium/8/147/87.png",
+      "bytes": 62825,
+      "sha256": "e70f336c9c82763b16e34d4a2dead23957b921a5b92fee733ba011baa2c33149",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 20:06:25 GMT",
+        "etag": "\"e56af69b5ffc675860677b5c0027444a\"",
+        "content-length": "62825"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/147/88.png",
+      "path": "terrarium/8/147/88.png",
+      "bytes": 72237,
+      "sha256": "24bb59676a4a4412069de8e23a9cae8b0cbd47d036286c0a6a8a4bd4b20d5f04",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 20:01:26 GMT",
+        "etag": "\"065bf869c6d6c2be9d718ef881563cff\"",
+        "content-length": "72237"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/147/89.png",
+      "path": "terrarium/8/147/89.png",
+      "bytes": 70934,
+      "sha256": "424711987f0f58a6a9a9144e887323676f0bc90406f9822a44bba66bd397516c",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 20:07:20 GMT",
+        "etag": "\"bf10f7ce9aa6890c1653b4a32b5675f1\"",
+        "content-length": "70934"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/147/90.png",
+      "path": "terrarium/8/147/90.png",
+      "bytes": 79852,
+      "sha256": "54ddbac2d3b075ffe9b61e0e594511a2714f4f9411e0761d35ed9ccdf854128b",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 20:05:34 GMT",
+        "etag": "\"1a07f4c3e5fdd559fc17e627e309602f\"",
+        "content-length": "79852"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/147/91.png",
+      "path": "terrarium/8/147/91.png",
+      "bytes": 61020,
+      "sha256": "9979579d6747ffddd393f4761171e7315601ed0f205ac6a33fb61846431d386e",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 20:11:49 GMT",
+        "etag": "\"8ad1548a5324e5f18f8b5bd075b3116c\"",
+        "content-length": "61020"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/147/92.png",
+      "path": "terrarium/8/147/92.png",
+      "bytes": 44753,
+      "sha256": "ec7608c89ff0d621794e9651975fb8fdde2a19ecbf791432a38bff777063493f",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 20:07:01 GMT",
+        "etag": "\"b66a2d1339809774a5bd244c569c7af1\"",
+        "content-length": "44753"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/147/93.png",
+      "path": "terrarium/8/147/93.png",
+      "bytes": 73760,
+      "sha256": "0f43e69aa964b6026a70e7e5ccb97886bf267a579ba62e0baedbad34dbb734b4",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 20:12:56 GMT",
+        "etag": "\"4b35ce2e282e520ed6a90d75b4e82869\"",
+        "content-length": "73760"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/148/85.png",
+      "path": "terrarium/8/148/85.png",
+      "bytes": 45953,
+      "sha256": "4c87424c926678c1e70a675ea5192fa1bfeb4c6ad0e4b88713bd6bf7fffa8945",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 22:49:36 GMT",
+        "etag": "\"5df1c3b16fc1d6ceb0da1a7f014f453f\"",
+        "content-length": "45953"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/148/86.png",
+      "path": "terrarium/8/148/86.png",
+      "bytes": 45978,
+      "sha256": "f4c8e47999cbf71282c9a6e781a106ae16e7777cfe8799e99c6b37bb8da825c5",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 22:33:45 GMT",
+        "etag": "\"da8a4385a19df5571649990cd3b8a7ee\"",
+        "content-length": "45978"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/148/87.png",
+      "path": "terrarium/8/148/87.png",
+      "bytes": 62433,
+      "sha256": "6e16006ffa3e6b0f4c4d810b1b16baf90d39a2b84a87d30552646cfee4836c60",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 22:51:40 GMT",
+        "etag": "\"c6fbdcb0ec7fb4bddac01c4c16281ed9\"",
+        "content-length": "62433"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/148/88.png",
+      "path": "terrarium/8/148/88.png",
+      "bytes": 70406,
+      "sha256": "013cf39e54175537e35dd5f94d6e2af7556c90ee8c81d28f38e9b8d9304e408d",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 22:33:45 GMT",
+        "etag": "\"4d6cfdf7cce0f3af47646a0cd41cc37b\"",
+        "content-length": "70406"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/148/89.png",
+      "path": "terrarium/8/148/89.png",
+      "bytes": 74460,
+      "sha256": "aea5fe9079e64eeb769071bb13b5ad1c7f55d85627702c5b0afeb8ba66929f1e",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 22:52:25 GMT",
+        "etag": "\"4b2d8c001ef034292f557abe6aa79968\"",
+        "content-length": "74460"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/148/90.png",
+      "path": "terrarium/8/148/90.png",
+      "bytes": 69363,
+      "sha256": "7b3aa113b6c1096b03e2038290f085c40575198bed5f700df6fae8f68ea8f567",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 22:35:47 GMT",
+        "etag": "\"1db7b80478c142f0791e6a05c63f5239\"",
+        "content-length": "69363"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/148/91.png",
+      "path": "terrarium/8/148/91.png",
+      "bytes": 63490,
+      "sha256": "4c33f68a73b42865c6b0a9c91edde9d35ddce0d707462f2d720dbcab3dc141f9",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 22:52:53 GMT",
+        "etag": "\"11405241616604ef204af66609460a54\"",
+        "content-length": "63490"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/149/85.png",
+      "path": "terrarium/8/149/85.png",
+      "bytes": 43030,
+      "sha256": "af42e6b9c712a1ee49c8afaf69c4b48a67497a8fb01f5fbb26d40923df80984c",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 22:43:46 GMT",
+        "etag": "\"c85074a19e06eb1f2d25f7b9adc62950\"",
+        "content-length": "43030"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/149/86.png",
+      "path": "terrarium/8/149/86.png",
+      "bytes": 48395,
+      "sha256": "d5c013cf37d065834d6c39087541793d1ed1605eb26ea63de1841e2b0d7de6c6",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 22:39:47 GMT",
+        "etag": "\"f90e8c66965c13c091b5f56ee07e8690\"",
+        "content-length": "48395"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/149/87.png",
+      "path": "terrarium/8/149/87.png",
+      "bytes": 59793,
+      "sha256": "67755984e0bfc6b8c754beb8277423831ba0331c1a98a83b2c77be1235dca1ec",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 22:45:37 GMT",
+        "etag": "\"0d807c8342dfe953f9b3f28ceaf05d5a\"",
+        "content-length": "59793"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/149/88.png",
+      "path": "terrarium/8/149/88.png",
+      "bytes": 59622,
+      "sha256": "61cfaa260106f368d6bb4885bf9eadd7f6e3b8675fd731623be04a252f8bd1b8",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 22:40:05 GMT",
+        "etag": "\"00e575fe9ab3e3c3a9f9bf88d8b35d66\"",
+        "content-length": "59622"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/149/89.png",
+      "path": "terrarium/8/149/89.png",
+      "bytes": 66061,
+      "sha256": "5a7a93d3455e9cc426e538f7106ef5ff7d63cb3399b628942d2e7cf5f441cedc",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 22:46:11 GMT",
+        "etag": "\"7d917f783935b48a5c523b982819c79a\"",
+        "content-length": "66061"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/150/85.png",
+      "path": "terrarium/8/150/85.png",
+      "bytes": 40045,
+      "sha256": "0e30c22d92b24241a4eb5e75b8b829f27f2fda5c0a64825e5eea1eabf3235d51",
+      "headers": {
+        "content-length": "40045",
+        "last-modified": "Fri, 17 Nov 2017 01:21:01 GMT",
+        "etag": "\"98670e56c87aea4296765727861b0212\""
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/150/86.png",
+      "path": "terrarium/8/150/86.png",
+      "bytes": 41288,
+      "sha256": "4374fab9f924309fad944d20e06e27e6d9f253c773a7b6532fe99b9052b974de",
+      "headers": {
+        "content-length": "41288",
+        "last-modified": "Fri, 17 Nov 2017 01:15:30 GMT",
+        "etag": "\"ffcb52a240e283a127dd89ea2ca84a73\""
+      }
+    }
+  ],
+  "parent_delivery_commit": "86873ada7f342d9e2d1ebc98b7dec2f188ebcbd7",
+  "parent_candidate_manifest_sha256": "cfcd2cd62ed84cddb8f87e4218f16bb6cc73199ef0a553e326bc0116ac3bca6d",
+  "parent_candidate_id": "03-balkans",
+  "geography_sentinels": [
+    [
+      "Tatra massif",
+      20.1,
+      49.2,
+      true
+    ],
+    [
+      "Transylvanian interior",
+      24.5,
+      46.5,
+      true
+    ],
+    [
+      "Pannonian interior",
+      20,
+      47,
+      true
+    ],
+    [
+      "Black Sea water",
+      30,
+      44,
+      false
+    ]
+  ],
+  "connectivity_check_name": "Tatra_Transylvania_and_Pannonia_connected_on_land_or_existing_crossings"
+}

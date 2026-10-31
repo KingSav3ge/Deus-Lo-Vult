@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "status": "failed",
+  "checks": [],
+  "native_adapter_blocked": true,
+  "runtime_tested": false,
+  "native_observations": {
+    "editor": "not_run",
+    "campaign_start": "not_run",
+    "battle": "not_run",
+    "end_turn": "not_run",
+    "save_reload": "not_run"
+  },
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "module_resolution": {
+    "isolated": true,
+    "no_site": true,
+    "optimized": false,
+    "unittest_origin": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/__init__.py",
+    "stdlib": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12",
+    "startup_sys_path": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python312.zip",
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12",
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/lib-dynload"
+    ]
+  },
+  "trusted_contract": "reviewed pinned Python tests/tools; trusted interpreter/stdlib/host; no protocol or unittest tampering",
+  "limitations": [
+    "Offline process/source evidence, not native qualification or remote branch attestation"
+  ],
+  "tested_commit": "8d603916ad11dd45fba3aed0a4ca646f75738169",
+  "source_identity": {
+    "commit": "8d603916ad11dd45fba3aed0a4ca646f75738169",
+    "tree": "aba0c34fd7bc3a1633122cbd8b64d0cba6f1a90c",
+    "author_timezone": "+0000",
+    "committer_timezone": "+0000",
+    "commit_object_hash_verified": true,
+    "recursive_tree_hashes_verified": true,
+    "remote_authority_attested": false
+  },
+  "git_object_exports": {
+    "commit_json_sha256": "f8e55eb91d82aeb5f9c38974f67b8e0f062c85501920e8605b960964383d2f5b",
+    "recursive_tree_json_sha256": "4f63627a24df222bc14ddf0d156c1a211201b4bb40479776dd5e48992f4e3fbf",
+    "commit_object": {
+      "sha": "8d603916ad11dd45fba3aed0a4ca646f75738169",
+      "tree": {
+        "sha": "aba0c34fd7bc3a1633122cbd8b64d0cba6f1a90c"
+      },
+      "parents": [],
+      "author": {
+        "name": "QA Fixture",
+        "email": "qa@example.invalid",
+        "date": "2026-10-31T00:00:00Z"
+      },
+      "committer": {
+        "name": "QA Fixture",
+        "email": "qa@example.invalid",
+        "date": "2026-10-31T00:00:00Z"
+      },
+      "message": "pinned fixture\n"
+    }
+  },
+  "error": "repository bytecode cache disallowed: ['tests/__pycache__/test_campaign_probe.cpython-312.pyc']"
+}

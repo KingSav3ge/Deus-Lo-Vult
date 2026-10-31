@@ -20,3 +20,13 @@ python -B tools/audit_gr_feature_graph.py --bundle EXTERNAL/reference-only/featu
 ```
 
 Continue one bounded mechanic/dependency group per pass. Private package reports and candidates may be updated in place through Library versioning; publish only independently authored tools/tests and minimal non-source metadata on this review branch. Preserve accepted religion/guild integration, all native geography/actor/ownership contracts, AI profiles and registry identities. Forge item `mod-features-overnight-20261030` tracks actual progress. Source checks do not establish native playability.
+
+## Explicit native reference auditing
+
+The independently authored `tools/audit_native_trait_closure.py` checks an externally supplied trigger/trait selection against trait definitions, literal AntiTraits, localization keys and school-level declarations. It reports only that bounded literal reference scope and always leaves native activation disallowed. CLI exit 0 means those selected references resolve, exit 1 means references are missing, and exit 2 means invalid or ambiguous input or an unsafe output path. It does not evaluate culture eligibility, callback order, asset support or engine behavior.
+
+Thirty-four targeted feature tests pass, retaining all twenty earlier tests and adding fourteen synthetic reference-audit regressions. Detailed source comparisons, selections, fragments and qualification limits remain in the same private source-review package. No native or donor files changed in this commit.
+
+The reference auditor preserves plus signs in building-level identifiers. It rejects a missing higher-level identifier instead of silently matching its shorter base name; synthetic failure and resolution cases cover this distinction. No native data changes or activation are implied.
+
+Literal `SpouseTrait` dependencies are included in the reference audit. Synthetic missing and resolved spouse-trait cases prevent a missing marriage-related trait from being silently omitted. The selected literal reference scope still does not certify inheritance, event timing or native behavior.

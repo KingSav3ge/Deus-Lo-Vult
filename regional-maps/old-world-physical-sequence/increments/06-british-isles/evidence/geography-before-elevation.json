@@ -1,0 +1,98 @@
+{
+  "status": "PASS",
+  "checks": {
+    "existing_16_physical_checks_pass_before_elevation": true,
+    "reference_land_water_sentinels_match": true,
+    "British_mainland_sentinels_connected_with_Ireland_separate": true
+  },
+  "points": [
+    {
+      "name": "Irish Sea water",
+      "lon_lat": [
+        -5,
+        53.5
+      ],
+      "image_xy": [
+        2731,
+        546
+      ],
+      "expected_land": false,
+      "actual_land": false,
+      "pass": true
+    },
+    {
+      "name": "North Sea water",
+      "lon_lat": [
+        2,
+        56
+      ],
+      "image_xy": [
+        2820,
+        497
+      ],
+      "expected_land": false,
+      "actual_land": false,
+      "pass": true
+    },
+    {
+      "name": "Welsh uplands",
+      "lon_lat": [
+        -3.8,
+        52.5
+      ],
+      "image_xy": [
+        2757,
+        566
+      ],
+      "expected_land": true,
+      "actual_land": true,
+      "pass": true
+    },
+    {
+      "name": "Scottish Highlands",
+      "lon_lat": [
+        -4.8,
+        57.2
+      ],
+      "image_xy": [
+        2708,
+        474
+      ],
+      "expected_land": true,
+      "actual_land": true,
+      "pass": true
+    },
+    {
+      "name": "Northern English interior",
+      "lon_lat": [
+        -2.2,
+        54.5
+      ],
+      "image_xy": [
+        2767,
+        526
+      ],
+      "expected_land": true,
+      "actual_land": true,
+      "pass": true
+    },
+    {
+      "name": "Irish interior",
+      "lon_lat": [
+        -7.5,
+        53
+      ],
+      "image_xy": [
+        2696,
+        556
+      ],
+      "expected_land": true,
+      "actual_land": true,
+      "pass": true
+    }
+  ],
+  "reference_land_to_authored_water_cells_in_window": 0,
+  "reference_water_to_retained_land_cells_in_window": 0,
+  "coastline_disposition": "Unchanged: no verified coastline defect found in this bounded pass. Current geography is the pinned generalized Natural Earth land/lake source with declared gameplay water cuts and retained marker carriers. Land-water sentinels, shared-node signs and mainland/crossing connectivity pass. This does not certify every local or medieval shoreline.",
+  "native_runtime_tested": false
+}

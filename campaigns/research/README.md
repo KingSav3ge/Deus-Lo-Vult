@@ -236,3 +236,20 @@ September context keeps local obedience/recognition open, with no claimant
 faction, territorial transfer or deposition. Only relevant Kaminsky introduction
 and notes were inspected; manuscript and full documentary collation remain open.
 The ecclesiastical entity reference assigns no Papal States land or native actor.
+
+Batch025 resolves the publisherPDF access gap through the ADS mirror of Small.
+Relevant Latin clauses and subscription support two additional attributed assertions;
+printed-version comparison remains separate. No new event execution is added.
+Manuscript/signatory collation, damaged OCR and original muster remain open.
+Checks use the024process-gated receipt workflow; all starting states remain null.
+
+Batch026 adds1378curial-justice review inputs from Zutshi Appendix4–5.
+Three assertions separate petition,conditional relief and hearing from outcomes.
+Written9/17June labels are not certified issue/receipt dates; the editor’s
+production warning and internal date discrepancy remain explicit. No event or
+native ownership/tax/office instruction is added. Guard024awaits independentQA.
+
+Batch027 adds1280institutional context:an earlier copied fiscal directive and
+a later reported master-title attestation. Temporary demand restrictions retain
+exceptions; neither establishes actual compliance or continuous1280office.
+Original copies/charters and merger chronology remain open; exact starts null.

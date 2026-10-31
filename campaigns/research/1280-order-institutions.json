@@ -1,0 +1,83 @@
+{
+  "schema_version": 2,
+  "id": "CR-1280-ORDER-INSTITUTIONS",
+  "bookmark_ids": [
+    "campaign_1280"
+  ],
+  "year": 1280,
+  "research_coverage": {
+    "earliest": "1278-01-01",
+    "latest": "1281-12-31",
+    "precision": "range",
+    "calendar": "historical_Julian_label_no_conversion"
+  },
+  "native_adapter_blocked": true,
+  "native_starting_state_applied": false,
+  "people": [
+    {
+      "id": "CP-ALFONSO-X-CASTILE",
+      "name": "Alfonso X, royal-letter issuer"
+    },
+    {
+      "id": "CP-PEDRO-NUNEZ-MASTER",
+      "name": "Pedro N\u00fa\u00f1ez, reported documentary office-holder"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CR1280-PESQUISA-QUALIFIED-DIRECTIVE",
+      "person_id": "CP-ALFONSO-X-CASTILE",
+      "entity_id": "DLVA-0004",
+      "native_actor_id": null,
+      "role": "earlier_royal_fiscal_directive_context",
+      "date_mode": "possible_occurrence",
+      "date": {
+        "earliest": "1278-01-01",
+        "latest": "1278-12-31",
+        "precision": "year",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-062"
+      ],
+      "source_locators": {
+        "CES-062": "99\u2013100,n11:recited complaint,temporary demand restriction and retained exceptions"
+      },
+      "statement": "The letter recites Murcia\u2019s complaint about collection for Santa Mar\u00eda and restricts demands pending the king\u2019s visit,retaining stated exceptions.",
+      "limits": "Earlier directive,not a blanket exemption,actual compliance or a tax rule certified for1280. Temporary duration is not converted into an invented expiry date.",
+      "review": "context_before_or_after_bookmark_not_start_assignment",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1280-PEDRO-LATER-ATTESTATION",
+      "person_id": "CP-PEDRO-NUNEZ-MASTER",
+      "entity_id": "DLVA-0004",
+      "native_actor_id": null,
+      "role": "reported_later_documentary_title_attestation",
+      "date_mode": "possible_occurrence",
+      "date": {
+        "earliest": "1281-04-01",
+        "latest": "1281-04-30",
+        "precision": "range",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-063"
+      ],
+      "source_locators": {
+        "CES-063": "102,n16:24April1281Toledo documents; month envelope pending direct charter comparison"
+      },
+      "statement": "Torres Fontes reports an April1281document naming Pedro N\u00fa\u00f1ez master of Santiago.",
+      "limits": "Later title attestation,not accession,continuous tenure or proof of the1280starting office. No merger,asset transfer or replacement army is implemented.",
+      "review": "context_before_or_after_bookmark_not_start_assignment",
+      "automatic_assignment": false
+    }
+  ],
+  "unresearched_fields": [
+    "Original damaged Murcia copy and royal-letter/copy dateline comparison; actual fiscal enforcement and expiry",
+    "Direct1281charter reading and office/merger chronology around1280",
+    "Men\u00e9ndez Pidal1907fullcharters:PDF42MBexceeds retrieval,OCRbodyfollowups timed out; Cervantesalternative decoding failed",
+    "Original Mocl\u00edn chronology and Arabic/critical comparison; exact22/23June conflict unchanged",
+    "All1280rulers/holdings/diplomacy/armies/institutions/religion starting states"
+  ]
+}
