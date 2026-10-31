@@ -185,3 +185,54 @@ Forge reports an earlier automatic-approval denial of Benni's PR11 metadata upda
 This support work does not retry that action or change PR11. Evidence and code
 updates remain on the authorized support PR10. Native promotion, archive refresh,
 installation and cache/game execution remain outstanding.
+
+## Targeted raw-source replay of the Carpathian point
+
+A new independent scalar sampler fetched **three** public tiles, verified exact
+receipt lengths/SHA-256 and RGB dimensions, then replayed node `(6278,1228)` at
+zooms 5, 7 and 8. All three float32 samples reproduce the frozen numerical arrays
+**exactly**. [Raw-point receipt and corner contributions](../reports/map-audit-support/carpathian-source-point/raw-point-replay.json).
+This is targeted point reproduction; full-window tile replay is not claimed.
+
+The high zoom-7 sample is localized to tile `terrarium/7/70/43.png`, pixel
+`(214,89)` (world source pixel `18134,11097`): RGB `(142,220,0)` decodes to
+**3,804 m**. Its bilinear weight at the map node is **0.52266305**. The 3×3 decoded
+source neighbourhood is:
+
+```text
+235   230   229
+231  3804   233
+234   231   268
+```
+
+The four zoom-7 corners decode to 231, 3804, 234, 231 m, producing 2098.5833 m.
+The zoom-8 corners are 234, 231, 230, 235 m, producing 232.8306 m. The coarse
+zoom-5 sample is 241.4514 m. This confirms an isolated high value in the pinned
+zoom-7 source bytes at this point; the mismatch is reproduced before game encoding
+and does not arise from the candidate TGA/HGT representation. It does not establish
+which provider processing step caused that source value, or independently survey
+the true terrain height. Candidate HGT remains the previously reviewed 1678.4597.
+
+Benni's next source-quality decision can now be bounded to this documented raw
+source anomaly and its influence footprint. Preserve raw tiles, archived samples,
+deltas and packets. Review a documented source-quality policy and reversible
+successor if justified; do not silently patch a frozen tile, clamp a native height,
+or fit the output to the held-out zoom-8 field. Source replay, scientific accuracy,
+source-policy acceptance and native runtime qualification remain distinct.
+
+Reproduce from the support branch with a task-specific public cache and `pyproj`:
+
+```sh
+python -B tools/replay_terrain_point.py \
+  --receipt /path/to/owner/regional-maps/old-world-physical-sequence/increments/04-carpathians/inputs/sources.json \
+  --projection /path/to/owner/regional-maps/old-world-physical-v1/inputs/projection.json \
+  --cache /path/to/public-tile-cache --node 6278 1228
+```
+
+The tool writes only its verified public cache and stdout; it rejects tile drift,
+unsafe paths, unpinned public URLs, changed projection/reference fingerprints and
+unsupported acquisition arithmetic. Four new regressions cover signed fractional
+Terrarium decoding, four-tile corner interpolation, pixel-centre weights, cached
+hash mismatch and unsafe source paths. The seven previous seam/reference diagnostics
+regressions also pass. No native, packet, default overlay, install/cache, main or
+PR11 change occurred; source review remains open in Forge.
