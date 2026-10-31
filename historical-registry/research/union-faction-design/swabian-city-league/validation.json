@@ -1,0 +1,24 @@
+{
+  "baseline_sha": "61422607177de62a4ea4b076778196146d21be43",
+  "checks": {
+    "eight_unique_claims": true,
+    "three_source_joins_resolve": true,
+    "source_specific_excerpts_found": true,
+    "csv_json_agree": true,
+    "fourteen_unique_caption_members": true,
+    "all_caption_member_names_found": true,
+    "no_native_slot_assigned": true,
+    "exact_dissolution_date_unknown": true,
+    "tracked_changes_scoped_to_union_research": true
+  },
+  "native_tested": false,
+  "historical_claims_independently_certified": false,
+  "baseline_checks": [
+    {
+      "command": "python -B tools/verify_research_packets.py",
+      "outcome": "PASS",
+      "checks": 29,
+      "scope": "Existing triage/DIR evidence; new union claim checks recorded separately."
+    }
+  ]
+}

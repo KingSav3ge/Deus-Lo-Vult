@@ -1,0 +1,21 @@
+{
+  "baseline_sha": "61422607177de62a4ea4b076778196146d21be43",
+  "checks": {
+    "seven_unique_claims": true,
+    "source_joins_resolve": true,
+    "source_specific_excerpts_found": true,
+    "csv_json_agree": true,
+    "existing_league_id_resolves": true,
+    "existing_editor_reference_preserved": true,
+    "thirty_two_episode_memberships": true,
+    "unknown_admission_and_exact_settlement_dates_preserved": true
+  },
+  "native_tested": false,
+  "historical_claims_independently_certified": false,
+  "baseline_check": {
+    "command": "python -B tools/verify_research_packets.py",
+    "status": "PASS",
+    "checks": 29,
+    "scope": "Integrated triage/DIR evidence,not independent historical certification of new union packet."
+  }
+}

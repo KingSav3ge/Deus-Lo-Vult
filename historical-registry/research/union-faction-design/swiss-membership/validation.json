@@ -1,0 +1,23 @@
+{
+  "baseline_sha": "61422607177de62a4ea4b076778196146d21be43",
+  "checks": {
+    "eight_unique_claims": true,
+    "source_joins_resolve": true,
+    "source_specific_excerpts_found": true,
+    "csv_json_agree": true,
+    "eleven_unique_selected_members": true,
+    "existing_swiss_master_id_resolves": true,
+    "canonical_1291_unchanged": true,
+    "membership_roster_explicitly_incomplete": true,
+    "unknown_charter_production_date_preserved": true,
+    "no_native_slot_or_ownership_assigned": true
+  },
+  "native_tested": false,
+  "historical_claims_independently_certified": false,
+  "baseline_check": {
+    "command": "python -B tools/verify_research_packets.py",
+    "status": "PASS",
+    "checks": 29,
+    "scope": "Integrated triage/DIR evidence;not independent certification of new union claims."
+  }
+}
