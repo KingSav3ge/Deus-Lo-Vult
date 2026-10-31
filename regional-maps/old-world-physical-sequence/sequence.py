@@ -125,19 +125,21 @@ def geography_review(parent,specpath):
     from pyproj import Proj
     projection=Proj(config['proj_string']);x0,y0=config['projected_top_left_edge'];resolution=config['metres_per_projected_pixel']
     points=[]
-    for name,lon,lat,expected in [('Bay of Biscay',-3.,45.,False),('Gulf of Lions',4.,42.,False),
-        ('Madrid mainland',-3.7,40.4,True),('Paris mainland',2.35,48.85,True),('Andorra massif',1.52,42.5,True)]:
+    sentinels=spec.get('geography_sentinels',[
+        ['Bay of Biscay',-3.,45.,False],['Gulf of Lions',4.,42.,False],
+        ['Madrid mainland',-3.7,40.4,True],['Paris mainland',2.35,48.85,True],['Andorra massif',1.52,42.5,True]])
+    for name,lon,lat,expected in sentinels:
         x,y=projection(lon,lat);ix=int(np.floor((x-x0)/resolution));iy=int(np.floor((y0-y)/resolution))
         points.append({'name':name,'lon_lat':[lon,lat],'image_xy':[ix,iy],
                        'expected_land':expected,'actual_land':bool(land[iy,ix]),'pass':bool(land[iy,ix])==expected})
     bodies,_=ndi.label(land|bridges)
-    mainland=[p for p in points if p['expected_land']]
+    mainland=[p for p in points if p['expected_land'] and p['name'] in spec.get('mainland_sentinels',[q['name'] for q in points])]
     labels=[int(bodies[p['image_xy'][1],p['image_xy'][0]]) for p in mainland]
     reference=np.asarray(c.Image.open(parent/'validation/map-refinement-v1/reference-land-with-lakes.png'))==255
     sl=(slice(y1//2,y2//2),slice(x1//2,x2//2))
     checks={'existing_16_physical_checks_pass_before_elevation':physical['status']=='PASS',
         'reference_land_water_sentinels_match':all(p['pass'] for p in points),
-        'Iberia_Andorra_and_France_connected_on_land_or_existing_crossings':len(set(labels))==1 and labels[0]!=0}
+        spec.get('connectivity_check_name','Iberia_Andorra_and_France_connected_on_land_or_existing_crossings'):len(set(labels))==1 and labels[0]!=0}
     result={'status':'PASS' if all(checks.values()) else 'FAIL','checks':checks,'points':points,
         'reference_land_to_authored_water_cells_in_window':int((reference[sl]&~land[sl]).sum()),
         'reference_water_to_retained_land_cells_in_window':int((~reference[sl]&land[sl]).sum()),
