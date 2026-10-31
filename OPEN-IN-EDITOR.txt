@@ -1,17 +1,24 @@
-DLVA SOURCE EDITION2026.10.31.4 — EDITOR SOURCE, RENDER NOT YET VERIFIED
+DLVA SOURCE EDITION2026.10.31.4 — SOURCE ASSETS VERIFIED, GUI RENDER PENDING
 
-Download the one hydrated ZIP from README.md and extract into a fresh directory.
-When Campaign Editor asks for the data directory, select <extracted>/dlv_ascendance/data,
-then campaign Ascendance_Editing. Its scenario is data/world/maps/campaign/Ascendance_Editing/descr_strat.txt;
-base images are together under data/world/maps/base. Verify the actual selected/resolved paths with the existing Windows owner.
-Preserve unsaved editor work; no automatic reload, close or replacement of a working mod is instructed.
+No new ZIP is required for the current editor recovery. Use an exactly hydrated loose copy or Git checkout.
+For the Windows owner's current verified repair, select this DATA directory in RTW & M2TW Campaign Editor:
+C:\Program Files (x86)\Steam\steamapps\common\Medieval II Total War\mods\Deus-Lo-Vult-main\data
+Then select campaign Ascendance_Editing. The existing editor is:
+C:\Users\ian_c\Documents\DLVA\RTW-M2TW-Campaign-Editor.exe
 
-Keep the TGA physical layers and original signed-float32 HGT together. Current canonical regions4080x2040,
-heights8161x4081. Actual source headers and manifest hashes are checked, not an observed GUI render.
-GitHub Code/Download ZIP can contain LFS pointer text. Use the primary ZIP or an exactly hydrated Git checkout.
-Do not convert pointers to images or substitute another candidate. J04 remains OPTIONAL REVIEW only; do not apply it here.
+The Windows owner reports all391native asset hashes/sizes in that repaired copy match main2a1a29f399e667917f46456db9054938c9b698c5.
+The copy's metadata declares2026.10.31.3; latest main declares2026.10.31.4. Equal native assets do not prove full-source parity.
+The latest screenshot pointed elsewhere under C:\Modding; its exact map files were absent on the17:05UTC read.
+That distinct path was not repaired. Do not assume repairing Steam changes a different selected copy.
+The Windows owner already requested the manual open/select/render check; its result remains PENDING.
+Preserve unsaved work. No automatic editor close/restart, game launch or migration-tree write is instructed.
+
+For any other hydrated checkout, select <checkout>/data, not its repository root, then Ascendance_Editing.
+Scenario: data/world/maps/campaign/Ascendance_Editing/descr_strat.txt. Base images: data/world/maps/base.
+Keep TGA physical layers and signed-float32 HGT together. Regions4080x2040; heights8161x4081; nativeTGAs type2/24bit.
+GitHub Code/Download ZIP can contain LFS pointer TEXT. Never convert pointers to images or substitute candidate rasters.
+Two archived ZIP pointers were intentionally left alone; the repaired copy has zero image/height pointers.
+J04 remains OPTIONAL REVIEW only and must not be applied here or stacked with any cumulative candidate.
 
 Read docs/editor-diagnostics/EDITOR-LOAD-INCIDENT.md and docs/WINDOWS-VALIDATION-STATUS.md.
-The separate old editor-copy99-asset repair is complete by Windows relay, but its reload/render is unobserved.
-Python portability corrections do not clear the retained Windows capture-identity/symlink failures or establish native playability.
-No game launch, install/config/cache change, broad desktop cutover or source-library change is instructed.
+File verification is not observed GUI rendering or native game qualification. Do not recreate an archive to perform this selection test.
