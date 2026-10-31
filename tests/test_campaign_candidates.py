@@ -96,4 +96,36 @@ class CampaignTests(unittest.TestCase):
         self.assertIsNone(d['scenario']['starting_state']['rulers'])
         self.assertEqual(len(d['historical_research'][0]['packet']['claims']),7)
         self.assertTrue(all(c['status']=='start_unresolved' for c in d['historical_research'][0]['date_review']))
+    def b3_mutate(self, fn):
+        self.mutate(fn,'campaigns/research/1066-norman-norwegian.json')
+    def test_tenure_uncertain_start_not_exact_accession(self):
+        c=b.read(self.root,'campaigns/research/1066-norman-norwegian.json')['claims'][0]
+        self.assertEqual([b.research_status(c,d) for d in ['1030-12-31','1031-01-01','1032-06-01','1035-12-31','1036-01-01','1066-01-01','1087-09-09','1087-09-10']],['outside_recorded_interval','uncertain_start_boundary','uncertain_start_boundary','uncertain_start_boundary','supported_title_interval_chronology_open','supported_title_interval_chronology_open','transition_day_review','outside_recorded_interval'])
+    def test_tenure_cannot_choose_preferred_year(self):
+        self.b3_mutate(lambda d:d['claims'][0]['tenure_endpoints'].update(preferred_start_year=1035));self.rejected()
+    def test_tenure_cannot_drop_conflicting_source(self):
+        self.b3_mutate(lambda d:d['claims'][0]['tenure_endpoints']['start_alternatives'].pop());self.rejected()
+    def test_tenure_alternative_envelope(self):
+        self.b3_mutate(lambda d:d['claims'][0]['tenure_endpoints']['start'].update(earliest='1032-01-01'));self.rejected()
+    def test_tenure_reverse_end(self):
+        self.b3_mutate(lambda d:d['claims'][0]['tenure_endpoints']['end'].update(earliest='1030-01-01',latest='1030-01-01'));self.rejected()
+    def test_research_coverage_cannot_hide_endpoint(self):
+        self.b3_mutate(lambda d:d['research_coverage'].update(earliest='1066-01-01'));self.rejected()
+    def test_claim_cannot_become_verified_legal_right(self):
+        self.b3_mutate(lambda d:d['claims'][1].update(claim_authority='verified'));self.rejected()
+    def test_claim_cannot_become_contemporary(self):
+        self.b3_mutate(lambda d:d['claims'][1].update(evidence_basis='contemporary_treaty'));self.rejected()
+    def test_new_claim_locators_required(self):
+        self.b3_mutate(lambda d:d['claims'][1]['source_locators'].pop('CES-012'));self.rejected()
+    def test_norway_title_not_england_actor(self):
+        self.b3_mutate(lambda d:d['claims'][5].update(native_actor_id='england'));self.rejected()
+    def test_old_schema_cannot_escape_its_anchor_year(self):
+        self.research_mutate(lambda d:d['claims'][0]['date'].update(earliest='1035-01-05',latest='1035-01-05'));self.rejected()
+    def test_b3_bundle_is_evidence_not_native_state(self):
+        out=Path(self.tmp.name)/'out';b.build(self.root,out)
+        d=b.read(out,'campaign_1066/scenario-inputs.json')
+        self.assertEqual(sum(len(x['packet']['claims']) for x in d['historical_research']),13)
+        self.assertTrue(d['engine_audit']['native_adapter_blocked'])
+        self.assertTrue(all(v is None for v in d['scenario']['starting_state'].values()))
+        self.assertTrue(all(not c['automatic_assignment'] for x in d['historical_research'] for c in x['packet']['claims']))
 if __name__=='__main__': unittest.main()

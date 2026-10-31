@@ -65,6 +65,15 @@ def research_status(claim, proposed_date):
         return 'start_unresolved'
     when = date_label(proposed_date)
     lo, hi = claim['date']['earliest'], claim['date']['latest']
+    if claim['date_mode'] == 'tenure_bounds':
+        start, end = claim['tenure_endpoints']['start'], claim['tenure_endpoints']['end']
+        if when < start['earliest'] or when > end['latest']:
+            return 'outside_recorded_interval'
+        if when <= start['latest']:
+            return 'uncertain_start_boundary'
+        if when >= end['earliest']:
+            return 'transition_day_review' if end['earliest'] == end['latest'] else 'uncertain_end_boundary'
+        return 'supported_title_interval_chronology_open'
     if claim['date_mode'] == 'continuous_role':
         if when in {lo, hi}:
             return 'transition_day_review'
@@ -77,12 +86,48 @@ def research_status(claim, proposed_date):
         return 'after_possible_window'
     return 'uncertain_occurrence_within_window'
 
+def check_research_span(d):
+    lo, hi = date_label(d['earliest']), date_label(d['latest'])
+    if lo > hi or d['calendar'] != 'historical_Julian_label_no_conversion':
+        raise ValueError('research date interval')
+    if d['precision'] not in {'day','range','year'} or (d['precision'] == 'day' and lo != hi):
+        raise ValueError('research date precision')
+    if d['precision'] == 'year' and (lo[:4] != hi[:4] or lo[4:] != '-01-01' or hi[4:] != '-12-31'):
+        raise ValueError('research year precision')
+    return lo, hi
+
+def check_tenure(c, sources):
+    if c['role'] != 'duke':
+        raise ValueError('unsupported bounded title')
+    t = c['tenure_endpoints']; start, end = t['start'], t['end']
+    slo, shi = check_research_span(start); elo, ehi = check_research_span(end)
+    if shi >= elo or c['date']['earliest'] != slo or c['date']['latest'] != ehi:
+        raise ValueError('reversed or inconsistent tenure bounds')
+    if t['chronology_status'] != 'open_source_disagreement' or t['preferred_start_year'] is not None:
+        raise ValueError('unreviewed chronology resolution')
+    alternatives = t['start_alternatives']
+    if len(alternatives) < 2 or len({a['source_id'] for a in alternatives}) != len(alternatives):
+        raise ValueError('tenure alternatives require distinct evidence')
+    ranges = []
+    for a in alternatives:
+        if a['source_id'] not in sources or a['source_id'] not in c['source_ids'] or not a['status']:
+            raise ValueError('tenure source join')
+        ranges.append(check_research_span(a['date']))
+    if min(lo for lo,hi in ranges) != slo or max(hi for lo,hi in ranges) != shi:
+        raise ValueError('tenure alternative envelope mismatch')
+
 def load_research(root, scenarios, sources, registry, actors):
     packets = unique([read(root, str(p.relative_to(root))) for p in sorted((root/'campaigns/research').glob('*.json'))])
     all_claims = []
     for packet in packets.values():
-        if packet['schema_version'] != 1 or packet['native_starting_state_applied'] or not packet['native_adapter_blocked']:
+        version = packet['schema_version']
+        if version not in {1,2} or packet['native_starting_state_applied'] or not packet['native_adapter_blocked']:
             raise ValueError('research cannot promote native state')
+        coverage = (str(packet['year'])+'-01-01', str(packet['year'])+'-12-31')
+        if version == 2:
+            coverage = check_research_span(packet['research_coverage'])
+            if not coverage[0][:4] <= str(packet['year']) <= coverage[1][:4]:
+                raise ValueError('research coverage misses anchor year')
         people = unique(packet['people'])
         if not packet['bookmark_ids'] or len(packet['bookmark_ids']) != len(set(packet['bookmark_ids'])):
             raise ValueError('research applicability')
@@ -98,17 +143,21 @@ def load_research(root, scenarios, sources, registry, actors):
                 raise ValueError('research native correspondence join')
             if not c['source_ids'] or set(c['source_ids']) - sources.keys():
                 raise ValueError('research source join')
+            if version == 2 and (set(c['source_locators']) != set(c['source_ids']) or not all(c['source_locators'].values())):
+                raise ValueError('research exact source locators')
             if c['automatic_assignment'] or not c['statement'] or not c['limits']:
                 raise ValueError('research assignment or missing uncertainty')
-            d = c['date']; lo, hi = date_label(d['earliest']), date_label(d['latest'])
-            if lo > hi or lo[:4] != str(packet['year']) or hi[:4] != str(packet['year']) or d['calendar'] != 'historical_Julian_label_no_conversion':
-                raise ValueError('research date interval')
-            if d['precision'] not in {'day', 'range', 'year'} or (d['precision'] == 'day' and lo != hi):
-                raise ValueError('research date precision')
-            if d['precision'] == 'year' and (lo[4:] != '-01-01' or hi[4:] != '-12-31'):
-                raise ValueError('research year precision')
-            if c['date_mode'] not in {'point', 'continuous_role', 'possible_occurrence'}:
+            d = c['date']; lo, hi = check_research_span(d)
+            if lo < coverage[0] or hi > coverage[1]:
+                raise ValueError('research date outside declared coverage')
+            if c['date_mode'] not in {'point', 'continuous_role', 'possible_occurrence', 'tenure_bounds'}:
                 raise ValueError('research date mode')
+            if c['date_mode'] == 'tenure_bounds':
+                if version != 2 or d['precision'] != 'range':
+                    raise ValueError('bounded tenure requires version2')
+                check_tenure(c,sources)
+            if c['role'] == 'retrospective_claim_report' and (c.get('evidence_basis') != 'later_saga_narrative' or c.get('claim_authority') != 'unverified' or c['date_mode'] != 'possible_occurrence'):
+                raise ValueError('retrospective claim cannot become established entitlement')
             if c['date_mode'] == 'point' and (lo != hi or d['precision'] != 'day'):
                 raise ValueError('research point requires sourced day')
             if c['date_mode'] == 'continuous_role' and (lo >= hi or d['precision'] != 'range' or c['role'] != 'crowned_king'):
@@ -116,10 +165,15 @@ def load_research(root, scenarios, sources, registry, actors):
     unique(all_claims)
     # A second crowned-king assertion cannot silently occupy the same supported
     # interior interval. Contested claims and election windows are not exclusive roles.
-    exclusive = [c for c in all_claims if c['date_mode'] == 'continuous_role']
+    exclusive = [c for c in all_claims if c['date_mode'] in {'continuous_role','tenure_bounds'}]
+    def supported_interior(c):
+        if c['date_mode'] == 'tenure_bounds':
+            return c['tenure_endpoints']['start']['latest'],c['tenure_endpoints']['end']['earliest']
+        return c['date']['earliest'],c['date']['latest']
     for i, c in enumerate(exclusive):
         for other in exclusive[i+1:]:
-            if c['entity_id'] == other['entity_id'] and c['person_id'] != other['person_id'] and max(c['date']['earliest'], other['date']['earliest']) < min(c['date']['latest'], other['date']['latest']):
+            a,b = supported_interior(c); x,y = supported_interior(other)
+            if c['entity_id'] == other['entity_id'] and c['role'] == other['role'] and c['person_id'] != other['person_id'] and max(a,x) < min(b,y):
                 raise ValueError('overlapping exclusive research roles require explicit conflict review')
     for s in scenarios.values():
         ids = s['research_packet_ids']
