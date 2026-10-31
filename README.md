@@ -1,89 +1,23 @@
-# Deus Lo Vult: Ascendance — Source Edition 2026.10.30.2
+# Deus Lo Vult: Ascendance — Unified Source Edition 2026.10.31.4
 
-**`main` is the authoritative combined source.** The former `dlva/current` reference is obsolete: its consolidated content is present in the baseline `e47832befd58fa5f21b938829d6bb6ac248d935d`, and the branch is absent from the verified remote refs. Owner branches are reviewed inputs to combined editions, not alternative installation roots.
+**Main is the single authoritative source branch. This is a source/editor checkpoint, not a playable game release.**
 
-**[Download the current combined DLVA ZIP](https://github.com/KingSav3ge/Deus-Lo-Vult/blob/main/downloads/dlv-ascendance-current.zip?raw=true)** · [SHA-256](downloads/dlv-ascendance-current.zip.sha256) · [Editor instructions](OPEN-IN-EDITOR.txt) · [M2EX target](INSTALL-M2EX.txt)
+[DOWNLOAD THE ONE HYDRATED SOURCE ZIP](https://github.com/KingSav3ge/Deus-Lo-Vult/blob/main/downloads/dlv-ascendance-current.zip?raw=true) · [SHA-256](downloads/dlv-ascendance-current.zip.sha256) · [member receipt](downloads/dlv-ascendance-current.zip.receipt.json) · [actual qualification](downloads/dlva-source-unified-2026.10.31.4.qualification.json)
 
-This edition is a **source/editor checkpoint** (`source_editor_checkpoint`). Its qualification is recorded in [CURRENT-BUILD.json](CURRENT-BUILD.json) and the [coordination record](config/dlva-coordination.json). Read the matching archive receipt and validation report before using a downloaded build; a branch name alone does not identify tested bytes. See the [combined build policy](docs/BUILD_VERSION_POLICY.md).
+Start with [included/excluded pins](integration/coordinator/UNIFIED-SOURCE-MANIFEST.json), [readiness](docs/UNIFIED_READINESS.md), [campaign research](campaigns/README.md), [union research/design](historical-registry/research/union-faction-design/README.md), and [source-library provenance](docs/SOURCE_LIBRARY_PROVENANCE.md). Everything needed for the completed SOURCE work is in this single ZIP; old supplemental archives are historical, not a required chain.
 
-The ZIP extracts into `dlv_ascendance/` and contains native files. Open its `data/` folder in Campaign Editor and select `Ascendance_Editing`. GitHub's generic Code → Download ZIP can contain LFS pointers for loose TGA/HGT files; use the named current ZIP or hydrate the checkout. An editor opening or portable validation pass does not establish gameplay readiness.
+Accepted campaign batches 025–027 retain their evidence limits, 18 research packets and 22 inert event contexts. The nine start dates and seasons and 54 starting-state fields remain null; no playable bookmark is established. Dependency tooling at `0f1e52e` retains its bounded static contract and `dependency_closure_verified=false`. Trait tooling includes the documented AntiTraits-tab correction. The union comparison covers five factions and 16 phases as attributed research/design, separate from the 109 canonical personality profiles and native ownership.
 
-The current source includes a separately audited one-pixel river-source repair after the original runtime map corrections. **No native editor/game test has run on this successor.** The predecessor compiled a map cache and reached faction selection, then crashed on Castile campaign start in `WORLD::determine_faction_status`. Those observations belong to the predecessor. Campaign start, battle, movement, end-turn and save/reload gates remain open. The provisional [runtime overlay](runtime-overlay/README.md) remains separate from the canonical editor fixture; no runnable 1.0 or certified historical bookmark is claimed.
+Ian's main merges at `8e4ba57525628fe1b90dde069320ab0758678154` and previous integration `17cbbca3514a994a5b7ceae774050034c6e61159` remain ancestors. The unqualified campaign guard at publication `837a519` / implementation `f49cef8` is preserved byte-exact as held reference and excluded from active tools/tests. The owner's 243-test report and failed/superseded history remain; the guard has no independent clearance.
 
-| Current content | Count |
-| --- | ---: |
-| Region canvas | 4080 × 2040 |
-| Native data files | 391 |
-| Region definitions / visible IDs | 1874 / 1848 |
-| Town markers / assigned towns | 1844 / 547 |
-| Physical port markers | 625 |
-| Faction entries, including rebels | 93 |
-| AI profiles | 109 |
-| Registered religions | 12 |
-| Guilds / accepted guild triggers | 19 / 310 |
-| Geographic catalogue rows | 551 |
-| Historical research records / formation designs | 366 / 33 |
-| Historical behavioural phases / sources | 42 / 110 |
+All 391 active canonical native files remain identical to baseline `61422607177de62a4ea4b076778196146d21be43`. [J04 OPTIONAL REVIEW](optional-review/J04/README.md) is included with `promotable=false`. Its packet applies ONCE only to that exact baseline with CURRENT-BUILD SHA-256 `3062e41dc69fde3f2a678f6d2f97fe0a893df5eeeea59d7a14904d93e40e5ef1`; never stack it or apply it to this unified tree. The 105 platform-edge and three accumulated-rise holds remain. Merged older terrain work is held workstream/QA source; it has not replaced the active native map.
 
-## Included owner deliveries
+**Use the primary ZIP, not GitHub Code → Download ZIP.** The latter can contain LFS pointer text which editors misread as TGA headers. This distribution verifies actual binary bytes, exact OIDs/source identities, native layouts and archive manifests. A full Git checkout requires Git LFS hydration at the exact source identity; never convert pointer text to an image or substitute another candidate's assets.
 
-- Map commit `44f92c752120861f9bbd288d551dd012f3271d72`: a white river-source marker for the disconnected 42-pixel component, exact reversible successor proof, and terrain/passage audits. The original routing fixes, 625 ports, physical-access mask, region identities and 547 assignments remain intact. See [map handoff](docs/MAP_REFINEMENT_HANDOFF.md).
-- Registry commit `cef2bb9f8f4bbf00bd6f99474f18adadba3f08dd`: registry **0.3.0**, 366 research records, 42 contextual phases, 33 formation designs and 110 sources. The added communities and institutions are research identities, not automatic engine factions, ownership assignments or implemented AI behaviour.
-- Personalities commit `6e8fdf2c19b95cc04fa11e03b5b51ffd356e601d`: current-source matrix generation and reconciliation. The combined matrix is regenerated against the integrated registry; its receipt identifies actual inputs. Existing 109 personality profiles and native AI behaviour remain unchanged. Workbook edits are not imported as game behaviour.
-- Systems/QA: combined metadata, workstream coordination, package qualification and the bounded faction-status investigation. [Coordinator instructions](docs/COORDINATOR.md) and [machine-readable state](config/dlva-coordination.json) record exact accepted inputs, current checks and remaining gates.
+The Steam loose BASE files are NOT a clean control, separate from mods/dlv_ascendance Edition .3. Read the incorporated [exact readiness addendum](docs/readiness/READINESS-ADDENDUM.md). No unchanged-control launch proposal before a clean-baseline/restoration-plan review. Native editor/engine/access/campaign/battle/end-turn/save qualification remains unrun.
 
-Edition 2026.10.30.2 adds runtime-source preflight and read-only installation
-identity capture for controlled Windows diagnosis. No owner branch has advanced
-since the prior edition, and no native map, AI profile, registry, editor fixture
-or runtime-overlay bytes change in this cycle. The new checks resolve source
-references; they do not establish a campaign-start fix. See the
-[native test handoff](docs/FACTION_STATUS_TEST_HANDOFF.md).
+[Historical archives](downloads/HISTORY.json) and reports/coordinator/history preserve prior .1/.2/source packages and failed evidence byte-exact. This edition publishes no restricted donor/source-library payload, executable, game cache or private report. Metadata/Library pauses and physical-Escape runtime pause remain.
 
-Native religion/guild integration from `a8edf36e4d43105b7ed0c7ecd5c18440bd3407c8` is already included: twelve religions, seven generated icons, 42 approved proportional normalizations, nineteen guilds and 310 accepted triggers. Do not rerun an older V8 migration over the current map. Conflicting donor definitions, unported scripts and unresolved assets remain explicit integration work.
+See [opening instructions](OPEN-IN-EDITOR.txt) and [Windows validation status](docs/WINDOWS-VALIDATION-STATUS.md). This edition incorporates diagnostic owner `5ce60ece` and confirmed UTF-8/receipt-path corrections; the recorded Windows failures are not cleared by the two simulated portability regressions. The map owner and Windows task still need actual selected-path and render evidence.
 
-[Original branch reconciliation](reports/consolidation/branch-audit.json) retains the earlier eight-branch audit with its historical names and hashes. It is not a current remote-branch inventory. Earlier native-source and package receipts retain their original test identities.
-
-## Windows M2EX target
-
-The user-designated installation is `C:\Users\ian_c\Desktop\Build M2EX DLVA\Medieval II Total War EX\mods\dlv_ascendance`.
-
-The predecessor's Rocc structural scaffold was replaced locally with a reversible backup; its gameplay and art were not adopted. The inspected Oct 5 2026 M2EX build compiled the predecessor map and reached faction selection before the faction-status crash. The original executable and the separately approved stack-reserve copy are not redistributed. See [runtime evidence](docs/RUNTIME_VALIDATION.md). A cache rebuilt from the exact successor rasters and new native evidence are required; an old `.rwm` does not qualify this edition.
-
-## Source layout and verification
-
-- `data/`: the one canonical native editor source tree, sealed by [CURRENT-BUILD.json](CURRENT-BUILD.json).
-- `historical-registry/`, `Ascendance_AI/`: research, personality source and matrix outputs.
-- `downloads/dlv-ascendance-current.zip`: one current combined distributable, with external integrity sidecars.
-- `runtime-overlay/`: declared provisional runtime adapters and donor-input hashes; separate from the editor fixture.
-- `validation/runtime-map-compatibility/`: original reversible routing and marker corrections.
-- `validation/map-refinement-v1/`: successor source-marker proof and physical/passage audit inputs.
-- `reference-only/`, `regional-maps/`, `integration/`, `reports/`: scoped historical evidence, attribution and integration work; previews are not native map input.
-
-For an editable clone:
-
-```sh
-git lfs install
-git clone --branch main https://github.com/KingSav3ge/Deus-Lo-Vult.git
-cd Deus-Lo-Vult
-git lfs pull
-python -m pip install -r requirements-current.txt
-python -B tools/verify_current.py --archive
-```
-
-For an extracted named current ZIP, run `python -B tools/verify_current.py` without `--archive`. Other documented portable checks are:
-
-```sh
-python -B tools/verify_runtime_map.py
-python -B tools/audit_physical_refinement.py
-python -B tools/verify_map_refinement.py
-python -B tools/verify_runtime_source.py
-python -B verify_download.py --candidate .
-```
-
-These commands do not launch an editor or the game. [Current validation](reports/current-build-validation.json) records the executed package checks; historical reports are not substitute passes for changed source. Repack with `python -B tools/package_current.py` in an isolated candidate root, retaining the previous usable ZIP until its replacement qualifies. Extract the replacement into a clean temporary directory and run the nonarchive verifier there before publication.
-
-## Campaign scope and workstreams
-
-Summer 1180 remains an editing fixture. Playable bookmarks are provisional and require researched starting conditions, not relabelled placement data. Major content support runs through 1780 and minimal event support through January 1, 1800; intended continuation and the distant technical endpoint are not verified unlimited calendar behaviour.
-
-See [project handoff](docs/DLVA_PROJECT_HANDOFF.md), [development status](docs/DEVELOPMENT_STATUS.md), [bookmark policy](config/campaign-bookmarks.json), [remaining work](REMAINING-WORK.md), [geographic credits](GEOGRAPHIC-DATA-CREDITS.md) and [source limitations](GEOGRAPHY-SOURCES.md). Workstream chats exchange exact commits or versioned handoffs; they do not automatically synchronize.
+Use ordinary source tests, build_campaign_candidates.py/audit_campaign_build.py, verify_current.py and verify_unified_source.py. Final source/archive/extraction/reproducibility evidence is tied to one sealed source and recorded externally to avoid circular identities. [Next bounded work](docs/NEXT-BOUNDED-WORK.md) starts only after main and actual canonical cloud/desktop FULL-source parity is proven.

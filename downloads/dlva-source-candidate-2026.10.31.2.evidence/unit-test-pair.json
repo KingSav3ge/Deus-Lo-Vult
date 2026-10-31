@@ -1,0 +1,79 @@
+{
+  "schema": "dlva-source-extraction-combined-qualification/2",
+  "status": "PASS unit suites and campaign contracts",
+  "source_A2_commit": "e70ff602ed7d23ca95c84fef1a49b5041424f0d8",
+  "archive_sha256": "d6a92208a8874109ff4e124c00158b47311c884614a294e46f45ce6d34f969c4",
+  "archive_bytes": 82544405,
+  "verified_extraction": "/workspace/dlva-source-31_2-extracted-jon5_2fq/dlv_ascendance",
+  "same_full_combined_command_both": true,
+  "command": [
+    "/workspace/.dlva-dev/venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "bytecode_disabled": true,
+  "source_units": {
+    "receipt": "/workspace/dlva-distribution-qualification-20261031.2/source-unit-tests.json",
+    "log": "/workspace/dlva-distribution-qualification-20261031.2/source-unit-tests.log",
+    "actual_executed": 399,
+    "passed": 399,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 44.826,
+    "payload_files": 1203,
+    "payload_unchanged": true,
+    "HEAD_tree_and_clean_status_unchanged": true
+  },
+  "extraction_units": {
+    "receipt": "/workspace/dlva-distribution-qualification-20261031.2/extraction-unit-tests.json",
+    "log": "/workspace/dlva-distribution-qualification-20261031.2/extraction-unit-tests.log",
+    "actual_executed": 399,
+    "passed": 399,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 38.793,
+    "payload_files": 1139,
+    "payload_unchanged": true,
+    "git_metadata_present": false
+  },
+  "source_campaign_contract": {
+    "receipt": "/workspace/dlva-distribution-qualification-20261031.2/source-campaign/qa.json",
+    "receipt_sha256": "6cc419979084e3f3c1d3622128451e83126cf9936ac7dbf6235dbd89d2426310",
+    "scenarios": 9,
+    "events": 22,
+    "complete_raw_inputs": 34,
+    "outputs": 9,
+    "two_builds_all10_files_identical": true,
+    "four_audit_positive_controls_pass": true,
+    "whole_source_payload_unchanged": true
+  },
+  "extraction_campaign_contract": {
+    "receipt": "/workspace/dlva-distribution-qualification-20261031.2/extraction-campaign/qa.json",
+    "receipt_sha256": "b11d02006790b886930c77a6274f7845942dbeac90fe6f0d0011abad782a9e93",
+    "scenarios": 9,
+    "events": 22,
+    "complete_raw_inputs": 34,
+    "outputs": 9,
+    "two_builds_all10_files_identical": true,
+    "four_audit_positive_controls_pass": true,
+    "all34_consumed_inputs_match_sealed_source": true,
+    "all10_generated_files_match_sealed_source": true,
+    "whole_extracted_payload_unchanged": true
+  },
+  "both_campaign_BUILD_sha256": "6ff4ed256b7de5fb15a0cea16bcb2a6e5598fe3bf03df66f6c204b676ba95192",
+  "preserved_in_both": [
+    "54nullstarting states",
+    "9nullstart dates",
+    "9nullengine seasons",
+    "Native readiness false/adapters blocked/runtime untested"
+  ],
+  "packaged23_check_report": "Not overwritten; complete extraction before/after inventories contain no added, removed or changed files.",
+  "limits": "Source/fixture regressions and source-contract behavior only; no native/game/API/history certification. Old B/original hub untouched; no installs or source edits."
+}

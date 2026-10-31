@@ -1,0 +1,139 @@
+{
+  "schema_version": 2,
+  "id": "CR-1185-JERUSALEM-SUCCESSION",
+  "bookmark_ids": [
+    "campaign_1185"
+  ],
+  "year": 1185,
+  "research_coverage": {
+    "earliest": "1183-01-01",
+    "latest": "1186-12-31",
+    "precision": "range",
+    "calendar": "historical_Julian_label_no_conversion"
+  },
+  "native_adapter_blocked": true,
+  "native_starting_state_applied": false,
+  "people": [
+    {
+      "id": "CP-BALDWIN-IV-JERUSALEM",
+      "name": "Baldwin IV of Jerusalem"
+    },
+    {
+      "id": "CP-BALDWIN-V-JERUSALEM",
+      "name": "Baldwin V of Jerusalem"
+    },
+    {
+      "id": "CP-RAYMOND-TRIPOLI-1185",
+      "name": "Raymond of Tripoli in the 1185 succession account; numeral not certified"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CR1185-BALDWIN-IV-DEATH",
+      "person_id": "CP-BALDWIN-IV-JERUSALEM",
+      "entity_id": "DLVA-0165",
+      "native_actor_id": null,
+      "role": "death_chronology",
+      "date_mode": "possible_occurrence",
+      "date": {
+        "earliest": "1185-01-01",
+        "latest": "1185-12-31",
+        "precision": "year",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-016",
+        "CES-018"
+      ],
+      "source_locators": {
+        "CES-016": "Explicit modern addition, death paragraph; not translated primary text",
+        "CES-018": "Prologue summary, Baldwin remains king until death in 1185"
+      },
+      "statement": "Baldwin IV’s death is placed in 1185; its exact date remains unresolved in this packet.",
+      "limits": "No March day is asserted. Modern commentary and limited critical excerpt are not substituted for a dated contemporary record.",
+      "review": "field_scoped_evidence_not_scenario_assignment",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1185-BALDWIN-V-SUCCESSION",
+      "person_id": "CP-BALDWIN-V-JERUSALEM",
+      "entity_id": "DLVA-0165",
+      "native_actor_id": null,
+      "role": "succession_attestation",
+      "date_mode": "possible_occurrence",
+      "date": {
+        "earliest": "1185-01-01",
+        "latest": "1185-12-31",
+        "precision": "year",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-016"
+      ],
+      "source_locators": {
+        "CES-016": "Modern addition immediately after death paragraph, crown passed to nephew"
+      },
+      "statement": "The modern commentary describes Baldwin V succeeding after his uncle’s death.",
+      "limits": "This does not establish first coronation, co-kingship boundaries, exact accession day, age or effective holdings.",
+      "review": "field_scoped_evidence_not_scenario_assignment",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1185-RAYMOND-REGENCY",
+      "person_id": "CP-RAYMOND-TRIPOLI-1185",
+      "entity_id": "DLVA-0165",
+      "native_actor_id": null,
+      "role": "regency_attestation",
+      "date_mode": "possible_occurrence",
+      "date": {
+        "earliest": "1185-01-01",
+        "latest": "1185-12-31",
+        "precision": "year",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-016"
+      ],
+      "source_locators": {
+        "CES-016": "Modern addition, Raymond remained in power as regent"
+      },
+      "statement": "Raymond of Tripoli is described as regent in the succession account.",
+      "limits": "Evidence of a described role, not a dated appointment, continuity proof, native leader assignment or transfer of Tripoli to Jerusalem.",
+      "review": "field_scoped_evidence_not_scenario_assignment",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1185-PRIOR-DELEGATION-CONTEXT",
+      "person_id": "CP-RAYMOND-TRIPOLI-1185",
+      "entity_id": "DLVA-0165",
+      "native_actor_id": null,
+      "role": "administrative_delegation",
+      "date_mode": "possible_occurrence",
+      "date": {
+        "earliest": "1183-01-01",
+        "latest": "1184-12-31",
+        "precision": "range",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-017"
+      ],
+      "source_locators": {
+        "CES-017": "Translated XXIII.1 before modern addition; editorial heading 1183/84"
+      },
+      "statement": "The translated narrative describes the king delegating general administration to the Count of Tripoli.",
+      "limits": "Earlier context only; it is not independent proof of every 1185 regency detail. Narrator praise and contradictory numeral headings remain explicit limits.",
+      "review": "field_scoped_evidence_not_scenario_assignment",
+      "automatic_assignment": false
+    }
+  ],
+  "unresearched_fields": [
+    "Exact Baldwin IV death and Baldwin V sole-rule date",
+    "Coronation/co-kingship versus sole kingship",
+    "Raymond numeral/appointment and guardianship distinction",
+    "Contemporary dated charter or critical chronology note",
+    "Saladin truce chronology and actual diplomatic clauses",
+    "Rulers and holdings for a chosen exact campaign date",
+    "Armies, institutions and religious distributions"
+  ]
+}

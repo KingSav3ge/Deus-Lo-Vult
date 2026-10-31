@@ -1,0 +1,37 @@
+{
+  "status": "PASS independent unified archive/source binding",
+  "source_commit": "6a2e646b73f9696343a4f5eb5a892b8f5d076b86",
+  "archive": {
+    "bytes": 394070488,
+    "sha256": "8ba84e0e12841895fd4795f4d33b1f811554396c96c2e95326a5aea4ab90eb13"
+  },
+  "payload_members": 1781,
+  "checks_passed": 239,
+  "checks_total": 239,
+  "Git_binding": {
+    "blob_bytes": 1681,
+    "materialized_lfs": 100
+  },
+  "baseline_native_binding": {
+    "blob_bytes": 301,
+    "materialized_lfs": 90
+  },
+  "extraction_root": "/workspace/dlva-unified-31_3-extracted-hamh_zm6/dlv_ascendance",
+  "report": "/workspace/dlva-unification-20261031-3/independent-unified-archive-qa-final.json",
+  "report_sha256": "14a6c96a7a72bd99620ef54b621e2d514b782ff4b6ca9c429786006e939f4b2b",
+  "checker": "/workspace/dlva-unification-20261031-3/independent-unified-checker.py",
+  "checker_sha256": "473252010522d4f1e0364c6501922f3e4fb75a462d21bc73231b861924c54d12",
+  "failed_checker_attempt_preserved": {
+    "report": "/workspace/dlva-unification-20261031-3/independent-unified-archive-qa.json",
+    "status": "FAIL",
+    "error": "KeyError: 'promotable'",
+    "classification": "External checker expected prior optional CONTENTS schema; corrected checker only. No source/archive modification or source QA failure."
+  },
+  "native_runtime_tested": false,
+  "limits": [
+    "No source verifier/tests/native or project implementation executed.",
+    "Nested J04 is bound to its previously reviewed exact bytes; no terrain requalification.",
+    "ZIP compression level6 is a declared recipe; headers independently establish DEFLATE, not the encoder level.",
+    "This exact profile permits local ZIP64 sizes with classic central directory/EOCD only."
+  ]
+}

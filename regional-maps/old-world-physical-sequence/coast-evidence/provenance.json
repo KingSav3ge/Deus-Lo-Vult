@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "checks": {
+    "baseline_and_archived_source_identities_exact": true,
+    "natural_reference_mask_matches_pinned_baseline": true,
+    "every_native_natural_land_to_water_delta_declared": true,
+    "every_in_frame_declared_cut_matches_native_water_delta": true,
+    "no_natural_water_to_native_land_additions": true,
+    "all_3371_existing_cuts_accounted_for": true,
+    "crop_translation_uses_documented_521_columns": true
+  },
+  "baseline_commit": "61422607177de62a4ea4b076778196146d21be43",
+  "method_archive_sha256": "514b92eb7e6a1968a1c9d3cc85d00af5bcd2606c6b544d73067a7b4149ad21e8",
+  "source_ledgers": [
+    {
+      "path": "engine-audit/topology/land-to-water-pixel-ledger.csv",
+      "sha256": "e5a606f9457838227de9dc311d68532f37da620c76361591e56ad9f4e292cc92"
+    },
+    {
+      "path": "engine-audit/topology/navriver-new-water-pixels.csv",
+      "sha256": "618b41b747f2413b98fa892cf3bf97fe87a881c422c62911bada2077ba0055d2"
+    },
+    {
+      "path": "engine-audit/topology/island-strait-repair-validation.json",
+      "sha256": "4a08caa54ddcdba126314f2c99409f99b75ecb89ac75edb2939e5a01e1a94ce9"
+    }
+  ],
+  "current_frame": [
+    4080,
+    2040
+  ],
+  "ledger_translation": {
+    "image_x_offset": -521,
+    "image_y_offset": 0
+  },
+  "natural_reference_mask_sha256": "c61bf2f1af1d7f72b99c39546559e1a697eedaa06da2e3f3dfaf233b491b0ffc",
+  "global_inherited_water_cut_count": 3371,
+  "old_world_inherited_water_cut_count": 3208,
+  "old_world_count_domain": "Existing projection geographic domain -40..135 E, -18..85 N; read-only provenance audit, no footprint expansion.",
+  "old_world_cut_classifications": {
+    "navriver": 3024,
+    "passage": 177,
+    "island_strait": 7
+  },
+  "old_world_routes": {
+    "Guadalquivir": 25,
+    "oresund": 3,
+    "Donau": 153,
+    "Drava": 137,
+    "Danube": 348,
+    "Soroksari Duna": 7,
+    "messina": 1,
+    "Tisa": 1,
+    "Corfu_Province": 4,
+    "Severnaya Dvina": 218,
+    "Borcea": 18,
+    "dardanelles": 8,
+    "Bratul Chillia": 3,
+    "Bratul Sulina": 15,
+    "Volga": 729,
+    "Samos_Province": 2,
+    "bosphorus": 3,
+    "Kos_Province": 1,
+    "Sukhona": 40,
+    "Vychegda": 2,
+    "Damietta Branch": 35,
+    "Rosetta Branch": 5,
+    "Nile": 582,
+    "suez_gameplay": 162,
+    "El Bahr el Azraq": 109,
+    "Atbara": 106,
+    "Setit": 64,
+    "Tekeze": 84,
+    "Ural": 29,
+    "Tigris": 123,
+    "Euphrates": 80,
+    "Shatt al Arab": 46,
+    "Amu  Darya": 65
+  },
+  "unexplained_current_image_xy": [],
+  "unrealized_declared_current_image_xy": [],
+  "natural_water_to_native_land_count": 0,
+  "coastline_disposition": "No unexplained native land/water delta is present. All differences from the pinned generalized natural land/lake mask exactly equal declared passage, navigable-river and island-strait corrections. Preserve those source contracts; this does not establish independent coastline accuracy or surveyed medieval shorelines.",
+  "native_files_modified": false,
+  "native_runtime_tested": false
+}

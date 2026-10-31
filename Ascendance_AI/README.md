@@ -25,7 +25,7 @@ This is the received export of the pinned `37f4e4a` V8 baseline. Its native acto
 ## Current-baseline reconciliation
 
 The [current matrix](matrix/current/README.md) is regenerated for DLVA Source
-Edition 2026.10.30.2 with exact source fingerprints. It includes 93 actors,
+Edition 2026.10.30.3 with exact source fingerprints. It includes 93 actors,
 109 preserved profiles, 8,556 directed preferences, 547 editor holdings,
 366 registry links, 42 historical phases and 110 sources. Its independent
 validator checks mappings, ownership, source references and every workbook data
@@ -42,8 +42,10 @@ combined export. No numeric personality settings or native AI files changed.
 Historical phases remain research; runtime switching needs a verified M2EX
 mechanism. Edition source qualification does not establish native gameplay.
 
-## Combined workstream responsibility
+## Coordinated registry/personality research
 
-The Faction Registry and Personality Matrix are now assigned together. Follow
-[the combined instructions](../docs/FACTION_REGISTRY_PERSONALITY_WORKSTREAM.md)
-for the joint evidence queue, source boundaries and acceptance checks.
+The delivered research packet reports combined scope; this hub has not independently
+read that live assignment. Follow [the coordinated research scope](../docs/FACTION_REGISTRY_PERSONALITY_WORKSTREAM.md)
+for the joint evidence queue and separate research/profile/native contracts.
+The existing Map, Personalities and Faction Registry owner registrations remain;
+no new combined chat, automatic synchronization or dispatch is implied.

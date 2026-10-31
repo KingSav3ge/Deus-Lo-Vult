@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "status": "failed",
+  "checks": [],
+  "native_adapter_blocked": true,
+  "runtime_tested": false,
+  "native_observations": {
+    "editor": "not_run",
+    "campaign_start": "not_run",
+    "battle": "not_run",
+    "end_turn": "not_run",
+    "save_reload": "not_run"
+  },
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "module_resolution": {
+    "isolated": true,
+    "no_site": true,
+    "optimized": false,
+    "unittest_origin": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/__init__.py",
+    "stdlib": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12",
+    "startup_sys_path": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python312.zip",
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12",
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/lib-dynload"
+    ]
+  },
+  "trusted_contract": "reviewed pinned Python tests/tools; trusted interpreter/stdlib/host; no protocol or unittest tampering",
+  "limitations": [
+    "Offline process/source evidence, not native qualification or remote branch attestation"
+  ],
+  "tested_commit": "f49cef86a8f0e1cab1f29524190e16e764817a67",
+  "source_identity": {
+    "commit": "f49cef86a8f0e1cab1f29524190e16e764817a67",
+    "tree": "2233fedfc801986e341d035c7f8aa6eb3d6b7daa",
+    "author_timezone": "-0300",
+    "committer_timezone": "-0300",
+    "commit_object_hash_verified": true,
+    "recursive_tree_hashes_verified": true,
+    "remote_authority_attested": false
+  },
+  "git_object_exports": {
+    "commit_json_sha256": "dc358e2630985f317f11beb17438bef0dbcafd237e20962206f9ebcea49004f7",
+    "recursive_tree_json_sha256": "80c74ad6140499102ce20bed6104daaf7a4a740ee7101c552d726024d0562f47",
+    "commit_object": {
+      "sha": "f49cef86a8f0e1cab1f29524190e16e764817a67",
+      "node_id": "C_kwDOVXSK19oAKGY0OWNlZjg2YThmMGUxY2FiMWYyOTUyNDE5MGUxNmU3NjQ4MTdhNjc",
+      "url": "https://api.github.com/repos/KingSav3ge/Deus-Lo-Vult/git/commits/f49cef86a8f0e1cab1f29524190e16e764817a67",
+      "html_url": "https://github.com/KingSav3ge/Deus-Lo-Vult/commit/f49cef86a8f0e1cab1f29524190e16e764817a67",
+      "author": {
+        "name": "KingSav3ge",
+        "email": "57629568+KingSav3ge@users.noreply.github.com",
+        "date": "2026-10-31T07:00:28Z"
+      },
+      "committer": {
+        "name": "KingSav3ge",
+        "email": "57629568+KingSav3ge@users.noreply.github.com",
+        "date": "2026-10-31T07:00:28Z"
+      },
+      "tree": {
+        "sha": "2233fedfc801986e341d035c7f8aa6eb3d6b7daa",
+        "url": "https://api.github.com/repos/KingSav3ge/Deus-Lo-Vult/git/trees/2233fedfc801986e341d035c7f8aa6eb3d6b7daa"
+      },
+      "message": "fix(campaigns): pin acceptance fixture consumed by QA discovery",
+      "parents": [
+        {
+          "sha": "3925b7d51f2c6bb5402b0551f405a8ec1ff3cb32",
+          "url": "https://api.github.com/repos/KingSav3ge/Deus-Lo-Vult/git/commits/3925b7d51f2c6bb5402b0551f405a8ec1ff3cb32",
+          "html_url": "https://github.com/KingSav3ge/Deus-Lo-Vult/commit/3925b7d51f2c6bb5402b0551f405a8ec1ff3cb32"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    }
+  },
+  "error": "repository bytecode cache disallowed: ['tests/__pycache__/test_campaign_acceptance.cpython-312.pyc', 'tests/__pycache__/test_campaign_aquitaine_1337.cpython-312.pyc', 'tests/__pycache__/test_campaign_build_provenance.cpython-312.pyc', 'tests/__pycache__/test_campaign_candidates.cpython-312.pyc', 'tests/__pycache__/test_campaign_charter_1185.cpython-312.pyc', 'tests/__pycache__/test_campaign_charter_edition_1185.cpython-312.pyc', 'tests/__pycache__/test_campaign_confiscation_1337.cpython-312.pyc', 'tests/__pycache__/test_campaign_diplomacy_1337.cpython-312.pyc', 'tests/__pycache__/test_campaign_documents_1415.cpython-312.pyc', 'tests/__pycache__/test_campaign_moclin_1280.cpython-312.pyc', 'tests/__pycache__/test_campaign_policies.cpython-312.pyc', 'tests/__pycache__/test_campaign_provenance_inventory.cpython-312.pyc', 'tests/__pycache__/test_campaign_qa_receipts.cpython-312.pyc', 'tests/__pycache__/test_campaign_ratification_1444.cpython-312.pyc', 'tests/__pycache__/test_campaign_regency_1185.cpython-312.pyc', 'tests/__pycache__/test_campaign_research_1185.cpython-312.pyc', 'tests/__pycache__/test_campaign_schism_1378.cpython-312.pyc', 'tests/__pycache__/test_campaign_service_reception_1415.cpython-312.pyc', 'tests/__pycache__/test_campaign_transoxiana_1220.cpython-312.pyc', 'tests/__pycache__/test_campaign_varna_1444.cpython-312.pyc']"
+}

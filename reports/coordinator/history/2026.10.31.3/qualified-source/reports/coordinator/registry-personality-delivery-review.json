@@ -1,0 +1,105 @@
+{
+  "status": "PASS_STATIC_PACKET_REVIEW_ONLY",
+  "baseline": "72bd500173a0ba7ca828a62d027c1e27ee9acbf6",
+  "owner_tip": "777d7b329a28422d88441251d47478ea250bd281",
+  "commits": [
+    "da624ad",
+    "343e482",
+    "777d7b3"
+  ],
+  "named_structural_checks_passed": 48,
+  "review_scope": "Read-only immutable Git source and exported JSON/CSV packet validation; no network or native execution.",
+  "delivery_files": {
+    "Ascendance_AI/README.md": {
+      "bytes": 4038,
+      "sha256": "60bc0cd071a2324fd81b7f58ced7f47777241250e2370f38427e23815a92d8f7",
+      "git_blob": "58ddabded89761653fe5dc253b0f9c3a7262f930"
+    },
+    "docs/FACTION_REGISTRY_PERSONALITY_WORKSTREAM.md": {
+      "bytes": 4407,
+      "sha256": "d5d63caa4e4b4275a7567b48e0ef905931da1987284f9fb6cc2a18111b6692ac",
+      "git_blob": "944914bb040a3b2f613480a072ab1a325bac0492"
+    },
+    "historical-registry/README.md": {
+      "bytes": 5928,
+      "sha256": "1e0b4528bd7bd3159936b9f70db329fabce1aa959cf3a03a260d87ed10193147",
+      "git_blob": "a4d01d040c0092a93ff9532786f67f10327d0b82"
+    },
+    "historical-registry/research/dated-identity-review/README.md": {
+      "bytes": 3473,
+      "sha256": "212205ad520696efe7dd353804a770ff780122e027f4b8dd186183cc8c12474b",
+      "git_blob": "dec47751d92349568b53c494ddbcccfc45d1ed92"
+    },
+    "historical-registry/research/dated-identity-review/access-limits.json": {
+      "bytes": 656,
+      "sha256": "f732253f55ef8780705e83263c58f591015a7cd7602465fae901e2c0c62a5ae5",
+      "git_blob": "c56ec461b0a58715ba8017c55ffa8554a468109c"
+    },
+    "historical-registry/research/dated-identity-review/claims.csv": {
+      "bytes": 2433,
+      "sha256": "b68b230aa774eb77865d342a9d282605dc282e1823e5ff8ac6f0173dc4497ad5",
+      "git_blob": "a2cbba3051f78143639a4dfba90415acc8791c7e"
+    },
+    "historical-registry/research/dated-identity-review/claims.json": {
+      "bytes": 3462,
+      "sha256": "4cb162c04a9d5cf53672d348c3194c34fc4c42a284e0860b214697b5a52275d4",
+      "git_blob": "211e514e67b7232177657d4d93f5c25fd5e20320"
+    },
+    "historical-registry/research/dated-identity-review/sources.json": {
+      "bytes": 3007,
+      "sha256": "7adfb5bc767dc455f74b94ed990d71933fde134958c23d01ad51cf148c75ba57",
+      "git_blob": "11f6b921484b72e4d779cad2a84e5378eefc411a"
+    },
+    "historical-registry/research/empty-actor-review/README.md": {
+      "bytes": 3673,
+      "sha256": "348640d069cdf1b89fcd105ff8694b2c89aebfd1c6dd469674dd58231136ea6d",
+      "git_blob": "c50ba0186802f8b5fbbad13e123680d179d25ac7"
+    },
+    "historical-registry/research/empty-actor-review/evidence.csv": {
+      "bytes": 3786,
+      "sha256": "3301f34b95d8347962ce7f567bf17fc3347eabc0c6e0a2b848716a67e0c23cab",
+      "git_blob": "674c689d5a3a760e9ec35f068557bdd57c25f30e"
+    },
+    "historical-registry/research/empty-actor-review/evidence.json": {
+      "bytes": 10519,
+      "sha256": "65e947def6e5ab1082cf6623beb2185fbf746b144a594185dc4fdfc6d268bba8",
+      "git_blob": "e71889ffe0215428a0d4e2f1d31d9adbc9d96f56"
+    },
+    "historical-registry/research/empty-actor-review/receipt.json": {
+      "bytes": 870,
+      "sha256": "bf12aa7d0e62b7a0d5615dbd11abc9188b3e9d1856ecefbbe641035f75b50bf1",
+      "git_blob": "c7452b94fa4a7a67986756806bcab8634e55eae9"
+    }
+  },
+  "counts": {
+    "changed_paths": 12,
+    "triage_actors": 13,
+    "triage_rows": 15,
+    "dated_claims": 5,
+    "packet_sources": 5,
+    "canonical_registry_records_unchanged": 366,
+    "canonical_source_catalogue_unchanged": 110
+  },
+  "verified": [
+    "Receipt baseline and three input hashes match immutable72bd500.",
+    "Triage includes exactly eight unknown actor references plus all seven correspondences for five provisionally-present actors.",
+    "JSON/CSV cells agree with native lists, numbers, booleans and nulls.",
+    "AI labels, lifecycleflags, familytree, characters/holdings/units agree with baseline actor inventory.",
+    "Claims have unique IDs and resolved packet sources, engine and canonical record IDs.",
+    "Recorded successful source metadata contains valid date, HTTPS URLs and SHA256 values; failedaccess content is explicitly unconsulted.",
+    "Chronology conflict and source-perspective limits remain explicit.",
+    "No protected native/defaultoverlay/canonicalregistry/profile/matrix bytes changed.",
+    "No changed-path overlap with AI leader-successione16ed496a463e29e4d52300af93864e04ae24d8a."
+  ],
+  "not_independently_verified": [
+    "New external source quote presence and HTTP response body hashes.",
+    "Owner-reported live PR status, cross-chat activity and claimed usercombinedownership assignment.",
+    "Native game, editor or succession behavior."
+  ],
+  "recommendation": "Accept as a bounded research-evidence and coordination increment with canonical IDs, records, phases and source counts unchanged. Integrate separately reviewed e16ed49 audit implementation; rebuild coordinator edition/package. Do not promote packetDIR sources to canonicalS sources or infer a runtimefix.",
+  "ownership_caveat": "Branch documents claim a new joint ownership assignment. Adopt only if independently supported by applicableuserdirection; do not overwrite actualowner chatrouting from a branchclaim alone.",
+  "native_tested": false,
+  "historical_entry_certification": false,
+  "repository_modified_by_review": false,
+  "dispatch_or_owner_chat_read": false
+}

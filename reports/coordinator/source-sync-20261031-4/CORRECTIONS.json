@@ -1,0 +1,48 @@
+{
+  "baseline": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5",
+  "editor_diagnostic_owner_pin": "5ce60ecea1dd18ccc4a0919d4a717383648a266e",
+  "patch": "reports/coordinator/source-sync-20261031-4/portable-corrections.patch",
+  "patch_sha256": "9986da0383b64159fc8d44e916c53139f565ec35e29e58449d10b5d64e750547",
+  "files": {
+    "tools/build_campaign_candidates.py": {
+      "bytes": 27516,
+      "sha256": "b248a7a6e9fe3ce105617235f0464c1d067416829ea3bfa2e1d16e97ed924b11"
+    },
+    "tools/audit_campaign_build.py": {
+      "bytes": 4762,
+      "sha256": "221df06c67f0c04cdb8249a132a2b83603ee2eeab7bdf82ba4694392399753b7"
+    },
+    "tools/verify_current.py": {
+      "bytes": 12474,
+      "sha256": "6bb83bad62665125219524421e8dd990ffa19d14df468aa4d830e5274c78f56d"
+    },
+    "tests/test_faction_status_experiment.py": {
+      "bytes": 11152,
+      "sha256": "1500cb02157f11d374b576681b1fbe0817ddc864015873958705e5c69adf8af9"
+    },
+    "tests/test_campaign_portable_receipts.py": {
+      "bytes": 2366,
+      "sha256": "7cb5f54a47b93f5fb8cde9fcb66248f4e749e62b077903e0328e785a13e3476a"
+    }
+  },
+  "portable_regressions": 2,
+  "scope": [
+    "Explicit UTF-8/LF JSON output and UTF-8 metadata decoding",
+    "POSIX receipt keys independent of host path separators",
+    "Portable faction output path assertion"
+  ],
+  "Windows_execution_rerun": false,
+  "runtime_identity_guard_changed": false,
+  "symlink_privileges_or_security_changed": false,
+  "native_files_changed": false,
+  "unchanged_capture_files": {
+    "tools/capture_runtime_identity.py": {
+      "bytes": 15087,
+      "sha256": "a031f0c4d2dbe3bed1b156a39d018ff3099c3d400110de11e12e567760bd6e35"
+    },
+    "tests/test_runtime_identity.py": {
+      "bytes": 11741,
+      "sha256": "405bb21ba93da2f513305a2834f931eb83ee83714acba7b6c8afdabc06cd4e38"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "F03-two-reference-rhone",
+  "baseline_commit": "61422607177de62a4ea4b076778196146d21be43",
+  "baseline_edition": "2026.10.30.3",
+  "baseline_build_sha256": "3062e41dc69fde3f2a678f6d2f97fe0a893df5eeeea59d7a14904d93e40e5ef1",
+  "terrain_control_id": "06-british-isles",
+  "terrain_control_commit": "b3cdae8ecab3286646d4af6c2730234249730cc6",
+  "terrain_control_manifest_sha256": "5c34e7199f4f86cde897b060c3edcd51acaeff973012b232b811836c40a2ced1",
+  "method_archive_sha256": "514b92eb7e6a1968a1c9d3cc85d00af5bcd2606c6b544d73067a7b4149ad21e8",
+  "projection_sha256": "91930c4453ce83ce23076bd32f57bfebb841d5e42901aa78537d2570cb4a4a3a",
+  "source_geometry_archive_path": "inputs/regio-upper-rhone-selected.json",
+  "source_geometry_sha256": "ace0937514f4678dd9db58a215aaf07fb08f94b3cc2b18a19e5a71cff61748db",
+  "source_url": "https://www.swisstopo.admin.ch/en/landscape-model-swisstlmregio",
+  "source_scale": "Generalized modern Swiss federal hydrography; official positional accuracy description20\u201360m. Not a medieval channel reconstruction.",
+  "selected_reference_sha256": "e9b9c8310cc5bcc30cf5d95abf3f20973f12382a914080744e83d43038afc52e",
+  "fixed_projected_reference_sha256": "7d9d5291c9e7bfdeb98ebfd5142dab8520a9379d46a8ef0b6a04c43d08472651",
+  "source_component_anchor_image_xy": [
+    2990,
+    687
+  ],
+  "region_box_half_open": [
+    2964,
+    683,
+    2995,
+    699
+  ],
+  "reference_fixed_units_per_regional_tile": 1000000,
+  "routing_node_cost_scale": 1000000,
+  "routing_squared_distance_weight": 4,
+  "routing_maximum_reference_distance_tiles_numerator": 3,
+  "routing_maximum_reference_distance_tiles_denominator": 4,
+  "protected_new_feature_marker_buffer_region_tiles": 1,
+  "native_coordinate_note": "Current cropped frame. Region image centres are edge+(x+.5,-y-.5)*resolution; projection origin already includes521column crop. Do not subtract521again.",
+  "routing_policy": "Derive the unbranched native Rh\u00f4ne component from the exact existing white anchor. Preserve every nonblue feature at its current position. Reroute only maximal blue-only runs between their fixed nonblue or marker endpoints, on existing land inside the reference-distance bound. Preserve all town/port feature pixels; forbid new blue pixels within one regional tile of markers while allowing unchanged old blue pixels. Retained feature pixels and cardinal neighbours are excluded except fixed endpoints. Use exact rational squared distance to fixed-point reference segments and integer positive Dijkstra costs; deterministic lexicographic coordinate tie break. No height term or terrain modification. The Swiss geometry is reconstructed from hashed, complete bounded raw API pages in the frozen review snapshot; duplicate source IDs must be identical. All112 natural Le Rh\u00f4ne lines remain separate projected segments; no connector is invented. No elevation value or held-out zoom enters the routing cost. Source-curve fidelity is independently bounded in both directions. Reconsider the exact original C06 route inside the existing review box, preserving all features outside it. Sample each separate clipped primary segment at maximum0.05tile coordinate displacement, with0.04tile conservative cover radius. Require every exact sampled source-to-native-path squared distance not to exceed the original C06 distance. Retain the closest original edge to any regressed sample as fixed anchors and recompute within the finite original-vertex bound. Existing original blue pixels may remain in place; every added blue pixel still obeys the unchanged3/4tile cap, land, one-tile marker buffer and retained-feature separation. Neither height nor held-out elevation enters this policy. Also require exact pointwise source-to-path nonworsening at every bounded sample of the original pinned Natural Earth reference. Join the sample sets, not source segments. Existing qualified native blue pixels may be restored exactly when reverting unqualified F01/F02 changes; this is identified against the exact published baseline. Every novel blue pixel still obeys the original land,3/4tile reference cap,one-tile marker buffer and feature-separation rules. Preserve all actual town/port feature carriers and every nonblue feature.",
+  "index": 3,
+  "source_feature_selector": {
+    "name_stripped": "Le Rh\u00f4ne",
+    "hydrographic_origin": "Natural",
+    "geometry_type": "LineString",
+    "feature_count": 112
+  },
+  "title": "Upper Rhone with nonworsening Swiss and Natural Earth coverage",
+  "source_kind": "swisstopo-regio-snapshot-v1",
+  "source_snapshot_archive_path": "regional-maps/old-world-feature-v1/evidence/DLVA-Rhone-Independent-Review-20261031.zip",
+  "source_snapshot_archive_sha256": "3707fecdee2b6588375003945e43c68e0fe9eab08fc3dc31ec7f2d70492eb85b",
+  "source_query_receipt_paths": [
+    "inputs/regio-upper-rhone-page00.receipt.json",
+    "inputs/regio-upper-rhone-page01.receipt.json",
+    "inputs/regio-upper-rhone-page02.receipt.json",
+    "inputs/regio-upper-rhone-page03.receipt.json",
+    "inputs/regio-upper-rhone-page04.receipt.json",
+    "inputs/regio-upper-rhone-page05.receipt.json",
+    "inputs/regio-upper-rhone-page06.receipt.json",
+    "inputs/regio-upper-rhone-page07.receipt.json",
+    "inputs/regio-upper-rhone-page08.receipt.json",
+    "inputs/regio-upper-rhone-page09.receipt.json",
+    "inputs/regio-upper-rhone-page10.receipt.json",
+    "inputs/regio-upper-rhone-page11.receipt.json"
+  ],
+  "reference_bbox_degrees": [
+    6.8,
+    46.0,
+    8.4,
+    46.65
+  ],
+  "source_attributions": [
+    "\u00a9swisstopo"
+  ],
+  "source_quality_holds": [
+    "C06-Carpathian-isolated-zoom7-source-spike"
+  ],
+  "selected_reference_filename": "upper-rhone-swiss-reference.json",
+  "parent_feature_id": "F02-upper-rhone-swiss",
+  "parent_feature_manifest_sha256": "cd4e23f68d246aebe5183051c3447b298de6c4088e6c4f20fe28467ed5b94916",
+  "parent_feature_delivery_commit": "ccb46a346ec07f21968cddc3bab30204ac037c61",
+  "source_label": "Swiss federal modern Rh\u00f4ne (\u00a9swisstopo)",
+  "preview_title": "After: F03 two-reference feature correction",
+  "source_curve_coverage_policy": {
+    "mode": "bounded-exact-pointwise-c06-v1",
+    "control_feature_sha256": "801a173e7a58eee729ddc04cee45bdc8eb107dba832e86695d645e47d74a1d88",
+    "sampling_step_fixed_units": 50000,
+    "sampling_cover_bound_fixed_units": 40000
+  },
+  "source_curve_secondary_reference": {
+    "source_receipt_path": "regional-maps/old-world-feature-v1/inputs/sources.json",
+    "source_receipt_sha256": "70dcf48760910282f44e951929fe66a626897a97b4cc10673bd82f1e3f37f363",
+    "source_kind": "natural-earth-archive-v1"
+  }
+}

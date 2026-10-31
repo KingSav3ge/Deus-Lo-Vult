@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "source_comment": "https://github.com/KingSav3ge/Deus-Lo-Vult/pull/9#issuecomment-6538290241",
+  "coordinator_tested_baseline": "58f9967268b7f68d63a10f04f737800353d5511e",
+  "current_owner_parent": "2f73e491fba9096d13d7dae6c51e822118d58f4f",
+  "expected": {
+    "validation": "reject_ValueError",
+    "build": "reject_before_completed_output",
+    "cli": "nonzero"
+  },
+  "cases": [
+    {
+      "number": 1,
+      "title": "Conflicting active calendar",
+      "mutations": [
+        {
+          "op": "append_text",
+          "file": "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt",
+          "text": "\nstart_date 1066 winter\n"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Eventless invalid Julian day",
+      "mutations": [
+        {
+          "op": "set_json",
+          "file": "config/campaign-bookmarks.json",
+          "path": [
+            "selected_bookmarks",
+            4,
+            "exact_start_date"
+          ],
+          "value": "1280-02-30"
+        },
+        {
+          "op": "set_json",
+          "file": "campaigns/scenarios/campaign_1280.json",
+          "path": [
+            "exact_start_date"
+          ],
+          "value": "1280-02-30"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Eventless wrong year",
+      "mutations": [
+        {
+          "op": "set_json",
+          "file": "config/campaign-bookmarks.json",
+          "path": [
+            "selected_bookmarks",
+            4,
+            "exact_start_date"
+          ],
+          "value": "1444-01-01"
+        },
+        {
+          "op": "set_json",
+          "file": "campaigns/scenarios/campaign_1280.json",
+          "path": [
+            "exact_start_date"
+          ],
+          "value": "1444-01-01"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Relative scenario output escape",
+      "mutations": [
+        {
+          "op": "set_json",
+          "file": "config/campaign-bookmarks.json",
+          "path": [
+            "selected_bookmarks",
+            4,
+            "id"
+          ],
+          "value": "../escaped-review"
+        },
+        {
+          "op": "set_json",
+          "file": "campaigns/scenarios/campaign_1280.json",
+          "path": [
+            "id"
+          ],
+          "value": "../escaped-review"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Duplicate native readiness key",
+      "mutations": [
+        {
+          "op": "replace_raw",
+          "file": "campaigns/scenarios/campaign_1280.json",
+          "old": "\"native_ready\": false",
+          "new": "\"native_ready\": true, \"native_ready\": false"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Nonfinite event ordering",
+      "mutations": [
+        {
+          "op": "set_nonfinite",
+          "file": "campaigns/events/catalogue.json",
+          "path": [
+            0,
+            "ordering"
+          ],
+          "token": "NaN"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Numeric readiness flag",
+      "mutations": [
+        {
+          "op": "set_json",
+          "file": "campaigns/scenarios/campaign_1280.json",
+          "path": [
+            "native_ready"
+          ],
+          "value": 0
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Null research native flag",
+      "mutations": [
+        {
+          "op": "set_json",
+          "file": "campaigns/research/1066-succession.json",
+          "path": [
+            "native_starting_state_applied"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Object research statement",
+      "mutations": [
+        {
+          "op": "set_json",
+          "file": "campaigns/research/1066-succession.json",
+          "path": [
+            "claims",
+            0,
+            "statement"
+          ],
+          "value": {
+            "QA": "not a text assertion"
+          }
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Array research limits",
+      "mutations": [
+        {
+          "op": "set_json",
+          "file": "campaigns/research/1066-succession.json",
+          "path": [
+            "claims",
+            0,
+            "limits"
+          ],
+          "value": [
+            "QA non-text limits"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Boolean research schema",
+      "mutations": [
+        {
+          "op": "set_json",
+          "file": "campaigns/research/1066-succession.json",
+          "path": [
+            "schema_version"
+          ],
+          "value": true
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Numeric automatic assignment",
+      "mutations": [
+        {
+          "op": "set_json",
+          "file": "campaigns/research/1066-succession.json",
+          "path": [
+            "claims",
+            0,
+            "automatic_assignment"
+          ],
+          "value": 0
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Nonfinite research statement",
+      "mutations": [
+        {
+          "op": "set_nonfinite",
+          "file": "campaigns/research/1066-succession.json",
+          "path": [
+            "claims",
+            0,
+            "statement"
+          ],
+          "token": "NaN"
+        }
+      ]
+    }
+  ]
+}

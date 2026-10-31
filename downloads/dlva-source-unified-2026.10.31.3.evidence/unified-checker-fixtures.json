@@ -1,0 +1,127 @@
+{
+  "status": "PASS",
+  "fixture_root": "/workspace/dlva-unification-20261031-3/unified-checker-tests/fixture-uh4i47ph",
+  "has_git_directory": false,
+  "cases": [
+    {
+      "name": "no_git_positive",
+      "expected": "PASS",
+      "status": "PASS",
+      "error": null,
+      "met": true
+    },
+    {
+      "name": "native_activation",
+      "expected": "FAIL",
+      "status": "FAIL",
+      "error": {
+        "check": "manifest_flags",
+        "message": "required false flags changed: map_packet_applied"
+      },
+      "met": true
+    },
+    {
+      "name": "J04_promotion",
+      "expected": "FAIL",
+      "status": "FAIL",
+      "error": {
+        "check": "optional_J04_bytes_and_once_only_baseline",
+        "message": "required false flags changed: apply_to_unified_source, promotable, native_tested"
+      },
+      "met": true
+    },
+    {
+      "name": "held_guard_activation",
+      "expected": "FAIL",
+      "status": "FAIL",
+      "error": {
+        "check": "held_guard_inactive_and_exact_reference",
+        "message": "required false flags changed: independent_clearance, active_tool_or_test"
+      },
+      "met": true
+    },
+    {
+      "name": "malformed_nested_type",
+      "expected": "FAIL",
+      "status": "FAIL",
+      "error": {
+        "check": "manifest_flags",
+        "message": "'list' object has no attribute 'get'"
+      },
+      "met": true
+    },
+    {
+      "name": "duplicate_JSON_key",
+      "expected": "FAIL",
+      "status": "FAIL",
+      "error": {
+        "check": "manifest_flags",
+        "message": "duplicate JSON key: native_runtime_tested"
+      },
+      "met": true
+    },
+    {
+      "name": "nonfinite_JSON_number",
+      "expected": "FAIL",
+      "status": "FAIL",
+      "error": {
+        "check": "manifest_flags",
+        "message": "nonfinite JSON number"
+      },
+      "met": true
+    },
+    {
+      "name": "active_guard_path",
+      "expected": "FAIL",
+      "status": "FAIL",
+      "error": {
+        "check": "held_guard_inactive_and_exact_reference",
+        "message": "held guard exists in active tools/tests"
+      },
+      "met": true
+    },
+    {
+      "name": "required_asset_LFS_pointer",
+      "expected": "FAIL",
+      "status": "FAIL",
+      "error": {
+        "check": "canonical_native_391_bytes",
+        "message": "unhydrated Git LFS payload: data/world/maps/base/map_regions.tga"
+      },
+      "met": true
+    },
+    {
+      "name": "held_reference_tamper",
+      "expected": "FAIL",
+      "status": "FAIL",
+      "error": {
+        "check": "held_guard_inactive_and_exact_reference",
+        "message": "file bytes differ: reference-only/held-campaign-guard/receipt-029-f49cef86/code/run_campaign_qa.py.txt"
+      },
+      "met": true
+    },
+    {
+      "name": "J04_nested_inventory_stale",
+      "expected": "FAIL",
+      "status": "FAIL",
+      "error": {
+        "check": "optional_J04_bytes_and_once_only_baseline",
+        "message": "file bytes differ: optional-review/J04/README.md"
+      },
+      "met": true
+    }
+  ],
+  "header_controls": [
+    {
+      "name": "bad_TGA",
+      "reject": true
+    },
+    {
+      "name": "bad_HGT",
+      "reject": true
+    }
+  ],
+  "checker_sha256": "f5f024bcb498b6c9f24cc0c8fa5200aee86812ce03b651c8b808b2016da68309",
+  "no_owner_guard_or_map_executed": true,
+  "mutations_never_written_through_hardlinks": true
+}

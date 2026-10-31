@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "checker": "tools/verify_unified_source.py",
+  "checker_sha256": "f5f024bcb498b6c9f24cc0c8fa5200aee86812ce03b651c8b808b2016da68309",
+  "baseline_status": "PASS",
+  "baseline_checks": {
+    "manifest_flags": true,
+    "canonical_native_391_bytes": true,
+    "current_contracts_and_overlay_bytes": true,
+    "held_guard_inactive_and_exact_reference": true,
+    "optional_J04_bytes_and_once_only_baseline": true,
+    "readiness_provenance_and_correction_limits": true
+  },
+  "baseline_input_files": 465,
+  "synthetic_fixture_controls": 11,
+  "all_fixture_expected_outcomes_met": true,
+  "header_negative_controls": [
+    {
+      "name": "bad_TGA",
+      "reject": true
+    },
+    {
+      "name": "bad_HGT",
+      "reject": true
+    }
+  ],
+  "git_free_fixture": true,
+  "mutated_candidate_assets_unchanged": {
+    "data/world/maps/base/map_regions.tga": true,
+    "reference-only/held-campaign-guard/receipt-029-f49cef86/code/run_campaign_qa.py.txt": true
+  },
+  "verify_interface": "verify(root=ROOT) -> dict(status, checks, details, inputs, native_runtime_tested=false, promotable=false)",
+  "CLI": "python3 -B tools/verify_unified_source.py --root ROOT --output EXTERNAL_REPORT.json",
+  "limitations": "Read-only source metadata/payload integrity. Does not execute or clear held guard, map tooling, historical claims or game/runtime. No Git or installed third-party packages required.",
+  "evidence": {
+    "baseline": "unified-checker-baseline.json",
+    "controls": "unified-checker-tests/results.json"
+  },
+  "source_changes_by_this_agent": [
+    "tools/verify_unified_source.py"
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "status": "PASS",
+  "source_commit": "6a2e646b73f9696343a4f5eb5a892b8f5d076b86",
+  "archive_sha256": "8ba84e0e12841895fd4795f4d33b1f811554396c96c2e95326a5aea4ab90eb13",
+  "extraction_root": "/workspace/dlva-unified-31_3-extracted-hamh_zm6/dlv_ascendance",
+  "full_units": {
+    "status": "PASS",
+    "tested_source_commit": "6a2e646b73f9696343a4f5eb5a892b8f5d076b86",
+    "source_root": "/workspace/dlva-unified-31_3-extracted-hamh_zm6/dlv_ascendance",
+    "archive_sha256": "8ba84e0e12841895fd4795f4d33b1f811554396c96c2e95326a5aea4ab90eb13",
+    "archive_bytes": 394070488,
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/workspace/dlva-unification-20261031-3/source-qa-runtime/pure-python-deps",
+      "TMPDIR": "/workspace/dlva-unification-20261031-3/extraction-qa/temporary"
+    },
+    "runtime_versions": {
+      "scope": "Runtime availability/version import only, not source QA",
+      "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+      "numpy": "2.2.4",
+      "Pillow": "11.1.0",
+      "SciPy": "1.15.3",
+      "PyProj": "3.7.1",
+      "openpyxl": "3.1.5",
+      "et_xmlfile": "2.0.0",
+      "origins": {
+        "numpy": "/usr/lib/python3/dist-packages/numpy/__init__.py",
+        "PIL": "/usr/lib/python3/dist-packages/PIL/__init__.py",
+        "scipy": "/usr/lib/python3/dist-packages/scipy/__init__.py",
+        "pyproj": "/usr/lib/python3/dist-packages/pyproj/__init__.py",
+        "openpyxl": "/workspace/dlva-unification-20261031-3/source-qa-runtime/pure-python-deps/openpyxl/__init__.py",
+        "et_xmlfile": "/workspace/dlva-unification-20261031-3/source-qa-runtime/pure-python-deps/et_xmlfile/__init__.py"
+      },
+      "sys_path": [
+        "",
+        "/workspace/dlva-unification-20261031-3/source-qa-runtime/pure-python-deps",
+        "/usr/lib/python313.zip",
+        "/usr/lib/python3.13",
+        "/usr/lib/python3.13/lib-dynload",
+        "/usr/local/lib/python3.13/dist-packages",
+        "/usr/lib/python3/dist-packages"
+      ],
+      "bytecode_disabled": true
+    },
+    "runtime_limit": "Actual available versions; requirements-current satisfied, pinned requirements-audit reproduction not claimed.",
+    "exit_code": 0,
+    "duration_seconds": 43.403,
+    "executed": 467,
+    "passed": 467,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "unittest_summary": "OK",
+    "full_suite_invocations": 1,
+    "payload_files": 1781,
+    "payload_unchanged": true,
+    "log": "/workspace/dlva-unification-20261031-3/extraction-qa/extraction-unit-tests.log",
+    "log_sha256": "e952bd294236c111973b968d03494ef5ea1313c52ce93663026ecbcf4ee64ff9",
+    "guard_invoked": false,
+    "native_runtime_tested": false
+  },
+  "current_verifier": {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/workspace/dlva-unified-31_3-extracted-hamh_zm6/dlv_ascendance/tools/verify_current.py",
+      "--root",
+      "/workspace/dlva-unified-31_3-extracted-hamh_zm6/dlv_ascendance",
+      "--output",
+      "/workspace/dlva-unification-20261031-3/extraction-qa/current-verifier.json"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 20.857,
+    "report": "/workspace/dlva-unification-20261031-3/extraction-qa/current-verifier.json",
+    "status": "PASS",
+    "checks_passed": 24,
+    "checks_total": 24,
+    "stdout_sha256": "dc2c5c6730ede49d3c53cf0991a8dbee5dbdda5d9d99563487423ae4e2eb32d6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "payload_1781_unchanged": true,
+  "executed_other_components": false,
+  "limits": [
+    "One full clean-extraction suite and one current-source verifier only. No campaign,union,guard,source-unit repeat or extra component QA.",
+    "Actual native-layout/source data checks do not execute a native game or qualify Windows/install/editor behavior."
+  ]
+}

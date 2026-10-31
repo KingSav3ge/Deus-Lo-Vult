@@ -1,0 +1,1041 @@
+{
+  "schema_version": 1,
+  "source_baseline": "61422607177de62a4ea4b076778196146d21be43",
+  "branch": "dlva/campaigns/nine-bookmark-events",
+  "stage": "unified_source_research_only_guard_held",
+  "canonical_native_changed": false,
+  "runtime_tested": false,
+  "next_batch": "After verified main and cloud/desktop parity, Benni coordinates existing owners; no feature work during consolidation",
+  "batches": [
+    {
+      "id": "campaign-batch-001",
+      "parent_commit": "cba29c6f63b8e8eddd956c07df88347192738463",
+      "result_commit": "43f4c813e60675e6cb11b1cce6b81d40fa5df017",
+      "substantive_changes": [
+        "Nine independent scenario review-input files with explicit unknown starting states",
+        "Three stable Early event records: two field-scoped researched records and one access-limited 1185 lead",
+        "Reusable strict validator and deterministic nine-bundle builder",
+        "Calendar/entrypoint/formation/crosswalk audit and source blob receipt"
+      ],
+      "validation": {
+        "unit_tests_passed": 19,
+        "builder_scenarios": 9,
+        "catalogue_records": 3,
+        "deterministic_build": true,
+        "native_files_generated": 0,
+        "native_runtime": "not_run"
+      },
+      "limitations": [
+        "GitHub selected-text snapshot, not a full hydrated clone",
+        "M2EX day/turn mapping and persistent campaign dispatcher unverified",
+        "Exact start dates undecided",
+        "Full 1185 source timed out twice; capture-day chronology unverified",
+        "All rulers/holdings/diplomacy/armies/institutions/religion starting fields remain unresearched"
+      ],
+      "next_batch": "Research 1066 England/Normandy ruler and claim intervals, 1096 actor scope and 1185 succession; verify matched M2EX calendar/script documentation before native adapter work."
+    },
+    {
+      "id": "campaign-batch-002",
+      "parent_commit": "ca3a878cb11ada1e24413f90b30f9cfe4698d324",
+      "result_commit": "a094954f70b4d099069ba8b8ab369e0d37d38601",
+      "scope": "1066 English succession/Norman claim evidence and date-sensitive review, without scenario assignments",
+      "substantive_changes": [
+        "Seven assertions for four people, six new scoped source records",
+        "Distinct point facts, transition-day role interval and uncertain occurrence windows",
+        "Builder includes research packets and proposed-date review; no automatic ruler choice",
+        "Twelve additional regressions; existing19 retained"
+      ],
+      "validation": {
+        "tests_passed": 31,
+        "new_tests": 12,
+        "scenarios": 9,
+        "executable_event_records_added": 0,
+        "native_adapter_blocked": true,
+        "native_runtime": "not_run",
+        "exact_tested_commit": "a094954f70b4d099069ba8b8ab369e0d37d38601",
+        "receipt": "campaigns/audit/batch-002-validation.json"
+      },
+      "limitations": [
+        "Full critical edition and manuscript collation not done",
+        "Contested legitimacy and Edgar exact dates remain unresolved",
+        "No Norman actor allocated; ducal tenure endpoints and Norwegian claims pending",
+        "Starting-state fields remain null; no native calendar/persistence contract verified"
+      ],
+      "next_batch": "Research Norman ducal tenure endpoints and Norwegian1066 claim chronology; then independently sourced holdings,1096 actors and1185 succession. Keep exact start-date and native adapter decisions blocked."
+    },
+    {
+      "id": "campaign-batch-003",
+      "parent_commit": "58f9967268b7f68d63a10f04f737800353d5511e",
+      "result_commit": "acf527b90a4d90f5e26952184dc0135d803542b0",
+      "scope": "William Norman ducal-tenure endpoints and Harald Hardrada1066 claim chronology, with review inputs only",
+      "substantive_changes": [
+        "Six assertions and three new accessed sources, thirteen assertions across two1066 packets",
+        "Version2 tenure bounds retain1031/1035 source alternatives with no chosen accession year/day",
+        "Later saga inheritance argument explicitly unverified; Norwegian title, Tostig collaboration and battle/death notices kept distinct",
+        "Exact per-assertion locators and twelve new endpoint/source/entitlement regressions"
+      ],
+      "validation": {
+        "tests_passed": 43,
+        "new_tests": 12,
+        "existing_tests": 31,
+        "scenarios": 9,
+        "native_adapter_blocked": true,
+        "native_runtime": "not_run",
+        "exact_tested_commit": "acf527b90a4d90f5e26952184dc0135d803542b0",
+        "receipt": "campaigns/audit/batch-003-validation.json"
+      },
+      "limitations": [
+        "Consulted composite Chronicle1031 differs from institutional1035; no critical-edition resolution",
+        "Later saga is not contemporary treaty/claim proclamation",
+        "No exact Harald claim commencement, Norwegian accession or ducal accession day certified",
+        "OUP critical article full text unavailable via retrieval redirect; not relied upon",
+        "All starting-state fields null; M2EX calendar/persistence still unverified"
+      ],
+      "next_batch": "Resolve the1031/1035 succession-annal discrepancy against a critical Norman chronology; research date-specific1066 holdings only after geographic/political joins, then1096 and1185. Keep all native gates blocked."
+    },
+    {
+      "id": "campaign-batch-004",
+      "parent_commit": "cff3b15ede6cd736dd0c683a35440ce0b5a89f49",
+      "result_commit": "f54d9057b296dd70ddd490b2ffb366a6a1f638fc",
+      "scope": "1096 papal office and Bologna letter institutions; prescribed participation separated from observed behaviour",
+      "substantive_changes": [
+        "Three1096 institutional assertions, three new source records and one dated Bologna notice",
+        "Official pontificate chronology separated from native faction/territorial leadership",
+        "Latin letter prescriptions constrained to audience, unobserved compliance and no game enforcement",
+        "Eight new regressions;51total tests; existing case counts updated from3to4catalogue records"
+      ],
+      "validation": {
+        "tests_passed": 51,
+        "new_tests": 8,
+        "existing_cases": 43,
+        "scenarios": 9,
+        "catalogue_records": 4,
+        "native_adapter_blocked": true,
+        "native_runtime": "not_run",
+        "exact_tested_commit": "f54d9057b296dd70ddd490b2ffb366a6a1f638fc",
+        "receipt": "campaigns/audit/batch-004-validation.json"
+      },
+      "limitations": [
+        "Latin transmitted edition not manuscript collation",
+        "Bologna year editorially supplied and scholarly-preview supported; letter date is not policy inception/appointment/departure date",
+        "Modern critical chapter only publisher preview accessed; UZH Corpus redirect inaccessible",
+        "No rival-obedience/holdings/compliance research; exact starts and native adapter unresolved"
+      ],
+      "next_batch": "Research1185 Jerusalem succession with dated-source disagreement retained; continue independent1096 actors/holdings. Resolve1031/1035 critical chronology as source access permits; native calendar/persistence remains blocked."
+    },
+    {
+      "id": "campaign-batch-005",
+      "parent_commit": "2f73e491fba9096d13d7dae6c51e822118d58f4f",
+      "result_commit": "195c85fbbd7da0543c6cc0aa8d1c82eacdd0fe14",
+      "scope": "Priority correction of coordinator validator/builder acceptance defects; no research content changes",
+      "source_comment": "https://github.com/KingSav3ge/Deus-Lo-Vult/pull/9#issuecomment-6538290241",
+      "substantive_changes": [
+        "Strict duplicate-key/nonfinite JSON parsing and explicit field/container types",
+        "Exactly one active native calendar directive per key; start dates validated independently for every scenario",
+        "Canonical year-to-ID binding, independent output containment and exact nine-bundle postflight inventory",
+        "All thirteen exact coordinator fixtures test validation/build/CLI/no-output, plus additional adversarial controls"
+      ],
+      "validation": {
+        "tests_passed": 96,
+        "prior_tests": 51,
+        "new_cases": 45,
+        "exact_coordinator_fixtures": 13,
+        "build_scenarios": 9,
+        "output_hashes": 9,
+        "native_adapter_blocked": true,
+        "native_runtime": "not_run",
+        "exact_tested_commit": "195c85fbbd7da0543c6cc0aa8d1c82eacdd0fe14",
+        "receipt": "campaigns/audit/batch-005-validation.json"
+      },
+      "limitations": [
+        "Independent coordinator successor QA still pending",
+        "Selected-text snapshot, not full clone/LFS/package/native testing",
+        "Historical chronology/source limits retained unchanged"
+      ],
+      "next_batch": "Research1185 Jerusalem succession with dated-source disagreement retained; continue independent1096 actors/holdings. Resolve1031/1035 critical chronology as source access permits; native calendar/persistence remains blocked."
+    },
+    {
+      "id": "campaign-batch-006",
+      "parent_commit": "25f43471f343ab31984e2a15f924bbc081804e4d",
+      "result_commit": "9a54278595d2dc4ae8c1304c7e501aa6a6f43343",
+      "scope": "1185 Jerusalem succession and regency with primary/editorial layers separated",
+      "acceptance_qa_pinned_implementation": "195c85fbbd7da0543c6cc0aa8d1c82eacdd0fe14",
+      "acceptance_qa_receipt": "25f43471f343ab31984e2a15f924bbc081804e4d",
+      "substantive_changes": [
+        "Four assertions and four source records separating translated primary, modern commentary and limited critical access",
+        "Year-only1185 occurrence windows with earlier1183\u20131184 delegation context",
+        "Neutral Raymond person ID preserves inconsistent numeral headings",
+        "Six new research attribution/date/native-state regressions; validator/builder unchanged"
+      ],
+      "validation": {
+        "tests_passed": 102,
+        "prior_tests": 96,
+        "new_tests": 6,
+        "exact_acceptance_cases_retained": 13,
+        "scenarios": 9,
+        "catalogue_records": 4,
+        "validator_builder_changed": false,
+        "native_adapter_blocked": true,
+        "native_runtime": "not_run",
+        "exact_tested_commit": "9a54278595d2dc4ae8c1304c7e501aa6a6f43343",
+        "receipt": "campaigns/audit/batch-006-validation.json"
+      },
+      "limitations": [
+        "Exact death/accession and coronation/co-kingship boundaries unresolved",
+        "Modern Brundage commentary is not William primary text",
+        "Critical chronology note full text403; publisher summaries only",
+        "Raymond ordinal/appointment/guardianship and holdings/diplomacy/armies not certified"
+      ],
+      "next_batch": "Obtain an accessible critical1185 chronology/dated charter; distinguish Baldwin V co-kingship/sole rule and regency/guardianship before dated holdings. Continue1096 actor scope; do not infer exact starts or native APIs."
+    },
+    {
+      "id": "campaign-batch-007",
+      "parent_commit": "52a84ca470bf9701eeda90e5233c5947c1eb304d",
+      "result_commit": "1b0170366e5bdb98115f23211e0abaa0cd349f44",
+      "scope": "Focused correction of unsupported pre_start/on_boundary policies",
+      "prior_independent_qa": "Benni reports original13 defects cleared at195c85f /25f4347; two policy enum gaps remained",
+      "substantive_changes": [
+        "Require pre_start=context_only and on_boundary=review_only",
+        "Reject each unsupported policy across all four event records through validation/build/CLI with no completed output",
+        "Positive output-policy preservation check; no research/citation/scenario/event mutations"
+      ],
+      "validation": {
+        "tests_passed": 105,
+        "prior_tests": 102,
+        "new_tests": 3,
+        "unsupported_policy_applications": 8,
+        "scenarios": 9,
+        "catalogue_records": 4,
+        "native_adapter_blocked": true,
+        "native_runtime": "not_run",
+        "exact_tested_commit": "1b0170366e5bdb98115f23211e0abaa0cd349f44",
+        "receipt": "campaigns/audit/batch-007-validation.json"
+      },
+      "limitations": [
+        "Policy successor independent QA not claimed",
+        "Selected-text snapshot; no native/package testing"
+      ],
+      "next_batch": "Obtain an accessible critical1185 chronology/dated charter; distinguish Baldwin V co-kingship/sole rule and regency/guardianship before dated holdings. Continue1096 actor scope; do not infer exact starts or native APIs."
+    },
+    {
+      "id": "campaign-batch-008",
+      "parent_commit": "719f06b45a02018ce4c39424b4b6d8fcd8d1d089",
+      "result_commit": "7cf0f46b1081b43b173eef5aa04d573fa2367b67",
+      "scope": "1185 Acre charter documentary attestations; body versus editorial heading",
+      "policy_correction_pinned_implementation": "1b0170366e5bdb98115f23211e0abaa0cd349f44",
+      "policy_correction_receipt": "719f06b45a02018ce4c39424b4b6d8fcd8d1d089",
+      "substantive_changes": [
+        "Three documentary-role assertions and two source-layer records",
+        "Charter body year1185 retained; editorial June1 not promoted to precise chronology",
+        "King/regent/chancellor roles separated from tenure, custody and native state",
+        "Four new source/uncertainty/bundle regressions; validator unchanged"
+      ],
+      "validation": {
+        "tests_passed": 109,
+        "prior_tests": 105,
+        "new_tests": 4,
+        "scenarios": 9,
+        "catalogue_records": 4,
+        "validator_changed": false,
+        "native_adapter_blocked": true,
+        "native_runtime": "not_run",
+        "exact_tested_commit": "7cf0f46b1081b43b173eef5aa04d573fa2367b67",
+        "receipt": "campaigns/audit/batch-008-validation.json"
+      },
+      "limitations": [
+        "Online translation accessed; critical Latin/manuscript collation pending",
+        "Editorial date header not independently verified",
+        "No death/accession terminus, guardianship, revenue simulation or territory allocation certified"
+      ],
+      "next_batch": "Check the1185 Acre grant against its critical Latin edition before adopting header day precision; seek May1185 charter and distinguish regency/guardianship. Continue1096 actors and holdings only within sourced scope."
+    },
+    {
+      "id": "campaign-batch-009",
+      "parent_commit": "271333fd443ac219f192d34ac8cfee52892256ae",
+      "result_commit": "94d3c436b003066aa46b2c3717f1025daa4a5d5a",
+      "scope": "1185 Acre Latin subscription date: narrow documentary attestations without accession or start inference",
+      "policy_correction_pinned_implementation": "1b0170366e5bdb98115f23211e0abaa0cd349f44",
+      "substantive_changes": [
+        "CES-022 Latin edition text locator p17 no18; closing kal. iunii independent of translation heading",
+        "Three existing stable documentary assertions narrow to1June1185 point attestations; preceding succession windows remain unchanged",
+        "Four new regression methods plus revised evidence-sensitive date test; no validator/builder bytes changed"
+      ],
+      "validation": {
+        "status": "owner_offline_pass",
+        "prior_tests": 109,
+        "new_tests": 4,
+        "native_adapter_blocked": true,
+        "native_runtime": "not_run",
+        "tests_passed": 113,
+        "scenarios": 9,
+        "catalogue_records": 4,
+        "validator_changed": false,
+        "receipt": "campaigns/audit/batch-009-validation.json",
+        "exact_tested_commit": "94d3c436b003066aa46b2c3717f1025daa4a5d5a"
+      },
+      "limitations": [
+        "Edition OCR only; PDF timeout, image/manuscript and Mayer2010 comparison pending",
+        "No death/accession/appointment/guardianship boundary or selected start certified"
+      ],
+      "next_batch": "Obtain May1185 charter/critical regency and guardianship evidence before adopting death/accession bounds; seek Mayer2010 no441 and scan collation of Strehlke18. Otherwise continue scoped1096 actors/departures, separating intent from actual travel."
+    },
+    {
+      "id": "campaign-batch-010",
+      "parent_commit": "17038c7b028506f9008456a7efcf3e9b0bc5c598",
+      "result_commit": "8534680699cfe711b91b8fabecec5cb878851fa2",
+      "scope": "Critical-study reported May1185 regency/chancellery attestations; evidence versus appointment/death",
+      "substantive_changes": [
+        "Two new review assertions in a separately joined1185 research packet",
+        "One critical source with page-image access and primary-access limits",
+        "Five new regression methods; prior evidence packet and validator preserved"
+      ],
+      "validation": {
+        "tests_passed": 118,
+        "prior_tests": 113,
+        "new_tests": 5,
+        "scenarios": 9,
+        "catalogue_records": 4,
+        "validator_changed": false,
+        "native_runtime": "not_run",
+        "receipt": "campaigns/audit/batch-010-validation.json",
+        "exact_tested_commit": "8534680699cfe711b91b8fabecec5cb878851fa2"
+      },
+      "limitations": [
+        "May charter uninspected; no new death/accession/appointment boundary",
+        "Older study not reconciled with all modern criticism"
+      ],
+      "next_batch": "Inspect Delaborde1880 no43 pp91\u201392 or its modern edition; reconcile later criticism before death/appointment bounds. Then broaden1096 actual travel/actor scope; no repeated Acre work."
+    },
+    {
+      "id": "campaign-batch-011",
+      "parent_commit": "c28134746028905018065d7968aed4c9c8658266",
+      "result_commit": "7d7e9358d0d70baab074c60b755d288ee15f9507",
+      "scope": "First1220 Transoxiana research and two location-joined historical contexts",
+      "substantive_changes": [
+        "Three assertions, four sources, independent1220 packet",
+        "Bukhara/Samarkand context records with verified active crosswalk joins; no effects",
+        "Six regressions plus expected catalogue count updates; validator unchanged"
+      ],
+      "validation": {
+        "tests_passed": 124,
+        "prior_tests": 118,
+        "new_tests": 6,
+        "scenarios": 9,
+        "catalogue_records": 6,
+        "validator_changed": false,
+        "native_runtime": "not_run",
+        "receipt": "campaigns/audit/batch-011-validation.json",
+        "exact_tested_commit": "7d7e9358d0d70baab074c60b755d288ee15f9507"
+      },
+      "limitations": [
+        "Month/stage readings unreconciled; full editions and Oxford access unavailable",
+        "No armies, exact starts, religious population shares or ownership certified"
+      ],
+      "next_batch": "Reconcile1220 city/citadel stages with detailed Juvaini/Ibn al-Athir editions and calendar notes; primary army/deployment evidence remains absent. Then begin bounded1280 frontier research, preserving disputed dates."
+    },
+    {
+      "id": "campaign-batch-012",
+      "parent_commit": "caf87714c1e7f4338188c38af6b9ba1e4e235eb7",
+      "result_commit": "81e89d9499d90d69b4cb8616c55fd82db40ee04d",
+      "scope": "First1280 Mocl\u00edn narrative/context with day and loss-population uncertainty",
+      "substantive_changes": [
+        "Two assertions, four separate primary-quotation/editorial/critical source layers",
+        "One historical context record; no exact map join or executable effects",
+        "Five new regressions; catalogue-count and stable-ID test targeting updated; production validator unchanged"
+      ],
+      "validation": {
+        "tests_passed": 129,
+        "prior_tests": 124,
+        "new_tests": 5,
+        "scenarios": 9,
+        "catalogue_records": 7,
+        "validator_changed": false,
+        "native_runtime": "not_run",
+        "receipt": "campaigns/audit/batch-012-validation.json",
+        "exact_tested_commit": "81e89d9499d90d69b4cb8616c55fd82db40ee04d"
+      },
+      "limitations": [
+        "Primary quotation accessed through scholar, not full edition/manuscript",
+        "22/23June readings unreconciled;21June lead inaccessible",
+        "No death day, troop roster or institution merger certified"
+      ],
+      "next_batch": "Begin bounded1337 Aquitaine confiscation/diplomatic evidence; keep unresolved1280 day, casualty populations, death/tenure and exact map join open. Later1378/1415/1444 remain underdeveloped."
+    },
+    {
+      "id": "campaign-batch-013",
+      "parent_commit": "d2bb8df18c5dfe77320905270e746005ff219f7e",
+      "result_commit": "94e3c0129b61ea0818563df9597d9d07bcdf781a",
+      "scope": "Overlay byte provenance addendum, raw-input regeneration and exact-hash audit tool",
+      "substantive_changes": [
+        "Account separately for omitted terminal LF and CRLF conversion; historical hashes preserved",
+        "Reproduce011 historical25inputs/BUILD; regenerate011 and012 with raw overlay blobs; nine payloads each unchanged",
+        "Add receipt/input/output byte audit and six adversarial regressions"
+      ],
+      "validation": {
+        "tests_passed": 135,
+        "prior_tests": 129,
+        "new_tests": 6,
+        "scenarios": 9,
+        "catalogue_records": 7,
+        "validator_builder_changed": false,
+        "native_runtime": "not_run",
+        "receipt": "campaigns/audit/batch-013-provenance.json",
+        "exact_tested_commit": "94e3c0129b61ea0818563df9597d9d07bcdf781a"
+      },
+      "limitations": [
+        "Coordinator exact report requested but not received; independently measured discrepancy only",
+        "Crosswalk normalized snapshot remains; no full clone/package/native claim"
+      ],
+      "next_batch": "Obtain coordinator exact discrepancy readback; compare with independently reproduced overlay transform report. Then1337 Aquitaine/diplomacy and remaining1378/1415/1444 research."
+    },
+    {
+      "id": "campaign-batch-014",
+      "parent_commit": "b13f42001ab1ab1c66aee1371e748b73637809e1",
+      "result_commit": "97393901ac4cfee3cbc193990b53dd81b33b9b4a",
+      "scope": "First1337 Aquitaine documentary preparations and legal-declaration context",
+      "substantive_changes": [
+        "Three assertions and three primary-calendar/editorial/institutional source layers",
+        "Two inert event records distinguish document dates from actual sailing/control",
+        "Five regressions plus catalogue count updates; raw-overlay provenance audit retained"
+      ],
+      "validation": {
+        "tests_passed": 140,
+        "prior_tests": 135,
+        "new_tests": 5,
+        "scenarios": 9,
+        "catalogue_records": 9,
+        "validator_builder_changed": false,
+        "native_runtime": "not_run",
+        "receipt": "campaigns/audit/batch-014-validation.json",
+        "exact_tested_commit": "97393901ac4cfee3cbc193990b53dd81b33b9b4a"
+      },
+      "limitations": [
+        "Calendar summaries not manuscript/Latin collation",
+        "Confiscation instrument uninspected; no exact declaration day adopted",
+        "No actual shipping, victual delivery or territorial control certified"
+      ],
+      "next_batch": "Begin bounded1378 rival papal election/obedience evidence, then1415 and1444. Keep1337 confiscation instrument, actual compliance and local control open; coordinator013 exact-repro comparison still pending."
+    },
+    {
+      "id": "campaign-batch-015",
+      "parent_commit": "18c1912b16590b62efcc116d05f96ed13a5449a7",
+      "result_commit": "5a62a4e29af2a650f2e68b99736fc21cb2281e0d",
+      "scope": "Complete coordinator exact-input provenance correction:all3context identities and exact011BUILD match",
+      "substantive_changes": [
+        "Verified all3rawGit context bytes and reversible historical capture recipes",
+        "Regenerated011BUILD matches coordinator SHA256 exactly;9payloads unchanged",
+        "Current27input Git blobs verified;3specific byte-regression methods added"
+      ],
+      "validation": {
+        "tests_passed": 143,
+        "prior_tests": 140,
+        "new_tests": 3,
+        "scenarios": 9,
+        "catalogue_records": 9,
+        "production_changes": false,
+        "native_runtime": "not_run",
+        "receipt": "campaigns/audit/batch-015-exact-inputs.json",
+        "exact_tested_commit": "5a62a4e29af2a650f2e68b99736fc21cb2281e0d"
+      },
+      "limitations": [
+        "Source input reproduction does not qualify native compatibility or package",
+        "No full-clone/LFS/package/game testing"
+      ],
+      "next_batch": "Begin bounded1378 rival-election/obedience research, then1415 and1444. Coordinator exact011 provenance reproduction completed in015; independent successor re-QA not claimed.1337 primary instrument and actual compliance remain open."
+    },
+    {
+      "id": "campaign-batch-016",
+      "parent_commit": "76d8768183c3b13fb15e1da9db56f259c4043721",
+      "result_commit": "f73a52063f83a2481a30c95968c77d6e8f96ce44",
+      "scope": "Required-input completeness for provenance auditor; no research or builder changes",
+      "substantive_changes": [
+        "Expected input set/count derived from known builder static+globbed validated source independently of receipt",
+        "Seven adversarial inventory methods incl every required deletion, duplicates, unexpected/samecount replacement and exact coordinator cases",
+        "Oldfourcase exits0/1/0/0 reproduced; successor0/1/1/1; allvalid outputs preserved"
+      ],
+      "validation": {
+        "tests_passed": 150,
+        "prior_tests": 143,
+        "new_tests": 7,
+        "scenarios": 9,
+        "catalogue_records": 9,
+        "production_builder_changed": false,
+        "native_runtime": "not_run",
+        "receipt": "campaigns/audit/batch-016-validation.json",
+        "exact_tested_commit": "f73a52063f83a2481a30c95968c77d6e8f96ce44"
+      },
+      "limitations": [
+        "Complete-input and byte provenance are relative to the independently supplied validated source root; no automatic remote commit attestation",
+        "Current27inputs verified byte-exact toGit in015; selected source snapshot, no full clone/LFS/package claim",
+        "No independent016re-QA or native compatibility claimed"
+      ],
+      "next_batch": "Independent re-QA exact016 auditor successor. Continue1378 rival-election/obedience evidence, then1415 and1444; retain all prior source/chronology/native limits."
+    },
+    {
+      "id": "campaign-batch-017",
+      "parent_commit": "4bd3036e24d6265ab23fd0359f2477e3524373b2",
+      "result_commit": "ce80dce600165318ee16bf5e502e3ef3fb3d0f6c",
+      "scope": "First1378 rival-election and coercion-allegation research",
+      "substantive_changes": [
+        "Three assertions/four sources/two inert contexts",
+        "2/5/9August source readings and September day uncertainty retained",
+        "Five regressions; expected current source-input inventory grows27to28 without auditor code change"
+      ],
+      "validation": {
+        "tests_passed": 155,
+        "prior_tests": 150,
+        "new_tests": 5,
+        "scenarios": 9,
+        "catalogue_records": 11,
+        "expected_inputs": 28,
+        "native_runtime": "not_run",
+        "receipt": "campaigns/audit/batch-017-validation.json",
+        "exact_tested_commit": "ce80dce600165318ee16bf5e502e3ef3fb3d0f6c"
+      },
+      "prior_independent_QA": "Benni reports completeness016 atf73a520/4bd3036 cleared with150tests and54deletion probes; narrowhold closed",
+      "limitations": [
+        "Relevant excerpts only; no full manuscript/election dossier reconciliation",
+        "No precise local obediences, holdings, armies or native states"
+      ],
+      "next_batch": "Continue1415 expedition/Constance documentary anchors, then1444 Varna/diplomacy;1378 document identity and local obedience remain open."
+    },
+    {
+      "id": "campaign-batch-018",
+      "parent_commit": "c093a3c3a05716db7fa5cc916997f43d58c0a277",
+      "result_commit": "62fe31343257cd62ee9da34d34eb58fd91a559b7",
+      "scope": "First1415 Constance declaration and conditional military indenture",
+      "substantive_changes": [
+        "Three documentary assertions/four source layers/two inert dated notices",
+        "March/April decree versions and contract date versus actual service distinguished",
+        "Five new regressions; production builder/auditor unchanged"
+      ],
+      "validation": {
+        "tests_passed": 160,
+        "prior_tests": 155,
+        "new_tests": 5,
+        "scenarios": 9,
+        "catalogue_records": 13,
+        "expected_inputs": 29,
+        "native_runtime": "not_run",
+        "receipt": "campaigns/audit/batch-018-validation.json",
+        "exact_tested_commit": "62fe31343257cd62ee9da34d34eb58fd91a559b7"
+      },
+      "limitations": [
+        "Southampton primary translation only search-indexed excerpt; direct page timeout",
+        "No full Latin/French/manuscript collation, muster or local obedience certification"
+      ],
+      "next_batch": "1444 Varna/diplomacy anchors, then deepen1337Latin/compliance evidence; preserve1415contract and conciliar-reception limits."
+    },
+    {
+      "id": "campaign-batch-019",
+      "parent_commit": "c6afd6aadd6d472fe2c76bf75dc4f3b9985e71a0",
+      "result_commit": "935f3d275d4575e18d5ebc7dc387d2afc70cf20e",
+      "scope": "First1444 diplomatic document and Varna location context",
+      "substantive_changes": [
+        "Three assertions/three source layers/two inert records; verified active Varna join",
+        "Printed1444leftcolumn separated from1489comparison; request versus actual oath",
+        "Five new regressions; no production builder/auditor change"
+      ],
+      "validation": {
+        "tests_passed": 165,
+        "prior_tests": 160,
+        "new_tests": 5,
+        "scenarios": 9,
+        "catalogue_records": 15,
+        "expected_inputs": 30,
+        "native_runtime": "not_run",
+        "receipt": "campaigns/audit/batch-019-validation.json",
+        "exact_tested_commit": "935f3d275d4575e18d5ebc7dc387d2afc70cf20e"
+      },
+      "limitations": [
+        "Primary Latin excerpts through1997study, not manuscript/full2003edition",
+        "Royal oath performance/date, actual diplomacy, Murad/Mehmed transition and precise holdings/armies unresolved"
+      ],
+      "next_batch": "Deepen1337GasconRoll documentary/diplomatic evidence; keep confiscation instrument and actual control open. Revisit1444full edition/ratification and1415muster/reception without arbitrary starts."
+    },
+    {
+      "id": "campaign-batch-020",
+      "parent_commit": "7a50fbf84eb67b4cb974493ba6f67bc223dbe2d9",
+      "result_commit": "fc35ef3a480c935727ddf8967d64f4f70614ea47",
+      "scope": "1337Gascon delegated diplomatic powers and security promise",
+      "substantive_changes": [
+        "Three new assertions/one calendar source/two inert notices in independently joined packet",
+        "Delegation and promise separated from completed pardons/alliances; inherited27June date retained",
+        "Six new regressions;1338truce entry explicitly outsidecoverage"
+      ],
+      "validation": {
+        "tests_passed": 171,
+        "prior_tests": 165,
+        "new_tests": 6,
+        "scenarios": 9,
+        "catalogue_records": 17,
+        "expected_inputs": 31,
+        "native_runtime": "not_run",
+        "receipt": "campaigns/audit/batch-020-validation.json",
+        "exact_tested_commit": "fc35ef3a480c935727ddf8967d64f4f70614ea47"
+      },
+      "limitations": [
+        "Calendar summaries only; no Latin/manuscript/document-delivery proof",
+        "Confiscation instrument, actual local allegiance/holdings and diplomatic compliance remain open"
+      ],
+      "next_batch": "Seek1337confiscation instrument and Latin/documents of actual local compliance; distinguish1338entry498from1337. Reconcile1444ratification/full edition and1415muster/reception as access permits."
+    },
+    {
+      "id": "campaign-batch-021",
+      "parent_commit": "6608d2f48f07ee51a2183a4f00bb043e71371360",
+      "result_commit": "41c77824a684711c54da59edcd7d860718d5febd",
+      "scope": "1337 confiscation dossier transmission and distinct reported stages",
+      "substantive_changes": [
+        "Three inventory-reported assertions,three source/access layers and one inert context",
+        "May24/June3/June13stages separated; unnamed respondent and1338variant preserved",
+        "Six regression methods; original year-only confiscation assertion and all prior evidence retained"
+      ],
+      "validation": {
+        "tests_passed": 177,
+        "prior_tests": 171,
+        "new_tests": 6,
+        "scenarios": 9,
+        "catalogue_records": 18,
+        "expected_inputs": 32,
+        "native_runtime": "not_run",
+        "receipt": "campaigns/audit/batch-021-validation.json",
+        "exact_tested_commit": "41c77824a684711c54da59edcd7d860718d5febd"
+      },
+      "limitations": [
+        "No full1337instrument/manuscript inspection; Gallica inaccessible",
+        "SHAPindexedexcerpt only,PDFoversize; cited1337/1338comparison unresolved"
+      ],
+      "next_batch": "1444ratification primary text/chronology, then1415muster/reception.1337original confiscation/report and copy/year collation remain open; preserve derivative inventory status."
+    },
+    {
+      "id": "campaign-batch-022",
+      "parent_commit": "d0980b6ff425eb2d4eb7f6304c310d46c331d810",
+      "result_commit": "8a63f67f0cb4c449c184d75c5b8bea02a05ac542",
+      "scope": "1444 ratification chronology and royal performance allegation",
+      "substantive_changes": [
+        "Three attributed claims,four separated primary/critical source layers,two inert records",
+        "Annal15Augustlabel distinguished from all-party ratification; Augustcriticalwindow retains competingstage/date arguments",
+        "Six regressions; priorJune12document/oath-request assertions unchanged"
+      ],
+      "validation": {
+        "tests_passed": 183,
+        "prior_tests": 177,
+        "new_tests": 6,
+        "scenarios": 9,
+        "catalogue_records": 20,
+        "expected_inputs": 33,
+        "native_runtime": "not_run",
+        "receipt": "campaigns/audit/batch-022-validation.json",
+        "exact_tested_commit": "8a63f67f0cb4c449c184d75c5b8bea02a05ac542"
+      },
+      "limitations": [
+        "Primary excerpts throughEngel,not full annals/royal-letter edition",
+        "2007abstract only,repository restricted; actual legal effect/performance not adjudicated"
+      ],
+      "next_batch": "1415 muster/reception evidence; retain1444annal variants,full royal letter and restricted2007argument as open.1337original/copy/year comparison still pending."
+    },
+    {
+      "id": "campaign-batch-023",
+      "parent_commit": "5ceded06c9ce2c8edce7086301366baf85021262",
+      "result_commit": "33f3f87c18fc5e2c2813fdbf5ed68245da4fed89",
+      "scope": "1415 Tunstall archival reconstruction and attributed Bohemian reception",
+      "substantive_changes": [
+        "Three assertions,four source layers,two inert records",
+        "Retinue24includescaptain; separateLancashirecompany not doublecounted; attendancequalified",
+        "Protest date/claim versuscopy counts and later translation separated; six regressions"
+      ],
+      "validation": {
+        "tests_passed": 189,
+        "prior_tests": 183,
+        "new_tests": 6,
+        "scenarios": 9,
+        "catalogue_records": 22,
+        "expected_inputs": 34,
+        "native_runtime": "not_run",
+        "receipt": "campaigns/audit/batch-023-validation.json",
+        "exact_tested_commit": "33f3f87c18fc5e2c2813fdbf5ed68245da4fed89"
+      },
+      "limitations": [
+        "Originalmuster/accounts uninspected; no actualarmy/deployment certified",
+        "Primaryprotest excerpt throughlatertranslation; fullLatin/copy/signatory collation unrun,SmallPDF403"
+      ],
+      "next_batch": "Obtain original1415muster/accounts and fullLatinprotest before actual attendance/reception certification;1337original instrument/copy/year and1444fullratification sources remain open. Prefer independent accessible documentary work to repeated blocked retrieval.",
+      "original_parent_commit": "229fbb4fbbedc827c6a98cf4ce6954d9a1ce1069",
+      "superseded_candidate": {
+        "implementation": "f0537aa2236b14391ee4cacf2272c2cdebd2ca65",
+        "receipt": "5ceded06c9ce2c8edce7086301366baf85021262",
+        "actual_test_result": "189run,188passed,1failed",
+        "reason": "Old1415notice test applied dated_notice assertion to newly added historical_context; receipt erroneously claimed allpassed before result inspection",
+        "correction": "Scope kind assertion to original two notice IDs; retain no-effects assertions for every1415record; fresh full suite required",
+        "evidence": "campaigns/audit/batch-023-initial-result.json"
+      }
+    },
+    {
+      "id": "campaign-batch-024",
+      "parent_commit": "ba1d6adbcb642e618d97fb75c8b8929611143fee",
+      "result_commit": "7e12f96aee4b80540addbe1df48d7c411d23ee52",
+      "scope": "Truthful QA receipt generation gated by actual processes and content-addressed source identity",
+      "substantive_changes": [
+        "Newoffline runner measures unittest results/process exits,two fresh builds,byteaudits and before/after source fingerprints",
+        "Content-address-check unsigned Git commit and complete recursive tree; expectedsource/tool/test inventory cannot shrink to localfiles",
+        "Fourteen publicCLIregressions including real failingtest printingOK,zeroexitwithoutresult,process/source/history-safe failures"
+      ],
+      "validation": {
+        "status": "passed",
+        "tests_passed": 203,
+        "prior_tests": 189,
+        "new_tests": 14,
+        "scenarios": 9,
+        "catalogue_records": 22,
+        "expected_inputs": 34,
+        "native_runtime": "not_run",
+        "receipt": "campaigns/audit/batch-024-validation.json",
+        "generator": "tools/run_campaign_qa.py",
+        "exact_tested_commit": "7e12f96aee4b80540addbe1df48d7c411d23ee52",
+        "receipt_generated": true,
+        "source_fingerprints": 56,
+        "process_checks": {
+          "tests": 0,
+          "build_a": 0,
+          "audit_a": 0,
+          "build_b": 0,
+          "audit_b": 0
+        },
+        "negative_proof": "campaigns/audit/batch-024-negative/CLI.json"
+      },
+      "limitations": [
+        "Offline evidence does not attest remote branch authority,native compatibility or fullclone/LFSpackage",
+        "Unsigned commit serialization supports ordinary headers and quarter-hour timezoneoffsets; unsupported serialization fails closed"
+      ],
+      "next_batch": "After automated024receipt safeguard,continue accessible1337/1444/1415primary editions; all future owner success receipts must come from run_campaign_qa.py,not manually assigned pass counts."
+    },
+    {
+      "id": "campaign-batch-025",
+      "parent_commit": "5c588502de3125db9e8abd45b4edfe5d627cd7ec",
+      "result_commit": "c538b4f6d250dc724fc57ef0182a50783b2a24e5",
+      "scope": "1415 Latin Protest clauses and distinct version chronology via accessible ADS edition",
+      "substantive_changes": [
+        "Two attributed documentary assertions; existing2Septembernotice gains edition corroboration,not a second execution",
+        "Conditional future obedience and qualified Jerome report stay intent/report rather than observed action or death",
+        "Six regressions; original023research and024runner remain independently pinned"
+      ],
+      "validation": {
+        "status": "passed",
+        "tests_passed": 209,
+        "prior_tests": 203,
+        "new_tests": 6,
+        "scenarios": 9,
+        "catalogue_records": 22,
+        "expected_inputs": 34,
+        "native_runtime": "not_run",
+        "receipt": "campaigns/audit/batch-025-validation.json",
+        "generator": "tools/run_campaign_qa.py",
+        "exact_tested_commit": "c538b4f6d250dc724fc57ef0182a50783b2a24e5",
+        "receipt_generated": true,
+        "source_fingerprints": 57,
+        "process_checks": {
+          "tests": 0,
+          "build_a": 0,
+          "audit_a": 0,
+          "build_b": 0,
+          "audit_b": 0
+        },
+        "changed_outputs": [
+          "campaign_1415/scenario-inputs.json"
+        ]
+      },
+      "limitations": [
+        "Printed edition relevant clauses/OCR only; damaged opening420and manuscript/signatory/all-variant collation remain open",
+        "Small\u2019s version comparison reports earlier editions; no universal reception,seal aggregation or later behavior inferred"
+      ],
+      "next_batch": "1444fullroyalletter through another institutional copy;1337originalinstrument/copy/year;1415originalmuster. Avoid repeated blocked retrieval."
+    },
+    {
+      "id": "campaign-batch-026",
+      "parent_commit": "0ab26cb97197b64e42a9407a3ddd2e6727d154b3",
+      "result_commit": "e7c7ff07c2a4cc25660dd6ef9ea54086ed258d9b",
+      "scope": "1378 curial justice:petitions,conditional relief and hearing mandates with production-date uncertainty",
+      "substantive_changes": [
+        "Three primary register-letter assertions in an isolated research packet,joined to1378review inputs",
+        "Petition/conditional mandate/judgment and documentary date/production kept distinct; no new executable event",
+        "Six regressions; expected source inventory grows from34to35 with the new validated packet; guard code unchanged"
+      ],
+      "validation": {
+        "status": "passed",
+        "tests_passed": 215,
+        "prior_tests": 209,
+        "new_tests": 6,
+        "scenarios": 9,
+        "catalogue_records": 22,
+        "expected_inputs": 35,
+        "native_runtime": "not_run",
+        "receipt": "campaigns/audit/batch-026-validation.json",
+        "generator": "tools/run_campaign_qa.py",
+        "exact_tested_commit": "e7c7ff07c2a4cc25660dd6ef9ea54086ed258d9b",
+        "receipt_generated": true,
+        "source_fingerprints": 59,
+        "process_checks": {
+          "tests": 0,
+          "build_a": 0,
+          "audit_a": 0,
+          "build_b": 0,
+          "audit_b": 0
+        },
+        "changed_outputs": [
+          "campaign_1378/scenario-inputs.json"
+        ]
+      },
+      "limitations": [
+        "Register transcription only; original images,case outcomes and actual issue/receipt dates uninspected",
+        "Editor\u2019s introductory12June bound differs from Appendix4\u2019s17June label; neither chronology silently repaired",
+        "No exact local crosswalk mapping or complete office/starting-state assignments"
+      ],
+      "next_batch": "Balanced primary-source coverage after026:1280fullchronicle and institutional succession,1220chronology; retain1337/1444documentary gaps. Guard024remains pending independentQA."
+    },
+    {
+      "id": "campaign-batch-027",
+      "parent_commit": "c4bab607b34ac55da37c164febf0429fa090ebf4",
+      "result_commit": "46150c215a5560b7bb225b1feb48f7522d5e9bf6",
+      "scope": "1280 institutional context:earlier fiscal directive and later reported office attestation",
+      "substantive_changes": [
+        "Two assertions in a separate1280research packet; earlier/later evidence not treated as continuous starting state",
+        "Primary transcript and modern attestation report kept distinct; temporal/case/tax exceptions explicit",
+        "Six regressions; required inventory36with new reciprocally joined packet; guard/productiontools unchanged"
+      ],
+      "validation": {
+        "status": "passed",
+        "tests_passed": 221,
+        "prior_tests": 215,
+        "new_tests": 6,
+        "scenarios": 9,
+        "catalogue_records": 22,
+        "expected_inputs": 36,
+        "native_runtime": "not_run",
+        "receipt": "campaigns/audit/batch-027-validation.json",
+        "generator": "tools/run_campaign_qa.py",
+        "exact_tested_commit": "46150c215a5560b7bb225b1feb48f7522d5e9bf6",
+        "receipt_generated": true,
+        "source_fingerprints": 61,
+        "process_checks": {
+          "tests": 0,
+          "build_a": 0,
+          "audit_a": 0,
+          "build_b": 0,
+          "audit_b": 0
+        },
+        "changed_outputs": [
+          "campaign_1280/scenario-inputs.json"
+        ]
+      },
+      "limitations": [
+        "Damaged copy transcript/OCR only; original letter and actual fiscal enforcement uninspected",
+        "Later office charter reported,not directly read; no appointment/merger day adopted",
+        "1907fullPDFoversize and OCRfollowup timeout; alternative decoding failed; Mocl\u00edn day conflict unchanged"
+      ],
+      "next_batch": "1220primary chronology and local institution evidence,next; keep1337/1444source gaps. Guard024pending independentQA; no research attestation determines exact starts."
+    },
+    {
+      "id": "campaign-batch-028",
+      "parent_commit": "3e7864a09f9ff55d3ca29cd940eacdca075ea029",
+      "result_commit": "62816236e13d9f42968e565bfa894fd60e9ea78c",
+      "scope": "Receipt guard correction:isolated module resolution and completed discovered-test execution",
+      "substantive_changes": [
+        "Isolated no-site processes,standard-library unittest origin,restricted pinned test imports and actual runner-path check",
+        "Parent derives counts from complete discovered/start/outcome/stop protocol; result-file writes quarantined and ignored",
+        "Twelve new CLI regressions; prior research and production builder/auditor unchanged; no retroactive clearance"
+      ],
+      "validation": {
+        "status": "passed",
+        "tests_passed": 233,
+        "prior_tests": 221,
+        "new_tests": 12,
+        "scenarios": 9,
+        "catalogue_records": 22,
+        "expected_inputs": 36,
+        "native_runtime": "not_run",
+        "receipt": "campaigns/audit/batch-028-validation.json",
+        "generator": "tools/run_campaign_qa.py",
+        "exact_tested_commit": "62816236e13d9f42968e565bfa894fd60e9ea78c",
+        "receipt_generated": true,
+        "source_fingerprints": 61,
+        "completed_test_ids": 233,
+        "process_checks": {
+          "tests": 0,
+          "build_a": 0,
+          "audit_a": 0,
+          "build_b": 0,
+          "audit_b": 0
+        },
+        "build_identical_to_batch_027": true,
+        "probes": "campaigns/audit/batch-028-probes/CLASSIFICATION.json"
+      },
+      "limitations": [
+        "Trusted POSIX Python/stdlib/host and reviewed pinned tests; no arbitrary hostile-code or event-channel-forgery protection",
+        "Exact coordinator snippets unavailable; equivalent probes reproduced both findings,request published onPR9",
+        "Independent guard clearance remains pending; no research/native requalification"
+      ],
+      "next_batch": "Independent exact coordinator replay of028; once bounded correction handed off,return to1220primary-source chronology."
+    },
+    {
+      "id": "campaign-batch-029",
+      "parent_commit": "6a5a7f627238d927e5b0e8299a1e2c812c870b10",
+      "result_commit": "f49cef86a8f0e1cab1f29524190e16e764817a67",
+      "scope": "Exact coordinator guard fixtures and repository bytecode-cache rejection",
+      "substantive_changes": [
+        "Exact published shim/250byte probe obtained and replayed; old7e snapshot56file hashes verified",
+        "Reject repository tests/tools bytecode before execution and at stability gates; valid caches cannot replace pinned source",
+        "Nine additional guard regressions,including clean failed RUN for malformed test-written counts; no research/productionbuilder/auditor changes",
+        "Pin known acceptance-fixtures-005.json consumed by test discovery; missing/changed bytes cannot evade source identity checks"
+      ],
+      "validation": {
+        "status": "passed",
+        "tests_passed": 243,
+        "prior_tests": 233,
+        "new_tests": 10,
+        "scenarios": 9,
+        "catalogue_records": 22,
+        "expected_inputs": 36,
+        "native_runtime": "not_run",
+        "receipt": "campaigns/audit/batch-029-validation.json",
+        "generator": "tools/run_campaign_qa.py",
+        "exact_tested_commit": "f49cef86a8f0e1cab1f29524190e16e764817a67",
+        "receipt_generated": true,
+        "source_fingerprints": 62,
+        "completed_test_ids": 243,
+        "process_checks": {
+          "tests": 0,
+          "build_a": 0,
+          "audit_a": 0,
+          "build_b": 0,
+          "audit_b": 0
+        },
+        "build_identical_to_batch_027": true,
+        "exact_coordinator_probe_results": "campaigns/audit/batch-029-probes/CLASSIFICATION.json"
+      },
+      "limitations": [
+        "Trusted POSIX interpreter/stdlib/host and reviewed pinned code; no arbitrary-hostile-code or authenticated-channel claim",
+        "Owner exact coordinator replay is not independent QA; all guard clearance remains pending",
+        "028cache false-success and024exact false-success history preserved; no retroactive research qualification"
+      ],
+      "next_batch": "Independent029guard challenge; then resume balanced1220primary chronology while preserving historical/source-access gaps.",
+      "intermediate_implementation": "3925b7d51f2c6bb5402b0551f405a8ec1ff3cb32",
+      "intermediate_result": "242tests passed; full external replay then exposed omitted acceptance-fixture input,now added to QA pin inventory"
+    }
+  ],
+  "bookmarks": [
+    {
+      "id": "campaign_1066",
+      "year": 1066,
+      "era": "early_medieval",
+      "exact_start_date": null,
+      "research": "partial_succession_ducal_bounds_and_norwegian_claim_evidence_not_starting_state",
+      "candidate_files": "review_inputs_implemented_not_native",
+      "event_catalogue": "one_researched_historical_context_record",
+      "native_runtime": "not_run"
+    },
+    {
+      "id": "campaign_1096",
+      "year": 1096,
+      "era": "early_medieval",
+      "exact_start_date": null,
+      "research": "partial_pontificate_and_bologna_letter_institutions_not_starting_state",
+      "candidate_files": "review_inputs_implemented_not_native",
+      "event_catalogue": "two_researched_dated_notices_not_executable",
+      "native_runtime": "not_run"
+    },
+    {
+      "id": "campaign_1185",
+      "year": 1185,
+      "era": "early_medieval",
+      "exact_start_date": null,
+      "research": "partial_year_only_jerusalem_succession_regency_and_source_layer_packet_not_starting_state",
+      "candidate_files": "review_inputs_implemented_not_native",
+      "event_catalogue": "one_access_limited_year_only_research_lead",
+      "native_runtime": "not_run"
+    },
+    {
+      "id": "campaign_1220",
+      "year": 1220,
+      "era": "middle_medieval",
+      "exact_start_date": null,
+      "research": "field_scoped_transoxiana_context_chronology_open",
+      "candidate_files": "review_inputs_implemented_not_native",
+      "event_catalogue": "two_year_only_historical_contexts",
+      "native_runtime": "not_run"
+    },
+    {
+      "id": "campaign_1280",
+      "year": 1280,
+      "era": "middle_medieval",
+      "exact_start_date": null,
+      "research": "field_scoped_moclin_and_earlier_later_institutional_evidence_no_starting_state",
+      "candidate_files": "review_inputs_implemented_not_native",
+      "event_catalogue": "one_month_window_historical_context",
+      "native_runtime": "not_run"
+    },
+    {
+      "id": "campaign_1337",
+      "year": 1337,
+      "era": "middle_medieval",
+      "exact_start_date": null,
+      "research": "field_scoped_preparations_diplomacy_and_derivative_confiscation_dossier_no_starting_state",
+      "candidate_files": "review_inputs_implemented_not_native",
+      "event_catalogue": "three_dated_notices_two_historical_contexts",
+      "native_runtime": "not_run"
+    },
+    {
+      "id": "campaign_1378",
+      "year": 1378,
+      "era": "late_medieval",
+      "exact_start_date": null,
+      "research": "field_scoped_papal_claims_and_curial_petition_mandates_outcomes_and_obedience_open",
+      "candidate_files": "review_inputs_implemented_not_native",
+      "event_catalogue": "two_historical_context_windows",
+      "native_runtime": "not_run"
+    },
+    {
+      "id": "campaign_1415",
+      "year": 1415,
+      "era": "late_medieval",
+      "exact_start_date": null,
+      "research": "field_scoped_contract_service_reconstruction_and_protest_reception_open",
+      "candidate_files": "review_inputs_implemented_not_native",
+      "event_catalogue": "three_dated_notices_one_historical_context",
+      "native_runtime": "not_run"
+    },
+    {
+      "id": "campaign_1444",
+      "year": 1444,
+      "era": "late_medieval",
+      "exact_start_date": null,
+      "research": "field_scoped_diplomacy_annal_and_royal_letter_chronology_open",
+      "candidate_files": "review_inputs_implemented_not_native",
+      "event_catalogue": "two_dated_notices_two_historical_contexts",
+      "native_runtime": "not_run"
+    }
+  ],
+  "decision_notes": [
+    "1280 remains selected; 1282 was an unaccepted suggestion.",
+    "Map reaches Asian plains but does not include all China.",
+    "Each historical bookmark requires independent starting conditions."
+  ],
+  "receipt_guard_independent_qa": {
+    "status": "pending_independent_029_successor_challenge",
+    "implementation": "7e12f96aee4b80540addbe1df48d7c411d23ee52",
+    "receipt": "5c588502de3125db9e8abd45b4edfe5d627cd7ec",
+    "owner_checks_are_not_independent_clearance": true,
+    "reported_findings": [
+      "unpinned tools/unittest.py shadows standard unittest",
+      "synthetic pinned test forges positive result JSON and exits early"
+    ],
+    "exact_coordinator_fixture_access": "resolved:issuecomment-6540283661; exact250byte probe and shim obtained",
+    "owner_equivalent_reproductions": "both reproduced false success before correction; not claimed exact coordinator replay",
+    "successor_implementation": "f49cef86a8f0e1cab1f29524190e16e764817a67",
+    "successor_receipt_path": "campaigns/audit/batch-029-validation.json",
+    "cache_finding": "valid timestamp/size pyc can replace verified test source at028; retained as failed acceptance evidence",
+    "superseded_028": "62816236/6a5a7f62:positive233test run preserved; cachecounterexample means notindependentlycleared"
+  },
+  "receipt_guard_active": false,
+  "unified_source_edition": "2026.10.31.3",
+  "qualification_manifest": "integration/coordinator/UNIFIED-SOURCE-MANIFEST.json"
+}

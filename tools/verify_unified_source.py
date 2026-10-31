@@ -1,0 +1,397 @@
+#!/usr/bin/env python3
+"""Check unified source bytes and inactive review attachments, without Git/game use.
+
+This checks the declared source checkpoint, not historical truth, tool execution,
+engine compatibility, remote publication authority or native playability.
+"""
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path, PurePosixPath
+import re
+import stat
+import struct
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = 'integration/coordinator/UNIFIED-SOURCE-MANIFEST.json'
+PREVIOUS_BUILD = 'reports/coordinator/history/2026.10.31.2/qualified-source/CURRENT-BUILD.json'
+BASELINE = '61422607177de62a4ea4b076778196146d21be43'
+J04_PACKET = '8fb4d6ffa3e9791060d283216afe5097f4bdbfaab1fba110f024f640f3d8e707'
+J04_MANIFEST = 'f66b889481fa3e8492410a0414bd7f88841ff34feeece67027b378225675e299'
+J04_BUILD = '3062e41dc69fde3f2a678f6d2f97fe0a893df5eeeea59d7a14904d93e40e5ef1'
+GUARD_CODE = {
+    'tools/run_campaign_qa.py': '3fed1e5d83a9c446e3b3e9300b2ab6dea57d14c832c8f0ff1e4aa6fe3679af4e',
+    'tests/test_campaign_qa_receipts.py': 'e93df87f6f75df7a98a31a0f401104f9e915c5f0dea9a69053b29f1b17a69ee6',
+}
+ASSETS = {'.tga', '.hgt', '.zip', '.png', '.npz', '.dds', '.cas', '.mesh', '.texture', '.modeldb'}
+
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def strict_json(raw):
+    def pairs(items):
+        result = {}
+        for key, value in items:
+            require(key not in result, 'duplicate JSON key: '+key)
+            result[key] = value
+        return result
+    def constant(value):
+        raise ValueError('nonfinite JSON value: '+value)
+    def number(value):
+        result = float(value)
+        require(math.isfinite(result), 'nonfinite JSON number')
+        return result
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=constant, parse_float=number)
+
+
+def safe_relative(value):
+    require(type(value) is str and value and '\\' not in value and '\0' not in value,
+            'invalid relative path')
+    p = PurePosixPath(value)
+    require(not p.is_absolute() and '..' not in p.parts and ':' not in value
+            and p.as_posix() == value and '.' not in p.parts, 'unsafe relative path: '+value)
+    return value
+
+
+def hash_record(row):
+    require(type(row) is dict and type(row.get('bytes')) is int and row['bytes'] >= 0
+            and type(row.get('sha256')) is str and re.fullmatch('[0-9a-f]{64}', row['sha256']),
+            'invalid size/SHA256 record')
+    return {'bytes': row['bytes'], 'sha256': row['sha256']}
+
+
+def false_flags(obj, names):
+    require(type(obj) is dict and all(obj.get(name) is False for name in names),
+            'required false flags changed: '+', '.join(names))
+
+
+def zip_members(archive):
+    result = {}
+    folded = set()
+    for row in archive.infolist():
+        name = safe_relative(row.filename)
+        mode = row.external_attr >> 16
+        require(not row.is_dir() and stat.S_IFMT(mode) in (0, stat.S_IFREG)
+                and not row.flag_bits & 1, 'unsafe/encrypted ZIP member: '+name)
+        require(name not in result and name.casefold() not in folded, 'duplicate ZIP member: '+name)
+        result[name] = row
+        folded.add(name.casefold())
+    return result
+
+
+def stream_record(stream):
+    digest = hashlib.sha256()
+    size = 0
+    for chunk in iter(lambda: stream.read(1024*1024), b''):
+        digest.update(chunk)
+        size += len(chunk)
+    return {'bytes': size, 'sha256': digest.hexdigest()}
+
+
+def tga_header(raw, size, dimensions=None):
+    require(len(raw) >= 18, 'truncated TGA header')
+    h = struct.unpack('<BBBHHBHHHHBB', raw[:18])
+    require(h[1] == 0 and h[2] in (2, 10) and h[8] > 0 and h[9] > 0
+            and h[10] in (24, 32), 'invalid native true-colour TGA header')
+    if dimensions is not None:
+        require((h[8], h[9]) == dimensions, 'native TGA dimensions changed')
+    if h[2] == 2:
+        require(size >= 18+h[0]+h[8]*h[9]*(h[10]//8), 'truncated native TGA pixels')
+    return [h[8], h[9], h[10]]
+
+
+def hgt_header(raw, size, dimensions):
+    require(len(raw) >= 8, 'truncated HGT header')
+    width, height = struct.unpack('<II', raw[:8])
+    require((width, height) == dimensions and size == 8+4*width*height,
+            'native HGT dimensions/length changed')
+    return [width, height]
+
+
+def verify(root=ROOT):
+    root = Path(root).resolve()
+    checks, details, inputs, cache = {}, {}, {}, {}
+    stage = 'manifest_flags'
+    def path(relative):
+        relative = safe_relative(relative)
+        p = root/relative
+        require(p.resolve().is_relative_to(root) and not any(
+            (root/Path(*PurePosixPath(relative).parts[:i])).is_symlink()
+            for i in range(1, len(PurePosixPath(relative).parts)+1)), 'symlink/escaping input: '+relative)
+        require(p.is_file(), 'missing file: '+relative)
+        return p
+    def fingerprint(relative):
+        if relative not in cache:
+            p = path(relative)
+            with p.open('rb') as stream:
+                prefix = stream.read(256)
+                require(not (p.suffix.lower() in ASSETS and prefix.startswith(
+                    b'version https://git-lfs.github.com/spec/v1')), 'unhydrated Git LFS payload: '+relative)
+                stream.seek(0)
+                cache[relative] = stream_record(stream)
+            inputs[relative] = cache[relative]
+        return cache[relative]
+    def load(relative):
+        fingerprint(relative)
+        value = strict_json(path(relative).read_bytes())
+        require(type(value) is dict, 'expected JSON object: '+relative)
+        return value
+    def match(relative, record):
+        require(fingerprint(relative) == hash_record(record), 'file bytes differ: '+relative)
+    def finish(name, detail=None):
+        checks[name] = True
+        if detail is not None:
+            details[name] = detail
+    try:
+        m = load(MANIFEST)
+        b = load('CURRENT-BUILD.json')
+        require(m.get('schema') == 'dlva-unified-source-inclusion/1'
+                and m.get('edition') == b.get('edition') and m.get('authoritative_branch') == b.get('branch') == 'main',
+                'wrong unified manifest/edition/branch')
+        false_flags(m, ['native_runtime_tested'])
+        false_flags(b, ['runtime_tested', 'runtime_verified_playable', 'native_data_changed_from_previous_edition'])
+        false_flags(b['runtime_validation'], ['map_cache_compiled', 'front_end_observed', 'faction_selection_observed',
+                    'campaign_start_stable', 'battle_test_passed', 'end_turn_passed', 'save_reload_passed'])
+        require(b.get('canonical_merged_components_are_not_automatically_qualified') is True
+                and m.get('accepted_dependency_pin') == m['selected_sources']['dependency_tooling']
+                == '0f1e52e748ecc43680b0afce5f2a24dd0b8d1354', 'dependency/qualification policy differs')
+        native_choice = m['active_native_choice']
+        require(native_choice.get('kind') == 'unchanged_canonical_baseline'
+                and native_choice.get('baseline') == BASELINE
+                and type(native_choice.get('native_files')) is int and native_choice['native_files'] == 391,
+                'active native choice changed')
+        false_flags(native_choice, ['map_packet_applied'])
+        false_flags(m['held_merged_map_source'], ['canonical_native_applied'])
+        require(m['held_merged_map_source'].get('qualification_not_inferred_from_merge') is True,
+                'merge is incorrectly treated as qualification')
+        finish(stage)
+
+        stage = 'canonical_native_391_bytes'
+        previous = load(PREVIOUS_BUILD)
+        native = b['native_data']
+        require(type(native) is dict and len(native) == 391 and native == previous['native_data'],
+                'native identity differs from preserved qualified .2 source')
+        require(b.get('counts', {}).get('native_data_files') == 391
+                and {p.relative_to(root/'data').as_posix() for p in (root/'data').rglob('*') if p.is_file()} == set(native),
+                'native file set/count differs')
+        headers = {}
+        frame = b['frame']
+        require(frame.get('width') == 4080 and frame.get('height') == 2040, 'native frame differs')
+        dimension_map = {'map_regions.tga': (4080, 2040), 'map_features.tga': (4080, 2040),
+            'map_heights.tga': (8161, 4081), 'map_climates.tga': (8161, 4081),
+            'map_ground_types.tga': (8161, 4081), 'map_fog.tga': (8161, 4081),
+            'map_roughness.tga': (8160, 4080), 'map_trade_routes.tga': (4080, 2040)}
+        for relative, row in native.items():
+            full = 'data/'+safe_relative(relative)
+            match(full, row)
+            if relative.startswith('world/maps/base/') and Path(relative).suffix.lower() in ('.tga', '.hgt'):
+                with path(full).open('rb') as stream:
+                    raw = stream.read(256)
+                name = Path(relative).name
+                headers[name] = (hgt_header(raw, row['bytes'], (8161, 4081)) if name.endswith('.hgt')
+                                 else tga_header(raw, row['bytes'], dimension_map.get(name)))
+        finish(stage, {'files': len(native), 'map_headers': headers})
+
+        stage = 'current_contracts_and_overlay_bytes'
+        region = load('REGION-COUNT-CONTRACT.json')
+        physical = load('PHYSICAL-ACCESS-CONTRACT.json')
+        require(region.get('frame') == b['frame'] and physical.get('dimensions') == [4080, 2040],
+                'contract frame differs')
+        require(fingerprint('data/world/maps/campaign/Ascendance_Editing/descr_strat.txt')['sha256'] == region['scenario_sha256'],
+                'scenario differs from region contract')
+        require(fingerprint(physical['mask_path'])['sha256'] == physical['mask_sha256'], 'physical mask differs')
+        overlay = load(b['runtime_overlay'])
+        false_flags(overlay, ['historical_bookmark_certified'])
+        require(overlay.get('canonical_map') == 'CURRENT-BUILD.json' and type(overlay['files']) is dict,
+                'overlay canonical identity differs')
+        for relative, row in overlay['files'].items():
+            match('runtime-overlay/files/'+safe_relative(relative), row)
+        actual_overlay = {p.relative_to(root/'runtime-overlay/files').as_posix()
+                          for p in (root/'runtime-overlay/files').rglob('*') if p.is_file()}
+        require(actual_overlay == set(overlay['files']), 'overlay file set differs')
+        finish(stage, {'overlay_files': len(overlay['files'])})
+
+        stage = 'held_guard_inactive_and_exact_reference'
+        held = m['held_guard']
+        false_flags(held, ['independent_clearance', 'active_tool_or_test'])
+        folder = safe_relative(held['folder'])
+        prov = load(folder+'/PROVENANCE.json')
+        require(prov.get('state') == 'HELD_REFERENCE_NOT_ACTIVE_UNIFIED_TOOLING'
+                and prov.get('publication_pin') == held['publication']
+                and prov.get('implementation_pin') == prov.get('publication_commit_parent') == held['implementation'],
+                'held guard provenance differs')
+        false_flags(prov, ['private_payload_added', 'native_execution_performed'])
+        require(set(prov['active_paths_excluded']) == set(GUARD_CODE)
+                and all(not (root/p).exists() and not (root/p).is_symlink() for p in GUARD_CODE),
+                'held guard exists in active tools/tests')
+        require(not any(p.suffix.lower() in ('.py', '.pyc', '.pyo')
+                        for p in (root/folder).rglob('*') if p.is_file()), 'held reference is importable/discoverable')
+        held_paths = list((root/folder).rglob('*'))
+        require(not any(p.is_symlink() or p.is_file() and p.stat().st_mode & 0o111 for p in held_paths),
+                'held reference contains symlink/executable file')
+        rows = prov['original_source_files']
+        require(type(rows) is list and len(rows) == prov['original_file_count'] == 227,
+                'held source inventory count differs')
+        nested = prov['nested_audit_archive']
+        archive_path = folder+'/'+safe_relative(nested['path'])
+        match(archive_path, nested)
+        seen, archive_expected, total = set(), {}, 0
+        with zipfile.ZipFile(path(archive_path)) as archive:
+            members = zip_members(archive)
+            for row in rows:
+                original = safe_relative(row['original_path'])
+                require(original not in seen and row.get('mode') == '100644'
+                        and type(row.get('git_blob')) is str and re.fullmatch('[0-9a-f]{40}', row['git_blob']),
+                        'duplicate/invalid held source record')
+                seen.add(original)
+                require(('held_path' in row) != ('held_archive_member' in row), 'held record must have one mapping')
+                record = hash_record(row)
+                total += record['bytes']
+                if 'held_path' in row:
+                    require(original in GUARD_CODE and row['sha256'] == GUARD_CODE[original]
+                            and row['held_path'] == 'code/'+Path(original).name+'.txt', 'held code mapping differs')
+                    target = folder+'/'+safe_relative(row['held_path'])
+                    match(target, row)
+                    data = path(target).read_bytes()
+                else:
+                    member = safe_relative(row['held_archive_member'])
+                    require(member == original and member not in archive_expected, 'held archive mapping differs')
+                    archive_expected[member] = record
+                    require(member in members and members[member].file_size == record['bytes'], 'missing/truncated held archive member')
+                    data = archive.read(member)
+                    require({'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()} == record,
+                            'held archive bytes differ: '+member)
+                require(hashlib.sha1(('blob '+str(len(data))+'\0').encode()+data).hexdigest() == row['git_blob'],
+                        'held original Git blob differs: '+original)
+            require(set(members) == set(archive_expected) and len(members) == nested['members'] == 225
+                    and total == prov['original_bytes'], 'held archive member set/total differs')
+        require({p.relative_to(root/folder).as_posix() for p in held_paths if p.is_file()}
+                == {'README.md', 'PROVENANCE.json', nested['path']}
+                | {'code/'+Path(p).name+'.txt' for p in GUARD_CODE}, 'held folder has unrecorded/missing files')
+        finish(stage, {'source_files': len(rows), 'archive_members': len(archive_expected)})
+
+        stage = 'optional_J04_bytes_and_once_only_baseline'
+        optional = m['optional_J04']
+        false_flags(optional, ['apply_to_unified_source', 'promotable', 'native_tested'])
+        require(optional.get('apply_once_never_stack') is True and optional.get('only_baseline') == BASELINE
+                and optional.get('baseline_build_sha256') == J04_BUILD
+                and optional.get('packet_sha256') == J04_PACKET and optional.get('manifest_sha256') == J04_MANIFEST,
+                'J04 baseline/hash/once-only policy changed')
+        folder = safe_relative(optional['folder'])
+        inventory = load(folder+'/CONTENTS.json')
+        false_flags(inventory, ['native_activation'])
+        require(inventory.get('candidate_commit') == optional['implementation']
+                and inventory.get('intended_candidate_relative_path') == folder
+                and inventory.get('kind') == 'unpromoted_review_attachment_only', 'J04 inventory identity differs')
+        require(type(inventory['files']) is dict and set(inventory['files']) == {
+            p.relative_to(root/folder).as_posix() for p in (root/folder).rglob('*') if p.is_file()
+            and p.relative_to(root/folder).as_posix() != 'CONTENTS.json'}, 'J04 attachment file set differs')
+        for relative, record in inventory['files'].items():
+            match(folder+'/'+safe_relative(relative), record)
+        candidate = load(folder+'/CANDIDATE.json')
+        require(fingerprint(folder+'/CANDIDATE.json')['sha256'] == J04_MANIFEST
+                and candidate.get('baseline_commit') == BASELINE and candidate.get('baseline_build_sha256') == J04_BUILD,
+                'J04 candidate identity differs')
+        false_flags(candidate, ['promotable', 'native_runtime_tested'])
+        packet = folder+'/DLVA-J04-conservative-old-world.zip'
+        require(fingerprint(packet)['sha256'] == J04_PACKET, 'J04 packet differs')
+        with zipfile.ZipFile(path(packet)) as archive:
+            members = zip_members(archive)
+            expected = {'CANDIDATE.json'} | {'data/world/maps/base/'+n for n in candidate['maps']}
+            require(set(candidate['maps']) == {'map_heights.tga', 'map_heights.hgt', 'map_roughness.tga'}
+                    and set(members) == expected, 'J04 ZIP member set differs')
+            require(archive.read('CANDIDATE.json') == path(folder+'/CANDIDATE.json').read_bytes(), 'J04 ZIP manifest differs')
+            for name, row in candidate['maps'].items():
+                member = 'data/world/maps/base/'+name
+                require(row['before_sha256'] == native['world/maps/base/'+name]['sha256'], 'J04 requires different active baseline bytes')
+                with archive.open(member) as stream:
+                    actual = stream_record(stream)
+                require(actual == hash_record({'bytes': row['bytes'], 'sha256': row['after_sha256']}), 'J04 ZIP terrain bytes differ')
+        finish(stage, {'attachment_files': len(inventory['files']), 'ZIP_members': len(members), 'applied': False})
+
+        stage = 'readiness_provenance_and_correction_limits'
+        provenance = load(m['source_library_provenance'])
+        require(provenance.get('source_reference_only') is True, 'source library is not reference-only')
+        false_flags(provenance, ['runtime_input', 'new_Library_access_or_rehash', 'source_library_is_runtime_installation'])
+        false_flags(provenance['public_contract'], ['dependency_closure_verified'])
+        readiness = load(m['readiness_addendum'])
+        require(readiness.get('physical_Escape_pause_respected') is True
+                and readiness.get('metadata_and_Library_pauses_unchanged') is True, 'readiness pauses changed')
+        false_flags(readiness['readiness'], ['loose_base_is_clean_control', 'unchanged_control_launch_proposal_allowed_now',
+                                           'clean_baseline_or_restoration_plan_reviewed'])
+        correction = m['coordinator_correction']
+        require(fingerprint('tools/audit_native_trait_closure.py')['sha256'] == correction['corrected_tool_sha256']
+                and fingerprint('tests/test_native_trait_features.py')['sha256'] == correction['corrected_test_sha256'],
+                'coordinator trait correction differs')
+        scenarios = [load(p.relative_to(root).as_posix()) for p in sorted((root/'campaigns/scenarios').glob('*.json'))]
+        require(len(scenarios) == 9 and all(p.get('exact_start_date') is None and p.get('engine_start_season') is None
+                and p.get('native_ready') is False and type(p.get('starting_state')) is dict
+                and len(p['starting_state']) == 6 and all(v is None for v in p['starting_state'].values()) for p in scenarios),
+                'campaign undecided starts/native states changed')
+        require(m['null_fields'] == {'starting_state': 54, 'actual_dates': 9, 'engine_seasons': 9}, 'null-state counts differ')
+        finish(stage)
+
+        if 'source_portability_correction' in m:
+            stage = 'portable_source_correction_and_retained_windows_hold'
+            correction = m['source_portability_correction']
+            require(correction['baseline'] == m['prior_canonical_main']
+                    and correction['editor_diagnostic_owner_pin'] == m['selected_sources']['editor_diagnostics'],
+                    'source correction provenance differs')
+            false_flags(correction, ['Windows_execution_rerun', 'runtime_identity_guard_changed',
+                                     'symlink_privileges_or_security_changed', 'native_files_changed'])
+            require(set(correction['files']) == {'tools/build_campaign_candidates.py',
+                    'tools/audit_campaign_build.py', 'tools/verify_current.py',
+                    'tests/test_faction_status_experiment.py', 'tests/test_campaign_portable_receipts.py'},
+                    'source correction file set differs')
+            for relative, record in correction['files'].items():
+                match(relative, record)
+            require(set(correction['unchanged_capture_files']) == {
+                    'tools/capture_runtime_identity.py', 'tests/test_runtime_identity.py'},
+                    'capture preservation file set differs')
+            for relative, record in correction['unchanged_capture_files'].items():
+                match(relative, record)
+            require(fingerprint(correction['patch'])['sha256'] == correction['patch_sha256'],
+                    'source correction patch differs')
+            windows = load(m['windows_validation_status'])
+            require(windows['tested_source_commit'] == correction['baseline']
+                    and windows['existing_run']['tests'] == 467
+                    and windows['existing_run']['failures'] == 5
+                    and windows['existing_run']['errors'] == 43
+                    and windows['existing_run']['errors_by_class'] == {
+                        'UnicodeEncodeError': 35, 'ValueError': 5, 'OSError': 3}
+                    and windows['current_edition'] == m['edition']
+                    and windows['current_edition_Windows_validation'] == 'NOT_RUN',
+                    'historical Windows failure or current unrun state differs')
+            false_flags(windows, ['desktop_backup_performed', 'desktop_cutover_performed', 'native_game_tested'])
+            finish(stage)
+    except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError, struct.error, zipfile.BadZipFile, RuntimeError) as error:
+        checks[stage] = False
+        details['error'] = {'check': stage, 'message': str(error)}
+    return {'status': 'PASS' if checks and all(checks.values()) else 'FAIL', 'checks': checks,
+            'details': details, 'inputs': inputs, 'native_runtime_tested': False, 'promotable': False,
+            'scope': 'Read-only source bytes, metadata and inactive attachment integrity; no Git, guard, map or game execution.'}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, default=ROOT)
+    parser.add_argument('--output', type=Path)
+    args = parser.parse_args()
+    result = verify(args.root)
+    text = json.dumps(result, indent=2, allow_nan=False)+'\n'
+    if args.output:
+        output = args.output.resolve()
+        require(output not in {(args.root.resolve()/p).resolve() for p in result['inputs']}, 'output would overwrite an input')
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(text)
+    print(text, end='')
+    return 0 if result['status'] == 'PASS' else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

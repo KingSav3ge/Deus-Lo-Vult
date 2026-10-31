@@ -1,0 +1,48 @@
+{
+  "schema": "dlva-windows-validation-status/1",
+  "tested_source_commit": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5",
+  "existing_run": {
+    "tests": 467,
+    "failures": 5,
+    "errors": 43,
+    "errors_by_class": {
+      "UnicodeEncodeError": 35,
+      "ValueError": 5,
+      "OSError": 3
+    },
+    "archive_validator": "FAILED cp1252 UnicodeDecodeError at verify_current.py:91",
+    "successful_archive_validation_JSON": false
+  },
+  "evidence": {
+    "attribution": "Seven complete parts relayed by existing Windows task; original file hash supplied, not independently rehashed by cloud coordinator",
+    "bytes": 27137,
+    "sha256": "ed14825fdbe6810741688072190dd1d83791b3e962edb3cabc3490e1ede1ff09",
+    "original_directory": "C:\\Users\\ian_c\\Documents\\Codex\\2026-10-30\\task-2\\windows-validation-evidence-20261031T1551Z"
+  },
+  "recorded_prerequisite_header": {
+    "python": "3.12.14 MSC v.1944 AMD64",
+    "Pillow": "12.3.0",
+    "NumPy": "2.3.5",
+    "header_was_separate_from_validation_commands": true
+  },
+  "unrecorded": [
+    "PYTHONUTF8",
+    "PYTHONIOENCODING",
+    "active_code_page",
+    "full_inherited_environment"
+  ],
+  "current_edition": "2026.10.31.4",
+  "current_edition_Windows_validation": "NOT_RUN",
+  "simulated_cp1252_and_Windows_paths": "Two focused source regressions passed; not actual Windows qualification",
+  "remaining_holds": [
+    "Runtime identity: stat/fstat signature discrepancy not diagnosed; guard unchanged",
+    "Symlink fixture WinError1314 capability errors not cleared; no privilege change",
+    "Actual editor selected/resolved paths and successful render not observed",
+    "Desktop legacy57bf preservation/cutover not performed"
+  ],
+  "desktop_staging": "C:\\Users\\ian_c\\Documents\\Codex\\2026-10-30\\task-2\\desktop-main-sync-20261031T130909Z\\canonical-main",
+  "desktop_legacy_HEAD": "57bf674ac2a577b98758e2cf3aefe3bea3b60c31",
+  "desktop_backup_performed": false,
+  "desktop_cutover_performed": false,
+  "native_game_tested": false
+}

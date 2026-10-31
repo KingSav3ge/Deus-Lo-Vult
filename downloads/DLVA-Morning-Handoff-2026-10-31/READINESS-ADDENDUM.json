@@ -1,0 +1,107 @@
+{
+  "schema": "dlva-morning-readiness-base-files-addendum/1",
+  "recorded_at_utc": "2026-10-31T08:38:42.815332+00:00",
+  "evidence": "New verified read-only Windows evidence relayed by Benni; coordinator did not inspect Windows or rerun map checks",
+  "source_thread_id": "01a18f92-6e0e-73a3-8bc6-d536537320fd",
+  "windows_observation_time": "Not supplied for this new evidence; do not substitute earlier07:30locator time",
+  "scope": {
+    "loose_base_data_root": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Medieval II Total War\\data",
+    "separate_mod_directory": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Medieval II Total War\\mods\\dlv_ascendance",
+    "separate_mod_source_edition": "2026.10.30.3",
+    "qualified_source_candidate": "2026.10.31.2",
+    "attribution_to_mod_or_latest_Castile_failure": false
+  },
+  "file_identities_as_reported": {
+    "base_map_regions_tga": {
+      "name": "map_regions.tga",
+      "width": 295,
+      "height": 189,
+      "sha256": "16CCD0333348E8023FE2D17AB5920A239FC0CD0CDDB27A6CA8274DABACD1581A"
+    },
+    "base_descr_regions_txt": {
+      "name": "descr_regions.txt",
+      "sha256": "BABFF1C64A90C7665D6858725A7FB9EBCBEA64D6AC15368A5E8FAC57F6882979"
+    },
+    "imperial_campaign_descr_strat_txt": {
+      "relative_path_under_data": "world\\maps\\campaign\\imperial_campaign\\descr_strat.txt",
+      "sha256": "D61F16A31AAC2F3544BAFFAFA61103E905E8BE700D7810856058D8C9DFD95257"
+    }
+  },
+  "reported_static_findings": {
+    "undefined_pixel": {
+      "RGB": [
+        127,
+        87,
+        67
+      ],
+      "image_xy": [
+        69,
+        76
+      ],
+      "coordinate_origin": "top"
+    },
+    "settlement_marker": {
+      "game_xy": [
+        82,
+        105
+      ],
+      "coordinate_origin": "bottom",
+      "all_eight_surrounding_pixels_undefined": true,
+      "undefined_surrounding_RGB": [
+        224,
+        144,
+        104
+      ]
+    },
+    "region_definitions": 112,
+    "scenario_ownership_assignments": 111,
+    "Durazzo_Province": {
+      "map_pixels_present": true,
+      "scenario_assignment_present": false
+    },
+    "old_engine_region_ID_65": {
+      "name_or_identity_established": false,
+      "definition_order_alone_is_sufficient": false
+    }
+  },
+  "October_27_log": {
+    "related_errors_present": true,
+    "predates_Source_Edition_2026_10_30_3": true,
+    "selected_human_faction_reliably_identified": false,
+    "terminal_crash_proven": false,
+    "attributable_to_mod_edition3_or_latest_Castile_failure": false
+  },
+  "readiness": {
+    "loose_base_is_clean_control": false,
+    "unchanged_control_launch_proposal_allowed_now": false,
+    "required_before_any_unchanged_control_proposal": "Review a clean baseline/restoration plan",
+    "clean_baseline_or_restoration_plan_reviewed": false,
+    "no_repair_or_test_proposed_by_addendum": true
+  },
+  "unchanged_artifacts": {
+    "qualified_source_edition2_commit": "e3c6df84337d1163ab89bb29560b555cf7683f44",
+    "qualified_source_edition2_zip_sha256": "d6a92208a8874109ff4e124c00158b47311c884614a294e46f45ce6d34f969c4",
+    "original_morning_handoff_commit": "b64d7bb0a44dd9f8100ab6e3ed4b7e4a161cb34a",
+    "original_morning_archive_sha256": "36e274a32e74126c3864626dc861bfe85533a9a884da40c64995af7dd8b51446"
+  },
+  "not_performed": [
+    "Windows inspection by coordinator",
+    "Repair",
+    "Pack unpacking",
+    "Cache deletion",
+    "Launch",
+    "Runtime modification",
+    "Native activation",
+    "Main merge",
+    "PR approval"
+  ],
+  "physical_Escape_pause_respected": true,
+  "optional_J04_scope_unchanged": {
+    "optional_review_only": true,
+    "promotable": false,
+    "apply_to_Source_Edition2": false,
+    "exact_application_baseline": "61422607177de62a4ea4b076778196146d21be43",
+    "apply_once_never_stack": true
+  },
+  "metadata_and_Library_pauses_unchanged": true
+}

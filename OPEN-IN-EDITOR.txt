@@ -1,19 +1,24 @@
-DLVA SOURCE EDITION 2026.10.30.1 - SOURCE/EDITOR CHECKPOINT
+DLVA SOURCE EDITION2026.10.31.4 — SOURCE ASSETS VERIFIED, GUI RENDER PENDING
 
-Use downloads/dlv-ascendance-current.zip, extract into a fresh directory, open
-its data folder in Campaign Editor and select Ascendance_Editing. Keep all
-physical layers and the signed HGT together. No editor success is claimed.
+No new ZIP is required for the current editor recovery. Use an exactly hydrated loose copy or Git checkout.
+For the Windows owner's current verified repair, select this DATA directory in RTW & M2TW Campaign Editor:
+C:\Program Files (x86)\Steam\steamapps\common\Medieval II Total War\mods\Deus-Lo-Vult-main\data
+Then select campaign Ascendance_Editing. The existing editor is:
+C:\Users\ian_c\Documents\DLVA\RTW-M2TW-Campaign-Editor.exe
 
-Current canvas: 4080 x 2040; 1874 definitions; 1844 towns; 625 ports; 93 faction
-entries; 547 source assignments. The predecessor's runtime map compiled; the
-refined source has not been compiled or tested. See docs/MAP_REFINEMENT_HANDOFF.md.
+The Windows owner reports all391native asset hashes/sizes in that repaired copy match main2a1a29f399e667917f46456db9054938c9b698c5.
+The copy's metadata declares2026.10.31.3; latest main declares2026.10.31.4. Equal native assets do not prove full-source parity.
+The latest screenshot pointed elsewhere under C:\Modding; its exact map files were absent on the17:05UTC read.
+That distinct path was not repaired. Do not assume repairing Steam changes a different selected copy.
+The Windows owner already requested the manual open/select/render check; its result remains PENDING.
+Preserve unsaved work. No automatic editor close/restart, game launch or migration-tree write is instructed.
 
-Do not reapply V8 migrations. Read docs/RUNTIME_VALIDATION.md before finalizing
-this map: it records river-routing constraints, the user's primary ports and
-one corrected placeholder town anchor. Archived original marker contracts are
-retained; all amendments are explicit and validated against exact original bytes.
+For any other hydrated checkout, select <checkout>/data, not its repository root, then Ascendance_Editing.
+Scenario: data/world/maps/campaign/Ascendance_Editing/descr_strat.txt. Base images: data/world/maps/base.
+Keep TGA physical layers and signed-float32 HGT together. Regions4080x2040; heights8161x4081; nativeTGAs type2/24bit.
+GitHub Code/Download ZIP can contain LFS pointer TEXT. Never convert pointers to images or substitute candidate rasters.
+Two archived ZIP pointers were intentionally left alone; the repaired copy has zero image/height pointers.
+J04 remains OPTIONAL REVIEW only and must not be applied here or stacked with any cumulative candidate.
 
-The loose Git source download may contain LFS pointers. The named current ZIP
-contains actual TGA/HGT bytes. The predecessor crashed at campaign start;
-this successor has not had native testing. No runnable 1.0,
-battle, end-turn or save/reload pass is claimed.
+Read docs/editor-diagnostics/EDITOR-LOAD-INCIDENT.md and docs/WINDOWS-VALIDATION-STATUS.md.
+File verification is not observed GUI rendering or native game qualification. Do not recreate an archive to perform this selection test.

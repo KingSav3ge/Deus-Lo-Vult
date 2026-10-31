@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "checkpoint": "dlva-source-edition-20261030.2",
+  "checkpoint": "dlva-source-edition-20261031.4",
   "branch": "main",
   "layout": "One active native data tree and one current standalone download",
   "native_source_commit": "ede21662659ffbc1c99af6525df7245969a09404",
@@ -45,10 +45,11 @@
   },
   "editor_download": {
     "asset_url": "https://github.com/KingSav3ge/Deus-Lo-Vult/blob/main/downloads/dlv-ascendance-current.zip?raw=true",
-    "git_storage": "regular_binary_blob_not_lfs_pointer",
+    "git_storage": "Git LFS; primary URL resolves hydrated bytes, not the pointer blob",
     "contains_actual_native_bytes": true,
     "root": "dlv_ascendance",
-    "source_archives_may_contain_lfs_placeholders": true
+    "source_archives_may_contain_lfs_placeholders": true,
+    "scope": "Unified Source Edition2026.10.31.4; source checkpoint with Windows validation and editor render holds."
   },
   "branch_audit": "reports/consolidation/branch-audit.json",
   "runtime_tested": false,
@@ -56,13 +57,34 @@
   "runtime_verified_playable": false,
   "runtime_map_compatibility": "validation/runtime-map-compatibility/changes.json",
   "map_refinement": "validation/map-refinement-v1/changes.json",
-  "edition": "2026.10.30.2",
+  "edition": "2026.10.31.4",
   "qualification": "source_editor_checkpoint",
   "components": {
     "map": "river-source-refinement-v1",
     "registry": "0.3.0",
-    "ai": "109 preserved profiles; matrix reconciled with registry 0.3.0",
-    "runtime_overlay": "recorded provisional overlay unchanged"
+    "ai": "109 preserved profiles; reconciled matrix and source leader/succession audit",
+    "runtime_overlay": "recorded provisional overlay unchanged",
+    "research_evidence": "13-actor triage;5 Kyiv/Armenia field-scoped claims with5 packet-local sources",
+    "dependency_tooling": "Bounded literal-import/source-metadata tooling; full closure false, APIs untested",
+    "campaign_review_inputs": "18 research packets,22 inert events,9 undecided starts and54 null starting fields; research025-027 active source",
+    "campaign_input_completeness": "Known builder input inventory and raw byte audit at f73/4bd; supplied source, not automatic remote attestation",
+    "union_research": "Five-faction16-phase attributed research comparison; not canonical profile/ownership assignments",
+    "native_trait_tooling": "Literal closure audit with coordinator AntiTraits whitespace correction; native/engine closure unproven",
+    "receipt_guard": "HELD: public owner837/f49 preserved as reference only; skipped-subtest clearance absent",
+    "maps": "Canonical391 native files unchanged to614; merged terrain work held; J04 OPTIONAL REVIEW not applied",
+    "source_library": "Public metadata/provenance only; no restricted donor code or new Library materialization",
+    "editor_diagnostics": "Owner5ce read-only evidence helper; PowerShell/Windows execution and editor rendering unverified",
+    "portable_source_corrections": "Explicit UTF-8 JSON and POSIX receipt paths; simulated regressions only, Windows identity/symlink holds remain"
   },
-  "native_data_changed_from_previous_edition": false
+  "native_data_changed_from_previous_edition": false,
+  "distribution_origin": {
+    "actual_branch": "main",
+    "preparation_branch": "dlva/integration/source-sync-20261031-4",
+    "canonical_main_before_unification": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5",
+    "integration_anchor": "5ce60ecea1dd18ccc4a0919d4a717383648a266e",
+    "state": "reconciled_source_only_distribution",
+    "publication_identity": "Final source/artifact/main identities recorded externally after sealing; no self-reference",
+    "prior_qualified_source_artifact": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5"
+  },
+  "windows_validation_status": "docs/WINDOWS-VALIDATION-STATUS.json"
 }

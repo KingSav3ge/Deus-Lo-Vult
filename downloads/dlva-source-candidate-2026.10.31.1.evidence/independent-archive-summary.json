@@ -1,0 +1,128 @@
+{
+  "schema": "dlva-independent-source-archive-summary/1",
+  "status": "PASS",
+  "source_commit": "85f0d9ddd4261c6d42b511e601b16de57aa7ed93",
+  "source_tree": "bc8421f2d26f713a1c7357d488b392fb5d2f141a",
+  "source_identity": {
+    "edition": "2026.10.31.1",
+    "checkpoint": "dlva-source-edition-20261031.1-candidate.1",
+    "status": "source_editor_checkpoint_runtime_unqualified",
+    "qualification": "source_editor_checkpoint",
+    "candidate_not_main_publication": true
+  },
+  "source_only_changes": true,
+  "archive": {
+    "file": "dlv-ascendance-current.zip",
+    "bytes": 81642444,
+    "sha256": "53b2ac6f880b8b5b531008ccd3fe6d630d69911191a1eaa918f1e3c52fc693e1",
+    "root": "dlv_ascendance",
+    "member_count": 1039,
+    "uncompressed_bytes": 906728764
+  },
+  "published_baseline": {
+    "commit": "61422607177de62a4ea4b076778196146d21be43",
+    "edition": "2026.10.30.3",
+    "archive_sha256": "ac37bde34ba540700b52128e9d67947203c2739e37201d97e3b96949cc1fcd9d",
+    "archive_bytes": 80809530,
+    "archive_members": 943,
+    "current_build_sha256": "3062e41dc69fde3f2a678f6d2f97fe0a893df5eeeea59d7a14904d93e40e5ef1"
+  },
+  "checks": {
+    "source_commit_full_sha": true,
+    "frozen_allowlist_typed": true,
+    "frozen_allowlist_equals_independent_source_git_and_lfs": true,
+    "inventory_self_and_current_report_both_included": true,
+    "packager_stage_all_payload_bytes_unchanged_from_sealed_source": true,
+    "independent_published_build_pin": true,
+    "all391_native_materialized_hashes_preserved": true,
+    "historical_native_source_pin_preserved": true,
+    "new_source_identity_runtime_unqualified": true,
+    "accepted52_owner_paths_preserved": true,
+    "all56_accepted_delta_paths_packaged": true,
+    "protected_canonical_source_trees_unchanged": true,
+    "all41_history_copies_exact_published_git_bytes": true,
+    "historical_archive_receipt_packaged": true,
+    "new_zip_differs_from_published_3": true,
+    "receipt_identity_size_hash": true,
+    "receipt_exact_all_member_allowlist": true,
+    "zip_no_comments": true,
+    "zip_unique_names_and_casefold": true,
+    "zip_exact_allowlisted_members": true,
+    "local_records_contiguous_no_preamble_or_gaps": true,
+    "central_directory_no_trailer_or_hidden_comments": true,
+    "all_member_crc_valid": true,
+    "fresh_extraction_exact_member_paths_bytes_hashes": true,
+    "every_member_is_safe_regular_unencrypted_supported_compression": true,
+    "every_member_declared_size_matches": true,
+    "every_member_bytes_sha256_match": true,
+    "every_local_header_has_safe_no_extra_structure": true,
+    "every_extraction_destination_contained": true
+  },
+  "per_member_check_counts": {
+    "every_member_is_safe_regular_unencrypted_supported_compression": {
+      "checked": 1039,
+      "passed": 1039
+    },
+    "every_member_declared_size_matches": {
+      "checked": 1039,
+      "passed": 1039
+    },
+    "every_member_bytes_sha256_match": {
+      "checked": 1039,
+      "passed": 1039
+    },
+    "every_local_header_has_safe_no_extra_structure": {
+      "checked": 1039,
+      "passed": 1039
+    },
+    "every_extraction_destination_contained": {
+      "checked": 1039,
+      "passed": 1039
+    }
+  },
+  "git_binding": {
+    "tracked_payload_files": 1039,
+    "blob_bytes": 940,
+    "materialized_lfs": 99,
+    "sealed_allowlist_sha256": "81ef5dbcfef821a56da41d251257e9e5eccd0a2245ad6e763922e256e89a1529",
+    "archive_members_equal_git_blob_or_lfs_oid_and_size": true,
+    "stage_after_packager_equal_sealed_source": true
+  },
+  "preservation_counts": {
+    "canonical_native_files": 391,
+    "protected_git_paths_compared": 560,
+    "protected_paths_in_archive": 516,
+    "accepted_owner_paths_exact_5b2aea4": 52,
+    "accepted_total_changed_paths_present": 56,
+    "old_edition_history_exact_copies": 41,
+    "old_published_metadata_copies": 23,
+    "old_personality_matrix_copies": 14,
+    "old_lifecycle_audit_copies": 4,
+    "historical_archive_metadata_additional": 1
+  },
+  "extraction_policy": {
+    "fresh_workspace_directory": true,
+    "root": "dlv_ascendance",
+    "existing_files_overwritten": false,
+    "contained_destinations_only": true,
+    "exclusive_no_follow_file_creation": true,
+    "regular_files_only": true,
+    "post_extraction_exact_allowlist_paths_sizes_sha256": true,
+    "excluded_download_artifacts_extracted": false,
+    "archive_or_source_code_executed": false
+  },
+  "scope_limits": {
+    "native_runtime_tested": false,
+    "runtime_verified_playable": false,
+    "private_source_or_runtime_api_coverage_certified": false,
+    "historical_claims_independently_authenticated": false,
+    "dependency_closure_verified": false,
+    "main_merge_or_push_or_pr_approval_performed": false
+  },
+  "evidence": {
+    "detailed_independent_receipt": "independent-archive-qa.json",
+    "detailed_independent_receipt_sha256": "de971b596fe265e59c1647d226fc7b1bd6d13dfa5d34b1e669b9b260512d1f5e",
+    "checker_sha256": "d01bb2583c6d32f56e37458da58f9cdcfe373cbe91b513aa0e45f03006b5e6c2",
+    "inventory_not_duplicated": "Full member table is in the exact archive receipt and sealed source allowlist."
+  }
+}

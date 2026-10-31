@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "batch": "campaign-batch-003",
+  "scope": "Norman ducal-tenure endpoints and Norwegian1066 claim chronology; review inputs only",
+  "tested_commit": "acf527b90a4d90f5e26952184dc0135d803542b0",
+  "parent_commit": "58f9967268b7f68d63a10f04f737800353d5511e",
+  "main_verified": "61422607177de62a4ea4b076778196146d21be43",
+  "execution": "Local Python selected-text snapshot; all21 campaign/tool/test blobs checked against implementation Git tree; no full clone or LFS hydration claimed",
+  "context_limits": "Same unchanged three context files have normalized newlines locally (crosswalk,overlay strat/events); BUILD receipt records actual local bytes. Native source remains unchanged on GitHub.",
+  "test_commands": [
+    "python -B -m unittest discover -s tests -p test_campaign_candidates.py -v",
+    "python -B tools/build_campaign_candidates.py --output <new-directory> (two independent builds)",
+    "python -B tools/build_campaign_candidates.py --review-date 1066-09-25"
+  ],
+  "tests": {
+    "passed": 43,
+    "existing": 31,
+    "new": 12
+  },
+  "deterministic_build": true,
+  "unchanged_preexisting_remote_blobs": 1011,
+  "build_receipt": {
+    "schema_version": 1,
+    "native_files_generated": 0,
+    "runtime_tested": false,
+    "inputs": {
+      "config/campaign-bookmarks.json": "820d5fe11a06eb70e14c1fb8521c3822c603db394316f04ed262acc55180204c",
+      "CURRENT-REGION-CROSSWALK.json": "db1a233a688126bceeb5dd7eeb314e96682a1f9c96cff2710a9bc600d937428f",
+      "historical-registry/faction-registry.json": "1f44e5b8aebd9eeeb83e05da9e533f109352c309b78a91395de7ef900ee5ee9f",
+      "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt": "1f2ffbe942bae3ddfd6f33d92ff0d1a4eff730bac18a61cc318123bbe8fd4bd3",
+      "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt": "67bbf08a98d73b4493fe1fb65d3877abd759ae2d7ed1344d4e2d0a8efd5d9d12",
+      "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_events.txt": "eca9698af4511f0a1fa29ed2d9f7d4115f36992376dcf6d25d5792e2bb255c0e",
+      "tools/build_campaign_candidates.py": "1cb4af3429240e81831d58200a0ccaab3ac22b91a917a2eed59a225c56162bf9",
+      "campaigns/scenarios/campaign_1066.json": "f61f87ec66749bd7fd98f48c13904a919d7a47cf9ee7d0a1747edd782d57dbd3",
+      "campaigns/scenarios/campaign_1096.json": "0e12083a9db577fcb025ece6e82d47f45694f84bd68c5ebfbf581224234b7a87",
+      "campaigns/scenarios/campaign_1185.json": "6efe76ddd1697d4b063f955cb33ccf3dde56e0429b7f2ff76cfb30d2dcfdfefa",
+      "campaigns/scenarios/campaign_1220.json": "5e429f14322b6c24876cb3e821f9c185e6021364346dffcdb77f8a1b64fe5134",
+      "campaigns/scenarios/campaign_1280.json": "e7684609079df2d5ce19ac52a43492aacd0f99e92e755ee8bd0388fc99cf4753",
+      "campaigns/scenarios/campaign_1337.json": "a03ca5f2beb696827d119e99b3c41beb536045f53285b1a93e8aae55226aeee0",
+      "campaigns/scenarios/campaign_1378.json": "18068101756c47dcf7add85dff48a0646150b4c18c90133248bba5a2e467f3a4",
+      "campaigns/scenarios/campaign_1415.json": "0a9ae8f3a9ad74405d67f832e2a69d090ec9a4b9945cc25b58cb99a379c690a4",
+      "campaigns/scenarios/campaign_1444.json": "6be27eac3b887b00142bec579b88f0e05d726e373a1248a29c7a949aaf8c653a",
+      "campaigns/events/catalogue.json": "1e52c2f1b16b01985c635613aa904075f774305498c096e635b52b07a44cd450",
+      "campaigns/events/sources.json": "245df97dca0a654ffd1bf8f8fce386061eb2e61b465b38acf90acf007a5d62c2",
+      "campaigns/research/1066-norman-norwegian.json": "b34242d4126ed9906d23a14bb0b10ba073ec753d6ade84130f7aea423f31ed5b",
+      "campaigns/research/1066-succession.json": "af7559e06be665edf8388e0422d9d42d8be1619a367f041f9b162c0a7c0de710"
+    },
+    "outputs": {
+      "campaign_1066/scenario-inputs.json": "7f0e100c96aa54505327cdbbf2fe304b591edb36de2c7b8e1662454447a2064e",
+      "campaign_1096/scenario-inputs.json": "32772b329f13ca6604f86009103f87189074005ddb4579ac9b61c0dc1c0ccd4c",
+      "campaign_1185/scenario-inputs.json": "4fa5b0cda5455873d169471e42f518daf524f0bd74ef5872eea1d374e551d5d8",
+      "campaign_1220/scenario-inputs.json": "058320d9b854655c48eb84e5ab5e7d62d7b6a7af412af3f1bbc41ce68e6d464b",
+      "campaign_1280/scenario-inputs.json": "7c45479066dcc01dd2fd996131fec560d7dbed59e1f9cd456f845bd6dfb5f55d",
+      "campaign_1337/scenario-inputs.json": "24a732a87f9717bdddf053710f29dc90917104b48696ffbc3e1e4beb44a0e444",
+      "campaign_1378/scenario-inputs.json": "7879e3e2d4c5170bedb9ab770bdeefea3ef182e90f02ec61c92bb5a798911394",
+      "campaign_1415/scenario-inputs.json": "beb7341b5e1904515ec147afa099eb45b553e4b0a3fce83caf15058c26b407e5",
+      "campaign_1444/scenario-inputs.json": "209f83fdf353e7674ccf7ecdbf84060547cbac17e3ada2d0730bce80cd774b40"
+    }
+  },
+  "native_adapter_blocked": true,
+  "native_observations": {
+    "editor": "not_run",
+    "campaign_start": "not_run",
+    "battle": "not_run",
+    "end_turn": "not_run",
+    "save_reload": "not_run"
+  }
+}

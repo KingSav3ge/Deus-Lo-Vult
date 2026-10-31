@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "source_commit": "4a2bf60b92e1cec1fbc1bb2b9fa06606d7109aca",
+  "archive_sha256": "c7ccdc79eea0e6025b6775b412d9f49d4806767d93a1011498676081a1a9a886",
+  "extraction_root": "/workspace/dlva-unified-31_4-extracted-xp12s2g8/dlv_ascendance",
+  "full_units": {
+    "status": "PASS",
+    "tested_source_commit": "4a2bf60b92e1cec1fbc1bb2b9fa06606d7109aca",
+    "source_root": "/workspace/dlva-unified-31_4-extracted-xp12s2g8/dlv_ascendance",
+    "archive_sha256": "c7ccdc79eea0e6025b6775b412d9f49d4806767d93a1011498676081a1a9a886",
+    "archive_bytes": 394926626,
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/workspace/dlva-unification-20261031-3/source-qa-runtime/pure-python-deps",
+      "TMPDIR": "/workspace/dlva-reconciliation-20261031-4/extraction-qa/temporary"
+    },
+    "runtime_versions": {
+      "observed_utc": "2026-10-31T16:50:07.195828+00:00",
+      "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+      "numpy": "2.2.4",
+      "Pillow": "11.1.0",
+      "scipy": "1.15.3",
+      "pyproj": "3.7.1",
+      "openpyxl": "3.1.5",
+      "et_xmlfile": "2.0.0",
+      "zlib": "1.3.1",
+      "bytecode_disabled": true,
+      "new_software_installed": false
+    },
+    "runtime_limit": "Actual available versions; requirements-current satisfied, pinned requirements-audit reproduction not claimed.",
+    "exit_code": 0,
+    "duration_seconds": 47.838,
+    "executed": 469,
+    "passed": 469,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "unittest_summary": "OK",
+    "full_suite_invocations": 1,
+    "payload_files": 1843,
+    "payload_unchanged": true,
+    "log": "/workspace/dlva-reconciliation-20261031-4/extraction-qa/extraction-unit-tests.log",
+    "log_sha256": "139efb6f70034612bebac9ce1c1f63ee1d10897fe3bfaf144fb2e0c95e8e6949",
+    "guard_invoked": false,
+    "native_runtime_tested": false
+  },
+  "current_verifier": {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/workspace/dlva-unified-31_4-extracted-xp12s2g8/dlv_ascendance/tools/verify_current.py",
+      "--root",
+      "/workspace/dlva-unified-31_4-extracted-xp12s2g8/dlv_ascendance",
+      "--output",
+      "/workspace/dlva-reconciliation-20261031-4/extraction-qa/current-verifier.json"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 25.524,
+    "report": "/workspace/dlva-reconciliation-20261031-4/extraction-qa/current-verifier.json",
+    "status": "PASS",
+    "checks_passed": 24,
+    "checks_total": 24,
+    "stdout_sha256": "af87fac7e33a758f95d0777bfac2b69e0bb45cd28786caf2c8904cbad97c2667",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "payload_unchanged": true,
+  "executed_other_components": false,
+  "limits": [
+    "One full clean-extraction suite and one current-source verifier only. No campaign,union,guard,source-unit repeat or extra component QA.",
+    "Actual native-layout/source data checks do not execute a native game or qualify Windows/install/editor behavior."
+  ]
+}

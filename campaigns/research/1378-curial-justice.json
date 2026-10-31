@@ -1,0 +1,112 @@
+{
+  "schema_version": 2,
+  "id": "CR-1378-CURIAL-JUSTICE",
+  "bookmark_ids": [
+    "campaign_1378"
+  ],
+  "year": 1378,
+  "research_coverage": {
+    "earliest": "1378-01-01",
+    "latest": "1378-12-31",
+    "precision": "year",
+    "calendar": "historical_Julian_label_no_conversion"
+  },
+  "native_adapter_blocked": true,
+  "native_starting_state_applied": false,
+  "people": [
+    {
+      "id": "CP-GORIUS-ANGELI-FERRARII",
+      "name": "Gorius Angeli Ferrarii, named petitioner"
+    },
+    {
+      "id": "CP-TOMMASO-SANSEVERINO",
+      "name": "Tommaso di San Severino, addressed as senator"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CR1378-SEGNI-PETITION",
+      "person_id": "CP-GORIUS-ANGELI-FERRARII",
+      "entity_id": "DLVA-0085",
+      "native_actor_id": null,
+      "role": "letter_date_petition_report",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1378-06-17",
+        "latest": "1378-06-17",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-060",
+        "CES-061"
+      ],
+      "source_locators": {
+        "CES-060": "Appendix4:f40v,petition recital and xv kal.Iulii dateline",
+        "CES-061": "Production/backdating discussion; written label is not actual issue/receipt"
+      },
+      "statement": "The petition alleges detention of Gorius and four asses over salt/hearth taxes while asserting Segni\u2019s exemption.",
+      "limits": "Attributed allegation,not established exemption or certified arrest day. No native tax immunity,resource count or settlement ownership follows.",
+      "review": "petition_mandate_and_date_label_not_observed_native_state",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1378-SEGNI-CONDITIONAL-RELIEF",
+      "person_id": "CP-TOMMASO-SANSEVERINO",
+      "entity_id": "DLVA-0085",
+      "native_actor_id": null,
+      "role": "letter_date_conditional_release_mandate",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1378-06-17",
+        "latest": "1378-06-17",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-060",
+        "CES-061"
+      ],
+      "source_locators": {
+        "CES-060": "Appendix4:f40v,si est ita mandate and closing date",
+        "CES-061": "Production/backdating discussion; written label is not actual issue/receipt"
+      },
+      "statement": "The mandate directs the senator to release Gorius and restore the asses if the recited facts are true.",
+      "limits": "Conditional instruction,not actual release or settled tax law. Addressed title is not a researched tenure interval; no native office assignment.",
+      "review": "petition_mandate_and_date_label_not_observed_native_state",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1378-ROCCA-HEARING-MANDATE",
+      "person_id": "CP-TOMMASO-SANSEVERINO",
+      "entity_id": "DLVA-0085",
+      "native_actor_id": null,
+      "role": "letter_date_judicial_hearing_mandate",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1378-06-09",
+        "latest": "1378-06-09",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-060",
+        "CES-061"
+      ],
+      "source_locators": {
+        "CES-060": "Appendix5:f40v,petition,partibus convocatis and v id.Iunii dateline",
+        "CES-061": "Production/backdating discussion; written label is not actual issue/receipt"
+      },
+      "statement": "The senator is directed to hear a dispute alleging dispossession of a three-quarter castle share and decide summarily after hearing the parties.",
+      "limits": "Petition and hearing instruction,not a final title judgment or ownership transfer. Fractional allegations are not mapped onto a whole campaign region.",
+      "review": "petition_mandate_and_date_label_not_observed_native_state",
+      "automatic_assignment": false
+    }
+  ],
+  "unresearched_fields": [
+    "Actual production,dispatch,receipt and execution dates; edited letter labels are point attestations only",
+    "Original register images,petitions,case outcomes and basis of claimed exemption",
+    "No exact Segni/Rocca Sinibalda crosswalk join verified; nearby regions not substituted",
+    "Senator tenure,effective local jurisdiction,all native rulers/holdings/diplomacy/armies/institutions/religion"
+  ]
+}

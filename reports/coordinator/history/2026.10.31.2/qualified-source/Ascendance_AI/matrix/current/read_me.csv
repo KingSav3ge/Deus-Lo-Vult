@@ -1,0 +1,16 @@
+﻿topic,meaning
+Source,current checkout; baseline 604cf028b50d20f6a15d81c2c0cf018c8d63b083; see SOURCE_RECEIPT.json
+Counts,"93 campaign entries, 109 custom profiles, 42 historical behaviour phases; Rebels uses native profile."
+Authority,"Names, placements, profiles, era alternatives and registry links are extracted from the recorded source. Older matrices are reference only."
+Calendar,"{""campaign_start"": ""1180 summer"", ""major_content_cutoff_year"": 1780, ""minimal_event_support_through"": ""1800-01-01"", ""hard_stop_at_content_cutoffs"": false, ""intended_play"": ""open-ended continuation"", ""technical_engine_end_date"": ""9999 winter"", ""technical_end_date_note"": ""Distant scenario placeholder to avoid a victory deadline at either content cutoff; not a claim that engine calendars are mathematically unbounded. Actual M2EX continuation requires runtime testing."", ""event_support_status"": ""Scope policy; full historical event implementation remains pending. No automatic stop, annexation or faction deletion is scheduled at either date."", ""campaign_start_status"": ""editor_fixture_not_a_selected_playable_bookmark"", ""future_campaign_bookmarks"": ""provisional_event_based_start_points"", ""bookmark_policy_reference"": ""config/campaign-bookmarks.json"", ""registry_snapshot_dates_are_fixed_campaign_starts"": false}"
+Placement,Owned/zero-region status is editor state. It is not certification of a playable 1180 political settlement or an emergence trigger.
+Ratios,"Elective frontline threshold is our frontline strength / target frontline strength; military, production and free-force requirements still apply."
+Rival,"+140 conditional invasion priority. Alliance/truce/strength rules take precedence. No automatic war; directed, not reciprocal."
+Partner,Peacetime diplomacy and elective-invasion restraint; existing wars are handled normally. Not a starting treaty.
+Conditional,No explicit rival/partner preference; normal AI checks apply. Not permanent neutrality.
+Technical Rebels,Native slave_faction rules; no national personality assigned.
+Era alternatives,Scenario builder alternatives only; no automatic runtime switches or date-triggered polity creation.
+Historical phases,Research interpretations with original source IDs and confidence retained. Crosswalk relations can be broader than exact polity identity.
+Tuning,Numbers are design choices from the recorded profile source. No 0–100 historical precision invented.
+Implementation limits,"Internal pressures and named geographic goals remain prose. Event, ruler, succession and region-target integrations are pending."
+Matrix editing,"This is an export, not an importer. To change gameplay, edit Ascendance_AI/personalities.json, rebuild and validate the scenario. Spreadsheet edits alone do not affect game files."

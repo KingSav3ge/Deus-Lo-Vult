@@ -7,8 +7,9 @@ battle, end-turn and save/reload gates remain open.
 
 ## Source and candidate identity
 
-Use DLVA Source Edition `2026.10.30.2` from qualified `main` and record its exact
-publication SHA. The canonical `Ascendance_Editing` fixture retains 547 source
+Use the exact qualified DLVA Source Edition `2026.10.30.3` on `main` after
+checking its qualification/publication receipt, and record that source SHA.
+Assigning the candidate edition alone is not publication proof. The canonical `Ascendance_Editing` fixture retains 547 source
 assignments. Keep it separate from the manifest-pinned provisional runtime
 overlay, with 1,297 provisional rebel towns, 65 characters and 71 units.
 
@@ -16,6 +17,15 @@ The verified overlay scenario contains 93 faction blocks and 27 completely
 empty non-rebel actors. `slave` is a special populated rebel faction and is not a
 dormant candidate. No actors, settlements, leaders, units or selection entries
 are deleted, and no historical ownership is invented.
+
+Edition 2026.10.30.3 accepts source/research evidence only. Its native files,
+canonical registry, profiles and default overlay remain byte-identical to
+2026.10.30.2 (and the same native/overlay inputs in 2026.10.30.1). The lifecycle
+audit's 65 leaders, zero explicit heirs and 46 existing `spawned_on_event`
+removals are not a crash diagnosis or a new native change proposal. Its research
+packet does not assign rulers, ownership or dormant lifecycle state. Keep those
+observations separate from the unchanged, previously prepared declaration
+hypothesis below.
 
 Prepare a new external, scenario-only candidate:
 
@@ -107,8 +117,9 @@ failed. Those observations do not qualify the refined successor map.
    donor inputs with `tools/prepare_runtime_overlay.py --verify-donors-only` before
    staging. Hash the full control installation, canonical map, applied overlays,
    launch configuration and executable; record selected campaign/faction and args.
-2. Establish a **control for the exact selected native source**. This QA-only
-   edition changes no native file from 2026.10.30.1. A cache independently compiled
+2. Establish a **control for the exact selected native source**. This evidence-only
+   edition changes no native file from editions 2026.10.30.2 or 2026.10.30.1.
+   A cache independently compiled
    from these exact rasters may be reused with its recorded evidence. The older
    e47832b cache predates the one-pixel refinement and cannot qualify it. If no
    matching cache exists, preserve the old cache, rebuild against the successor,

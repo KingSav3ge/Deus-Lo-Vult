@@ -1,0 +1,407 @@
+{
+  "schema": "dlva-original023-failure-reproduction/1",
+  "execution_pin": "f0537aa2236b14391ee4cacf2272c2cdebd2ca65",
+  "false_PASS_receipt": "5ceded06c9ce2c8edce7086301366baf85021262",
+  "snapshot": "/workspace/dlva-campaign-newer-qa-20261031/provenance-history/failed023-ywhfgi1t",
+  "export_command": [
+    "git",
+    "archive",
+    "--format=tar",
+    "f0537aa2236b14391ee4cacf2272c2cdebd2ca65",
+    "campaigns",
+    "config/campaign-bookmarks.json",
+    "CURRENT-REGION-CROSSWALK.json",
+    "historical-registry/faction-registry.json",
+    "tools/build_campaign_candidates.py",
+    "tools/audit_campaign_build.py",
+    "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt",
+    "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+    "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_events.txt",
+    "tests/test_campaign_acceptance.py",
+    "tests/test_campaign_aquitaine_1337.py",
+    "tests/test_campaign_build_provenance.py",
+    "tests/test_campaign_candidates.py",
+    "tests/test_campaign_charter_1185.py",
+    "tests/test_campaign_charter_edition_1185.py",
+    "tests/test_campaign_confiscation_1337.py",
+    "tests/test_campaign_diplomacy_1337.py",
+    "tests/test_campaign_documents_1415.py",
+    "tests/test_campaign_moclin_1280.py",
+    "tests/test_campaign_policies.py",
+    "tests/test_campaign_provenance_inventory.py",
+    "tests/test_campaign_ratification_1444.py",
+    "tests/test_campaign_regency_1185.py",
+    "tests/test_campaign_research_1185.py",
+    "tests/test_campaign_schism_1378.py",
+    "tests/test_campaign_service_reception_1415.py",
+    "tests/test_campaign_transoxiana_1220.py",
+    "tests/test_campaign_varna_1444.py"
+  ],
+  "snapshot_inventory": {
+    "CURRENT-REGION-CROSSWALK.json": {
+      "bytes": 921975,
+      "sha256": "45edac643488fe285635e8daad9bc2ff973ec703118eb74412883d9d5c8813fe"
+    },
+    "campaigns/workstream-state.json": {
+      "bytes": 39405,
+      "sha256": "54fe04512384c7d07c3ced3c0a71fc56bfdcd318b38ae97a1151db9845510cf2"
+    },
+    "campaigns/README.md": {
+      "bytes": 9786,
+      "sha256": "8851056837bdb2a338caea03e0992f5c1d5c7698e7657a8a01e338d957d15911"
+    },
+    "config/campaign-bookmarks.json": {
+      "bytes": 6893,
+      "sha256": "820d5fe11a06eb70e14c1fb8521c3822c603db394316f04ed262acc55180204c"
+    },
+    "tests/test_campaign_service_reception_1415.py": {
+      "bytes": 2671,
+      "sha256": "ea46eaa85fdcc819056f8f648d3b21d060416d35078762dbcf7c63231967e719"
+    },
+    "tests/test_campaign_research_1185.py": {
+      "bytes": 2619,
+      "sha256": "5612c58dd0a6061cad061536aeef86b5b4e0f137472e12dd462754b54a817bec"
+    },
+    "tests/test_campaign_ratification_1444.py": {
+      "bytes": 2831,
+      "sha256": "a85da45ee7b3275937c5a5fe1bf037f5f3e80694dbf76a34d9e1b8a5e71666ed"
+    },
+    "tests/test_campaign_transoxiana_1220.py": {
+      "bytes": 2915,
+      "sha256": "f6038dcd39f5b418c870db9b70d4fd42d9f0236b87d7a6436792ac5a37b7d098"
+    },
+    "tests/test_campaign_confiscation_1337.py": {
+      "bytes": 2660,
+      "sha256": "92d8e8ca5ce0422e646493822865197905177b7e0469d872964dd0ec78bd38c4"
+    },
+    "tests/test_campaign_aquitaine_1337.py": {
+      "bytes": 2581,
+      "sha256": "60040b0a3c8d9c3f0445b3b2359545deadfd1c9b29e21b9414ceaf5e2423153c"
+    },
+    "tests/test_campaign_regency_1185.py": {
+      "bytes": 2702,
+      "sha256": "b3b34381e89f53c39d9b88ebd6de4c350078b092c46374f454d0d2774b515128"
+    },
+    "tests/test_campaign_acceptance.py": {
+      "bytes": 8890,
+      "sha256": "342bc230e9ac5562648d69c220309eb2e4a7db3134d7c51b0a5da78c7708dbad"
+    },
+    "tests/test_campaign_policies.py": {
+      "bytes": 2074,
+      "sha256": "d478d781caa96ad9427aec8744f9c431405775c1bbf3a819c6e0995f671769f2"
+    },
+    "tests/test_campaign_charter_edition_1185.py": {
+      "bytes": 2315,
+      "sha256": "ded79e15e470a4979aa7fecef90e675abf3b6732f5d17ebb9ddf2f38abac1cfa"
+    },
+    "tests/test_campaign_varna_1444.py": {
+      "bytes": 2725,
+      "sha256": "1ab29e4441f3bddd7ff490fc25c72ec42f9c5b8b3c3c51f5479d95677a04e4f5"
+    },
+    "tests/test_campaign_diplomacy_1337.py": {
+      "bytes": 2986,
+      "sha256": "f15399795efb7939638da444aa73480725b038cf2e2cd3c4faf61832bfeff8b7"
+    },
+    "tests/test_campaign_charter_1185.py": {
+      "bytes": 1837,
+      "sha256": "29ba1ef89fa98c382b31b8d278324e9eb20b2ca096e7b1ff4a4d72ca487cf424"
+    },
+    "tests/test_campaign_moclin_1280.py": {
+      "bytes": 2559,
+      "sha256": "588fcd5734e3302bf497d5ef39c2f809d56ee686910b8970516b353aed0db23c"
+    },
+    "tests/test_campaign_provenance_inventory.py": {
+      "bytes": 3798,
+      "sha256": "e1520653a4086951bb1d3a40a00723b092bd1b828358382a76ec5677a14f9fb9"
+    },
+    "tests/test_campaign_candidates.py": {
+      "bytes": 12061,
+      "sha256": "6097f8bb7bc640f14abdae807ce4033da4cd264a356363ae76d96c6b8775b23a"
+    },
+    "tests/test_campaign_build_provenance.py": {
+      "bytes": 4027,
+      "sha256": "cf02fba92fbb6232b4416717ad9615fbe8c768538952028d98a963de7e0a4bb5"
+    },
+    "tests/test_campaign_schism_1378.py": {
+      "bytes": 2260,
+      "sha256": "54bd30d0e231d2fe068b99792dba3ee58ecaa24d02722b30bdc2490d5bc5c1a3"
+    },
+    "tests/test_campaign_documents_1415.py": {
+      "bytes": 2868,
+      "sha256": "07bd8fdeea19e238063de6ebda8ba2bea7c615ba9a5ac70e873bbaa974725115"
+    },
+    "tools/audit_campaign_build.py": {
+      "bytes": 4738,
+      "sha256": "6b86a695442bcd28b5a37872aadfb4781861fa87f766eefad6793d3eed6b9a42"
+    },
+    "tools/build_campaign_candidates.py": {
+      "bytes": 27416,
+      "sha256": "4e5147c97e9240a84ddd21b2c219b7b6ef0a9492ccfec271e0dd5b5140d9150f"
+    },
+    "historical-registry/faction-registry.json": {
+      "bytes": 704846,
+      "sha256": "1f44e5b8aebd9eeeb83e05da9e533f109352c309b78a91395de7ef900ee5ee9f"
+    },
+    "campaigns/audit/batch-011-validation.json": {
+      "bytes": 6792,
+      "sha256": "594ead9e31ee5f7b1d9f512114a37368908a359d8abdfbd3c11d2361571b80ad"
+    },
+    "campaigns/audit/batch-020-validation.json": {
+      "bytes": 6612,
+      "sha256": "1f01b3d922753127504c9c768cf13c99dde52cb8865a048cb56ccc32cf6c092c"
+    },
+    "campaigns/audit/batch-003-validation.json": {
+      "bytes": 4925,
+      "sha256": "94fb70ad5dbfc7f06e1bccf04c432e08e46a6e6698a61a6f4c5f93b827162aa2"
+    },
+    "campaigns/audit/batch-005-validation.json": {
+      "bytes": 5144,
+      "sha256": "658a0fd0ce19edbc2135d018bc79e80e242599120c96be509c9e26922efaf989"
+    },
+    "campaigns/audit/acceptance-fixtures-005.json": {
+      "bytes": 5335,
+      "sha256": "7e80e6ccc5b7edd0a3c16f26d8f4a9c5f746377e9ef5a67c4c69045dbe18bbbd"
+    },
+    "campaigns/audit/batch-018-validation.json": {
+      "bytes": 6301,
+      "sha256": "5ced4b40bde34664b8fbf219ab81806da2f70900ea6d193ade8956a92059c8f4"
+    },
+    "campaigns/audit/batch-014-validation.json": {
+      "bytes": 6993,
+      "sha256": "5393daa4ffedcc142a26dc88a63a5ebc7e10d019b7ea8927dc91733c4ba91e66"
+    },
+    "campaigns/audit/batch-009-validation.json": {
+      "bytes": 6092,
+      "sha256": "9fb97a96e350732fc0c5bc0f4e9b669296e070a04b8a16ecd9d94028a08cdc22"
+    },
+    "campaigns/audit/batch-013-provenance.json": {
+      "bytes": 13653,
+      "sha256": "3e79aa6556288bcfd9217cf3377f27d1c2acab47e8bbd1c683121f4b143455b0"
+    },
+    "campaigns/audit/batch-010-validation.json": {
+      "bytes": 6384,
+      "sha256": "eaf5a3e6290338526b0b46d4d69faff7163a917aad5215409b538e5faac3d4bb"
+    },
+    "campaigns/audit/batch-022-validation.json": {
+      "bytes": 6826,
+      "sha256": "51c7c9999dc8e3ec3d0aa07fe1f7bbbd38e49908825dcb34788fcd412164d018"
+    },
+    "campaigns/audit/INPUT_COMPLETENESS_016.md": {
+      "bytes": 2249,
+      "sha256": "1abdf855242eee2d454474f467464d50de1a494608d5919e9f68c05c12cf8c0f"
+    },
+    "campaigns/audit/batch-021-validation.json": {
+      "bytes": 6589,
+      "sha256": "08bf268514200a9326305251e89b294f8b00efb4af694b8a11bf20f56096d5d0"
+    },
+    "campaigns/audit/batch-017-validation.json": {
+      "bytes": 6015,
+      "sha256": "d9a313d04b452021957d14b7c16a89db8f5c692554029a276fc57173665ea448"
+    },
+    "campaigns/audit/batch-008-validation.json": {
+      "bytes": 5248,
+      "sha256": "db9938e4c13ef1cdf65ff3da65dfdf13a81240ae5c6d530a741a838b187d2304"
+    },
+    "campaigns/audit/POLICY_FIX_007.md": {
+      "bytes": 1642,
+      "sha256": "1778d728f96ab0a8afab3adc13676d155f611db5f891ef468caa2541de0df72c"
+    },
+    "campaigns/audit/batch-002-validation.json": {
+      "bytes": 5204,
+      "sha256": "713d4c202766aba3f8461bdb743c177d115bfde444f84a6928268985d0979be0"
+    },
+    "campaigns/audit/batch-016-validation.json": {
+      "bytes": 13423,
+      "sha256": "d5dd205750459639519f48b1c4dad3b4b291b21abb901fdd7315328f60990781"
+    },
+    "campaigns/audit/PROVENANCE_FIX_013.md": {
+      "bytes": 1966,
+      "sha256": "f79a3acb73e175ba1dcd67e08c6af9620ea664b7bb7706fc552330f6927a446f"
+    },
+    "campaigns/audit/source-receipt.json": {
+      "bytes": 3789,
+      "sha256": "9ebccfac68134617b1349de22eef526d4c55067e03c523bf1b0eec2137990d05"
+    },
+    "campaigns/audit/batch-016-fixture-results.json": {
+      "bytes": 6577,
+      "sha256": "4b721bea6dbdbd42ad41557e4846888427d275fc06f20221e5ded6ed0de457dc"
+    },
+    "campaigns/audit/batch-004-validation.json": {
+      "bytes": 5449,
+      "sha256": "3cc01878289c428ea2cdc74e7fa14131101561ae844085da18716781d550dddb"
+    },
+    "campaigns/audit/batch-007-validation.json": {
+      "bytes": 5094,
+      "sha256": "be7e500c0afe7cc551eb35d54917838d45cdd63c4f41d8661863948ac7482b29"
+    },
+    "campaigns/audit/ACCEPTANCE_FIX_005.md": {
+      "bytes": 3257,
+      "sha256": "9f7475485cdba27cd21bd2a010506db3599d1af493a4a34b77da7c5f9d137314"
+    },
+    "campaigns/audit/batch-001-validation.json": {
+      "bytes": 3667,
+      "sha256": "9cf10daf70b45c7b347c4ec52d216c2a68110e40e9f2532565adbf1b29485d60"
+    },
+    "campaigns/audit/EXACT_INPUTS_015.md": {
+      "bytes": 1994,
+      "sha256": "2d10de983b6a63825ab34fcdcf7dae262b1f73438fc31f1347320c46446a383f"
+    },
+    "campaigns/audit/batch-006-validation.json": {
+      "bytes": 5250,
+      "sha256": "dc8cc5bc89cf69b0cfe591ff3342b90574e481749e75468028a666d6c20d510a"
+    },
+    "campaigns/audit/batch-019-validation.json": {
+      "bytes": 6431,
+      "sha256": "b286c86b4e79b9aff086d627a602d815f76220deb3efd50bb3553c4f66116a85"
+    },
+    "campaigns/audit/batch-015-exact-inputs.json": {
+      "bytes": 16050,
+      "sha256": "dd21e19bd8316a80f97c1e9fb749ae5f32c7a49b58a3717646cf7b297ab9ab78"
+    },
+    "campaigns/audit/batch-012-validation.json": {
+      "bytes": 6923,
+      "sha256": "60cbed781cad5ff18ed6da82faa96af6262c2cce98079b23a7357e9741f9dd6d"
+    },
+    "campaigns/scenarios/campaign_1066.json": {
+      "bytes": 634,
+      "sha256": "f61f87ec66749bd7fd98f48c13904a919d7a47cf9ee7d0a1747edd782d57dbd3"
+    },
+    "campaigns/scenarios/campaign_1220.json": {
+      "bytes": 628,
+      "sha256": "3fbbf29ce130d311ec161243160a4dad21a60953c9b4da7da275619c9d901496"
+    },
+    "campaigns/scenarios/campaign_1444.json": {
+      "bytes": 744,
+      "sha256": "099ae8a52ae50c4d790e8887d4da5d9828ef49703e38662d2ec4554da8261206"
+    },
+    "campaigns/scenarios/campaign_1096.json": {
+      "bytes": 646,
+      "sha256": "48a58eb151b6a424a44bd9bf9f94097246728baa3b4b3b452b8ad3b9d7dea461"
+    },
+    "campaigns/scenarios/campaign_1337.json": {
+      "bytes": 817,
+      "sha256": "d581495603944b195885e655307c7e3a7369029f183e33e570c529eb789b126c"
+    },
+    "campaigns/scenarios/campaign_1415.json": {
+      "bytes": 761,
+      "sha256": "9e31866c26492b1a79c361c321eaa282f4f705c7a9cbf4ef81e6acdd088e3db6"
+    },
+    "campaigns/scenarios/campaign_1280.json": {
+      "bytes": 597,
+      "sha256": "1bbd0eb2f443001b460557fbde4f3c21bccb73d52b10ed1f1d30fc5b74f81e1d"
+    },
+    "campaigns/scenarios/campaign_1185.json": {
+      "bytes": 684,
+      "sha256": "fea421d9d83c1a09b5657fd242ba747ec73bb61bc85366aac5a3890af621c4eb"
+    },
+    "campaigns/scenarios/campaign_1378.json": {
+      "bytes": 644,
+      "sha256": "15f0c7b2e0c1eb3b852fb26438a6453cc31702dadcfd9c77be17ba1d76c0fef9"
+    },
+    "campaigns/events/sources.json": {
+      "bytes": 33079,
+      "sha256": "ab5a31e46bdf82b1505fed8f4cae0d036deac8738ddddea6710e4c54f7f67fd9"
+    },
+    "campaigns/events/catalogue.json": {
+      "bytes": 24738,
+      "sha256": "b7909ffd6b01cf5915630594209b7dc332fa49bc164cb3c33ff8028a1bb1ea2f"
+    },
+    "campaigns/research/1066-norman-norwegian.json": {
+      "bytes": 8602,
+      "sha256": "b34242d4126ed9906d23a14bb0b10ba073ec753d6ade84130f7aea423f31ed5b"
+    },
+    "campaigns/research/1280-moclin.json": {
+      "bytes": 3264,
+      "sha256": "47384b9c7340525c70bbcea3677e496c3d17ad8d52b6ca7594c0c337aa3fd53b"
+    },
+    "campaigns/research/1337-aquitaine.json": {
+      "bytes": 3788,
+      "sha256": "2a07a6d6bf94d2247c18a00187a5c354f779a9997b35e62d6ceb4d68ad791963"
+    },
+    "campaigns/research/1378-papal-claims.json": {
+      "bytes": 3959,
+      "sha256": "b36d5b9967ed36e61a91affa3e1d2f60595aec38774683542ca2a8e69c399a1d"
+    },
+    "campaigns/research/1185-acre-charter.json": {
+      "bytes": 4279,
+      "sha256": "bbcd6cd2674e245679c99afed647271937246a497421e8070ee4c6b7be9f3009"
+    },
+    "campaigns/research/README.md": {
+      "bytes": 15134,
+      "sha256": "686d35870258861ff74779267bd52005936a234356b3f8d24c9d823739db6a71"
+    },
+    "campaigns/research/1066-succession.json": {
+      "bytes": 6398,
+      "sha256": "af7559e06be665edf8388e0422d9d42d8be1619a367f041f9b162c0a7c0de710"
+    },
+    "campaigns/research/1096-papal-institutions.json": {
+      "bytes": 3996,
+      "sha256": "c85eed254ebcf817ab46e9213f0e4aa24e21afc6698e454be16178f539640f57"
+    },
+    "campaigns/research/1220-transoxiana.json": {
+      "bytes": 3943,
+      "sha256": "3e0163a52b591a51a9b174a00ba17cc840ee647680662760d2c534e0b9c3470d"
+    },
+    "campaigns/research/1185-regency-attestation.json": {
+      "bytes": 2812,
+      "sha256": "eab23902cec06e8cb7a68cbed6124e9be621479e83c2400411e9d55e57b2d0ec"
+    },
+    "campaigns/research/1415-constance-indenture.json": {
+      "bytes": 4096,
+      "sha256": "34bdbb21de9285ac13e5d0f502af05588d02e252c81accbaa7d1d4503ea81870"
+    },
+    "campaigns/research/1444-varna-diplomacy.json": {
+      "bytes": 3771,
+      "sha256": "74bd5d8a1a54de550b7b8c93bdde44128a54cc57c02b42958c0abff4393d26e8"
+    },
+    "campaigns/research/1444-ratification-review.json": {
+      "bytes": 3875,
+      "sha256": "c37b48b293a6bbd09b5af03e9675e13ad759b559281ef2979609b1e7de9c0e40"
+    },
+    "campaigns/research/1337-confiscation-dossier.json": {
+      "bytes": 3938,
+      "sha256": "2101a9405fcace4c1c16601b6ee4990ba9bd7479513be022843bbc2cb744011f"
+    },
+    "campaigns/research/1337-local-diplomacy.json": {
+      "bytes": 3696,
+      "sha256": "ad5cfafe2830fa51bcc81719cee2f5024634c418912ed16ad5c3bc7bf1e172ca"
+    },
+    "campaigns/research/1415-service-reception.json": {
+      "bytes": 3964,
+      "sha256": "4aa8f7f634023236366a6e357aa5c59112fc208a94d32b3cec7e452f8993a78a"
+    },
+    "campaigns/research/1185-jerusalem-succession.json": {
+      "bytes": 5105,
+      "sha256": "ae4d3391c4deecaeca53e4cfb9443df621cfdd17fcafa7c424690f1392f60818"
+    },
+    "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+      "bytes": 377599,
+      "sha256": "5b1da5af9f007fcafea600bbc9125789194902c3b28e3c9f9fe9518e0550ac85"
+    },
+    "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_events.txt": {
+      "bytes": 66,
+      "sha256": "f81be0bc329bf19c5f8d892d347639f639ac80dc60e7edf11e9881758400c447"
+    },
+    "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt": {
+      "bytes": 81722,
+      "sha256": "1f2ffbe942bae3ddfd6f33d92ff0d1a4eff730bac18a61cc318123bbe8fd4bd3"
+    }
+  },
+  "test_identifier": "test_campaign_documents_1415.Documents1415Tests.test_access_limit_survives_build_and_notices_have_no_effects",
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_campaign_documents_1415.Documents1415Tests.test_access_limit_survives_build_and_notices_have_no_effects"
+  ],
+  "cwd": "/workspace/dlva-campaign-newer-qa-20261031/provenance-history/failed023-ywhfgi1t/tests",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "test_access_limit_survives_build_and_notices_have_no_effects (test_campaign_documents_1415.Documents1415Tests.test_access_limit_survives_build_and_notices_have_no_effects) ... FAIL\n\n======================================================================\nFAIL: test_access_limit_survives_build_and_notices_have_no_effects (test_campaign_documents_1415.Documents1415Tests.test_access_limit_survives_build_and_notices_have_no_effects)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/dlva-campaign-newer-qa-20261031/provenance-history/failed023-ywhfgi1t/tests/test_campaign_documents_1415.py\", line 27, in test_access_limit_survives_build_and_notices_have_no_effects\n    self.assertEqual(x['event']['kind'],'dated_notice');self.assertEqual(x['event']['execution']['effects'],[]);self.assertIsNone(x['event']['execution']['adapter'])\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'historical_context' != 'dated_notice'\n- historical_context\n+ dated_notice\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.062s\n\nFAILED (failures=1)\n",
+  "source_snapshot_unchanged": true,
+  "reproduced": true,
+  "full189_old_or_corrected_suite_rerun": false,
+  "native_runtime_tested": false
+}

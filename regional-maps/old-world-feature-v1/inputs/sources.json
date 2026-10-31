@@ -1,0 +1,44 @@
+{
+  "id": "F01-upper-rhone",
+  "baseline_commit": "61422607177de62a4ea4b076778196146d21be43",
+  "baseline_edition": "2026.10.30.3",
+  "baseline_build_sha256": "3062e41dc69fde3f2a678f6d2f97fe0a893df5eeeea59d7a14904d93e40e5ef1",
+  "terrain_control_id": "06-british-isles",
+  "terrain_control_commit": "b3cdae8ecab3286646d4af6c2730234249730cc6",
+  "terrain_control_manifest_sha256": "5c34e7199f4f86cde897b060c3edcd51acaeff973012b232b811836c40a2ced1",
+  "method_archive_sha256": "514b92eb7e6a1968a1c9d3cc85d00af5bcd2606c6b544d73067a7b4149ad21e8",
+  "projection_sha256": "91930c4453ce83ce23076bd32f57bfebb841d5e42901aa78537d2570cb4a4a3a",
+  "source_geometry_archive_path": "sources/ne_10m_rivers_lake_centerlines.geojson",
+  "source_geometry_sha256": "bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a",
+  "source_url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/693f11422f4e08d2da4566b854dda53eb7c39fb3/geojson/ne_10m_rivers_lake_centerlines.geojson",
+  "source_scale": "Natural Earth 1:10 million; generalized modern river geometry, not a surveyed medieval channel",
+  "selected_reference_sha256": "cae6ad4594f83790f965e4acae6b15e8aec012a05dfe2b682285f16f18663963",
+  "fixed_projected_reference_sha256": "0e90e720533a44d4a251b1f0ef310862bcce83ffb5e856d3ab5faf4c66ae9d1b",
+  "source_component_anchor_image_xy": [
+    2990,
+    687
+  ],
+  "region_box_half_open": [
+    2964,
+    683,
+    2995,
+    699
+  ],
+  "reference_fixed_units_per_regional_tile": 1000000,
+  "routing_node_cost_scale": 1000000,
+  "routing_squared_distance_weight": 4,
+  "routing_maximum_reference_distance_tiles_numerator": 3,
+  "routing_maximum_reference_distance_tiles_denominator": 4,
+  "protected_new_feature_marker_buffer_region_tiles": 1,
+  "native_coordinate_note": "Current cropped frame. Region image centres are edge+(x+.5,-y-.5)*resolution; projection origin already includes521column crop. Do not subtract521again.",
+  "routing_policy": "Derive the unbranched native Rh\u00f4ne component from the exact existing white anchor. Preserve every nonblue feature at its current position. Reroute only maximal blue-only runs between their fixed nonblue or marker endpoints, on existing land inside the reference-distance bound. Preserve all town/port feature pixels; forbid new blue pixels within one regional tile of markers while allowing unchanged old blue pixels. Retained feature pixels and cardinal neighbours are excluded except fixed endpoints. Use exact rational squared distance to fixed-point reference segments and integer positive Dijkstra costs; deterministic lexicographic coordinate tie break. No height term or terrain modification.",
+  "index": 1,
+  "source_feature_selector": {
+    "name": "Rh\u00f4ne",
+    "rivernum": 255,
+    "featurecla": "River",
+    "line_indices": [
+      0
+    ]
+  }
+}

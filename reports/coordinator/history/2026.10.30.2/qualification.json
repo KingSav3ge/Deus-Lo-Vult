@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "edition": "2026.10.30.2",
+  "qualification": "source_editor_checkpoint",
+  "baseline": "267cbba0dc33123a3721315186577ed625953c8d",
+  "scope": "Systems/QA runtime diagnostics; no new owner delivery or native/research source changes.",
+  "unit_tests": {
+    "status": "PASS",
+    "executed": 89,
+    "failed": 0,
+    "skipped": 0,
+    "runtime_source_regressions": 18,
+    "runtime_identity_regressions": 13,
+    "evidence": "reports/coordinator/unit-tests.txt"
+  },
+  "ai_decisions": {
+    "status": "PASS",
+    "profiles": 109,
+    "cases": 872
+  },
+  "matrix": {
+    "status": "PASS",
+    "checks": 16,
+    "registry_links": 366,
+    "phases": 42,
+    "sources": 110
+  },
+  "runtime_source": {
+    "status": "PASS",
+    "control_checks": 31,
+    "external_hypothesis_checks": 32,
+    "actors": 93,
+    "source_report": "reports/coordinator/runtime-source-preflight.json",
+    "hypothesis_report": "reports/coordinator/runtime-hypothesis-preflight.json",
+    "native_tested": false
+  },
+  "runtime_identity_collector": {
+    "fixture_tests_passed": 13,
+    "source_owned_files_validated": 432,
+    "effective_expected_installed_files": 18690,
+    "recorded_executable_identities": 2,
+    "actual_installed_capture": false,
+    "native_executed": false,
+    "report": "reports/coordinator/runtime-identity-source-validation.json"
+  },
+  "registry_context": {
+    "status": "PASS_PORTABLE_SOURCE_CONTEXT_ONLY",
+    "actors": 93,
+    "registry_records": 366,
+    "sources": 110,
+    "formation_designs": 33,
+    "empty_actors": 27,
+    "empty_actors_without_registry_correspondence": 8,
+    "empty_with_provisional_present_research_refs": 5,
+    "report": "reports/coordinator/runtime-registry-context.json"
+  },
+  "invariants": {
+    "all391_native_files_unchanged_from_prior_edition": true,
+    "recorded_overlay_unchanged": true,
+    "registry_source_unchanged": true,
+    "personality_settings_unchanged": true,
+    "map_proofs_and_ownership_unchanged": true
+  },
+  "source_and_package_gates": "Final current-build report and external publication receipts record exact source/archive/extraction gates. They are checked after sealing the payload.",
+  "native_qualification": "not_run_missing_intended_windows_target",
+  "prior_evidence": "reports/coordinator/history/2026.10.30.1/",
+  "dispatch": "Owner work orders prepared, not sent; no live chat access or observer started."
+}

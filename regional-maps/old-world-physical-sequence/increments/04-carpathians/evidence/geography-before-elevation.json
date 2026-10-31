@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "checks": {
+    "existing_16_physical_checks_pass_before_elevation": true,
+    "reference_land_water_sentinels_match": true,
+    "Tatra_Transylvania_and_Pannonia_connected_on_land_or_existing_crossings": true
+  },
+  "points": [
+    {
+      "name": "Tatra massif",
+      "lon_lat": [
+        20.1,
+        49.2
+      ],
+      "image_xy": [
+        3160,
+        632
+      ],
+      "expected_land": true,
+      "actual_land": true,
+      "pass": true
+    },
+    {
+      "name": "Transylvanian interior",
+      "lon_lat": [
+        24.5,
+        46.5
+      ],
+      "image_xy": [
+        3255,
+        686
+      ],
+      "expected_land": true,
+      "actual_land": true,
+      "pass": true
+    },
+    {
+      "name": "Pannonian interior",
+      "lon_lat": [
+        20,
+        47
+      ],
+      "image_xy": [
+        3177,
+        676
+      ],
+      "expected_land": true,
+      "actual_land": true,
+      "pass": true
+    },
+    {
+      "name": "Black Sea water",
+      "lon_lat": [
+        30,
+        44
+      ],
+      "image_xy": [
+        3366,
+        737
+      ],
+      "expected_land": false,
+      "actual_land": false,
+      "pass": true
+    }
+  ],
+  "reference_land_to_authored_water_cells_in_window": 553,
+  "reference_water_to_retained_land_cells_in_window": 0,
+  "coastline_disposition": "Unchanged: no verified coastline defect found in this bounded pass. Current geography is the pinned generalized Natural Earth land/lake source with declared gameplay water cuts and retained marker carriers. Land-water sentinels, shared-node signs and mainland/crossing connectivity pass. This does not certify every local or medieval shoreline.",
+  "native_runtime_tested": false
+}

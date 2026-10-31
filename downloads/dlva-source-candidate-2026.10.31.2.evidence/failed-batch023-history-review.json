@@ -1,0 +1,141 @@
+{
+  "schema": "dlva-campaign-batch023-provenance-history-review/1",
+  "status": "PASS_HISTORY_PRESERVED_CORRECTION_QUALIFIED",
+  "consolidation_judgment": "Use only corrected implementation33f3f87 / superseding receiptba1d6ad as the current batch023 qualification. Preserve the failed implementation, false PASS receipt, owner supersession and independent failure transcript as historical evidence; never count the old f053/5ced pair as passed.",
+  "checks": {
+    "upstream_dossier_and_ratification_pair_pins_verified": true,
+    "failed_impl_parent_ratification_receipt": true,
+    "false_receipt_direct_child_failed_impl": true,
+    "corrective_impl_direct_child_false_receipt": true,
+    "superseding_receipt_direct_child_corrective_impl": true,
+    "original_false_receipt_retrievable_byte_exact": true,
+    "initial_receipt_claimed189_passed_against_failed_pin": true,
+    "targeted_original_failure_independently_reproduced_exit1": true,
+    "old_snapshot_unchanged_by_targeted_run": true,
+    "failure_metadata_names_old_pins_test_and_counts": true,
+    "initial_false_receipt_embedded_complete_typed_JSON_identity": true,
+    "premature_test_completion_not_gated_explicitly_admitted": true,
+    "failure_evidence_unchanged_corrective_to_final": true,
+    "only_test_scope_ledger_and_new_failure_evidence_corrected": true,
+    "corrective_impl_preserves_failed_research_production_native_bytes": true,
+    "final_receipt_only_validation_and_ledger_metadata": true,
+    "final_receipt_tested_pin_is_corrective_not_failed": true,
+    "final_receipt_explicitly_supersedes_false_PASS": true,
+    "corrected_test_keeps_all_timeline_no_effect_and_null_adapter_assertions": true,
+    "separate_AI_evidence_confirms_corrected189_only": true
+  },
+  "upstream_research_pairs": [
+    {
+      "name": "1337-dossier",
+      "implementation": "41c77824a684711c54da59edcd7d860718d5febd",
+      "implementation_parent": "6608d2f48f07ee51a2183a4f00bb043e71371360",
+      "receipt": "d0980b6ff425eb2d4eb7f6304c310d46c331d810",
+      "receipt_parent": "41c77824a684711c54da59edcd7d860718d5febd",
+      "receipt_changed_paths": [
+        "campaigns/audit/batch-021-validation.json",
+        "campaigns/workstream-state.json"
+      ],
+      "owner_tested_commit": "41c77824a684711c54da59edcd7d860718d5febd",
+      "owner_reported_tests": {
+        "passed": 177,
+        "prior": 171,
+        "new": 6
+      },
+      "source_only_pair_provenance_ok": true
+    },
+    {
+      "name": "1444-ratification",
+      "implementation": "8a63f67f0cb4c449c184d75c5b8bea02a05ac542",
+      "implementation_parent": "d0980b6ff425eb2d4eb7f6304c310d46c331d810",
+      "receipt": "229fbb4fbbedc827c6a98cf4ce6954d9a1ce1069",
+      "receipt_parent": "8a63f67f0cb4c449c184d75c5b8bea02a05ac542",
+      "receipt_changed_paths": [
+        "campaigns/audit/batch-022-validation.json",
+        "campaigns/workstream-state.json"
+      ],
+      "owner_tested_commit": "8a63f67f0cb4c449c184d75c5b8bea02a05ac542",
+      "owner_reported_tests": {
+        "passed": 183,
+        "prior": 177,
+        "new": 6
+      },
+      "source_only_pair_provenance_ok": true
+    }
+  ],
+  "failed_implementation": "f0537aa2236b14391ee4cacf2272c2cdebd2ca65",
+  "false_PASS_receipt_commit": "5ceded06c9ce2c8edce7086301366baf85021262",
+  "raw_false_receipt_git_locator": "5ceded06c9ce2c8edce7086301366baf85021262:campaigns/audit/batch-023-validation.json",
+  "raw_false_receipt_sha256": "1ff4251494f1285cf96b8c798436f46759f823601d56a65b9d66598aa2955f96",
+  "preserved_false_receipt_canonical_JSON_sha256": "211d560589f29dffb4469f3c6356889c893d4dae52e046dbd049888434061ab2",
+  "corrective_implementation": "33f3f87c18fc5e2c2813fdbf5ed68245da4fed89",
+  "superseding_metadata_receipt": "ba1d6adbcb642e618d97fb75c8b8929611143fee",
+  "owner_failure_history_path": "campaigns/audit/batch-023-initial-result.json",
+  "owner_failure_history_sha256": "515c6d7221c3a6b20694744f00fe46d2c416223d1121f55e33c7fcdf81f6a72e",
+  "original_failure": {
+    "test": "test_campaign_documents_1415.Documents1415Tests.test_access_limit_survives_build_and_notices_have_no_effects",
+    "original_source_line": 27,
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_campaign_documents_1415.Documents1415Tests.test_access_limit_survives_build_and_notices_have_no_effects"
+    ],
+    "exit_code": 1,
+    "assertion": "'historical_context' != 'dated_notice'",
+    "stdout_artifact": "initial023-targeted-failure.stdout.txt",
+    "stderr_artifact": "initial023-targeted-failure.stderr.txt",
+    "only_one_original_test_independently_rerun": true,
+    "full189_original_counts_are_owner_correction_metadata": {
+      "run": 189,
+      "passed": 188,
+      "failed": 1
+    }
+  },
+  "fixture_assessment": "The old test incorrectly required every1415 timeline item to be dated_notice. The new service-review record is historical_context, while original Constance/Tunstall notices remain dated_notice and the new Protest record also remains dated_notice. Correcting the old kind check to its original two IDs retains effects=[] and adapter=None checks for every record and all null-state checks; no research/production behavior changed.",
+  "corrected_execution_evidence": {
+    "owner": "ai_delivery separate run; not rerun here",
+    "implementation": "33f3f87c18fc5e2c2813fdbf5ed68245da4fed89",
+    "executed": 189,
+    "exit_code": 0,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "suite_record": "/workspace/dlva-campaign-newer-qa-20261031/1415-corrected/execution-cqjkgifa/campaign-suite.json",
+    "suite_record_sha256": "f5ff1c1a8f3bfd390bde208993adff2c3759dbf756985fee5b8110a9c22d7088",
+    "suite_log_sha256": "fe5ec2877cf5ae7a18e8e3350abf35a38460e6bf1942e58dd1b62e072af510ee"
+  },
+  "artifacts": {
+    "original-false-PASS-receipt.json": {
+      "bytes": 7010,
+      "sha256": "1ff4251494f1285cf96b8c798436f46759f823601d56a65b9d66598aa2955f96"
+    },
+    "initial023-targeted-failure.json": {
+      "bytes": 17577,
+      "sha256": "a3f6b6470ed8d6b61b4512466a1820d26572c32c035f700d24f2e9e8714b1aaf"
+    },
+    "initial023-targeted-failure.stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "initial023-targeted-failure.stderr.txt": {
+      "bytes": 1167,
+      "sha256": "407209681f12220029e636d0cfd265a6317552ed0d1c68047fb6125e0674a66d"
+    },
+    "notice-test-scope-correction.patch": {
+      "bytes": 1335,
+      "sha256": "dcebc468935b9a0da2b6ac17bfd5341eca1326ee06bcd35c68ebd680492f2ec2"
+    }
+  },
+  "scope_limits": {
+    "owner_artifacts_rewritten": false,
+    "source_changes": false,
+    "corrected189_suite_rerun_here": false,
+    "historical_truth_authenticated": false,
+    "private_source_bundle_or_donor_access": false,
+    "native_runtime": false,
+    "public_post_or_merge_or_push": false,
+    "frozen_package_B_modified": false
+  }
+}

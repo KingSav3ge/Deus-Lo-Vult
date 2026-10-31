@@ -1,0 +1,3963 @@
+{
+  "status": "PASS",
+  "checks": {
+    "baseline_method_archive_and_candidate_native_inventory_exact": true,
+    "feature_raster_unchanged_from_baseline": true,
+    "cropped_sparse_ledger_76_retained_targets_match_all_11_red_and_65_yellow_pixels": true,
+    "all_retained_sparse_targets_land_positive_exact_RGB_and_avoid_protected_objects": true,
+    "all_2469_town_port_3x3_physical_platforms_exact": true,
+    "prior_accepted_river_source_fix_unchanged": true
+  },
+  "baseline_commit": "61422607177de62a4ea4b076778196146d21be43",
+  "candidate_manifest_sha256": "bb079de9ce7a95f4b6ca8d6f7000623663daae878e85dfdc651199397d45941d",
+  "candidate_id": "H05-conservative-old-world",
+  "method_archive_sha256": "514b92eb7e6a1968a1c9d3cc85d00af5bcd2606c6b544d73067a7b4149ad21e8",
+  "sparse_cropped_ledger": {
+    "path": "terrain-audit/world-candidate-v3/sparse-feature-disposition.json",
+    "sha256": "36c754e6547e7fd28268e0ded092cabf71bac8af1624bacf007e588f18907e9e"
+  },
+  "features_sha256": "801a173e7a58eee729ddc04cee45bdc8eb107dba832e86695d645e47d74a1d88",
+  "cliff_diagnostics": {
+    "retained": 65,
+    "raw_source_support": 65,
+    "baseline_encoded_support": 55,
+    "candidate_encoded_support": 55,
+    "lost_encoded_support": [
+      [
+        3129,
+        740
+      ]
+    ]
+  },
+  "sparse_features": [
+    {
+      "kind": "volcano_red",
+      "source_component": 1,
+      "reference": "Vesuvius",
+      "image_xy": [
+        3131,
+        803
+      ],
+      "game_xy": [
+        3131,
+        1236
+      ],
+      "reference_url": "https://volcano.si.edu/volcano.cfm?vn=211020",
+      "source_raw_height_metres": 396.3071594238281,
+      "baseline_encoded_height_metres": 410.2901611328125,
+      "candidate_encoded_height_metres": 410.2901611328125,
+      "source_raw_5x5_land_relief_metres": 396.3071594238281,
+      "baseline_encoded_5x5_land_relief_metres": 372.9910583496094,
+      "candidate_encoded_5x5_land_relief_metres": 372.9910583496094,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true
+    },
+    {
+      "kind": "volcano_red",
+      "source_component": 2,
+      "reference": "Etna",
+      "image_xy": [
+        3160,
+        866
+      ],
+      "game_xy": [
+        3160,
+        1173
+      ],
+      "reference_url": "https://volcano.si.edu/volcano.cfm?vn=211060",
+      "source_raw_height_metres": 2252.57568359375,
+      "baseline_encoded_height_metres": 2237.9462890625,
+      "candidate_encoded_height_metres": 2797.432861328125,
+      "source_raw_5x5_land_relief_metres": 1875.8984375,
+      "baseline_encoded_5x5_land_relief_metres": 1864.9552001953125,
+      "candidate_encoded_5x5_land_relief_metres": 2200.647216796875,
+      "distance_to_water_region_tiles": 4.0,
+      "exact_RGB_and_land_and_marker_exclusion": true
+    },
+    {
+      "kind": "volcano_red",
+      "source_component": 3,
+      "reference": "Harrat Ithnayn",
+      "image_xy": [
+        3660,
+        1098
+      ],
+      "game_xy": [
+        3660,
+        941
+      ],
+      "reference_url": "https://volcano.si.edu/volcano.cfm?vn=231050",
+      "source_raw_height_metres": 1199.8404541015625,
+      "baseline_encoded_height_metres": 1193.5714111328125,
+      "candidate_encoded_height_metres": 1193.5714111328125,
+      "source_raw_5x5_land_relief_metres": 236.1392822265625,
+      "baseline_encoded_5x5_land_relief_metres": 223.7945556640625,
+      "candidate_encoded_5x5_land_relief_metres": 223.7945556640625,
+      "distance_to_water_region_tiles": 56.60388679233962,
+      "exact_RGB_and_land_and_marker_exclusion": true
+    },
+    {
+      "kind": "volcano_red",
+      "source_component": 4,
+      "reference": "Harrat Khaybar",
+      "image_xy": [
+        3661,
+        1120
+      ],
+      "game_xy": [
+        3661,
+        919
+      ],
+      "reference_url": "https://volcano.si.edu/volcano.cfm?vn=231060",
+      "source_raw_height_metres": 1584.9154052734375,
+      "baseline_encoded_height_metres": 1566.5625,
+      "candidate_encoded_height_metres": 1566.5625,
+      "source_raw_5x5_land_relief_metres": 372.0250244140625,
+      "baseline_encoded_5x5_land_relief_metres": 372.990966796875,
+      "candidate_encoded_5x5_land_relief_metres": 372.990966796875,
+      "distance_to_water_region_tiles": 41.86884283091664,
+      "exact_RGB_and_land_and_marker_exclusion": true
+    },
+    {
+      "kind": "volcano_red",
+      "source_component": 5,
+      "reference": "Haruj",
+      "image_xy": [
+        3254,
+        1084
+      ],
+      "game_xy": [
+        3254,
+        955
+      ],
+      "reference_url": "https://volcano.si.edu/volcano.cfm?vn=225007",
+      "source_raw_height_metres": 817.07275390625,
+      "baseline_encoded_height_metres": 820.580322265625,
+      "candidate_encoded_height_metres": 820.580322265625,
+      "source_raw_5x5_land_relief_metres": 189.433349609375,
+      "baseline_encoded_5x5_land_relief_metres": 186.49554443359375,
+      "candidate_encoded_5x5_land_relief_metres": 186.49554443359375,
+      "distance_to_water_region_tiles": 65.30696746902278,
+      "exact_RGB_and_land_and_marker_exclusion": true
+    },
+    {
+      "kind": "volcano_red",
+      "source_component": 6,
+      "reference": "Harrat Kishb",
+      "image_xy": [
+        3696,
+        1176
+      ],
+      "game_xy": [
+        3696,
+        863
+      ],
+      "reference_url": "https://volcano.si.edu/volcano.cfm?vn=231071",
+      "source_raw_height_metres": 1040.2574462890625,
+      "baseline_encoded_height_metres": 1044.375,
+      "candidate_encoded_height_metres": 1044.375,
+      "source_raw_5x5_land_relief_metres": 240.985595703125,
+      "baseline_encoded_5x5_land_relief_metres": 223.794677734375,
+      "candidate_encoded_5x5_land_relief_metres": 223.794677734375,
+      "distance_to_water_region_tiles": 42.42640687119285,
+      "exact_RGB_and_land_and_marker_exclusion": true
+    },
+    {
+      "kind": "volcano_red",
+      "source_component": 7,
+      "reference": "Waw an Namous",
+      "image_xy": [
+        3266,
+        1133
+      ],
+      "game_xy": [
+        3266,
+        906
+      ],
+      "reference_url": "https://volcano.si.edu/volcano.cfm?vn=225008",
+      "source_raw_height_metres": 442.4893493652344,
+      "baseline_encoded_height_metres": 447.5892639160156,
+      "candidate_encoded_height_metres": 447.5892639160156,
+      "source_raw_5x5_land_relief_metres": 55.667510986328125,
+      "baseline_encoded_5x5_land_relief_metres": 74.59820556640625,
+      "candidate_encoded_5x5_land_relief_metres": 74.59820556640625,
+      "distance_to_water_region_tiles": 113.00442469213318,
+      "exact_RGB_and_land_and_marker_exclusion": true
+    },
+    {
+      "kind": "volcano_red",
+      "source_component": 8,
+      "reference": "Tarso Voon",
+      "image_xy": [
+        3268,
+        1215
+      ],
+      "game_xy": [
+        3268,
+        824
+      ],
+      "reference_url": "https://volcano.si.edu/volcano.cfm?vn=225020",
+      "source_raw_height_metres": 2043.2406005859375,
+      "baseline_encoded_height_metres": 2051.450927734375,
+      "candidate_encoded_height_metres": 2051.450927734375,
+      "source_raw_5x5_land_relief_metres": 798.38671875,
+      "baseline_encoded_5x5_land_relief_metres": 783.28125,
+      "candidate_encoded_5x5_land_relief_metres": 783.28125,
+      "distance_to_water_region_tiles": 162.3884232326923,
+      "exact_RGB_and_land_and_marker_exclusion": true
+    },
+    {
+      "kind": "volcano_red",
+      "source_component": 9,
+      "reference": "Tarso Tousside",
+      "image_xy": [
+        3253,
+        1213
+      ],
+      "game_xy": [
+        3253,
+        826
+      ],
+      "reference_url": "https://volcano.si.edu/volcano.cfm?vn=225010",
+      "source_raw_height_metres": 2412.233642578125,
+      "baseline_encoded_height_metres": 2424.44189453125,
+      "candidate_encoded_height_metres": 2424.44189453125,
+      "source_raw_5x5_land_relief_metres": 1044.8155517578125,
+      "baseline_encoded_5x5_land_relief_metres": 1044.375,
+      "candidate_encoded_5x5_land_relief_metres": 1044.375,
+      "distance_to_water_region_tiles": 162.00308639035245,
+      "exact_RGB_and_land_and_marker_exclusion": true
+    },
+    {
+      "kind": "volcano_red",
+      "source_component": 10,
+      "reference": "Emi Koussi",
+      "image_xy": [
+        3293,
+        1239
+      ],
+      "game_xy": [
+        3293,
+        800
+      ],
+      "reference_url": "https://volcano.si.edu/volcano.cfm?vn=225021",
+      "source_raw_height_metres": 2995.574462890625,
+      "baseline_encoded_height_metres": 2983.928466796875,
+      "candidate_encoded_height_metres": 2983.928466796875,
+      "source_raw_5x5_land_relief_metres": 1676.00341796875,
+      "baseline_encoded_5x5_land_relief_metres": 1678.459716796875,
+      "candidate_encoded_5x5_land_relief_metres": 1678.459716796875,
+      "distance_to_water_region_tiles": 146.93195704134618,
+      "exact_RGB_and_land_and_marker_exclusion": true
+    },
+    {
+      "kind": "volcano_red",
+      "source_component": 11,
+      "reference": "Jebel Marra",
+      "image_xy": [
+        3412,
+        1381
+      ],
+      "game_xy": [
+        3412,
+        658
+      ],
+      "reference_url": "https://volcano.si.edu/volcano.cfm?vn=225030",
+      "source_raw_height_metres": 2385.26708984375,
+      "baseline_encoded_height_metres": 2387.142822265625,
+      "candidate_encoded_height_metres": 2387.142822265625,
+      "source_raw_5x5_land_relief_metres": 1270.1043701171875,
+      "baseline_encoded_5x5_land_relief_metres": 1268.169677734375,
+      "candidate_encoded_5x5_land_relief_metres": 1268.169677734375,
+      "distance_to_water_region_tiles": 151.32745950421557,
+      "exact_RGB_and_land_and_marker_exclusion": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 3,
+      "reference": null,
+      "image_xy": [
+        3119,
+        731
+      ],
+      "game_xy": [
+        3119,
+        1308
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 15.96695327758789,
+      "baseline_encoded_height_metres": 37.29910659790039,
+      "candidate_encoded_height_metres": 37.29910659790039,
+      "source_raw_5x5_land_relief_metres": 1041.933837890625,
+      "baseline_encoded_5x5_land_relief_metres": 1007.0758666992188,
+      "candidate_encoded_5x5_land_relief_metres": 1007.0758666992188,
+      "distance_to_water_region_tiles": 1.4142135623730951,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 3,
+      "reference": null,
+      "image_xy": [
+        3118,
+        731
+      ],
+      "game_xy": [
+        3118,
+        1308
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 15.157261848449707,
+      "baseline_encoded_height_metres": 37.29910659790039,
+      "candidate_encoded_height_metres": 37.29910659790039,
+      "source_raw_5x5_land_relief_metres": 907.7392578125,
+      "baseline_encoded_5x5_land_relief_metres": 857.87939453125,
+      "candidate_encoded_5x5_land_relief_metres": 857.87939453125,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 3,
+      "reference": null,
+      "image_xy": [
+        3120,
+        733
+      ],
+      "game_xy": [
+        3120,
+        1306
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 13.866109848022461,
+      "baseline_encoded_height_metres": 37.29910659790039,
+      "candidate_encoded_height_metres": 37.29910659790039,
+      "source_raw_5x5_land_relief_metres": 193.00250244140625,
+      "baseline_encoded_5x5_land_relief_metres": 149.19642639160156,
+      "candidate_encoded_5x5_land_relief_metres": 149.19642639160156,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": false,
+      "candidate_encoded_provisional_relief_support": false
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 3,
+      "reference": null,
+      "image_xy": [
+        3123,
+        737
+      ],
+      "game_xy": [
+        3123,
+        1302
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 24.615995407104492,
+      "baseline_encoded_height_metres": 37.29910659790039,
+      "candidate_encoded_height_metres": 37.29910659790039,
+      "source_raw_5x5_land_relief_metres": 166.0223388671875,
+      "baseline_encoded_5x5_land_relief_metres": 149.19642639160156,
+      "candidate_encoded_5x5_land_relief_metres": 111.89732360839844,
+      "distance_to_water_region_tiles": 1.4142135623730951,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": false,
+      "candidate_encoded_provisional_relief_support": false
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 3,
+      "reference": null,
+      "image_xy": [
+        3124,
+        738
+      ],
+      "game_xy": [
+        3124,
+        1301
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 40.0960578918457,
+      "baseline_encoded_height_metres": 37.29910659790039,
+      "candidate_encoded_height_metres": 37.29910659790039,
+      "source_raw_5x5_land_relief_metres": 177.83175659179688,
+      "baseline_encoded_5x5_land_relief_metres": 149.19642639160156,
+      "candidate_encoded_5x5_land_relief_metres": 74.59820556640625,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": false,
+      "candidate_encoded_provisional_relief_support": false
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 4,
+      "reference": null,
+      "image_xy": [
+        3128,
+        739
+      ],
+      "game_xy": [
+        3128,
+        1300
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 53.780120849609375,
+      "baseline_encoded_height_metres": 37.29910659790039,
+      "candidate_encoded_height_metres": 37.29910659790039,
+      "source_raw_5x5_land_relief_metres": 298.49969482421875,
+      "baseline_encoded_5x5_land_relief_metres": 261.09375,
+      "candidate_encoded_5x5_land_relief_metres": 298.3928527832031,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 4,
+      "reference": null,
+      "image_xy": [
+        3129,
+        740
+      ],
+      "game_xy": [
+        3129,
+        1299
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 54.306800842285156,
+      "baseline_encoded_height_metres": 37.29910659790039,
+      "candidate_encoded_height_metres": 37.29910659790039,
+      "source_raw_5x5_land_relief_metres": 209.77711486816406,
+      "baseline_encoded_5x5_land_relief_metres": 186.4955291748047,
+      "candidate_encoded_5x5_land_relief_metres": 149.19642639160156,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": false
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 4,
+      "reference": null,
+      "image_xy": [
+        3131,
+        741
+      ],
+      "game_xy": [
+        3131,
+        1298
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 82.35946655273438,
+      "baseline_encoded_height_metres": 74.59821319580078,
+      "candidate_encoded_height_metres": 74.59821319580078,
+      "source_raw_5x5_land_relief_metres": 196.390869140625,
+      "baseline_encoded_5x5_land_relief_metres": 186.4955291748047,
+      "candidate_encoded_5x5_land_relief_metres": 186.4955291748047,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 5,
+      "reference": null,
+      "image_xy": [
+        3134,
+        742
+      ],
+      "game_xy": [
+        3134,
+        1297
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 24.136510848999023,
+      "baseline_encoded_height_metres": 37.29910659790039,
+      "candidate_encoded_height_metres": 37.29910659790039,
+      "source_raw_5x5_land_relief_metres": 171.96791076660156,
+      "baseline_encoded_5x5_land_relief_metres": 149.19642639160156,
+      "candidate_encoded_5x5_land_relief_metres": 186.4955291748047,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": false,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 6,
+      "reference": null,
+      "image_xy": [
+        3162,
+        759
+      ],
+      "game_xy": [
+        3162,
+        1280
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 94.8797378540039,
+      "baseline_encoded_height_metres": 111.8973159790039,
+      "candidate_encoded_height_metres": 111.8973159790039,
+      "source_raw_5x5_land_relief_metres": 176.79025268554688,
+      "baseline_encoded_5x5_land_relief_metres": 149.19642639160156,
+      "candidate_encoded_5x5_land_relief_metres": 149.19642639160156,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": false,
+      "candidate_encoded_provisional_relief_support": false
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 6,
+      "reference": null,
+      "image_xy": [
+        3167,
+        762
+      ],
+      "game_xy": [
+        3167,
+        1277
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 31.49909019470215,
+      "baseline_encoded_height_metres": 37.29910659790039,
+      "candidate_encoded_height_metres": 37.29910659790039,
+      "source_raw_5x5_land_relief_metres": 189.48631286621094,
+      "baseline_encoded_5x5_land_relief_metres": 149.19642639160156,
+      "candidate_encoded_5x5_land_relief_metres": 149.19642639160156,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": false,
+      "candidate_encoded_provisional_relief_support": false
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 7,
+      "reference": null,
+      "image_xy": [
+        3037,
+        768
+      ],
+      "game_xy": [
+        3037,
+        1271
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": -8.778093338012695,
+      "baseline_encoded_height_metres": 37.29910659790039,
+      "candidate_encoded_height_metres": 37.29910659790039,
+      "source_raw_5x5_land_relief_metres": 762.6102905273438,
+      "baseline_encoded_5x5_land_relief_metres": 708.6829833984375,
+      "candidate_encoded_5x5_land_relief_metres": 708.6829833984375,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 7,
+      "reference": null,
+      "image_xy": [
+        3038,
+        769
+      ],
+      "game_xy": [
+        3038,
+        1270
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": -9.67972183227539,
+      "baseline_encoded_height_metres": 37.29910659790039,
+      "candidate_encoded_height_metres": 37.29910659790039,
+      "source_raw_5x5_land_relief_metres": 796.4742431640625,
+      "baseline_encoded_5x5_land_relief_metres": 745.9821166992188,
+      "candidate_encoded_5x5_land_relief_metres": 745.9821166992188,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 8,
+      "reference": null,
+      "image_xy": [
+        3286,
+        830
+      ],
+      "game_xy": [
+        3286,
+        1209
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 5.025494575500488,
+      "baseline_encoded_height_metres": 37.29910659790039,
+      "candidate_encoded_height_metres": 37.29910659790039,
+      "source_raw_5x5_land_relief_metres": 1126.9991455078125,
+      "baseline_encoded_5x5_land_relief_metres": 1081.674072265625,
+      "candidate_encoded_5x5_land_relief_metres": 1193.5714111328125,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 9,
+      "reference": null,
+      "image_xy": [
+        3289,
+        832
+      ],
+      "game_xy": [
+        3289,
+        1207
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": -246.47268676757812,
+      "baseline_encoded_height_metres": 37.29910659790039,
+      "candidate_encoded_height_metres": 37.29910659790039,
+      "source_raw_5x5_land_relief_metres": 848.7142944335938,
+      "baseline_encoded_5x5_land_relief_metres": 820.580322265625,
+      "candidate_encoded_5x5_land_relief_metres": 857.87939453125,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 9,
+      "reference": null,
+      "image_xy": [
+        3290,
+        833
+      ],
+      "game_xy": [
+        3290,
+        1206
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": -206.0545196533203,
+      "baseline_encoded_height_metres": 37.29910659790039,
+      "candidate_encoded_height_metres": 37.29910659790039,
+      "source_raw_5x5_land_relief_metres": 752.3328857421875,
+      "baseline_encoded_5x5_land_relief_metres": 708.6829833984375,
+      "candidate_encoded_5x5_land_relief_metres": 708.6829833984375,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 9,
+      "reference": null,
+      "image_xy": [
+        3291,
+        835
+      ],
+      "game_xy": [
+        3291,
+        1204
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 92.30830383300781,
+      "baseline_encoded_height_metres": 74.59821319580078,
+      "candidate_encoded_height_metres": 74.59821319580078,
+      "source_raw_5x5_land_relief_metres": 434.2119445800781,
+      "baseline_encoded_5x5_land_relief_metres": 410.2901611328125,
+      "candidate_encoded_5x5_land_relief_metres": 410.2901611328125,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 10,
+      "reference": null,
+      "image_xy": [
+        3297,
+        836
+      ],
+      "game_xy": [
+        3297,
+        1203
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": -448.9608154296875,
+      "baseline_encoded_height_metres": 37.29910659790039,
+      "candidate_encoded_height_metres": 37.29910659790039,
+      "source_raw_5x5_land_relief_metres": 235.09852600097656,
+      "baseline_encoded_5x5_land_relief_metres": 186.4955291748047,
+      "candidate_encoded_5x5_land_relief_metres": 186.4955291748047,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 11,
+      "reference": null,
+      "image_xy": [
+        3170,
+        834
+      ],
+      "game_xy": [
+        3170,
+        1205
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 591.8589477539062,
+      "baseline_encoded_height_metres": 596.7857055664062,
+      "candidate_encoded_height_metres": 895.1785278320312,
+      "source_raw_5x5_land_relief_metres": 932.8383178710938,
+      "baseline_encoded_5x5_land_relief_metres": 895.1785278320312,
+      "candidate_encoded_5x5_land_relief_metres": 1007.0758666992188,
+      "distance_to_water_region_tiles": 2.8284271247461903,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 11,
+      "reference": null,
+      "image_xy": [
+        3172,
+        835
+      ],
+      "game_xy": [
+        3172,
+        1204
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 423.79534912109375,
+      "baseline_encoded_height_metres": 410.2901611328125,
+      "candidate_encoded_height_metres": 559.486572265625,
+      "source_raw_5x5_land_relief_metres": 1268.245361328125,
+      "baseline_encoded_5x5_land_relief_metres": 1268.169677734375,
+      "candidate_encoded_5x5_land_relief_metres": 1342.767822265625,
+      "distance_to_water_region_tiles": 4.123105625617661,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 11,
+      "reference": null,
+      "image_xy": [
+        3172,
+        837
+      ],
+      "game_xy": [
+        3172,
+        1202
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 803.4166870117188,
+      "baseline_encoded_height_metres": 820.580322265625,
+      "candidate_encoded_height_metres": 1081.674072265625,
+      "source_raw_5x5_land_relief_metres": 1095.7705078125,
+      "baseline_encoded_5x5_land_relief_metres": 1118.9732666015625,
+      "candidate_encoded_5x5_land_relief_metres": 895.1785278320312,
+      "distance_to_water_region_tiles": 2.8284271247461903,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 11,
+      "reference": null,
+      "image_xy": [
+        3173,
+        838
+      ],
+      "game_xy": [
+        3173,
+        1201
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 452.08416748046875,
+      "baseline_encoded_height_metres": 447.5892639160156,
+      "candidate_encoded_height_metres": 186.4955291748047,
+      "source_raw_5x5_land_relief_metres": 1068.589599609375,
+      "baseline_encoded_5x5_land_relief_metres": 1081.674072265625,
+      "candidate_encoded_5x5_land_relief_metres": 1081.674072265625,
+      "distance_to_water_region_tiles": 2.8284271247461903,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 11,
+      "reference": null,
+      "image_xy": [
+        3174,
+        840
+      ],
+      "game_xy": [
+        3174,
+        1199
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 859.4403686523438,
+      "baseline_encoded_height_metres": 857.8794555664062,
+      "candidate_encoded_height_metres": 969.7767333984375,
+      "source_raw_5x5_land_relief_metres": 1099.9229736328125,
+      "baseline_encoded_5x5_land_relief_metres": 1081.674072265625,
+      "candidate_encoded_5x5_land_relief_metres": 969.7767333984375,
+      "distance_to_water_region_tiles": 2.23606797749979,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 11,
+      "reference": null,
+      "image_xy": [
+        3174,
+        841
+      ],
+      "game_xy": [
+        3174,
+        1198
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 484.3253173828125,
+      "baseline_encoded_height_metres": 484.88836669921875,
+      "candidate_encoded_height_metres": 335.69195556640625,
+      "source_raw_5x5_land_relief_metres": 928.9685668945312,
+      "baseline_encoded_5x5_land_relief_metres": 895.1785278320312,
+      "candidate_encoded_5x5_land_relief_metres": 969.7767333984375,
+      "distance_to_water_region_tiles": 2.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 11,
+      "reference": null,
+      "image_xy": [
+        3174,
+        842
+      ],
+      "game_xy": [
+        3174,
+        1197
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 55.6320915222168,
+      "baseline_encoded_height_metres": 37.29910659790039,
+      "candidate_encoded_height_metres": 37.29910659790039,
+      "source_raw_5x5_land_relief_metres": 868.7589721679688,
+      "baseline_encoded_5x5_land_relief_metres": 820.580322265625,
+      "candidate_encoded_5x5_land_relief_metres": 969.7767333984375,
+      "distance_to_water_region_tiles": 1.4142135623730951,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 11,
+      "reference": null,
+      "image_xy": [
+        3175,
+        844
+      ],
+      "game_xy": [
+        3175,
+        1195
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 220.80810546875,
+      "baseline_encoded_height_metres": 223.7946319580078,
+      "candidate_encoded_height_metres": 149.19642639160156,
+      "source_raw_5x5_land_relief_metres": 810.7516479492188,
+      "baseline_encoded_5x5_land_relief_metres": 783.2811889648438,
+      "candidate_encoded_5x5_land_relief_metres": 895.1785278320312,
+      "distance_to_water_region_tiles": 2.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 12,
+      "reference": null,
+      "image_xy": [
+        3057,
+        837
+      ],
+      "game_xy": [
+        3057,
+        1202
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 280.7900085449219,
+      "baseline_encoded_height_metres": 298.3928527832031,
+      "candidate_encoded_height_metres": 298.3928527832031,
+      "source_raw_5x5_land_relief_metres": 584.6316528320312,
+      "baseline_encoded_5x5_land_relief_metres": 559.486572265625,
+      "candidate_encoded_5x5_land_relief_metres": 559.486572265625,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 11,
+      "reference": null,
+      "image_xy": [
+        3176,
+        845
+      ],
+      "game_xy": [
+        3176,
+        1194
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 604.9534301757812,
+      "baseline_encoded_height_metres": 596.7857055664062,
+      "candidate_encoded_height_metres": 335.69195556640625,
+      "source_raw_5x5_land_relief_metres": 810.7516479492188,
+      "baseline_encoded_5x5_land_relief_metres": 783.2811889648438,
+      "candidate_encoded_5x5_land_relief_metres": 895.1785278320312,
+      "distance_to_water_region_tiles": 3.1622776601683795,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 13,
+      "reference": null,
+      "image_xy": [
+        3173,
+        852
+      ],
+      "game_xy": [
+        3173,
+        1187
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 93.38135528564453,
+      "baseline_encoded_height_metres": 111.8973159790039,
+      "candidate_encoded_height_metres": 111.8973159790039,
+      "source_raw_5x5_land_relief_metres": 734.9700317382812,
+      "baseline_encoded_5x5_land_relief_metres": 708.6829833984375,
+      "candidate_encoded_5x5_land_relief_metres": 634.0847778320312,
+      "distance_to_water_region_tiles": 4.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 14,
+      "reference": null,
+      "image_xy": [
+        3154,
+        862
+      ],
+      "game_xy": [
+        3154,
+        1177
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 1240.7523193359375,
+      "baseline_encoded_height_metres": 1230.8704833984375,
+      "candidate_encoded_height_metres": 1342.767822265625,
+      "source_raw_5x5_land_relief_metres": 1132.580078125,
+      "baseline_encoded_5x5_land_relief_metres": 1156.272216796875,
+      "candidate_encoded_5x5_land_relief_metres": 1305.4686279296875,
+      "distance_to_water_region_tiles": 5.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 14,
+      "reference": null,
+      "image_xy": [
+        3156,
+        862
+      ],
+      "game_xy": [
+        3156,
+        1177
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 1310.45556640625,
+      "baseline_encoded_height_metres": 1305.46875,
+      "candidate_encoded_height_metres": 1454.6651611328125,
+      "source_raw_5x5_land_relief_metres": 818.38330078125,
+      "baseline_encoded_5x5_land_relief_metres": 820.580322265625,
+      "candidate_encoded_5x5_land_relief_metres": 1305.4686279296875,
+      "distance_to_water_region_tiles": 6.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 14,
+      "reference": null,
+      "image_xy": [
+        3157,
+        862
+      ],
+      "game_xy": [
+        3157,
+        1177
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 1246.39501953125,
+      "baseline_encoded_height_metres": 1230.8704833984375,
+      "candidate_encoded_height_metres": 1380.06689453125,
+      "source_raw_5x5_land_relief_metres": 897.8593139648438,
+      "baseline_encoded_5x5_land_relief_metres": 932.4776611328125,
+      "candidate_encoded_5x5_land_relief_metres": 1118.97314453125,
+      "distance_to_water_region_tiles": 6.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 14,
+      "reference": null,
+      "image_xy": [
+        3159,
+        863
+      ],
+      "game_xy": [
+        3159,
+        1176
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 735.8031005859375,
+      "baseline_encoded_height_metres": 745.9821166992188,
+      "candidate_encoded_height_metres": 596.7857055664062,
+      "source_raw_5x5_land_relief_metres": 1149.466552734375,
+      "baseline_encoded_5x5_land_relief_metres": 1156.2723388671875,
+      "candidate_encoded_5x5_land_relief_metres": 1566.5625,
+      "distance_to_water_region_tiles": 5.0990195135927845,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 14,
+      "reference": null,
+      "image_xy": [
+        3153,
+        864
+      ],
+      "game_xy": [
+        3153,
+        1175
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 1183.6822509765625,
+      "baseline_encoded_height_metres": 1193.5714111328125,
+      "candidate_encoded_height_metres": 1156.2723388671875,
+      "source_raw_5x5_land_relief_metres": 742.5542602539062,
+      "baseline_encoded_5x5_land_relief_metres": 745.9820556640625,
+      "candidate_encoded_5x5_land_relief_metres": 1118.97314453125,
+      "distance_to_water_region_tiles": 6.324555320336759,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 14,
+      "reference": null,
+      "image_xy": [
+        3154,
+        864
+      ],
+      "game_xy": [
+        3154,
+        1175
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 1082.3040771484375,
+      "baseline_encoded_height_metres": 1081.674072265625,
+      "candidate_encoded_height_metres": 1118.97314453125,
+      "source_raw_5x5_land_relief_metres": 739.5648803710938,
+      "baseline_encoded_5x5_land_relief_metres": 745.9820556640625,
+      "candidate_encoded_5x5_land_relief_metres": 1193.5712890625,
+      "distance_to_water_region_tiles": 6.708203932499369,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 14,
+      "reference": null,
+      "image_xy": [
+        3153,
+        865
+      ],
+      "game_xy": [
+        3153,
+        1174
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 900.1951904296875,
+      "baseline_encoded_height_metres": 895.1785278320312,
+      "candidate_encoded_height_metres": 895.1785278320312,
+      "source_raw_5x5_land_relief_metres": 928.0098876953125,
+      "baseline_encoded_5x5_land_relief_metres": 932.4776000976562,
+      "candidate_encoded_5x5_land_relief_metres": 1081.674072265625,
+      "distance_to_water_region_tiles": 7.280109889280518,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 14,
+      "reference": null,
+      "image_xy": [
+        3144,
+        866
+      ],
+      "game_xy": [
+        3144,
+        1173
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 808.6122436523438,
+      "baseline_encoded_height_metres": 820.580322265625,
+      "candidate_encoded_height_metres": 708.6829833984375,
+      "source_raw_5x5_land_relief_metres": 853.9609375,
+      "baseline_encoded_5x5_land_relief_metres": 857.87939453125,
+      "candidate_encoded_5x5_land_relief_metres": 1081.674072265625,
+      "distance_to_water_region_tiles": 7.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 14,
+      "reference": null,
+      "image_xy": [
+        3146,
+        866
+      ],
+      "game_xy": [
+        3146,
+        1173
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 830.5971069335938,
+      "baseline_encoded_height_metres": 820.580322265625,
+      "candidate_encoded_height_metres": 708.6829833984375,
+      "source_raw_5x5_land_relief_metres": 635.7860107421875,
+      "baseline_encoded_5x5_land_relief_metres": 634.0848388671875,
+      "candidate_encoded_5x5_land_relief_metres": 820.580322265625,
+      "distance_to_water_region_tiles": 7.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 14,
+      "reference": null,
+      "image_xy": [
+        3147,
+        866
+      ],
+      "game_xy": [
+        3147,
+        1173
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 906.3851928710938,
+      "baseline_encoded_height_metres": 895.1785278320312,
+      "candidate_encoded_height_metres": 1044.375,
+      "source_raw_5x5_land_relief_metres": 599.1865234375,
+      "baseline_encoded_5x5_land_relief_metres": 596.78564453125,
+      "candidate_encoded_5x5_land_relief_metres": 634.0848388671875,
+      "distance_to_water_region_tiles": 7.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 14,
+      "reference": null,
+      "image_xy": [
+        3149,
+        866
+      ],
+      "game_xy": [
+        3149,
+        1173
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 738.7886962890625,
+      "baseline_encoded_height_metres": 745.9821166992188,
+      "candidate_encoded_height_metres": 596.7857055664062,
+      "source_raw_5x5_land_relief_metres": 597.7207641601562,
+      "baseline_encoded_5x5_land_relief_metres": 596.7857055664062,
+      "candidate_encoded_5x5_land_relief_metres": 671.3839111328125,
+      "distance_to_water_region_tiles": 7.0710678118654755,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 14,
+      "reference": null,
+      "image_xy": [
+        3150,
+        866
+      ],
+      "game_xy": [
+        3150,
+        1173
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 654.5739135742188,
+      "baseline_encoded_height_metres": 671.3839111328125,
+      "candidate_encoded_height_metres": 671.3839111328125,
+      "source_raw_5x5_land_relief_metres": 685.0025024414062,
+      "baseline_encoded_5x5_land_relief_metres": 671.3839111328125,
+      "candidate_encoded_5x5_land_relief_metres": 783.28125,
+      "distance_to_water_region_tiles": 7.280109889280518,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 14,
+      "reference": null,
+      "image_xy": [
+        3152,
+        866
+      ],
+      "game_xy": [
+        3152,
+        1173
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 774.6162109375,
+      "baseline_encoded_height_metres": 783.28125,
+      "candidate_encoded_height_metres": 783.28125,
+      "source_raw_5x5_land_relief_metres": 710.6963500976562,
+      "baseline_encoded_5x5_land_relief_metres": 708.6830444335938,
+      "candidate_encoded_5x5_land_relief_metres": 820.580322265625,
+      "distance_to_water_region_tiles": 8.06225774829855,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 14,
+      "reference": null,
+      "image_xy": [
+        3153,
+        867
+      ],
+      "game_xy": [
+        3153,
+        1172
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 714.0997924804688,
+      "baseline_encoded_height_metres": 708.6829833984375,
+      "candidate_encoded_height_metres": 895.1785278320312,
+      "source_raw_5x5_land_relief_metres": 686.4415283203125,
+      "baseline_encoded_5x5_land_relief_metres": 708.6829833984375,
+      "candidate_encoded_5x5_land_relief_metres": 671.3839111328125,
+      "distance_to_water_region_tiles": 9.219544457292887,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 16,
+      "reference": null,
+      "image_xy": [
+        3019,
+        883
+      ],
+      "game_xy": [
+        3019,
+        1156
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 76.4256591796875,
+      "baseline_encoded_height_metres": 74.59821319580078,
+      "candidate_encoded_height_metres": 74.59821319580078,
+      "source_raw_5x5_land_relief_metres": 661.1453247070312,
+      "baseline_encoded_5x5_land_relief_metres": 634.0847778320312,
+      "candidate_encoded_5x5_land_relief_metres": 634.0847778320312,
+      "distance_to_water_region_tiles": 2.23606797749979,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 15,
+      "reference": null,
+      "image_xy": [
+        3501,
+        914
+      ],
+      "game_xy": [
+        3501,
+        1125
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 82.8954849243164,
+      "baseline_encoded_height_metres": 74.59821319580078,
+      "candidate_encoded_height_metres": 74.59821319580078,
+      "source_raw_5x5_land_relief_metres": 202.02783203125,
+      "baseline_encoded_5x5_land_relief_metres": 149.19642639160156,
+      "candidate_encoded_5x5_land_relief_metres": 149.19642639160156,
+      "distance_to_water_region_tiles": 1.4142135623730951,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": false,
+      "candidate_encoded_provisional_relief_support": false
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 16,
+      "reference": null,
+      "image_xy": [
+        3019,
+        884
+      ],
+      "game_xy": [
+        3019,
+        1155
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 118.16490173339844,
+      "baseline_encoded_height_metres": 111.8973159790039,
+      "candidate_encoded_height_metres": 111.8973159790039,
+      "source_raw_5x5_land_relief_metres": 661.1453247070312,
+      "baseline_encoded_5x5_land_relief_metres": 634.0847778320312,
+      "candidate_encoded_5x5_land_relief_metres": 634.0847778320312,
+      "distance_to_water_region_tiles": 3.1622776601683795,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 15,
+      "reference": null,
+      "image_xy": [
+        3501,
+        916
+      ],
+      "game_xy": [
+        3501,
+        1123
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 39.03115463256836,
+      "baseline_encoded_height_metres": 37.29910659790039,
+      "candidate_encoded_height_metres": 37.29910659790039,
+      "source_raw_5x5_land_relief_metres": 202.02783203125,
+      "baseline_encoded_5x5_land_relief_metres": 149.19642639160156,
+      "candidate_encoded_5x5_land_relief_metres": 149.19642639160156,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": false,
+      "candidate_encoded_provisional_relief_support": false
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 16,
+      "reference": null,
+      "image_xy": [
+        3015,
+        885
+      ],
+      "game_xy": [
+        3015,
+        1154
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 272.8871154785156,
+      "baseline_encoded_height_metres": 261.09375,
+      "candidate_encoded_height_metres": 261.09375,
+      "source_raw_5x5_land_relief_metres": 609.7425537109375,
+      "baseline_encoded_5x5_land_relief_metres": 559.486572265625,
+      "candidate_encoded_5x5_land_relief_metres": 559.486572265625,
+      "distance_to_water_region_tiles": 3.605551275463989,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 16,
+      "reference": null,
+      "image_xy": [
+        3016,
+        885
+      ],
+      "game_xy": [
+        3016,
+        1154
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 188.23678588867188,
+      "baseline_encoded_height_metres": 186.4955291748047,
+      "candidate_encoded_height_metres": 186.4955291748047,
+      "source_raw_5x5_land_relief_metres": 536.6475830078125,
+      "baseline_encoded_5x5_land_relief_metres": 522.1875,
+      "candidate_encoded_5x5_land_relief_metres": 522.1875,
+      "distance_to_water_region_tiles": 4.242640687119285,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 16,
+      "reference": null,
+      "image_xy": [
+        3018,
+        885
+      ],
+      "game_xy": [
+        3018,
+        1154
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 445.21630859375,
+      "baseline_encoded_height_metres": 447.5892639160156,
+      "candidate_encoded_height_metres": 447.5892639160156,
+      "source_raw_5x5_land_relief_metres": 537.86962890625,
+      "baseline_encoded_5x5_land_relief_metres": 522.1875,
+      "candidate_encoded_5x5_land_relief_metres": 522.1875,
+      "distance_to_water_region_tiles": 4.47213595499958,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 16,
+      "reference": null,
+      "image_xy": [
+        3019,
+        885
+      ],
+      "game_xy": [
+        3019,
+        1154
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 251.85215759277344,
+      "baseline_encoded_height_metres": 261.09375,
+      "candidate_encoded_height_metres": 261.09375,
+      "source_raw_5x5_land_relief_metres": 537.86962890625,
+      "baseline_encoded_5x5_land_relief_metres": 522.1875,
+      "candidate_encoded_5x5_land_relief_metres": 522.1875,
+      "distance_to_water_region_tiles": 4.123105625617661,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 15,
+      "reference": null,
+      "image_xy": [
+        3500,
+        917
+      ],
+      "game_xy": [
+        3500,
+        1122
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": -1.7243866920471191,
+      "baseline_encoded_height_metres": 37.29910659790039,
+      "candidate_encoded_height_metres": 37.29910659790039,
+      "source_raw_5x5_land_relief_metres": 271.2792053222656,
+      "baseline_encoded_5x5_land_relief_metres": 223.79464721679688,
+      "candidate_encoded_5x5_land_relief_metres": 223.79464721679688,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 15,
+      "reference": null,
+      "image_xy": [
+        3499,
+        918
+      ],
+      "game_xy": [
+        3499,
+        1121
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 28.283878326416016,
+      "baseline_encoded_height_metres": 37.29910659790039,
+      "candidate_encoded_height_metres": 37.29910659790039,
+      "source_raw_5x5_land_relief_metres": 274.5619812011719,
+      "baseline_encoded_5x5_land_relief_metres": 223.79464721679688,
+      "candidate_encoded_5x5_land_relief_metres": 223.79464721679688,
+      "distance_to_water_region_tiles": 2.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 17,
+      "reference": null,
+      "image_xy": [
+        2980,
+        886
+      ],
+      "game_xy": [
+        2980,
+        1153
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 420.4838562011719,
+      "baseline_encoded_height_metres": 410.2901611328125,
+      "candidate_encoded_height_metres": 298.3928527832031,
+      "source_raw_5x5_land_relief_metres": 530.4119873046875,
+      "baseline_encoded_5x5_land_relief_metres": 522.1874389648438,
+      "candidate_encoded_5x5_land_relief_metres": 671.3838500976562,
+      "distance_to_water_region_tiles": 4.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 18,
+      "reference": null,
+      "image_xy": [
+        3492,
+        917
+      ],
+      "game_xy": [
+        3492,
+        1122
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 202.9654083251953,
+      "baseline_encoded_height_metres": 186.4955291748047,
+      "candidate_encoded_height_metres": 186.4955291748047,
+      "source_raw_5x5_land_relief_metres": 295.50634765625,
+      "baseline_encoded_5x5_land_relief_metres": 261.09375,
+      "candidate_encoded_5x5_land_relief_metres": 261.09375,
+      "distance_to_water_region_tiles": 2.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 18,
+      "reference": null,
+      "image_xy": [
+        3493,
+        917
+      ],
+      "game_xy": [
+        3493,
+        1122
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 260.9267578125,
+      "baseline_encoded_height_metres": 261.09375,
+      "candidate_encoded_height_metres": 261.09375,
+      "source_raw_5x5_land_relief_metres": 295.50634765625,
+      "baseline_encoded_5x5_land_relief_metres": 261.09375,
+      "candidate_encoded_5x5_land_relief_metres": 261.09375,
+      "distance_to_water_region_tiles": 2.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 17,
+      "reference": null,
+      "image_xy": [
+        2978,
+        888
+      ],
+      "game_xy": [
+        2978,
+        1151
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 209.6202850341797,
+      "baseline_encoded_height_metres": 223.7946319580078,
+      "candidate_encoded_height_metres": 186.4955291748047,
+      "source_raw_5x5_land_relief_metres": 460.06109619140625,
+      "baseline_encoded_5x5_land_relief_metres": 447.5892639160156,
+      "candidate_encoded_5x5_land_relief_metres": 634.0847778320312,
+      "distance_to_water_region_tiles": 6.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 17,
+      "reference": null,
+      "image_xy": [
+        2981,
+        888
+      ],
+      "game_xy": [
+        2981,
+        1151
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 231.8130645751953,
+      "baseline_encoded_height_metres": 223.7946319580078,
+      "candidate_encoded_height_metres": 186.4955291748047,
+      "source_raw_5x5_land_relief_metres": 602.2025146484375,
+      "baseline_encoded_5x5_land_relief_metres": 596.7857055664062,
+      "candidate_encoded_5x5_land_relief_metres": 671.3839111328125,
+      "distance_to_water_region_tiles": 6.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 19,
+      "reference": null,
+      "image_xy": [
+        2897,
+        909
+      ],
+      "game_xy": [
+        2897,
+        1130
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 182.22799682617188,
+      "baseline_encoded_height_metres": 186.4955291748047,
+      "candidate_encoded_height_metres": 186.4955291748047,
+      "source_raw_5x5_land_relief_metres": 259.8512268066406,
+      "baseline_encoded_5x5_land_relief_metres": 261.09375,
+      "candidate_encoded_5x5_land_relief_metres": 261.09375,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 19,
+      "reference": null,
+      "image_xy": [
+        2898,
+        909
+      ],
+      "game_xy": [
+        2898,
+        1130
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 159.7260284423828,
+      "baseline_encoded_height_metres": 149.19642639160156,
+      "candidate_encoded_height_metres": 149.19642639160156,
+      "source_raw_5x5_land_relief_metres": 372.21380615234375,
+      "baseline_encoded_5x5_land_relief_metres": 335.69195556640625,
+      "candidate_encoded_5x5_land_relief_metres": 335.69195556640625,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 19,
+      "reference": null,
+      "image_xy": [
+        2899,
+        908
+      ],
+      "game_xy": [
+        2899,
+        1131
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 112.36258697509766,
+      "baseline_encoded_height_metres": 111.8973159790039,
+      "candidate_encoded_height_metres": 111.8973159790039,
+      "source_raw_5x5_land_relief_metres": 372.21380615234375,
+      "baseline_encoded_5x5_land_relief_metres": 335.69195556640625,
+      "candidate_encoded_5x5_land_relief_metres": 335.69195556640625,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 20,
+      "reference": null,
+      "image_xy": [
+        2894,
+        911
+      ],
+      "game_xy": [
+        2894,
+        1128
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 57.94942092895508,
+      "baseline_encoded_height_metres": 74.59821319580078,
+      "candidate_encoded_height_metres": 74.59821319580078,
+      "source_raw_5x5_land_relief_metres": 235.73287963867188,
+      "baseline_encoded_5x5_land_relief_metres": 186.4955291748047,
+      "candidate_encoded_5x5_land_relief_metres": 186.4955291748047,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 20,
+      "reference": null,
+      "image_xy": [
+        2892,
+        912
+      ],
+      "game_xy": [
+        2892,
+        1127
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": -85.82714080810547,
+      "baseline_encoded_height_metres": 37.29910659790039,
+      "candidate_encoded_height_metres": 37.29910659790039,
+      "source_raw_5x5_land_relief_metres": 161.2685089111328,
+      "baseline_encoded_5x5_land_relief_metres": 111.89732360839844,
+      "candidate_encoded_5x5_land_relief_metres": 111.89732360839844,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": false,
+      "candidate_encoded_provisional_relief_support": false
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 20,
+      "reference": null,
+      "image_xy": [
+        2893,
+        912
+      ],
+      "game_xy": [
+        2893,
+        1127
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": 18.870046615600586,
+      "baseline_encoded_height_metres": 37.29910659790039,
+      "candidate_encoded_height_metres": 37.29910659790039,
+      "source_raw_5x5_land_relief_metres": 232.54066467285156,
+      "baseline_encoded_5x5_land_relief_metres": 186.4955291748047,
+      "candidate_encoded_5x5_land_relief_metres": 186.4955291748047,
+      "distance_to_water_region_tiles": 1.0,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": true,
+      "candidate_encoded_provisional_relief_support": true
+    },
+    {
+      "kind": "cliff_yellow",
+      "source_component": 20,
+      "reference": null,
+      "image_xy": [
+        2892,
+        914
+      ],
+      "game_xy": [
+        2892,
+        1125
+      ],
+      "reference_url": null,
+      "source_raw_height_metres": -62.68123245239258,
+      "baseline_encoded_height_metres": 37.29910659790039,
+      "candidate_encoded_height_metres": 37.29910659790039,
+      "source_raw_5x5_land_relief_metres": 161.2685089111328,
+      "baseline_encoded_5x5_land_relief_metres": 111.89732360839844,
+      "candidate_encoded_5x5_land_relief_metres": 111.89732360839844,
+      "distance_to_water_region_tiles": 1.4142135623730951,
+      "exact_RGB_and_land_and_marker_exclusion": true,
+      "source_raw_provisional_relief_support": true,
+      "baseline_encoded_provisional_relief_support": false,
+      "candidate_encoded_provisional_relief_support": false
+    }
+  ],
+  "platform_edge_diagnostics": {
+    "platforms_checked": 2469,
+    "changed_edges": 186,
+    "increased_edges": 135,
+    "decreased_edges": 51,
+    "rows": [
+      {
+        "kind": "town",
+        "image_xy": [
+          3373,
+          864
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 186.49553680419922,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 447.5892868041992,
+        "change_metres": 261.09375
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3134,
+          860
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 186.49553680419922,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 410.29015350341797,
+        "change_metres": 223.79461669921875
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3295,
+          889
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 186.49551391601562,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 410.2901306152344,
+        "change_metres": 223.79461669921875
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3280,
+          704
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 335.69195556640625,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 522.1875610351562,
+        "change_metres": 186.49560546875
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3148,
+          860
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 186.49553680419922,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 372.99105072021484,
+        "change_metres": 186.49551391601562
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3307,
+          852
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 74.59823608398438,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 261.0937194824219,
+        "change_metres": 186.4954833984375
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3275,
+          855
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 335.6919860839844,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 522.1874694824219,
+        "change_metres": 186.4954833984375
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2839,
+          866
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 298.392822265625,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 447.58929443359375,
+        "change_metres": 149.19647216796875
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3302,
+          805
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 298.39283752441406,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 447.5892791748047,
+        "change_metres": 149.19644165039062
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3367,
+          811
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 186.4955291748047,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 335.6919708251953,
+        "change_metres": 149.19644165039062
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3136,
+          733
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 186.49554443359375,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 335.69195556640625,
+        "change_metres": 149.1964111328125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3240,
+          774
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 372.99102783203125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 522.1874389648438,
+        "change_metres": 149.1964111328125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3305,
+          804
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 410.2901840209961,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 559.4865951538086,
+        "change_metres": 149.1964111328125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3219,
+          810
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 261.09374237060547,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 410.29015350341797,
+        "change_metres": 149.1964111328125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3251,
+          830
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 149.19647216796875,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 298.39288330078125,
+        "change_metres": 149.1964111328125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3273,
+          851
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 335.69195556640625,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 484.88836669921875,
+        "change_metres": 149.1964111328125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3291,
+          884
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 484.88836669921875,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 634.0847778320312,
+        "change_metres": 149.1964111328125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3256,
+          816
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 372.9910888671875,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 484.888427734375,
+        "change_metres": 111.8973388671875
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3129,
+          858
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 335.6919479370117,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 447.5892868041992,
+        "change_metres": 111.8973388671875
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2947,
+          892
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 372.99102783203125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 484.88836669921875,
+        "change_metres": 111.8973388671875
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3338,
+          817
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.89731979370117,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 223.7946434020996,
+        "change_metres": 111.89732360839844
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          2733,
+          769
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 74.59821319580078,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 186.4955291748047,
+        "change_metres": 111.8973159790039
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3376,
+          881
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.299110412597656,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 149.19642639160156,
+        "change_metres": 111.8973159790039
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3177,
+          859
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 186.49553680419922,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 298.3928451538086,
+        "change_metres": 111.89730834960938
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3374,
+          873
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 186.4955291748047,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 298.39283752441406,
+        "change_metres": 111.89730834960938
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2914,
+          772
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 447.5892333984375,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 522.1876220703125,
+        "change_metres": 74.598388671875
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3158,
+          625
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 186.4954833984375,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 261.09375,
+        "change_metres": 74.5982666015625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3260,
+          794
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 447.5892333984375,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 522.1875,
+        "change_metres": 74.5982666015625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2873,
+          811
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 186.4954833984375,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 261.09375,
+        "change_metres": 74.5982666015625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3175,
+          829
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 447.5892333984375,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 522.1875,
+        "change_metres": 74.5982666015625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2758,
+          768
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 149.1964111328125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 223.79464721679688,
+        "change_metres": 74.59823608398438
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2919,
+          791
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.8973159790039,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 186.49553680419922,
+        "change_metres": 74.59822082519531
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          2701,
+          512
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 74.59820938110352,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 149.1964225769043,
+        "change_metres": 74.59821319580078
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          2882,
+          869
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.299110412597656,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 111.89732360839844,
+        "change_metres": 74.59821319580078
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          2839,
+          751
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 0.0,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59820938110352,
+        "change_metres": 74.59820938110352
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2729,
+          492
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.89732360839844,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 186.4955291748047,
+        "change_metres": 74.59820556640625
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          2717,
+          502
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.89731979370117,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 186.49552536010742,
+        "change_metres": 74.59820556640625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2666,
+          570
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 74.59821319580078,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 149.19641876220703,
+        "change_metres": 74.59820556640625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3281,
+          677
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.89730834960938,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 186.49551391601562,
+        "change_metres": 74.59820556640625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3170,
+          751
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 410.2901611328125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 484.88836669921875,
+        "change_metres": 74.59820556640625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3333,
+          761
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.89732360839844,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 186.4955291748047,
+        "change_metres": 74.59820556640625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2850,
+          762
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.89730834960938,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 186.49551391601562,
+        "change_metres": 74.59820556640625
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3127,
+          776
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.299110412597656,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 111.8973159790039,
+        "change_metres": 74.59820556640625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2743,
+          788
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 149.19642639160156,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 223.7946319580078,
+        "change_metres": 74.59820556640625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3281,
+          795
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 522.1875,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 596.7857055664062,
+        "change_metres": 74.59820556640625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3340,
+          804
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.89732360839844,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 186.4955291748047,
+        "change_metres": 74.59820556640625
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3173,
+          820
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.89732360839844,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 186.4955291748047,
+        "change_metres": 74.59820556640625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3359,
+          830
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 149.1964111328125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 223.79461669921875,
+        "change_metres": 74.59820556640625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3363,
+          837
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 261.09374237060547,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 335.6919479370117,
+        "change_metres": 74.59820556640625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2924,
+          839
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.89731979370117,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 186.49552536010742,
+        "change_metres": 74.59820556640625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3355,
+          855
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 149.19642639160156,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 223.7946319580078,
+        "change_metres": 74.59820556640625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3166,
+          857
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 298.3928680419922,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 372.99107360839844,
+        "change_metres": 74.59820556640625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2875,
+          867
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 149.19644165039062,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 223.79464721679688,
+        "change_metres": 74.59820556640625
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3363,
+          867
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 186.49551391601562,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 261.0937194824219,
+        "change_metres": 74.59820556640625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3398,
+          884
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 298.39283752441406,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 372.9910430908203,
+        "change_metres": 74.59820556640625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2818,
+          893
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 223.7946319580078,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 298.39283752441406,
+        "change_metres": 74.59820556640625
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          2927,
+          893
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 186.49551391601562,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 261.0937194824219,
+        "change_metres": 74.59820556640625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3234,
+          686
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 186.4954833984375,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 261.0936279296875,
+        "change_metres": 74.59814453125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3253,
+          803
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 372.9910888671875,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 447.5892333984375,
+        "change_metres": 74.59814453125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2759,
+          518
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 223.79461669921875,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 261.09375,
+        "change_metres": 37.29913330078125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3238,
+          751
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 261.0937194824219,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 298.3928527832031,
+        "change_metres": 37.29913330078125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3268,
+          780
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 149.1964111328125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 186.49554443359375,
+        "change_metres": 37.29913330078125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2833,
+          790
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.8973388671875,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 149.19647216796875,
+        "change_metres": 37.29913330078125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3155,
+          806
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 223.79461669921875,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 261.09375,
+        "change_metres": 37.29913330078125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2845,
+          807
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 149.1964111328125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 186.49554443359375,
+        "change_metres": 37.29913330078125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3247,
+          826
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 372.99102783203125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 410.2901611328125,
+        "change_metres": 37.29913330078125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2753,
+          556
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 149.1964111328125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 186.4955291748047,
+        "change_metres": 37.29911804199219
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2759,
+          581
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.8973159790039,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 149.1964340209961,
+        "change_metres": 37.29911804199219
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3244,
+          717
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.299102783203125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59822082519531,
+        "change_metres": 37.29911804199219
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2742,
+          515
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 74.59820938110352,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 111.89731979370117,
+        "change_metres": 37.299110412597656
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3180,
+          713
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 0.0,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 37.299110412597656,
+        "change_metres": 37.299110412597656
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2733,
+          771
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 74.59820938110352,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 111.89731979370117,
+        "change_metres": 37.299110412597656
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2922,
+          791
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 74.59820938110352,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 111.89731979370117,
+        "change_metres": 37.299110412597656
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3148,
+          814
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 372.99107360839844,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 410.2901840209961,
+        "change_metres": 37.299110412597656
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3375,
+          879
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 74.59821319580078,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 111.89732360839844,
+        "change_metres": 37.299110412597656
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          2674,
+          525
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 0.0,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 37.29910659790039,
+        "change_metres": 37.29910659790039
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3301,
+          741
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.29910659790039,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59821319580078,
+        "change_metres": 37.29910659790039
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3338,
+          753
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 149.19641876220703,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 186.49552536010742,
+        "change_metres": 37.29910659790039
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2925,
+          760
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 186.49552536010742,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 223.7946319580078,
+        "change_metres": 37.29910659790039
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          2922,
+          790
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 74.59821319580078,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 111.89731979370117,
+        "change_metres": 37.29910659790039
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3348,
+          812
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.29910659790039,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59821319580078,
+        "change_metres": 37.29910659790039
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          2740,
+          827
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 0.0,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 37.29910659790039,
+        "change_metres": 37.29910659790039
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3180,
+          829
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 149.1964225769043,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 186.4955291748047,
+        "change_metres": 37.29910659790039
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          2809,
+          898
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 0.0,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 37.29910659790039,
+        "change_metres": 37.29910659790039
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2714,
+          468
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.89731979370117,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 149.1964225769043,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2749,
+          474
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.29910659790039,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59820938110352,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2741,
+          498
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.8973159790039,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 149.19641876220703,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          2741,
+          518
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.299110412597656,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59821319580078,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2765,
+          552
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.29910659790039,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59820938110352,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          2753,
+          565
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 74.59821319580078,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 111.8973159790039,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2820,
+          599
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.29910659790039,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59820938110352,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2773,
+          602
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 74.59821319580078,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 111.8973159790039,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3273,
+          663
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.299102783203125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59820556640625,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3157,
+          695
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 74.59822082519531,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 111.89732360839844,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3207,
+          702
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 0.0,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 37.299102783203125,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3335,
+          720
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.89732360839844,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 149.19642639160156,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3180,
+          722
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.299110412597656,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59821319580078,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3298,
+          744
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.299110412597656,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59821319580078,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3293,
+          745
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.299110412597656,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59821319580078,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3096,
+          746
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 74.59821319580078,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 111.8973159790039,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3146,
+          747
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 149.1964111328125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 186.49551391601562,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2869,
+          786
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 74.59822082519531,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 111.89732360839844,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3178,
+          800
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.89731979370117,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 149.1964225769043,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3128,
+          802
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.89731979370117,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 149.1964225769043,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3368,
+          813
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 261.09373474121094,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 298.39283752441406,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2749,
+          815
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 149.1964225769043,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 186.49552536010742,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2752,
+          826
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.89732360839844,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 149.19642639160156,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2790,
+          842
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.29911804199219,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59822082519531,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3357,
+          842
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 74.59821319580078,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 111.8973159790039,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2780,
+          843
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 0.0,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 37.299102783203125,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3285,
+          844
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 149.1964225769043,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 186.49552536010742,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3308,
+          861
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 149.19642639160156,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 186.4955291748047,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3293,
+          870
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 223.7946434020996,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 261.09374618530273,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3294,
+          872
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.89732360839844,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 149.19642639160156,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2933,
+          894
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 223.7946319580078,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 261.09373474121094,
+        "change_metres": 37.299102783203125
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3268,
+          743
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.299110412597656,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59820938110352,
+        "change_metres": 37.29909896850586
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3208,
+          675
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.299110412597656,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59820556640625,
+        "change_metres": 37.299095153808594
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3315,
+          776
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.299110412597656,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59820556640625,
+        "change_metres": 37.299095153808594
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3172,
+          840
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 186.4955291748047,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 223.79461669921875,
+        "change_metres": 37.29908752441406
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3381,
+          849
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 186.49553680419922,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 223.79461669921875,
+        "change_metres": 37.29907989501953
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3176,
+          740
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 372.9910888671875,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 410.2901611328125,
+        "change_metres": 37.299072265625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2833,
+          761
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 149.1964111328125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 186.4954833984375,
+        "change_metres": 37.299072265625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2786,
+          767
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.29913330078125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59820556640625,
+        "change_metres": 37.299072265625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3244,
+          800
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 596.78564453125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 634.084716796875,
+        "change_metres": 37.299072265625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3159,
+          805
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 261.09375,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 298.392822265625,
+        "change_metres": 37.299072265625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2830,
+          838
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.29913330078125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59820556640625,
+        "change_metres": 37.299072265625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2859,
+          868
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 74.5982666015625,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 111.89727783203125,
+        "change_metres": 37.29901123046875
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3175,
+          837
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 335.69189453125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 335.6920166015625,
+        "change_metres": 0.0001220703125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2818,
+          771
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.299072265625,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 37.29913330078125,
+        "change_metres": 6.103515625e-05
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3330,
+          775
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 74.59820556640625,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59822082519531,
+        "change_metres": 1.52587890625e-05
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2781,
+          566
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.299102783203125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 37.299110412597656,
+        "change_metres": 7.62939453125e-06
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3212,
+          724
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.299102783203125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 37.299110412597656,
+        "change_metres": 7.62939453125e-06
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2892,
+          734
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.299102783203125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 37.299110412597656,
+        "change_metres": 7.62939453125e-06
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3256,
+          741
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.299102783203125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 37.299110412597656,
+        "change_metres": 7.62939453125e-06
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          2685,
+          582
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.299102783203125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 37.29910659790039,
+        "change_metres": 3.814697265625e-06
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          2749,
+          472
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.29910659790039,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 37.299102783203125,
+        "change_metres": -3.814697265625e-06
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          2959,
+          820
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.29910659790039,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 37.299102783203125,
+        "change_metres": -3.814697265625e-06
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          2923,
+          841
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.299110412597656,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 37.29910659790039,
+        "change_metres": -3.814697265625e-06
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3281,
+          813
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 74.59822082519531,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59821319580078,
+        "change_metres": -7.62939453125e-06
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3138,
+          876
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 74.59822082519531,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59821319580078,
+        "change_metres": -7.62939453125e-06
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3296,
+          802
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.89732360839844,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 111.89730834960938,
+        "change_metres": -1.52587890625e-05
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3288,
+          884
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 298.39288330078125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 298.39283752441406,
+        "change_metres": -4.57763671875e-05
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3113,
+          667
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 149.1964111328125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 111.8973388671875,
+        "change_metres": -37.299072265625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3105,
+          632
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.89730834960938,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59822082519531,
+        "change_metres": -37.29908752441406
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          2760,
+          608
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.299102783203125,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 0.0,
+        "change_metres": -37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3111,
+          623
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.89732360839844,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59822082519531,
+        "change_metres": -37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3185,
+          649
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 149.19642639160156,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 111.89732360839844,
+        "change_metres": -37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2900,
+          801
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 186.4955291748047,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 149.19642639160156,
+        "change_metres": -37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2822,
+          863
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 186.4955291748047,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 149.19642639160156,
+        "change_metres": -37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3295,
+          866
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 298.3928527832031,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 261.09375,
+        "change_metres": -37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3269,
+          867
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 149.19641876220703,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 111.8973159790039,
+        "change_metres": -37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2771,
+          881
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 74.59820938110352,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 37.29910659790039,
+        "change_metres": -37.299102783203125
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          2872,
+          885
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 74.59821319580078,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 37.299110412597656,
+        "change_metres": -37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3157,
+          886
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 186.49553680419922,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 149.1964340209961,
+        "change_metres": -37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2832,
+          887
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 261.09373474121094,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 223.7946319580078,
+        "change_metres": -37.299102783203125
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3162,
+          887
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.89732360839844,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59822082519531,
+        "change_metres": -37.299102783203125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2717,
+          570
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.29910659790039,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 0.0,
+        "change_metres": -37.29910659790039
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          2969,
+          885
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.29910659790039,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 0.0,
+        "change_metres": -37.29910659790039
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2821,
+          577
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.299110412597656,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 0.0,
+        "change_metres": -37.299110412597656
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3167,
+          693
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.299110412597656,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 0.0,
+        "change_metres": -37.299110412597656
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3309,
+          771
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 37.299110412597656,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 0.0,
+        "change_metres": -37.299110412597656
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3296,
+          818
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 261.09374237060547,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 223.7946319580078,
+        "change_metres": -37.299110412597656
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2940,
+          828
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.89731979370117,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59820938110352,
+        "change_metres": -37.299110412597656
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3269,
+          831
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 74.59821319580078,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 37.299102783203125,
+        "change_metres": -37.299110412597656
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3177,
+          860
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 186.49553680419922,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 149.19642639160156,
+        "change_metres": -37.299110412597656
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3299,
+          861
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.89732360839844,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59821319580078,
+        "change_metres": -37.299110412597656
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3339,
+          764
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.89732360839844,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59820556640625,
+        "change_metres": -37.29911804199219
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3360,
+          851
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.89732360839844,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 74.59820556640625,
+        "change_metres": -37.29911804199219
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3186,
+          768
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 223.794677734375,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 186.49554443359375,
+        "change_metres": -37.29913330078125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3200,
+          776
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 298.3928527832031,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 261.0937194824219,
+        "change_metres": -37.29913330078125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          2764,
+          791
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 186.49554443359375,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 149.1964111328125,
+        "change_metres": -37.29913330078125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3279,
+          842
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 484.8883972167969,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 447.5892639160156,
+        "change_metres": -37.29913330078125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3150,
+          875
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 186.49554443359375,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 149.1964111328125,
+        "change_metres": -37.29913330078125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3286,
+          875
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 186.49554443359375,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 149.1964111328125,
+        "change_metres": -37.29913330078125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3103,
+          771
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 484.888427734375,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 447.5892333984375,
+        "change_metres": -37.2991943359375
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3230,
+          663
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 335.69195556640625,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 261.09375,
+        "change_metres": -74.59820556640625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3363,
+          852
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 335.691951751709,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 261.09374618530273,
+        "change_metres": -74.59820556640625
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3171,
+          862
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 298.3928527832031,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 223.79464721679688,
+        "change_metres": -74.59820556640625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3172,
+          862
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 298.3928527832031,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 223.79464721679688,
+        "change_metres": -74.59820556640625
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3342,
+          881
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 298.3928451538086,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 223.79463958740234,
+        "change_metres": -74.59820556640625
+      },
+      {
+        "kind": "port",
+        "image_xy": [
+          3254,
+          839
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 111.8973159790039,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 37.29910659790039,
+        "change_metres": -74.59820938110352
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3208,
+          777
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 223.7946434020996,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 149.1964225769043,
+        "change_metres": -74.59822082519531
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3343,
+          827
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 261.09375,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 149.19642639160156,
+        "change_metres": -111.89732360839844
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3286,
+          881
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 522.1874694824219,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 410.2901306152344,
+        "change_metres": -111.8973388671875
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3264,
+          848
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 372.9910430908203,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 223.7946319580078,
+        "change_metres": -149.1964111328125
+      },
+      {
+        "kind": "town",
+        "image_xy": [
+          3240,
+          778
+        ],
+        "protected_3x3_physical_nodes_exact": true,
+        "baseline_maximum_adjacent_land_edge_jump_metres": 484.8883972167969,
+        "candidate_maximum_adjacent_land_edge_jump_metres": 298.3928527832031,
+        "change_metres": -186.49554443359375
+      }
+    ]
+  },
+  "limitations": [
+    "The archived cliff rule is a provisional land-relief scaffold, not a surveyed vertical cliff or medieval passability claim.",
+    "Encoded-height relief includes the existing approximately 37.30m land quantization; a threshold disagreement does not itself justify adding, moving or removing a feature.",
+    "Platform preservation proves exact protected node heights; edge jumps are diagnostics only and do not establish engine movement, terrain rendering or settlement/port access.",
+    "Volcano pixels represent landforms, not dated eruption claims. A reference summit elevation is not the sampled native-node height."
+  ],
+  "native_files_modified": false,
+  "native_runtime_tested": false
+}

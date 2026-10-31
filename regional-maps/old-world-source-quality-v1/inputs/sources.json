@@ -1,0 +1,85 @@
+{
+  "id": "07-carpathian-source-withhold",
+  "kind": "SOURCE_QUALITY_WITHHOLD_CANDIDATE",
+  "index": 7,
+  "title": "Withhold isolated Carpathian fine-source pixel",
+  "baseline_commit": "61422607177de62a4ea4b076778196146d21be43",
+  "baseline_edition": "2026.10.30.3",
+  "baseline_build_sha256": "3062e41dc69fde3f2a678f6d2f97fe0a893df5eeeea59d7a14904d93e40e5ef1",
+  "parent_candidate_id": "06-british-isles",
+  "parent_delivery_commit": "b3cdae8ecab3286646d4af6c2730234249730cc6",
+  "parent_candidate_manifest_sha256": "5c34e7199f4f86cde897b060c3edcd51acaeff973012b232b811836c40a2ced1",
+  "support_commit": "0d39bada6b2a77677a8d97655db8239c1078f62a",
+  "projection_sha256": "91930c4453ce83ce23076bd32f57bfebb841d5e42901aa78537d2570cb4a4a3a",
+  "original_C04_source_receipt_sha256": "b81ad7f87c22f6308ab2f04484c7994678e763f67a4943fc3c09bed90796f378",
+  "original_C04_sample_array_sha256": "57a1cffd5e77bf264c8a73329c217a964bbe8d567bd4ef33ebef8fc157b2982c",
+  "raw_point_replay_sha256": "06cbe49a9f543e0dd810a8e17894cd5b252cb5f023b966d3160ea3ab3f96e23b",
+  "complete_grid_scan_sha256": "c0a37e2a5719c50f9ce2e060dcabbd2f6df023a0f83f27414d7d72201d991ded",
+  "source_zoom": 7,
+  "source_tile_path": "terrarium/7/70/43.png",
+  "source_world_pixel_xy": [
+    18134,
+    11097
+  ],
+  "source_tile_pixel_xy": [
+    214,
+    89
+  ],
+  "expected_RGB": [
+    142,
+    220,
+    0
+  ],
+  "minimum_jump_above_each_neighbour_metres": 3000,
+  "maximum_eight_neighbour_range_metres": 100,
+  "explicit_positive_support_nodes": [
+    [
+      6278,
+      1228
+    ]
+  ],
+  "positive_support_roughness_centres": 0,
+  "delta_box_half_open": [
+    6276,
+    1226,
+    6282,
+    1232
+  ],
+  "source_data_policy": "Withhold this explicitly reviewed, hashed fine-source pixel at every positive-support native node. Restore exact qualified published native height bytes at those nodes, not a fitted or interpolated elevation. No median filter, raw tile modification, held-out-zoom target or wider terrain smoothing. Keep all other native values exact to C06. The source processing cause and surveyed terrain remain unestablished. Exclusion-aware integration is required before any later fine-source recipe can use this control.",
+  "tiles": [
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/5/17/10.png",
+      "path": "terrarium/5/17/10.png",
+      "bytes": 59906,
+      "sha256": "f8aeedef358c0636dabcf09a7ec22b65bb27cbef9dbe24a6d935eb5acf0fbd67",
+      "headers": {
+        "last-modified": "Wed, 29 Nov 2017 22:25:04 GMT",
+        "etag": "\"7650b7e9799d37acef3abbed696c371b\"",
+        "content-length": "59906"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/70/43.png",
+      "path": "terrarium/7/70/43.png",
+      "bytes": 84249,
+      "sha256": "b43679dafae2861877ec81afb9eb50452863e5f86f23666d465e873711276965",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 07:20:37 GMT",
+        "etag": "\"f5ee9b060e2699a3754e22d400f7ed97\"",
+        "content-length": "84249"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/141/86.png",
+      "path": "terrarium/8/141/86.png",
+      "bytes": 57101,
+      "sha256": "eaab2fbfa6e50690da0e8eaba43837e0db67455dc1bb7383dd6994198b82d7fb",
+      "headers": {
+        "last-modified": "Thu, 16 Nov 2017 07:26:26 GMT",
+        "etag": "\"5c7be589fafd7ec23107327f559d0a32\"",
+        "content-length": "57101"
+      }
+    }
+  ],
+  "native_runtime_tested": false
+}

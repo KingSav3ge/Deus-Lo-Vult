@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "status": "QUALIFIED_AFTER_MINIMAL_COORDINATOR_CORRECTION",
+  "raw_owner_tip_status": "SCOPED_HOLD_FALSE_LITERAL_REFERENCE_CLOSURE",
+  "feature_tip": "f374158fe083e8411c37e6669fe68c18baf3abb2",
+  "feature_shared_base": "1c45b05cc7b3f3acf79ff490d376b6b3dd399a85",
+  "accepted_integration_pin": "17cbbca3514a994a5b7ceae774050034c6e61159",
+  "accepted_dependency_pin": "0f1e52e748ecc43680b0afce5f2a24dd0b8d1354",
+  "merge_base_confirmed": "1c45b05cc7b3f3acf79ff490d376b6b3dd399a85",
+  "new_original_commits": [
+    {
+      "sha": "2f281811f504036e42227bd3875935e2687aac3e",
+      "parent": "1c45b05cc7b3f3acf79ff490d376b6b3dd399a85",
+      "subject": "Add explicit native trait reference audit and synthetic regressions",
+      "paths": [
+        "M\tintegration/features/OVERNIGHT-HANDOFF.md",
+        "A\ttests/test_native_trait_features.py",
+        "A\ttools/audit_native_trait_closure.py"
+      ]
+    },
+    {
+      "sha": "136e0f0bff5184ea63967fea4576dddf25750151",
+      "parent": "2f281811f504036e42227bd3875935e2687aac3e",
+      "subject": "Preserve exact native building level identifiers in trait audits",
+      "paths": [
+        "M\tintegration/features/OVERNIGHT-HANDOFF.md",
+        "M\ttests/test_native_trait_features.py",
+        "M\ttools/audit_native_trait_closure.py"
+      ]
+    },
+    {
+      "sha": "f374158fe083e8411c37e6669fe68c18baf3abb2",
+      "parent": "136e0f0bff5184ea63967fea4576dddf25750151",
+      "subject": "Include spouse trait dependencies in native reference audits",
+      "paths": [
+        "M\tintegration/features/OVERNIGHT-HANDOFF.md",
+        "M\ttests/test_native_trait_features.py",
+        "M\ttools/audit_native_trait_closure.py"
+      ]
+    }
+  ],
+  "eligible_paths": [
+    "integration/features/OVERNIGHT-HANDOFF.md",
+    "tests/test_native_trait_features.py",
+    "tools/audit_native_trait_closure.py"
+  ],
+  "file_allowlist": "integration-allowlist.json",
+  "original_owner_exports_unchanged": true,
+  "accepted_dependency_QA_helpers_unchanged_and_exact_0f": true,
+  "qualified_staging": "/workspace/dlva-unification-20261031-3/feature-review/coordinator-corrected",
+  "coordinator_fix": {
+    "scope": "Recognize standard ASCII space/tab keyword separators for AntiTraits; existing recursive reference splitting and explicit native/runtime restrictions remain unchanged. Trait/Trigger headers already handle tabs and are covered by a positive control.",
+    "changed_files": [
+      "tools/audit_native_trait_closure.py",
+      "tests/test_native_trait_features.py"
+    ],
+    "new_test_methods": [
+      "test_antitrait_space_tab_separators_preserve_missing_reference",
+      "test_tab_separated_trait_trigger_and_antitrait_symbols_resolve",
+      "test_cli_tab_antitrait_missing_and_resolved_reference"
+    ],
+    "new_test_method_count": 3,
+    "native_trait_test_methods_total": 17,
+    "feature_test_methods_total": 37,
+    "patch_sha256": "23f8c440813ac9e1ea70dd72919798477db62b0e304a35ff254be5e53732ca65",
+    "patch_applies_cleanly_to_exact_raw_owner_tip": true,
+    "separate_source_commit_required": "Coordinator integration commit must name original f374 provenance and correction; this staging is not an owner branch update."
+  },
+  "actual_processes": {
+    "original34": {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*feature*.py",
+        "-v"
+      ],
+      "cwd": "/workspace/dlva-unification-20261031-3/feature-review/original-feature-tip",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "9f59c868d33f182a8e9b3491a50dfd21d37c83601e2f5d2bc4c14a21e516ae6d",
+      "actual_tests_run": 34,
+      "stderr_tail": "n_shape_and_empty_scope_rejected (test_native_trait_features.NativeTraitFeatureTests.test_selection_shape_and_empty_scope_rejected) ... ok\ntest_spouse_trait_resolves_by_exact_trait_identity (test_native_trait_features.NativeTraitFeatureTests.test_spouse_trait_resolves_by_exact_trait_identity) ... ok\n\n----------------------------------------------------------------------\nRan 34 tests in 0.250s\n\nOK\n"
+    },
+    "accepted-dependency34": {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*feature*.py",
+        "-v"
+      ],
+      "cwd": "/workspace/dlva-unification-20261031-3/feature-review/accepted-dependency-compatibility",
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "d8e5568a1bbb40a995bf7d2f1435d90177d6b9627f312e5652f55be05c4ee162",
+      "actual_tests_run": 31,
+      "stderr_tail": "der.exec_module(gr)\n  File \"/workspace/dlva-unification-20261031-3/feature-review/accepted-dependency-compatibility/tools/audit_gr_feature_graph.py\", line 11, in <module>\n    from gr_mechanics_metadata import audit_metadata\nModuleNotFoundError: No module named 'gr_mechanics_metadata'\n\n\n----------------------------------------------------------------------\nRan 31 tests in 0.233s\n\nFAILED (errors=1)\n"
+    },
+    "accepted-dependency34-complete": {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*feature*.py",
+        "-v"
+      ],
+      "cwd": "/workspace/dlva-unification-20261031-3/feature-review/accepted-dependency-compatibility",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e99fc041df96ffa9f50cb04e00d8d28806d19eb644090664da8b7740e0fd67d6",
+      "actual_tests_run": 34,
+      "stderr_tail": "n_shape_and_empty_scope_rejected (test_native_trait_features.NativeTraitFeatureTests.test_selection_shape_and_empty_scope_rejected) ... ok\ntest_spouse_trait_resolves_by_exact_trait_identity (test_native_trait_features.NativeTraitFeatureTests.test_spouse_trait_resolves_by_exact_trait_identity) ... ok\n\n----------------------------------------------------------------------\nRan 34 tests in 0.229s\n\nOK\n"
+    },
+    "corrected37": {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*feature*.py",
+        "-v"
+      ],
+      "cwd": "/workspace/dlva-unification-20261031-3/feature-review/coordinator-corrected",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b6e7f3521c531c420de17f88233bf3155fc6621f7c2068faa08c35392b11470c",
+      "actual_tests_run": 37,
+      "stderr_tail": "ity (test_native_trait_features.NativeTraitFeatureTests.test_spouse_trait_resolves_by_exact_trait_identity) ... ok\ntest_tab_separated_trait_trigger_and_antitrait_symbols_resolve (test_native_trait_features.NativeTraitFeatureTests.test_tab_separated_trait_trigger_and_antitrait_symbols_resolve) ... ok\n\n----------------------------------------------------------------------\nRan 37 tests in 0.353s\n\nOK\n"
+    },
+    "original-new3": {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_native_trait_features.NativeTraitFeatureTests.test_antitrait_space_tab_separators_preserve_missing_reference",
+        "test_native_trait_features.NativeTraitFeatureTests.test_tab_separated_trait_trigger_and_antitrait_symbols_resolve",
+        "test_native_trait_features.NativeTraitFeatureTests.test_cli_tab_antitrait_missing_and_resolved_reference"
+      ],
+      "cwd": "/workspace/dlva-unification-20261031-3/feature-review/original-code-new-regressions/tests",
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "1fce77c14c2f3b0f3ad8a501921f46a222410a44a4fa0a6061459c3022c4eca0",
+      "actual_tests_run": 3,
+      "stderr_tail": "orkspace/dlva-unification-20261031-3/feature-review/original-code-new-regressions/tests/test_native_trait_features.py\", line 109, in test_cli_tab_antitrait_missing_and_resolved_reference\n    self.assertEqual(result.returncode,expected,result.stderr.decode())\nAssertionError: 0 != 1 : \n\n----------------------------------------------------------------------\nRan 3 tests in 0.063s\n\nFAILED (failures=2)\n"
+    }
+  },
+  "raw_focused_controls": [
+    {
+      "case": "plus_spouse_complete",
+      "expected_exit_code": 0,
+      "actual_exit_code": 0,
+      "inputs_unchanged": true
+    },
+    {
+      "case": "plus_identifier_missing",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "case": "spouse_identifier_missing",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "case": "space_antitrait_missing",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "case": "tab_antitrait_missing",
+      "expected_exit_code": 1,
+      "actual_exit_code": 0,
+      "inputs_unchanged": true
+    }
+  ],
+  "corrected_focused_controls": [
+    {
+      "case": "plus_spouse_complete",
+      "expected_exit_code": 0,
+      "actual_exit_code": 0,
+      "inputs_identical_to_original_focused_control": true
+    },
+    {
+      "case": "plus_identifier_missing",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "inputs_identical_to_original_focused_control": true
+    },
+    {
+      "case": "spouse_identifier_missing",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "inputs_identical_to_original_focused_control": true
+    },
+    {
+      "case": "space_antitrait_missing",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "inputs_identical_to_original_focused_control": true
+    },
+    {
+      "case": "tab_antitrait_missing",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "inputs_identical_to_original_focused_control": true
+    }
+  ],
+  "finding": {
+    "location": "tools/audit_native_trait_closure.py:63",
+    "input": "AntiTraits\tAbsent in a selected trait; Absent is undefined.",
+    "raw_actual": "CLI0/source_reference_closure_verified=true, all missing lists empty.",
+    "expected": "CLI1/source_reference_closure_verified=false, missing.traits=[Absent].",
+    "correction_actual": "CLI1 with exact missing trait; positive tab-separated definitions still CLI0.",
+    "source": "focused-cli/tab_antitrait_missing/process.json",
+    "paired_space_control": "focused-cli/space_antitrait_missing/process.json",
+    "impact": "False literal source-reference closure only; native_activation_allowed and runtime_tested remain false. No native execution validity is asserted."
+  },
+  "initial_partial_export_error": "The first accepted-dependency export omitted existing gr_mechanics_metadata.py, causing one import error/31 reported tests. The failure logs are retained. Exporting the exact accepted helper completes the fixture; the subsequent complete export passes34. This was not an owner-code defect.",
+  "privacy_and_scope": [
+    "Only independently authored tools, metadata handoff and synthetic tests were exported.",
+    "No donor/raw/private Library bundle was read or ingested; Library/metadata actions remain paused.",
+    "No owner workspace, branch/history, candidate root, native file, game install, environment configuration or frozen package was edited.",
+    "No network call, install, push, deployment, approval or native/runtime/Windows action performed."
+  ],
+  "analysis_limits": [
+    "Literal selected trait/trigger closure only, not native parser validity or execution reachability.",
+    "Unknown statements, indirect producers, culture/ownership eligibility, event order/chance/threshold/effect support and assets remain outside scope.",
+    "All corrected CLI outputs retain native_activation_allowed=false and runtime_tested=false.",
+    "The owner handoff keeps its original34-test provenance; the coordinator adds three tests in a separately identified correction."
+  ],
+  "artifacts": {
+    "accepted-dependency34.process.json": {
+      "sha256": "c5ca18428d546fada1d9e898a8620654b78c1e5ea017a3d4456b3508c8cb4bec",
+      "bytes": 446
+    },
+    "accepted-dependency34-complete.process.json": {
+      "sha256": "f63a59e0e3da7c44c08cb412948cc4e076247dd178ad925c58489205b5c08eae",
+      "bytes": 446
+    },
+    "accepted-dependency34-complete.stderr.log": {
+      "sha256": "e99fc041df96ffa9f50cb04e00d8d28806d19eb644090664da8b7740e0fd67d6",
+      "bytes": 5689
+    },
+    "integration-allowlist.json": {
+      "sha256": "2f24218bf4ebf9bafa320bff4abaa46939c804dd71f00bca51f8898b1692fef1",
+      "bytes": 1861
+    },
+    "focused-cli-results.json": {
+      "sha256": "f8fe3aa5f8939059f1be4a6de3fb7bd2f670516018be3d638f94af74e5feea40",
+      "bytes": 15618
+    },
+    "accepted-dependency34.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "original-new3.stderr.log": {
+      "sha256": "1fce77c14c2f3b0f3ad8a501921f46a222410a44a4fa0a6061459c3022c4eca0",
+      "bytes": 2293
+    },
+    "original34.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "accepted-dependency34.stderr.log": {
+      "sha256": "d8e5568a1bbb40a995bf7d2f1435d90177d6b9627f312e5652f55be05c4ee162",
+      "bytes": 6355
+    },
+    "corrected37.stderr.log": {
+      "sha256": "b6e7f3521c531c420de17f88233bf3155fc6621f7c2068faa08c35392b11470c",
+      "bytes": 6229
+    },
+    "corrected-focused-cli-results.json": {
+      "sha256": "6e531efa5b65f73be8d09575035f4d06d68249b062e982db89f3a4fe3d8028a5",
+      "bytes": 14077
+    },
+    "original-new3.process.json": {
+      "sha256": "f5c92f344d6f8575cdf0ba470e822bc8e9071fa8580885c28feceab6d7d0c020",
+      "bytes": 728
+    },
+    "original-new3.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "corrected37.process.json": {
+      "sha256": "372058bbb87d473742e0e284f50e9db674a6937e4aa256861cdd8b77f918c7db",
+      "bytes": 434
+    },
+    "coordinator-antitrait-whitespace.patch": {
+      "sha256": "23f8c440813ac9e1ea70dd72919798477db62b0e304a35ff254be5e53732ca65",
+      "bytes": 3414
+    },
+    "export-receipt.json": {
+      "sha256": "1645eb95332b6e7cdcf12a2fd5994e944080f370a22f9bf4d1f5d8cb378272dd",
+      "bytes": 3290
+    },
+    "patch-check.json": {
+      "sha256": "292c2631eaa02f30eddcbae59789be69577b592e761fad3f3067f20ea71939a0",
+      "bytes": 322
+    },
+    "corrected37.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "accepted-dependency34-complete.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "original34.stderr.log": {
+      "sha256": "9f59c868d33f182a8e9b3491a50dfd21d37c83601e2f5d2bc4c14a21e516ae6d",
+      "bytes": 5689
+    },
+    "original34.process.json": {
+      "sha256": "ae1f814e7f96eed004606f5258bcb155959fb60e5606d4d7415f0784d46ed45d",
+      "bytes": 433
+    }
+  }
+}

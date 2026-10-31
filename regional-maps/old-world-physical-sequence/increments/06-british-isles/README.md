@@ -1,0 +1,21 @@
+# Increment 06 — British Isles
+
+Exact native parent: **candidate 05**, delivered at `75eecff72de819d73752ce0e0f5f2a485b735be9`; original baseline `61422607177de62a4ea4b076778196146d21be43`. This bounded increment follows the larger measured improvement in Iberia and uses already acquired, hashed source data.
+
+![Parent/candidate comparison with consistent scale and aspect](evidence/06-british-isles-comparison.png)
+
+Scope: **11° W–3° E, 49–61° N**, physical-node box `[5162,786,5794,1290)`. Geographic weights prevent the rectangular sampling window from changing neighbouring Norway or continental areas outside that scope. All earlier reference coverage is preserved, with the same source hierarchy, 0.5° apron, exact water/shore bands, town/port platforms and height/roughness rules.
+
+The [geography gate](evidence/geography-before-elevation.json) passes first: Irish/North Sea points are water, Welsh/Scottish/northern-English points are connected mainland, and the Irish point is land. A [separate physical-body check](evidence/irish-sea-separation.json) confirms Ireland and Great Britain are distinct native land bodies. The window has **zero** natural-land/water differences from the pinned natural mask. No verified coastline defect supports a change, so current geography and existing crossings remain exact; no historical shoreline certification is claimed.
+
+Changes from candidate 05: **25,083 height RGB pixels**, **35,319 roughness RGB pixels**. On **43,249** newly fully refined interior nodes, held-out zoom-8 agreement improves: mean absolute **39.21 → 12.62 m**, RMS **61.88 → 16.08 m**, maximum **612.79 → 142.44 m**. This is same-provider resolution agreement, not independently surveyed accuracy. All **357** source tiles reproduce **318,528** samples per zoom; all **79,632** coarse region centres match the original archive exactly.
+
+During registration, cropped-origin arithmetic produced one coarse value differing from the archived acquisition by **1.16e-10 m**. It is coastal Rogaland land outside the applied British scope, encoded at the original **37.2991 m** minimum land height. Re-evaluating the original node index at the archived original pre-crop edge recovers the exact sample; no manual sample substitution or reference-array tolerance is used. [Diagnosis](evidence/sampling-arithmetic-diagnosis.json) confirms that **all three native rasters are byte-identical before and after this arithmetic correction**. The failed working recipe and evidence were preserved separately, and the corrected candidate was rebuilt in a new output directory. Earlier input recipes, native packets, deltas and reports remain unchanged.
+
+[Validation](evidence/validation.json): **13/13** sequence, **16/16** physical, exact ordered reversal **06 → 05 → 04 → 03 → 02 → 01 → baseline**, then original **18 + 8** map/source-marker proofs. Nine Alpine and eighteen sequence/coast/registration/sampling-arithmetic regressions pass. Three new sampling tests preserve the original/cropped frame identity exactly and reject a wrong original edge without tolerance. The existing scalar measurement-report tolerance does not apply to samples, rasters, counts or hashes.
+
+All **388 other native files**, regions/IDs/borders, **1,844 towns, 625 ports, 547 assignments**, source/routing/crossing features, ground/climate categories and access masks remain exact. Published native source, current download and runtime control are untouched.
+
+[Cumulative packet 06](evidence/DLVA-Old-World-physical-candidate-06.zip) contains all six increments from the original baseline, not just the British Isles: **28,618,954 bytes**, SHA-256 **595e22ad1470b6891fb9b6fd93a8d7f21e40f146bae1b15aa2ce74af1bb828e6**. CRC and every member hash pass. Apply once from the exact original baseline; never stack full-raster packets. The incremental delta starts only from exact candidate 05.
+
+Reproduce with the [sequence workflow](../../README.md), this spec, and candidate 05 as parent. Further review now concentrates on joint geography/feature quality before adding more regional increments. Separate source promotion, package/manifests and native installation/cache checks remain required. No editor/game/cache execution, merge, political/religion change, region redesign or Americas work occurred. The Castile crash remains unverified.
