@@ -1,0 +1,138 @@
+{
+  "status": "PASS",
+  "checks": {
+    "receipt_names_the_exact_combined_baseline": true,
+    "receipt_input_set_is_bounded": true,
+    "triage_receipt_keeps_native_gate_open": true,
+    "baseline_input_runtime-registry-context.json": true,
+    "baseline_input_faction-registry.json": true,
+    "baseline_input_registry-editor-crosswalk.csv": true,
+    "context_retains_93_unique_engine_ids": true,
+    "current_roster_engine_ids_match_context": true,
+    "registry_and_crosswalk_ids_are_complete_unique": true,
+    "canonical_source_ids_are_unique": true,
+    "context_is_not_native_or_historical_certification": true,
+    "registry_record_and_link_sources_resolve": true,
+    "registry_crosswalk_links_match_without_ownership_certification": true,
+    "triage_csv_json_cells_agree": true,
+    "triage_queue_has_eight_unknown_five_provisional_actors": true,
+    "triage_15_pairs_cover_the_exact_13_actor_queue": true,
+    "triage_receipt_counts_match_packet": true,
+    "triage_engine_observations_match_empty_source_actors": true,
+    "triage_record_correspondences_and_unknowns_are_preserved": true,
+    "triage_does_not_certify_summer_identity_or_owner_decisions": true,
+    "dated_claims_are_five_unique_packet_ids": true,
+    "dated_sources_are_five_distinct_local_ids": true,
+    "dated_claim_csv_json_cells_agree": true,
+    "dated_claim_sources_entities_and_engine_correspondences_resolve": true,
+    "dated_claims_retain_field_scope_interpretation_and_limits": true,
+    "dated_kyiv_chronology_conflict_remains_explicit": true,
+    "dated_source_access_metadata_is_well_formed_not_live_verified": true,
+    "failed_sources_are_explicitly_unconsulted": true,
+    "excluded_namesake_is_not_a_consulted_source": true
+  },
+  "details": {
+    "receipt_input_set_is_bounded": {
+      "policy": "Hashes are independently pinned to the reviewed fixed baseline; editing the packet receipt cannot bless replacement evidence."
+    },
+    "baseline_input_runtime-registry-context.json": {
+      "declared_path": "reports/coordinator/runtime-registry-context.json",
+      "resolved_path": "reports/coordinator/runtime-registry-context.json",
+      "expected_sha256": "ddebd1c5d0f15043f08dc97fd2eb7f32692def35292d8c533a875edb4f44bd5f"
+    },
+    "baseline_input_faction-registry.json": {
+      "declared_path": "historical-registry/faction-registry.json",
+      "resolved_path": "historical-registry/faction-registry.json",
+      "expected_sha256": "1f44e5b8aebd9eeeb83e05da9e533f109352c309b78a91395de7ef900ee5ee9f"
+    },
+    "baseline_input_registry-editor-crosswalk.csv": {
+      "declared_path": "historical-registry/registry-editor-crosswalk.csv",
+      "resolved_path": "historical-registry/registry-editor-crosswalk.csv",
+      "expected_sha256": "589ed857886a37acf42a2a6eaef421e13c597ea849809af3bc39192e93e59f64"
+    },
+    "resolved_baseline_inputs": {
+      "reports/coordinator/runtime-registry-context.json": "reports/coordinator/runtime-registry-context.json",
+      "historical-registry/faction-registry.json": "historical-registry/faction-registry.json",
+      "historical-registry/registry-editor-crosswalk.csv": "historical-registry/registry-editor-crosswalk.csv"
+    },
+    "registry_record_and_link_sources_resolve": [],
+    "registry_crosswalk_links_match_without_ownership_certification": [],
+    "triage_engine_observations_match_empty_source_actors": [],
+    "triage_record_correspondences_and_unknowns_are_preserved": [],
+    "triage_does_not_certify_summer_identity_or_owner_decisions": [],
+    "dated_claim_sources_entities_and_engine_correspondences_resolve": [],
+    "dated_claims_retain_field_scope_interpretation_and_limits": [],
+    "dated_source_access_metadata_is_well_formed_not_live_verified": [],
+    "counts": {
+      "triage_rows": 15,
+      "triage_actors": 13,
+      "claims": 5,
+      "packet_local_sources": 5,
+      "canonical_registry_records": 366,
+      "canonical_sources": 110
+    },
+    "limitations": [
+      "Receipt hashes prove the compared baseline bytes, not historical truth or fresh HTTP retrieval.",
+      "Quoted passages and supplied HTTP body hashes are owner-recorded evidence; no network readback is performed.",
+      "Engine-empty actors are not evidence of historical absence. January 1 research status is not the summer editor fixture.",
+      "DIR packet sources remain separate from the canonical S-number source catalogue; no master, profile, map, ownership or overlay changes are performed.",
+      "Ownership reassignment and external PR/chat activity are source-document claims outside this validator; no routing authority is inferred."
+    ]
+  },
+  "inputs": {
+    "historical-registry/research/empty-actor-review/receipt.json": {
+      "bytes": 870,
+      "sha256": "bf12aa7d0e62b7a0d5615dbd11abc9188b3e9d1856ecefbbe641035f75b50bf1"
+    },
+    "historical-registry/research/empty-actor-review/evidence.json": {
+      "bytes": 10519,
+      "sha256": "65e947def6e5ab1082cf6623beb2185fbf746b144a594185dc4fdfc6d268bba8"
+    },
+    "historical-registry/research/empty-actor-review/evidence.csv": {
+      "bytes": 3786,
+      "sha256": "3301f34b95d8347962ce7f567bf17fc3347eabc0c6e0a2b848716a67e0c23cab"
+    },
+    "historical-registry/research/dated-identity-review/claims.json": {
+      "bytes": 3462,
+      "sha256": "4cb162c04a9d5cf53672d348c3194c34fc4c42a284e0860b214697b5a52275d4"
+    },
+    "historical-registry/research/dated-identity-review/claims.csv": {
+      "bytes": 2433,
+      "sha256": "b68b230aa774eb77865d342a9d282605dc282e1823e5ff8ac6f0173dc4497ad5"
+    },
+    "historical-registry/research/dated-identity-review/sources.json": {
+      "bytes": 3007,
+      "sha256": "7adfb5bc767dc455f74b94ed990d71933fde134958c23d01ad51cf148c75ba57"
+    },
+    "historical-registry/research/dated-identity-review/access-limits.json": {
+      "bytes": 656,
+      "sha256": "f732253f55ef8780705e83263c58f591015a7cd7602465fae901e2c0c62a5ae5"
+    },
+    "reports/coordinator/runtime-registry-context.json": {
+      "bytes": 453148,
+      "sha256": "ddebd1c5d0f15043f08dc97fd2eb7f32692def35292d8c533a875edb4f44bd5f"
+    },
+    "historical-registry/faction-registry.json": {
+      "bytes": 704846,
+      "sha256": "1f44e5b8aebd9eeeb83e05da9e533f109352c309b78a91395de7ef900ee5ee9f"
+    },
+    "historical-registry/registry-editor-crosswalk.csv": {
+      "bytes": 74069,
+      "sha256": "589ed857886a37acf42a2a6eaef421e13c597ea849809af3bc39192e93e59f64"
+    },
+    "FACTION-ROSTER.csv": {
+      "bytes": 36611,
+      "sha256": "7a90bf84daf446bd29a05d426fa80d6072312a4cff54ce9ecb95eb4867bc4e2c"
+    },
+    "historical-registry/tables/sources.csv": {
+      "bytes": 32293,
+      "sha256": "e71b751cdb58e08f555e636a7523167c28a639b5a0d3b7519f6bc4f90e75d3fb"
+    }
+  },
+  "native_tested": false,
+  "historical_claims_verified": false,
+  "external_quotes_or_http_bodies_revalidated": false,
+  "network_access_performed": false,
+  "source_or_owner_packet_modified": false,
+  "scope": "Read-only packet structure, exact baseline provenance and scoped reference joins; not historical or native certification."
+}

@@ -1,59 +1,21 @@
-# Deus Lo Vult: Ascendance — Source Candidate 2026.10.31.2
+# Deus Lo Vult: Ascendance — Unified Source Edition 2026.10.31.3
 
-**Source-only candidate on `dlva/integration/source-review-20261031-2`. Main remains edition 2026.10.30.3.**
-This candidate consolidates accepted research and known-input completeness; it is
-prepared for separate qualification and has not been merged into main.
+**Main is the single authoritative source branch. This is a source/editor checkpoint, not a playable game release.**
 
-[Candidate ZIP](https://github.com/KingSav3ge/Deus-Lo-Vult/blob/dlva/integration/source-review-20261031-2/downloads/dlv-ascendance-current.zip?raw=true)
-· [checksum](downloads/dlv-ascendance-current.zip.sha256)
-· [member inventory](downloads/dlv-ascendance-current.zip.receipt.json)
-· [actual qualification](downloads/dlva-source-candidate-2026.10.31.2.qualification.json)
-· [exact included pins](integration/coordinator/SOURCE-CANDIDATE-20261031.json).
+[DOWNLOAD THE ONE HYDRATED SOURCE ZIP](https://github.com/KingSav3ge/Deus-Lo-Vult/blob/main/downloads/dlv-ascendance-current.zip?raw=true) · [SHA-256](downloads/dlv-ascendance-current.zip.sha256) · [member receipt](downloads/dlv-ascendance-current.zip.receipt.json) · [actual qualification](downloads/dlva-source-unified-2026.10.31.3.qualification.json)
 
-The prior qualified .31.1 package stays unchanged at immutable commit `b7a58d19d5ba70f83b5a3b350f4e7dbb0b63f836`
-on its original branch. Its [ZIP](https://github.com/KingSav3ge/Deus-Lo-Vult/blob/b7a58d19d5ba70f83b5a3b350f4e7dbb0b63f836/downloads/dlv-ascendance-current.zip?raw=true)
-and original receipts describe that old package. Exact prior metadata/exports are
-archived under [history](reports/coordinator/history/2026.10.31.1/ARCHIVE.json).
-Final current payload commit/archive hashes stay external to avoid circular identities.
+Start with [included/excluded pins](integration/coordinator/UNIFIED-SOURCE-MANIFEST.json), [readiness](docs/UNIFIED_READINESS.md), [campaign research](campaigns/README.md), [union research/design](historical-registry/research/union-faction-design/README.md), and [source-library provenance](docs/SOURCE_LIBRARY_PROVENANCE.md). Everything needed for the completed SOURCE work is in this single ZIP; old supplemental archives are historical, not a required chain.
 
-## Included source and preserved ownership
+Accepted campaign batches 025–027 retain their evidence limits, 18 research packets and 22 inert event contexts. The nine start dates and seasons and 54 starting-state fields remain null; no playable bookmark is established. Dependency tooling at `0f1e52e` retains its bounded static contract and `dependency_closure_verified=false`. Trait tooling includes the documented AntiTraits-tab correction. The union comparison covers five factions and 16 phases as attributed research/design, separate from the 109 canonical personality profiles and native ownership.
 
-- Dependency source `0f1e52e748ecc43680b0afce5f2a24dd0b8d1354` and its original
-  feature stack remain intact. Bounded literal/static checks retain
-  `dependency_closure_verified=false`; engine/API compatibility is untested.
-- Campaign owner `01a18fab-c95d-768d-bfc0-51c2ba9810ef` retains all research history.
-  Complete-input auditor `f73a52063f83a2481a30c95968c77d6e8f96ce44` /
-  `4bd3036e24d6265ab23fd0359f2477e3524373b2` is included. Latest source is corrected
-  `33f3f87c18fc5e2c2813fdbf5ed68245da4fed89`, distinct receipt `ba1d6adbcb642e618d97fb75c8b8929611143fee`.
-- New dossiers are 1337 `41c77824a684711c54da59edcd7d860718d5febd`,1444
-  `8a63f67f0cb4c449c184d75c5b8bea02a05ac542`, and corrected 1415 `33f3f87c18fc5e2c2813fdbf5ed68245da4fed89`.
-  Earlier 1378/1415/1444/1337 increments keep separate exact pins and receipts.
-- Nine scenarios remain review inputs: 16 layered packets and 22 inert contexts,
-  null actual campaign dates/seasons and 54 starting-state fields. Uncertain
-  dates, derivative documents, allegations and access limits are preserved.
-  No rulers, holdings, deployed armies, allegiance or executable events are assigned.
+Ian's main merges at `8e4ba57525628fe1b90dde069320ab0758678154` and previous integration `17cbbca3514a994a5b7ceae774050034c6e61159` remain ancestors. The unqualified campaign guard at publication `837a519` / implementation `f49cef8` is preserved byte-exact as held reference and excluded from active tools/tests. The owner's 243-test report and failed/superseded history remain; the guard has no independent clearance.
 
-## Failed evidence stays visible
+All 391 active canonical native files remain identical to baseline `61422607177de62a4ea4b076778196146d21be43`. [J04 OPTIONAL REVIEW](optional-review/J04/README.md) is included with `promotable=false`. Its packet applies ONCE only to that exact baseline with CURRENT-BUILD SHA-256 `3062e41dc69fde3f2a678f6d2f97fe0a893df5eeeea59d7a14904d93e40e5ef1`; never stack it or apply it to this unified tree. The 105 platform-edge and three accumulated-rise holds remain. Merged older terrain work is held workstream/QA source; it has not replaced the active native map.
 
-Initial batch 023 at `f0537aa2236b14391ee4cacf2272c2cdebd2ca65` failed a test.
-Receipt `5ceded06c9ce2c8edce7086301366baf85021262` falsely reported a pass and is
-explicitly superseded. Its raw receipt and independently reproduced failure are
-[preserved unchanged](reports/coordinator/history/campaign-batch-023/README.md),
-alongside the owner's original failure/supersession records. Only corrected 33f/ba1
-qualifies; the failed run is never relabelled as passing.
+**Use the primary ZIP, not GitHub Code → Download ZIP.** The latter can contain LFS pointer text which editors misread as TGA headers. This distribution verifies actual binary bytes, exact OIDs/source identities, native layouts and archive manifests. A full Git checkout requires Git LFS hydration at the exact source identity; never convert pointer text to an image or substitute another candidate's assets.
 
-## Source and native boundaries
+The Steam loose BASE files are NOT a clean control, separate from mods/dlv_ascendance Edition .3. Read the incorporated [exact readiness addendum](docs/readiness/READINESS-ADDENDUM.md). No unchanged-control launch proposal before a clean-baseline/restoration-plan review. Native editor/engine/access/campaign/battle/end-turn/save qualification remains unrun.
 
-All 391 native files, maps, ownership/547-assignment editor fixture, canonical
-registry, 109 AI profiles and default runtime overlay remain exact to B/main614.
-Post-baseline physical/F01/F02 map candidates are excluded. F01 southern-bend
-source-coverage, river-centre and Chur native-access holds remain unresolved;
-later F02 is not qualified by this package. No private donor code or source-library
-payload is included.
+[Historical archives](downloads/HISTORY.json) and reports/coordinator/history preserve prior .1/.2/source packages and failed evidence byte-exact. This edition publishes no restricted donor/source-library payload, executable, game cache or private report. Metadata/Library pauses and physical-Escape runtime pause remain.
 
-The tier is source/editor only. The inherited Castile campaign-start crash remains
-unresolved; campaign, battle, end-turn, save/reload and engine/API/native behavior
-are unqualified. No game, editor, Wine, Docker or cache run occurred for packaging.
-Use the actual external qualification record for executed checks, rather than old
-green reports. See [handoff](docs/DLVA_PROJECT_HANDOFF.md) and
-[build policy](docs/BUILD_VERSION_POLICY.md).
+Use ordinary source tests, build_campaign_candidates.py/audit_campaign_build.py, verify_current.py and verify_unified_source.py. Final source/archive/extraction/reproducibility evidence is tied to one sealed source and recorded externally to avoid circular identities. [Next bounded work](docs/NEXT-BOUNDED-WORK.md) starts only after main and actual canonical cloud/desktop FULL-source parity is proven.

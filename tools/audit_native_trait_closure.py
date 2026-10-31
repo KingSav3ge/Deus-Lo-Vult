@@ -60,8 +60,9 @@ def audit(traits_text, localization_text, buildings_text, selection):
         if name not in parsed["Trait"]:
             continue
         for line in parsed["Trait"][name]["code"].splitlines():
-            if line.startswith("AntiTraits "):
-                for ref in re.split(r"[\s,]+", line[len("AntiTraits "):].strip()):
+            anti_traits = re.fullmatch(r"AntiTraits[ \t]+(.+)", line)
+            if anti_traits:
+                for ref in re.split(r"[\s,]+", anti_traits[1].strip()):
                     if ref and ref not in names:
                         names.add(ref); todo.append(ref)
     missing["traits"] = sorted(names - parsed["Trait"].keys())

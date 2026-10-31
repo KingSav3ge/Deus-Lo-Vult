@@ -11,7 +11,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXCLUDED_DIRS = {'.git', 'downloads', 'regional-maps', '__pycache__', '.venv'}
+EXCLUDED_DIRS = {'.git', 'downloads', '__pycache__', '.venv'}
 REPORT = 'reports/current-build-validation.json'
 
 
@@ -164,6 +164,10 @@ def verify(root=ROOT, archive=False):
         research = verify_research(root)
         check('research_packets_preserve_baselines_and_resolve_structural_joins',
               research['status'] == 'PASS', research)
+    if (root/'integration/coordinator/UNIFIED-SOURCE-MANIFEST.json').exists():
+        from verify_unified_source import verify as verify_unified
+        unified = verify_unified(root)
+        check('unified_inclusion_hydration_and_held_boundaries', unified['status'] == 'PASS', unified)
     audit = json.loads((root/'reports/consolidation/branch-audit.json').read_text())
     check('eight_source_branches_dispositioned', len(audit['branches']) == 8
           and all(row['commit'] and row['disposition'] for row in audit['branches']))

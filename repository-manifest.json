@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "checkpoint": "dlva-source-edition-20261031.2-candidate.1",
+  "checkpoint": "dlva-source-edition-20261031.3",
   "branch": "main",
   "layout": "One active native data tree and one current standalone download",
   "native_source_commit": "ede21662659ffbc1c99af6525df7245969a09404",
@@ -44,12 +44,12 @@
     "automatic_gameplay_changes": false
   },
   "editor_download": {
-    "asset_url": "https://github.com/KingSav3ge/Deus-Lo-Vult/blob/dlva/integration/source-review-20261031-2/downloads/dlv-ascendance-current.zip?raw=true",
-    "git_storage": "regular_binary_blob_not_lfs_pointer",
+    "asset_url": "https://github.com/KingSav3ge/Deus-Lo-Vult/blob/main/downloads/dlv-ascendance-current.zip?raw=true",
+    "git_storage": "Git LFS; primary URL resolves hydrated bytes, not the pointer blob",
     "contains_actual_native_bytes": true,
     "root": "dlv_ascendance",
     "source_archives_may_contain_lfs_placeholders": true,
-    "scope": "Regenerated source-only candidate on the separate .2 branch; authoritative main retains edition2026.10.30.3."
+    "scope": "Unified Source Edition 2026.10.31.3 on main; source/editor checkpoint, native unqualified."
   },
   "branch_audit": "reports/consolidation/branch-audit.json",
   "runtime_tested": false,
@@ -57,7 +57,7 @@
   "runtime_verified_playable": false,
   "runtime_map_compatibility": "validation/runtime-map-compatibility/changes.json",
   "map_refinement": "validation/map-refinement-v1/changes.json",
-  "edition": "2026.10.31.2",
+  "edition": "2026.10.31.3",
   "qualification": "source_editor_checkpoint",
   "components": {
     "map": "river-source-refinement-v1",
@@ -66,20 +66,22 @@
     "runtime_overlay": "recorded provisional overlay unchanged",
     "research_evidence": "13-actor triage;5 Kyiv/Armenia field-scoped claims with5 packet-local sources",
     "dependency_tooling": "Bounded literal-import/source-metadata tooling; full closure false, APIs untested",
-    "campaign_review_inputs": "Nine inert review inputs,16 layered research packets,22 inert events; exact input completeness, uncertainty and null starts/states retained",
-    "campaign_input_completeness": "Known builder input inventory and raw byte audit at f73/4bd; supplied source, not automatic remote attestation"
+    "campaign_review_inputs": "18 research packets,22 inert events,9 undecided starts and54 null starting fields; research025-027 active source",
+    "campaign_input_completeness": "Known builder input inventory and raw byte audit at f73/4bd; supplied source, not automatic remote attestation",
+    "union_research": "Five-faction16-phase attributed research comparison; not canonical profile/ownership assignments",
+    "native_trait_tooling": "Literal closure audit with coordinator AntiTraits whitespace correction; native/engine closure unproven",
+    "receipt_guard": "HELD: public owner837/f49 preserved as reference only; skipped-subtest clearance absent",
+    "maps": "Canonical391 native files unchanged to614; merged terrain work held; J04 OPTIONAL REVIEW not applied",
+    "source_library": "Public metadata/provenance only; no restricted donor code or new Library materialization"
   },
   "native_data_changed_from_previous_edition": false,
   "distribution_origin": {
-    "candidate_id": "source-review-20261031.2",
-    "state": "candidate_branch_only_main_unpublished",
-    "actual_branch": "dlva/integration/source-review-20261031-2",
-    "authoritative_primary_branch": "main",
-    "unchanged_main_baseline": "61422607177de62a4ea4b076778196146d21be43",
-    "previous_qualified_candidate": "b7a58d19d5ba70f83b5a3b350f4e7dbb0b63f836",
-    "input_integration_commit": "d1edab06317a14f8d9cc0739cfb8e9edd5012ccf",
-    "final_payload_source_commit": "Recorded externally after sealing to avoid self-reference.",
-    "candidate_package_qualification": "Actual source/archive/extraction outcomes are recorded externally after execution.",
-    "native_runtime_tested": false
+    "actual_branch": "main",
+    "preparation_branch": "dlva/integration/source-review-20261031-3",
+    "canonical_main_before_unification": "8e4ba57525628fe1b90dde069320ab0758678154",
+    "integration_anchor": "235bcf79f284188150ff21403bac9d71e568381f",
+    "state": "unified_source_only_distribution",
+    "publication_identity": "Final source/artifact/main identities recorded externally after sealing; no self-reference",
+    "prior_qualified_source_artifact": "e3c6df84337d1163ab89bb29560b555cf7683f44"
   }
 }

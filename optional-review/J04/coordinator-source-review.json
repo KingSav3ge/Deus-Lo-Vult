@@ -1,0 +1,266 @@
+{
+  "schema": "dlva-J04-coordinator-source-review/1",
+  "recorded_at_utc": "2026-10-31T08:05:44.181739+00:00",
+  "status": "PASS_SOURCE_REVIEW_ONLY_NATIVE_HOLDS_RETAINED",
+  "baseline_commit": "61422607177de62a4ea4b076778196146d21be43",
+  "baseline_build_sha256": "3062e41dc69fde3f2a678f6d2f97fe0a893df5eeeea59d7a14904d93e40e5ef1",
+  "tested_candidate": "017f585085ce465d80041c6aaa63f300790ee0c2",
+  "final_handoff": "6d0e5bca0f571fc7fd7cd1b9a91d6f54405b4af4",
+  "support_commit_other_party": "3712cf4d8218f65b460ee8ec1049f1156157c6ed",
+  "support_PR": 10,
+  "remote_pin_joins": [
+    {
+      "label": "candidate",
+      "commit": "017f585085ce465d80041c6aaa63f300790ee0c2",
+      "Git_tree_matches_remote_API": true,
+      "tree": "7db8ae5445e3d2de7868a0deb8ffb5344c7e885d"
+    },
+    {
+      "label": "handoff",
+      "commit": "6d0e5bca0f571fc7fd7cd1b9a91d6f54405b4af4",
+      "Git_tree_matches_remote_API": true,
+      "tree": "41510fa1c0a1e5f230b00197bdc0f477ed5564bc"
+    },
+    {
+      "label": "support",
+      "commit": "3712cf4d8218f65b460ee8ec1049f1156157c6ed",
+      "Git_tree_matches_remote_API": true,
+      "tree": "c74394bb8589c21066371ac4b17e762c2ae7441d"
+    }
+  ],
+  "own_checks": {
+    "cold_producer": {
+      "passed": 14,
+      "total": 14,
+      "exact_cold_manifest": "f66b889481fa3e8492410a0414bd7f88841ff34feeece67027b378225675e299"
+    },
+    "fresh_consumer": {
+      "passed": 18,
+      "total": 18
+    },
+    "physical": {
+      "passed": 16,
+      "total": 16
+    },
+    "independent_spatial_scope": {
+      "passed": 11,
+      "total": 11
+    },
+    "independent_provenance_scope": {
+      "passed": 12,
+      "total": 12
+    },
+    "independent_metric_checks": {
+      "passed": 19,
+      "total": 19
+    },
+    "regression_tests": {
+      "passed": 79,
+      "total": 79,
+      "suites": [
+        {
+          "suite": "feature",
+          "tests": 28,
+          "exit_code": 0
+        },
+        {
+          "suite": "source_policy",
+          "tests": 5,
+          "exit_code": 0
+        },
+        {
+          "suite": "alpine",
+          "tests": 9,
+          "exit_code": 0
+        },
+        {
+          "suite": "sequence",
+          "tests": 28,
+          "exit_code": 0
+        },
+        {
+          "suite": "conservative_H05",
+          "tests": 4,
+          "exit_code": 0
+        },
+        {
+          "suite": "conservative_J04",
+          "tests": 5,
+          "exit_code": 0
+        }
+      ]
+    },
+    "unchanged_published_source_archive": {
+      "passed": 27,
+      "total": 27,
+      "scope": "Retained published .30.3 source/download, not a new J04 or combined source edition"
+    },
+    "baseline_only_once_negative_controls": {
+      "rejected_as_expected": 3,
+      "controls": [
+        "Wrong baseline metadata",
+        "J04 already applied",
+        "H05 cumulative source already applied"
+      ]
+    },
+    "independent_packet_archive_assertions": 151,
+    "rollback": {
+      "status": "PASS",
+      "steps": [
+        {
+          "id": "J04-british-isles",
+          "exact_named_parent_reconstructed": true
+        },
+        {
+          "id": "J03-carpathians",
+          "exact_named_parent_reconstructed": true
+        },
+        {
+          "id": "J02-balkans",
+          "exact_named_parent_reconstructed": true
+        },
+        {
+          "id": "J01-pyrenees",
+          "exact_named_parent_reconstructed": true
+        }
+      ],
+      "exact_original_baseline_reconstructed": true
+    },
+    "original_map_proofs": {
+      "original_checks": 18,
+      "source_refinement_checks": 8
+    }
+  },
+  "packet": {
+    "bytes": 28549964,
+    "sha256": "8fb4d6ffa3e9791060d283216afe5097f4bdbfaab1fba110f024f640f3d8e707",
+    "manifest_sha256": "f66b889481fa3e8492410a0414bd7f88841ff34feeece67027b378225675e299",
+    "members": 4,
+    "changed_native_rasters": [
+      "map_heights.tga",
+      "map_heights.hgt",
+      "map_roughness.tga"
+    ],
+    "canonical_map_features_unchanged_sha256": "801a173e7a58eee729ddc04cee45bdc8eb107dba832e86695d645e47d74a1d88"
+  },
+  "source_scope": {
+    "retained_passes": [
+      "Pyrenees",
+      "Balkans",
+      "Carpathians",
+      "British Isles"
+    ],
+    "withheld_original_passes": [
+      "Alps",
+      "Iberia",
+      "F01/F02/F03 Rhone features"
+    ],
+    "note": "Withheld pass is not whole-country terrain retention; retained Pyrenean overlap in northern Iberia remains",
+    "height_nodes_changed": 146232,
+    "roughness_nodes_changed": 183649,
+    "other_native_files_unchanged": 388,
+    "all_canonical391_in_source_repository_unchanged_to_baseline": true,
+    "protected_footprints_exact": 2469
+  },
+  "residual_native_holds": {
+    "max_positive_step_increases_across158_diagnostic_profiles": 0,
+    "accumulated_rise_increases": 3,
+    "changed_profiles": 4,
+    "platform_edges_changed": 147,
+    "platform_edge_maxima_increased": 105,
+    "platform_edge_maxima_decreased": 42,
+    "largest_platform_increase_metres": 261.09375,
+    "Iberian_accumulated_rise_metres": [
+      [
+        3543.414974,
+        3804.508724
+      ],
+      [
+        2200.647232,
+        2237.946365
+      ]
+    ],
+    "Iberian_first_steps_above_two_land_quanta": [
+      8,
+      11
+    ],
+    "southern_bend_reference_distance_metres": 47.52408416414439,
+    "Rhone_maximum_positive_centre_step_metres": 783.28125,
+    "Rhone35_nodes_and_HGT_centres_exact_baseline": true,
+    "F03_not_selected_or_credited": true,
+    "provisional_cliff_support_baseline_and_candidate": 55,
+    "provisional_cliff_samples": 65,
+    "provisional_cliff_one_loss_and_gain_retained": true,
+    "same_provider_reference_agreement_not_surveyed_accuracy": true,
+    "global_source_support_scan": "Existing support scan reviewed, not independently rerun here"
+  },
+  "integration_judgment": "Select only as separately labeled unpromoted review attachment for next meaningful source candidate. No canonical map activation. No native or main promotion. Never apply cumulative packet on another candidate or on .2 metadata by equivalence. Application target is exact614/build3062 only, once in a separate tree.",
+  "native_runtime_tested": false,
+  "promotable": false,
+  "source_candidate_edition2_frozen": "e3c6df84337d1163ab89bb29560b555cf7683f44",
+  "edition2_is_not_the_J04_application_target": true,
+  "environment_note": "First retained-archive attempt with systemPython lacked openpyxl and stopped; error preserved. Available task venv then completed27/27. No install, source fix or network expansion.",
+  "paused_operations": {
+    "metadata": "Handoff reports expanded PR11 title/body denied because original approval covered Alpine draft creation, not expanded payload; remains paused with no retry/alternate route",
+    "Library": "Prepared Library work remains paused after HTTP401; no retry/direct upload substitute/new Library identity"
+  },
+  "actions_not_performed": [
+    "Canonical map change",
+    "Source/frozen package rewrite",
+    "New edition assignment or combined package generation",
+    "Main merge or push",
+    "PR approval or metadata update",
+    "Library write",
+    "Game/editor/Wine/Docker/Windows runtime launch or cache mutation"
+  ],
+  "evidence": [
+    {
+      "path": "/workspace/dlva-map-j04-qa-20261031/source-export.json",
+      "sha256": "c7bc8e905f0076d94b9bbcc170a5c40ca57a817b6efe58e51775e0e51f2f2c61"
+    },
+    {
+      "path": "/workspace/dlva-map-j04-qa-20261031/producer-review/commands.json",
+      "sha256": "13ad271a75bb582f8a331c8aa7b0f72e3e49cbc1140fdf24a9d01a63eb18a6cf"
+    },
+    {
+      "path": "/workspace/dlva-map-j04-qa-20261031/producer-review/source/regional-maps/old-world-conservative-v2/evidence/validation.json",
+      "sha256": "c2ddfdf3e8d78117390ac9aca9929805381b8fe5ccd6e076686a61ad277f5ade"
+    },
+    {
+      "path": "/workspace/dlva-map-j04-qa-20261031/consumer-review/qa.json",
+      "sha256": "77bb31157aabf5b70443ed1d4c28070c2cc5fc8cd843ae4171e645ac9997386c"
+    },
+    {
+      "path": "/workspace/dlva-map-j04-qa-20261031/consumer-review/archive-review/qa.json",
+      "sha256": "fd9fa9c40fbefd41820ab7a44ad86236600d77ff9dfe228bf56efc588e24594a"
+    },
+    {
+      "path": "/workspace/dlva-map-j04-qa-20261031/scope-review/scope-review-summary.json",
+      "sha256": "77494345040f6b0d1ddb6dec4c3161396ffbb127b7b3c64a3e24c063e49c3a42"
+    },
+    {
+      "path": "/workspace/dlva-map-j04-qa-20261031/metrics-review/metrics-review.json",
+      "sha256": "dde146cf332e629272e9b75b9cb5b6527d955d253c52559606abdb72cee12265"
+    },
+    {
+      "path": "/workspace/dlva-map-j04-qa-20261031/regression-review/summary.json",
+      "sha256": "1fb3518039e57969371d3b80d45a9e4374c171cc9d486fbaef1bb3b40610c29e"
+    },
+    {
+      "path": "/workspace/dlva-map-j04-qa-20261031/published-archive-checks.json",
+      "sha256": "1f72f066e72b652ccb4e89e3a01c5abfed08a3c125cca531c620e2942ca82416"
+    },
+    {
+      "path": "/workspace/dlva-map-j04-qa-20261031/published-archive-first-attempt.log",
+      "sha256": "9bb537e1ef68dcda533f3077b3c16ea4dba8b128f4b91a9c4eaed8ee929b41b5"
+    },
+    {
+      "path": "/workspace/dlva-map-j04-qa-20261031/published-archive-final-command.json",
+      "sha256": "a19776c34b832b80e3a52120c86661a7e1ed5eb233c60f22cabd56dd48ce350f"
+    }
+  ],
+  "preservation": {
+    "path": "/workspace/dlva-map-j04-qa-20261031/preservation-after.json",
+    "sha256": "84b03ecdbe67c6e412d2b6ec3946e60824bc633492efaf129f2173913d102271"
+  }
+}

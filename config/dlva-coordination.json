@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "edition": "2026.10.31.2",
+  "edition": "2026.10.31.3",
   "qualification": "source_editor_checkpoint",
   "primary_branch": "main",
-  "previous_primary_commit": "61422607177de62a4ea4b076778196146d21be43",
-  "owner_integration_commit": "d1edab06317a14f8d9cc0739cfb8e9edd5012ccf",
+  "previous_primary_commit": "8e4ba57525628fe1b90dde069320ab0758678154",
+  "owner_integration_commit": "235bcf79f284188150ff21403bac9d71e568381f",
   "source_of_truth": "CURRENT-BUILD.json",
   "selected_deliveries": [
     {
@@ -199,7 +199,7 @@
     {
       "workstream": "campaign_source",
       "branch": "dlva/campaigns/nine-bookmark-events",
-      "commit": "33f3f87c18fc5e2c2813fdbf5ed68245da4fed89",
+      "commit": "46150c215a5560b7bb225b1feb48f7522d5e9bf6",
       "policy_implementation": "1b0170366e5bdb98115f23211e0abaa0cd349f44",
       "delivery_receipt_commit": "ba1d6adbcb642e618d97fb75c8b8929611143fee",
       "owner_thread_id": "01a18fab-c95d-768d-bfc0-51c2ba9810ef",
@@ -215,6 +215,14 @@
       "delivery_receipt_commit": "4bd3036e24d6265ab23fd0359f2477e3524373b2",
       "owner_thread_id": "01a18fab-c95d-768d-bfc0-51c2ba9810ef",
       "disposition": "accepted_bounded_complete_known_input_contract_source_only"
+    },
+    {
+      "workstream": "union_research",
+      "commit": "e28d4506c047423ffeaaf95c1a29ee4634999199"
+    },
+    {
+      "workstream": "native_trait_tooling",
+      "commit": "f374158fe083e8411c37e6669fe68c18baf3abb2"
     }
   ],
   "components": {
@@ -224,8 +232,13 @@
     "runtime_overlay": "recorded provisional overlay unchanged",
     "research_evidence": "13-actor triage;5 Kyiv/Armenia field-scoped claims with5 packet-local sources",
     "dependency_tooling": "Bounded literal-import/source-metadata tooling; full closure false, APIs untested",
-    "campaign_review_inputs": "Nine inert review inputs,16 layered research packets,22 inert events; exact input completeness, uncertainty and null starts/states retained",
-    "campaign_input_completeness": "Known builder input inventory and raw byte audit at f73/4bd; supplied source, not automatic remote attestation"
+    "campaign_review_inputs": "18 research packets,22 inert events,9 undecided starts and54 null starting fields; research025-027 active source",
+    "campaign_input_completeness": "Known builder input inventory and raw byte audit at f73/4bd; supplied source, not automatic remote attestation",
+    "union_research": "Five-faction16-phase attributed research comparison; not canonical profile/ownership assignments",
+    "native_trait_tooling": "Literal closure audit with coordinator AntiTraits whitespace correction; native/engine closure unproven",
+    "receipt_guard": "HELD: public owner837/f49 preserved as reference only; skipped-subtest clearance absent",
+    "maps": "Canonical391 native files unchanged to614; merged terrain work held; J04 OPTIONAL REVIEW not applied",
+    "source_library": "Public metadata/provenance only; no restricted donor code or new Library materialization"
   },
   "integration_decisions": [
     "Use main for active source and download links; preserve historical dlva/current receipts.",
@@ -238,30 +251,31 @@
     "Accept777d7b3 as scoped research evidence, retaining unknowns and conflicting chronology; no canonical registry/profile/native changes.",
     "Joint delivery responsibility is reported provenance; registered owner chat IDs remain unchanged.",
     "Preserve12cf0d8 WorldWard plugin-workflow documentation on its branch; it is not selected as implemented DLVA owner work.",
-    "Preserve immutable qualified candidateB and its package separately; assign distinct .2 candidate edition.",
-    "Include exact accepted campaign research through corrected33f/ba1 and complete-input f73/4bd, retaining all earlier owner history.",
-    "Preserve initial023 false PASS and independently observed failure; qualify only corrected33f.",
-    "Exclude post-baseline physical/features map candidates; F01 source-coverage and native holds remain, F02 unqualified."
+    "Preserve prior qualified Source Editions .1/.2 and failed/superseded evidence byte-exact as history; publish one new unified .3 download.",
+    "Reconcile user main merges8e, previous integration17 and accepted dependency0f without duplicate application; current source pins are in UNIFIED-SOURCE-MANIFEST.json.",
+    "Include accepted campaign025-027 and union e28 as attributed source research. Preserve original023 false PASS and independently observed failure.",
+    "Quarantine unqualified guard837/f49 byte-exact outside active tooling; include narrowly corrected trait audit with three focused AntiTraits regressions.",
+    "Keep all391 canonical native files at baseline614. J04 is OPTIONAL REVIEW, exact-baseline-once-only, promotable=false; merged older terrain remains held review/QA source.",
+    "Original source-library owner is correcting physical consolidation. Counts describe historical metadata only; no library completeness claim or private payload publication.",
+    "Complete main/cloud/desktop full-source parity before resuming existing owners; editor Steam copy remains under the Windows owner."
   ],
   "checks": {
-    "status": "actual_outcomes_in_external_candidate_receipt",
+    "status": "Actual new source/archive/extraction outcomes recorded externally",
     "report": "reports/coordinator/qualification.json",
-    "source_gate_report": "reports/current-build-validation.json",
-    "external_candidate_qualification": "downloads/dlva-source-candidate-2026.10.31.2.qualification.json",
-    "previous_qualified_candidate": "b7a58d19d5ba70f83b5a3b350f4e7dbb0b63f836",
+    "external_candidate_qualification": "downloads/dlva-source-unified-2026.10.31.3.qualification.json",
     "native_tested": false
   },
   "native_qualification": {
-    "state": "blocked_missing_windows_execution_target",
+    "state": "blocked_native_adapter_starting_states_and_unreviewed_clean_runtime",
     "current_revision_tested": false,
     "inherited_evidence": "docs/RUNTIME_VALIDATION.md",
     "campaign_start": "unresolved_predecessor_crash",
     "battle": "not_run",
     "end_turn": "not_run",
     "save_reload": "not_run",
-    "next_experiment": "docs/FACTION_STATUS_TEST_HANDOFF.md",
+    "next_experiment": "docs/UNIFIED_READINESS.md",
     "runtime_source_preflight": "reports/coordinator/runtime-source-preflight.json",
-    "installed_capture": "not_run_missing_intended_windows_target",
+    "installed_capture": "read_only_locator_evidence_available_native_qualification_not_run",
     "registry_context": "reports/coordinator/runtime-registry-context.json",
     "ai_lifecycle_audit": "Ascendance_AI/audits/lifecycle-current/audit.json",
     "research_packet_validation": "reports/coordinator/research-packet-validation.json"
@@ -272,25 +286,20 @@
     "owner_chat_status": "unavailable",
     "notice": "Records and work orders do not dispatch/wake owner chats. Recheck exact remote heads before each integration."
   },
-  "next_work_orders": "docs/work-orders/2026.10.31.2-candidate.1.md",
+  "next_work_orders": "docs/NEXT-BOUNDED-WORK.md",
   "publication": {
-    "authority": "Explicit user request authorizes a new source-only candidate edition on its separate branch, package regeneration and qualification; no main merge, PR approval or native activation.",
-    "state": "candidate_branch_only_main_unpublished",
-    "actual_branch": "dlva/integration/source-review-20261031-2",
-    "unchanged_main_baseline": "61422607177de62a4ea4b076778196146d21be43",
-    "receipt": "downloads/dlva-source-candidate-2026.10.31.2.qualification.json",
-    "resulting_git_commit": "External final receipt records the artifact commit separately to avoid self-reference."
+    "actual_branch": "main",
+    "authority": "Ian12:08/12:18/12:20/12:21 explicitly authorizes unifiedmain andsource workspace parity; no runtime orPRapproval",
+    "receipt": "downloads/dlva-source-unified-2026.10.31.3.qualification.json"
   },
   "cycle_scope": {
-    "type": "newer_research_and_completeness_source_only_candidate",
-    "input_integration_commit": "d1edab06317a14f8d9cc0739cfb8e9edd5012ccf",
-    "main_baseline": "61422607177de62a4ea4b076778196146d21be43",
-    "previous_qualified_candidate": "b7a58d19d5ba70f83b5a3b350f4e7dbb0b63f836",
+    "type": "all_completed_source_unification",
+    "actual_canonical_main": "8e4ba57525628fe1b90dde069320ab0758678154",
+    "prior_integration": "17cbbca3514a994a5b7ceae774050034c6e61159",
+    "integration_anchor": "235bcf79f284188150ff21403bac9d71e568381f",
     "native_data_changed": false,
-    "canonical_registry_and_profiles_changed": false,
-    "new_map_candidates_included": false,
-    "prior_cycle_evidence": "reports/coordinator/history/2026.10.31.1/",
-    "failed_history": "reports/coordinator/history/campaign-batch-023/PROVENANCE.json"
+    "guard_active": false,
+    "J04_optional_only": true
   },
   "reviewed_not_selected": [
     {
@@ -301,15 +310,12 @@
     }
   ],
   "distribution_origin": {
-    "candidate_id": "source-review-20261031.2",
-    "state": "candidate_branch_only_main_unpublished",
-    "actual_branch": "dlva/integration/source-review-20261031-2",
-    "authoritative_primary_branch": "main",
-    "unchanged_main_baseline": "61422607177de62a4ea4b076778196146d21be43",
-    "previous_qualified_candidate": "b7a58d19d5ba70f83b5a3b350f4e7dbb0b63f836",
-    "input_integration_commit": "d1edab06317a14f8d9cc0739cfb8e9edd5012ccf",
-    "final_payload_source_commit": "Recorded externally after sealing to avoid self-reference.",
-    "candidate_package_qualification": "Actual source/archive/extraction outcomes are recorded externally after execution.",
-    "native_runtime_tested": false
+    "actual_branch": "main",
+    "preparation_branch": "dlva/integration/source-review-20261031-3",
+    "canonical_main_before_unification": "8e4ba57525628fe1b90dde069320ab0758678154",
+    "integration_anchor": "235bcf79f284188150ff21403bac9d71e568381f",
+    "state": "unified_source_only_distribution",
+    "publication_identity": "Final source/artifact/main identities recorded externally after sealing; no self-reference",
+    "prior_qualified_source_artifact": "e3c6df84337d1163ab89bb29560b555cf7683f44"
   }
 }

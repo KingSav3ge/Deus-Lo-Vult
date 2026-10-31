@@ -79,6 +79,40 @@ class NativeTraitFeatureTests(unittest.TestCase):
         r=self.run_audit(traits=TRAITS.replace('Condition Trait Apprentice > 0','Condition SpouseTrait Veteran > 0'))
         self.assertTrue(r['source_reference_closure_verified'])
 
+    def test_antitrait_space_tab_separators_preserve_missing_reference(self):
+        for separator in (' ', '\t', ' \t'):
+            with self.subTest(separator=repr(separator)):
+                traits=TRAITS.replace('AntiTraits Veteran', 'AntiTraits'+separator+'Absent')
+                r=self.run_audit(traits=traits)
+                self.assertEqual(r['missing']['traits'], ['Absent'])
+                self.assertFalse(r['source_reference_closure_verified'])
+
+    def test_tab_separated_trait_trigger_and_antitrait_symbols_resolve(self):
+        traits=TRAITS.replace('Trait ', 'Trait\t').replace('Trigger Learn', 'Trigger\tLearn')
+        traits=traits.replace('AntiTraits Veteran', 'AntiTraits\tVeteran')
+        r=self.run_audit(traits=traits)
+        self.assertTrue(r['source_reference_closure_verified'])
+        self.assertEqual(sorted(r['trait_definitions']), ['Apprentice', 'Veteran'])
+
+    def test_cli_tab_antitrait_missing_and_resolved_reference(self):
+        tool=Path(__file__).resolve().parents[1]/'tools/audit_native_trait_closure.py'
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            for target,expected in [('Absent',1),('Veteran',0)]:
+                values={'traits':TRAITS.replace('AntiTraits Veteran','AntiTraits\t'+target),
+                        'localization':TEXT,'buildings':BUILDINGS,'selection':json.dumps(SELECTION)}
+                args=[sys.executable,'-B',str(tool)]
+                for name,text in values.items():
+                    p=root/name;p.write_text(text);args += ['--'+name,str(p)]
+                out=root/(target+'.json');args += ['--output',str(out)]
+                result=subprocess.run(args,capture_output=True)
+                self.assertEqual(result.returncode,expected,result.stderr.decode())
+                report=json.loads(out.read_text())
+                self.assertEqual(report['missing']['traits'],['Absent'] if expected else [])
+                self.assertEqual(report['source_reference_closure_verified'],expected==0)
+                self.assertFalse(report['native_activation_allowed'])
+                self.assertFalse(report['runtime_tested'])
+
     def test_cli_missing_references_exit_one_invalid_or_existing_output_exit_two(self):
         tool=Path(__file__).resolve().parents[1]/'tools/audit_native_trait_closure.py'
         with tempfile.TemporaryDirectory() as td:

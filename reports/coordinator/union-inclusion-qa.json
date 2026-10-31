@@ -1,0 +1,154 @@
+{
+  "status": "PASS bounded union research/design consistency; no canonical or native promotion",
+  "implementation": "e28d4506c047423ffeaaf95c1a29ee4634999199",
+  "common_ancestor_with_frozen_B2": "61422607177de62a4ea4b076778196146d21be43",
+  "commit_count": 7,
+  "commits": [
+    {
+      "commit": "60966cfcd7e5b5b76daa3b15a2d492ce969c234f",
+      "parent": "61422607177de62a4ea4b076778196146d21be43",
+      "subject": "Carry union research forward and design Three Leagues faction",
+      "changed_files": [
+        "historical-registry/research/union-faction-design/README.md",
+        "historical-registry/research/union-faction-design/SUCCESSOR_HANDOFF.md",
+        "historical-registry/research/union-faction-design/candidates.csv",
+        "historical-registry/research/union-faction-design/candidates.json",
+        "historical-registry/research/union-faction-design/hanseatic-league/README.md",
+        "historical-registry/research/union-faction-design/hanseatic-league/claims.csv",
+        "historical-registry/research/union-faction-design/hanseatic-league/claims.json",
+        "historical-registry/research/union-faction-design/hanseatic-league/faction-proposal.json",
+        "historical-registry/research/union-faction-design/hanseatic-league/sources.json",
+        "historical-registry/research/union-faction-design/swiss-source.json",
+        "historical-registry/research/union-faction-design/three-leagues/README.md",
+        "historical-registry/research/union-faction-design/three-leagues/claims.csv",
+        "historical-registry/research/union-faction-design/three-leagues/claims.json",
+        "historical-registry/research/union-faction-design/three-leagues/faction-proposal.json",
+        "historical-registry/research/union-faction-design/three-leagues/sources.json",
+        "historical-registry/research/union-faction-design/three-leagues/validation.json"
+      ]
+    },
+    {
+      "commit": "b938001878e916cabab431b356ddb5c49081bf1f",
+      "parent": "60966cfcd7e5b5b76daa3b15a2d492ce969c234f",
+      "subject": "Research Swabian League of Cities membership and institutional phases",
+      "changed_files": [
+        "historical-registry/research/union-faction-design/SUCCESSOR_HANDOFF.md",
+        "historical-registry/research/union-faction-design/swabian-city-league/README.md",
+        "historical-registry/research/union-faction-design/swabian-city-league/claims.csv",
+        "historical-registry/research/union-faction-design/swabian-city-league/claims.json",
+        "historical-registry/research/union-faction-design/swabian-city-league/faction-proposal.json",
+        "historical-registry/research/union-faction-design/swabian-city-league/founding-members.json",
+        "historical-registry/research/union-faction-design/swabian-city-league/sources.json",
+        "historical-registry/research/union-faction-design/swabian-city-league/validation.json"
+      ]
+    },
+    {
+      "commit": "527590c175e5b276828a8e041c0ce1c86a71f5fc",
+      "parent": "b938001878e916cabab431b356ddb5c49081bf1f",
+      "subject": "Research Lombard League treaties and episode-specific memberships",
+      "changed_files": [
+        "historical-registry/research/union-faction-design/SUCCESSOR_HANDOFF.md",
+        "historical-registry/research/union-faction-design/lombard-league/README.md",
+        "historical-registry/research/union-faction-design/lombard-league/claims.csv",
+        "historical-registry/research/union-faction-design/lombard-league/claims.json",
+        "historical-registry/research/union-faction-design/lombard-league/faction-proposal.json",
+        "historical-registry/research/union-faction-design/lombard-league/membership-evidence.json",
+        "historical-registry/research/union-faction-design/lombard-league/sources.json",
+        "historical-registry/research/union-faction-design/lombard-league/validation.json"
+      ]
+    },
+    {
+      "commit": "4e6122cab9c89cf0772ecfc53e9f397d387ee5e9",
+      "parent": "527590c175e5b276828a8e041c0ce1c86a71f5fc",
+      "subject": "Research Swiss pact membership and dated collective personality phases",
+      "changed_files": [
+        "historical-registry/research/union-faction-design/SUCCESSOR_HANDOFF.md",
+        "historical-registry/research/union-faction-design/swiss-membership/README.md",
+        "historical-registry/research/union-faction-design/swiss-membership/claims.csv",
+        "historical-registry/research/union-faction-design/swiss-membership/claims.json",
+        "historical-registry/research/union-faction-design/swiss-membership/faction-proposal.json",
+        "historical-registry/research/union-faction-design/swiss-membership/membership-evidence.json",
+        "historical-registry/research/union-faction-design/swiss-membership/sources.json",
+        "historical-registry/research/union-faction-design/swiss-membership/validation.json"
+      ]
+    },
+    {
+      "commit": "05a1784127758de0cda23baae0d15a30ae0cb88c",
+      "parent": "4e6122cab9c89cf0772ecfc53e9f397d387ee5e9",
+      "subject": "Compare five union factions across sixteen sourced personality phases",
+      "changed_files": [
+        "historical-registry/research/union-faction-design/SUCCESSOR_HANDOFF.md",
+        "historical-registry/research/union-faction-design/personality-design-matrix/README.md",
+        "historical-registry/research/union-faction-design/personality-design-matrix/matrix.csv",
+        "historical-registry/research/union-faction-design/personality-design-matrix/matrix.json",
+        "historical-registry/research/union-faction-design/personality-design-matrix/receipt.json",
+        "historical-registry/research/union-faction-design/personality-design-matrix/validation.json",
+        "tools/verify_union_design_matrix.py"
+      ]
+    },
+    {
+      "commit": "6021ad9b045cef5b43458ebf07af5ae0f7d69129",
+      "parent": "05a1784127758de0cda23baae0d15a30ae0cb88c",
+      "subject": "Distinguish Hanseatic offices and merchant privileges from territorial ownership",
+      "changed_files": [
+        "historical-registry/research/union-faction-design/SUCCESSOR_HANDOFF.md",
+        "historical-registry/research/union-faction-design/hanseatic-kontors/README.md",
+        "historical-registry/research/union-faction-design/hanseatic-kontors/claims.csv",
+        "historical-registry/research/union-faction-design/hanseatic-kontors/claims.json",
+        "historical-registry/research/union-faction-design/hanseatic-kontors/commercial-relations.json",
+        "historical-registry/research/union-faction-design/hanseatic-kontors/design-annex.json",
+        "historical-registry/research/union-faction-design/hanseatic-kontors/sources.json",
+        "historical-registry/research/union-faction-design/hanseatic-kontors/validation.json"
+      ]
+    },
+    {
+      "commit": "e28d4506c047423ffeaaf95c1a29ee4634999199",
+      "parent": "6021ad9b045cef5b43458ebf07af5ae0f7d69129",
+      "subject": "Clarify commercial relations research handoff",
+      "changed_files": [
+        "historical-registry/research/union-faction-design/SUCCESSOR_HANDOFF.md",
+        "historical-registry/research/union-faction-design/hanseatic-kontors/README.md"
+      ]
+    }
+  ],
+  "eligible_file_count": 50,
+  "eligible_files_receipt": "/workspace/dlva-unification-20261031-3/union-review/eligible-files.json",
+  "eligible_files_receipt_sha256": "18305138985f53aa46d18c23208cad53601776e79f37d42dc57588a2fb4db556",
+  "verifier": {
+    "status": "PASS",
+    "factions": 5,
+    "phase_rows": 16,
+    "fingerprinted_inputs": 15,
+    "errors": [],
+    "limits": "Checks local evidence consistency only; no external quotation verification, historical certification or native execution."
+  },
+  "semantic_negative_controls_passed": 4,
+  "matrix_CSV_exact_rebuild": true,
+  "claim_CSV_tables": 6,
+  "claim_rows": 43,
+  "Hansa_commercial_relations": 8,
+  "validation_registry_input_not_eligible": "historical-registry/faction-registry.json",
+  "canonical_registry_profiles_mapping_native_inputs_unchanged": true,
+  "source_export_51_files_unchanged": true,
+  "regeneration_dependencies": {
+    "union_comparison": "15 exact proposal/claims/sources JSON inputs across5packets +canonical faction registry lookup; matrixCSV/JSON are retained16phase exports. No generator shipped. Annex commercial relations intentionally outside current matrix inputs.",
+    "main_Personality_Matrix": "New union research files are not read by Ascendance_AI/matrix/create_matrix.py; do not merge16union phases into42canonical behaviour phases or109profiles. Unified candidate metadata refresh changes CURRENT-BUILD.json/repository-manifest.json fingerprints, requiring root-coordinated current export/evidence refresh separately.",
+    "master_registry": "No canonical registry/source-table/crosswalk import or native actor assignment is authorized by attributed union designs."
+  },
+  "scope_limits": [
+    "No fresh external citation retrieval or independent historical certification; evaluate supplied institutional/source attribution and retained limits.",
+    "Old packet README references to baseline72bd are historical; successor/main baseline614 and pinned coordinator context govern this review.",
+    "Select50added paths only; do not replace accepted .2 baseline files from the older branch or import validation-only canonical registry.",
+    "No active candidate, accepted .2, native/runtime, owner workspace or repository source edits; no install/network/push/PR actions."
+  ],
+  "execution_evidence": "/workspace/dlva-unification-20261031-3/union-review/execution-qa.json",
+  "static_evidence": "/workspace/dlva-unification-20261031-3/union-review/static-review.json",
+  "static_scope_status": "CLEAR_FOR_BOUNDED_RESEARCH_DESIGN_ONLY",
+  "all996_baseline_preexisting_Git_objects_unchanged": true,
+  "evidence_sha256": {
+    "source-export.json": "6085c6ce2fe9752c4844db11b1c9907a45dc73041c7c8fa5844fb948fc9e8bea",
+    "eligible-files.json": "18305138985f53aa46d18c23208cad53601776e79f37d42dc57588a2fb4db556",
+    "execution-qa.json": "b103ceee5b5cf30a225c1873ac5f676b3fce8acf6444fde3dfea8da0017848de",
+    "static-review.json": "99a1a28e3ba37f8b5b41c4a2f5a4d5cad9ae26511c1d30e69ecf1ba30a910563"
+  }
+}

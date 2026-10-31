@@ -1,0 +1,112 @@
+{
+  "schema": "dlva-unified-source-inclusion/1",
+  "edition": "2026.10.31.3",
+  "authoritative_branch": "main",
+  "prior_canonical_main": "8e4ba57525628fe1b90dde069320ab0758678154",
+  "prior_integration": "17cbbca3514a994a5b7ceae774050034c6e61159",
+  "integration_anchor": "235bcf79f284188150ff21403bac9d71e568381f",
+  "prior_qualified_artifact": "e3c6df84337d1163ab89bb29560b555cf7683f44",
+  "prior_qualified_payload": "e70ff602ed7d23ca95c84fef1a49b5041424f0d8",
+  "selected_sources": {
+    "map_regions": "44f92c752120861f9bbd288d551dd012f3271d72",
+    "ai_personalities": "6e8fdf2c19b95cc04fa11e03b5b51ffd356e601d",
+    "faction_registry": "cef2bb9f8f4bbf00bd6f99474f18adadba3f08dd",
+    "ai_lifecycle": "e16ed496a463e29e4d52300af93864e04ae24d8a",
+    "registry_personality_research": "777d7b329a28422d88441251d47478ea250bd281",
+    "dependency_tooling": "0f1e52e748ecc43680b0afce5f2a24dd0b8d1354",
+    "campaign_source": "46150c215a5560b7bb225b1feb48f7522d5e9bf6",
+    "campaign_input_completeness": "f73a52063f83a2481a30c95968c77d6e8f96ce44",
+    "union_research": "e28d4506c047423ffeaaf95c1a29ee4634999199",
+    "native_trait_tooling": "f374158fe083e8411c37e6669fe68c18baf3abb2"
+  },
+  "campaign_research": [
+    {
+      "implementation": "c538b4f6d250dc724fc57ef0182a50783b2a24e5",
+      "receipt": "0ab26cb97197b64e42a9407a3ddd2e6727d154b3",
+      "scope": "209positive/source-scope,no independent citation fetch"
+    },
+    {
+      "implementation": "e7c7ff07c2a4cc25660dd6ef9ea54086ed258d9b",
+      "receipt": "c4bab607b34ac55da37c164febf0429fa090ebf4",
+      "scope": "13focused+bounded citation review"
+    },
+    {
+      "implementation": "46150c215a5560b7bb225b1feb48f7522d5e9bf6",
+      "receipt": "3e7864a09f9ff55d3ca29cd940eacdca075ea029",
+      "scope": "6focused+bounded citation review"
+    }
+  ],
+  "canonical_user_merges_preserved": [
+    "837a519d3b2b65a8091a5cd6395d701cf3dafb0b",
+    "b3cdae8ecab3286646d4af6c2730234249730cc6",
+    "3712cf4d8218f65b460ee8ec1049f1156157c6ed",
+    "f374158fe083e8411c37e6669fe68c18baf3abb2",
+    "e28d4506c047423ffeaaf95c1a29ee4634999199"
+  ],
+  "accepted_dependency_pin": "0f1e52e748ecc43680b0afce5f2a24dd0b8d1354",
+  "feature_branch_user_merge": "ef51f271492902d18fcbf43b89e0cada9fde7122",
+  "coordinator_correction": {
+    "patch_sha256": "23f8c440813ac9e1ea70dd72919798477db62b0e304a35ff254be5e53732ca65",
+    "corrected_tool_sha256": "28ca75bbf917a5a3670aa1010c446a65a28027f8525aaa8a31c803294cebd179",
+    "corrected_test_sha256": "5cedee0457f872bca29ec683e67fe08be835beed2fd96d3e49a70eca944d41c2",
+    "tests": 37,
+    "new_regressions": 3
+  },
+  "active_native_choice": {
+    "kind": "unchanged_canonical_baseline",
+    "baseline": "61422607177de62a4ea4b076778196146d21be43",
+    "native_files": 391,
+    "map_packet_applied": false
+  },
+  "optional_J04": {
+    "implementation": "017f585085ce465d80041c6aaa63f300790ee0c2",
+    "handoff": "6d0e5bca0f571fc7fd7cd1b9a91d6f54405b4af4",
+    "folder": "optional-review/J04",
+    "packet_sha256": "8fb4d6ffa3e9791060d283216afe5097f4bdbfaab1fba110f024f640f3d8e707",
+    "manifest_sha256": "f66b889481fa3e8492410a0414bd7f88841ff34feeece67027b378225675e299",
+    "only_baseline": "61422607177de62a4ea4b076778196146d21be43",
+    "baseline_build_sha256": "3062e41dc69fde3f2a678f6d2f97fe0a893df5eeeea59d7a14904d93e40e5ef1",
+    "apply_once_never_stack": true,
+    "apply_to_unified_source": false,
+    "promotable": false,
+    "native_tested": false,
+    "platform_edge_increases": 105,
+    "accumulated_rise_increases": 3
+  },
+  "held_guard": {
+    "publication": "837a519d3b2b65a8091a5cd6395d701cf3dafb0b",
+    "implementation": "f49cef86a8f0e1cab1f29524190e16e764817a67",
+    "owner_tests": 243,
+    "independent_clearance": false,
+    "active_tool_or_test": false,
+    "folder": "reference-only/held-campaign-guard/receipt-029-f49cef86",
+    "reason": "Skipped-subtest correction unfinished; no guard repair undertaken"
+  },
+  "held_merged_map_source": {
+    "paths": [
+      "regional-maps/old-world-physical-v1",
+      "regional-maps/old-world-physical-sequence",
+      "reports/map-audit-support"
+    ],
+    "kind": "preserved workstream source/QA dependencies and archived review evidence, not active native replacement",
+    "canonical_native_applied": false,
+    "qualification_not_inferred_from_merge": true
+  },
+  "excluded_private_payloads": [
+    "Donor/source-library code and raw archives",
+    "Giant private pointer lists",
+    "Restricted detailed private reports",
+    "New Library uploads/materialization",
+    "Game installs/executables/caches/saves"
+  ],
+  "source_library_provenance": "docs/SOURCE_LIBRARY_PROVENANCE.json",
+  "readiness_addendum": "docs/readiness/READINESS-ADDENDUM.json",
+  "historical_archives": "downloads/HISTORY.json",
+  "null_fields": {
+    "starting_state": 54,
+    "actual_dates": 9,
+    "engine_seasons": 9
+  },
+  "native_runtime_tested": false,
+  "source_qualification_boundary": "Structural/source/editor checkpoint; attributed historical research, literal/tooling limits and held components remain explicit; no native playability."
+}
