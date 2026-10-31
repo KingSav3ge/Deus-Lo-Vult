@@ -74,10 +74,11 @@ def research_status(claim, proposed_date):
         if when >= end['earliest']:
             return 'transition_day_review' if end['earliest'] == end['latest'] else 'uncertain_end_boundary'
         return 'supported_title_interval_chronology_open'
-    if claim['date_mode'] == 'continuous_role':
+    if claim['date_mode'] in {'continuous_role','continuous_office'}:
         if when in {lo, hi}:
             return 'transition_day_review'
-        return 'supported_role_interval' if lo < when < hi else 'outside_recorded_interval'
+        supported = 'supported_office_interval' if claim['date_mode'] == 'continuous_office' else 'supported_role_interval'
+        return supported if lo < when < hi else 'outside_recorded_interval'
     if claim['date_mode'] == 'point':
         return 'dated_fact_day_review' if when == lo else ('future_context' if when < lo else 'past_context')
     if when < lo:
@@ -150,8 +151,12 @@ def load_research(root, scenarios, sources, registry, actors):
             d = c['date']; lo, hi = check_research_span(d)
             if lo < coverage[0] or hi > coverage[1]:
                 raise ValueError('research date outside declared coverage')
-            if c['date_mode'] not in {'point', 'continuous_role', 'possible_occurrence', 'tenure_bounds'}:
+            if c['date_mode'] not in {'point', 'continuous_role', 'possible_occurrence', 'tenure_bounds','continuous_office'}:
                 raise ValueError('research date mode')
+            if c['date_mode'] == 'continuous_office' and (version != 2 or c['role'] != 'pontiff' or d['precision'] != 'range' or lo >= hi or c['native_actor_id'] is not None):
+                raise ValueError('office tenure is not native territorial leadership')
+            if c['role'] == 'prescriptive_policy_notice' and (c.get('policy_scope') != 'letter_audience_only' or c.get('compliance') != 'unobserved' or c.get('enforced_in_game') is not False or c['date_mode'] != 'point'):
+                raise ValueError('prescription cannot become observed universal enforcement')
             if c['date_mode'] == 'tenure_bounds':
                 if version != 2 or d['precision'] != 'range':
                     raise ValueError('bounded tenure requires version2')
@@ -165,7 +170,7 @@ def load_research(root, scenarios, sources, registry, actors):
     unique(all_claims)
     # A second crowned-king assertion cannot silently occupy the same supported
     # interior interval. Contested claims and election windows are not exclusive roles.
-    exclusive = [c for c in all_claims if c['date_mode'] in {'continuous_role','tenure_bounds'}]
+    exclusive = [c for c in all_claims if c['date_mode'] in {'continuous_role','tenure_bounds','continuous_office'}]
     def supported_interior(c):
         if c['date_mode'] == 'tenure_bounds':
             return c['tenure_endpoints']['start']['latest'],c['tenure_endpoints']['end']['earliest']

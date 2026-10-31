@@ -83,3 +83,35 @@ redirected to an inaccessible endpoint; it is not used as a full-text authority.
 Critical-edition resolution, ducal accession day, Norwegian accession/co-rule and
 exact claim commencement remain open. This packet narrows the research queue;
 it does not certify all1066 chronology or native playability.
+
+## Batch 004: 1096 office and Bologna letter institutions
+
+`CR-1096-PAPAL-INSTITUTIONS` adds three assertions and a separate Bologna dated
+notice. The Holy See's official chronology supports Urban's pontificate interval;
+this is an ecclesiastical office, not automatic leadership of the Papal States,
+control of Rome, or a settlement ownership assignment. The review keeps its
+transition days explicit and selects no starting ruler.
+
+The transmitted Bologna letter endorses Bernard and prescribes participation
+permissions. The Latin transcription at Monumenta, CCX sections5,8–10,12, was
+read directly; the year1096 is supplied by its editorial heading. Its subscription
+has Pavia and XIII KalOct. The19September1096 dating is also in Thomas W. Smith's
+2024 publisher preview. Bernard's endorsement is not his appointment date, and
+the letter's date is not an assertion that its provisions first became universal
+law then. The notice refers to active Bologna_Province as a location only.
+
+Permission for clergy/monks, consultation for parishioners and wives' concurrence
+for young married men remain audience-specific historical prescriptions with
+unobserved compliance. The validator rejects universal scope, observed-compliance
+claims and game enforcement. It also rejects equating pontificate with native
+faction leadership. No recruitment restriction, departure, crusade declaration,
+army spawn or victory is implemented. The existing Adhemar intention notice stays
+separate and does not acquire actual-departure evidence from this letter.
+
+Only Smith's publisher summary/opening was accessible, not the entire critical
+chapter. Its caution about reconstructing a comprehensive papal plan is retained
+without certifying every letter's transmission or chronology. UZH Corpus Corporum
+redirected to an inaccessible endpoint; no access there is claimed. The letter's
+Latin edition and official chronology do not certify rival obediences, holdings,
+actual participant conduct, diplomacy or military starting states. All remain null
+in the scenario. The packet and notice remain isolated review inputs.

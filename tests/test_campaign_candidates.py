@@ -20,7 +20,7 @@ class CampaignTests(unittest.TestCase):
     def rejected(self):
         with self.assertRaises(ValueError): b.load_validate(self.root)
     def test_valid_nine_three(self):
-        s,e,_=b.load_validate(self.root);self.assertEqual((len(s),len(e)),(9,3))
+        s,e,_=b.load_validate(self.root);self.assertEqual((len(s),len(e)),(9,4))
     def test_duplicate_id(self):
         self.mutate(lambda d:d.append(copy.deepcopy(d[0])));self.rejected()
     def test_invalid_day(self):
@@ -53,7 +53,7 @@ class CampaignTests(unittest.TestCase):
         self.assertEqual(b.temporal_class(e,'1185-07-01'),'overlaps_start_uncertain')
     def test_reproducible_build_no_overwrite(self):
         a=Path(self.tmp.name)/'a';c=Path(self.tmp.name)/'c'
-        self.assertEqual(b.build(self.root,a),(9,3));b.build(self.root,c)
+        self.assertEqual(b.build(self.root,a),(9,4));b.build(self.root,c)
         self.assertEqual((a/'BUILD.json').read_bytes(),(c/'BUILD.json').read_bytes())
         with self.assertRaises(ValueError): b.build(self.root,a)
     def test_fixture_calendar_drift(self):
@@ -128,4 +128,28 @@ class CampaignTests(unittest.TestCase):
         self.assertTrue(d['engine_audit']['native_adapter_blocked'])
         self.assertTrue(all(v is None for v in d['scenario']['starting_state'].values()))
         self.assertTrue(all(not c['automatic_assignment'] for x in d['historical_research'] for c in x['packet']['claims']))
+    def b4_mutate(self, fn):
+        self.mutate(fn,'campaigns/research/1096-papal-institutions.json')
+    def test_office_tenure_boundaries_not_ownership(self):
+        c=b.read(self.root,'campaigns/research/1096-papal-institutions.json')['claims'][0]
+        self.assertEqual([b.research_status(c,d) for d in ['1088-03-11','1088-03-12','1096-01-01','1099-07-29','1099-07-30']],['outside_recorded_interval','transition_day_review','supported_office_interval','transition_day_review','outside_recorded_interval'])
+    def test_pontificate_not_native_leadership(self):
+        self.b4_mutate(lambda d:d['claims'][0].update(native_actor_id='papal_states'));self.rejected()
+    def test_policy_cannot_claim_observed_compliance(self):
+        self.b4_mutate(lambda d:d['claims'][2].update(compliance='observed'));self.rejected()
+    def test_policy_cannot_be_universal(self):
+        self.b4_mutate(lambda d:d['claims'][2].update(policy_scope='all_factions'));self.rejected()
+    def test_policy_cannot_be_enforced_in_game(self):
+        self.b4_mutate(lambda d:d['claims'][2].update(enforced_in_game=True));self.rejected()
+    def test_bologna_notice_temporal_boundaries(self):
+        e=b.read(self.root,'campaigns/events/catalogue.json')[-1]
+        self.assertEqual([b.temporal_class(e,d) for d in ['1096-09-18','1096-09-19','1096-09-20']],['after_start','at_start','pre_start_context'])
+    def test_bologna_region_must_exist(self):
+        self.mutate(lambda d:d[-1].update(region_ids=['Bologna_Invented_Province']));self.rejected()
+    def test_b4_packet_applies_only_to1096(self):
+        out=Path(self.tmp.name)/'out';b.build(self.root,out)
+        a=b.read(out,'campaign_1066/scenario-inputs.json');c=b.read(out,'campaign_1096/scenario-inputs.json')
+        self.assertEqual(len(a['historical_research']),2)
+        self.assertEqual([x['packet']['id'] for x in c['historical_research']],['CR-1096-PAPAL-INSTITUTIONS'])
+        self.assertTrue(all(v is None for v in c['scenario']['starting_state'].values()))
 if __name__=='__main__': unittest.main()
