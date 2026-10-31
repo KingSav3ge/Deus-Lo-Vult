@@ -52,7 +52,7 @@ def audit(traits_text, localization_text, buildings_text, selection):
         else:
             selected[name] = parsed["Trigger"][name]
     code = "\n".join(v["code"] for v in selected.values())
-    names.update(re.findall(r"\b(?:Trait|FatherTrait|FactionLeaderTrait|FactionHeirTrait|I_Trait|Affects)\s+([\w'-]+)", code))
+    names.update(re.findall(r"\b(?:Trait|FatherTrait|SpouseTrait|FactionLeaderTrait|FactionHeirTrait|I_Trait|Affects)\s+([\w'-]+)", code))
     # Recursively retain literal AntiTraits definitions, without inferring aliases.
     todo = list(names)
     while todo:

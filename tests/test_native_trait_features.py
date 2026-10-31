@@ -70,6 +70,15 @@ class NativeTraitFeatureTests(unittest.TestCase):
         self.assertTrue(r['source_reference_closure_verified'])
         self.assertEqual(r['building_levels'],['school+1'])
 
+    def test_missing_spouse_trait_is_a_required_reference(self):
+        r=self.run_audit(traits=TRAITS.replace('Condition Trait Apprentice > 0','Condition SpouseTrait Unprovided > 0'))
+        self.assertEqual(r['missing']['traits'],['Unprovided'])
+        self.assertFalse(r['source_reference_closure_verified'])
+
+    def test_spouse_trait_resolves_by_exact_trait_identity(self):
+        r=self.run_audit(traits=TRAITS.replace('Condition Trait Apprentice > 0','Condition SpouseTrait Veteran > 0'))
+        self.assertTrue(r['source_reference_closure_verified'])
+
     def test_cli_missing_references_exit_one_invalid_or_existing_output_exit_two(self):
         tool=Path(__file__).resolve().parents[1]/'tools/audit_native_trait_closure.py'
         with tempfile.TemporaryDirectory() as td:
