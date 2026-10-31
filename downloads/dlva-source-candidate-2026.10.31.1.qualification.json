@@ -1,0 +1,193 @@
+{
+  "schema": "dlva-source-candidate-distribution-qualification/1",
+  "recorded_at_utc": "2026-10-31T04:40:45.338974+00:00",
+  "edition": "2026.10.31.1",
+  "checkpoint": "dlva-source-edition-20261031.1-candidate.1",
+  "state": "qualified_source_only_candidate_main_unpublished",
+  "qualification": "source_editor_checkpoint",
+  "candidate_branch": "dlva/integration/source-review-20261031",
+  "source_payload_commit": "85f0d9ddd4261c6d42b511e601b16de57aa7ed93",
+  "source_payload_tree": "bc8421f2d26f713a1c7357d488b392fb5d2f141a",
+  "identity_boundary": "The ZIP payload is byte-exact to the 1,039 deliverable files of source_payload_commit. Its committed downloads remain historical there. A separate child artifact commit adds this new ZIP and excluded sidecars; that final commit and remote readback are recorded outside this receipt to avoid self-reference.",
+  "unchanged_main_baseline": "61422607177de62a4ea4b076778196146d21be43",
+  "input_integration_commit": "5b2aea446b659d673368a41a5e6ab9f9eae8ed81",
+  "selected_owner_sources": {
+    "dependency": {
+      "branch": "dlva/features/dependency-validation-20261031",
+      "commit": "0f1e52e748ecc43680b0afce5f2a24dd0b8d1354",
+      "pull_request": 14,
+      "stack_base_branch": "dlva/features/overnight-20261030",
+      "stack_base_commit": "1c45b05cc7b3f3acf79ff490d376b6b3dd399a85",
+      "original_owner_execution_thread": "01a18f2b-a06d-7447-afe2-4a6ef55270ce",
+      "scoped_repair_owner_execution_thread": "01a18fcb-337e-725b-b607-45b3ad7c20d0",
+      "supported_contract": "Known literal source imports and metadata assertions with explicit conditional/optional/unknown evidence; full closure is not verified."
+    },
+    "campaign": {
+      "branch": "dlva/campaigns/nine-bookmark-events",
+      "policy_implementation": "1b0170366e5bdb98115f23211e0abaa0cd349f44",
+      "policy_receipt": "719f06b45a02018ce4c39424b4b6d8fcd8d1d089",
+      "research_implementation": "7cf0f46b1081b43b173eef5aa04d573fa2367b67",
+      "delivery_receipt": "271333fd443ac219f192d34ac8cfee52892256ae",
+      "pull_request": 9,
+      "owner_execution_thread": "01a18fab-c95d-768d-bfc0-51c2ba9810ef",
+      "historical_acceptance_implementation": "195c85fbbd7da0543c6cc0aa8d1c82eacdd0fe14",
+      "historical_acceptance_receipt": "25f43471f343ab31984e2a15f924bbc081804e4d",
+      "scope": "Nine isolated review inputs, strict inert-policy validation, source-layered research, null actual starts and starting states; no native scenarios."
+    }
+  },
+  "later_campaign_candidates_excluded": [
+    "7d7e9358d0d70baab074c60b755d288ee15f9507",
+    "caf87714c1e7f4338188c38af6b9ba1e4e235eb7"
+  ],
+  "archive": {
+    "path": "downloads/dlv-ascendance-current.zip",
+    "bytes": 81642444,
+    "sha256": "53b2ac6f880b8b5b531008ccd3fe6d630d69911191a1eaa918f1e3c52fc693e1",
+    "root": "dlv_ascendance",
+    "member_count": 1039,
+    "uncompressed_member_bytes": 906728764,
+    "member_inventory": "downloads/dlv-ascendance-current.zip.receipt.json",
+    "checksum": "downloads/dlv-ascendance-current.zip.sha256",
+    "all_member_hashes_and_CRC_verified": true,
+    "git_source_binding": {
+      "plain_blobs": 940,
+      "materialized_LFS_oid_and_size": 99
+    },
+    "relabelled_old_zip": false
+  },
+  "actual_checks": {
+    "sealed_source_unit_tests": {
+      "passed": 319,
+      "total": 319,
+      "failed": 0,
+      "skipped": 0
+    },
+    "packaged_source_verifier": {
+      "passed": 23,
+      "total": 23
+    },
+    "source_payload_plus_new_archive_verifier": {
+      "passed": 27,
+      "total": 27
+    },
+    "clean_extraction_source_verifier": {
+      "passed": 23,
+      "total": 23
+    },
+    "clean_extraction_unit_tests": {
+      "passed": 319,
+      "total": 319,
+      "failed": 0,
+      "skipped": 0
+    },
+    "independent_archive_checks": {
+      "passed": 29,
+      "total": 29
+    },
+    "portable_native_checks": {
+      "passed": 21,
+      "total": 21
+    },
+    "physical_map_checks": {
+      "passed": 16,
+      "total": 16
+    },
+    "map_reconstruction_checks": {
+      "passed": 18,
+      "total": 18
+    },
+    "map_successor_checks": {
+      "passed": 8,
+      "total": 8
+    },
+    "all_391_native_files_exact_fixed_main": true,
+    "all_stage_and_extracted_payload_bytes_exact_source_commit": true,
+    "source_and_extraction_unchanged_after_tests": true,
+    "verifier_and_packager_code_unchanged": true
+  },
+  "resolved_inherited_failures": [
+    "current_payload_inventory_exact",
+    "portable_native_checks",
+    "every_archive_member_matches_current_checkout"
+  ],
+  "remaining_source_alignment_failures": [],
+  "historical_distribution": {
+    "edition": "2026.10.30.3",
+    "archive_bytes": 80809530,
+    "archive_sha256": "ac37bde34ba540700b52128e9d67947203c2739e37201d97e3b96949cc1fcd9d",
+    "current_build_sha256": "3062e41dc69fde3f2a678f6d2f97fe0a893df5eeeea59d7a14904d93e40e5ef1",
+    "package_contents_sha256": "cc9817d8f122d34f656cec7db0def36202ae93576c9253987beaae88e4a90f4e",
+    "scope": "Historical baseline distribution pinned at main614; unchanged copy preserved externally.",
+    "archive_url": "https://github.com/KingSav3ge/Deus-Lo-Vult/blob/61422607177de62a4ea4b076778196146d21be43/downloads/dlv-ascendance-current.zip?raw=true"
+  },
+  "evidence_files": {
+    "downloads/dlv-ascendance-current.zip": {
+      "bytes": 81642444,
+      "sha256": "53b2ac6f880b8b5b531008ccd3fe6d630d69911191a1eaa918f1e3c52fc693e1"
+    },
+    "downloads/dlv-ascendance-current.zip.receipt.json": {
+      "bytes": 180831,
+      "sha256": "3bfb8b2424a93e6305680ff504f90b6096372754a5f266f147dd98485e9153b3"
+    },
+    "downloads/dlv-ascendance-current.zip.sha256": {
+      "bytes": 93,
+      "sha256": "13d1a8176fd4f41ae23ee4c8dbeeae8cc4b581a1d6777b588d27b21c435821b7"
+    },
+    "downloads/dlva-source-candidate-2026.10.31.1.evidence/stage-current-verifier.json": {
+      "bytes": 180004,
+      "sha256": "ae74d3de4eb899f2d1cdea45e99050e30cf0c9b006374cff9f3bc0bca513b388"
+    },
+    "downloads/dlva-source-candidate-2026.10.31.1.evidence/extracted-current-verifier.json": {
+      "bytes": 179807,
+      "sha256": "42e252f22caf00aebd0cde97516fb15595d664e854c326cd460774b0d162d601"
+    },
+    "downloads/dlva-source-candidate-2026.10.31.1.evidence/source-unit-tests.json": {
+      "bytes": 1626,
+      "sha256": "6ab72c194e5e7ec3e5884f51bab9e28beb37f4274872c29c7c3b116e594d68a7"
+    },
+    "downloads/dlva-source-candidate-2026.10.31.1.evidence/source-unit-tests.log": {
+      "bytes": 48479,
+      "sha256": "25308f0f371114dd4a7ade11bd57e57a35093104fd21259956e0f954427e5168"
+    },
+    "downloads/dlva-source-candidate-2026.10.31.1.evidence/extraction-unit-tests.json": {
+      "bytes": 2093,
+      "sha256": "928f3a2101dec0d85fbfe2bb5e23c35bff52b1da32cd74f7e905883be50bcd42"
+    },
+    "downloads/dlva-source-candidate-2026.10.31.1.evidence/extraction-unit-tests.log": {
+      "bytes": 48479,
+      "sha256": "cf8faca7241a960d28ae98a17c22369a56124387b49b9805b82a8dd4478c42c9"
+    },
+    "downloads/dlva-source-candidate-2026.10.31.1.evidence/independent-archive-summary.json": {
+      "bytes": 5116,
+      "sha256": "0ca9e0ee99fffadc769e17f0b7d345c99973e77b0e03375b33d9500383b62888"
+    },
+    "downloads/dlva-source-candidate-2026.10.31.1.evidence/postpackage-payload-equality.json": {
+      "bytes": 217,
+      "sha256": "2921546822ad2eb893fd8198d7d810678912e975276e5d7716a547b2973b9fa8"
+    },
+    "downloads/dlva-source-candidate-2026.10.31.1.evidence/unit-test-pair.json": {
+      "bytes": 1626,
+      "sha256": "a434a8d9244a65c2005f178c4af9272335415500c4c11d4e2bd87ab52cd7cd52"
+    },
+    "downloads/dlva-source-candidate-2026.10.31.1.evidence/independent-distribution-verifiers.json": {
+      "bytes": 29106,
+      "sha256": "ad89fbd2174471f7968314a60d61d45429f2c624341cdcc159fdc1d584a9bc28"
+    }
+  },
+  "evidence_scope": "These evidence sidecars are outside the ZIP, under the already-excluded downloads directory. Public synthetic regressions, exact source/native/member integrity, and inert review-input contracts only.",
+  "main_advanced": false,
+  "pull_requests_approved_or_merged": false,
+  "new_map_candidates_imported": false,
+  "private_donor_payload_added": false,
+  "native_runtime_tested": false,
+  "runtime_verified_playable": false,
+  "dependency_closure_verified": false,
+  "runtime_api_compatibility": "untested",
+  "historical_claims_independently_authenticated": false,
+  "remaining_limits": [
+    "Alias/binding/member resolution, constant folding and invocation analysis are not performed by the bounded dependency walker.",
+    "Private-source and runtime/API coverage are not certified by the public synthetic regressions.",
+    "Research windows, editorial dates and attestations do not select rulers, holdings or actual campaign start dates.",
+    "Main publication remains a separate action; native execution gates remain open."
+  ]
+}

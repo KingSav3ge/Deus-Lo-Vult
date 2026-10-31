@@ -1,0 +1,47 @@
+{
+  "schema": "dlva-source-extraction-unit-test-pair/1",
+  "status": "PASS",
+  "source_commit": "85f0d9ddd4261c6d42b511e601b16de57aa7ed93",
+  "archive_sha256": "53b2ac6f880b8b5b531008ccd3fe6d630d69911191a1eaa918f1e3c52fc693e1",
+  "same_command_both": true,
+  "command": [
+    "/workspace/.dlva-dev/venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "bytecode_disabled": true,
+  "source": {
+    "receipt": "/workspace/dlva-distribution-qualification-20261031/source-unit-tests.json",
+    "log": "/workspace/dlva-distribution-qualification-20261031/source-unit-tests.log",
+    "executed": 319,
+    "passed": 319,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 30.561,
+    "payload_files": 1092,
+    "payload_unchanged": true,
+    "git_head_tree_clean_unchanged": true
+  },
+  "clean_extraction": {
+    "receipt": "/workspace/dlva-distribution-qualification-20261031/extraction-unit-tests.json",
+    "log": "/workspace/dlva-distribution-qualification-20261031/extraction-unit-tests.log",
+    "root": "/workspace/dlva-source-candidate-extracted-e1oreh6y/dlv_ascendance",
+    "executed": 319,
+    "passed": 319,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 30.626,
+    "payload_files": 1039,
+    "payload_unchanged": true,
+    "git_metadata_present": false
+  },
+  "campaign_freeze_scope": "Testing sealed source A and its verified archive only; no batch011 import or repository/source mutation.",
+  "scope": "Source/fixture unit regressions only; no native game/runtime/API/historical-source certification."
+}
