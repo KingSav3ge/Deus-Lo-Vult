@@ -55,7 +55,8 @@ Institutional differences remain dated;canonical IDs and unknowns preserved.
 
 ## Hanseatic commercial relations annex
 
-Adds hanseatic-kontors/:6claims/2new institutional accounts,4majoroverseas
-offices and4smaller branch examples. Commercial presence,local legal privilege,
-member-citystatusandterritorialsovereigntyareseparate.Unknownofficedatesand
-1175/1176Londonprivilegescopearepreserved.Noexistingmatrixinputschange.
+Adds hanseatic-kontors/: six claims from two new institutional accounts, four major
+overseas offices and four smaller branch examples. Commercial presence, local legal
+privileges, member-city status and territorial sovereignty remain separate. Office
+dates and the 1175/1176 London privilege distinction remain unresolved. Existing
+matrix input bytes are unchanged.

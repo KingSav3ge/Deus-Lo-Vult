@@ -61,8 +61,8 @@ membership/ownership certification flags. The previous five-faction/sixteen-phas
 comparison's fifteen inputs are unchanged and its verifier is rerun. This annex
 has not been imported into that matrix or the executable personality workbook.
 
-Next source work:readSchraprivilege instruments and local archive/museum accounts,
-research eachoffice'sdates,legal reach and host-cityrelations,and distinguish
-actual member-cityterritoryfromoverseascommercialrights. No canonical ID,master
-exports,profile,mapping,native ownership,map,overlay or package changes.No native
-testingorwhole-entryhistoricalcertification.
+Next source work: read the Schra and privilege instruments alongside local archive
+and museum accounts. Research each office's dates, legal reach and host relations,
+and distinguish member-city territory from overseas commercial rights. No canonical
+ID, master export, profile, mapping, native ownership, map, overlay or package
+changes. No native testing or whole-entry historical certification.
