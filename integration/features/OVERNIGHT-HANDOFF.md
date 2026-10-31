@@ -1,0 +1,19 @@
+# DLVA feature tooling and private source review
+
+Selected baseline: main `61422607177de62a4ea4b076778196146d21be43`, Source Edition `2026.10.30.3`.
+
+This branch adds independently authored source-inspection, candidate-composition and reference-packaging tools plus 20 passing regression tests. It changes no native game files, installed game, executable, default loader or engine setting. Native runtime testing remains stopped.
+
+The full donor-source package, feature plan, repaired declaration patches, isolated seasonal candidate, exact-input receipts and detailed reports are saved privately as [DLVA_Feature_Source_Review_20261030.zip](https://chatgpt.com/library?file_id=libfile_d12bb725b33c8191af73438bcf89ba5b&account_id=personal). Its Library identity is `libfile_d12bb725b33c8191af73438bcf89ba5b`; retain that identity on replacement. Read its full `integration/features/OVERNIGHT-HANDOFF.md` before continuing. Use the current file version, not a stale local copy.
+
+Automatic approval review rejected uploading the donor-derived report/source payload to GitHub for lack of explicit payload/destination authorization. The canonical destination was subsequently verified as private with administrative connection permissions. The safer delivery keeps those reports and source bundles in the private package; this Git branch carries only the new tools/tests and this pointer. Do not upload the private source package, its extracted source bundles, source fragments or detailed donor reports to GitHub without explicit approval of that payload. Do not merge this PR or modify main during the overnight work.
+
+Extract the private package into a new external directory, separate from the repository. The package root supplies exact `CURRENT-BUILD.json`, plan and inert bundles. Run these tools from the checkout, using external paths for `--plan`, `--bundle`, `--baseline` and a new output directory. Never copy an old complete campaign script or a donor settings tree over native defaults.
+
+```sh
+python -B -m unittest discover -s tests -p 'test_*feature*.py' -v
+python -B tools/absorb_campaign_features.py --plan EXTERNAL/integration/features/FEATURE-PLAN.json --bundle EXTERNAL/reference-only/feature-sources/campaign-donors.json --baseline EXTERNAL --output NEW_EXTERNAL_CANDIDATE
+python -B tools/audit_gr_feature_graph.py --bundle EXTERNAL/reference-only/feature-sources/gr-script-sources.json --entry data/campaign/sub/GrimReality/script/main.nut --baseline-commit 61422607177de62a4ea4b076778196146d21be43 --output NEW_EXTERNAL_REPORT.json
+```
+
+Continue one bounded mechanic/dependency group per pass. Private package reports and candidates may be updated in place through Library versioning; publish only independently authored tools/tests and minimal non-source metadata on this review branch. Preserve accepted religion/guild integration, all native geography/actor/ownership contracts, AI profiles and registry identities. Forge item `mod-features-overnight-20261030` tracks actual progress. Source checks do not establish native playability.
