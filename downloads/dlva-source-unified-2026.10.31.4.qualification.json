@@ -1,0 +1,280 @@
+{
+  "schema": "dlva-qualified-unified-source/1",
+  "edition": "2026.10.31.4",
+  "status": "QUALIFIED_SOURCE_ONLY_WINDOWS_AND_EDITOR_RENDER_OPEN",
+  "authoritative_branch": "main",
+  "sealed_source_commit": "4a2bf60b92e1cec1fbc1bb2b9fa06606d7109aca",
+  "sealed_source_tree": "30c45d00a478d14f0c0e31842c221b7bf4bf5962",
+  "previous_main": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5",
+  "included_diagnostic_successor": "5ce60ecea1dd18ccc4a0919d4a717383648a266e",
+  "archive": {
+    "path": "downloads/dlv-ascendance-current.zip",
+    "bytes": 394926626,
+    "sha256": "c7ccdc79eea0e6025b6775b412d9f49d4806767d93a1011498676081a1a9a886",
+    "members": 1843,
+    "uncompressed_payload_bytes": 1238596489,
+    "download_root": "dlv_ascendance",
+    "delivery": "Hydrated binary ZIP via authenticated private-repository download; not GitHub generic source archive"
+  },
+  "checks": {
+    "source_tests": {
+      "executed": 469,
+      "passed": 469,
+      "skipped": 0
+    },
+    "clean_extraction_tests": {
+      "executed": 469,
+      "passed": 469,
+      "skipped": 0
+    },
+    "source_checks": 24,
+    "archive_checks": 28,
+    "clean_extraction_checks": 24,
+    "independent_archive_checks": 349,
+    "payload_Git_blob_bindings": 1743,
+    "payload_Git_LFS_OID_and_size_bindings": 100,
+    "native_files_preserved": 391,
+    "portable_integration_regressions": 2,
+    "simulated_cp1252_source_checks": 24,
+    "full_archive_builds_byte_identical": true,
+    "source_and_extracted_payload_unchanged": true,
+    "historical_archives_preserved": 6
+  },
+  "included_excluded_manifest": {
+    "path": "integration/coordinator/UNIFIED-SOURCE-MANIFEST.json",
+    "bytes": 7181,
+    "sha256": "f07d37acba67cd215249de0619e85f885779ad33dfd9026db476f8bda006b2e7"
+  },
+  "selected_source_pins": {
+    "map_regions": "44f92c752120861f9bbd288d551dd012f3271d72",
+    "ai_personalities": "6e8fdf2c19b95cc04fa11e03b5b51ffd356e601d",
+    "faction_registry": "cef2bb9f8f4bbf00bd6f99474f18adadba3f08dd",
+    "ai_lifecycle": "e16ed496a463e29e4d52300af93864e04ae24d8a",
+    "registry_personality_research": "777d7b329a28422d88441251d47478ea250bd281",
+    "dependency_tooling": "0f1e52e748ecc43680b0afce5f2a24dd0b8d1354",
+    "campaign_source": "46150c215a5560b7bb225b1feb48f7522d5e9bf6",
+    "campaign_input_completeness": "f73a52063f83a2481a30c95968c77d6e8f96ce44",
+    "union_research": "e28d4506c047423ffeaaf95c1a29ee4634999199",
+    "native_trait_tooling": "f374158fe083e8411c37e6669fe68c18baf3abb2",
+    "editor_diagnostics": "5ce60ecea1dd18ccc4a0919d4a717383648a266e"
+  },
+  "source_corrections": {
+    "baseline": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5",
+    "editor_diagnostic_owner_pin": "5ce60ecea1dd18ccc4a0919d4a717383648a266e",
+    "patch": "reports/coordinator/source-sync-20261031-4/portable-corrections.patch",
+    "patch_sha256": "9986da0383b64159fc8d44e916c53139f565ec35e29e58449d10b5d64e750547",
+    "files": {
+      "tools/build_campaign_candidates.py": {
+        "bytes": 27516,
+        "sha256": "b248a7a6e9fe3ce105617235f0464c1d067416829ea3bfa2e1d16e97ed924b11"
+      },
+      "tools/audit_campaign_build.py": {
+        "bytes": 4762,
+        "sha256": "221df06c67f0c04cdb8249a132a2b83603ee2eeab7bdf82ba4694392399753b7"
+      },
+      "tools/verify_current.py": {
+        "bytes": 12474,
+        "sha256": "6bb83bad62665125219524421e8dd990ffa19d14df468aa4d830e5274c78f56d"
+      },
+      "tests/test_faction_status_experiment.py": {
+        "bytes": 11152,
+        "sha256": "1500cb02157f11d374b576681b1fbe0817ddc864015873958705e5c69adf8af9"
+      },
+      "tests/test_campaign_portable_receipts.py": {
+        "bytes": 2366,
+        "sha256": "7cb5f54a47b93f5fb8cde9fcb66248f4e749e62b077903e0328e785a13e3476a"
+      }
+    },
+    "portable_regressions": 2,
+    "scope": [
+      "Explicit UTF-8/LF JSON output and UTF-8 metadata decoding",
+      "POSIX receipt keys independent of host path separators",
+      "Portable faction output path assertion"
+    ],
+    "Windows_execution_rerun": false,
+    "runtime_identity_guard_changed": false,
+    "symlink_privileges_or_security_changed": false,
+    "native_files_changed": false,
+    "unchanged_capture_files": {
+      "tools/capture_runtime_identity.py": {
+        "bytes": 15087,
+        "sha256": "a031f0c4d2dbe3bed1b156a39d018ff3099c3d400110de11e12e567760bd6e35"
+      },
+      "tests/test_runtime_identity.py": {
+        "bytes": 11741,
+        "sha256": "405bb21ba93da2f513305a2834f931eb83ee83714acba7b6c8afdabc06cd4e38"
+      }
+    }
+  },
+  "native_state": {
+    "canonical_baseline": "61422607177de62a4ea4b076778196146d21be43",
+    "canonical_maps_changed": false,
+    "runtime_tested": false,
+    "runtime_verified_playable": false,
+    "starting_state_null_fields": 54,
+    "start_dates_null": 9,
+    "start_seasons_null": 9,
+    "native_adapter_blocked": true,
+    "dependency_closure_verified": false
+  },
+  "Windows_evidence": {
+    "historical_source": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5",
+    "tests": 467,
+    "failures": 5,
+    "errors": 43,
+    "archive_validation": "FAILED",
+    "original_failed_results_preserved": true,
+    "current_edition_Windows_validation": "NOT_RUN",
+    "simulations_are_not_Windows_execution": true,
+    "capture_identity_guard_changed": false,
+    "symlink_privileges_changed": false,
+    "diagnostic_PowerShell_parsed_or_run_here": false
+  },
+  "editor_screenshot": {
+    "evidence_file": "editor-screenshot-path-evidence.json",
+    "observed_error_path": "C:\\Modding\\Medieval 2 Total War Modding\\Medieval II Total War EX\\mods\\Deus-Lo-Vult-main\\data\\world\\maps\\base\\map_regions.tga",
+    "signature": "114/103 consistent with pointer text; exact host bytes/OID still require inspection",
+    "different_from_prior_Steam_repair": true,
+    "successful_render_observed": false
+  },
+  "desktop_state": "Legacy57bf and failed .3 staging remain separate; no backup/cutover or Windows write performed by cloud",
+  "optional_J04": {
+    "implementation": "017f585085ce465d80041c6aaa63f300790ee0c2",
+    "handoff": "6d0e5bca0f571fc7fd7cd1b9a91d6f54405b4af4",
+    "folder": "optional-review/J04",
+    "packet_sha256": "8fb4d6ffa3e9791060d283216afe5097f4bdbfaab1fba110f024f640f3d8e707",
+    "manifest_sha256": "f66b889481fa3e8492410a0414bd7f88841ff34feeece67027b378225675e299",
+    "only_baseline": "61422607177de62a4ea4b076778196146d21be43",
+    "baseline_build_sha256": "3062e41dc69fde3f2a678f6d2f97fe0a893df5eeeea59d7a14904d93e40e5ef1",
+    "apply_once_never_stack": true,
+    "apply_to_unified_source": false,
+    "promotable": false,
+    "native_tested": false,
+    "platform_edge_increases": 105,
+    "accumulated_rise_increases": 3
+  },
+  "held_guard": {
+    "publication": "837a519d3b2b65a8091a5cd6395d701cf3dafb0b",
+    "implementation": "f49cef86a8f0e1cab1f29524190e16e764817a67",
+    "owner_tests": 243,
+    "independent_clearance": false,
+    "active_tool_or_test": false,
+    "folder": "reference-only/held-campaign-guard/receipt-029-f49cef86",
+    "reason": "Skipped-subtest correction unfinished; no guard repair undertaken"
+  },
+  "private_exclusions": [
+    "Donor/source-library code and raw archives",
+    "Giant private pointer lists",
+    "Restricted detailed private reports",
+    "New Library uploads/materialization",
+    "Game installs/executables/caches/saves"
+  ],
+  "actual_runtime": {
+    "observed_utc": "2026-10-31T16:50:07.195828+00:00",
+    "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+    "numpy": "2.2.4",
+    "Pillow": "11.1.0",
+    "scipy": "1.15.3",
+    "pyproj": "3.7.1",
+    "openpyxl": "3.1.5",
+    "et_xmlfile": "2.0.0",
+    "zlib": "1.3.1",
+    "bytecode_disabled": true,
+    "new_software_installed": false
+  },
+  "runtime_limit": "Actual available versions; requirements-current satisfied, requirements-audit pinned environment not claimed.",
+  "reproduction": {
+    "status": "PASS",
+    "source_commit": "4a2bf60b92e1cec1fbc1bb2b9fa06606d7109aca",
+    "two_full_builds": [
+      {
+        "bytes": 394926626,
+        "sha256": "c7ccdc79eea0e6025b6775b412d9f49d4806767d93a1011498676081a1a9a886"
+      },
+      {
+        "bytes": 394926626,
+        "sha256": "c7ccdc79eea0e6025b6775b412d9f49d4806767d93a1011498676081a1a9a886"
+      }
+    ],
+    "archive_bytes_identical": true,
+    "build_runtime": {
+      "python": "3.13.5",
+      "zlib": "1.3.1"
+    },
+    "scope": "Same sealed payload and recorded runtime, no cross-runtime ZIP identity claim"
+  },
+  "deferred_library_checkpoint": "User current SharedLibrary-Candidate path recorded for later; no inspection/import/source-library writes in this task",
+  "publication_identity": "Final containing Git commit and actual remote main/readbacks reported after publication; no circular own-commit identity",
+  "evidence_directory": "dlva-source-unified-2026.10.31.4.evidence",
+  "evidence_files": {
+    "sealed-source-allowlist.json": {
+      "bytes": 568105,
+      "sha256": "aaf4155f4d124634912c4092f1f7f6c9f1d8446be76ec6be2fd78f6823243653"
+    },
+    "source-unit-tests.json": {
+      "bytes": 1932,
+      "sha256": "a080bffdf1bdfc2746fa218fe8b44f4d8927302d9c33f5ea090b666f222f3091"
+    },
+    "source-unit-tests.log": {
+      "bytes": 72415,
+      "sha256": "68166fede44256ca650f71878b34d6c21f7b930ae8354a6e42c531071d92487a"
+    },
+    "extraction-unit-tests.json": {
+      "bytes": 1714,
+      "sha256": "7f51a000ab05d4a59a8380a3bccfbe094099509d2876e5d83217a964ae2d75dc"
+    },
+    "extraction-unit-tests.log": {
+      "bytes": 72415,
+      "sha256": "139efb6f70034612bebac9ce1c1f63ee1d10897fe3bfaf144fb2e0c95e8e6949"
+    },
+    "extraction-QA.json": {
+      "bytes": 3218,
+      "sha256": "656129b3d131b3d5c0d39586a23a7461ad2ed4781a264cf1e264a7ffd196d307"
+    },
+    "extracted-current-verifier.json": {
+      "bytes": 268988,
+      "sha256": "af87fac7e33a758f95d0777bfac2b69e0bb45cd28786caf2c8904cbad97c2667"
+    },
+    "stage-archive-verifier.json": {
+      "bytes": 269185,
+      "sha256": "5402bb5c8dbbf8948e3a8f83ba813a03a0c0dcf31be6dc894fc72bc7764f7d4a"
+    },
+    "independent-archive.json": {
+      "bytes": 1670815,
+      "sha256": "e940b87cf2dc3fd6aa44af852c2906ba8451a55b6a48ee682c022a5a2684083c"
+    },
+    "independent-unified-checker.py": {
+      "bytes": 32968,
+      "sha256": "80663a74b19b8cedfb26ea8daf4783e98929fd4ca4e7e584577eb3c4037ea47c"
+    },
+    "reproducibility.json": {
+      "bytes": 554,
+      "sha256": "cb0ca2f9414133691bc163a23dd9596760ae4e6122ca6e19e231a27e83f045ed"
+    },
+    "postpackage-payload-equality.json": {
+      "bytes": 142,
+      "sha256": "c1311a7b2c3cbf00c11d32a896afecc696eab33cc1ceae8414e7ff745a4ee7f0"
+    },
+    "cp1252-source-verifier.json": {
+      "bytes": 268988,
+      "sha256": "af87fac7e33a758f95d0777bfac2b69e0bb45cd28786caf2c8904cbad97c2667"
+    },
+    "editor-screenshot-path-evidence.json": {
+      "bytes": 1838,
+      "sha256": "032cb130db4bc2b2fca1867ef81f2efc7c6c95eefe004bc28666e20cbd06e8ca"
+    },
+    "deferred-library-checkpoint.json": {
+      "bytes": 415,
+      "sha256": "82bb229c3fc0d79a6d38219499af9ea1b025050a4763df01528ec41eda36a8ee"
+    },
+    "actual-runtime.json": {
+      "bytes": 337,
+      "sha256": "fb24d233d01e0b40211ca72bab2052930f54d5c4ecb8606d67fb7bb225ab1642"
+    }
+  },
+  "limitations": [
+    "Actual RTW/M2TW editor loading and selected source paths require the existing Windows owner; source bytes/header checks do not prove render.",
+    "No game/runtime/editor UI launch, Steam changes, broad desktop cutover, source-library edits or cloud-environment publication.",
+    "All original Windows failures remain historical facts; current Windows qualification, capture-stat and symlink holds are not cleared."
+  ]
+}
