@@ -71,3 +71,12 @@ reviewable branch/PR; the coordinator qualifies combined editions and packages.
 Native hypotheses must specify one isolated proposed change. Linux offline
 checks do not establish editor loading, campaign start, battle, end-turn or
 save/reload. Those native gates remain open.
+
+## Accepted union-faction design
+
+Represent historically coherent groups of minor cities or communities as one
+faction named for their union, such as **Swiss Confederation**, per the user
+instruction of 2026-10-30. Preserve member identities as research records, dated
+membership and institutional distinctions. Follow the
+[union-faction design packet](../historical-registry/research/union-faction-design/README.md)
+for the Swiss decision, candidate queue and source limits.
