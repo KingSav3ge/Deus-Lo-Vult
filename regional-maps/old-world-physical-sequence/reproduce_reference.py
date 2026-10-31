@@ -9,6 +9,7 @@ import sys
 import numpy as np
 
 import sequence as s
+from sampling_grid import sampling_coordinates
 sys.path.insert(0,str(s.V1))
 from reproduce_reference import Sampler, fetch
 
@@ -21,7 +22,7 @@ def main():
     with ThreadPoolExecutor(max_workers=8) as pool:
         paths=list(pool.map(lambda item:fetch(args.cache,item),spec['tiles']))
     config=json.loads((s.V1/'inputs/projection.json').read_text())
-    lon,lat=s.c.coordinates(config,spec['physical_node_box_half_open'])
+    lon,lat=sampling_coordinates(spec,config)
     checks={}
     with np.load(args.spec.parent/'dem.npz',allow_pickle=False) as expected:
         for zoom in [5,7,8]:

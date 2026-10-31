@@ -27,6 +27,11 @@ def register(source,specpath):
         original=json.loads(z.read('terrain-audit/sources/source-receipt.json'))
         pins={item['path']:item['sha256'] for item in original['files'] if 'error' not in item}
         reference=np.load(io.BytesIO(z.read('grid/elevation-metres.npy')),allow_pickle=False)
+        if spec.get('sampling_coordinate_arithmetic')=='original-pre-crop':
+            projection=json.loads(z.read('terrain-audit/world-terrain-preparation.json'))['projection']
+            expected={key:projection[key] for key in spec['original_sampling_projection']}
+            if spec['original_sampling_projection']!=expected:
+                raise ValueError('Original sampling projection differs from the pinned archive')
     tiles=[item for item in spec['tiles'] if item['path'].startswith('terrarium/5/')]
     with np.load(specpath.parent/'dem.npz',allow_pickle=False) as sampled:
         exact=registered_centres(reference,sampled['z5'],sampled['box'].tolist())

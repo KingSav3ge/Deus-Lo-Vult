@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "original_coarse_mismatched_region_centres": 1,
+  "coarse_centres_total": 79632,
+  "maximum_mismatch_metres": 1.1641532182693481e-10,
+  "original_arithmetic_recovers_exact_archived_coarse_field": true,
+  "native_rasters_byte_identical_before_after_sampling_arithmetic_fix": {
+    "map_heights.tga": true,
+    "map_heights.hgt": true,
+    "map_roughness.tga": true
+  },
+  "new_tolerances_introduced": false,
+  "explanation": "Preserve pre-crop coordinate addition order at the archived original edge and original node index. Cropped frame and physical positions are mathematically unchanged; no native value/hash tolerance or manual sample replacement.",
+  "mismatched_sample_native_land": true,
+  "mismatched_sample_current_region_image_xy": [
+    2844,
+    431
+  ],
+  "mismatched_sample_region": "Rogaland_Province",
+  "mismatched_sample_baseline_encoded_height_metres": 37.29910659790039,
+  "mismatched_sample_interpretation": "Coastal land with raw DEM near zero, encoded at the existing minimum positive land-height quantum. It is not a water pixel. Native output rasters are exactly unchanged by the source-arithmetic correction.",
+  "mismatched_sample_longitude_latitude": [
+    5.563852080880157,
+    59.41287852895586
+  ],
+  "mismatched_sample_within_increment_geographic_scope": false
+}

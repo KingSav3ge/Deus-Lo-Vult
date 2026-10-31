@@ -1,6 +1,6 @@
 # Increment 05 — Iberian interior
 
-Exact native parent: **candidate 04**, source delivery `8e3da4e8d9e94b2ccf54fba1d4c81455d01ae97e`. Original baseline: `61422607177de62a4ea4b076778196146d21be43`. Candidate 04 is locally committed and also preserved as a verified incremental Git bundle while executor Git HTTP returns 503; remote publication status is distinct from local source validation.
+Exact native parent: **candidate 04**, source delivery `8e3da4e8d9e94b2ccf54fba1d4c81455d01ae97e`. Original baseline: `61422607177de62a4ea4b076778196146d21be43`. Candidate 04 was preserved as a verified incremental Git bundle during executor HTTP 503 failures. Normal fast-forward publication subsequently succeeded through candidate 05 commit `75eecff72de819d73752ce0e0f5f2a485b735be9`; both packets were fetched back and freshly extracted with matching CRC and member hashes.
 
 ![Parent/candidate comparison at equal scales](evidence/05-iberia-comparison.png)
 

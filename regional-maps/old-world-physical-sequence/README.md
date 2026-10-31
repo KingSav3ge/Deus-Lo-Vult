@@ -9,6 +9,7 @@ This sequence continues the Europe-first physical work from the [Alpine delivery
 | [03 — Balkans and Adriatic neighbours](increments/03-balkans/README.md) | Exact 02 candidate | 72,861 / 85,381 | 88.16 → 20.34 m |
 | [04 — Carpathians](increments/04-carpathians/README.md) | Exact 03 candidate | 31,401 / 42,723 | 44.30 → 15.52 m |
 | [05 — Iberian interior](increments/05-iberia/README.md) | Exact 04 candidate | 52,512 / 66,077 | 54.44 → 15.84 m |
+| [06 — British Isles](increments/06-british-isles/README.md) | Exact 05 candidate | 25,083 / 35,319 | 39.21 → 12.62 m |
 
 These values measure agreement within one public terrain provider hierarchy. They do not establish independent surveyed accuracy or historical terrain reconstruction. Editor, map compilation, movement, ports/crossings, campaign, battle, end-turn and save/reload checks remain unrun. The Castile crash is not addressed or certified resolved.
 
@@ -45,6 +46,8 @@ Pyrenees was selected for the largest mean reduction per interior node and the s
 The [second study](area-study-2-partial.json) completed cached comparisons for the Apennines, Iberian interior and British Isles. Iberia had the largest mean reduction among those completed windows and was applied next, with existing Pyrenean coverage protected. Acquisition for Scandinavia and the later planned areas was interrupted by executor HTTP 503 transport failures; absent measurements are not filled or treated as completed. The checked code and available source data remain usable offline.
 
 Every increment pins raw tile URLs, hashes and lengths, projected coordinates, sampled zoom-5/7/8 arrays, the original source edition and its parent. Zoom 8 is held out of the output recipe. The original zoom-5 region-centre samples are checked against the pinned method archive to detect projection or half-pixel mistakes. The same [Terrarium encoding](https://github.com/tilezen/joerd/blob/master/docs/formats.md), [Robinson projection](https://proj.org/en/stable/operations/projections/robin.html) and [provider attribution](../../docs/world-redraw/terrain-provider-attribution.md) apply throughout.
+
+Increment 06 explicitly preserves the original pre-crop arithmetic when sampling the mathematically identical physical grid. This recovers a single near-zero coarse sample exactly instead of accepting a numerical tolerance in reference arrays. The archived original edge plus the documented crop offset must equal the current edge exactly; current map frame and mask calculations stay unchanged. Original 01–05 sampling recipes remain frozen. The complete 06 native result is byte-identical before and after this sampling correction; the [diagnosis](increments/06-british-isles/evidence/sampling-arithmetic-diagnosis.json) records the coastal Rogaland sample outside the applied British scope, its minimum encoded land height, and exact hashes. Reference-array registration, native rasters and reversal remain exact.
 
 ## Reproduce
 
