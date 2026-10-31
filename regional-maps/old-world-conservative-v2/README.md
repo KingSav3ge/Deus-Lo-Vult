@@ -47,3 +47,5 @@ python -B regional-maps/old-world-conservative-v2/render_comparison.py --full /e
 ```
 
 Use hydrated qualified source and task-local dependencies. Source format/attribution remains in the four original acquisition records. Previews use common projection, viewport, palette and hillshade; they are source-derived figures, not game screenshots. Library prepared upload remains paused after HTTP401. The denied expanded PR11 metadata update remains pending explicit approval; neither action is retried here.
+
+Independent support review at **3712cf4d8218f65b460ee8ec1049f1156157c6ed / PR10** pins this exact implementation017f585, manifest and packet. [Verbatim review](evidence/independent-support-review/REVIEW.json), [independent scope](evidence/independent-support-review/independent-scope.json), [provenance](evidence/independent-support-review/provenance.json): cold14/fresh18/scope11/physical16, four exact J reversals then18+8, owner5 and independent profile-tool5 tests pass. This is independent source QA; native playability and release gates remain unrun.
