@@ -1,0 +1,68 @@
+{
+  "coordinator": "https://github.com/KingSav3ge/Deus-Lo-Vult/pull/9#issuecomment-6539332080",
+  "old_implementation": "94e3c0129b61ea0818563df9597d9d07bcdf781a",
+  "source_input_pin": "81e89d9499d90d69b4cb8616c55fd82db40ee04d",
+  "execution": "Exact static+research input export assembled via GitHub blob/text verification, not git archive/full clone. Same four coordinator mutations and matching owner receipt. External scratch only.",
+  "profiles": {
+    "old94e3": [
+      {
+        "case": "valid",
+        "manifest_input_count": 26,
+        "exit_code": 0,
+        "stdout": "{\"inputs\": 26, \"outputs\": 9}\n",
+        "stderr": ""
+      },
+      {
+        "case": "old67_against_raw5b",
+        "manifest_input_count": 26,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/tmp/dlva-provenance-016-old-tool/audit_campaign_build.py\", line 49, in <module>\n    print(json.dumps(verify(args.root,args.output,record),sort_keys=True))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/dlva-provenance-016-old-tool/audit_campaign_build.py\", line 39, in verify\n    if measured!=digest:raise ValueError(label+' byte mismatch: '+relative+' recorded='+digest+' measured='+measured)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: inputs byte mismatch: runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt recorded=67bbf08a98d73b4493fe1fb65d3877abd759ae2d7ed1344d4e2d0a8efd5d9d12 measured=5b1da5af9f007fcafea600bbc9125789194902c3b28e3c9f9fe9518e0550ac85\n"
+      },
+      {
+        "case": "omit_disputed_input",
+        "manifest_input_count": 25,
+        "exit_code": 0,
+        "stdout": "{\"inputs\": 25, \"outputs\": 9}\n",
+        "stderr": ""
+      },
+      {
+        "case": "unrelated_README_only",
+        "manifest_input_count": 1,
+        "exit_code": 0,
+        "stdout": "{\"inputs\": 1, \"outputs\": 9}\n",
+        "stderr": ""
+      }
+    ],
+    "successor": [
+      {
+        "case": "valid",
+        "manifest_input_count": 26,
+        "exit_code": 0,
+        "stdout": "{\"inputs\": 26, \"outputs\": 9}\n",
+        "stderr": ""
+      },
+      {
+        "case": "old67_against_raw5b",
+        "manifest_input_count": 26,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/e2988852d344/campaign-source/tools/audit_campaign_build.py\", line 80, in <module>\n    print(json.dumps(verify(args.root,args.output,record),sort_keys=True))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/e2988852d344/campaign-source/tools/audit_campaign_build.py\", line 70, in verify\n    if measured!=digest:raise ValueError(label+' byte mismatch: '+relative+' recorded='+digest+' measured='+measured)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: inputs byte mismatch: runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt recorded=67bbf08a98d73b4493fe1fb65d3877abd759ae2d7ed1344d4e2d0a8efd5d9d12 measured=5b1da5af9f007fcafea600bbc9125789194902c3b28e3c9f9fe9518e0550ac85\n"
+      },
+      {
+        "case": "omit_disputed_input",
+        "manifest_input_count": 25,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/e2988852d344/campaign-source/tools/audit_campaign_build.py\", line 80, in <module>\n    print(json.dumps(verify(args.root,args.output,record),sort_keys=True))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/e2988852d344/campaign-source/tools/audit_campaign_build.py\", line 60, in verify\n    raise ValueError('input inventory differs from required source contract: expected='+str(len(required))+' actual='+str(len(inputs))+' missing='+repr(sorted(required-set(inputs)))+' unexpected='+repr(sorted(set(inputs)-required)))\nValueError: input inventory differs from required source contract: expected=26 actual=25 missing=['runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt'] unexpected=[]\n"
+      },
+      {
+        "case": "unrelated_README_only",
+        "manifest_input_count": 1,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/e2988852d344/campaign-source/tools/audit_campaign_build.py\", line 80, in <module>\n    print(json.dumps(verify(args.root,args.output,record),sort_keys=True))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/e2988852d344/campaign-source/tools/audit_campaign_build.py\", line 60, in verify\n    raise ValueError('input inventory differs from required source contract: expected='+str(len(required))+' actual='+str(len(inputs))+' missing='+repr(sorted(required-set(inputs)))+' unexpected='+repr(sorted(set(inputs)-required)))\nValueError: input inventory differs from required source contract: expected=26 actual=1 missing=['CURRENT-REGION-CROSSWALK.json', 'campaigns/events/catalogue.json', 'campaigns/events/sources.json', 'campaigns/research/1066-norman-norwegian.json', 'campaigns/research/1066-succession.json', 'campaigns/research/1096-papal-institutions.json', 'campaigns/research/1185-acre-charter.json', 'campaigns/research/1185-jerusalem-succession.json', 'campaigns/research/1185-regency-attestation.json', 'campaigns/research/1220-transoxiana.json', 'campaigns/research/1280-moclin.json', 'campaigns/scenarios/campaign_1066.json', 'campaigns/scenarios/campaign_1096.json', 'campaigns/scenarios/campaign_1185.json', 'campaigns/scenarios/campaign_1220.json', 'campaigns/scenarios/campaign_1280.json', 'campaigns/scenarios/campaign_1337.json', 'campaigns/scenarios/campaign_1378.json', 'campaigns/scenarios/campaign_1415.json', 'campaigns/scenarios/campaign_1444.json', 'config/campaign-bookmarks.json', 'data/world/maps/campaign/Ascendance_Editing/descr_strat.txt', 'historical-registry/faction-registry.json', 'runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_events.txt', 'runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt', 'tools/build_campaign_candidates.py'] unexpected=['campaigns/README.md']\n"
+      }
+    ]
+  }
+}

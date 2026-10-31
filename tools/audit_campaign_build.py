@@ -17,6 +17,31 @@ def contained(root, relative):
         raise ValueError('receipt path escapes root')
     return path
 
+def required_inputs(root):
+    """Independent source contract: fixed context, nine scenarios, catalogue globs,
+    and the complete research packet inventory validated by reciprocal joins.
+    Never derive requirements or their count from a BUILD/owner receipt.
+    """
+    root=Path(root).resolve()
+    fixed={'config/campaign-bookmarks.json','CURRENT-REGION-CROSSWALK.json',
+           'historical-registry/faction-registry.json',candidates.NATIVE,
+           candidates.OVERLAY+'descr_strat.txt',candidates.OVERLAY+'descr_events.txt',
+           'tools/build_campaign_candidates.py',
+           'campaigns/events/catalogue.json','campaigns/events/sources.json'}
+    fixed|={f'campaigns/scenarios/campaign_{year}.json' for year in candidates.YEARS}
+    for relative in fixed:
+        if not contained(root,relative).is_file():raise ValueError('missing inputs bytes: '+relative)
+    try:
+        candidates.load_validate(root)
+    except OSError as error:
+        raise ValueError('missing required source input') from error
+    # Validation above checks unique packet IDs and all reciprocal scenario joins:
+    # removing a research file cannot silently reduce this expected inventory.
+    research={str(p.relative_to(root)) for p in (root/'campaigns/research').glob('*.json')}
+    catalogues={str(p.relative_to(root)) for p in (root/'campaigns/events').glob('*.json')}
+    scenarios={str(p.relative_to(root)) for p in (root/'campaigns/scenarios').glob('*.json')}
+    return fixed|research|catalogues|scenarios
+
 def verify(root, output, receipt=None):
     root=Path(root).resolve();output=Path(output).resolve()
     manifest=candidates.read(output,'BUILD.json')
@@ -27,6 +52,12 @@ def verify(root, output, receipt=None):
         raise ValueError('receipt must contain exactly nine canonical outputs')
     actual={str(p.relative_to(output)) for p in output.rglob('*.json') if p!=output/'BUILD.json'}
     if actual!=expected:raise ValueError('actual output inventory differs from receipt')
+    inputs=manifest.get('inputs')
+    if type(inputs) is not dict:raise ValueError('missing input fingerprints')
+    for relative in inputs:contained(root,relative)
+    required=required_inputs(root)
+    if len(inputs)!=len(required) or set(inputs)!=required:
+        raise ValueError('input inventory differs from required source contract: expected='+str(len(required))+' actual='+str(len(inputs))+' missing='+repr(sorted(required-set(inputs)))+' unexpected='+repr(sorted(set(inputs)-required)))
     counts={}
     for label,base in [('inputs',root),('outputs',output)]:
         hashes=manifest.get(label)
