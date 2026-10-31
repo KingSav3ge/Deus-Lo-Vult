@@ -26,3 +26,11 @@ founders and a Swabian League of Cities proposal. Distinguishes1376formation,
 the mixed city/nobility1488institution. A Reutlingen narrative chronology
 problem is explicitly excluded from claims. Primary instruments and1390roster
 remain open. No native or canonical registry changes.
+
+## Lombard League batch
+
+Adds lombard-league/:7claims/3sources including translated1177truce and1183
+settlement clauses,32episode-specific membership records and a single-faction
+proposal retaining DLVA-0365. Separates1167and1226episodes,Milan identities,
+truce and final settlement;unverified exact Constance heading date excluded.
+Primary critical editions,admission chronology and collective voting remain open.
