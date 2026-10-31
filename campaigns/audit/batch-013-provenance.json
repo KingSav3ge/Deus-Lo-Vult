@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "batch": "campaign-batch-013",
+  "correction_kind": "explicit_provenance_addendum_and_measured_raw_overlay_regeneration",
+  "parent_commit": "d2bb8df18c5dfe77320905270e746005ff219f7e",
+  "tested_commit": null,
+  "historical_batch011_implementation": "7d7e9358d0d70baab074c60b755d288ee15f9507",
+  "historical_batch011_receipt": "caf87714c1e7f4338188c38af6b9ba1e4e235eb7",
+  "preserved_batch012_implementation": "81e89d9499d90d69b4cb8616c55fd82db40ee04d",
+  "preserved_batch012_receipt": "d2bb8df18c5dfe77320905270e746005ff219f7e",
+  "historical_receipts_unchanged": true,
+  "root_cause": "Selected-text capture omitted one final LF from overlay strat; generic newline-normalization description did not identify it. Events CRLF was converted to LF. Recorded historical hashes correctly identify the bytes actually used, not raw Git bytes.",
+  "coordinator_exact_report_obtained": false,
+  "coordinator_followup": "https://github.com/KingSav3ge/Deus-Lo-Vult/pull/9#issuecomment-6539223343",
+  "coordinator_limit": "Only original13-fixture discussion available; personal-context unavailable. These findings are independently reproduced, not attributed to the unseen coordinator report.",
+  "overlay_identities": [
+    {
+      "path": "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+      "git_blob_sha": "e30af2b2ffc73c8a68f7c11bc0e04cec386cf68b",
+      "repository_bytes": 377599,
+      "repository_sha256": "5b1da5af9f007fcafea600bbc9125789194902c3b28e3c9f9fe9518e0550ac85",
+      "historical_selected_text_bytes": 377598,
+      "historical_selected_text_sha256": "67bbf08a98d73b4493fe1fb65d3877abd759ae2d7ed1344d4e2d0a8efd5d9d12",
+      "historical_transform": "remove_exactly_one_terminal_LF",
+      "transformation_verified": true
+    },
+    {
+      "path": "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_events.txt",
+      "git_blob_sha": "24b3d8c69eb274d2d46cb619a035aebd3403e293",
+      "repository_bytes": 66,
+      "repository_sha256": "f81be0bc329bf19c5f8d892d347639f639ac80dc60e7edf11e9881758400c447",
+      "historical_selected_text_bytes": 65,
+      "historical_selected_text_sha256": "eca9698af4511f0a1fa29ed2d9f7d4115f36992376dcf6d25d5792e2bb255c0e",
+      "historical_transform": "CRLF_to_LF",
+      "transformation_verified": true
+    }
+  ],
+  "regenerations": {
+    "batch011": {
+      "changed_input_hashes": {
+        "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+          "historical": "67bbf08a98d73b4493fe1fb65d3877abd759ae2d7ed1344d4e2d0a8efd5d9d12",
+          "regenerated": "5b1da5af9f007fcafea600bbc9125789194902c3b28e3c9f9fe9518e0550ac85"
+        },
+        "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_events.txt": {
+          "historical": "eca9698af4511f0a1fa29ed2d9f7d4115f36992376dcf6d25d5792e2bb255c0e",
+          "regenerated": "f81be0bc329bf19c5f8d892d347639f639ac80dc60e7edf11e9881758400c447"
+        }
+      },
+      "candidate_payloads_byte_identical": 9,
+      "raw_overlay_build": {
+        "schema_version": 1,
+        "native_files_generated": 0,
+        "runtime_tested": false,
+        "bundle_count": 9,
+        "inputs": {
+          "config/campaign-bookmarks.json": "820d5fe11a06eb70e14c1fb8521c3822c603db394316f04ed262acc55180204c",
+          "CURRENT-REGION-CROSSWALK.json": "db1a233a688126bceeb5dd7eeb314e96682a1f9c96cff2710a9bc600d937428f",
+          "historical-registry/faction-registry.json": "1f44e5b8aebd9eeeb83e05da9e533f109352c309b78a91395de7ef900ee5ee9f",
+          "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt": "1f2ffbe942bae3ddfd6f33d92ff0d1a4eff730bac18a61cc318123bbe8fd4bd3",
+          "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt": "5b1da5af9f007fcafea600bbc9125789194902c3b28e3c9f9fe9518e0550ac85",
+          "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_events.txt": "f81be0bc329bf19c5f8d892d347639f639ac80dc60e7edf11e9881758400c447",
+          "tools/build_campaign_candidates.py": "4e5147c97e9240a84ddd21b2c219b7b6ef0a9492ccfec271e0dd5b5140d9150f",
+          "campaigns/scenarios/campaign_1066.json": "f61f87ec66749bd7fd98f48c13904a919d7a47cf9ee7d0a1747edd782d57dbd3",
+          "campaigns/scenarios/campaign_1096.json": "48a58eb151b6a424a44bd9bf9f94097246728baa3b4b3b452b8ad3b9d7dea461",
+          "campaigns/scenarios/campaign_1185.json": "fea421d9d83c1a09b5657fd242ba747ec73bb61bc85366aac5a3890af621c4eb",
+          "campaigns/scenarios/campaign_1220.json": "3fbbf29ce130d311ec161243160a4dad21a60953c9b4da7da275619c9d901496",
+          "campaigns/scenarios/campaign_1280.json": "e7684609079df2d5ce19ac52a43492aacd0f99e92e755ee8bd0388fc99cf4753",
+          "campaigns/scenarios/campaign_1337.json": "a03ca5f2beb696827d119e99b3c41beb536045f53285b1a93e8aae55226aeee0",
+          "campaigns/scenarios/campaign_1378.json": "18068101756c47dcf7add85dff48a0646150b4c18c90133248bba5a2e467f3a4",
+          "campaigns/scenarios/campaign_1415.json": "0a9ae8f3a9ad74405d67f832e2a69d090ec9a4b9945cc25b58cb99a379c690a4",
+          "campaigns/scenarios/campaign_1444.json": "6be27eac3b887b00142bec579b88f0e05d726e373a1248a29c7a949aaf8c653a",
+          "campaigns/events/catalogue.json": "73881715fd8857f16d87a4cb7c4e8ca05e161eed3fdafd86d3705110d4ac19b6",
+          "campaigns/events/sources.json": "cefbfe49f383f20699dc35c91b6588ddd7a304c9a743be602c1ef285d90cd2aa",
+          "campaigns/research/1066-norman-norwegian.json": "b34242d4126ed9906d23a14bb0b10ba073ec753d6ade84130f7aea423f31ed5b",
+          "campaigns/research/1066-succession.json": "af7559e06be665edf8388e0422d9d42d8be1619a367f041f9b162c0a7c0de710",
+          "campaigns/research/1096-papal-institutions.json": "c85eed254ebcf817ab46e9213f0e4aa24e21afc6698e454be16178f539640f57",
+          "campaigns/research/1185-acre-charter.json": "bbcd6cd2674e245679c99afed647271937246a497421e8070ee4c6b7be9f3009",
+          "campaigns/research/1185-jerusalem-succession.json": "ae4d3391c4deecaeca53e4cfb9443df621cfdd17fcafa7c424690f1392f60818",
+          "campaigns/research/1185-regency-attestation.json": "eab23902cec06e8cb7a68cbed6124e9be621479e83c2400411e9d55e57b2d0ec",
+          "campaigns/research/1220-transoxiana.json": "3e0163a52b591a51a9b174a00ba17cc840ee647680662760d2c534e0b9c3470d"
+        },
+        "outputs": {
+          "campaign_1066/scenario-inputs.json": "7f0e100c96aa54505327cdbbf2fe304b591edb36de2c7b8e1662454447a2064e",
+          "campaign_1096/scenario-inputs.json": "ff6541ce32a5822aa321eb1d4cecb3a0cc4478f30f00a3a3fe39c9f6d09cb12d",
+          "campaign_1185/scenario-inputs.json": "dcf0fcd1a1061bee3cb1a79c38b8eed0ce1a64d88f803948b1361981eeecf565",
+          "campaign_1220/scenario-inputs.json": "c173a5064302c291e969b7e44914efde062913fd94ec3fae094a816f68ece5e0",
+          "campaign_1280/scenario-inputs.json": "7c45479066dcc01dd2fd996131fec560d7dbed59e1f9cd456f845bd6dfb5f55d",
+          "campaign_1337/scenario-inputs.json": "24a732a87f9717bdddf053710f29dc90917104b48696ffbc3e1e4beb44a0e444",
+          "campaign_1378/scenario-inputs.json": "7879e3e2d4c5170bedb9ab770bdeefea3ef182e90f02ec61c92bb5a798911394",
+          "campaign_1415/scenario-inputs.json": "beb7341b5e1904515ec147afa099eb45b553e4b0a3fce83caf15058c26b407e5",
+          "campaign_1444/scenario-inputs.json": "209f83fdf353e7674ccf7ecdbf84060547cbac17e3ada2d0730bce80cd774b40"
+        }
+      }
+    },
+    "batch012": {
+      "changed_input_hashes": {
+        "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+          "historical": "67bbf08a98d73b4493fe1fb65d3877abd759ae2d7ed1344d4e2d0a8efd5d9d12",
+          "regenerated": "5b1da5af9f007fcafea600bbc9125789194902c3b28e3c9f9fe9518e0550ac85"
+        },
+        "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_events.txt": {
+          "historical": "eca9698af4511f0a1fa29ed2d9f7d4115f36992376dcf6d25d5792e2bb255c0e",
+          "regenerated": "f81be0bc329bf19c5f8d892d347639f639ac80dc60e7edf11e9881758400c447"
+        }
+      },
+      "candidate_payloads_byte_identical": 9,
+      "raw_overlay_build": {
+        "schema_version": 1,
+        "native_files_generated": 0,
+        "runtime_tested": false,
+        "bundle_count": 9,
+        "inputs": {
+          "config/campaign-bookmarks.json": "820d5fe11a06eb70e14c1fb8521c3822c603db394316f04ed262acc55180204c",
+          "CURRENT-REGION-CROSSWALK.json": "db1a233a688126bceeb5dd7eeb314e96682a1f9c96cff2710a9bc600d937428f",
+          "historical-registry/faction-registry.json": "1f44e5b8aebd9eeeb83e05da9e533f109352c309b78a91395de7ef900ee5ee9f",
+          "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt": "1f2ffbe942bae3ddfd6f33d92ff0d1a4eff730bac18a61cc318123bbe8fd4bd3",
+          "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt": "5b1da5af9f007fcafea600bbc9125789194902c3b28e3c9f9fe9518e0550ac85",
+          "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_events.txt": "f81be0bc329bf19c5f8d892d347639f639ac80dc60e7edf11e9881758400c447",
+          "tools/build_campaign_candidates.py": "4e5147c97e9240a84ddd21b2c219b7b6ef0a9492ccfec271e0dd5b5140d9150f",
+          "campaigns/scenarios/campaign_1066.json": "f61f87ec66749bd7fd98f48c13904a919d7a47cf9ee7d0a1747edd782d57dbd3",
+          "campaigns/scenarios/campaign_1096.json": "48a58eb151b6a424a44bd9bf9f94097246728baa3b4b3b452b8ad3b9d7dea461",
+          "campaigns/scenarios/campaign_1185.json": "fea421d9d83c1a09b5657fd242ba747ec73bb61bc85366aac5a3890af621c4eb",
+          "campaigns/scenarios/campaign_1220.json": "3fbbf29ce130d311ec161243160a4dad21a60953c9b4da7da275619c9d901496",
+          "campaigns/scenarios/campaign_1280.json": "1bbd0eb2f443001b460557fbde4f3c21bccb73d52b10ed1f1d30fc5b74f81e1d",
+          "campaigns/scenarios/campaign_1337.json": "a03ca5f2beb696827d119e99b3c41beb536045f53285b1a93e8aae55226aeee0",
+          "campaigns/scenarios/campaign_1378.json": "18068101756c47dcf7add85dff48a0646150b4c18c90133248bba5a2e467f3a4",
+          "campaigns/scenarios/campaign_1415.json": "0a9ae8f3a9ad74405d67f832e2a69d090ec9a4b9945cc25b58cb99a379c690a4",
+          "campaigns/scenarios/campaign_1444.json": "6be27eac3b887b00142bec579b88f0e05d726e373a1248a29c7a949aaf8c653a",
+          "campaigns/events/catalogue.json": "9f5b105c2a4f3066ad501a3b81ad26cf9d9c0474e69ea368dd46e5615713d603",
+          "campaigns/events/sources.json": "0ae77005b1cc77424b538731c8f131f841165384ad423f618a36e2be79a7749f",
+          "campaigns/research/1066-norman-norwegian.json": "b34242d4126ed9906d23a14bb0b10ba073ec753d6ade84130f7aea423f31ed5b",
+          "campaigns/research/1066-succession.json": "af7559e06be665edf8388e0422d9d42d8be1619a367f041f9b162c0a7c0de710",
+          "campaigns/research/1096-papal-institutions.json": "c85eed254ebcf817ab46e9213f0e4aa24e21afc6698e454be16178f539640f57",
+          "campaigns/research/1185-acre-charter.json": "bbcd6cd2674e245679c99afed647271937246a497421e8070ee4c6b7be9f3009",
+          "campaigns/research/1185-jerusalem-succession.json": "ae4d3391c4deecaeca53e4cfb9443df621cfdd17fcafa7c424690f1392f60818",
+          "campaigns/research/1185-regency-attestation.json": "eab23902cec06e8cb7a68cbed6124e9be621479e83c2400411e9d55e57b2d0ec",
+          "campaigns/research/1220-transoxiana.json": "3e0163a52b591a51a9b174a00ba17cc840ee647680662760d2c534e0b9c3470d",
+          "campaigns/research/1280-moclin.json": "47384b9c7340525c70bbcea3677e496c3d17ad8d52b6ca7594c0c337aa3fd53b"
+        },
+        "outputs": {
+          "campaign_1066/scenario-inputs.json": "7f0e100c96aa54505327cdbbf2fe304b591edb36de2c7b8e1662454447a2064e",
+          "campaign_1096/scenario-inputs.json": "ff6541ce32a5822aa321eb1d4cecb3a0cc4478f30f00a3a3fe39c9f6d09cb12d",
+          "campaign_1185/scenario-inputs.json": "dcf0fcd1a1061bee3cb1a79c38b8eed0ce1a64d88f803948b1361981eeecf565",
+          "campaign_1220/scenario-inputs.json": "c173a5064302c291e969b7e44914efde062913fd94ec3fae094a816f68ece5e0",
+          "campaign_1280/scenario-inputs.json": "6ac81b8fbc753a908b8d70a0d92d86f68b3f50ad70f380f546dcb84ad0bacb7c",
+          "campaign_1337/scenario-inputs.json": "24a732a87f9717bdddf053710f29dc90917104b48696ffbc3e1e4beb44a0e444",
+          "campaign_1378/scenario-inputs.json": "7879e3e2d4c5170bedb9ab770bdeefea3ef182e90f02ec61c92bb5a798911394",
+          "campaign_1415/scenario-inputs.json": "beb7341b5e1904515ec147afa099eb45b553e4b0a3fce83caf15058c26b407e5",
+          "campaign_1444/scenario-inputs.json": "209f83fdf353e7674ccf7ecdbf84060547cbac17e3ada2d0730bce80cd774b40"
+        }
+      }
+    }
+  },
+  "checks": {
+    "full_suite_passed": 135,
+    "prior_tests": 129,
+    "new_provenance_tests": 6,
+    "historical_batch011_all25_inputs_reproduced": true,
+    "historical_batch011_BUILD_reproduced_exact": true,
+    "current_raw_inputs_verified": 26,
+    "original_owner_receipt_against_raw_inputs": "CLI rejected with input byte mismatch as expected",
+    "deterministic_current_pair": true
+  },
+  "unchanged": {
+    "research": true,
+    "catalogue": true,
+    "scenarios": true,
+    "production_builder": true,
+    "native_repository_blobs": true,
+    "default_overlay_repository_blobs": true
+  },
+  "execution_limits": "Selected-text snapshot. Two overlay contexts now hydrated byte-exact from base64 GitHub blobs and Git SHA1 verified. Crosswalk context remains separately normalized; no full clone/LFS/package/native QA claimed.",
+  "native_adapter_blocked": true,
+  "native_runtime": "not_run"
+}
