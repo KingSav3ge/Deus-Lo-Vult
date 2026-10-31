@@ -148,3 +148,8 @@ The full suite has102 tests, including all thirteen coordinator rejection cases.
 The acceptance correction is still independently pinned to195c85f / receipt25f4347;
 this research successor changes no validator/builder bytes and makes no claim
 about the coordinator's independent QA outcome. Native gates remain blocked.
+
+## Batch 008: Acre documentary attestations
+
+Charter body and editorial heading remain separate. Day precision awaits edition
+checking; no property, revenue or custody change is inferred. See CES-020/021.
