@@ -15,7 +15,7 @@ class AcreCharterTests(unittest.TestCase):
         s={x['id']:x for x in b.read(self.root,'campaigns/events/sources.json')}
         self.assertEqual(s['CES-020']['kind'],'translated_primary_charter');self.assertEqual(s['CES-021']['kind'],'editorial_header')
     def test_new_packet_preserves_earlier_succession_packet(self):
-        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,15))
+        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,17))
         d=b.read(out,'campaign_1185/scenario-inputs.json');self.assertEqual([x['packet']['id'] for x in d['historical_research']],['CR-1185-JERUSALEM-SUCCESSION','CR-1185-ACRE-CHARTER','CR-1185-REGENCY-ATTESTATION'])
         self.assertTrue(all(x is None for x in d['scenario']['starting_state'].values()));self.assertIsNone(d['scenario']['exact_start_date'])
     def test_regent_and_chancellor_not_native_king_or_guardian(self):

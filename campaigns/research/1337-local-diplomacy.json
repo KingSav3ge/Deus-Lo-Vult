@@ -1,0 +1,106 @@
+{
+  "schema_version": 2,
+  "id": "CR-1337-LOCAL-DIPLOMACY",
+  "bookmark_ids": [
+    "campaign_1337"
+  ],
+  "year": 1337,
+  "research_coverage": {
+    "earliest": "1337-01-01",
+    "latest": "1337-12-31",
+    "precision": "year",
+    "calendar": "historical_Julian_label_no_conversion"
+  },
+  "native_adapter_blocked": true,
+  "native_starting_state_applied": false,
+  "people": [
+    {
+      "id": "CP-OLIVER-INGHAM",
+      "name": "Oliver de Ingham"
+    },
+    {
+      "id": "CP-JOHAN-COLOM",
+      "name": "Johan Colom"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CR1337-INGHAM-PARDON-POWER",
+      "person_id": "CP-OLIVER-INGHAM",
+      "entity_id": "DLVA-0021",
+      "native_actor_id": null,
+      "role": "delegated_pardon_authority_document",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1337-06-25",
+        "latest": "1337-06-25",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-046"
+      ],
+      "source_locators": {
+        "CES-046": "m19entry280:25JuneStamford"
+      },
+      "statement": "The calendar records Ingham’s authority to issue pardons and receive adherents of the enemy into the king’s peace.",
+      "limits": "Power, not a completed pardon or universal reconciliation; no rebels removed or native allegiance changed. Point attestation does not certify office tenure.",
+      "review": "documentary_authority_not_completed_diplomatic_state",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1337-INGHAM-ALLIANCE-POWER",
+      "person_id": "CP-OLIVER-INGHAM",
+      "entity_id": "DLVA-0021",
+      "native_actor_id": null,
+      "role": "delegated_negotiation_authority_document",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1337-06-25",
+        "latest": "1337-06-25",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-046"
+      ],
+      "source_locators": {
+        "CES-046": "m19entry282:25JuneStamford"
+      },
+      "statement": "Ingham and Johan Dies receive authority to negotiate alliances and fees.",
+      "limits": "Negotiating authority, not concluded alliance or paid retainer; no country-level diplomacy inferred.",
+      "review": "documentary_authority_not_completed_diplomatic_state",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1337-COLOM-SECURITY-PROMISE",
+      "person_id": "CP-JOHAN-COLOM",
+      "entity_id": "DLVA-0021",
+      "native_actor_id": null,
+      "role": "recipient_of_security_promise",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1337-06-27",
+        "latest": "1337-06-27",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-046"
+      ],
+      "source_locators": {
+        "CES-046": "entry219inherits27Junefrom218;219.1–5lists not inferred from218.1emptylist"
+      },
+      "statement": "A letter to Colom requests resistance and promises to consider his safety in peace negotiations.",
+      "limits": "Issuing-court assertions, not independently verified allegiance, delivery or compliance;25Juneentry220is a separate letter, not a date correction.",
+      "review": "documentary_authority_not_completed_diplomatic_state",
+      "automatic_assignment": false
+    }
+  ],
+  "unresearched_fields": [
+    "Full Latin/manuscript wording and document delivery",
+    "Named completed pardons, accepted alliances and actual local compliance",
+    "Independent French response and local holdings/control",
+    "1338entry498truce and retrospective dates, outside1337coverage"
+  ]
+}

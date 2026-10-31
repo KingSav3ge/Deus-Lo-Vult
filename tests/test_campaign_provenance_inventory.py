@@ -8,10 +8,10 @@ class ProvenanceInventoryTests(unittest.TestCase):
     tearDown=base.CampaignTests.tearDown
     def build(self):
         out=Path(self.tmp.name)/'out';b.build(self.root,out);return out,b.read(out,'BUILD.json')
-    def test_current_contract_is_complete30_without_receipt(self):
-        expected=a.required_inputs(self.root);self.assertEqual(len(expected),30)
+    def test_current_contract_is_complete31_without_receipt(self):
+        expected=a.required_inputs(self.root);self.assertEqual(len(expected),31)
         self.assertIn(b.OVERLAY+'descr_strat.txt',expected)
-        out,record=self.build();self.assertEqual(set(record['inputs']),expected);self.assertEqual(a.verify(self.root,out),{'inputs':30,'outputs':9})
+        out,record=self.build();self.assertEqual(set(record['inputs']),expected);self.assertEqual(a.verify(self.root,out),{'inputs':31,'outputs':9})
     def test_delete_every_required_manifest_input_rejects(self):
         out,original=self.build()
         for key in a.required_inputs(self.root):

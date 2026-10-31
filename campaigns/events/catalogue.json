@@ -590,5 +590,77 @@
       "persistent_state": "requires_verified_save_reload_adapter",
       "effects": []
     }
+  },
+  {
+    "id": "CE-1337-DELEGATED-DIPLOMACY",
+    "title": "Gascon delegated powers:implementation open",
+    "kind": "dated_notice",
+    "date": {
+      "earliest": "1337-06-25",
+      "latest": "1337-06-25",
+      "precision": "day",
+      "calendar": "historical_Julian_label_no_conversion"
+    },
+    "bookmark_ids": [
+      "campaign_1337"
+    ],
+    "source_ids": [
+      "CES-046"
+    ],
+    "entity_ids": [
+      "DLVA-0021"
+    ],
+    "actor_ids": [],
+    "region_ids": [],
+    "summary": "Pardon/negotiation authority notice only; no actual pardon, allegiance switch, accepted alliance or payment.",
+    "review": "authority_promise_and_compliance_separate",
+    "dependencies": [],
+    "ordering": 30,
+    "execution": {
+      "adapter": null,
+      "state_key": "CE-1337-DELEGATED-DIPLOMACY",
+      "frequency": "once_per_campaign",
+      "missing_actor": "block_gameplay_allow_context",
+      "pre_start": "context_only",
+      "on_boundary": "review_only",
+      "persistent_state": "requires_verified_save_reload_adapter",
+      "effects": []
+    }
+  },
+  {
+    "id": "CE-1337-COLOM-LETTER",
+    "title": "Colom letter:security promise",
+    "kind": "dated_notice",
+    "date": {
+      "earliest": "1337-06-27",
+      "latest": "1337-06-27",
+      "precision": "day",
+      "calendar": "historical_Julian_label_no_conversion"
+    },
+    "bookmark_ids": [
+      "campaign_1337"
+    ],
+    "source_ids": [
+      "CES-046"
+    ],
+    "entity_ids": [
+      "DLVA-0021"
+    ],
+    "actor_ids": [],
+    "region_ids": [],
+    "summary": "Dated letter notice; issuing-court loyalty assertions do not certify compliance or lock a diplomatic state.",
+    "review": "authority_promise_and_compliance_separate",
+    "dependencies": [],
+    "ordering": 40,
+    "execution": {
+      "adapter": null,
+      "state_key": "CE-1337-COLOM-LETTER",
+      "frequency": "once_per_campaign",
+      "missing_actor": "block_gameplay_allow_context",
+      "pre_start": "context_only",
+      "on_boundary": "review_only",
+      "persistent_state": "requires_verified_save_reload_adapter",
+      "effects": []
+    }
   }
 ]
