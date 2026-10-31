@@ -155,5 +155,93 @@
       "persistent_state": "requires_verified_save_reload_adapter",
       "effects": []
     }
+  },
+  {
+    "id": "CE-1220-BUKHARA",
+    "title": "Bukhara: conquest context, chronology open",
+    "kind": "historical_context",
+    "date": {
+      "earliest": "1220-01-01",
+      "latest": "1220-12-31",
+      "precision": "year",
+      "calendar": "historical_Julian_label_no_conversion"
+    },
+    "bookmark_ids": [
+      "campaign_1220"
+    ],
+    "source_ids": [
+      "CES-024",
+      "CES-025",
+      "CES-026"
+    ],
+    "entity_ids": [
+      "DLVA-0144",
+      "DLVA-0185"
+    ],
+    "actor_ids": [
+      "mongols",
+      "kwarezm"
+    ],
+    "region_ids": [
+      "Bukhara_Province"
+    ],
+    "summary": "Historical context only. Crosswalk location is represented; borders and ownership remain uncertified. No calendar-driven victory, spawn, destruction or territorial transfer.",
+    "review": "year_only_primary_and_institutional_context",
+    "dependencies": [],
+    "ordering": 10,
+    "execution": {
+      "adapter": null,
+      "state_key": "CE-1220-BUKHARA",
+      "frequency": "once_per_campaign",
+      "missing_actor": "block_gameplay_allow_context",
+      "pre_start": "context_only",
+      "on_boundary": "review_only",
+      "persistent_state": "requires_verified_save_reload_adapter",
+      "effects": []
+    }
+  },
+  {
+    "id": "CE-1220-SAMARKAND",
+    "title": "Samarkand: conquest context, chronology open",
+    "kind": "historical_context",
+    "date": {
+      "earliest": "1220-01-01",
+      "latest": "1220-12-31",
+      "precision": "year",
+      "calendar": "historical_Julian_label_no_conversion"
+    },
+    "bookmark_ids": [
+      "campaign_1220"
+    ],
+    "source_ids": [
+      "CES-024",
+      "CES-026",
+      "CES-027"
+    ],
+    "entity_ids": [
+      "DLVA-0144",
+      "DLVA-0185"
+    ],
+    "actor_ids": [
+      "mongols",
+      "kwarezm"
+    ],
+    "region_ids": [
+      "DLVA9_East_Samarkand_Region"
+    ],
+    "summary": "Historical context only. Crosswalk location is represented; borders and ownership remain uncertified. No calendar-driven victory, spawn, destruction or territorial transfer.",
+    "review": "year_only_primary_and_institutional_context",
+    "dependencies": [],
+    "ordering": 20,
+    "execution": {
+      "adapter": null,
+      "state_key": "CE-1220-SAMARKAND",
+      "frequency": "once_per_campaign",
+      "missing_actor": "block_gameplay_allow_context",
+      "pre_start": "context_only",
+      "on_boundary": "review_only",
+      "persistent_state": "requires_verified_save_reload_adapter",
+      "effects": []
+    }
   }
 ]

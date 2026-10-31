@@ -185,3 +185,20 @@ Two reported16May attestations remain separate from primary charter collation.
 His argument distinguishes title use from appointment and replacement from death;
 the earlier narrative date conflict remains unresolved. No death/start bound is
 changed. Delaborde43, newer criticism and guardianship evidence remain open.
+
+## Batch011: first1220 Transoxiana increment
+
+Three field-scoped assertions and two non-executable city contexts use translated
+Ibn al-Athir/Juvaini and institutional scholarship. Bukhara's reportedFebruary
+fall andMarch encampment remain distinct, unreconciled stages; both cities keep
+year-only occurrence windows. Earlier khutba/sadr intervention is1217–1218
+context, not a certified1220 ruler or religious starting state. Numbers, sweeping
+logistical claims, hostile ethnography and later ruins are not simulation inputs.
+
+The current crosswalk represents Bukhara and a Samarkand extension, with empty
+fixture owners and uncertified frontiers. Joins are location references only.
+Native mongols/kwarezm slots certify no1220 leadership or lifecycle. Existing
+policy checks now exercise six records; no validator or engine API is added.
+Oxford's chapter redirected to an inaccessible endpoint; Juvaini is an edited
+excerpt, with full Boyle/Persian collation pending. Next inspect detailed
+siege/citadel chronology or broaden1280 institutional/primary research.
