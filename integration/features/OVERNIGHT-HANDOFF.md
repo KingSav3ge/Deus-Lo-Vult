@@ -22,4 +22,6 @@ Continue one bounded mechanic/dependency group per pass. Private package reports
 
 The independently authored `tools/audit_native_trait_closure.py` checks an externally supplied trigger/trait selection against trait definitions, literal AntiTraits, localization keys and school-level declarations. It reports only that bounded literal reference scope and always leaves native activation disallowed. CLI exit 0 means those selected references resolve, exit 1 means references are missing, and exit 2 means invalid or ambiguous input or an unsafe output path. It does not evaluate culture eligibility, callback order, asset support or engine behavior.
 
-Thirty targeted feature tests pass, retaining all twenty earlier tests and adding ten synthetic reference-audit regressions. Detailed source comparisons, selections, fragments and qualification limits remain in the same private source-review package. No native or donor files changed in this commit.
+Thirty-two targeted feature tests pass, retaining all twenty earlier tests and adding twelve synthetic reference-audit regressions. Detailed source comparisons, selections, fragments and qualification limits remain in the same private source-review package. No native or donor files changed in this commit.
+
+The reference auditor preserves plus signs in building-level identifiers. It rejects a missing higher-level identifier instead of silently matching its shorter base name; synthetic failure and resolution cases cover this distinction. No native data changes or activation are implied.

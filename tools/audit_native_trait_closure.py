@@ -70,7 +70,7 @@ def audit(traits_text, localization_text, buildings_text, selection):
     loc = sorted(set(re.findall(r"^(?:Description|EffectsDescription|Epithet|GainMessage|LoseMessage)\s+(\S+)", trait_code, re.M)))
     keys = set(re.findall(r"\{([^}\r\n]+)\}", localization_text))
     missing["localization"] = sorted(set(loc) - keys)
-    building_refs = sorted(set(re.findall(r"\bSettlementBuildingExists\s+(?:[<>=]+\s+)?([\w'-]+)", code)))
+    building_refs = sorted(set(re.findall(r"\bSettlementBuildingExists\s+(?:[<>=]+\s+)?([\w+'-]+)", code)))
     levels = set()
     for line in buildings_text.splitlines():
         c = active_code(line)

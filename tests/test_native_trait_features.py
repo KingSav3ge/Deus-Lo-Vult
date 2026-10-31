@@ -60,6 +60,16 @@ class NativeTraitFeatureTests(unittest.TestCase):
     def test_building_declarations_accept_tab_whitespace(self):
         self.assertTrue(self.run_audit(buildings='levels\tschool university')['source_reference_closure_verified'])
 
+    def test_plus_level_is_not_silently_truncated_to_base_level(self):
+        r=self.run_audit(traits=TRAITS.replace('>= school','>= school+1'))
+        self.assertEqual(r['missing']['building_levels'],['school+1'])
+        self.assertFalse(r['source_reference_closure_verified'])
+
+    def test_plus_level_resolves_only_its_exact_declaration(self):
+        r=self.run_audit(traits=TRAITS.replace('>= school','>= school+1'),buildings='levels school+1')
+        self.assertTrue(r['source_reference_closure_verified'])
+        self.assertEqual(r['building_levels'],['school+1'])
+
     def test_cli_missing_references_exit_one_invalid_or_existing_output_exit_two(self):
         tool=Path(__file__).resolve().parents[1]/'tools/audit_native_trait_closure.py'
         with tempfile.TemporaryDirectory() as td:
