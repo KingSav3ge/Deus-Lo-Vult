@@ -7,7 +7,7 @@
     "repository_metadata_describes_current_native_source": true,
     "combined_edition_and_primary_source_agree": true,
     "current_payload_inventory_exact": true,
-    "single_current_download_policy": true,
+    "single_authoritative_hydrated_source_policy": true,
     "portable_native_checks": true,
     "registry_declared_release_and_preserved_ids_agree": true,
     "all_109_personality_profiles_and_active_database_agree": true,
@@ -4862,8 +4862,8 @@
           "sha256": "90e68fbd03f0b05740b961a9f3e468e177813e81f0544f0fbfadf74e47559e82"
         },
         "CURRENT-BUILD.json": {
-          "bytes": 70269,
-          "sha256": "580b8b4654024f50f50e66c15e421ef1337ee02eb3dc71b23e861c2b5bb124ff"
+          "bytes": 70641,
+          "sha256": "42405c4d03f649dd85cfbb7f453e833e3f94d79cb125cb38c10d23f1d758ffd1"
         },
         "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt": {
           "bytes": 81722,
@@ -5142,18 +5142,20 @@
         },
         "optional_J04_bytes_and_once_only_baseline": {
           "attachment_files": 8,
-          "ZIP_members": 4,
+          "historical_packet_sha256": "8fb4d6ffa3e9791060d283216afe5097f4bdbfaab1fba110f024f640f3d8e707",
+          "archive_hydration_required": false,
+          "archive_unpacked": false,
           "applied": false
         }
       },
       "inputs": {
         "integration/coordinator/UNIFIED-SOURCE-MANIFEST.json": {
-          "bytes": 7181,
-          "sha256": "f07d37acba67cd215249de0619e85f885779ad33dfd9026db476f8bda006b2e7"
+          "bytes": 8122,
+          "sha256": "1d3db41098f63477f71b2e6623c9a5467dc511af26c43f9430ec96353fce3160"
         },
         "CURRENT-BUILD.json": {
-          "bytes": 70269,
-          "sha256": "580b8b4654024f50f50e66c15e421ef1337ee02eb3dc71b23e861c2b5bb124ff"
+          "bytes": 70641,
+          "sha256": "42405c4d03f649dd85cfbb7f453e833e3f94d79cb125cb38c10d23f1d758ffd1"
         },
         "reports/coordinator/history/2026.10.31.2/qualified-source/CURRENT-BUILD.json": {
           "bytes": 69297,
@@ -6927,10 +6929,6 @@
           "bytes": 9774,
           "sha256": "f66b889481fa3e8492410a0414bd7f88841ff34feeece67027b378225675e299"
         },
-        "optional-review/J04/DLVA-J04-conservative-old-world.zip": {
-          "bytes": 28549964,
-          "sha256": "8fb4d6ffa3e9791060d283216afe5097f4bdbfaab1fba110f024f640f3d8e707"
-        },
         "optional-review/J04/DLVA-J04-conservative-old-world.zip.receipt.json": {
           "bytes": 682,
           "sha256": "f34f843ebb0f37a0a08cc7838f7f4a9e0fdaccb40d6049c2f83ab3531855fdc8"
@@ -7016,8 +7014,8 @@
           "sha256": "221df06c67f0c04cdb8249a132a2b83603ee2eeab7bdf82ba4694392399753b7"
         },
         "tools/verify_current.py": {
-          "bytes": 12474,
-          "sha256": "6bb83bad62665125219524421e8dd990ffa19d14df468aa4d830e5274c78f56d"
+          "bytes": 13805,
+          "sha256": "5efcea34494450d1f421503ed44d6c29842214f018bebeb3c3b017ba1c8bf3ba"
         },
         "tests/test_faction_status_experiment.py": {
           "bytes": 11152,
@@ -7040,8 +7038,8 @@
           "sha256": "9986da0383b64159fc8d44e916c53139f565ec35e29e58449d10b5d64e750547"
         },
         "docs/WINDOWS-VALIDATION-STATUS.json": {
-          "bytes": 2005,
-          "sha256": "72a1816ca2362cb457219146cdc6ebd1225b3e823473fd6db99273508b6f459d"
+          "bytes": 4229,
+          "sha256": "6679f858d81be2ce681029d2336dee7abaca8779dcb1dc6df94a0d5f598ab11c"
         }
       },
       "native_runtime_tested": false,
@@ -7052,7 +7050,7 @@
   "branch": "main",
   "source_commit": "ede21662659ffbc1c99af6525df7245969a09404",
   "native_files": 391,
-  "edition": "2026.10.31.4",
+  "edition": "2026.10.31.5",
   "qualification": "source_editor_checkpoint",
   "runtime_tested": false,
   "runtime_verified_playable": false
