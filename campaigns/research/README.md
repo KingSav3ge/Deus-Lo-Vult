@@ -115,3 +115,36 @@ redirected to an inaccessible endpoint; no access there is claimed. The letter's
 Latin edition and official chronology do not certify rival obediences, holdings,
 actual participant conduct, diplomacy or military starting states. All remain null
 in the scenario. The packet and notice remain isolated review inputs.
+
+## Batch 006: 1185 Jerusalem succession, separate source layers
+
+`CR-1185-JERUSALEM-SUCCESSION` adds four review assertions: Baldwin IV's death
+in1185, Baldwin V's succession account, Raymond's described regency, and earlier
+administrative delegation as context. No exact death/accession/appointment day,
+continuous regency interval, coronation equivalence or native leader is selected.
+All three1185 occurrences retain full-year uncertainty. The earlier delegation
+has an1183–1184 context window and is not silently moved into1185.
+
+Fordham's William of Tyre selection12 contains both translated XXIII.1 and an
+explicitly labelled modern addition by James Brundage. These are separate source
+IDs despite sharing a page URL: CES-017 is the translated passage, while CES-016
+is modern commentary. The latter's March death statement is not a contemporary
+chronicle quotation. Bernard Hamilton's publisher prologue excerpt supports the
+year but supplies no exact day here. Kane's death-date note was visible only in
+search retrieval; publisher access returned403 and the Flinders abstract does
+not expose that note. CES-019 remains an access lead, not a source for an adopted
+terminus. No first-of-month date or speculative exact succession date is emitted.
+
+The source heading's Raymond II versus adjacent Raymond III is retained as an
+unresolved numbering issue; a neutral packet-local person ID avoids certifying
+an ordinal. William's favourable portrayal and modern succession narrative are
+not an impartial survey of political institutions. Co-kingship, sole kingship,
+regency, guardianship, actual holdings and diplomatic truce clauses remain
+separate open research questions. No Tripoli/Jerusalem merger is inferred.
+
+Six data regressions protect attribution, year-level uncertainty, the exclusion
+of inaccessible critical notes, regent/native-king separation and bundle content.
+The full suite has102 tests, including all thirteen coordinator rejection cases.
+The acceptance correction is still independently pinned to195c85f / receipt25f4347;
+this research successor changes no validator/builder bytes and makes no claim
+about the coordinator's independent QA outcome. Native gates remain blocked.
