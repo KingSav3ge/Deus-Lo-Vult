@@ -52,3 +52,10 @@ New tools/verify_union_design_matrix.py checks joins,CSV/JSON,scope flags and
 source phases;4semantic negative controls reject corruption. No new external
 research,no numeric personality settings and no executable matrix regeneration.
 Institutional differences remain dated;canonical IDs and unknowns preserved.
+
+## Hanseatic commercial relations annex
+
+Adds hanseatic-kontors/:6claims/2new institutional accounts,4majoroverseas
+offices and4smaller branch examples. Commercial presence,local legal privilege,
+member-citystatusandterritorialsovereigntyareseparate.Unknownofficedatesand
+1175/1176Londonprivilegescopearepreserved.Noexistingmatrixinputschange.
