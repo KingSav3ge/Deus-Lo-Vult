@@ -236,3 +236,42 @@ Terrarium decoding, four-tile corner interpolation, pixel-centre weights, cached
 hash mismatch and unsafe source paths. The seven previous seam/reference diagnostics
 regressions also pass. No native, packet, default overlay, install/cache, main or
 PR11 change occurred; source review remains open in Forge.
+
+## Source-spike influence footprint across all six acquisitions
+
+The [pinned footprint report](../reports/map-audit-support/carpathian-source-point/influence-footprint.json)
+traces raw zoom-7 world pixel `(18134,11097)` through **all six** frozen acquisition
+windows, using each recorded projection/arithmetic and verified array hashes.
+Exactly one sampled physical node has positive bilinear weight: Carpathian
+`(6278,1228)`, coefficient **0.522663051595803**. Alps, Pyrenees, Balkans, Iberia
+and British acquisition windows have zero contributing samples for this pixel.
+The British original-pre-crop arithmetic is handled explicitly and its frame
+identity checked, rather than silently substituted with cropped-origin arithmetic.
+
+There are **zero affected odd/odd region-centre samples** across those windows.
+The documented roughness recipe consumes `[1::2,1::2]` physical-node samples at
+region centres, so this particular raw source pixel has no direct sampled input
+to that roughness field. This bounds the specific anomaly's sampled influence;
+it is not a correction policy, a guarantee about arbitrary source pixels or a
+claim to have sampled every native node outside the six declared windows.
+The report also pins both original and cumulative-06 HGT hashes and records a
+read-only 5×5 neighbourhood around the affected node, retaining the exact
+223.7946 → 1678.4597 encoded-height observation.
+
+`tools/audit_source_pixel_footprint.py` implements the compact bilinear-support
+trace. Reproduce for each increment's pinned receipt, for example:
+
+```sh
+python -B tools/audit_source_pixel_footprint.py \
+  --receipt /path/to/owner/regional-maps/old-world-physical-sequence/increments/04-carpathians/inputs/sources.json \
+  --projection /path/to/owner/regional-maps/old-world-physical-v1/inputs/projection.json \
+  --zoom 7 --source-pixel 18134 11097
+```
+
+The frozen Alpine receipt uses `alps-dem.npz`; successor receipts use `dem.npz`.
+Both layouts are supported. `pyproj` is an optional diagnostic dependency, as in
+the source replay tools; core regression tests exercise the bilinear support
+without that dependency. Four tests cover support-centre/zero-weight boundaries,
+two-axis coefficients, agreement with independent scalar corner weights and
+nonfinite/shape rejection. No tile, reference array, candidate raster or packet is
+written. Benni still chooses any documented reversible source-policy successor.
