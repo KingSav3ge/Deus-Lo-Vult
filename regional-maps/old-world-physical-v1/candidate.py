@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import io
 import json
+import math
 from pathlib import Path
 import re
 import shutil
@@ -22,6 +23,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 BASE = Path('data/world/maps/base')
 CHANGED = ('map_heights.tga', 'map_heights.hgt', 'map_roughness.tga')
+MEASUREMENT_ABSOLUTE_TOLERANCE_METRES = 1e-9
+MEASUREMENT_RELATIVE_TOLERANCE = 1e-12
 
 
 def sha(path):
@@ -127,6 +130,33 @@ def metrics(before, after, reference, mask):
                 'RMS_metres': float(np.sqrt(np.mean(difference**2))),
                 'maximum_absolute_metres': float(np.max(np.abs(difference)))}
     return {'samples': int(mask.sum()), 'before': measure(before), 'after': measure(after)}
+
+
+def measurements_agree(observed, recorded):
+    """Compare scalar reports across numerical libraries; all raster tests stay exact.
+
+    Reduction order can change the last floating-point bits of RMS/means. One
+    nanometre absolute plus 1e-12 relative is far below float32 terrain precision
+    and the 37.30 m game height quantum. Counts and report structure stay exact.
+    """
+    keys={'mean_absolute_metres','RMS_metres','maximum_absolute_metres'}
+    if set(observed)!=set(recorded) or set(observed)!={'samples','before','after'}:
+        return False
+    if (type(observed['samples']) is not int or type(recorded['samples']) is not int
+            or observed['samples']!=recorded['samples']):
+        return False
+    for phase in ('before','after'):
+        if set(observed[phase])!=keys or set(recorded[phase])!=keys:
+            return False
+        for name in keys:
+            a,b=observed[phase][name],recorded[phase][name]
+            if (isinstance(a,bool) or isinstance(b,bool)
+                    or not isinstance(a,(int,float)) or not isinstance(b,(int,float))
+                    or not math.isfinite(a) or not math.isfinite(b)
+                    or abs(a-b)>MEASUREMENT_ABSOLUTE_TOLERANCE_METRES
+                        +MEASUREMENT_RELATIVE_TOLERANCE*max(abs(a),abs(b))):
+                return False
+    return True
 
 
 def recipe(source):
@@ -341,7 +371,7 @@ def verify(source, candidate, evidence):
                            for a in (reference['before'],reference['after'])],
                            reference['check'],(reference['weight']==1)&reference['land'])
         checks['held_out_zoom8_MAE_improves_by_at_least_half'] = (
-            quality == manifest['held_out_zoom8']
+            measurements_agree(quality, manifest['held_out_zoom8'])
             and quality['after']['mean_absolute_metres'] < .5*quality['before']['mean_absolute_metres'])
     sys.path.insert(0,str(source/'tools'))
     from audit_physical_refinement import audit
@@ -354,6 +384,8 @@ def verify(source, candidate, evidence):
     return {'status':'PASS' if all(checks.values()) else 'FAIL','checks':checks,
             'baseline_commit':receipt['baseline_commit'],'candidate_maps':manifest['maps'],
             'held_out_zoom8':quality,'physical':physical,'baseline_chain':chain,
+            'measurement_report_tolerance':{'absolute_metres':MEASUREMENT_ABSOLUTE_TOLERANCE_METRES,
+                'relative':MEASUREMENT_RELATIVE_TOLERANCE,'sample_counts_and_all_native_byte_checks':'exact'},
             'native_runtime_tested':False,'scope':'Source candidate only; no installed file/cache/editor/game execution.'}
 
 

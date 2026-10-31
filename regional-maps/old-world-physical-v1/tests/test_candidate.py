@@ -1,5 +1,6 @@
 """Binary and protection regressions for the real map candidate workflow."""
 import importlib.util
+import copy
 from pathlib import Path
 import struct
 import tempfile
@@ -13,6 +14,23 @@ c=importlib.util.module_from_spec(spec);spec.loader.exec_module(c)
 
 
 class CandidateSafetyTests(unittest.TestCase):
+    def test_measurement_comparison_accepts_last_bit_RMS_variation_only(self):
+        a=np.array([[1.,2.],[3.,4.]],dtype='float32');mask=np.ones(a.shape,dtype=bool)
+        report=c.metrics(a,a/2,np.zeros_like(a),mask);other=copy.deepcopy(report)
+        other['after']['RMS_metres']+=7.1e-15
+        self.assertTrue(c.measurements_agree(report,other))
+
+    def test_measurement_comparison_rejects_material_difference_counts_and_nonfinite(self):
+        a=np.array([[1.,2.],[3.,4.]],dtype='float32');mask=np.ones(a.shape,dtype=bool)
+        report=c.metrics(a,a/2,np.zeros_like(a),mask)
+        for replacement in [report['after']['RMS_metres']+1e-6,report['after']['RMS_metres']+1.,float('nan'),float('inf')]:
+            other=copy.deepcopy(report);other['after']['RMS_metres']=replacement
+            self.assertFalse(c.measurements_agree(report,other))
+        other=copy.deepcopy(report);other['samples']+=1
+        self.assertFalse(c.measurements_agree(report,other))
+        other=copy.deepcopy(report);other['samples']=float(other['samples'])
+        self.assertFalse(c.measurements_agree(report,other))
+
     def test_markers_protect_all_nine_nodes_including_window_edges(self):
         regions=np.full((5,5,3),[10,20,30],dtype='uint8')
         regions[1,1]=0;regions[3,3]=255

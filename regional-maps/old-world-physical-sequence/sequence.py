@@ -265,7 +265,7 @@ def verify(source,parent,specpath,candidate,evidence):
     checks['all_town_port_platforms_and_water_shore_bands_preserved']=np.array_equal(r['before'][r['protected']|~r['land']],r['after'][r['protected']|~r['land']]) and not np.any(changed[y1:y2,x1:x2]&(ndi.distance_transform_edt(r['land'])<=2))
     values=np.memmap(candidate/BASE/'map_heights.hgt',mode='r',dtype='<f4',offset=8,shape=(4081,8161))[::-1]
     checks['full_signed_bottom_up_HGT_TGA_equality']=all(np.array_equal(values[y:y+64],c.decode(heights[y:y+64],-3122.256,9511.272)[0]) and np.isfinite(values[y:y+64]).all() for y in range(0,4081,64))
-    checks['quality_report_reproduces_and_MAE_improves_by_half']=r['quality']==manifest['held_out_zoom8_new_interior'] and r['quality']['after']['mean_absolute_metres']<r['quality']['before']['mean_absolute_metres']*.5
+    checks['quality_report_reproduces_and_MAE_improves_by_half']=c.measurements_agree(r['quality'],manifest['held_out_zoom8_new_interior']) and r['quality']['after']['mean_absolute_metres']<r['quality']['before']['mean_absolute_metres']*.5
     checks['frozen_Alpine_delivery_and_history_receipts_intact']=c.sha(V1/'evidence/CANDIDATE.json')==json.loads((HERE/'increments/02-pyrenees/inputs/sources.json').read_text())['parent_candidate_manifest_sha256']
     sys.path.insert(0,str(ROOT/'tools'))
     from audit_physical_refinement import audit
@@ -276,6 +276,8 @@ def verify(source,parent,specpath,candidate,evidence):
     return {'status':'PASS' if all(checks.values()) else 'FAIL','checks':checks,'baseline_commit':manifest['baseline_commit'],
         'parent_delivery_commit':manifest['parent_delivery_commit'],'candidate_id':manifest['id'],
         'quality':r['quality'],'reversal':reversal,'physical':physical,'original_chain':original,'geography':geo,
+        'measurement_report_tolerance':{'absolute_metres':c.MEASUREMENT_ABSOLUTE_TOLERANCE_METRES,
+            'relative':c.MEASUREMENT_RELATIVE_TOLERANCE,'sample_counts_and_all_native_byte_checks':'exact'},
         'native_runtime_tested':False}
 
 

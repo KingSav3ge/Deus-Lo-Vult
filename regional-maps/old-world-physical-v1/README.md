@@ -54,6 +54,8 @@ These are resolution-agreement measures within the same provider hierarchy, **no
 
 [Candidate validation](evidence/validation.json) passes **15** checks, including exact full-raster reproduction, all other native bytes, signed HGT/TGA equality, marker/shore protection, source agreement and exact reversal. Its embedded physical audit passes all **16** checks for water signs, passability, sources, river topology and passages. After reversal, the unchanged original chain passes **18** checks plus **8** successor checks to sealed V3. Seven binary/protection regressions pass. The unchanged published combined source and archive pass **27** checks; this is a separate baseline result, not qualification of the new candidate as a combined edition.
 
+The successor validator permits **1e-9 m absolute plus 1e-12 relative** variation only in scalar measurement reports. Integration QA found a cross-environment RMS reduction difference of approximately 7.1e-15 m despite identical native rasters. Counts, schema, raster reproduction, file hashes and exact reversal remain exact. Two added regressions accept last-bit RMS variation and reject a 1e-6 m mismatch, nonfinite results or changed counts. Original receipt, report, delta and native packet bytes remain frozen; the numerical comparator fix does not regenerate or alter terrain.
+
 ## Reproduce and review
 
 From a hydrated checkout at the pinned source, install this folder's task dependencies in a separate virtual environment, then run:
