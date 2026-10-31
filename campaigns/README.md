@@ -10,7 +10,7 @@ Run from repository root:
 
 ```sh
 python -B tools/build_campaign_candidates.py
-python -B -m unittest discover -s tests -p test_campaign_candidates.py -v
+python -B -m unittest discover -s tests -p 'test_campaign_*.py' -v
 python -B tools/build_campaign_candidates.py --output /tmp/dlva-new-review-bundle
 ```
 
@@ -103,3 +103,9 @@ The1066 succession packet and proposed-date review extend the foundation. See
 [research notes](research/README.md). The packet does not fill starting-state
 fields; all nine dates remain undecided and native_adapter_blocked stays true.
 Batch001 checks remain historical; batch002 has its own exact tested-commit receipt.
+
+## Acceptance correction, batch 005
+
+Earlier passing test totals do not establish malformed-input acceptance safety.
+The coordinator supplied thirteen counterexamples; see
+[audit correction](audit/ACCEPTANCE_FIX_005.md) and the separately pinned successor.

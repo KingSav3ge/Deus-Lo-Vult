@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 import tempfile
@@ -11,11 +12,120 @@ YEARS = [1066, 1096, 1185, 1220, 1280, 1337, 1378, 1415, 1444]
 FIELDS = {'rulers', 'holdings', 'diplomacy', 'armies', 'institutions', 'religion'}
 NATIVE = 'data/world/maps/campaign/Ascendance_Editing/descr_strat.txt'
 OVERLAY = 'runtime-overlay/files/data/world/maps/campaign/imperial_campaign/'
+ERAS = ['early_medieval']*3 + ['middle_medieval']*3 + ['late_medieval']*3
+
+def fields(row, schema, where):
+    if type(row) is not dict:
+        raise ValueError(where + ' must be an object')
+    for key, kind in schema.items():
+        if key not in row or type(row[key]) is not kind:
+            raise ValueError(where + '.' + key + ' has invalid type')
+        if kind is str and not row[key].strip():
+            raise ValueError(where + '.' + key + ' must be nonempty text')
+
+def identifier(value):
+    if type(value) is not str or not re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]*',value):
+        raise ValueError('unsafe or invalid identifier')
+    return value
+
+def text_list(value, where, ids=False):
+    if type(value) is not list or any(type(x) is not str or not x.strip() for x in value):
+        raise ValueError(where + ' must be a list of text')
+    if len(value) != len(set(value)):
+        raise ValueError(where + ' contains duplicates')
+    if ids:
+        for x in value: identifier(x)
+
+def start_date(value, year):
+    if value is not None and date_label(value)[:4] != str(year):
+        raise ValueError('bookmark start date outside selected year')
+
+def validate_input_shapes(root):
+    """Reject malformed JSON before joins, truthiness checks or path generation."""
+    config=read(root,'config/campaign-bookmarks.json')
+    fields(config,{'selected_bookmarks':list,'selected_campaign_groups':list},'bookmarks')
+    if len(config['selected_bookmarks']) != len(YEARS):
+        raise ValueError('expected nine bookmarks')
+    groups=config['selected_campaign_groups']
+    if len(groups) != 3:
+        raise ValueError('expected three accepted groups')
+    for n,g in enumerate(groups):
+        fields(g,{'id':str,'label':str,'years':list},'group')
+        if g['id'] != ERAS[n*3] or any(type(y) is not int for y in g['years']) or g['years'] != YEARS[n*3:n*3+3]:
+            raise ValueError('accepted group years changed')
+    for n,b in enumerate(config['selected_bookmarks']):
+        fields(b,{'id':str,'year':int,'era':str,'runtime_verified_playable':bool},'bookmark')
+        if b['id'] != f'campaign_{YEARS[n]}' or b['year'] != YEARS[n] or b['era'] != ERAS[n] or b['runtime_verified_playable'] is not False:
+            raise ValueError('canonical bookmark identity or readiness changed')
+        if 'exact_start_date' not in b: raise ValueError('missing bookmark date')
+        start_date(b['exact_start_date'],b['year'])
+        s=read(root,f'campaigns/scenarios/campaign_{YEARS[n]}.json')
+        fields(s,{'schema_version':int,'id':str,'year':int,'era':str,'native_ready':bool,'calendar_policy':str,'starting_state':dict,'unresearched_fields':list,'event_ids':list,'research_packet_ids':list},'scenario')
+        if s['schema_version'] != 1 or s['id'] != b['id'] or s['year'] != b['year'] or s['era'] != b['era']:
+            raise ValueError('canonical scenario identity changed')
+        if 'exact_start_date' not in s or 'engine_start_season' not in s: raise ValueError('missing scenario calendar fields')
+        start_date(s['exact_start_date'],s['year'])
+        for key in ['unresearched_fields','event_ids','research_packet_ids']:
+            text_list(s[key],'scenario.'+key,ids=key!='unresearched_fields')
+    sources=read(root,'campaigns/events/sources.json')
+    unique(sources)
+    for s in sources:
+        fields(s,dict.fromkeys(['id','url','title','kind','access','locator','accessed_utc','limits'],str),'source')
+    events=read(root,'campaigns/events/catalogue.json');unique(events)
+    for e in events:
+        fields(e,{'id':str,'title':str,'kind':str,'date':dict,'summary':str,'review':str,'ordering':int,'execution':dict},'event')
+        if e['ordering'] < 0: raise ValueError('negative event order')
+        for key in ['bookmark_ids','source_ids','entity_ids','actor_ids','region_ids','dependencies']:
+            text_list(e.get(key),'event.'+key,ids=True)
+        fields(e['date'],dict.fromkeys(['precision','earliest','latest','calendar'],str),'event.date')
+        x=e['execution'];fields(x,{'state_key':str,'frequency':str,'missing_actor':str,'pre_start':str,'on_boundary':str,'persistent_state':str,'effects':list},'execution')
+        if 'adapter' not in x: raise ValueError('missing adapter field')
+    for path in sorted((root/'campaigns/research').glob('*.json')):
+        p=read(root,str(path.relative_to(root)))
+        fields(p,{'schema_version':int,'id':str,'year':int,'native_adapter_blocked':bool,'native_starting_state_applied':bool,'people':list,'claims':list,'bookmark_ids':list,'unresearched_fields':list},'research packet')
+        identifier(p['id'])
+        text_list(p['bookmark_ids'],'research.bookmark_ids',ids=True)
+        text_list(p['unresearched_fields'],'research.unresearched_fields')
+        if p['schema_version']==2: check_research_span(p.get('research_coverage'))
+        unique(p['people']);unique(p['claims'])
+        for person in p['people']: fields(person,{'id':str,'name':str},'research person')
+        for c in p['claims']:
+            fields(c,dict.fromkeys(['id','person_id','entity_id','role','date_mode','statement','limits','review'],str)|{'date':dict,'automatic_assignment':bool,'source_ids':list},'research claim')
+            for key in ['person_id','entity_id']: identifier(c[key])
+            if 'native_actor_id' not in c: raise ValueError('missing research actor field')
+            if c['native_actor_id'] is not None: identifier(c['native_actor_id'])
+            text_list(c['source_ids'],'research.source_ids',ids=True)
+            check_research_span(c['date'])
+            if p['schema_version']==2 or 'source_locators' in c:
+                fields(c,{'source_locators':dict},'research claim')
+                for key,value in c['source_locators'].items():
+                    identifier(key)
+                    if type(value) is not str or not value.strip(): raise ValueError('research locator must be text')
+            if c['date_mode']=='tenure_bounds':
+                t=c.get('tenure_endpoints');fields(t,{'start':dict,'end':dict,'start_alternatives':list,'chronology_status':str},'tenure')
+                if 'preferred_start_year' not in t: raise ValueError('missing tenure preference')
+                for a in t['start_alternatives']: fields(a,{'source_id':str,'date':dict,'status':str},'tenure alternative')
 
 def read(root, path):
-    return json.loads((root / path).read_text(encoding='utf-8'))
+    def pairs(items):
+        result={}
+        for key,value in items:
+            if key in result: raise ValueError('duplicate JSON key: '+key)
+            result[key]=value
+        return result
+    def constant(value):
+        raise ValueError('nonfinite JSON value: '+value)
+    def finite_float(value):
+        result=float(value)
+        if not math.isfinite(result): raise ValueError('nonfinite JSON number')
+        return result
+    return json.loads((root / path).read_text(encoding='utf-8'),object_pairs_hook=pairs,parse_constant=constant,parse_float=finite_float)
 
 def unique(rows, key='id'):
+    if type(rows) is not list: raise ValueError('records must be a list')
+    for row in rows:
+        if type(row) is not dict or key not in row: raise ValueError('invalid record identity')
+        identifier(row[key])
     ids = [x[key] for x in rows]
     if len(ids) != len(set(ids)):
         raise ValueError('duplicate ' + key)
@@ -23,7 +133,7 @@ def unique(rows, key='id'):
 
 def date_label(value):
     # Historical Julian labels, not proleptic Gregorian dates or converted instants.
-    if not isinstance(value, str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', value):
+    if type(value) is not str or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', value):
         raise ValueError('invalid date label')
     y, m, d = map(int, value.split('-'))
     if not 1 <= y <= 9999 or not 1 <= m <= 12:
@@ -49,9 +159,15 @@ def temporal_class(event, start):
 def audit(root):
     texts = [(root / p).read_text() for p in [NATIVE, OVERLAY+'descr_strat.txt']]
     for text in texts:
-        for pattern in [r'^start_date 1180 summer$', r'^end_date 9999 winter$', r'^timescale 0\.50$']:
-            if not re.search(pattern, text, re.M):
-                raise ValueError('calendar fixture changed: '+pattern)
+        expected={'start_date':['1180','summer'],'end_date':['9999','winter'],'timescale':['0.50']}
+        found={key:[] for key in expected}
+        for line in text.splitlines():
+            tokens=line.partition(';')[0].split()
+            if tokens and tokens[0].lower() in expected:
+                if tokens[0] not in expected: raise ValueError('unverified calendar directive spelling')
+                found[tokens[0].lower()].append(tokens[1:])
+        if any(found[key] != [value] for key,value in expected.items()):
+            raise ValueError('calendar fixture changed or duplicated')
     events = (root / (OVERLAY+'descr_events.txt')).read_text()
     if any(line.strip() and not line.lstrip().startswith(';') for line in events.splitlines()):
         raise ValueError('overlay event entrypoint changed; re-audit')
@@ -88,6 +204,7 @@ def research_status(claim, proposed_date):
     return 'uncertain_occurrence_within_window'
 
 def check_research_span(d):
+    fields(d,dict.fromkeys(['earliest','latest','precision','calendar'],str),'research date')
     lo, hi = date_label(d['earliest']), date_label(d['latest'])
     if lo > hi or d['calendar'] != 'historical_Julian_label_no_conversion':
         raise ValueError('research date interval')
@@ -187,6 +304,8 @@ def load_research(root, scenarios, sources, registry, actors):
     return packets
 
 def load_validate(root):
+    root=Path(root).resolve()
+    validate_input_shapes(root)
     selected = read(root, 'config/campaign-bookmarks.json')['selected_bookmarks']
     if [b['year'] for b in selected] != YEARS:
         raise ValueError('accepted nine years changed')
@@ -250,10 +369,14 @@ def load_validate(root):
     return scenarios, events, audit(root)
 
 def build(root, output):
+    root=Path(root).resolve()
     scenarios, events, engine = load_validate(root)
+    ids=[s['id'] for s in scenarios]
+    if len(ids) != len(YEARS) or set(ids) != {f'campaign_{year}' for year in YEARS}:
+        raise ValueError('builder requires exactly nine canonical identities')
     output = output.resolve()
     # Never allow writing inside native/default directories or replacing a previous bundle.
-    if output == root or root/'data' in output.parents or root/'runtime-overlay' in output.parents:
+    if output == root or root in output.parents:
         raise ValueError('protected output path')
     if output.exists():
         raise ValueError('output must not exist')
@@ -261,19 +384,27 @@ def build(root, output):
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         stage=Path(tmp)/'bundle'; stage.mkdir()
         for s in scenarios:
-            folder=stage/s['id']; folder.mkdir()
+            if s['id'] != f"campaign_{s['year']}" or type(s['year']) is not int or s['year'] not in YEARS:
+                raise ValueError('noncanonical builder identity')
+            identifier(s['id'])
+            folder=stage/s['id']
+            if folder.resolve().parent != stage.resolve(): raise ValueError('bundle path escapes stage')
+            folder.mkdir()
             bundle={'scenario':s,'status':'review_inputs_not_native_scenario','engine_audit':engine,
                     'timeline':[dict(event=events[eid],temporal_class=temporal_class(events[eid],s['exact_start_date'])) for eid in sorted(s['event_ids'], key=lambda eid:(events[eid]['date']['earliest'],events[eid]['ordering'],eid))]}
             packets = {p['id']:p for p in [read(root, str(p.relative_to(root))) for p in sorted((root/'campaigns/research').glob('*.json'))]}
             bundle['historical_research'] = [dict(packet=packets[pid], date_review=[dict(claim_id=c['id'], status=research_status(c,s['exact_start_date'])) for c in packets[pid]['claims']]) for pid in s['research_packet_ids']]
-            (folder/'scenario-inputs.json').write_text(json.dumps(bundle,indent=2,ensure_ascii=False)+'\n')
+            (folder/'scenario-inputs.json').write_text(json.dumps(bundle,indent=2,ensure_ascii=False,allow_nan=False)+'\n')
         hashes={str(p.relative_to(stage)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(stage.rglob('*.json'))}
+        expected={f'campaign_{year}/scenario-inputs.json' for year in YEARS}
+        if set(hashes) != expected or {p.name for p in stage.iterdir()} != {f'campaign_{year}' for year in YEARS}:
+            raise ValueError('generated bundle inventory differs from nine accepted scenarios')
         inputs = [root/'config/campaign-bookmarks.json',root/'CURRENT-REGION-CROSSWALK.json',root/'historical-registry/faction-registry.json',root/NATIVE,root/(OVERLAY+'descr_strat.txt'),root/(OVERLAY+'descr_events.txt'),root/'tools/build_campaign_candidates.py'] + sorted((root/'campaigns/scenarios').glob('*.json')) + sorted((root/'campaigns/events').glob('*.json'))
         inputs += sorted((root/'campaigns/research').glob('*.json'))
         fingerprints = {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
-        (stage/'BUILD.json').write_text(json.dumps({'schema_version':1,'native_files_generated':0,'runtime_tested':False,'inputs':fingerprints,'outputs':hashes},indent=2)+'\n')
+        (stage/'BUILD.json').write_text(json.dumps({'schema_version':1,'native_files_generated':0,'runtime_tested':False,'bundle_count':len(hashes),'inputs':fingerprints,'outputs':hashes},indent=2,allow_nan=False)+'\n')
         stage.rename(output)
-    return len(scenarios),len(events)
+    return len(hashes),len(events)
 
 if __name__ == '__main__':
     p=argparse.ArgumentParser(description=__doc__)
