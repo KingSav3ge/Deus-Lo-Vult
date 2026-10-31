@@ -2,7 +2,7 @@
   "schema_version": 1,
   "batch": "campaign-batch-016",
   "parent_commit": "76d8768183c3b13fb15e1da9db56f259c4043721",
-  "tested_commit": null,
+  "tested_commit": "f73a52063f83a2481a30c95968c77d6e8f96ce44",
   "scope": "Required-input completeness for provenance auditor; no research or builder changes",
   "coordinator_exact_reproducer": "https://github.com/KingSav3ge/Deus-Lo-Vult/pull/9#issuecomment-6539332080",
   "coordinator_reproducer_obtained": true,
@@ -150,7 +150,8 @@
       1
     ],
     "result_file": "campaigns/audit/batch-016-fixture-results.json",
-    "export_limit": "Verified source snapshot with same mutations/matching owner receipts; not a git archive/full clone"
+    "export_limit": "Verified source snapshot with same mutations/matching owner receipts; not a git archive/full clone",
+    "batch012_all26_input_blobs_match_predecessor_Git": true
   },
   "positive_controls": {
     "batch011": "25inputs/9outputsPASS",
@@ -232,5 +233,7 @@
     "battle": "not_run",
     "end_turn": "not_run",
     "save_reload": "not_run"
-  }
+  },
+  "source_blobs_matched": 61,
+  "other_preexisting_remote_blobs_unchanged": 1052
 }
