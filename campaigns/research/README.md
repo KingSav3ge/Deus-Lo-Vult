@@ -153,3 +153,27 @@ about the coordinator's independent QA outcome. Native gates remain blocked.
 
 Charter body and editorial heading remain separate. Day precision awaits edition
 checking; no property, revenue or custody change is inferred. See CES-020/021.
+
+## Batch 009: Latin subscription date for the Acre grant
+
+Strehlke1869 p17 no18 (cartulary I,9 no11), accessed as Internet Archive OCR,
+has a closing `kal. iunii` following its1185 year/indiction dateline. The online
+translation omits that closing day phrase. CES-022 records the Latin edition
+separately; CES-020/021 retain the previously consulted translation/header. The
+three stable documentary-role assertion IDs now use1June1185 as the document
+date. This is a point attestation, not a continuous tenure, accession, regency
+appointment, custody or scenario start. The surrounding succession assertions
+stay year-level uncertain, and every actual start/state field remains null.
+
+The day before/on/after reviews report future context, dated-fact review and past
+context. No new executable event or actor assignment follows. Four new regression
+methods protect the source locator/access limit, review boundaries and separation
+from succession/start chronology; the earlier date-precision test follows the
+new evidence. The policy-corrected validator/builder bytes remain unchanged.
+
+Only edition OCR was inspected: the PDF timed out, page-number endpoint redirected
+to an inaccessible host, and the bookreader page was unavailable. Page-image and
+manuscript checks, and Mayer2010 re-edition comparison, remain open. Do not
+describe this as completed critical/manuscript collation. Next obtain the May1185
+charter or critical regency/guardianship discussion before adopting a death or
+accession terminus; otherwise advance the scoped1096 actor queue.
