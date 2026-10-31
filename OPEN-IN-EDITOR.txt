@@ -13,3 +13,6 @@ Keep all physical layers and signedHGT together. Do not apply/stack J04. Optiona
 
 FACTION FILE LOOKUP
 The native definition file is data/descr_sm_factions.txt:83063bytes,93records, SHA25690c7e3ed2b1c8c927b55818e5294477a2c9e8707d6ca729117d51c5587b5fa91. It belongs beside world under top-level data, not inside the campaign folder. A later user screenshot reports it missing while naming the campaign directory. Freshly check the actual file and full data-folder setting before treating it as missing repository content; do not duplicate it into campaign directories as a guess.
+
+STABLE SOURCE PREFLIGHT / EXISTING EDITOR
+Run tools/preflight_editor_source.py against the final reviewed staging source. The launcher tools/editor-diagnostics/Open-ExistingCampaignEditor.ps1 takes explicit existing Python/editor paths, validates source first, and never invents editor command-line arguments or controls a running editor. The latest reported editor executable is under the Steam game root; the older Documents/DLVA path is historical. Benni is the sole Windows writer. User has reported the repaired Steam map opened; this is USER-REPORTED, not cloud/agent-observed GUI or native gameplay qualification. A later faction-file lookup error remains under read-only investigation. Ian reported Saved and closed; the Windows owner confirmed no editor processes remain.

@@ -1,0 +1,564 @@
+{
+  "status": "PASS",
+  "checks": {
+    "exact_qualified_baseline_four_original_source_receipts_arrays_and_exclusion_policy": true,
+    "manifest_matches_frozen_evidence_and_exact_source_plan": true,
+    "all391_native_files_match_exact_three_terrain_map_receipt": true,
+    "all388_other_native_files_including_features_coasts_regions_markers_and_access_exact_to_source": true,
+    "cold_height_and_roughness_recipe_reproduces_exact_native_file_bytes": true,
+    "all_four_height_quality_reports_reproduce_with_established_scalar_tolerance_only": true,
+    "Chur_and_UpperRhone_all_three_native_terrain_windows_exact_qualified_baseline": true,
+    "excluded_Carpathian_node_HGT_and_TGA_are_exact_qualified_baseline": true,
+    "four_exact_J_chain_reversals_reconstruct_qualified_native_source": true,
+    "all158_qualified_diagnostic_profile_maxima_nonincreasing": true,
+    "all16_physical_topology_passage_water_and_marker_checks_pass": true,
+    "original18_plus8_qualified_source_proofs_pass": true,
+    "Alpine_Iberian_and_feature_refinements_explicitly_withheld_without_dropping_exclusion": true,
+    "native_gates_remain_unrun_and_promotion_blocked": true
+  },
+  "id": "J04-conservative-old-world",
+  "candidate_manifest_sha256": "f66b889481fa3e8492410a0414bd7f88841ff34feeece67027b378225675e299",
+  "baseline_commit": "61422607177de62a4ea4b076778196146d21be43",
+  "exact_retained_baseline_windows": {
+    "Chur": true,
+    "Upper_Rhone": true,
+    "Iberian_profile_2806_758_worst_edge": true,
+    "Iberian_profile_2835_780_worst_edge": true
+  },
+  "reversal": {
+    "status": "PASS",
+    "steps": [
+      {
+        "id": "J04-british-isles",
+        "exact_named_parent_reconstructed": true
+      },
+      {
+        "id": "J03-carpathians",
+        "exact_named_parent_reconstructed": true
+      },
+      {
+        "id": "J02-balkans",
+        "exact_named_parent_reconstructed": true
+      },
+      {
+        "id": "J01-pyrenees",
+        "exact_named_parent_reconstructed": true
+      }
+    ],
+    "exact_original_baseline_reconstructed": true
+  },
+  "physical": {
+    "status": "PASS",
+    "checks": {
+      "feature_palette_legal": true,
+      "every_river_component_has_white_source": true,
+      "river_pixels_on_land": true,
+      "blue_cyan_routing_acyclic": true,
+      "no_four_way_routing_nodes": true,
+      "strategic_crossings_preserved": true,
+      "wet_crossings_have_water_ground_and_negative_height": true,
+      "all_600_channel_centres_water_and_negative": true,
+      "three_authored_passages_cardinally_contiguous": true,
+      "all_explicit_water_cuts_have_full_water_node_bands": true,
+      "passage_edge_flags_are_only_unchanged_natural_water": true,
+      "ground_water_matches_region_water": true,
+      "all_physical_node_ground_water_matches_signed_height": true,
+      "impassable_land_matches_physical_barrier_mask": true,
+      "town_and_port_carriers_passable": true,
+      "town_features_clear": true
+    },
+    "feature_sha256": "801a173e7a58eee729ddc04cee45bdc8eb107dba832e86695d645e47d74a1d88",
+    "physical_input_sha256": {
+      "map_regions.tga": "ec1166297a0bfce02a06cc3ee2e87040a3c9e6274e8d7a2685f025664d23ec9c",
+      "map_ground_types.tga": "db758c9fd23ce0bcb3920b7dbe3cd13bf9d219f70c89db9574d271d2631a7433",
+      "map_heights.hgt": "d97fbddfe77ad907208dac1cebf0efede5abb1633f982db2fb6c8b97752b1e30"
+    },
+    "evidence_inputs_sha256": "2a2c614b33a8fc5288049ac6ee4b50b75839ba2b59dda9e8c3058615effc19cc",
+    "counts": {
+      "river_components": 519,
+      "white_sources": 519,
+      "green_crossings": 677,
+      "wet_crossings": 233,
+      "channel_cells": 600,
+      "explicit_water_cut_cells": 3371,
+      "bad_water_cut_nodes": 0,
+      "resolved_natural_shore_edge_flags": 32
+    },
+    "passages": [
+      {
+        "image_bbox_inclusive": [
+          3494,
+          995,
+          3511,
+          1033
+        ],
+        "cells": 212,
+        "new_water_cells": 162,
+        "natural_water_cells": 50
+      },
+      {
+        "image_bbox_inclusive": [
+          1400,
+          1409,
+          1452,
+          1424
+        ],
+        "cells": 272,
+        "new_water_cells": 116,
+        "natural_water_cells": 156
+      },
+      {
+        "image_bbox_inclusive": [
+          1511,
+          1448,
+          1522,
+          1468
+        ],
+        "cells": 116,
+        "new_water_cells": 47,
+        "natural_water_cells": 69
+      }
+    ],
+    "unanchored_river_components": [],
+    "passage_edge_review": [
+      {
+        "image_xy": [
+          3507,
+          1028
+        ],
+        "game_xy": [
+          3507,
+          1011
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          3508,
+          1030
+        ],
+        "game_xy": [
+          3508,
+          1009
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          3507,
+          1031
+        ],
+        "game_xy": [
+          3507,
+          1008
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          3507,
+          1032
+        ],
+        "game_xy": [
+          3507,
+          1007
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          3507,
+          1033
+        ],
+        "game_xy": [
+          3507,
+          1006
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1407,
+          1409
+        ],
+        "game_xy": [
+          1407,
+          630
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1408,
+          1411
+        ],
+        "game_xy": [
+          1408,
+          628
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1402,
+          1412
+        ],
+        "game_xy": [
+          1402,
+          627
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1408,
+          1412
+        ],
+        "game_xy": [
+          1408,
+          627
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1403,
+          1413
+        ],
+        "game_xy": [
+          1403,
+          626
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1409,
+          1413
+        ],
+        "game_xy": [
+          1409,
+          626
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1445,
+          1420
+        ],
+        "game_xy": [
+          1445,
+          619
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1446,
+          1422
+        ],
+        "game_xy": [
+          1446,
+          617
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1448,
+          1424
+        ],
+        "game_xy": [
+          1448,
+          615
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1515,
+          1456
+        ],
+        "game_xy": [
+          1515,
+          583
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1516,
+          1456
+        ],
+        "game_xy": [
+          1516,
+          583
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1514,
+          1457
+        ],
+        "game_xy": [
+          1514,
+          582
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1515,
+          1457
+        ],
+        "game_xy": [
+          1515,
+          582
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1514,
+          1458
+        ],
+        "game_xy": [
+          1514,
+          581
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1514,
+          1459
+        ],
+        "game_xy": [
+          1514,
+          580
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1517,
+          1459
+        ],
+        "game_xy": [
+          1517,
+          580
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1519,
+          1459
+        ],
+        "game_xy": [
+          1519,
+          580
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1516,
+          1460
+        ],
+        "game_xy": [
+          1516,
+          579
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1518,
+          1460
+        ],
+        "game_xy": [
+          1518,
+          579
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1515,
+          1461
+        ],
+        "game_xy": [
+          1515,
+          578
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1516,
+          1461
+        ],
+        "game_xy": [
+          1516,
+          578
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1522,
+          1464
+        ],
+        "game_xy": [
+          1522,
+          575
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1519,
+          1465
+        ],
+        "game_xy": [
+          1519,
+          574
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1520,
+          1465
+        ],
+        "game_xy": [
+          1520,
+          574
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1521,
+          1465
+        ],
+        "game_xy": [
+          1521,
+          574
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1518,
+          1466
+        ],
+        "game_xy": [
+          1518,
+          573
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      },
+      {
+        "image_xy": [
+          1519,
+          1466
+        ],
+        "game_xy": [
+          1519,
+          573
+        ],
+        "reference_land": false,
+        "disposition": "unchanged_natural_shore_nodes"
+      }
+    ],
+    "runtime_tested_this_run": false,
+    "scope": "Static physical consistency; movement, compilation, and campaign playability are untested."
+  },
+  "original_chain": {
+    "status": "PASS",
+    "checks": {
+      "successor_delta_reconstructs_exact_runtime_predecessor": true,
+      "map_regions.tga_current_matches_native_manifest": true,
+      "map_regions.tga_runtime_amendment_sha256": true,
+      "map_regions.tga_reconstructs_exact_sealed_source": true,
+      "map_features.tga_current_matches_native_manifest": true,
+      "map_features.tga_runtime_amendment_sha256": true,
+      "map_features.tga_reconstructs_exact_sealed_source": true,
+      "only_two_declared_native_files_changed": true,
+      "exact_region_and_feature_delta_counts": true,
+      "features_only_remove_blue_pixels": true,
+      "canvas_town_and_port_counts": true,
+      "PNG_matches_native_TGA": true,
+      "crosswalk_has_only_approved_marker_edits": true,
+      "at_most_one_port_per_region": true,
+      "sealed_marker_contract_has_only_explicit_amendments": true,
+      "original_547_owner_editor_scenario_exact": true,
+      "river_components_preserved_and_crossroads_absent": true,
+      "blue_cyan_transit_is_acyclic": true
+    },
+    "successor": {
+      "status": "PASS",
+      "checks": {
+        "predecessor_source_commit_pinned": true,
+        "predecessor_native_manifest_exact": true,
+        "original_runtime_receipt_unchanged": true,
+        "only_features_declared_in_successor": true,
+        "build_selects_successor_receipt": true,
+        "all_other_390_native_files_exact_predecessor": true,
+        "feature_manifest_and_delta_hashes_agree": true,
+        "single_pixel_delta_reconstructs_exact_runtime_predecessor": true
+      },
+      "baseline_commit": "e47832befd58fa5f21b938829d6bb6ac248d935d",
+      "errors": [],
+      "runtime_tested_this_run": false
+    },
+    "runtime_playability_verified": false
+  },
+  "river_diagnostic_counts": {
+    "components": 519,
+    "unique_tree_profiles": 158,
+    "non_tree_components": 0,
+    "components_without_unique_water_terminal": 361,
+    "changed_components": 12,
+    "changed_profiles": 4,
+    "changed_profiles_with_increased_maximum_rising_step": 0
+  },
+  "native_runtime_tested": false,
+  "promotable": false,
+  "native_gate_note": "Chur and Upper Rhone source windows, the two held Iberian worst-edge windows and original river features retain exact earlier qualified source bytes. All158 diagnostic profile maxima must also be no worse than baseline. This is a source reversion/withholding, not a native game test. All native release/access/rendering gates remain unrun; Castile remains unverified."
+}

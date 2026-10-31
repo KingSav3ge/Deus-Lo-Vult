@@ -70,15 +70,25 @@ foreach($root in @($configRoots|Sort-Object -Unique)){
     }
 }
 $receiptIdentity=AssetIdentity $RepairReceipt
+$buildPath=Join-Path $modFull 'CURRENT-BUILD.json'
+$observedEdition=$null
+try{
+    $buildIdentity=AssetIdentity $buildPath
+    $buildMetadata=Get-Content -LiteralPath $buildPath -Raw -Encoding utf8|ConvertFrom-Json
+    if([string]::IsNullOrWhiteSpace([string]$buildMetadata.edition)){throw 'CURRENT-BUILD has no declared edition'}
+    $observedEdition=$buildMetadata.edition
+    $observedBuild=[ordered]@{Identity=$buildIdentity;DeclaredEdition=$observedEdition;DeclaredCheckpoint=$buildMetadata.checkpoint;Notice='Observed metadata declaration only; not proof of editor selection, loaded bytes or complete checkout parity'}
+}catch{$observedBuild=[ordered]@{Path=$buildPath;Error=$_.Exception.Message}}
+
 $mapDirectory=Get-Item -LiteralPath $mapRoot
 $report=[ordered]@{
- SchemaVersion=1;StartedUtc=$started;CompletedUtc=[DateTimeOffset]::UtcNow.ToString('o');InspectedModRoot=$modFull
+ SchemaVersion=2;StartedUtc=$started;CompletedUtc=[DateTimeOffset]::UtcNow.ToString('o');InspectedModRoot=$modFull
  PriorRepairReceipt=$receiptIdentity;PriorRepairReceiptMatchesDelegatedHash=($receiptIdentity.Sha256 -eq 'ef542e69b6ce42adfe7dea0dab2c8694db103602dc1203000825320a2568aea4')
  MapDirectoryIdentity=[ordered]@{Path=$mapDirectory.FullName;Attributes=[string]$mapDirectory.Attributes;LinkType=$mapDirectory.LinkType;LinkTarget=$mapDirectory.Target}
  BaseMapAssets=$critical;CampaignOrOtherMapOverrides=$overrides;ObservedEditorProcesses=$editorRows;EditorConfigPathEvidence=$configRows;MapCachesMetadata=$caches
  ActualUISelectedProjectBaseAndCampaign='NOT_OBSERVED; configuration/command-line hints are not proof of selected UI project'
  CurrentErrorResolvedPath='NOT_CAPTURED; requires existing current error or coordinated host UI inspection'
- ActualEditorReloadOutcome='NOT_RUN';SourceEditionUnderComparison='2026.10.30.3 repaired loose copy; not latest unified main'
+ ActualEditorReloadOutcome='NOT_RUN';SourceEditionUnderComparison=$observedEdition;ObservedBuildMetadata=$observedBuild
  NoEditorControl=$true;NoModSourceWrites=$true;NoCacheDeletion=$true;NoGameLaunch=$true
 }
 New-Item -ItemType Directory -Path $outFull|Out-Null

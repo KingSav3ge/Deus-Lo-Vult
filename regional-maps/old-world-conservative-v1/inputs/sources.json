@@ -1,0 +1,136 @@
+{
+  "id": "H05-conservative-old-world",
+  "kind": "CONSERVATIVE_ALPINE_HOLD_SOURCE_CANDIDATE",
+  "baseline_commit": "61422607177de62a4ea4b076778196146d21be43",
+  "baseline_edition": "2026.10.30.3",
+  "baseline_build_sha256": "3062e41dc69fde3f2a678f6d2f97fe0a893df5eeeea59d7a14904d93e40e5ef1",
+  "projection_sha256": "91930c4453ce83ce23076bd32f57bfebb841d5e42901aa78537d2570cb4a4a3a",
+  "applied_frozen_regions_in_order": [
+    {
+      "id": "H01-pyrenees",
+      "original_id": "02-pyrenees",
+      "source_receipt_path": "regional-maps/old-world-physical-sequence/increments/02-pyrenees/inputs/sources.json",
+      "source_receipt_sha256": "a1432b3559441d8f824500f99e9dcdd0d8e1e5e5aa4705e79b8240558844d2bd",
+      "sample_array_sha256": "13bb9ee6c8d1a0ff81f92790951e9a9dd4773b439c10b58e3cbe99a71a5ec952",
+      "scope": [
+        -2.5,
+        41.5,
+        4.5,
+        44.5
+      ],
+      "apron": 0.5
+    },
+    {
+      "id": "H02-balkans",
+      "original_id": "03-balkans",
+      "source_receipt_path": "regional-maps/old-world-physical-sequence/increments/03-balkans/inputs/sources.json",
+      "source_receipt_sha256": "f8ebc8f1fafe69b1c7044f7bb7d9ae0781fd02fb0ee88984a80d83db35193624",
+      "sample_array_sha256": "e319e630dd52fddd74abfc575e17fa89443fd0f53de2fc044ffe558ab18c3e31",
+      "scope": [
+        13,
+        36,
+        29,
+        46
+      ],
+      "apron": 0.5
+    },
+    {
+      "id": "H03-carpathians",
+      "original_id": "04-carpathians",
+      "source_receipt_path": "regional-maps/old-world-physical-sequence/increments/04-carpathians/inputs/sources.json",
+      "source_receipt_sha256": "b81ad7f87c22f6308ab2f04484c7994678e763f67a4943fc3c09bed90796f378",
+      "sample_array_sha256": "57a1cffd5e77bf264c8a73329c217a964bbe8d567bd4ef33ebef8fc157b2982c",
+      "scope": [
+        16,
+        44,
+        27,
+        50.5
+      ],
+      "apron": 0.5
+    },
+    {
+      "id": "H04-iberia",
+      "original_id": "05-iberia",
+      "source_receipt_path": "regional-maps/old-world-physical-sequence/increments/05-iberia/inputs/sources.json",
+      "source_receipt_sha256": "8f0739621f22d5959ea26687e98b9e9ad3aaab292fae9be019e0fe3518015fcb",
+      "sample_array_sha256": "126864ff3bb9a77143c44046168f37f90a7af56936d847dbcbe3e9e898fcf035",
+      "scope": [
+        -10,
+        36,
+        4.5,
+        43.5
+      ],
+      "apron": 0.5
+    },
+    {
+      "id": "H05-british-isles",
+      "original_id": "06-british-isles",
+      "source_receipt_path": "regional-maps/old-world-physical-sequence/increments/06-british-isles/inputs/sources.json",
+      "source_receipt_sha256": "992d00476897b08ebbdceedbf32456166cc64926d26037bc865fe908fc3db4ba",
+      "sample_array_sha256": "205a7a6dcc6f296091d6e2b7389ae686a2246c885c83c439d4877433464a133e",
+      "scope": [
+        -11,
+        49,
+        3,
+        61
+      ],
+      "apron": 0.5
+    }
+  ],
+  "withheld_original_refinements": [
+    "01-alps",
+    "F01-upper-rhone",
+    "F02-upper-rhone-swiss",
+    "F03-two-reference-rhone"
+  ],
+  "reason_for_withholding": "Preserve exact earlier qualified native control at Chur and Upper Rhone until native access/river rendering evidence is available. Stronger local Chur aprons improve headline interface steps while worsening same-provider terrain fidelity and not improving the larger height discontinuity; do not sculpt around a score. Rebuild only the other five already reviewed terrain regions with their original criteria and frozen sources. No new geographic area is introduced.",
+  "source_exclusion_policy_path": "regional-maps/old-world-source-quality-v1/inputs/sources.json",
+  "source_exclusion_policy_sha256": "460a47d29bc2a9454b4b62086028d356be6b40828eef13747c66bb4af6f8c18f",
+  "source_quality_exclusions": [
+    {
+      "source_zoom": 7,
+      "world_pixel_xy": [
+        18134,
+        11097
+      ],
+      "native_positive_support_nodes": [
+        [
+          6278,
+          1228
+        ]
+      ],
+      "replacement": "retain-exact-qualified-published-baseline-native-height",
+      "raw_tile_sha256": "b43679dafae2861877ec81afb9eb50452863e5f86f23666d465e873711276965"
+    }
+  ],
+  "retained_qualified_baseline_windows": {
+    "Chur": {
+      "physical_box_half_open": [
+        6014,
+        1358,
+        6021,
+        1365
+      ]
+    },
+    "Upper_Rhone": {
+      "physical_box_half_open": [
+        5928,
+        1366,
+        5991,
+        1399
+      ],
+      "region_box_half_open": [
+        2964,
+        683,
+        2995,
+        699
+      ],
+      "source_component_anchor_image_xy": [
+        2990,
+        687
+      ]
+    }
+  },
+  "reference_use_note": "Frozen zoom5/7/8 source arrays and acquisition receipts are unchanged. Zoom8 remains held-out reporting/gating within the same provider hierarchy, not independent surveyed accuracy. No raw tile values are replaced or filtered.",
+  "native_runtime_tested": false
+}
