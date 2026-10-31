@@ -1,6 +1,8 @@
 # Upper Rhône feature refinement — F01
 
-**Source-only, local and unpublished. Native review holds remain open.** Exact terrain control: **candidate 06**, delivered at **b3cdae8ecab3286646d4af6c2730234249730cc6**, manifest SHA-256 **5c34e7199f4f86cde897b060c3edcd51acaeff973012b232b811836c40a2ced1**. Original qualified source is **61422607177de62a4ea4b076778196146d21be43**, Source Edition 2026.10.30.3. The published native tree, current download and runtime control are unchanged.
+**Geometry hold on this historical F01:** a later two-direction coverage audit found that the shorter route cuts a source bend. Its structural checks below remain valid, but its one-way distance improvement is insufficient to qualify the geometry. The [F02 Swiss-reference successor](increments/F02-upper-rhone-swiss/README.md) restores the bend and requires nonworsening coverage at every bounded primary-reference sample. F01 is preserved as the exact reversible parent, not selected for promotion. Native Chur/river and Carpathian source-quality holds remain open for the cumulative control.
+
+**Source-only private review branch. Native review holds remain open.** Exact terrain control: **candidate 06**, delivered at **b3cdae8ecab3286646d4af6c2730234249730cc6**, manifest SHA-256 **5c34e7199f4f86cde897b060c3edcd51acaeff973012b232b811836c40a2ced1**. Original qualified source is **61422607177de62a4ea4b076778196146d21be43**, Source Edition 2026.10.30.3. The published native tree, current download and runtime control are unchanged.
 
 ![Data-derived native-feature comparison on unchanged terrain](evidence/upper-rhone-before-after.png)
 

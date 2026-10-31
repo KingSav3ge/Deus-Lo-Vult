@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "checks": {
+    "CRC_verified": true,
+    "all_member_SHA256_exact": true,
+    "feature_only_overlay_has_no_terrain_or_region_members": true
+  },
+  "bytes": 83759,
+  "sha256": "fb89ded541261f13aa438108a8f565c99dcea5293e869d899e6429d577e35c57",
+  "id": "F02-upper-rhone-swiss",
+  "included_feature_increments": [
+    "F01-upper-rhone",
+    "F02-upper-rhone-swiss"
+  ],
+  "terrain_control_manifest_sha256": "5c34e7199f4f86cde897b060c3edcd51acaeff973012b232b811836c40a2ced1",
+  "application": "Cumulative feature-only overlay requires exact terrain candidate06. It already includes earlier feature increments. Never apply directly to main or stack cumulative feature packets. Each incremental delta requires its named parent.",
+  "native_runtime_tested": false
+}

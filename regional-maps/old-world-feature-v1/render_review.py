@@ -31,8 +31,10 @@ def render(source, parent, specpath, candidate, output):
     colours = LinearSegmentedColormap.from_list('native_land',
         ['#6d9d59', '#b8bd77', '#d5b680', '#9c775c', '#eeece6'])
     figures = []
-    for title, path in [('Before: exact terrain candidate 06', r['old_path']),
-                        ('After: F01 geometry-only overlay', r['new_path'])]:
+    before_title = ('Before: exact terrain candidate 06' if r['spec']['index'] == 1
+                    else 'Before: exact feature parent '+r['parent_manifest']['id'])
+    after_title = r['spec'].get('preview_title', 'After: F01 geometry-only overlay')
+    for title, path in [(before_title, r['old_path']), (after_title, r['new_path'])]:
         fig, ax = plt.subplots(figsize=(9, 5.2), layout='constrained')
         ax.set_facecolor('#d7e5ee')
         picture = ax.imshow(np.ma.masked_where(surface <= 0, surface), origin='upper',
@@ -42,7 +44,7 @@ def render(source, parent, specpath, candidate, output):
         lines = [reference] if reference.ndim == 2 else reference
         for index, line in enumerate(lines):
             ax.plot(line[:, 0], line[:, 1], color='#172a40', ls='--', lw=1,
-                    label='Pinned NE 1:10 million reference' if index == 0 else None)
+                    label=r['spec'].get('source_label', 'Pinned NE 1:10 million reference') if index == 0 else None)
         points = np.asarray(path)
         ax.plot(points[:, 0], points[:, 1], 'o-', color='#164bb0', lw=2, ms=3,
                 label='Native feature-pixel centres')
@@ -63,10 +65,14 @@ def render(source, parent, specpath, candidate, output):
                ylabel='Current region image y', title=title)
         ax.set_aspect('equal'); ax.legend(fontsize=7, loc='lower left')
         fig.colorbar(picture, ax=ax, shrink=.8, label='Unchanged native terrain height (m)')
-        fig.supxlabel('Source-derived preview, not a game screenshot. Heights, coast, town/port carriers and nonblue features stay exact.\n'
+        credit = ' '.join(r['spec'].get('source_attributions', []))
+        fig.supxlabel((credit+' | ' if credit else '')+'Source-derived preview, not a game screenshot. Heights, coast, town/port carriers and nonblue features stay exact.\n'
                       'Regional-centre sampling is not verified river flow. Chur access and river rendering remain native-review holds.', fontsize=8)
         figures.append(fig)
     output.mkdir(parents=True, exist_ok=True)
+    prior = output/'preview-receipt.json'
+    if prior.exists() and json.loads(prior.read_text()).get('candidate_id') != manifest['id']:
+        raise ValueError('Preview output belongs to another candidate; use a separate evidence directory')
     files = []
     for name, fig in zip(('upper-rhone-before.png', 'upper-rhone-after.png'), figures):
         path = output/name; fig.savefig(path, dpi=160); plt.close(fig); files.append(path)
@@ -88,10 +94,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--source', type=Path, default=f.ROOT); p.add_argument('--parent', type=Path, required=True)
     p.add_argument('--spec', type=Path, default=HERE/'inputs/sources.json')
-    p.add_argument('--candidate', type=Path, required=True); p.add_argument('--output', type=Path, default=HERE/'evidence')
+    p.add_argument('--candidate', type=Path, required=True); p.add_argument('--output', type=Path)
     args = p.parse_args()
-    print(json.dumps(render(args.source.resolve(), args.parent.resolve(), args.spec.resolve(),
-                            args.candidate.resolve(), args.output.resolve()), indent=2))
+    specpath = args.spec.resolve(); output = args.output.resolve() if args.output else specpath.parent.parent/'evidence'
+    print(json.dumps(render(args.source.resolve(), args.parent.resolve(), specpath,
+                            args.candidate.resolve(), output), indent=2))
 
 
 if __name__ == '__main__':

@@ -103,13 +103,13 @@ def shortest_path(start, end, allowed, cost, box):
     return path[::-1]
 
 
-def reroute(features, regions, path, box, cost, within):
+def reroute(features, regions, path, box, cost, within, extra_anchors=(), preserve_original_blue=False):
     output = features.copy()
     land = ~np.all(regions == (41, 140, 233), axis=2)
     markers = np.all(regions == 0, axis=2) | np.all(regions == 255, axis=2)
     protected = ndi.binary_dilation(markers, structure=np.ones((3, 3), bool))
     anchors = [i for i, (x, y) in enumerate(path)
-               if i in (0, len(path)-1) or tuple(features[y, x]) != BLUE or markers[y, x]]
+               if i in (0, len(path)-1) or tuple(features[y, x]) != BLUE or markers[y, x] or i in extra_anchors]
     x1, y1, x2, y2 = box
     if any(not (x1 <= x < x2 and y1 <= y < y2) for x, y in path):
         raise ValueError('Native component is outside the pinned review box')
@@ -130,6 +130,11 @@ def reroute(features, regions, path, box, cost, within):
         # Existing blue pixels may remain near a marker; no new blue may enter
         # the marker buffer. Every marker's own feature pixel stays exact.
         allowed &= ~protected[sl] | np.all(output[sl] == BLUE, axis=2)
+        if preserve_original_blue:
+            # Existing qualified blue pixels may remain in place to retain a
+            # reference bend. This exemption never admits a new blue pixel.
+            for x, y in cut:
+                allowed[y-y1, x-x1] = land[y, x]
         for x, y in (start, end):
             if not land[y, x]:
                 raise ValueError('A retained endpoint is not native land')
@@ -144,3 +149,38 @@ def reroute(features, regions, path, box, cost, within):
         routes.append({'old_path': [list(p) for p in old], 'new_path': [list(p) for p in new],
                        'old_indices': [first, last]})
     return output, routes
+
+
+def reroute_with_coverage(features, regions, path, box, cost, within, reference, units):
+    """Keep sampled primary-curve coverage at least as close as original C06.
+
+    Every exact source sample must have a nonincreasing squared distance to the
+    result. If a shortcut loses coverage, freeze the closest original edge and
+    reroute. Each iteration retains at least one additional original vertex.
+    All added blue pixels still obey every reference/marker/feature constraint.
+    """
+    from coverage_review import bounded_reference_samples, path_distances
+    points = bounded_reference_samples(reference, box, units, 50000)
+    old = path_distances(points, path, units)
+    native = np.asarray(path, dtype='int64')*units
+    extra, held = set(), []
+    for _ in range(len(path)+1):
+        output, runs = reroute(features, regions, path, box, cost, within, extra, True)
+        after_path = component_path(output, path[0])
+        new = path_distances(points, after_path, units)
+        changes = [b-a for a, b in zip(old, new)]
+        index = max(range(len(points)), key=lambda i: changes[i])
+        if changes[index] <= 0:
+            return output, runs, {'sample_points_microtiles': [list(p) for p in points],
+                'before_squared_fixed_units': list(map(str, old)), 'after_squared_fixed_units': list(map(str, new)),
+                'sampling_cover_bound_fixed_units': 40000, 'exact_pointwise_nonworsening': True,
+                'retained_original_edges': held}
+        edge = min(range(len(path)-1), key=lambda i:
+                   squared_distance(points[index], native[i:i+2]))
+        additions = {edge, edge+1}-extra
+        if not additions:
+            raise ValueError('Frozen original edge unexpectedly loses source coverage')
+        extra.update(additions)
+        held.append({'old_edge_indices': [edge, edge+1], 'old_edge_image_xy': [list(p) for p in path[edge:edge+2]],
+                     'regression_source_sample_microtiles': list(points[index])})
+    raise ValueError('Coverage anchoring exceeded the finite original-vertex bound')

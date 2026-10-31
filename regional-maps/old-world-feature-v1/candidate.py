@@ -11,6 +11,7 @@ from pathlib import Path
 import shutil
 import sys
 import zipfile
+from urllib.parse import parse_qs, urlparse
 
 import numpy as np
 from pyproj import Proj
@@ -20,7 +21,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT/'regional-maps/old-world-physical-sequence'))
 import sequence as terrain
-from route_model import BLUE, WHITE, component_path, distance_field, reroute
+from route_model import BLUE, WHITE, component_path, distance_field, reroute, reroute_with_coverage
 c = terrain.c
 BASE = c.BASE
 FEATURE = 'map_features.tga'
@@ -80,28 +81,98 @@ def load(source, parent, specpath):
         'protected_new_feature_marker_buffer_region_tiles': 1}
     if any(spec.get(k) != v for k, v in fixed_policy.items()):
         raise ValueError('Unsupported or weakened routing/marker policy')
+    if 'source_curve_coverage_policy' in spec:
+        required = {'mode': 'bounded-exact-pointwise-c06-v1',
+            'control_feature_sha256': '801a173e7a58eee729ddc04cee45bdc8eb107dba832e86695d645e47d74a1d88',
+            'sampling_step_fixed_units': 50000, 'sampling_cover_bound_fixed_units': 40000}
+        if spec['source_curve_coverage_policy'] != required or spec['index'] != 2:
+            raise ValueError('Unsupported or weakened primary-curve coverage policy')
     return spec, build, control, manifest, chain
 
 
+def swiss_reference(source, spec):
+    """Reconstruct a frozen Swiss selection from complete, hashed API pages."""
+    if '\u00a9swisstopo' not in spec.get('source_attributions', []):
+        raise ValueError('Swiss geometry requires its preserved source attribution')
+    relative = Path(spec['source_snapshot_archive_path'])
+    if relative.is_absolute() or '..' in relative.parts:
+        raise ValueError('Reference snapshot must stay within the repository')
+    snapshot = source/relative
+    if c.sha(snapshot) != spec['source_snapshot_archive_sha256']:
+        raise ValueError('Swiss reference snapshot differs')
+    selector = spec['source_feature_selector']; merged = {}
+    receipts = spec['source_query_receipt_paths']
+    if not receipts:
+        raise ValueError('Swiss source requires its bounded acquisition receipts')
+    with zipfile.ZipFile(snapshot) as archive:
+        raw = archive.read(spec['source_geometry_archive_path'])
+        if hashlib.sha256(raw).hexdigest() != spec['source_geometry_sha256']:
+            raise ValueError('Swiss reference selection differs')
+        selected_data = json.loads(raw)
+        if (selected_data.get('acquisition_complete') is not True
+                or selected_data.get('bounded_geographic_extent') != spec['reference_bbox_degrees']):
+            raise ValueError('Swiss reference acquisition is incomplete or out of scope')
+        for index, receipt_path in enumerate(receipts):
+            receipt = json.loads(archive.read(receipt_path))
+            response = archive.read(receipt_path.replace('.receipt.json', '.json'))
+            if hashlib.sha256(response).hexdigest() != receipt['sha256']:
+                raise ValueError('Swiss raw response differs from its acquisition receipt')
+            url = urlparse(receipt['url']); query = parse_qs(url.query)
+            expected = {'geometryType': 'esriGeometryEnvelope', 'layers': 'all:ch.swisstopo.vec200-hydrography',
+                        'tolerance': '0', 'returnGeometry': 'true', 'geometryFormat': 'geojson',
+                        'sr': '4326', 'limit': '200', 'offset': str(index*200)}
+            bbox = list(map(float, query.get('geometry', [''])[0].split(',')))
+            if (url.scheme != 'https' or url.netloc != 'api3.geo.admin.ch'
+                    or url.path != '/rest/services/ech/MapServer/identify'
+                    or any(query.get(k) != [v] for k, v in expected.items())
+                    or bbox != spec['reference_bbox_degrees']):
+                raise ValueError('Swiss source query frame or pagination differs')
+            rows = json.loads(response)['results']
+            if (index == len(receipts)-1) != (len(rows) < 200):
+                raise ValueError('Swiss acquisition does not end at its first exhausted page')
+            for feature in rows:
+                key = (feature['layerBodId'], str(feature['featureId']))
+                if key in merged and merged[key] != feature:
+                    raise ValueError('Swiss source object changed during paginated acquisition')
+                merged[key] = feature
+    selected = [feature for feature in merged.values()
+        if feature.get('properties', {}).get('name', '').strip() == selector['name_stripped']
+        and feature['properties'].get('hoc') == selector['hydrographic_origin']
+        and feature['geometry']['type'] == selector['geometry_type']]
+    cached_selection = [feature for feature in selected_data['features']
+        if feature.get('properties', {}).get('name', '').strip() == selector['name_stripped']
+        and feature['properties'].get('hoc') == selector['hydrographic_origin']
+        and feature['geometry']['type'] == selector['geometry_type']]
+    if len(selected) != selector['feature_count'] or selected != cached_selection:
+        raise ValueError('Swiss primary selection does not reconstruct from its raw pages')
+    return [feature['geometry']['coordinates'] for feature in selected], {'type': 'FeatureCollection', 'features': selected}
+
+
 def reference(source, specpath, spec):
+    kind = spec.get('source_kind', 'natural-earth-archive-v1')
+    if kind not in ('natural-earth-archive-v1', 'swisstopo-regio-snapshot-v1'):
+        raise ValueError('Unsupported primary river reference kind')
     archive = source/'regional-maps/world-redraw-review/DLVA-world-redraw-method-and-audit-v3.zip'
     if c.sha(archive) != spec['method_archive_sha256']:
         raise ValueError('Source method archive differs')
-    with zipfile.ZipFile(archive) as opened:
-        raw = opened.read(spec['source_geometry_archive_path'])
-    if hashlib.sha256(raw).hexdigest() != spec['source_geometry_sha256']:
-        raise ValueError('Primary river geometry differs')
-    selector = spec['source_feature_selector']
-    matches = [f for f in json.loads(raw)['features']
-               if all(f['properties'].get(k) == selector[k] for k in ('name', 'rivernum', 'featurecla'))]
-    if len(matches) != 1:
-        raise ValueError('Primary river selector is not unique')
-    feature = matches[0]; geometry = feature['geometry']
-    lines = geometry['coordinates'] if geometry['type'] == 'MultiLineString' else [geometry['coordinates']]
-    selected = [lines[i] for i in selector['line_indices']]
-    expected = {'properties': feature['properties'], 'geometry':
-        {'type': 'LineString' if len(selected) == 1 else 'MultiLineString',
-         'coordinates': selected[0] if len(selected) == 1 else selected}}
+    if kind == 'swisstopo-regio-snapshot-v1':
+        selected, expected = swiss_reference(source, spec)
+    else:
+        with zipfile.ZipFile(archive) as opened:
+            raw = opened.read(spec['source_geometry_archive_path'])
+        if hashlib.sha256(raw).hexdigest() != spec['source_geometry_sha256']:
+            raise ValueError('Primary river geometry differs')
+        selector = spec['source_feature_selector']
+        matches = [f for f in json.loads(raw)['features']
+                   if all(f['properties'].get(k) == selector[k] for k in ('name', 'rivernum', 'featurecla'))]
+        if len(matches) != 1:
+            raise ValueError('Primary river selector is not unique')
+        feature = matches[0]; geometry = feature['geometry']
+        lines = geometry['coordinates'] if geometry['type'] == 'MultiLineString' else [geometry['coordinates']]
+        selected = [lines[i] for i in selector['line_indices']]
+        expected = {'properties': feature['properties'], 'geometry':
+            {'type': 'LineString' if len(selected) == 1 else 'MultiLineString',
+             'coordinates': selected[0] if len(selected) == 1 else selected}}
     subset = specpath.parent/'upper-rhone-reference.json'
     subset = specpath.parent/spec.get('selected_reference_filename', subset.name)
     fixed_path = specpath.parent/'projected-reference.npz'
@@ -164,7 +235,20 @@ def recipe(source, parent, specpath):
     cost, within, distances = distance_field(fixed, box, units, spec['routing_node_cost_scale'],
         spec['routing_squared_distance_weight'], Fraction(3, 4))
     old_path = component_path(before, spec['source_component_anchor_image_xy'])
-    after, routes = reroute(before, regions, old_path, box, cost, within)
+    coverage = None
+    if 'source_curve_coverage_policy' in spec:
+        original_path = source/BASE/FEATURE
+        if c.sha(original_path) != spec['source_curve_coverage_policy']['control_feature_sha256']:
+            raise ValueError('Primary-curve fidelity requires the exact original qualified feature control')
+        # Reconsider the original qualified route, since F01's shorter path may
+        # already have removed a bend. Preserve every feature outside this box.
+        routing_before = before.copy()
+        routing_before[y1:y2, x1:x2] = c.rgb(original_path)[y1:y2, x1:x2]
+        routing_path = component_path(routing_before, spec['source_component_anchor_image_xy'])
+        after, routes, coverage = reroute_with_coverage(routing_before, regions, routing_path,
+            box, cost, within, fixed, units)
+    else:
+        after, routes = reroute(before, regions, old_path, box, cost, within)
     new_path = component_path(after, spec['source_component_anchor_image_xy'])
     resolution = config['metres_per_projected_pixel']
     improved = 0
@@ -183,7 +267,7 @@ def recipe(source, parent, specpath):
         'chain': chain, 'fixed': fixed, 'config': config, 'box': box, 'regions': regions,
         'before': before, 'after': after, 'old_path': old_path, 'new_path': new_path,
         'within': within, 'routes': routes, 'whole_path_before': path_metrics(old_path, distances, box, units, resolution),
-        'whole_path_after': path_metrics(new_path, distances, box, units, resolution)}
+        'whole_path_after': path_metrics(new_path, distances, box, units, resolution), 'source_curve_coverage': coverage}
 
 
 def build(source, parent, specpath, output, evidence):
@@ -222,9 +306,16 @@ def build(source, parent, specpath, output, evidence):
         'published_native_and_current_package_unchanged': True,
         'native_access_hold': NATIVE_REVIEW_HOLD,
         'native_runtime_tested': False}
+    for key in ('source_attributions', 'source_quality_holds'):
+        combined = sorted(set(r['parent_manifest'].get(key, [])+spec.get(key, [])))
+        if combined:
+            manifest[key] = combined
     c.dump(output/'CANDIDATE.json', manifest); c.dump(evidence/'CANDIDATE.json', manifest)
-    c.dump(evidence/'geometry-review.json', {'status': 'PASS', 'routes': r['routes'], 'whole_path_before': r['whole_path_before'],
-        'whole_path_after': r['whole_path_after'], 'height_used_in_routing_cost': False, 'native_runtime_tested': False})
+    geometry = {'status': 'PASS', 'routes': r['routes'], 'whole_path_before': r['whole_path_before'],
+        'whole_path_after': r['whole_path_after'], 'height_used_in_routing_cost': False, 'native_runtime_tested': False}
+    if r['source_curve_coverage'] is not None:
+        geometry['source_curve_coverage'] = r['source_curve_coverage']
+    c.dump(evidence/'geometry-review.json', geometry)
     c.dump(evidence/'pixel-ledger.json', ledger)
     return manifest
 
@@ -302,6 +393,16 @@ def verify(source, parent, specpath, output, evidence):
         'explicit_Chur_and_river_native_review_hold_retained': native_hold_retained(manifest),
     }
     checks = {key: bool(value) for key, value in checks.items()}
+    if r['source_curve_coverage'] is not None:
+        coverage = r['source_curve_coverage']
+        checks['exact_original_control_primary_curve_sample_coverage_is_pointwise_nonworsening'] = (
+            coverage['exact_pointwise_nonworsening'] is True
+            and geometry.get('source_curve_coverage') == coverage
+            and all(int(b) <= int(a) for a, b in zip(coverage['before_squared_fixed_units'], coverage['after_squared_fixed_units'])))
+    for key in ('source_attributions', 'source_quality_holds'):
+        required = set(r['parent_manifest'].get(key, [])+r['spec'].get(key, []))
+        if required:
+            checks['declared_'+key+'_retained'] = set(manifest.get(key, [])) == required
     return {'status': 'PASS' if all(checks.values()) else 'FAIL', 'checks': checks,
         'id': manifest['id'], 'baseline_commit': manifest['baseline_commit'],
         'terrain_control_commit': manifest['terrain_control_commit'], 'candidate_manifest_sha256': c.sha(output/'CANDIDATE.json'),

@@ -1,0 +1,300 @@
+{
+  "kind": "FEATURE_OVERLAY_SOURCE_CANDIDATE",
+  "format_version": 1,
+  "id": "F02-upper-rhone-swiss",
+  "index": 2,
+  "baseline_commit": "61422607177de62a4ea4b076778196146d21be43",
+  "baseline_edition": "2026.10.30.3",
+  "baseline_build_sha256": "3062e41dc69fde3f2a678f6d2f97fe0a893df5eeeea59d7a14904d93e40e5ef1",
+  "terrain_control_id": "06-british-isles",
+  "terrain_control_commit": "b3cdae8ecab3286646d4af6c2730234249730cc6",
+  "terrain_control_manifest_sha256": "5c34e7199f4f86cde897b060c3edcd51acaeff973012b232b811836c40a2ced1",
+  "parent_candidate_manifest_sha256": "7a404de3c38b63d2cc930ffc2aaa2f8b72bc272e9775b02be762f13259d54a18",
+  "source_receipt_sha256": "2eb46257a21f2bee13d01531f6341624b1738a6d63a0bd1ab4932fd536dad63a",
+  "maps": {
+    "map_features.tga": {
+      "before_sha256": "801a173e7a58eee729ddc04cee45bdc8eb107dba832e86695d645e47d74a1d88",
+      "parent_sha256": "f4a1dc6da339268db9cf9ee8986245adb8335647cc1b4041a5300668747d52d9",
+      "after_sha256": "6e9ae334ac06a75812eb06ee6cf1512b1970c9cd6439d4c9d4d6926023e54605",
+      "bytes": 24969644
+    },
+    "map_heights.hgt": {
+      "before_sha256": "b2db66a8062c38bfe1c5b47fac7d8c20b1b6ca5e41e243d85467189ca948b732",
+      "parent_sha256": "90d0821b4bd295ca829eac87d7087093517157a50d62f11949fb05dc451846e3",
+      "after_sha256": "90d0821b4bd295ca829eac87d7087093517157a50d62f11949fb05dc451846e3",
+      "bytes": 133220172
+    },
+    "map_heights.tga": {
+      "before_sha256": "9486277b38fcbd6165354ff7cc798658c4deea0d6c331c26d9948516dbac4c52",
+      "parent_sha256": "2e946eea15de3f3d07bec78d947344e73975943a56fbf70a47b0dbff0d4f7c83",
+      "after_sha256": "2e946eea15de3f3d07bec78d947344e73975943a56fbf70a47b0dbff0d4f7c83",
+      "bytes": 99915167
+    },
+    "map_roughness.tga": {
+      "before_sha256": "8c57661a1cd6266531209a52d718663809167b09f8b52340f05a00f6e4c789d1",
+      "parent_sha256": "fa74a57131ea7b613c723612f8e1cdb4d6cf929f0816beab249da56a6bcea2ff",
+      "after_sha256": "fa74a57131ea7b613c723612f8e1cdb4d6cf929f0816beab249da56a6bcea2ff",
+      "bytes": 99878444
+    }
+  },
+  "terrain_refinement_chain": [
+    {
+      "id": "01-alps",
+      "title": "Alps",
+      "scope": [
+        5,
+        43.5,
+        17,
+        48.5
+      ],
+      "apron": 0.5,
+      "box": [
+        5740,
+        1270,
+        6370,
+        1550
+      ],
+      "delta_path": "regional-maps/old-world-physical-v1/evidence/native-delta.npz",
+      "delta_sha256": "24abe9986d1812bcec6499264b94b72105138fd019b5d6cfd2183e2af07484b6",
+      "maps": {
+        "map_heights.tga": {
+          "before_sha256": "9486277b38fcbd6165354ff7cc798658c4deea0d6c331c26d9948516dbac4c52",
+          "after_sha256": "8d47cd1bbd86a64843acd058533d5f6ba42547e7e2b393dc27c0b49f4ca48339",
+          "bytes": 99915167
+        },
+        "map_heights.hgt": {
+          "before_sha256": "b2db66a8062c38bfe1c5b47fac7d8c20b1b6ca5e41e243d85467189ca948b732",
+          "after_sha256": "441e0536ba559042750a7fc8954f699528a70632876992169d3c94210d6edc00",
+          "bytes": 133220172
+        },
+        "map_roughness.tga": {
+          "before_sha256": "8c57661a1cd6266531209a52d718663809167b09f8b52340f05a00f6e4c789d1",
+          "after_sha256": "b0978a8f8917529418fd34f579c975f017884d50341ccdfafbd06abb9e2cbc10",
+          "bytes": 99878444
+        }
+      }
+    },
+    {
+      "id": "02-pyrenees",
+      "title": "Pyrenees",
+      "scope": [
+        -2.5,
+        41.5,
+        4.5,
+        44.5
+      ],
+      "apron": 0.5,
+      "box": [
+        5636,
+        1438,
+        5938,
+        1596
+      ],
+      "delta_path": "regional-maps/old-world-physical-sequence/increments/02-pyrenees/evidence/native-delta.npz",
+      "delta_sha256": "1ef3d59fa6a564fdd936700d7953c164b8949f516a7290aa5f459f10f027938d",
+      "maps": {
+        "map_heights.tga": {
+          "before_sha256": "8d47cd1bbd86a64843acd058533d5f6ba42547e7e2b393dc27c0b49f4ca48339",
+          "after_sha256": "e10976179f7cc039385c43c6fcde0a41c589019add66a1fd4e80fff80600c05e",
+          "bytes": 99915167
+        },
+        "map_heights.hgt": {
+          "before_sha256": "441e0536ba559042750a7fc8954f699528a70632876992169d3c94210d6edc00",
+          "after_sha256": "6bcc196d7d06606ba440bf48e798aa8936e7e673b65d734e8d86dc1449556edb",
+          "bytes": 133220172
+        },
+        "map_roughness.tga": {
+          "before_sha256": "b0978a8f8917529418fd34f579c975f017884d50341ccdfafbd06abb9e2cbc10",
+          "after_sha256": "828f67d58551d742bddc89ed7d227a371704030814c644340947a1da046df178",
+          "bytes": 99878444
+        }
+      }
+    },
+    {
+      "id": "03-balkans",
+      "title": "Balkans",
+      "scope": [
+        13,
+        36,
+        29,
+        46
+      ],
+      "apron": 0.5,
+      "box": [
+        6126,
+        1378,
+        6840,
+        1822
+      ],
+      "delta_path": "regional-maps/old-world-physical-sequence/increments/03-balkans/evidence/native-delta.npz",
+      "delta_sha256": "668aba2d3ec48bba61bdac1adb4e7571a106bafaacebdef03efcebc495f93cbd",
+      "maps": {
+        "map_heights.tga": {
+          "before_sha256": "e10976179f7cc039385c43c6fcde0a41c589019add66a1fd4e80fff80600c05e",
+          "after_sha256": "4070630ac1f175e76b66f3bfa7b3a869249de37552c9943867f17c4114ce4903",
+          "bytes": 99915167
+        },
+        "map_heights.hgt": {
+          "before_sha256": "6bcc196d7d06606ba440bf48e798aa8936e7e673b65d734e8d86dc1449556edb",
+          "after_sha256": "82ac0dce68b31ae66b091a544e228a5fe619fd3ad919fc4e279b441680c9e6ba",
+          "bytes": 133220172
+        },
+        "map_roughness.tga": {
+          "before_sha256": "828f67d58551d742bddc89ed7d227a371704030814c644340947a1da046df178",
+          "after_sha256": "da0cfc54065d1e237def15c14a38459268f03b0123986cbeb63e75c0defb63cf",
+          "bytes": 99878444
+        }
+      }
+    },
+    {
+      "id": "04-carpathians",
+      "title": "Carpathians",
+      "scope": [
+        16,
+        44,
+        27,
+        50.5
+      ],
+      "apron": 0.5,
+      "box": [
+        6152,
+        1196,
+        6652,
+        1492
+      ],
+      "delta_path": "regional-maps/old-world-physical-sequence/increments/04-carpathians/evidence/native-delta.npz",
+      "delta_sha256": "3252a95fc1b447bfbe1a1cf3a95fe4c818806b1c119a09a90d18cebe2b7531bc",
+      "maps": {
+        "map_heights.tga": {
+          "before_sha256": "4070630ac1f175e76b66f3bfa7b3a869249de37552c9943867f17c4114ce4903",
+          "after_sha256": "9e4d943fd57141df60c14bff289a700e6424d681ef19885b0425233fc3895911",
+          "bytes": 99915167
+        },
+        "map_heights.hgt": {
+          "before_sha256": "82ac0dce68b31ae66b091a544e228a5fe619fd3ad919fc4e279b441680c9e6ba",
+          "after_sha256": "5238893d67b07e1f523240edd8a506bf3d031bfa4bf2c2161acf53d25daaf903",
+          "bytes": 133220172
+        },
+        "map_roughness.tga": {
+          "before_sha256": "da0cfc54065d1e237def15c14a38459268f03b0123986cbeb63e75c0defb63cf",
+          "after_sha256": "a478d0d8c5dc157c36b37b9d27c663334a1716a795cee5ed1a5cdfdcc94e972e",
+          "bytes": 99878444
+        }
+      }
+    },
+    {
+      "id": "05-iberia",
+      "title": "Iberian interior",
+      "scope": [
+        -10,
+        36,
+        4.5,
+        43.5
+      ],
+      "apron": 0.5,
+      "box": [
+        5400,
+        1480,
+        5996,
+        1822
+      ],
+      "delta_path": "regional-maps/old-world-physical-sequence/increments/05-iberia/evidence/native-delta.npz",
+      "delta_sha256": "203582cd3725e22d2c402e4422b3bf42fc10d12c97c67afdd5221ba7010f3a2f",
+      "maps": {
+        "map_heights.tga": {
+          "before_sha256": "9e4d943fd57141df60c14bff289a700e6424d681ef19885b0425233fc3895911",
+          "after_sha256": "b2fbdfb9adae52943a44b218388cf3dfec6dd653dcd3431bd9f55dbac5f7870d",
+          "bytes": 99915167
+        },
+        "map_heights.hgt": {
+          "before_sha256": "5238893d67b07e1f523240edd8a506bf3d031bfa4bf2c2161acf53d25daaf903",
+          "after_sha256": "2158aa6c5f4a307f29ff6213bbd3c00b3c0614a514410d95cc3431bd262c4d81",
+          "bytes": 133220172
+        },
+        "map_roughness.tga": {
+          "before_sha256": "a478d0d8c5dc157c36b37b9d27c663334a1716a795cee5ed1a5cdfdcc94e972e",
+          "after_sha256": "52d73b7b91bc21e2f190f8d903bb7890cb758999791efef93afdd769d1341cc7",
+          "bytes": 99878444
+        }
+      }
+    },
+    {
+      "id": "06-british-isles",
+      "title": "British Isles",
+      "scope": [
+        -11,
+        49,
+        3,
+        61
+      ],
+      "apron": 0.5,
+      "box": [
+        5162,
+        786,
+        5794,
+        1290
+      ],
+      "delta_path": "regional-maps/old-world-physical-sequence/increments/06-british-isles/evidence/native-delta.npz",
+      "delta_sha256": "3d6e17865bd944e12e16bb5df9108d05a49179745740e7722ccbb4d64de2d83a",
+      "maps": {
+        "map_heights.tga": {
+          "before_sha256": "b2fbdfb9adae52943a44b218388cf3dfec6dd653dcd3431bd9f55dbac5f7870d",
+          "after_sha256": "2e946eea15de3f3d07bec78d947344e73975943a56fbf70a47b0dbff0d4f7c83",
+          "bytes": 99915167
+        },
+        "map_heights.hgt": {
+          "before_sha256": "2158aa6c5f4a307f29ff6213bbd3c00b3c0614a514410d95cc3431bd262c4d81",
+          "after_sha256": "90d0821b4bd295ca829eac87d7087093517157a50d62f11949fb05dc451846e3",
+          "bytes": 133220172
+        },
+        "map_roughness.tga": {
+          "before_sha256": "52d73b7b91bc21e2f190f8d903bb7890cb758999791efef93afdd769d1341cc7",
+          "after_sha256": "fa74a57131ea7b613c723612f8e1cdb4d6cf929f0816beab249da56a6bcea2ff",
+          "bytes": 99878444
+        }
+      }
+    }
+  ],
+  "feature_refinement_chain": [
+    {
+      "id": "F01-upper-rhone",
+      "box": [
+        2964,
+        683,
+        2995,
+        699
+      ],
+      "delta_path": "regional-maps/old-world-feature-v1/evidence/feature-delta.npz",
+      "delta_sha256": "ea4e573e11f21b501602e5b51a6b0617a3c77496cfbe1ed6c362c4f6c8e15d53",
+      "before_feature_sha256": "801a173e7a58eee729ddc04cee45bdc8eb107dba832e86695d645e47d74a1d88",
+      "after_feature_sha256": "f4a1dc6da339268db9cf9ee8986245adb8335647cc1b4041a5300668747d52d9",
+      "source_receipt_sha256": "70dcf48760910282f44e951929fe66a626897a97b4cc10673bd82f1e3f37f363"
+    },
+    {
+      "id": "F02-upper-rhone-swiss",
+      "box": [
+        2964,
+        683,
+        2995,
+        699
+      ],
+      "delta_path": "regional-maps/old-world-feature-v1/increments/F02-upper-rhone-swiss/evidence/feature-delta.npz",
+      "delta_sha256": "944914eb23f6c3600cf452c5bd752c979200fe1af1b5d19e1c8bd75b01f23c68",
+      "before_feature_sha256": "f4a1dc6da339268db9cf9ee8986245adb8335647cc1b4041a5300668747d52d9",
+      "after_feature_sha256": "6e9ae334ac06a75812eb06ee6cf1512b1970c9cd6439d4c9d4d6926023e54605",
+      "source_receipt_sha256": "2eb46257a21f2bee13d01531f6341624b1738a6d63a0bd1ab4932fd536dad63a"
+    }
+  ],
+  "increment_feature_pixels_changed": 8,
+  "all_390_other_native_files_exact_to_parent": true,
+  "packet_application": "Cumulative feature-only overlay requires exact terrain candidate06. It already includes earlier feature increments. Never apply directly to main or stack cumulative feature packets. Each incremental delta requires its named parent.",
+  "published_native_and_current_package_unchanged": true,
+  "native_access_hold": "Chur protected footprint is exact, but adjacent edge step447.59->745.98m needs native access review. Remaining large river-centre height steps need native rendering/representation review. No protected terrain/coast/marker constraint is relaxed.",
+  "native_runtime_tested": false,
+  "source_attributions": [
+    "\u00a9swisstopo"
+  ],
+  "source_quality_holds": [
+    "C06-Carpathian-isolated-zoom7-source-spike"
+  ]
+}
