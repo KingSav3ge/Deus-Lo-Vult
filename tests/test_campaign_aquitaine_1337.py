@@ -19,7 +19,7 @@ class AquitaineTests(unittest.TestCase):
         c=self.packet()['claims'][-1];self.assertEqual(c['date']['precision'],'year');self.assertEqual(b.research_status(c,'1337-05-24'),'uncertain_occurrence_within_window')
         e=next(x for x in b.read(self.root,'campaigns/events/catalogue.json') if x['id']=='CE-1337-AQUITAINE-CONFISCATION');self.assertEqual(e['execution']['effects'],[]);self.assertIsNone(e['execution']['adapter'])
     def test_new_packet_bundled_with_null_start_and_missing_source_rejects(self):
-        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,18));d=b.read(out,'campaign_1337/scenario-inputs.json');self.assertEqual(d['historical_research'][0]['packet']['id'],self.packet()['id'])
+        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,20));d=b.read(out,'campaign_1337/scenario-inputs.json');self.assertEqual(d['historical_research'][0]['packet']['id'],self.packet()['id'])
         self.assertIsNone(d['scenario']['exact_start_date']);self.assertTrue(all(x is None for x in d['scenario']['starting_state'].values()))
         p=self.root/'campaigns/events/sources.json';p.write_text(json.dumps([x for x in b.read(self.root,str(p.relative_to(self.root))) if x['id']!='CES-032']))
         with self.assertRaises(ValueError):b.load_validate(self.root)

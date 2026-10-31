@@ -701,5 +701,82 @@
       "persistent_state": "requires_verified_save_reload_adapter",
       "effects": []
     }
+  },
+  {
+    "id": "CE-1444-RATIFICATION-REVIEW",
+    "title": "Ratification chronology:stages unresolved",
+    "kind": "historical_context",
+    "date": {
+      "earliest": "1444-08-01",
+      "latest": "1444-08-31",
+      "precision": "range",
+      "calendar": "historical_Julian_label_no_conversion"
+    },
+    "bookmark_ids": [
+      "campaign_1444"
+    ],
+    "source_ids": [
+      "CES-050",
+      "CES-052",
+      "CES-053"
+    ],
+    "entity_ids": [
+      "DLVA-0126",
+      "DLVA-0108"
+    ],
+    "actor_ids": [],
+    "region_ids": [],
+    "summary": "Annal and critical chronology review; no timed peace, forced alliance or restitution.",
+    "review": "narrator_claim_and_critical_chronology_limits",
+    "dependencies": [],
+    "ordering": 30,
+    "execution": {
+      "adapter": null,
+      "state_key": "CE-1444-RATIFICATION-REVIEW",
+      "frequency": "once_per_campaign",
+      "missing_actor": "block_gameplay_allow_context",
+      "pre_start": "context_only",
+      "on_boundary": "review_only",
+      "persistent_state": "requires_verified_save_reload_adapter",
+      "effects": []
+    }
+  },
+  {
+    "id": "CE-1444-ROYAL-LETTER",
+    "title": "Royal letter:performance allegations",
+    "kind": "dated_notice",
+    "date": {
+      "earliest": "1444-09-22",
+      "latest": "1444-09-22",
+      "precision": "day",
+      "calendar": "historical_Julian_label_no_conversion"
+    },
+    "bookmark_ids": [
+      "campaign_1444"
+    ],
+    "source_ids": [
+      "CES-051",
+      "CES-052"
+    ],
+    "entity_ids": [
+      "DLVA-0108",
+      "DLVA-0132"
+    ],
+    "actor_ids": [],
+    "region_ids": [],
+    "summary": "Dated letter notice; neither allegations nor acknowledged partial returns force war or ownership.",
+    "review": "narrator_claim_and_critical_chronology_limits",
+    "dependencies": [],
+    "ordering": 40,
+    "execution": {
+      "adapter": null,
+      "state_key": "CE-1444-ROYAL-LETTER",
+      "frequency": "once_per_campaign",
+      "missing_actor": "block_gameplay_allow_context",
+      "pre_start": "context_only",
+      "on_boundary": "review_only",
+      "persistent_state": "requires_verified_save_reload_adapter",
+      "effects": []
+    }
   }
 ]

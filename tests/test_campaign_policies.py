@@ -24,7 +24,7 @@ class PolicyTests(unittest.TestCase):
     def test_unsupported_pre_start_policy(self):self.reject_policy_on_every_event('pre_start','execute_before_start')
     def test_unsupported_on_boundary_policy(self):self.reject_policy_on_every_event('on_boundary','fire_on_boundary')
     def test_reviewed_inert_policies_preserved_in_all_outputs(self):
-        out=Path(self.tmp.name)/'valid';self.assertEqual(b.build(self.root,out),(9,18))
+        out=Path(self.tmp.name)/'valid';self.assertEqual(b.build(self.root,out),(9,20))
         for file in out.glob('campaign_*/scenario-inputs.json'):
             data=json.loads(file.read_text());self.assertTrue(data['engine_audit']['native_adapter_blocked'])
             for row in data['timeline']:
