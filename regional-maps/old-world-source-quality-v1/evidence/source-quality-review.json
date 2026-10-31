@@ -1,0 +1,42 @@
+{
+  "source_policy": "Withhold this explicitly reviewed, hashed fine-source pixel at every positive-support native node. Restore exact qualified published native height bytes at those nodes, not a fitted or interpolated elevation. No median filter, raw tile modification, held-out-zoom target or wider terrain smoothing. Keep all other native values exact to C06. The source processing cause and surveyed terrain remain unestablished. Exclusion-aware integration is required before any later fine-source recipe can use this control.",
+  "physical_xy": [
+    6278,
+    1228
+  ],
+  "raw_source_evidence": {
+    "raw_pixel_height_metres": 3804.0,
+    "raw_three_by_three_metres": [
+      [
+        235.0,
+        230.0,
+        229.0
+      ],
+      [
+        231.0,
+        3804.0,
+        233.0
+      ],
+      [
+        234.0,
+        231.0,
+        268.0
+      ]
+    ],
+    "eight_neighbour_minimum_metres": 229.0,
+    "eight_neighbour_maximum_metres": 268.0,
+    "interpretation": "Evidence for one explicit source-data hold, not a claim about provider cause or surveyed ground."
+  },
+  "frozen_zoom_samples_metres": {
+    "z5": 241.45138549804688,
+    "z7": 2098.583251953125,
+    "z8": 232.83062744140625
+  },
+  "candidate_C06_height_metres": 1678.459716796875,
+  "exact_published_baseline_restored_height_metres": 223.7946319580078,
+  "held_out_zoom8_used_to_select_or_fit_replacement": false,
+  "roughness_centre_samples_with_positive_raw_pixel_support": 0,
+  "roughness_disposition": "Every byte retained: model samples odd/odd physical centres; no such sample has positive support from the excluded source pixel.",
+  "native_access_hold": "Chur protected footprint is exact, but adjacent edge step447.59->745.98m needs native access review. Remaining large river-centre height steps need native rendering/representation review. No protected terrain/coast/marker constraint is relaxed.",
+  "native_runtime_tested": false
+}
