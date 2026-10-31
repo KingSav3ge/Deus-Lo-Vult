@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "checks": {
+    "marker_platform_heights_preserved": true,
+    "roughness_changes_inside_approved_bounds": true,
+    "changed_roughness_palette_legal": true,
+    "native_file_set_preserved": true,
+    "only_height_and_roughness_files_changed": true,
+    "protected_contracts_and_region_PNG_exact": true,
+    "height_change_present": true,
+    "height_changes_inside_approved_node_bounds": true,
+    "land_water_classification_preserved": true,
+    "existing_water_nodes_unchanged": true,
+    "signed_HGT_exact_TGA_decode": true
+  },
+  "baseline_build_sha256": "3062e41dc69fde3f2a678f6d2f97fe0a893df5eeeea59d7a14904d93e40e5ef1",
+  "changed_native_files": {
+    "data/world/maps/base/map_heights.hgt": {
+      "before": {
+        "bytes": 133220172,
+        "sha256": "b2db66a8062c38bfe1c5b47fac7d8c20b1b6ca5e41e243d85467189ca948b732"
+      },
+      "after": {
+        "bytes": 133220172,
+        "sha256": "2158aa6c5f4a307f29ff6213bbd3c00b3c0614a514410d95cc3431bd262c4d81"
+      }
+    },
+    "data/world/maps/base/map_heights.tga": {
+      "before": {
+        "bytes": 99915167,
+        "sha256": "9486277b38fcbd6165354ff7cc798658c4deea0d6c331c26d9948516dbac4c52"
+      },
+      "after": {
+        "bytes": 99915167,
+        "sha256": "b2fbdfb9adae52943a44b218388cf3dfec6dd653dcd3431bd9f55dbac5f7870d"
+      }
+    },
+    "data/world/maps/base/map_roughness.tga": {
+      "before": {
+        "bytes": 99878444,
+        "sha256": "8c57661a1cd6266531209a52d718663809167b09f8b52340f05a00f6e4c789d1"
+      },
+      "after": {
+        "bytes": 99878444,
+        "sha256": "52d73b7b91bc21e2f190f8d903bb7890cb758999791efef93afdd769d1341cc7"
+      }
+    }
+  },
+  "height_delta": {
+    "changed_height_nodes": 212126,
+    "changed_node_bbox_inclusive": [
+      5448,
+      1213,
+      6810,
+      1805
+    ],
+    "outside_approved_node_bounds": 0,
+    "land_water_sign_changes": 0,
+    "changed_existing_water_nodes": 0,
+    "HGT_decode_mismatches": 0,
+    "nonfinite_HGT_values": 0,
+    "invalid_HGT_signs": 0
+  },
+  "approved_node_bounds_union": [
+    [
+      5740,
+      1270,
+      6369,
+      1549
+    ],
+    [
+      5636,
+      1438,
+      5937,
+      1595
+    ],
+    [
+      6126,
+      1378,
+      6839,
+      1821
+    ],
+    [
+      6152,
+      1196,
+      6651,
+      1491
+    ],
+    [
+      5400,
+      1480,
+      5995,
+      1821
+    ]
+  ],
+  "roughness_delta": {
+    "changed_roughness_pixels": 258262,
+    "outside_approved_bounds": 0,
+    "changed_pixels_with_invalid_palette": 0
+  },
+  "marker_platforms": {
+    "marker_tiles_checked": 2469,
+    "changed_platform_nodes": 0,
+    "first_changed_node_coordinates": []
+  },
+  "native_tested": false,
+  "scope": "Elevation-only scope and encoding audit. Physical gameplay checks, independent terrain accuracy, seam quality, receipt reversal and cache plan require separate review. A PASS is not candidate acceptance."
+}
