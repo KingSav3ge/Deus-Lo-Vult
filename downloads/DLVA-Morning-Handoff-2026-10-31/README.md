@@ -1,4 +1,5 @@
 **DLVA MORNING HANDOFF —31 October2026. Portable review material, not a new playable release.**
+**Current readiness correction:** the loose Steam BASE files are not a clean control. Read [the addendum](READINESS-ADDENDUM.md) before any control planning; do not propose an unchanged-control launch until a clean-baseline/restoration plan is reviewed. This concerns base data, not the`.3` mod or the latest Castile failure.
 
 Start with `baseline/SOURCE-EDITION-2026.10.31.2.json`, `research/DELTA.json`, and `readiness/README.md`. J04 is a distinctly separated **OPTIONAL REVIEW** attachment under `optional-review/J04/`; it is not applied to `.2` or canonical maps.
 
@@ -25,3 +26,5 @@ Portable archive: [../DLVA-Morning-Handoff-2026-10-31.tar.gz](../DLVA-Morning-Ha
 Verification: [retained .2 source/archive](RETAINED-SOURCE-EDITION2-CHECKS.json) and [portable inventory check](PORTABLE-CHECK.json). New component/native suites were not run for this delivery.
 
 Independent checks: [container and optional attachment](INDEPENDENT-CHECK.json), [research pins and receipt provenance](INDEPENDENT-RESEARCH-CHECK.json).
+
+Readiness addendum: [facts](READINESS-ADDENDUM.json), [portable supplement](../DLVA-Morning-Handoff-Readiness-Addendum-2026-10-31.tar.gz), [supplement receipt](READINESS-ADDENDUM-ARCHIVE-RECEIPT.json). SHA-256 `244ecc261d37a7978cd5533dd18298a6e3d3b1e95dab48124d9959fa1d68f500`; 3333bytes /3documentation members. The original morning archive remains unchanged at `36e274a32e74126c3864626dc861bfe85533a9a884da40c64995af7dd8b51446`.
