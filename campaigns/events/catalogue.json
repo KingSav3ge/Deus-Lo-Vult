@@ -512,5 +512,83 @@
       "persistent_state": "requires_verified_save_reload_adapter",
       "effects": []
     }
+  },
+  {
+    "id": "CE-1444-ADRIANOPLE-DOCUMENT",
+    "title": "Adrianople document:ratification open",
+    "kind": "dated_notice",
+    "date": {
+      "earliest": "1444-06-12",
+      "latest": "1444-06-12",
+      "precision": "day",
+      "calendar": "historical_Julian_label_no_conversion"
+    },
+    "bookmark_ids": [
+      "campaign_1444"
+    ],
+    "source_ids": [
+      "CES-044",
+      "CES-045"
+    ],
+    "entity_ids": [
+      "DLVA-0132",
+      "DLVA-0108"
+    ],
+    "actor_ids": [],
+    "region_ids": [],
+    "summary": "Document notice only; reciprocal oath and diplomatic implementation unresolved.",
+    "review": "documentary_scope_and_source_access_limits",
+    "dependencies": [],
+    "ordering": 10,
+    "execution": {
+      "adapter": null,
+      "state_key": "CE-1444-ADRIANOPLE-DOCUMENT",
+      "frequency": "once_per_campaign",
+      "missing_actor": "block_gameplay_allow_context",
+      "pre_start": "context_only",
+      "on_boundary": "review_only",
+      "persistent_state": "requires_verified_save_reload_adapter",
+      "effects": []
+    }
+  },
+  {
+    "id": "CE-1444-VARNA-CONTEXT",
+    "title": "Varna:historical battle context",
+    "kind": "historical_context",
+    "date": {
+      "earliest": "1444-11-10",
+      "latest": "1444-11-10",
+      "precision": "day",
+      "calendar": "historical_Julian_label_no_conversion"
+    },
+    "bookmark_ids": [
+      "campaign_1444"
+    ],
+    "source_ids": [
+      "CES-043"
+    ],
+    "entity_ids": [
+      "DLVA-0113",
+      "DLVA-0108",
+      "DLVA-0132"
+    ],
+    "actor_ids": [],
+    "region_ids": [
+      "Varna_Province"
+    ],
+    "summary": "Location-joined historical context only; no death, victory, union, ownership or army effects. Fixture owner is not1444 evidence.",
+    "review": "documentary_scope_and_source_access_limits",
+    "dependencies": [],
+    "ordering": 20,
+    "execution": {
+      "adapter": null,
+      "state_key": "CE-1444-VARNA-CONTEXT",
+      "frequency": "once_per_campaign",
+      "missing_actor": "block_gameplay_allow_context",
+      "pre_start": "context_only",
+      "on_boundary": "review_only",
+      "persistent_state": "requires_verified_save_reload_adapter",
+      "effects": []
+    }
   }
 ]

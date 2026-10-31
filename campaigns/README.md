@@ -111,3 +111,5 @@ The coordinator supplied thirteen counterexamples; see
 [audit correction](audit/ACCEPTANCE_FIX_005.md) and the separately pinned successor.
 
 Batch018 adds1415 conciliar-authority and conditional-service documentary review inputs.6April decree and29April contract dates do not select a start, certify universal obedience or spawn armies. Earlier30March decree version is distinct. The Tunstall translation was available only as an indexed excerpt after a direct timeout; original French/full clauses and muster remain uninspected. Builder/auditor and all native states remain unchanged/blocked.
+
+Batch019 adds1444 diplomatic-document and Varna review inputs.12June is the Latin document date; requested reciprocal oath does not certify its performance or a peace interval. Printed122–123 left-column excerpts were checked against page images to exclude the1489comparison. Full primary edition/manuscripts remain open. Varna_Province is an active location join only; fixture ownership is not historical1444control. The10November context never forces death, victory, union dissolution or successor. All nine starts remain undecided/native blocked.

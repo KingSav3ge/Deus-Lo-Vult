@@ -1,0 +1,108 @@
+{
+  "schema_version": 2,
+  "id": "CR-1444-VARNA-DIPLOMACY",
+  "bookmark_ids": [
+    "campaign_1444"
+  ],
+  "year": 1444,
+  "research_coverage": {
+    "earliest": "1444-01-01",
+    "latest": "1444-12-31",
+    "precision": "year",
+    "calendar": "historical_Julian_label_no_conversion"
+  },
+  "native_adapter_blocked": true,
+  "native_starting_state_applied": false,
+  "people": [
+    {
+      "id": "CP-MURAD-II",
+      "name": "Murad II"
+    },
+    {
+      "id": "CP-WLADYSLAW-VARNA",
+      "name": "Władysław, king of Poland and claimant/ruler in Hungary"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CR1444-MURAD-DOCUMENT",
+      "person_id": "CP-MURAD-II",
+      "entity_id": "DLVA-0132",
+      "native_actor_id": null,
+      "role": "document_issuer_attestation",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1444-06-12",
+        "latest": "1444-06-12",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-044",
+        "CES-045"
+      ],
+      "source_locators": {
+        "CES-044": "Printed122–123 left column; datatio",
+        "CES-045": "121–124 identification argument"
+      },
+      "statement": "The reproduced Latin document bears an Adrianople12June1444 date and Murad’s issuing title.",
+      "limits": "Point document, not certified continuous reign or reciprocal peace start; treaty identification retained as scholarly interpretation.",
+      "review": "documentary_or_historical_context_not_automatic_state",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1444-RECIPROCAL-OATH-REQUEST",
+      "person_id": "CP-WLADYSLAW-VARNA",
+      "entity_id": "DLVA-0108",
+      "native_actor_id": null,
+      "role": "addressee_of_reciprocal_oath_request",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1444-06-12",
+        "latest": "1444-06-12",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-044"
+      ],
+      "source_locators": {
+        "CES-044": "123 left column:envoy and requested royal oath"
+      },
+      "statement": "The text requests a reciprocal royal oath before the sultan’s envoy.",
+      "limits": "Request, not performed oath; no1August date adopted, automatic treaty, alliance or ten-year gameplay timer.",
+      "review": "documentary_or_historical_context_not_automatic_state",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1444-VARNA-DEATH-CONTEXT",
+      "person_id": "CP-WLADYSLAW-VARNA",
+      "entity_id": "DLVA-0113",
+      "native_actor_id": null,
+      "role": "historical_battle_death_context",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1444-11-10",
+        "latest": "1444-11-10",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-043"
+      ],
+      "source_locators": {
+        "CES-043": "10November battle and royal death narrative"
+      },
+      "statement": "The museum records the king’s death in the Varna battle context.",
+      "limits": "Historical point only; no scripted killing, forced Ottoman victory, union dissolution or successor assignment. Title/recognition and casualty details not certified.",
+      "review": "documentary_or_historical_context_not_automatic_state",
+      "automatic_assignment": false
+    }
+  ],
+  "unresearched_fields": [
+    "Complete Latin/Ottoman text and2003critical edition comparison",
+    "Reciprocal ratification, oath date/place and actual diplomatic compliance",
+    "Murad/Mehmed enthronement, abdication and command boundaries",
+    "Hungarian succession/recognition, armies, casualty populations and holdings"
+  ]
+}
