@@ -275,3 +275,58 @@ without that dependency. Four tests cover support-centre/zero-weight boundaries,
 two-axis coefficients, agreement with independent scalar corner weights and
 nonfinite/shape rejection. No tile, reference array, candidate raster or packet is
 written. Benni still chooses any documented reversible source-policy successor.
+
+## C07 correction and C07/F03 combined review — source issue resolved
+
+Reviewed owner delivery `04512361846409e3e5422bec36420b6648e4de4d`, incorporating
+C07 `fe753fa87cc8c73fd075d1f51eecdf1d4047f59e` and F03
+`222ab7d4f6bc6d844e314bbf5b400fc0db4d5bee`. The [independent review receipt](../reports/map-audit-support/review-0451236/REVIEW.json)
+pins packets/manifests and raw executed outcomes. Qualified main remains `6142260`.
+
+C07's explicit source-data hold restores **exact qualified baseline RGB 6/6/6 and
+HGT float bits** at the sole affected node, rather than fitting the output to
+held-out data. Only that TGA pixel/HGT float differs from exact C06; every
+roughness byte and the other 389 native files stay exact. Frozen raw references
+and historical packets are retained. The manifest carries the explicit exclusion;
+ordinary exclusion-unaware terrain successors are rejected.
+
+Support independently reran the producer's **14** checks, including the complete
+**33,305,041-node** support scan, seven terrain reversals to baseline and original
+18+8 proofs. The scan confirms only `(6278,1228)` and no region-centre samples.
+The separate native-byte fresh consumer passes **16** checks, and our existing
+six-window elevation/platform/palette/HGT auditor passes **11**. Five source-policy
+and 28 sequence-guard regressions pass. The two packet-consumer calls ran by import,
+with outputs external to the owner checkout, preserving frozen owner evidence.
+
+In the frozen Carpathian delta context, substituting the verified C07 value in a
+read-only in-memory diagnostic removes the exceptional error: all-changed maximum
+1445.63 → 193.49 and mean 19.456 → 19.411. The now-unchanged held node leaves that
+metric's changed-node set (31,401 → 31,400); counts and metric scope are retained
+explicitly in the report. This is same-provider diagnostic evidence, not an
+independent survey. **The particular source-outlier correction is verified in C07;
+it is not a promotion or runtime approval.**
+
+The combined C07/F03 cumulative packet passes **19** fresh-consumer checks: exact
+four-map composition from a fresh qualified tree, all other 387 native files exact,
+Carpathian baseline HGT bits, retained exclusion and ©swisstopo attribution, only
+four cumulative blue/black feature edits (two additions/two removals), all nonblue
+sources/crossings/markers unchanged, three exact feature reversals and all 16
+physical checks. Direct native-byte/cardinal-geometry review reproduces all
+**1,817** reference pairs with exact nonworsening coverage (1,284 Swiss + 533
+Natural Earth). This corrects the held F01/F02 bend-coverage regressions; those
+historical results are not relabelled as qualified.
+
+The elevation-only auditor was intentionally run on C07 terrain, not weakened to
+permit the combined packet's legitimate feature edits. The combined consumer
+separately verifies their explicit composition. Use the single combined packet
+only with its exact original baseline in an external review tree; never blindly
+stack cumulative terrain/features. No installed map/cache or published source was
+changed by these reviews.
+
+**Remaining holds:** Chur's protected footprint is exact but adjacent step remains
+447.59 → 745.98; upper Rhône regional-centre rise remains 1715.76 versus the
+qualified original route's 783.28. Those diagnostics do not establish access or
+rendering. The combined manifest explicitly retains `promotable=false` and
+`native_runtime_tested=false`. Source-policy review of the original isolated spike
+can close; visual/native access, editor/cache/game tests, package integration and
+all release gates remain open. PR11's metadata approval blocker was not retried.
