@@ -360,6 +360,8 @@ def load_validate(root):
             raise ValueError('unsupported executable effects or duplicate state key')
         if x['missing_actor'] != 'block_gameplay_allow_context' or x['persistent_state'] != 'requires_verified_save_reload_adapter':
             raise ValueError('missing lifecycle policy')
+        if x['pre_start'] != 'context_only' or x['on_boundary'] != 'review_only':
+            raise ValueError('unsupported pre-start or boundary policy')
         if e['kind'] == 'conditional_gameplay':
             raise ValueError('gameplay adapter not verified')
         for dep in e['dependencies']:

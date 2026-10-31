@@ -163,7 +163,7 @@
       "acceptance_qa_receipt": "25f43471f343ab31984e2a15f924bbc081804e4d",
       "substantive_changes": [
         "Four assertions and four source records separating translated primary, modern commentary and limited critical access",
-        "Year-only1185 occurrence windows with earlier1183–1184 delegation context",
+        "Year-only1185 occurrence windows with earlier1183\u20131184 delegation context",
         "Neutral Raymond person ID preserves inconsistent numeral headings",
         "Six new research attribution/date/native-state regressions; validator/builder unchanged"
       ],
@@ -185,6 +185,33 @@
         "Modern Brundage commentary is not William primary text",
         "Critical chronology note full text403; publisher summaries only",
         "Raymond ordinal/appointment/guardianship and holdings/diplomacy/armies not certified"
+      ],
+      "next_batch": "Obtain an accessible critical1185 chronology/dated charter; distinguish Baldwin V co-kingship/sole rule and regency/guardianship before dated holdings. Continue1096 actor scope; do not infer exact starts or native APIs."
+    },
+    {
+      "id": "campaign-batch-007",
+      "parent_commit": "52a84ca470bf9701eeda90e5233c5947c1eb304d",
+      "result_commit": null,
+      "scope": "Focused correction of unsupported pre_start/on_boundary policies",
+      "prior_independent_qa": "Benni reports original13 defects cleared at195c85f /25f4347; two policy enum gaps remained",
+      "substantive_changes": [
+        "Require pre_start=context_only and on_boundary=review_only",
+        "Reject each unsupported policy across all four event records through validation/build/CLI with no completed output",
+        "Positive output-policy preservation check; no research/citation/scenario/event mutations"
+      ],
+      "validation": {
+        "tests_passed": 105,
+        "prior_tests": 102,
+        "new_tests": 3,
+        "unsupported_policy_applications": 8,
+        "scenarios": 9,
+        "catalogue_records": 4,
+        "native_adapter_blocked": true,
+        "native_runtime": "not_run"
+      },
+      "limitations": [
+        "Policy successor independent QA not claimed",
+        "Selected-text snapshot; no native/package testing"
       ],
       "next_batch": "Obtain an accessible critical1185 chronology/dated charter; distinguish Baldwin V co-kingship/sole rule and regency/guardianship before dated holdings. Continue1096 actor scope; do not infer exact starts or native APIs."
     }
