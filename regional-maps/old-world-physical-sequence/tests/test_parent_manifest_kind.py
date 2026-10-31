@@ -1,0 +1,27 @@
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import sequence as s
+
+
+class TerrainParentKindTests(unittest.TestCase):
+    def test_cumulative_feature_overlay_cannot_be_stacked_as_a_terrain_parent(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); source = root/'source'; parent = root/'parent'
+            source.mkdir(); parent.mkdir(); (source/'CURRENT-BUILD.json').write_text('{}')
+            (parent/'CANDIDATE.json').write_text(json.dumps({'kind': 'FEATURE_OVERLAY_SOURCE_CANDIDATE'}))
+            spec = root/'sources.json'; spec.write_text(json.dumps({
+                'baseline_build_sha256': s.c.sha(source/'CURRENT-BUILD.json'),
+                'parent_candidate_manifest_sha256': s.c.sha(parent/'CANDIDATE.json')}))
+            with patch.object(s.c, 'metadata', return_value=({}, {})):
+                with self.assertRaisesRegex(ValueError, 'not terrain-sequence parents'):
+                    s.load(source, parent, spec)
+
+
+if __name__ == '__main__':
+    unittest.main()
