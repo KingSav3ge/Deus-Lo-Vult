@@ -1,0 +1,59 @@
+{
+  "schema": "dlva-source-only-candidate-qualification/1",
+  "edition": "2026.10.31.5",
+  "state": "CANDIDATE_AWAITING_WINDOWS_VERIFICATION",
+  "candidate_branch": "dlva/integration/source-sync-20261031-5",
+  "sealed_source_commit": "2bb5333094f4e86ff127c1b9a2564cb299fec8f6",
+  "reconciled_main": "200029477beb0729b9524b1fd76ed9d76c35b48a",
+  "main_promoted": false,
+  "source_entrypoint": "README.md",
+  "editor_workflow": "docs/EDITOR-SOURCE-WORKFLOW.md",
+  "included_excluded_manifest": "integration/coordinator/UNIFIED-SOURCE-MANIFEST.json",
+  "checks": {
+    "Linux_unit_tests": 511,
+    "Linux_failures": 0,
+    "Linux_errors": 0,
+    "Linux_skipped": 0,
+    "source_verifier_checks": 24,
+    "editor_preflight_checks": 6,
+    "native_files_exact_unchanged": 391,
+    "required_source_files_Git_LFS_bound": 2071,
+    "required_source_bytes": 1310472750,
+    "Git_blob_files": 1972,
+    "hydrated_LFS_files": 99,
+    "source_payload_unchanged_during_tests": true
+  },
+  "new_archives_created": false,
+  "prior_completed_archive_Git_objects_preserved": true,
+  "Windows_tests_run_by_cloud": false,
+  "PowerShell_launcher_parsed_or_executed_by_cloud": false,
+  "current_source_editor_render_observed": false,
+  "older_repaired_Steam_map_open": "USER_REPORTED_SUCCESS for older Source Edition .3 only",
+  "remaining_holds": [
+    "Sole Windows owner must run focused candidate verification before main promotion",
+    "WinError1314 symlink fixture privilege gate is unsupported; no security/privilege change",
+    "Windows ctime normalization does not provide common ChangeTime protection across the pre-open API gap",
+    "Faction file exists with exact native hash; later editor lookup/settings cause remains unestablished",
+    "Legacy donor backup/cutover and final desktop/cloud/main parity pending",
+    "Native runtime/gameplay, starting-state adapter and external API qualification remain open; held guard/terrain remain inactive"
+  ],
+  "receipts": {
+    "downloads/dlva-source-only-2026.10.31.5.unit-tests.json": {
+      "bytes": 1946,
+      "sha256": "6129fb4d2c5d20b4eb5e3d35b351f20efdcacc1245ba58b3058e1376d37cb4c6"
+    },
+    "downloads/dlva-source-only-2026.10.31.5.unit-tests.log": {
+      "bytes": 80309,
+      "sha256": "9971597948a6be9d848aa80dc4f0f3a8fcba819e38c331b3cb7a38bbeffe109d"
+    },
+    "downloads/dlva-source-only-2026.10.31.5.source-allowlist.json": {
+      "bytes": 644055,
+      "sha256": "4c87e64b7ffaf507ab424cde22de12797dd84da40f57ef4afd219a7dd4aa83eb"
+    },
+    "downloads/dlva-source-only-2026.10.31.5.editor-preflight.json": {
+      "bytes": 9703,
+      "sha256": "f708d96eb60bce4bd60b5fb5512d29513f5606771c3a6233b927317f44ae282a"
+    }
+  },
+  "qualification_limit": "Linux source and byte identity only; new source Windows/editor/runtime status is not inferred from simulations or prior map-open reports."
+}

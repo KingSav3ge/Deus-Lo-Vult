@@ -1,0 +1,11 @@
+# Source Edition 2026.10.31.5 candidate
+
+Sealed source: `2bb5333094f4e86ff127c1b9a2564cb299fec8f6`. Candidate branch: `dlva/integration/source-sync-20261031-5`. The later receipt commit changes only downloads evidence; its source payload is identical. Read the qualification JSON and root README. Main remains `200029477beb0729b9524b1fd76ed9d76c35b48a` pending focused Windows feedback.
+
+511 Linux tests pass with no failures/errors/skips, 24 source checks pass, and six exact-clean-Git editor preflight checks pass. All 2,071 required source files bind to Git/LFS (1,972 Git blobs plus 99 hydrated LFS assets); 391 native files are unchanged. Prior completed archive objects and two optional J04 pointer references are preserved. No new ZIP exists.
+
+Windows owner: reuse existing staging, fetch this branch and resolve its full exact SHA. Inspect clean status and fast-forward only; preserve legacy57bf and 12 untracked originals. Hydrate with `git lfs pull --exclude="downloads/**,**/*.zip"`. Follow `docs/EDITOR-SOURCE-WORKFLOW.md`. Preflight interface: `python -B tools/preflight_editor_source.py --root <source-root> --expected-commit <candidate-full-SHA>`. Optional report must be a new external path. The launcher takes explicit `-SourceRoot -PythonExe -EditorExe -ExpectedCommit` and optional `-Launch`; no editor arguments or UI binding are used.
+
+Run focused Windows tests for campaign portability, stat identity, editor preflight and source-only distribution, plus source verification and PowerShell syntax inspection. Keep WinError1314 symlink fixtures as an explicit unsupported gate; do not silently skip/clear them or change privileges. Preserve old 467-test failures. Capture Windows ctime common-field/pair/birthtime regressions without claiming common ChangeTime across the open gap. Windows/editor qualification is separate from native gameplay.
+
+The old repaired Steam .3 map-open result is user-reported. Current .5 source rendering, faction lookup resolution, guarded desktop cutover and final parity are pending the sole Windows writer. Do not duplicate definitions into campaign directories, activate held map terrain or guard code, import the source library, launch the game or promote main before the current scoped feedback.
