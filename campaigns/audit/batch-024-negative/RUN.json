@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "status": "failed",
+  "checks": [
+    {
+      "name": "tests",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/tmp/tmpl9laiqux/source/tools/run_campaign_qa.py",
+        "--_test-worker",
+        "/tmp/tmpl9laiqux/source",
+        "/tmp/tmpl9laiqux/run/test-result.json"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "stdout": {
+        "path": "tests.stdout.log",
+        "sha256": "a12b7cb43c9d9134b5bb1b35e9096b66775d9e92e7611d1cc92b02edd6782a87"
+      },
+      "stderr": {
+        "path": "tests.stderr.log",
+        "sha256": "f4db28f04e3eea1806cae00e4b13037c1e465f3821687e7002fe399d67af7178"
+      }
+    }
+  ],
+  "native_adapter_blocked": true,
+  "runtime_tested": false,
+  "native_observations": {
+    "editor": "not_run",
+    "campaign_start": "not_run",
+    "battle": "not_run",
+    "end_turn": "not_run",
+    "save_reload": "not_run"
+  },
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "limitations": [
+    "Offline process/source evidence, not native qualification or remote branch attestation"
+  ],
+  "tested_commit": "02a9c7176cae606872153c225d4e9294e9fe2891",
+  "source_identity": {
+    "commit": "02a9c7176cae606872153c225d4e9294e9fe2891",
+    "tree": "f481a5b8614242e1c4b80ace59bd261d2b7d4929",
+    "author_timezone": "+0000",
+    "committer_timezone": "+0000",
+    "commit_object_hash_verified": true,
+    "recursive_tree_hashes_verified": true,
+    "remote_authority_attested": false
+  },
+  "git_object_exports": {
+    "commit_json_sha256": "63f48c56dc6092465985ab47cb9f3e4a29dcf1de775cace394f6ba4d2f491c7b",
+    "recursive_tree_json_sha256": "5c7383007af5d2815cfe61c52aa29660e38e0debfd0993f7b96d1dab13c27049",
+    "commit_object": {
+      "sha": "02a9c7176cae606872153c225d4e9294e9fe2891",
+      "tree": {
+        "sha": "f481a5b8614242e1c4b80ace59bd261d2b7d4929"
+      },
+      "parents": [],
+      "author": {
+        "name": "QA Fixture",
+        "email": "qa@example.invalid",
+        "date": "2026-10-31T00:00:00Z"
+      },
+      "committer": {
+        "name": "QA Fixture",
+        "email": "qa@example.invalid",
+        "date": "2026-10-31T00:00:00Z"
+      },
+      "message": "pinned fixture\n"
+    }
+  },
+  "source_files": {
+    "CURRENT-REGION-CROSSWALK.json": {
+      "git_blob": "e3a5dfbdf8bc3f61d7985f1059040639bcf6539f",
+      "sha256": "45edac643488fe285635e8daad9bc2ff973ec703118eb74412883d9d5c8813fe"
+    },
+    "campaigns/events/catalogue.json": {
+      "git_blob": "6be55e33df360ed4ed2eb09bce22ad00f0e06b2b",
+      "sha256": "b7909ffd6b01cf5915630594209b7dc332fa49bc164cb3c33ff8028a1bb1ea2f"
+    },
+    "campaigns/events/sources.json": {
+      "git_blob": "5e0874b864da6e84741652565d940cc334ed9bbe",
+      "sha256": "ab5a31e46bdf82b1505fed8f4cae0d036deac8738ddddea6710e4c54f7f67fd9"
+    },
+    "campaigns/research/1066-norman-norwegian.json": {
+      "git_blob": "a4cab0a85ee5840c7ea8751e63d4b1c40a06f966",
+      "sha256": "b34242d4126ed9906d23a14bb0b10ba073ec753d6ade84130f7aea423f31ed5b"
+    },
+    "campaigns/research/1066-succession.json": {
+      "git_blob": "7e3ceea306c6b77d3ce8cd5deba23b07fd4ac977",
+      "sha256": "af7559e06be665edf8388e0422d9d42d8be1619a367f041f9b162c0a7c0de710"
+    },
+    "campaigns/research/1096-papal-institutions.json": {
+      "git_blob": "41c3c9c58697cd9ad42fafd5805903f39881b5aa",
+      "sha256": "c85eed254ebcf817ab46e9213f0e4aa24e21afc6698e454be16178f539640f57"
+    },
+    "campaigns/research/1185-acre-charter.json": {
+      "git_blob": "e347118db51b35435ca27e35b4940945232eef8e",
+      "sha256": "bbcd6cd2674e245679c99afed647271937246a497421e8070ee4c6b7be9f3009"
+    },
+    "campaigns/research/1185-jerusalem-succession.json": {
+      "git_blob": "7969a846fb4f53b7b63e22cdee91ff0601bc0f09",
+      "sha256": "ae4d3391c4deecaeca53e4cfb9443df621cfdd17fcafa7c424690f1392f60818"
+    },
+    "campaigns/research/1185-regency-attestation.json": {
+      "git_blob": "7992bf6ca8601217808edf20474408496296259d",
+      "sha256": "eab23902cec06e8cb7a68cbed6124e9be621479e83c2400411e9d55e57b2d0ec"
+    },
+    "campaigns/research/1220-transoxiana.json": {
+      "git_blob": "5e4d99f4788418e0a0634249ed9801c1ad5e32c3",
+      "sha256": "3e0163a52b591a51a9b174a00ba17cc840ee647680662760d2c534e0b9c3470d"
+    },
+    "campaigns/research/1280-moclin.json": {
+      "git_blob": "47ed7db13b78ef06fd06055ca82665498b03c75b",
+      "sha256": "47384b9c7340525c70bbcea3677e496c3d17ad8d52b6ca7594c0c337aa3fd53b"
+    },
+    "campaigns/research/1337-aquitaine.json": {
+      "git_blob": "f6b3c52d2718bef02ee85cf8a33b780db60a617e",
+      "sha256": "2a07a6d6bf94d2247c18a00187a5c354f779a9997b35e62d6ceb4d68ad791963"
+    },
+    "campaigns/research/1337-confiscation-dossier.json": {
+      "git_blob": "19e9501f234ac09b00182d2185ad5c7e5023d713",
+      "sha256": "2101a9405fcace4c1c16601b6ee4990ba9bd7479513be022843bbc2cb744011f"
+    },
+    "campaigns/research/1337-local-diplomacy.json": {
+      "git_blob": "cee7f1749a5444348f6193df26dbcf1fa2d4c590",
+      "sha256": "ad5cfafe2830fa51bcc81719cee2f5024634c418912ed16ad5c3bc7bf1e172ca"
+    },
+    "campaigns/research/1378-papal-claims.json": {
+      "git_blob": "735ca9d46aac9ecc06101bd867c4d61ae3e25c1f",
+      "sha256": "b36d5b9967ed36e61a91affa3e1d2f60595aec38774683542ca2a8e69c399a1d"
+    },
+    "campaigns/research/1415-constance-indenture.json": {
+      "git_blob": "1b53369e6bdd02179d8a655bb95f33e8802a4c30",
+      "sha256": "34bdbb21de9285ac13e5d0f502af05588d02e252c81accbaa7d1d4503ea81870"
+    },
+    "campaigns/research/1415-service-reception.json": {
+      "git_blob": "e708253a51c788e2b8a9ff8974c5ad682ebf6643",
+      "sha256": "4aa8f7f634023236366a6e357aa5c59112fc208a94d32b3cec7e452f8993a78a"
+    },
+    "campaigns/research/1444-ratification-review.json": {
+      "git_blob": "9a5af5a4447c8c7cd84593d8077e76f6e5c6c748",
+      "sha256": "c37b48b293a6bbd09b5af03e9675e13ad759b559281ef2979609b1e7de9c0e40"
+    },
+    "campaigns/research/1444-varna-diplomacy.json": {
+      "git_blob": "aaebd763f9e19557e4be1f358a7f20955a2094a5",
+      "sha256": "74bd5d8a1a54de550b7b8c93bdde44128a54cc57c02b42958c0abff4393d26e8"
+    },
+    "campaigns/scenarios/campaign_1066.json": {
+      "git_blob": "4a3ca5af92b26ea76b2da2ce6911a9651ded97b8",
+      "sha256": "f61f87ec66749bd7fd98f48c13904a919d7a47cf9ee7d0a1747edd782d57dbd3"
+    },
+    "campaigns/scenarios/campaign_1096.json": {
+      "git_blob": "f8ee7b86980b9c1a3ad443bb021379f06e04484a",
+      "sha256": "48a58eb151b6a424a44bd9bf9f94097246728baa3b4b3b452b8ad3b9d7dea461"
+    },
+    "campaigns/scenarios/campaign_1185.json": {
+      "git_blob": "070090294d07875504fe93593b4ff4b0f0e5e881",
+      "sha256": "fea421d9d83c1a09b5657fd242ba747ec73bb61bc85366aac5a3890af621c4eb"
+    },
+    "campaigns/scenarios/campaign_1220.json": {
+      "git_blob": "8755dd6ad762c222eb6d0142d7bd461c1e0db259",
+      "sha256": "3fbbf29ce130d311ec161243160a4dad21a60953c9b4da7da275619c9d901496"
+    },
+    "campaigns/scenarios/campaign_1280.json": {
+      "git_blob": "fd40f6b2132dd57a9c6fc5c5b6f65d8e13af803d",
+      "sha256": "1bbd0eb2f443001b460557fbde4f3c21bccb73d52b10ed1f1d30fc5b74f81e1d"
+    },
+    "campaigns/scenarios/campaign_1337.json": {
+      "git_blob": "fa0d925f0b4abe6b2413d642b5444bca5dfac23d",
+      "sha256": "d581495603944b195885e655307c7e3a7369029f183e33e570c529eb789b126c"
+    },
+    "campaigns/scenarios/campaign_1378.json": {
+      "git_blob": "efab9192048544404b2371195cea01dc3726dfef",
+      "sha256": "15f0c7b2e0c1eb3b852fb26438a6453cc31702dadcfd9c77be17ba1d76c0fef9"
+    },
+    "campaigns/scenarios/campaign_1415.json": {
+      "git_blob": "9972a4f82fd53bf9efa53a4afdd2cd0c93ac4bfe",
+      "sha256": "9e31866c26492b1a79c361c321eaa282f4f705c7a9cbf4ef81e6acdd088e3db6"
+    },
+    "campaigns/scenarios/campaign_1444.json": {
+      "git_blob": "d33f7aeed989e2b4ced32c37e23a9484bcd35312",
+      "sha256": "099ae8a52ae50c4d790e8887d4da5d9828ef49703e38662d2ec4554da8261206"
+    },
+    "config/campaign-bookmarks.json": {
+      "git_blob": "d28d7032f782d331e57acf9c16e866df96ea3541",
+      "sha256": "820d5fe11a06eb70e14c1fb8521c3822c603db394316f04ed262acc55180204c"
+    },
+    "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt": {
+      "git_blob": "ffb9bfd02dd789995ac0642a80f9672f0363e469",
+      "sha256": "1f2ffbe942bae3ddfd6f33d92ff0d1a4eff730bac18a61cc318123bbe8fd4bd3"
+    },
+    "historical-registry/faction-registry.json": {
+      "git_blob": "e0cc2aad36c660a02b183f07af42f8249c8c5164",
+      "sha256": "1f44e5b8aebd9eeeb83e05da9e533f109352c309b78a91395de7ef900ee5ee9f"
+    },
+    "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_events.txt": {
+      "git_blob": "24b3d8c69eb274d2d46cb619a035aebd3403e293",
+      "sha256": "f81be0bc329bf19c5f8d892d347639f639ac80dc60e7edf11e9881758400c447"
+    },
+    "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+      "git_blob": "e30af2b2ffc73c8a68f7c11bc0e04cec386cf68b",
+      "sha256": "5b1da5af9f007fcafea600bbc9125789194902c3b28e3c9f9fe9518e0550ac85"
+    },
+    "tests/test_campaign_probe.py": {
+      "git_blob": "44137c56e05b0c9a863670bfd54cd3262d771a69",
+      "sha256": "f147500d934780f575bd610485fb055d24277b8bf3ccadb41cf41f3dd5f5b63d"
+    },
+    "tools/audit_campaign_build.py": {
+      "git_blob": "21e4cd97df28b72bf689523fe78041c5e88f697d",
+      "sha256": "6b86a695442bcd28b5a37872aadfb4781861fa87f766eefad6793d3eed6b9a42"
+    },
+    "tools/build_campaign_candidates.py": {
+      "git_blob": "7081fad1cb6d1049365d9ac422e603a6cb804793",
+      "sha256": "4e5147c97e9240a84ddd21b2c219b7b6ef0a9492ccfec271e0dd5b5140d9150f"
+    },
+    "tools/run_campaign_qa.py": {
+      "git_blob": "88e5b257da498fd1aa931861494622b10686495c",
+      "sha256": "284144c989ba7083923d7fc09ee44a2a34ab27a663de0a681df39cd3ba2a88ff"
+    }
+  },
+  "error": "process check failed: tests",
+  "measured_test_result": {
+    "errors": 0,
+    "expected_failures": 0,
+    "failures": 1,
+    "run": 1,
+    "skipped": 0,
+    "unexpected_successes": 0
+  }
+}
