@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "checkpoint": "dlva-source-edition-20261031.3",
+  "checkpoint": "dlva-source-edition-20261031.4",
   "branch": "main",
   "layout": "One active native data tree and one current standalone download",
   "native_source_commit": "ede21662659ffbc1c99af6525df7245969a09404",
@@ -49,7 +49,7 @@
     "contains_actual_native_bytes": true,
     "root": "dlv_ascendance",
     "source_archives_may_contain_lfs_placeholders": true,
-    "scope": "Unified Source Edition 2026.10.31.3 on main; source/editor checkpoint, native unqualified."
+    "scope": "Unified Source Edition2026.10.31.4; source checkpoint with Windows validation and editor render holds."
   },
   "branch_audit": "reports/consolidation/branch-audit.json",
   "runtime_tested": false,
@@ -57,7 +57,7 @@
   "runtime_verified_playable": false,
   "runtime_map_compatibility": "validation/runtime-map-compatibility/changes.json",
   "map_refinement": "validation/map-refinement-v1/changes.json",
-  "edition": "2026.10.31.3",
+  "edition": "2026.10.31.4",
   "qualification": "source_editor_checkpoint",
   "components": {
     "map": "river-source-refinement-v1",
@@ -72,16 +72,19 @@
     "native_trait_tooling": "Literal closure audit with coordinator AntiTraits whitespace correction; native/engine closure unproven",
     "receipt_guard": "HELD: public owner837/f49 preserved as reference only; skipped-subtest clearance absent",
     "maps": "Canonical391 native files unchanged to614; merged terrain work held; J04 OPTIONAL REVIEW not applied",
-    "source_library": "Public metadata/provenance only; no restricted donor code or new Library materialization"
+    "source_library": "Public metadata/provenance only; no restricted donor code or new Library materialization",
+    "editor_diagnostics": "Owner5ce read-only evidence helper; PowerShell/Windows execution and editor rendering unverified",
+    "portable_source_corrections": "Explicit UTF-8 JSON and POSIX receipt paths; simulated regressions only, Windows identity/symlink holds remain"
   },
   "native_data_changed_from_previous_edition": false,
   "distribution_origin": {
     "actual_branch": "main",
-    "preparation_branch": "dlva/integration/source-review-20261031-3",
-    "canonical_main_before_unification": "8e4ba57525628fe1b90dde069320ab0758678154",
-    "integration_anchor": "235bcf79f284188150ff21403bac9d71e568381f",
-    "state": "unified_source_only_distribution",
+    "preparation_branch": "dlva/integration/source-sync-20261031-4",
+    "canonical_main_before_unification": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5",
+    "integration_anchor": "5ce60ecea1dd18ccc4a0919d4a717383648a266e",
+    "state": "reconciled_source_only_distribution",
     "publication_identity": "Final source/artifact/main identities recorded externally after sealing; no self-reference",
-    "prior_qualified_source_artifact": "e3c6df84337d1163ab89bb29560b555cf7683f44"
-  }
+    "prior_qualified_source_artifact": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5"
+  },
+  "windows_validation_status": "docs/WINDOWS-VALIDATION-STATUS.json"
 }

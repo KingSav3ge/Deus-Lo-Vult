@@ -81,7 +81,7 @@ def validate_input_shapes(root):
         x=e['execution'];fields(x,{'state_key':str,'frequency':str,'missing_actor':str,'pre_start':str,'on_boundary':str,'persistent_state':str,'effects':list},'execution')
         if 'adapter' not in x: raise ValueError('missing adapter field')
     for path in sorted((root/'campaigns/research').glob('*.json')):
-        p=read(root,str(path.relative_to(root)))
+        p=read(root,path.relative_to(root).as_posix())
         fields(p,{'schema_version':int,'id':str,'year':int,'native_adapter_blocked':bool,'native_starting_state_applied':bool,'people':list,'claims':list,'bookmark_ids':list,'unresearched_fields':list},'research packet')
         identifier(p['id'])
         text_list(p['bookmark_ids'],'research.bookmark_ids',ids=True)
@@ -235,7 +235,7 @@ def check_tenure(c, sources):
         raise ValueError('tenure alternative envelope mismatch')
 
 def load_research(root, scenarios, sources, registry, actors):
-    packets = unique([read(root, str(p.relative_to(root))) for p in sorted((root/'campaigns/research').glob('*.json'))])
+    packets = unique([read(root, p.relative_to(root).as_posix()) for p in sorted((root/'campaigns/research').glob('*.json'))])
     all_claims = []
     for packet in packets.values():
         version = packet['schema_version']
@@ -394,17 +394,17 @@ def build(root, output):
             folder.mkdir()
             bundle={'scenario':s,'status':'review_inputs_not_native_scenario','engine_audit':engine,
                     'timeline':[dict(event=events[eid],temporal_class=temporal_class(events[eid],s['exact_start_date'])) for eid in sorted(s['event_ids'], key=lambda eid:(events[eid]['date']['earliest'],events[eid]['ordering'],eid))]}
-            packets = {p['id']:p for p in [read(root, str(p.relative_to(root))) for p in sorted((root/'campaigns/research').glob('*.json'))]}
+            packets = {p['id']:p for p in [read(root, p.relative_to(root).as_posix()) for p in sorted((root/'campaigns/research').glob('*.json'))]}
             bundle['historical_research'] = [dict(packet=packets[pid], date_review=[dict(claim_id=c['id'], status=research_status(c,s['exact_start_date'])) for c in packets[pid]['claims']]) for pid in s['research_packet_ids']]
-            (folder/'scenario-inputs.json').write_text(json.dumps(bundle,indent=2,ensure_ascii=False,allow_nan=False)+'\n')
-        hashes={str(p.relative_to(stage)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(stage.rglob('*.json'))}
+            (folder/'scenario-inputs.json').write_text(json.dumps(bundle,indent=2,ensure_ascii=False,allow_nan=False)+'\n', encoding='utf-8', newline='\n')
+        hashes={p.relative_to(stage).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(stage.rglob('*.json'))}
         expected={f'campaign_{year}/scenario-inputs.json' for year in YEARS}
         if set(hashes) != expected or {p.name for p in stage.iterdir()} != {f'campaign_{year}' for year in YEARS}:
             raise ValueError('generated bundle inventory differs from nine accepted scenarios')
         inputs = [root/'config/campaign-bookmarks.json',root/'CURRENT-REGION-CROSSWALK.json',root/'historical-registry/faction-registry.json',root/NATIVE,root/(OVERLAY+'descr_strat.txt'),root/(OVERLAY+'descr_events.txt'),root/'tools/build_campaign_candidates.py'] + sorted((root/'campaigns/scenarios').glob('*.json')) + sorted((root/'campaigns/events').glob('*.json'))
         inputs += sorted((root/'campaigns/research').glob('*.json'))
-        fingerprints = {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
-        (stage/'BUILD.json').write_text(json.dumps({'schema_version':1,'native_files_generated':0,'runtime_tested':False,'bundle_count':len(hashes),'inputs':fingerprints,'outputs':hashes},indent=2,allow_nan=False)+'\n')
+        fingerprints = {p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
+        (stage/'BUILD.json').write_text(json.dumps({'schema_version':1,'native_files_generated':0,'runtime_tested':False,'bundle_count':len(hashes),'inputs':fingerprints,'outputs':hashes},indent=2,allow_nan=False)+'\n', encoding='utf-8', newline='\n')
         stage.rename(output)
     return len(hashes),len(events)
 
@@ -416,7 +416,7 @@ if __name__ == '__main__':
     args=p.parse_args(); root=args.root.resolve()
     if args.review_date:
         s,e,a=load_validate(root)
-        rows=[dict(packet_id=p['id'],claim_id=c['id'],status=research_status(c,args.review_date)) for p in [read(root,str(p.relative_to(root))) for p in sorted((root/'campaigns/research').glob('*.json'))] for c in p['claims']]
+        rows=[dict(packet_id=p['id'],claim_id=c['id'],status=research_status(c,args.review_date)) for p in [read(root,p.relative_to(root).as_posix()) for p in sorted((root/'campaigns/research').glob('*.json'))] for c in p['claims']]
         print(json.dumps({'proposed_review_date':date_label(args.review_date),'native_adapter_blocked':True,'native_starting_state_applied':False,'claims':rows},indent=2))
     elif args.output:
         print('Built scenarios/events:',build(root,args.output))

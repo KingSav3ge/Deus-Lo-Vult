@@ -1,0 +1,32 @@
+* -text
+*.tga filter=lfs diff=lfs merge=lfs -text
+*.TGA filter=lfs diff=lfs merge=lfs -text
+*.zip filter=lfs diff=lfs merge=lfs -text
+*.dds -text
+*.texture -text
+*.cas -text
+*.CAS -text
+*.mesh -text
+
+# Keep the editor-ready download usable without Git LFS.
+downloads/ascendance-geography-factions-v8.zip -filter -diff -merge -text
+
+# Keep the isolated systems candidate downloadable without Git LFS.
+downloads/ascendance-systems-integration-v1.zip -filter -diff -merge -text
+
+# Lossless world-map review archives and images are ordinary downloadable blobs.
+regional-maps/world-redraw-review/** -filter -diff -merge -text
+
+# Native height pair; historical plain-Git primary policy (overridden for unified .3 below).
+*.hgt filter=lfs diff=lfs merge=lfs -text
+downloads/dlv-ascendance-current.zip -filter -diff -merge -text
+
+# Versioned research-only registry releases contain actual downloadable bytes.
+downloads/DLVA_Historical_Registry_v*.zip -filter -diff -merge -text
+
+# Unified .3: preserve historical ordinary blobs; hydrate one primary ZIP through Git LFS.
+regional-maps/** -filter -diff -merge -text
+downloads/history/** -filter -diff -merge -text
+optional-review/J04/*.zip filter=lfs diff=lfs merge=lfs -text
+reference-only/held-campaign-guard/**/*.zip -filter -diff -merge -text
+downloads/dlv-ascendance-current.zip filter=lfs diff=lfs merge=lfs -text

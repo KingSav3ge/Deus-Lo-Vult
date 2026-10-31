@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "edition": "2026.10.31.3",
+  "edition": "2026.10.31.4",
   "qualification": "source_editor_checkpoint",
   "primary_branch": "main",
   "previous_primary_commit": "8e4ba57525628fe1b90dde069320ab0758678154",
@@ -223,6 +223,13 @@
     {
       "workstream": "native_trait_tooling",
       "commit": "f374158fe083e8411c37e6669fe68c18baf3abb2"
+    },
+    {
+      "workstream": "editor_diagnostics",
+      "commit": "5ce60ecea1dd18ccc4a0919d4a717383648a266e",
+      "branch": "dlva/map/editor-load-diagnosis",
+      "owner_thread": "01a18ee9-1470-77e6-b8de-0b3663bd00dd",
+      "scope": "Read-only diagnostic source; no observed Windows execution or render"
     }
   ],
   "components": {
@@ -238,7 +245,9 @@
     "native_trait_tooling": "Literal closure audit with coordinator AntiTraits whitespace correction; native/engine closure unproven",
     "receipt_guard": "HELD: public owner837/f49 preserved as reference only; skipped-subtest clearance absent",
     "maps": "Canonical391 native files unchanged to614; merged terrain work held; J04 OPTIONAL REVIEW not applied",
-    "source_library": "Public metadata/provenance only; no restricted donor code or new Library materialization"
+    "source_library": "Public metadata/provenance only; no restricted donor code or new Library materialization",
+    "editor_diagnostics": "Owner5ce read-only evidence helper; PowerShell/Windows execution and editor rendering unverified",
+    "portable_source_corrections": "Explicit UTF-8 JSON and POSIX receipt paths; simulated regressions only, Windows identity/symlink holds remain"
   },
   "integration_decisions": [
     "Use main for active source and download links; preserve historical dlva/current receipts.",
@@ -257,12 +266,13 @@
     "Quarantine unqualified guard837/f49 byte-exact outside active tooling; include narrowly corrected trait audit with three focused AntiTraits regressions.",
     "Keep all391 canonical native files at baseline614. J04 is OPTIONAL REVIEW, exact-baseline-once-only, promotable=false; merged older terrain remains held review/QA source.",
     "Original source-library owner is correcting physical consolidation. Counts describe historical metadata only; no library completeness claim or private payload publication.",
-    "Complete main/cloud/desktop full-source parity before resuming existing owners; editor Steam copy remains under the Windows owner."
+    "Complete main/cloud/desktop full-source parity before resuming existing owners; editor Steam copy remains under the Windows owner.",
+    "Reconcile diagnostic successor5ce and confirmed portable JSON/path corrections; preserve native391files and all source/runtime holds. Windows .3 failed evidence is historical, .4 Windows validation is not run."
   ],
   "checks": {
     "status": "Actual new source/archive/extraction outcomes recorded externally",
     "report": "reports/coordinator/qualification.json",
-    "external_candidate_qualification": "downloads/dlva-source-unified-2026.10.31.3.qualification.json",
+    "external_candidate_qualification": "downloads/dlva-source-unified-2026.10.31.4.qualification.json",
     "native_tested": false
   },
   "native_qualification": {
@@ -290,7 +300,7 @@
   "publication": {
     "actual_branch": "main",
     "authority": "Ian12:08/12:18/12:20/12:21 explicitly authorizes unifiedmain andsource workspace parity; no runtime orPRapproval",
-    "receipt": "downloads/dlva-source-unified-2026.10.31.3.qualification.json"
+    "receipt": "downloads/dlva-source-unified-2026.10.31.4.qualification.json"
   },
   "cycle_scope": {
     "type": "all_completed_source_unification",
@@ -311,11 +321,12 @@
   ],
   "distribution_origin": {
     "actual_branch": "main",
-    "preparation_branch": "dlva/integration/source-review-20261031-3",
-    "canonical_main_before_unification": "8e4ba57525628fe1b90dde069320ab0758678154",
-    "integration_anchor": "235bcf79f284188150ff21403bac9d71e568381f",
-    "state": "unified_source_only_distribution",
+    "preparation_branch": "dlva/integration/source-sync-20261031-4",
+    "canonical_main_before_unification": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5",
+    "integration_anchor": "5ce60ecea1dd18ccc4a0919d4a717383648a266e",
+    "state": "reconciled_source_only_distribution",
     "publication_identity": "Final source/artifact/main identities recorded externally after sealing; no self-reference",
-    "prior_qualified_source_artifact": "e3c6df84337d1163ab89bb29560b555cf7683f44"
-  }
+    "prior_qualified_source_artifact": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5"
+  },
+  "windows_validation_status": "docs/WINDOWS-VALIDATION-STATUS.json"
 }

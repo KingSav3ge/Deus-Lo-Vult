@@ -1,8 +1,8 @@
-# Deus Lo Vult: Ascendance — Unified Source Edition 2026.10.31.3
+# Deus Lo Vult: Ascendance — Unified Source Edition 2026.10.31.4
 
 **Main is the single authoritative source branch. This is a source/editor checkpoint, not a playable game release.**
 
-[DOWNLOAD THE ONE HYDRATED SOURCE ZIP](https://github.com/KingSav3ge/Deus-Lo-Vult/blob/main/downloads/dlv-ascendance-current.zip?raw=true) · [SHA-256](downloads/dlv-ascendance-current.zip.sha256) · [member receipt](downloads/dlv-ascendance-current.zip.receipt.json) · [actual qualification](downloads/dlva-source-unified-2026.10.31.3.qualification.json)
+[DOWNLOAD THE ONE HYDRATED SOURCE ZIP](https://github.com/KingSav3ge/Deus-Lo-Vult/blob/main/downloads/dlv-ascendance-current.zip?raw=true) · [SHA-256](downloads/dlv-ascendance-current.zip.sha256) · [member receipt](downloads/dlv-ascendance-current.zip.receipt.json) · [actual qualification](downloads/dlva-source-unified-2026.10.31.4.qualification.json)
 
 Start with [included/excluded pins](integration/coordinator/UNIFIED-SOURCE-MANIFEST.json), [readiness](docs/UNIFIED_READINESS.md), [campaign research](campaigns/README.md), [union research/design](historical-registry/research/union-faction-design/README.md), and [source-library provenance](docs/SOURCE_LIBRARY_PROVENANCE.md). Everything needed for the completed SOURCE work is in this single ZIP; old supplemental archives are historical, not a required chain.
 
@@ -17,5 +17,7 @@ All 391 active canonical native files remain identical to baseline `61422607177d
 The Steam loose BASE files are NOT a clean control, separate from mods/dlv_ascendance Edition .3. Read the incorporated [exact readiness addendum](docs/readiness/READINESS-ADDENDUM.md). No unchanged-control launch proposal before a clean-baseline/restoration-plan review. Native editor/engine/access/campaign/battle/end-turn/save qualification remains unrun.
 
 [Historical archives](downloads/HISTORY.json) and reports/coordinator/history preserve prior .1/.2/source packages and failed evidence byte-exact. This edition publishes no restricted donor/source-library payload, executable, game cache or private report. Metadata/Library pauses and physical-Escape runtime pause remain.
+
+See [opening instructions](OPEN-IN-EDITOR.txt) and [Windows validation status](docs/WINDOWS-VALIDATION-STATUS.md). This edition incorporates diagnostic owner `5ce60ece` and confirmed UTF-8/receipt-path corrections; the recorded Windows failures are not cleared by the two simulated portability regressions. The map owner and Windows task still need actual selected-path and render evidence.
 
 Use ordinary source tests, build_campaign_candidates.py/audit_campaign_build.py, verify_current.py and verify_unified_source.py. Final source/archive/extraction/reproducibility evidence is tied to one sealed source and recorded externally to avoid circular identities. [Next bounded work](docs/NEXT-BOUNDED-WORK.md) starts only after main and actual canonical cloud/desktop FULL-source parity is proven.

@@ -1,0 +1,7 @@
+# Windows source validation remains open
+
+The recorded `.3` run at `a5b0a35176f36d73d5e73385f2a66d19546bb5a5` completed 467 tests with **5 failures and43 errors** (35 UnicodeEncodeError,5 ValueError,3 OSError). Its archive validator failed with a cp1252 registry decoding exception. The seven-part existing-log handoff is retained by its original Windows owner; its supplied identity and unrecorded environment fields are in WINDOWS-VALIDATION-STATUS.json. These observations remain failed history.
+
+This edition corrects confirmed UTF-8 JSON and receipt path serialization defects and one platform-dependent path assertion. Two integration regressions exercise cp1252 defaults and Windows-shaped paths, including byte-identical ten-file outputs and the independent36-input/9-output contract. They do not reproduce the Windows host. **This edition has not been run on Windows.** The capture identity guard is unchanged: the differing stat/fstat field remains unknown. Three symlink-fixture privilege errors remain uncleared; no security settings were changed.
+
+The legacy desktop57bf checkout and12original untracked paths remain separate from the preserved `.3` staging clone. External preservation/backup and guarded cutover were not completed. Obtain a fresh scoped verification result before updating that desktop source path. No source byte identity, Linux pass or metadata label establishes editor rendering or native game readiness.

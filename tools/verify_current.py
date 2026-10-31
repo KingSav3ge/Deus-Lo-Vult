@@ -38,7 +38,7 @@ def inventory(root=ROOT):
 
 
 def verify(root=ROOT, archive=False):
-    build = json.loads((root/'CURRENT-BUILD.json').read_text())
+    build = json.loads((root/'CURRENT-BUILD.json').read_text(encoding='utf-8'))
     checks = {}
     details = {}
     def check(name, good, detail=None):
@@ -58,13 +58,13 @@ def verify(root=ROOT, archive=False):
     native = {p.relative_to(root/'data').as_posix(): {'bytes':p.stat().st_size, 'sha256':sha(p)}
               for p in (root/'data').rglob('*') if p.is_file()}
     check('all_391_native_files_match_current_declared_manifest', native == build['native_data'] and len(native) == 391)
-    source = json.loads((root/'manifest-standalone.json').read_text())
+    source = json.loads((root/'manifest-standalone.json').read_text(encoding='utf-8'))
     check('current_native_manifest_agrees', source['active_data'] == native and source['counts'] == build['counts'])
-    repo = json.loads((root/'repository-manifest.json').read_text())
+    repo = json.loads((root/'repository-manifest.json').read_text(encoding='utf-8'))
     check('repository_metadata_describes_current_native_source', repo['checkpoint'] == build['checkpoint']
           and repo['native_source_commit'] == build['source_commit'] and repo['native_data_files'] == len(native))
     if build.get('edition'):
-        coordination = json.loads((root/'config/dlva-coordination.json').read_text())
+        coordination = json.loads((root/'config/dlva-coordination.json').read_text(encoding='utf-8'))
         check('combined_edition_and_primary_source_agree',
               build['edition'] == source['edition'] == repo['edition'] == coordination['edition']
               and build['checkpoint'] == source['checkpoint'] == repo['checkpoint']
@@ -73,7 +73,7 @@ def verify(root=ROOT, archive=False):
               == coordination['qualification'] == 'source_editor_checkpoint'
               and build['combined_source']['reviewed_owner_commits'] ==
               {d['workstream']: d['commit'] for d in coordination['selected_deliveries']})
-    expected = json.loads((root/'PACKAGE-CONTENTS.json').read_text())
+    expected = json.loads((root/'PACKAGE-CONTENTS.json').read_text(encoding='utf-8'))
     check('current_payload_inventory_exact', inventory(root) == expected['files'])
     check('single_current_download_policy', build['current_download'] == 'downloads/dlv-ascendance-current.zip'
           and not list((root/'downloads').glob('ascendance-*.zip')))
@@ -88,8 +88,8 @@ def verify(root=ROOT, archive=False):
     except SystemExit:
         check('portable_native_checks', False, capture.getvalue())
 
-    registry = json.loads((root/'historical-registry/faction-registry.json').read_text())
-    profiles = json.loads((root/'Ascendance_AI/personalities.json').read_text())
+    registry = json.loads((root/'historical-registry/faction-registry.json').read_text(encoding='utf-8'))
+    profiles = json.loads((root/'Ascendance_AI/personalities.json').read_text(encoding='utf-8'))
     registry_ids = {r['id'] for r in registry['records']}
     registry_meta = repo['historical_registry']
     check('registry_declared_release_and_preserved_ids_agree',
@@ -117,7 +117,7 @@ def verify(root=ROOT, archive=False):
     trigger_ids = [r['id'] for r in guild_records if r['kind'] == 'trigger']
     check('nineteen_guilds_and_310_accepted_triggers', len(guild_ids) == len(set(guild_ids)) == 19
           and len(trigger_ids) == len(set(trigger_ids)) == 310)
-    target = json.loads((root/'config/runtime-target.json').read_text())
+    target = json.loads((root/'config/runtime-target.json').read_text(encoding='utf-8'))
     if build.get('map_refinement'):
         previous = build['previous_runtime_validation']
         check('runtime_observations_scoped_to_exact_predecessor', build['runtime_tested'] is False
@@ -168,12 +168,12 @@ def verify(root=ROOT, archive=False):
         from verify_unified_source import verify as verify_unified
         unified = verify_unified(root)
         check('unified_inclusion_hydration_and_held_boundaries', unified['status'] == 'PASS', unified)
-    audit = json.loads((root/'reports/consolidation/branch-audit.json').read_text())
+    audit = json.loads((root/'reports/consolidation/branch-audit.json').read_text(encoding='utf-8'))
     check('eight_source_branches_dispositioned', len(audit['branches']) == 8
           and all(row['commit'] and row['disposition'] for row in audit['branches']))
     if archive:
         p = root/build['current_download']
-        receipt = json.loads(p.with_suffix('.zip.receipt.json').read_text())
+        receipt = json.loads(p.with_suffix('.zip.receipt.json').read_text(encoding='utf-8'))
         check('archive_checksum_and_size', sha(p) == receipt['sha256'] and p.stat().st_size == receipt['bytes'])
         files = {p.relative_to(root).as_posix():p for p in payload_files(root)}
         with zipfile.ZipFile(p) as z:
@@ -200,7 +200,7 @@ def main():
     text = json.dumps(result,indent=2)+'\n'
     if a.output:
         a.output.parent.mkdir(parents=True,exist_ok=True)
-        a.output.write_text(text)
+        a.output.write_text(text, encoding='utf-8', newline='\n')
     print(text,end='')
     return 0 if result['status'] == 'PASS' else 1
 

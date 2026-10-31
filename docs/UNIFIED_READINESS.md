@@ -1,4 +1,4 @@
-# Unified source readiness — 2026.10.31.3
+# Unified source readiness — 2026.10.31.4
 
 Use the [root README](../README.md) for the current main commit, ZIP and actual qualification/publication record. Main becomes authoritative for this edition after publication. Merged PR history and inherited `.30.3` metadata do not themselves qualify the merged tree. This delivery is source-only; playability remains unverified.
 
@@ -24,7 +24,7 @@ The October27 log predates the `.30.3` mod, does not reliably identify the human
 
 ## Campaign Editor pointer hold
 
-The latest relay diagnoses the exact editor mod path **`mods\Deus-Lo-Vult-main`**: all **98 TGA files and one HGT file** are Git LFS pointers rather than materialized native data. Reported **133-byte map files** have `byte[2]=114` and `byte[16]=103`; these are pointer-text bytes, not valid native TGA header values. The Windows owner's exact-OID staging/repair remains pending. Editor recovery, hydrated installation and desktop parity are not established. This editor-path diagnosis is separate from Steam loose BASE, `_SourceLibrary` and the inherited Castile failure; this update changes none of those locations.
+The latest relay diagnoses the exact editor mod path **`mods\Deus-Lo-Vult-main`**: all **98 TGA files and one HGT file** are Git LFS pointers rather than materialized native data. Reported **133-byte map files** have `byte[2]=114` and `byte[16]=103`; these are pointer-text bytes, not valid native TGA header values. The Windows relay records completion at12:51:56Z:99 exact-OID assets restored,0 pointers, exactly99 of1607files changed. Its report SHA-256 is ef542e69b6ce42adfe7dea0dab2c8694db103602dc1203000825320a2568aea4. Actual editor reload/render and latest-main installation are not observed; desktop parity is not established. This editor-path diagnosis is separate from Steam loose BASE, `_SourceLibrary` and the inherited Castile failure; this update changes none of those locations.
 
 ## Optional review and source parity
 
@@ -33,3 +33,7 @@ J04 is an optional nested review packet, `promotable=false`, not the selected na
 The intended desktop parity target is the **full source checkout** `C:\Users\ian_c\Documents\DLVA\Deus-Lo-Vult`, not the old map-only `72bd` snapshot or `_SourceLibrary`. Main, cloud and desktop parity must be confirmed against the published source identity. The coordinator cannot claim desktop synchronization without Benni's readback. The [source-library record](SOURCE_LIBRARY_PROVENANCE.md) notes resumed physical consolidation by its original owner, without claiming completion; that collection is never a runtime installation.
 
 The read-only desktop inventory at approximately 12:38Z reports that the full-path checkout is legacy donor history on `main` at `57bf674ac2a577b98758e2cf3aefe3bea3b60c31`, with no tracked changes and 12 untracked paths. It lacks Source Edition metadata. Cached origin/main is old and cannot establish live divergence. Preserve the entire legacy checkout, unique commit, refs and untracked work externally before a fresh canonical checkout pinned to final published main; do not merge that donor tree into the unified mod or use reset/clean. Two unresolved legacy pack pointers do not establish missing assets in the unified source. This cutover remains pending the Windows owner’s exact readback.
+
+## Current source reconciliation
+
+This edition includes reviewed diagnostic source at `5ce60ecea1dd18ccc4a0919d4a717383648a266e`, the restored data-folder/campaign guide, and confirmed UTF-8/POSIX receipt corrections. [Windows validation status](WINDOWS-VALIDATION-STATUS.md) preserves the failed `.3` run (467tests,5failures,43errors) and the archive error. This edition has not run on Windows; identity/symlink holds and editor-render uncertainty remain. No native files, game installs, SourceLibrary files or desktop cutover were changed by this source reconciliation.

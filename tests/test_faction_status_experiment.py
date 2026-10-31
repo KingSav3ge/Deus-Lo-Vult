@@ -77,7 +77,7 @@ class FactionStatusExperiment(unittest.TestCase):
         self.assertFalse(receipt['campaign_start_verified'])
         self.assertTrue(receipt['exact_inverse_restoration_verified'])
         self.assertIn('UNTESTED_NATIVE_HYPOTHESIS', receipt['status'])
-        self.assertEqual({str(p.relative_to(self.output)) for p in self.output.rglob('*') if p.is_file()},
+        self.assertEqual({p.relative_to(self.output).as_posix() for p in self.output.rglob('*') if p.is_file()},
                          {SCENARIO, 'EXPERIMENT.json'})
 
     def test_settlement_only_actor_is_not_marked_dormant(self):

@@ -335,6 +335,40 @@ def verify(root=ROOT):
                 'campaign undecided starts/native states changed')
         require(m['null_fields'] == {'starting_state': 54, 'actual_dates': 9, 'engine_seasons': 9}, 'null-state counts differ')
         finish(stage)
+
+        if 'source_portability_correction' in m:
+            stage = 'portable_source_correction_and_retained_windows_hold'
+            correction = m['source_portability_correction']
+            require(correction['baseline'] == m['prior_canonical_main']
+                    and correction['editor_diagnostic_owner_pin'] == m['selected_sources']['editor_diagnostics'],
+                    'source correction provenance differs')
+            false_flags(correction, ['Windows_execution_rerun', 'runtime_identity_guard_changed',
+                                     'symlink_privileges_or_security_changed', 'native_files_changed'])
+            require(set(correction['files']) == {'tools/build_campaign_candidates.py',
+                    'tools/audit_campaign_build.py', 'tools/verify_current.py',
+                    'tests/test_faction_status_experiment.py', 'tests/test_campaign_portable_receipts.py'},
+                    'source correction file set differs')
+            for relative, record in correction['files'].items():
+                match(relative, record)
+            require(set(correction['unchanged_capture_files']) == {
+                    'tools/capture_runtime_identity.py', 'tests/test_runtime_identity.py'},
+                    'capture preservation file set differs')
+            for relative, record in correction['unchanged_capture_files'].items():
+                match(relative, record)
+            require(fingerprint(correction['patch'])['sha256'] == correction['patch_sha256'],
+                    'source correction patch differs')
+            windows = load(m['windows_validation_status'])
+            require(windows['tested_source_commit'] == correction['baseline']
+                    and windows['existing_run']['tests'] == 467
+                    and windows['existing_run']['failures'] == 5
+                    and windows['existing_run']['errors'] == 43
+                    and windows['existing_run']['errors_by_class'] == {
+                        'UnicodeEncodeError': 35, 'ValueError': 5, 'OSError': 3}
+                    and windows['current_edition'] == m['edition']
+                    and windows['current_edition_Windows_validation'] == 'NOT_RUN',
+                    'historical Windows failure or current unrun state differs')
+            false_flags(windows, ['desktop_backup_performed', 'desktop_cutover_performed', 'native_game_tested'])
+            finish(stage)
     except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError, struct.error, zipfile.BadZipFile, RuntimeError) as error:
         checks[stage] = False
         details['error'] = {'check': stage, 'message': str(error)}

@@ -1,0 +1,7 @@
+# Unified DLVA source coordination
+
+Main is the single authoritative branch. This unification preserves Ian's canonical merge history at `8e4ba57525628fe1b90dde069320ab0758678154` and the prior integration `17cbbca3514a994a5b7ceae774050034c6e61159`, accepteddependency0f and featurebranchmergeef51. Current included/excluded scope is integration/coordinator/UNIFIED-SOURCE-MANIFEST.json; root README is the entrypoint.
+
+Source/editor qualification does not certify historical truth or native behavior. Preserve the existing campaign, map, registry/personality and mechanics owners. Guard837/f49 is held reference, not active tooling. J04 is optional and not applied; canonical391native source remains exact614. No runtime/game/config/cache changes or PR approval are authorized. BASE readiness blocks unchanged-control proposals pending clean-baseline/restoration-plan review.
+
+Finish verified main plus exact cloud/desktop FULL-source parity before coordinated development resumes. Desktop canonical path is C:\Users\ian_c\Documents\DLVA\Deus-Lo-Vult; map-only72bd and_SourceLibrary are separate. Benni's Windows task supplies actual backup/dirty/LFS/parity evidence; this cloud task cannot claim Windows synchronization from local source checks.

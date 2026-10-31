@@ -37,9 +37,9 @@ def required_inputs(root):
         raise ValueError('missing required source input') from error
     # Validation above checks unique packet IDs and all reciprocal scenario joins:
     # removing a research file cannot silently reduce this expected inventory.
-    research={str(p.relative_to(root)) for p in (root/'campaigns/research').glob('*.json')}
-    catalogues={str(p.relative_to(root)) for p in (root/'campaigns/events').glob('*.json')}
-    scenarios={str(p.relative_to(root)) for p in (root/'campaigns/scenarios').glob('*.json')}
+    research={p.relative_to(root).as_posix() for p in (root/'campaigns/research').glob('*.json')}
+    catalogues={p.relative_to(root).as_posix() for p in (root/'campaigns/events').glob('*.json')}
+    scenarios={p.relative_to(root).as_posix() for p in (root/'campaigns/scenarios').glob('*.json')}
     return fixed|research|catalogues|scenarios
 
 def verify(root, output, receipt=None):
@@ -50,7 +50,7 @@ def verify(root, output, receipt=None):
     expected={f'campaign_{year}/scenario-inputs.json' for year in candidates.YEARS}
     if type(manifest.get('bundle_count')) is not int or manifest['bundle_count']!=9 or set(manifest.get('outputs',{}))!=expected:
         raise ValueError('receipt must contain exactly nine canonical outputs')
-    actual={str(p.relative_to(output)) for p in output.rglob('*.json') if p!=output/'BUILD.json'}
+    actual={p.relative_to(output).as_posix() for p in output.rglob('*.json') if p!=output/'BUILD.json'}
     if actual!=expected:raise ValueError('actual output inventory differs from receipt')
     inputs=manifest.get('inputs')
     if type(inputs) is not dict:raise ValueError('missing input fingerprints')

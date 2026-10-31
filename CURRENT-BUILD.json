@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "checkpoint": "dlva-source-edition-20261031.3",
-  "status": "unified_source_editor_checkpoint_native_unqualified",
+  "checkpoint": "dlva-source-edition-20261031.4",
+  "status": "source_editor_checkpoint_Windows_and_render_unqualified",
   "source_branch": "map-regions/world-redraw-review",
   "source_commit": "ede21662659ffbc1c99af6525df7245969a09404",
   "source_archive_sha256": "9ffcf2958735b0e8d73190a39910baf60864963a6f782a269a7b2dfdb9eda5e5",
@@ -1652,7 +1652,7 @@
       "failure": "0xC00000FD in WORLD::determine_faction_status at world.cpp:6076/6101; user reports Castile start crash."
     }
   },
-  "edition": "2026.10.31.3",
+  "edition": "2026.10.31.4",
   "qualification": "source_editor_checkpoint",
   "components": {
     "map": "river-source-refinement-v1",
@@ -1667,11 +1667,13 @@
     "native_trait_tooling": "Literal closure audit with coordinator AntiTraits whitespace correction; native/engine closure unproven",
     "receipt_guard": "HELD: public owner837/f49 preserved as reference only; skipped-subtest clearance absent",
     "maps": "Canonical391 native files unchanged to614; merged terrain work held; J04 OPTIONAL REVIEW not applied",
-    "source_library": "Public metadata/provenance only; no restricted donor code or new Library materialization"
+    "source_library": "Public metadata/provenance only; no restricted donor code or new Library materialization",
+    "editor_diagnostics": "Owner5ce read-only evidence helper; PowerShell/Windows execution and editor rendering unverified",
+    "portable_source_corrections": "Explicit UTF-8 JSON and POSIX receipt paths; simulated regressions only, Windows identity/symlink holds remain"
   },
   "combined_source": {
-    "previous_primary_commit": "8e4ba57525628fe1b90dde069320ab0758678154",
-    "owner_integration_commit": "235bcf79f284188150ff21403bac9d71e568381f",
+    "previous_primary_commit": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5",
+    "owner_integration_commit": "5ce60ecea1dd18ccc4a0919d4a717383648a266e",
     "reviewed_owner_commits": {
       "map_regions": "44f92c752120861f9bbd288d551dd012f3271d72",
       "ai_personalities": "6e8fdf2c19b95cc04fa11e03b5b51ffd356e601d",
@@ -1682,12 +1684,13 @@
       "campaign_source": "46150c215a5560b7bb225b1feb48f7522d5e9bf6",
       "campaign_input_completeness": "f73a52063f83a2481a30c95968c77d6e8f96ce44",
       "union_research": "e28d4506c047423ffeaaf95c1a29ee4634999199",
-      "native_trait_tooling": "f374158fe083e8411c37e6669fe68c18baf3abb2"
+      "native_trait_tooling": "f374158fe083e8411c37e6669fe68c18baf3abb2",
+      "editor_diagnostics": "5ce60ecea1dd18ccc4a0919d4a717383648a266e"
     },
     "coordination_record": "config/dlva-coordination.json",
-    "input_anchor_commit": "235bcf79f284188150ff21403bac9d71e568381f",
+    "input_anchor_commit": "5ce60ecea1dd18ccc4a0919d4a717383648a266e",
     "candidate_manifest": "integration/coordinator/SOURCE-CANDIDATE-20261031.json",
-    "previous_qualified_candidate_commit": "e3c6df84337d1163ab89bb29560b555cf7683f44"
+    "previous_qualified_candidate_commit": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5"
   },
   "runtime_source_preflight": "reports/coordinator/runtime-source-preflight.json",
   "runtime_identity_capture": "tools/capture_runtime_identity.py",
@@ -1699,12 +1702,13 @@
   ],
   "distribution_origin": {
     "actual_branch": "main",
-    "preparation_branch": "dlva/integration/source-review-20261031-3",
-    "canonical_main_before_unification": "8e4ba57525628fe1b90dde069320ab0758678154",
-    "integration_anchor": "235bcf79f284188150ff21403bac9d71e568381f",
-    "state": "unified_source_only_distribution",
+    "preparation_branch": "dlva/integration/source-sync-20261031-4",
+    "canonical_main_before_unification": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5",
+    "integration_anchor": "5ce60ecea1dd18ccc4a0919d4a717383648a266e",
+    "state": "reconciled_source_only_distribution",
     "publication_identity": "Final source/artifact/main identities recorded externally after sealing; no self-reference",
-    "prior_qualified_source_artifact": "e3c6df84337d1163ab89bb29560b555cf7683f44"
+    "prior_qualified_source_artifact": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5"
   },
-  "canonical_merged_components_are_not_automatically_qualified": true
+  "canonical_merged_components_are_not_automatically_qualified": true,
+  "windows_validation_status": "docs/WINDOWS-VALIDATION-STATUS.json"
 }

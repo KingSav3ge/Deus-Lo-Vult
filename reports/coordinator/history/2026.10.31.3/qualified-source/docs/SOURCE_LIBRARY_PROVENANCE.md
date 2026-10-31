@@ -1,0 +1,17 @@
+# Source-library provenance
+
+This is a metadata provenance record for development sources, not a runtime input or a claim that donor mechanics are installed. It carries already authorized identities and the existing public dependency contract forward without a new Library read or archive rehash.
+
+The latest user relay says the original source-library owner has resumed **physical, file-per-filename consolidation of all contents**, rather than a links-only index. That work remains in progress; this record does not establish library completeness or successful consolidation. The historical counts below describe an earlier metadata snapshot, not the current physical collection.
+
+Benni identifies the **original metadata index ZIP**, approximately **25.4 MB** (no exact byte count supplied), by SHA-256 `18695c6094aa163d54770bcd95a67bc97b320477e4aa21c4ded6dead1d718b89`. This is an attributed identity, not fresh verification by this coordinator.
+
+The compact metadata handoff is Library `libfile_50f6eabf4ad8819199359ba4b32e66c4`, version **0**, **116,972 bytes**, SHA-256 `c2927f18cadaeed68529a10a06549ce4d349c5518044243f3e7634623d326e95`. Its reported **23 files** comprise the root manifest plus **22 metadata members**. The [existing public handoff](../integration/features/DEPENDENCY-VALIDATION-HANDOFF.md) records seven snapshot schemas, all 22 member hashes and joins for **556 source records / 97 feature entrypoints**. These attributed historical counts establish neither current consolidation completeness nor 556 independently implemented or runtime-compatible features.
+
+The bounded dependency implementation `0f1e52e748ecc43680b0afce5f2a24dd0b8d1354` keeps metadata input separate from an inert source bundle. Its successful CLI result covers identified required literal-source dependencies only. Aliases, member targets, invocation and computed names remain analysis limits; `dependency_closure_verified=false` and engine/API compatibility remains untested. The satellite's runtime requirement/fatality remains unknown. Existing owner reports and independent public synthetic checks retain their original scope and confidence.
+
+Only this small provenance record, generic authored tooling and public synthetic tests belong in the unified source delivery. The raw ZIPs, donor code, recovered source fragments, giant source indexes and detailed private evidence are not included. `_SourceLibrary` is a source collection, never the game/test installation. Exact identities and attribution are also in [SOURCE_LIBRARY_PROVENANCE.json](SOURCE_LIBRARY_PROVENANCE.json).
+
+The user identifies these eight inputs under `C:\Modding\Medieval 2 Total War Modding`: `WotNBalticEx`, `CRPFR.1`, `DLV`, `DLV Battle Balance`, `GR_Release_v1.0`, `Kingdoms Uncompromised`, `Roar of Conquest`, and `Deus-Lo-Vult-main`. The requested endpoint replaces these original folders with physical merged files containing all source contents, not links. Folder retirement remains pending the original Windows owner’s lossless coverage checks and recoverable preservation. The cloud coordinator has no Windows filesystem connector and has not modified or removed these folders. This does not authorize donor-code publication in the GitHub source distribution.
+
+The latest owner relay expands the target to a semantic asset hierarchy with shared textures and updated references, no active per-mod folders, and actual GUI-editor compatibility. The existing owner is inspecting constraints; none of those results is established by this metadata record.

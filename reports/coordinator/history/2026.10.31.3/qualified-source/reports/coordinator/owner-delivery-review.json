@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "edition": "2026.10.30.3",
+  "status": "accepted_inputs_pending_combined_qualification",
+  "source_anchor": "72bd500173a0ba7ca828a62d027c1e27ee9acbf6",
+  "selected_new_deliveries": [
+    {
+      "branch": "dlva/personalities/leader-succession-audit",
+      "commit": "e16ed496a463e29e4d52300af93864e04ae24d8a",
+      "original_audit_checks": 15,
+      "original_focused_tests": 10,
+      "owner_evidence_preserved": "Ascendance_AI/audits/history/leader-succession-e16ed49/",
+      "accepted_scope": "source leader/succession audit, not native fix"
+    },
+    {
+      "branch": "dlva/registry-personality/combined-responsibility",
+      "commit": "777d7b329a28422d88441251d47478ea250bd281",
+      "reviewed_structural_checks": 48,
+      "triage_actors": 13,
+      "triage_rows": 15,
+      "dated_claims": 5,
+      "packet_local_sources": 5,
+      "accepted_scope": "field-scoped research evidence; no canonical registry or personality changes",
+      "external_quotes_or_HTTP_bodies_independently_rechecked": false
+    }
+  ],
+  "reviewed_not_selected": {
+    "branch": "codex/worldward-studio-repository-20261030",
+    "commit": "12cf0d8217a851d5da715f80b6c6c0a5d8e4fb8e",
+    "scope": "33-line standalone plugin workflow guide",
+    "branch_preserved": true
+  },
+  "integration_review": {
+    "lifecycle_focused_tests_after_corrections": 22,
+    "research_focused_tests_after_corrections": 29,
+    "independent_peer_reproductions_closed": true,
+    "corrections": [
+      "Type-strict published actor, aggregate and fingerprint comparison, including after evidence regeneration.",
+      "Type-strict chronology and CSV/JSON comparison, strict SHA/HTTP metadata and finite JSON.",
+      "Malformed receipts return structured failure.",
+      "Exact reviewed baseline fingerprints cannot be substituted by changing the packet receipt."
+    ],
+    "native_cause_or_native_fix_inferred": false
+  },
+  "routing": "Existing three user-supplied owner chats remain registered; reported joint responsibility is delivery provenance, not independently confirmed reassignment.",
+  "forge_or_environment_published": false,
+  "native_tested": false
+}
