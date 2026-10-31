@@ -134,3 +134,9 @@ Relevant Latin clauses and subscription support two additional attributed assert
 printed-version comparison remains separate. No new event execution is added.
 Manuscript/signatory collation, damaged OCR and original muster remain open.
 Checks use the024process-gated receipt workflow; all starting states remain null.
+
+Batch026 adds1378curial-justice review inputs from Zutshi Appendix4–5.
+Three assertions separate petition,conditional relief and hearing from outcomes.
+Written9/17June labels are not certified issue/receipt dates; the editor’s
+production warning and internal date discrepancy remain explicit. No event or
+native ownership/tax/office instruction is added. Guard024awaits independentQA.
