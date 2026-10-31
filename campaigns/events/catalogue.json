@@ -243,5 +243,47 @@
       "persistent_state": "requires_verified_save_reload_adapter",
       "effects": []
     }
+  },
+  {
+    "id": "CE-1280-MOCLIN",
+    "title": "Moclín: narrated ambush, day unresolved",
+    "kind": "historical_context",
+    "date": {
+      "earliest": "1280-06-01",
+      "latest": "1280-06-30",
+      "precision": "range",
+      "calendar": "historical_Julian_label_no_conversion"
+    },
+    "bookmark_ids": [
+      "campaign_1280"
+    ],
+    "source_ids": [
+      "CES-028",
+      "CES-029",
+      "CES-030",
+      "CES-031"
+    ],
+    "entity_ids": [
+      "DLVA-0004",
+      "DLVA-0017"
+    ],
+    "actor_ids": [
+      "spain"
+    ],
+    "region_ids": [],
+    "summary": "June1280 historical context. Exact Moclín region mapping and day remain unresolved; no ruler death, casualties, victory, order merger or ownership change is executed.",
+    "review": "month_window_quoted_primary_and_critical_limits",
+    "dependencies": [],
+    "ordering": 10,
+    "execution": {
+      "adapter": null,
+      "state_key": "CE-1280-MOCLIN",
+      "frequency": "once_per_campaign",
+      "missing_actor": "block_gameplay_allow_context",
+      "pre_start": "context_only",
+      "on_boundary": "review_only",
+      "persistent_state": "requires_verified_save_reload_adapter",
+      "effects": []
+    }
   }
 ]

@@ -22,14 +22,14 @@ class TransoxianaTests(unittest.TestCase):
             self.assertTrue(regions[e['region_ids'][0]]['active']);self.assertEqual(e['kind'],'historical_context')
             self.assertEqual(e['execution']['effects'],[]);self.assertIsNone(e['execution']['adapter'])
     def test_new_duplicate_execution_key_rejects(self):
-        p=self.root/'campaigns/events/catalogue.json';e=b.read(self.root,str(p.relative_to(self.root)));e[-1]['execution']['state_key']=e[-2]['execution']['state_key'];p.write_text(json.dumps(e))
+        p=self.root/'campaigns/events/catalogue.json';e=b.read(self.root,str(p.relative_to(self.root)));next(x for x in e if x['id']=='CE-1220-SAMARKAND')['execution']['state_key']=next(x for x in e if x['id']=='CE-1220-BUKHARA')['execution']['state_key'];p.write_text(json.dumps(e))
         with self.assertRaises(ValueError):b.load_validate(self.root)
     def test_new_missing_region_rejects_without_bundle(self):
-        p=self.root/'campaigns/events/catalogue.json';e=b.read(self.root,str(p.relative_to(self.root)));e[-1]['region_ids']=['Unknown_Samarkand'];p.write_text(json.dumps(e));out=Path(self.tmp.name)/'out'
+        p=self.root/'campaigns/events/catalogue.json';e=b.read(self.root,str(p.relative_to(self.root)));next(x for x in e if x['id']=='CE-1220-SAMARKAND')['region_ids']=['Unknown_Samarkand'];p.write_text(json.dumps(e));out=Path(self.tmp.name)/'out'
         with self.assertRaises(ValueError):b.build(self.root,out)
         self.assertFalse(out.exists())
     def test_build_preserves_nine_starts_and_new_research(self):
-        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,6))
+        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,7))
         d=b.read(out,'campaign_1220/scenario-inputs.json');self.assertEqual(d['historical_research'][0]['packet']['id'],self.packet()['id'])
         self.assertIsNone(d['scenario']['exact_start_date']);self.assertTrue(all(x is None for x in d['scenario']['starting_state'].values()))
         self.assertTrue(self.packet()['native_adapter_blocked'])

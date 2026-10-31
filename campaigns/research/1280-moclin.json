@@ -1,0 +1,93 @@
+{
+  "schema_version": 2,
+  "id": "CR-1280-MOCLIN",
+  "bookmark_ids": [
+    "campaign_1280"
+  ],
+  "year": 1280,
+  "research_coverage": {
+    "earliest": "1280-01-01",
+    "latest": "1280-12-31",
+    "precision": "year",
+    "calendar": "historical_Julian_label_no_conversion"
+  },
+  "native_adapter_blocked": true,
+  "native_starting_state_applied": false,
+  "people": [
+    {
+      "id": "CP-GONZALO-RUIZ-GIRON",
+      "name": "Gonzalo Ruiz Girón, described as master of Santiago"
+    },
+    {
+      "id": "CP-SANCHO-INFANTE-1280",
+      "name": "Sancho, infante in the1280 campaign account"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CR1280-MOCLIN-ESCORT",
+      "person_id": "CP-SANCHO-INFANTE-1280",
+      "entity_id": "DLVA-0004",
+      "native_actor_id": null,
+      "role": "reported_foraging_escort_order",
+      "date_mode": "possible_occurrence",
+      "date": {
+        "earliest": "1280-06-01",
+        "latest": "1280-06-30",
+        "precision": "range",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-028",
+        "CES-029",
+        "CES-030"
+      ],
+      "source_locators": {
+        "CES-028": "421 quotation opening:escort for wood/grass gatherers",
+        "CES-029": "421 editorial22June date",
+        "CES-030": "Biografía paragraph, qualified23June identification"
+      },
+      "statement": "The quoted chronicle has Sancho order Gonzalo and other leaders to protect foragers.",
+      "limits": "Narrated order, not proof of a starting army, exact day, officer appointment or native command.",
+      "review": "quoted_narrative_with_open_chronology",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1280-MOCLIN-AMBUSH",
+      "person_id": "CP-GONZALO-RUIZ-GIRON",
+      "entity_id": "DLVA-0004",
+      "native_actor_id": null,
+      "role": "reported_ambush_context",
+      "date_mode": "possible_occurrence",
+      "date": {
+        "earliest": "1280-06-01",
+        "latest": "1280-06-30",
+        "precision": "range",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-028",
+        "CES-029",
+        "CES-030",
+        "CES-031"
+      ],
+      "source_locators": {
+        "CES-028": "421 quotation, pursuit/ambush/wounds and later death",
+        "CES-029": "421 editorial22June date",
+        "CES-030": "Biografía paragraph,23June",
+        "CES-031": "59 notes19–20, differing loss populations"
+      },
+      "statement": "The account describes an ambush, severe Santiago losses and wounds preceding the master’s later death.",
+      "limits": "No same-day death, precise losses, forced defeat, order extinction or automatic merger is certified.",
+      "review": "quoted_narrative_with_open_chronology",
+      "automatic_assignment": false
+    }
+  ],
+  "unresearched_fields": [
+    "Day reconciliation:accessed22/23June readings;21June lead in403Seville article uninspected",
+    "Full chronicle edition, manuscript and Arabic account comparison",
+    "Exact later death date, master tenure and institutional succession",
+    "Moclín has no verified exact crosswalk join; broader region not substituted",
+    "Starting rulers, holdings, armies, diplomacy and religious institutions"
+  ]
+}

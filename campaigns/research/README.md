@@ -202,3 +202,13 @@ policy checks now exercise six records; no validator or engine API is added.
 Oxford's chapter redirected to an inaccessible endpoint; Juvaini is an edited
 excerpt, with full Boyle/Persian collation pending. Next inspect detailed
 siege/citadel chronology or broaden1280 institutional/primary research.
+
+## Batch012: Moclín1280 narrative and limits
+
+The chronicle quotation accessed through Martínez Martín is a separate source
+layer from his22June commentary and Cervantes' qualified23June identification.
+A June-wide window preserves the disagreement;21June remains an uninspected
+403-source lead. The escort/ambush account distinguishes wounds from later death.
+Ayala's loss-population caution prevents turning reported totals into units.
+No forced outcome, institutional merger or exact Moclín region join is emitted.
+Full chronicle/manuscript and Arabic comparison remain open. Next1337 anchors.

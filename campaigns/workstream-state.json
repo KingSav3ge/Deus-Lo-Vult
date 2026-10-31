@@ -5,7 +5,7 @@
   "stage": "candidate_review_foundation_implemented_native_adapter_blocked",
   "canonical_native_changed": false,
   "runtime_tested": false,
-  "next_batch": "Reconcile1220 city/citadel stages with detailed Juvaini/Ibn al-Athir editions and calendar notes; primary army/deployment evidence remains absent. Then begin bounded1280 frontier research, preserving disputed dates.",
+  "next_batch": "Begin bounded1337 Aquitaine confiscation/diplomatic evidence; keep unresolved1280 day, casualty populations, death/tenure and exact map join open. Later1378/1415/1444 remain underdeveloped.",
   "batches": [
     {
       "id": "campaign-batch-001",
@@ -332,6 +332,33 @@
         "No armies, exact starts, religious population shares or ownership certified"
       ],
       "next_batch": "Reconcile1220 city/citadel stages with detailed Juvaini/Ibn al-Athir editions and calendar notes; primary army/deployment evidence remains absent. Then begin bounded1280 frontier research, preserving disputed dates."
+    },
+    {
+      "id": "campaign-batch-012",
+      "parent_commit": "caf87714c1e7f4338188c38af6b9ba1e4e235eb7",
+      "result_commit": null,
+      "scope": "First1280 Moclín narrative/context with day and loss-population uncertainty",
+      "substantive_changes": [
+        "Two assertions, four separate primary-quotation/editorial/critical source layers",
+        "One historical context record; no exact map join or executable effects",
+        "Five new regressions; catalogue-count and stable-ID test targeting updated; production validator unchanged"
+      ],
+      "validation": {
+        "tests_passed": 129,
+        "prior_tests": 124,
+        "new_tests": 5,
+        "scenarios": 9,
+        "catalogue_records": 7,
+        "validator_changed": false,
+        "native_runtime": "not_run",
+        "receipt": "campaigns/audit/batch-012-validation.json"
+      },
+      "limitations": [
+        "Primary quotation accessed through scholar, not full edition/manuscript",
+        "22/23June readings unreconciled;21June lead inaccessible",
+        "No death day, troop roster or institution merger certified"
+      ],
+      "next_batch": "Begin bounded1337 Aquitaine confiscation/diplomatic evidence; keep unresolved1280 day, casualty populations, death/tenure and exact map join open. Later1378/1415/1444 remain underdeveloped."
     }
   ],
   "bookmarks": [
@@ -380,9 +407,9 @@
       "year": 1280,
       "era": "middle_medieval",
       "exact_start_date": null,
-      "research": "pending",
+      "research": "field_scoped_moclin_context_chronology_open",
       "candidate_files": "review_inputs_implemented_not_native",
-      "event_catalogue": "empty_unresearched",
+      "event_catalogue": "one_month_window_historical_context",
       "native_runtime": "not_run"
     },
     {

@@ -51,7 +51,7 @@ class AcceptanceTests(unittest.TestCase):
             with self.assertRaises(ValueError):b.build(self.root,Path(self.tmp.name)/'out')
         self.assertFalse((Path(self.tmp.name)/'escaped').exists())
     def test_manifest_has_exactly_nine_canonical_bundles(self):
-        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,6))
+        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,7))
         expected={f'campaign_{y}/scenario-inputs.json' for y in b.YEARS}
         self.assertEqual(set(b.read(out,'BUILD.json')['outputs']),expected)
         self.assertEqual({p.name for p in out.iterdir() if p.is_dir()},{f'campaign_{y}' for y in b.YEARS})
