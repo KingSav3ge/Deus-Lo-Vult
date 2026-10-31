@@ -1,0 +1,3481 @@
+{
+  "schema_version": 1,
+  "scope": "Independent source compatibility QA delivery, not a combined release or native implementation.",
+  "input_commits": {
+    "canonical": "61422607177de62a4ea4b076778196146d21be43",
+    "campaign": "cba29c6f63b8e8eddd956c07df88347192738463",
+    "research": "bfe6f5490a958ead87038bbe7fe03e2ff8ea3415"
+  },
+  "input_identity_verified_against_git_objects": true,
+  "qa_branch": "dlva/qa/campaign-union-compatibility",
+  "validator_sha256": "b1b217e94e0076af275df25336922708c10404e3ba09758239668411319e40c7",
+  "helper_sha256": "ad41d195715181d082d5f0bae941ded2ee775900942893ccbaa3ec76cacd5a8a",
+  "unit_tests": {
+    "command": "python -B -m unittest discover -s tests -v",
+    "executed": 169,
+    "failed": 0,
+    "skipped": 0,
+    "new_mutation_tests": 29,
+    "log": "reports/qa/campaign-union-unit-tests.txt"
+  },
+  "independent_peer_review": {
+    "material_reproductions_now_rejected": 10,
+    "no_owner_or_native_data_edits": true
+  },
+  "result": {
+    "status": "PASS",
+    "implementation_status": "IMPLEMENTATION_PENDING",
+    "native_readiness": "BLOCKED",
+    "checks": {
+      "canonical_registry_actor_source_counts_are_consistent": true,
+      "canonical_links_remain_research_without_automatic_ownership": true,
+      "ledger_names_reviewed_baseline_branch_and_pending_stage": true,
+      "nine_selected_ids_years_eras_are_exact_and_typed": true,
+      "three_groups_preserve_selected_years_not_alternatives": true,
+      "exact_bookmark_dates_remain_unselected_and_native_unverified": true,
+      "selected_campaign_statuses_do_not_claim_completed_research_or_native_delivery": true,
+      "campaign_ledger_matches_selected_ids_years_eras_and_unknown_dates": true,
+      "campaign_implementation_is_pending_not_scenario_delivery": true,
+      "legacy_aliases_are_context_not_extra_selected_campaigns": true,
+      "canonical_1180_fixture_and_research_dates_are_preserved": true,
+      "support_cutoffs_do_not_become_automatic_stops": true,
+      "native_fixture_retains_declared_end_date_and_literal_timescale": true,
+      "seven_union_candidates_have_stable_unique_existing_ids": true,
+      "union_candidate_csv_json_cells_preserve_types": true,
+      "union_design_preserves_research_links_and_no_native_allocation": true,
+      "swiss_source_is_scoped_packet_metadata_not_live_certification": true,
+      "hanseatic_identity_and_formation_dates_remain_unallocated_unknown": true,
+      "hanseatic_design_claims_no_runtime_ownership_or_numeric_changes": true,
+      "hanseatic_phase_rationale_is_text_without_numeric_engine_parameters": true,
+      "six_hanseatic_claims_join_three_unique_packet_sources": true,
+      "hanseatic_claim_csv_json_cells_preserve_types": true,
+      "hanseatic_claims_have_scoped_locators_and_design_interpretations": true,
+      "hanseatic_source_metadata_is_typed_without_external_readback": true,
+      "packet_sources_are_separate_from_canonical_catalogue": true,
+      "33_formation_designs_remain_research_not_automatic_runtime": true,
+      "lombard_unknown_end_and_later_ended_context_are_preserved": true,
+      "72_context_cells_remain_descriptive_and_implementation_blocked": true,
+      "descriptive_year_relations_match_reviewed_72_cell_context": true
+    },
+    "findings": [
+      "Five proposals have no engine allocation: Swiss, Livonian, Lezhe, Wendat and Hansa. Existing research links do not approve a union slot.",
+      "The first five selected years precede the Swiss1291 milestone. Pre-union umbrellas are explicit gameplay abstractions, not historical-presence evidence.",
+      "Lombard null end_year is not perpetual validity: end precision is after1250 unresolved and1320/1548 source snapshots say ended_or_transformed.",
+      "Haudenosaunee chronology is disputed. Hansa formation remains gradual/unknown;1669 is a last convention, not automatic dissolution.",
+      "Legacy1453 remains reference context;1282 and1368 are not selected. January research views and the summer1180 editor fixture remain distinct.",
+      "Source metadata and short excerpts are recorded evidence, not independently re-fetched quotations or certified history. All72 native integrations remain blocked."
+    ],
+    "inputs": {
+      "canonical:CURRENT-BUILD.json": {
+        "bytes": 67618,
+        "sha256": "3062e41dc69fde3f2a678f6d2f97fe0a893df5eeeea59d7a14904d93e40e5ef1"
+      },
+      "canonical:config/campaign-bookmarks.json": {
+        "bytes": 2675,
+        "sha256": "b38724fdc032e54070ba5cfcad7de98b8090659d19ec84868873af72d26e8dee"
+      },
+      "canonical:CAMPAIGN-SUPPORT-POLICY.json": {
+        "bytes": 939,
+        "sha256": "712822c2d0e155b4ee7301e30bf7f869ca9480494f844617925eb07fdfefe634"
+      },
+      "canonical:FACTION-ROSTER.csv": {
+        "bytes": 36611,
+        "sha256": "7a90bf84daf446bd29a05d426fa80d6072312a4cff54ce9ecb95eb4867bc4e2c"
+      },
+      "canonical:historical-registry/faction-registry.json": {
+        "bytes": 704846,
+        "sha256": "1f44e5b8aebd9eeeb83e05da9e533f109352c309b78a91395de7ef900ee5ee9f"
+      },
+      "canonical:historical-registry/registry-datasets.json": {
+        "bytes": 2225802,
+        "sha256": "a7935bc4f9efc90e75fa2327e5dd9c8f2c1bf6b9536f20e41ef2c0308cd5ad4d"
+      },
+      "canonical:historical-registry/formation-event-designs.json": {
+        "bytes": 62910,
+        "sha256": "1f94f6da762d527c746974efe2d96b5d64f807bacc436c4589475955b145b57c"
+      },
+      "canonical:data/world/maps/campaign/Ascendance_Editing/descr_strat.txt": {
+        "bytes": 81722,
+        "sha256": "1f2ffbe942bae3ddfd6f33d92ff0d1a4eff730bac18a61cc318123bbe8fd4bd3"
+      },
+      "campaign:config/campaign-bookmarks.json": {
+        "bytes": 6893,
+        "sha256": "820d5fe11a06eb70e14c1fb8521c3822c603db394316f04ed262acc55180204c"
+      },
+      "campaign:campaigns/workstream-state.json": {
+        "bytes": 3023,
+        "sha256": "f070ec7f15b1d7565d19de634afebbf0ec9b8d84a6347f391800f03a64e858bf"
+      },
+      "research:historical-registry/research/union-faction-design/candidates.json": {
+        "bytes": 2765,
+        "sha256": "df4f4f1e2709acf439cfef2f2d5b4a2d96a812860523b93feb1352ac516eea98"
+      },
+      "research:historical-registry/research/union-faction-design/candidates.csv": {
+        "bytes": 1312,
+        "sha256": "594d614cec7d1d8cb9425362de05bacb48ae90d52932f4dae2e670f9a73482a7"
+      },
+      "research:historical-registry/research/union-faction-design/swiss-source.json": {
+        "bytes": 647,
+        "sha256": "506bed86f6bb5a493c2bfd6d16df7b3fc142c921a5786484aab7c8f609330c17"
+      },
+      "research:historical-registry/research/union-faction-design/hanseatic-league/faction-proposal.json": {
+        "bytes": 1628,
+        "sha256": "ad2f30aa02dc6c2bc054a20ed62438e51a74f0e34b39906e5d90624ed3db88cc"
+      },
+      "research:historical-registry/research/union-faction-design/hanseatic-league/claims.json": {
+        "bytes": 2657,
+        "sha256": "d73c63bf49e714268ae33b4285f97d3dbb8ddf8a17881477caf0913b220f803f"
+      },
+      "research:historical-registry/research/union-faction-design/hanseatic-league/claims.csv": {
+        "bytes": 1931,
+        "sha256": "86ffd9a0b9550becabd954211ae8cf5231a993e184cc15bd35d74a7afe6497ed"
+      },
+      "research:historical-registry/research/union-faction-design/hanseatic-league/sources.json": {
+        "bytes": 1425,
+        "sha256": "d6e079fbe5e5571c6fc0dfef70789d09bff04369a1a4e39af6f3d3cb669aab88"
+      }
+    },
+    "proposal_year_context": [
+      {
+        "proposal_key": "DLVA-0052",
+        "proposal_name": "Swiss Confederation",
+        "bookmark_id": "campaign_1066",
+        "year": 1066,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0052",
+        "recorded_start_year": 1291,
+        "recorded_end_year": 1798,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0052",
+        "proposal_name": "Swiss Confederation",
+        "bookmark_id": "campaign_1096",
+        "year": 1096,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0052",
+        "recorded_start_year": 1291,
+        "recorded_end_year": 1798,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0052",
+        "proposal_name": "Swiss Confederation",
+        "bookmark_id": "campaign_1185",
+        "year": 1185,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0052",
+        "recorded_start_year": 1291,
+        "recorded_end_year": 1798,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0052",
+        "proposal_name": "Swiss Confederation",
+        "bookmark_id": "campaign_1220",
+        "year": 1220,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0052",
+        "recorded_start_year": 1291,
+        "recorded_end_year": 1798,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0052",
+        "proposal_name": "Swiss Confederation",
+        "bookmark_id": "campaign_1280",
+        "year": 1280,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0052",
+        "recorded_start_year": 1291,
+        "recorded_end_year": 1798,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0052",
+        "proposal_name": "Swiss Confederation",
+        "bookmark_id": "campaign_1337",
+        "year": 1337,
+        "recorded_year_relation": "after_recorded_start_not_presence_certification",
+        "canonical_entity_id": "DLVA-0052",
+        "recorded_start_year": 1291,
+        "recorded_end_year": 1798,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0052",
+        "proposal_name": "Swiss Confederation",
+        "bookmark_id": "campaign_1378",
+        "year": 1378,
+        "recorded_year_relation": "after_recorded_start_not_presence_certification",
+        "canonical_entity_id": "DLVA-0052",
+        "recorded_start_year": 1291,
+        "recorded_end_year": 1798,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0052",
+        "proposal_name": "Swiss Confederation",
+        "bookmark_id": "campaign_1415",
+        "year": 1415,
+        "recorded_year_relation": "after_recorded_start_not_presence_certification",
+        "canonical_entity_id": "DLVA-0052",
+        "recorded_start_year": 1291,
+        "recorded_end_year": 1798,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0052",
+        "proposal_name": "Swiss Confederation",
+        "bookmark_id": "campaign_1444",
+        "year": 1444,
+        "recorded_year_relation": "after_recorded_start_not_presence_certification",
+        "canonical_entity_id": "DLVA-0052",
+        "recorded_start_year": 1291,
+        "recorded_end_year": 1798,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0365",
+        "proposal_name": "Lombard League",
+        "bookmark_id": "campaign_1066",
+        "year": 1066,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0365",
+        "recorded_start_year": 1167,
+        "recorded_end_year": null,
+        "start_precision": "year_institutional_milestone",
+        "end_precision": "after_1250_not_day_resolved",
+        "engine_research_links": [
+          "milan"
+        ],
+        "identity_relation": "league_reference",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": "League formation milestone is later; northern Italian communities themselves already existed."
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "present",
+            "political_conditions": "Rebuilt Milan and the league are distinct institutions within the 1177–1183 truce context. The Peace of Constance is still future; individual officeholders and territorial jurisdiction remain unverified."
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": "League ceased after 1250; communal governance gave way to signorial rule. This does not date extinction of Milanese people or transfer league territory to the duchy."
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": "League ceased after 1250; communal governance gave way to signorial rule. This does not date extinction of Milanese people or transfer league territory to the duchy."
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0365",
+        "proposal_name": "Lombard League",
+        "bookmark_id": "campaign_1096",
+        "year": 1096,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0365",
+        "recorded_start_year": 1167,
+        "recorded_end_year": null,
+        "start_precision": "year_institutional_milestone",
+        "end_precision": "after_1250_not_day_resolved",
+        "engine_research_links": [
+          "milan"
+        ],
+        "identity_relation": "league_reference",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": "League formation milestone is later; northern Italian communities themselves already existed."
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "present",
+            "political_conditions": "Rebuilt Milan and the league are distinct institutions within the 1177–1183 truce context. The Peace of Constance is still future; individual officeholders and territorial jurisdiction remain unverified."
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": "League ceased after 1250; communal governance gave way to signorial rule. This does not date extinction of Milanese people or transfer league territory to the duchy."
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": "League ceased after 1250; communal governance gave way to signorial rule. This does not date extinction of Milanese people or transfer league territory to the duchy."
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0365",
+        "proposal_name": "Lombard League",
+        "bookmark_id": "campaign_1185",
+        "year": 1185,
+        "recorded_year_relation": "after_recorded_start_not_presence_certification",
+        "canonical_entity_id": "DLVA-0365",
+        "recorded_start_year": 1167,
+        "recorded_end_year": null,
+        "start_precision": "year_institutional_milestone",
+        "end_precision": "after_1250_not_day_resolved",
+        "engine_research_links": [
+          "milan"
+        ],
+        "identity_relation": "league_reference",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": "League formation milestone is later; northern Italian communities themselves already existed."
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "present",
+            "political_conditions": "Rebuilt Milan and the league are distinct institutions within the 1177–1183 truce context. The Peace of Constance is still future; individual officeholders and territorial jurisdiction remain unverified."
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": "League ceased after 1250; communal governance gave way to signorial rule. This does not date extinction of Milanese people or transfer league territory to the duchy."
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": "League ceased after 1250; communal governance gave way to signorial rule. This does not date extinction of Milanese people or transfer league territory to the duchy."
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0365",
+        "proposal_name": "Lombard League",
+        "bookmark_id": "campaign_1220",
+        "year": 1220,
+        "recorded_year_relation": "after_recorded_start_not_presence_certification",
+        "canonical_entity_id": "DLVA-0365",
+        "recorded_start_year": 1167,
+        "recorded_end_year": null,
+        "start_precision": "year_institutional_milestone",
+        "end_precision": "after_1250_not_day_resolved",
+        "engine_research_links": [
+          "milan"
+        ],
+        "identity_relation": "league_reference",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": "League formation milestone is later; northern Italian communities themselves already existed."
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "present",
+            "political_conditions": "Rebuilt Milan and the league are distinct institutions within the 1177–1183 truce context. The Peace of Constance is still future; individual officeholders and territorial jurisdiction remain unverified."
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": "League ceased after 1250; communal governance gave way to signorial rule. This does not date extinction of Milanese people or transfer league territory to the duchy."
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": "League ceased after 1250; communal governance gave way to signorial rule. This does not date extinction of Milanese people or transfer league territory to the duchy."
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0365",
+        "proposal_name": "Lombard League",
+        "bookmark_id": "campaign_1280",
+        "year": 1280,
+        "recorded_year_relation": "after_recorded_start_not_presence_certification",
+        "canonical_entity_id": "DLVA-0365",
+        "recorded_start_year": 1167,
+        "recorded_end_year": null,
+        "start_precision": "year_institutional_milestone",
+        "end_precision": "after_1250_not_day_resolved",
+        "engine_research_links": [
+          "milan"
+        ],
+        "identity_relation": "league_reference",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": "League formation milestone is later; northern Italian communities themselves already existed."
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "present",
+            "political_conditions": "Rebuilt Milan and the league are distinct institutions within the 1177–1183 truce context. The Peace of Constance is still future; individual officeholders and territorial jurisdiction remain unverified."
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": "League ceased after 1250; communal governance gave way to signorial rule. This does not date extinction of Milanese people or transfer league territory to the duchy."
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": "League ceased after 1250; communal governance gave way to signorial rule. This does not date extinction of Milanese people or transfer league territory to the duchy."
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0365",
+        "proposal_name": "Lombard League",
+        "bookmark_id": "campaign_1337",
+        "year": 1337,
+        "recorded_year_relation": "after_recorded_start_not_presence_certification",
+        "canonical_entity_id": "DLVA-0365",
+        "recorded_start_year": 1167,
+        "recorded_end_year": null,
+        "start_precision": "year_institutional_milestone",
+        "end_precision": "after_1250_not_day_resolved",
+        "engine_research_links": [
+          "milan"
+        ],
+        "identity_relation": "league_reference",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": "League formation milestone is later; northern Italian communities themselves already existed."
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "present",
+            "political_conditions": "Rebuilt Milan and the league are distinct institutions within the 1177–1183 truce context. The Peace of Constance is still future; individual officeholders and territorial jurisdiction remain unverified."
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": "League ceased after 1250; communal governance gave way to signorial rule. This does not date extinction of Milanese people or transfer league territory to the duchy."
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": "League ceased after 1250; communal governance gave way to signorial rule. This does not date extinction of Milanese people or transfer league territory to the duchy."
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0365",
+        "proposal_name": "Lombard League",
+        "bookmark_id": "campaign_1378",
+        "year": 1378,
+        "recorded_year_relation": "after_recorded_start_not_presence_certification",
+        "canonical_entity_id": "DLVA-0365",
+        "recorded_start_year": 1167,
+        "recorded_end_year": null,
+        "start_precision": "year_institutional_milestone",
+        "end_precision": "after_1250_not_day_resolved",
+        "engine_research_links": [
+          "milan"
+        ],
+        "identity_relation": "league_reference",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": "League formation milestone is later; northern Italian communities themselves already existed."
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "present",
+            "political_conditions": "Rebuilt Milan and the league are distinct institutions within the 1177–1183 truce context. The Peace of Constance is still future; individual officeholders and territorial jurisdiction remain unverified."
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": "League ceased after 1250; communal governance gave way to signorial rule. This does not date extinction of Milanese people or transfer league territory to the duchy."
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": "League ceased after 1250; communal governance gave way to signorial rule. This does not date extinction of Milanese people or transfer league territory to the duchy."
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0365",
+        "proposal_name": "Lombard League",
+        "bookmark_id": "campaign_1415",
+        "year": 1415,
+        "recorded_year_relation": "after_recorded_start_not_presence_certification",
+        "canonical_entity_id": "DLVA-0365",
+        "recorded_start_year": 1167,
+        "recorded_end_year": null,
+        "start_precision": "year_institutional_milestone",
+        "end_precision": "after_1250_not_day_resolved",
+        "engine_research_links": [
+          "milan"
+        ],
+        "identity_relation": "league_reference",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": "League formation milestone is later; northern Italian communities themselves already existed."
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "present",
+            "political_conditions": "Rebuilt Milan and the league are distinct institutions within the 1177–1183 truce context. The Peace of Constance is still future; individual officeholders and territorial jurisdiction remain unverified."
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": "League ceased after 1250; communal governance gave way to signorial rule. This does not date extinction of Milanese people or transfer league territory to the duchy."
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": "League ceased after 1250; communal governance gave way to signorial rule. This does not date extinction of Milanese people or transfer league territory to the duchy."
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0365",
+        "proposal_name": "Lombard League",
+        "bookmark_id": "campaign_1444",
+        "year": 1444,
+        "recorded_year_relation": "after_recorded_start_not_presence_certification",
+        "canonical_entity_id": "DLVA-0365",
+        "recorded_start_year": 1167,
+        "recorded_end_year": null,
+        "start_precision": "year_institutional_milestone",
+        "end_precision": "after_1250_not_day_resolved",
+        "engine_research_links": [
+          "milan"
+        ],
+        "identity_relation": "league_reference",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": "League formation milestone is later; northern Italian communities themselves already existed."
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "present",
+            "political_conditions": "Rebuilt Milan and the league are distinct institutions within the 1177–1183 truce context. The Peace of Constance is still future; individual officeholders and territorial jurisdiction remain unverified."
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": "League ceased after 1250; communal governance gave way to signorial rule. This does not date extinction of Milanese people or transfer league territory to the duchy."
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": "League ceased after 1250; communal governance gave way to signorial rule. This does not date extinction of Milanese people or transfer league territory to the duchy."
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0105",
+        "proposal_name": "Livonian Confederation",
+        "bookmark_id": "campaign_1066",
+        "year": 1066,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0105",
+        "recorded_start_year": 1435,
+        "recorded_end_year": 1561,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0105",
+        "proposal_name": "Livonian Confederation",
+        "bookmark_id": "campaign_1096",
+        "year": 1096,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0105",
+        "recorded_start_year": 1435,
+        "recorded_end_year": 1561,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0105",
+        "proposal_name": "Livonian Confederation",
+        "bookmark_id": "campaign_1185",
+        "year": 1185,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0105",
+        "recorded_start_year": 1435,
+        "recorded_end_year": 1561,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0105",
+        "proposal_name": "Livonian Confederation",
+        "bookmark_id": "campaign_1220",
+        "year": 1220,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0105",
+        "recorded_start_year": 1435,
+        "recorded_end_year": 1561,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0105",
+        "proposal_name": "Livonian Confederation",
+        "bookmark_id": "campaign_1280",
+        "year": 1280,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0105",
+        "recorded_start_year": 1435,
+        "recorded_end_year": 1561,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0105",
+        "proposal_name": "Livonian Confederation",
+        "bookmark_id": "campaign_1337",
+        "year": 1337,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0105",
+        "recorded_start_year": 1435,
+        "recorded_end_year": 1561,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0105",
+        "proposal_name": "Livonian Confederation",
+        "bookmark_id": "campaign_1378",
+        "year": 1378,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0105",
+        "recorded_start_year": 1435,
+        "recorded_end_year": 1561,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0105",
+        "proposal_name": "Livonian Confederation",
+        "bookmark_id": "campaign_1415",
+        "year": 1415,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0105",
+        "recorded_start_year": 1435,
+        "recorded_end_year": 1561,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0105",
+        "proposal_name": "Livonian Confederation",
+        "bookmark_id": "campaign_1444",
+        "year": 1444,
+        "recorded_year_relation": "after_recorded_start_not_presence_certification",
+        "canonical_entity_id": "DLVA-0105",
+        "recorded_start_year": 1435,
+        "recorded_end_year": 1561,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0130",
+        "proposal_name": "League of Lezhë",
+        "bookmark_id": "campaign_1066",
+        "year": 1066,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0130",
+        "recorded_start_year": 1444,
+        "recorded_end_year": 1479,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0130",
+        "proposal_name": "League of Lezhë",
+        "bookmark_id": "campaign_1096",
+        "year": 1096,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0130",
+        "recorded_start_year": 1444,
+        "recorded_end_year": 1479,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0130",
+        "proposal_name": "League of Lezhë",
+        "bookmark_id": "campaign_1185",
+        "year": 1185,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0130",
+        "recorded_start_year": 1444,
+        "recorded_end_year": 1479,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0130",
+        "proposal_name": "League of Lezhë",
+        "bookmark_id": "campaign_1220",
+        "year": 1220,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0130",
+        "recorded_start_year": 1444,
+        "recorded_end_year": 1479,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0130",
+        "proposal_name": "League of Lezhë",
+        "bookmark_id": "campaign_1280",
+        "year": 1280,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0130",
+        "recorded_start_year": 1444,
+        "recorded_end_year": 1479,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0130",
+        "proposal_name": "League of Lezhë",
+        "bookmark_id": "campaign_1337",
+        "year": 1337,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0130",
+        "recorded_start_year": 1444,
+        "recorded_end_year": 1479,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0130",
+        "proposal_name": "League of Lezhë",
+        "bookmark_id": "campaign_1378",
+        "year": 1378,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0130",
+        "recorded_start_year": 1444,
+        "recorded_end_year": 1479,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0130",
+        "proposal_name": "League of Lezhë",
+        "bookmark_id": "campaign_1415",
+        "year": 1415,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0130",
+        "recorded_start_year": 1444,
+        "recorded_end_year": 1479,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0130",
+        "proposal_name": "League of Lezhë",
+        "bookmark_id": "campaign_1444",
+        "year": 1444,
+        "recorded_year_relation": "same_year_as_recorded_start",
+        "canonical_entity_id": "DLVA-0130",
+        "recorded_start_year": 1444,
+        "recorded_end_year": 1479,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0271",
+        "proposal_name": "Tlaxcalan Confederation",
+        "bookmark_id": "campaign_1066",
+        "year": 1066,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0271",
+        "recorded_start_year": 1300,
+        "recorded_end_year": 1521,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [
+          "tlaxcalans"
+        ],
+        "identity_relation": "same_later_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0271",
+        "proposal_name": "Tlaxcalan Confederation",
+        "bookmark_id": "campaign_1096",
+        "year": 1096,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0271",
+        "recorded_start_year": 1300,
+        "recorded_end_year": 1521,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [
+          "tlaxcalans"
+        ],
+        "identity_relation": "same_later_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0271",
+        "proposal_name": "Tlaxcalan Confederation",
+        "bookmark_id": "campaign_1185",
+        "year": 1185,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0271",
+        "recorded_start_year": 1300,
+        "recorded_end_year": 1521,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [
+          "tlaxcalans"
+        ],
+        "identity_relation": "same_later_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0271",
+        "proposal_name": "Tlaxcalan Confederation",
+        "bookmark_id": "campaign_1220",
+        "year": 1220,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0271",
+        "recorded_start_year": 1300,
+        "recorded_end_year": 1521,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [
+          "tlaxcalans"
+        ],
+        "identity_relation": "same_later_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0271",
+        "proposal_name": "Tlaxcalan Confederation",
+        "bookmark_id": "campaign_1280",
+        "year": 1280,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0271",
+        "recorded_start_year": 1300,
+        "recorded_end_year": 1521,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [
+          "tlaxcalans"
+        ],
+        "identity_relation": "same_later_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0271",
+        "proposal_name": "Tlaxcalan Confederation",
+        "bookmark_id": "campaign_1337",
+        "year": 1337,
+        "recorded_year_relation": "after_recorded_start_not_presence_certification",
+        "canonical_entity_id": "DLVA-0271",
+        "recorded_start_year": 1300,
+        "recorded_end_year": 1521,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [
+          "tlaxcalans"
+        ],
+        "identity_relation": "same_later_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0271",
+        "proposal_name": "Tlaxcalan Confederation",
+        "bookmark_id": "campaign_1378",
+        "year": 1378,
+        "recorded_year_relation": "after_recorded_start_not_presence_certification",
+        "canonical_entity_id": "DLVA-0271",
+        "recorded_start_year": 1300,
+        "recorded_end_year": 1521,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [
+          "tlaxcalans"
+        ],
+        "identity_relation": "same_later_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0271",
+        "proposal_name": "Tlaxcalan Confederation",
+        "bookmark_id": "campaign_1415",
+        "year": 1415,
+        "recorded_year_relation": "after_recorded_start_not_presence_certification",
+        "canonical_entity_id": "DLVA-0271",
+        "recorded_start_year": 1300,
+        "recorded_end_year": 1521,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [
+          "tlaxcalans"
+        ],
+        "identity_relation": "same_later_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0271",
+        "proposal_name": "Tlaxcalan Confederation",
+        "bookmark_id": "campaign_1444",
+        "year": 1444,
+        "recorded_year_relation": "after_recorded_start_not_presence_certification",
+        "canonical_entity_id": "DLVA-0271",
+        "recorded_start_year": 1300,
+        "recorded_end_year": 1521,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [
+          "tlaxcalans"
+        ],
+        "identity_relation": "same_later_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "ended_or_transformed",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0277",
+        "proposal_name": "Haudenosaunee Confederacy",
+        "bookmark_id": "campaign_1066",
+        "year": 1066,
+        "recorded_year_relation": "unknown_start",
+        "canonical_entity_id": "DLVA-0277",
+        "recorded_start_year": null,
+        "recorded_end_year": null,
+        "start_precision": "disputed",
+        "end_precision": "year_inherited",
+        "engine_research_links": [
+          "dlva_haudenosaunee"
+        ],
+        "identity_relation": "later_confederacy_not_1180_iroquoian_communities",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0277",
+        "proposal_name": "Haudenosaunee Confederacy",
+        "bookmark_id": "campaign_1096",
+        "year": 1096,
+        "recorded_year_relation": "unknown_start",
+        "canonical_entity_id": "DLVA-0277",
+        "recorded_start_year": null,
+        "recorded_end_year": null,
+        "start_precision": "disputed",
+        "end_precision": "year_inherited",
+        "engine_research_links": [
+          "dlva_haudenosaunee"
+        ],
+        "identity_relation": "later_confederacy_not_1180_iroquoian_communities",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0277",
+        "proposal_name": "Haudenosaunee Confederacy",
+        "bookmark_id": "campaign_1185",
+        "year": 1185,
+        "recorded_year_relation": "unknown_start",
+        "canonical_entity_id": "DLVA-0277",
+        "recorded_start_year": null,
+        "recorded_end_year": null,
+        "start_precision": "disputed",
+        "end_precision": "year_inherited",
+        "engine_research_links": [
+          "dlva_haudenosaunee"
+        ],
+        "identity_relation": "later_confederacy_not_1180_iroquoian_communities",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0277",
+        "proposal_name": "Haudenosaunee Confederacy",
+        "bookmark_id": "campaign_1220",
+        "year": 1220,
+        "recorded_year_relation": "unknown_start",
+        "canonical_entity_id": "DLVA-0277",
+        "recorded_start_year": null,
+        "recorded_end_year": null,
+        "start_precision": "disputed",
+        "end_precision": "year_inherited",
+        "engine_research_links": [
+          "dlva_haudenosaunee"
+        ],
+        "identity_relation": "later_confederacy_not_1180_iroquoian_communities",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0277",
+        "proposal_name": "Haudenosaunee Confederacy",
+        "bookmark_id": "campaign_1280",
+        "year": 1280,
+        "recorded_year_relation": "unknown_start",
+        "canonical_entity_id": "DLVA-0277",
+        "recorded_start_year": null,
+        "recorded_end_year": null,
+        "start_precision": "disputed",
+        "end_precision": "year_inherited",
+        "engine_research_links": [
+          "dlva_haudenosaunee"
+        ],
+        "identity_relation": "later_confederacy_not_1180_iroquoian_communities",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0277",
+        "proposal_name": "Haudenosaunee Confederacy",
+        "bookmark_id": "campaign_1337",
+        "year": 1337,
+        "recorded_year_relation": "unknown_start",
+        "canonical_entity_id": "DLVA-0277",
+        "recorded_start_year": null,
+        "recorded_end_year": null,
+        "start_precision": "disputed",
+        "end_precision": "year_inherited",
+        "engine_research_links": [
+          "dlva_haudenosaunee"
+        ],
+        "identity_relation": "later_confederacy_not_1180_iroquoian_communities",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0277",
+        "proposal_name": "Haudenosaunee Confederacy",
+        "bookmark_id": "campaign_1378",
+        "year": 1378,
+        "recorded_year_relation": "unknown_start",
+        "canonical_entity_id": "DLVA-0277",
+        "recorded_start_year": null,
+        "recorded_end_year": null,
+        "start_precision": "disputed",
+        "end_precision": "year_inherited",
+        "engine_research_links": [
+          "dlva_haudenosaunee"
+        ],
+        "identity_relation": "later_confederacy_not_1180_iroquoian_communities",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0277",
+        "proposal_name": "Haudenosaunee Confederacy",
+        "bookmark_id": "campaign_1415",
+        "year": 1415,
+        "recorded_year_relation": "unknown_start",
+        "canonical_entity_id": "DLVA-0277",
+        "recorded_start_year": null,
+        "recorded_end_year": null,
+        "start_precision": "disputed",
+        "end_precision": "year_inherited",
+        "engine_research_links": [
+          "dlva_haudenosaunee"
+        ],
+        "identity_relation": "later_confederacy_not_1180_iroquoian_communities",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0277",
+        "proposal_name": "Haudenosaunee Confederacy",
+        "bookmark_id": "campaign_1444",
+        "year": 1444,
+        "recorded_year_relation": "unknown_start",
+        "canonical_entity_id": "DLVA-0277",
+        "recorded_start_year": null,
+        "recorded_end_year": null,
+        "start_precision": "disputed",
+        "end_precision": "year_inherited",
+        "engine_research_links": [
+          "dlva_haudenosaunee"
+        ],
+        "identity_relation": "later_confederacy_not_1180_iroquoian_communities",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "uncertain",
+            "political_conditions": "Competing traditions and scholarly dates prevent a single authoritative start-year gate."
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0278",
+        "proposal_name": "Wendat Confederacy",
+        "bookmark_id": "campaign_1066",
+        "year": 1066,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0278",
+        "recorded_start_year": 1400,
+        "recorded_end_year": 1649,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0278",
+        "proposal_name": "Wendat Confederacy",
+        "bookmark_id": "campaign_1096",
+        "year": 1096,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0278",
+        "recorded_start_year": 1400,
+        "recorded_end_year": 1649,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0278",
+        "proposal_name": "Wendat Confederacy",
+        "bookmark_id": "campaign_1185",
+        "year": 1185,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0278",
+        "recorded_start_year": 1400,
+        "recorded_end_year": 1649,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0278",
+        "proposal_name": "Wendat Confederacy",
+        "bookmark_id": "campaign_1220",
+        "year": 1220,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0278",
+        "recorded_start_year": 1400,
+        "recorded_end_year": 1649,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0278",
+        "proposal_name": "Wendat Confederacy",
+        "bookmark_id": "campaign_1280",
+        "year": 1280,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0278",
+        "recorded_start_year": 1400,
+        "recorded_end_year": 1649,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0278",
+        "proposal_name": "Wendat Confederacy",
+        "bookmark_id": "campaign_1337",
+        "year": 1337,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0278",
+        "recorded_start_year": 1400,
+        "recorded_end_year": 1649,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0278",
+        "proposal_name": "Wendat Confederacy",
+        "bookmark_id": "campaign_1378",
+        "year": 1378,
+        "recorded_year_relation": "before_recorded_start",
+        "canonical_entity_id": "DLVA-0278",
+        "recorded_start_year": 1400,
+        "recorded_end_year": 1649,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0278",
+        "proposal_name": "Wendat Confederacy",
+        "bookmark_id": "campaign_1415",
+        "year": 1415,
+        "recorded_year_relation": "after_recorded_start_not_presence_certification",
+        "canonical_entity_id": "DLVA-0278",
+        "recorded_start_year": 1400,
+        "recorded_end_year": 1649,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "DLVA-0278",
+        "proposal_name": "Wendat Confederacy",
+        "bookmark_id": "campaign_1444",
+        "year": 1444,
+        "recorded_year_relation": "after_recorded_start_not_presence_certification",
+        "canonical_entity_id": "DLVA-0278",
+        "recorded_start_year": 1400,
+        "recorded_end_year": 1649,
+        "start_precision": "year_inherited",
+        "end_precision": "year_inherited",
+        "engine_research_links": [],
+        "identity_relation": "no_registered_editor_identity",
+        "canonical_snapshot_context_not_bookmark_proof": [
+          {
+            "snapshot_date": "1000-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1180-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1320-01-01",
+            "presence": "not_yet",
+            "political_conditions": null
+          },
+          {
+            "snapshot_date": "1548-01-01",
+            "presence": "provisional_present",
+            "political_conditions": null
+          }
+        ],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "union-hanseatic-league",
+        "proposal_name": "Hanseatic League",
+        "bookmark_id": "campaign_1066",
+        "year": 1066,
+        "recorded_year_relation": "unknown_start",
+        "canonical_entity_id": null,
+        "recorded_start_year": null,
+        "recorded_end_year": null,
+        "start_precision": "gradual_formation_not_single_year",
+        "end_precision": "no_formal_dissolution_date",
+        "engine_research_links": [],
+        "identity_relation": "no_canonical_identity_allocated",
+        "canonical_snapshot_context_not_bookmark_proof": [],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "union-hanseatic-league",
+        "proposal_name": "Hanseatic League",
+        "bookmark_id": "campaign_1096",
+        "year": 1096,
+        "recorded_year_relation": "unknown_start",
+        "canonical_entity_id": null,
+        "recorded_start_year": null,
+        "recorded_end_year": null,
+        "start_precision": "gradual_formation_not_single_year",
+        "end_precision": "no_formal_dissolution_date",
+        "engine_research_links": [],
+        "identity_relation": "no_canonical_identity_allocated",
+        "canonical_snapshot_context_not_bookmark_proof": [],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "union-hanseatic-league",
+        "proposal_name": "Hanseatic League",
+        "bookmark_id": "campaign_1185",
+        "year": 1185,
+        "recorded_year_relation": "unknown_start",
+        "canonical_entity_id": null,
+        "recorded_start_year": null,
+        "recorded_end_year": null,
+        "start_precision": "gradual_formation_not_single_year",
+        "end_precision": "no_formal_dissolution_date",
+        "engine_research_links": [],
+        "identity_relation": "no_canonical_identity_allocated",
+        "canonical_snapshot_context_not_bookmark_proof": [],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "union-hanseatic-league",
+        "proposal_name": "Hanseatic League",
+        "bookmark_id": "campaign_1220",
+        "year": 1220,
+        "recorded_year_relation": "unknown_start",
+        "canonical_entity_id": null,
+        "recorded_start_year": null,
+        "recorded_end_year": null,
+        "start_precision": "gradual_formation_not_single_year",
+        "end_precision": "no_formal_dissolution_date",
+        "engine_research_links": [],
+        "identity_relation": "no_canonical_identity_allocated",
+        "canonical_snapshot_context_not_bookmark_proof": [],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "union-hanseatic-league",
+        "proposal_name": "Hanseatic League",
+        "bookmark_id": "campaign_1280",
+        "year": 1280,
+        "recorded_year_relation": "unknown_start",
+        "canonical_entity_id": null,
+        "recorded_start_year": null,
+        "recorded_end_year": null,
+        "start_precision": "gradual_formation_not_single_year",
+        "end_precision": "no_formal_dissolution_date",
+        "engine_research_links": [],
+        "identity_relation": "no_canonical_identity_allocated",
+        "canonical_snapshot_context_not_bookmark_proof": [],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "union-hanseatic-league",
+        "proposal_name": "Hanseatic League",
+        "bookmark_id": "campaign_1337",
+        "year": 1337,
+        "recorded_year_relation": "unknown_start",
+        "canonical_entity_id": null,
+        "recorded_start_year": null,
+        "recorded_end_year": null,
+        "start_precision": "gradual_formation_not_single_year",
+        "end_precision": "no_formal_dissolution_date",
+        "engine_research_links": [],
+        "identity_relation": "no_canonical_identity_allocated",
+        "canonical_snapshot_context_not_bookmark_proof": [],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "union-hanseatic-league",
+        "proposal_name": "Hanseatic League",
+        "bookmark_id": "campaign_1378",
+        "year": 1378,
+        "recorded_year_relation": "unknown_start",
+        "canonical_entity_id": null,
+        "recorded_start_year": null,
+        "recorded_end_year": null,
+        "start_precision": "gradual_formation_not_single_year",
+        "end_precision": "no_formal_dissolution_date",
+        "engine_research_links": [],
+        "identity_relation": "no_canonical_identity_allocated",
+        "canonical_snapshot_context_not_bookmark_proof": [],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "union-hanseatic-league",
+        "proposal_name": "Hanseatic League",
+        "bookmark_id": "campaign_1415",
+        "year": 1415,
+        "recorded_year_relation": "unknown_start",
+        "canonical_entity_id": null,
+        "recorded_start_year": null,
+        "recorded_end_year": null,
+        "start_precision": "gradual_formation_not_single_year",
+        "end_precision": "no_formal_dissolution_date",
+        "engine_research_links": [],
+        "identity_relation": "no_canonical_identity_allocated",
+        "canonical_snapshot_context_not_bookmark_proof": [],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      },
+      {
+        "proposal_key": "union-hanseatic-league",
+        "proposal_name": "Hanseatic League",
+        "bookmark_id": "campaign_1444",
+        "year": 1444,
+        "recorded_year_relation": "unknown_start",
+        "canonical_entity_id": null,
+        "recorded_start_year": null,
+        "recorded_end_year": null,
+        "start_precision": "gradual_formation_not_single_year",
+        "end_precision": "no_formal_dissolution_date",
+        "engine_research_links": [],
+        "identity_relation": "no_canonical_identity_allocated",
+        "canonical_snapshot_context_not_bookmark_proof": [],
+        "unknown_end_does_not_mean_open_validity": true,
+        "historical_presence_inferred": false,
+        "approved_runtime_slot": null,
+        "implementation_status": "IMPLEMENTATION_PENDING",
+        "native_readiness": "BLOCKED",
+        "blockers": [
+          "Exact bookmark date not selected",
+          "No dated membership and researched starting-state contract",
+          "No approved union-slot allocation",
+          "No candidate native scenario delivered",
+          "No native qualification"
+        ]
+      }
+    ],
+    "year_relation_counts": {
+      "before_recorded_start": 35,
+      "after_recorded_start_not_presence_certification": 18,
+      "same_year_as_recorded_start": 1,
+      "unknown_start": 18
+    },
+    "native_tested": false,
+    "historical_presence_inferred": false,
+    "historical_claims_verified": false,
+    "external_quotes_revalidated": false,
+    "reviewed_baseline_label": "61422607177de62a4ea4b076778196146d21be43",
+    "git_or_remote_provenance_verified": false,
+    "network_access_performed": false,
+    "source_modified": false,
+    "scope": "Structural source QA only. A PASS does not allocate actors, implement scenarios, certify historical dates or qualify native gameplay."
+  },
+  "release_qualification": false,
+  "main_branch_changed": false,
+  "native_executed": false,
+  "private_library_payload_copied": false
+}
