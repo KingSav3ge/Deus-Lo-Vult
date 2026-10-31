@@ -753,7 +753,7 @@
     {
       "id": "campaign-batch-026",
       "parent_commit": "0ab26cb97197b64e42a9407a3ddd2e6727d154b3",
-      "result_commit": null,
+      "result_commit": "e7c7ff07c2a4cc25660dd6ef9ea54086ed258d9b",
       "scope": "1378 curial justice:petitions,conditional relief and hearing mandates with production-date uncertainty",
       "substantive_changes": [
         "Three primary register-letter assertions in an isolated research packet,joined to1378review inputs",
@@ -761,8 +761,8 @@
         "Six regressions; expected source inventory grows from34to35 with the new validated packet; guard code unchanged"
       ],
       "validation": {
-        "status": "pending_pinned_runner_execution",
-        "tests_passed": null,
+        "status": "passed",
+        "tests_passed": 215,
         "prior_tests": 209,
         "new_tests": 6,
         "scenarios": 9,
@@ -770,7 +770,20 @@
         "expected_inputs": 35,
         "native_runtime": "not_run",
         "receipt": "campaigns/audit/batch-026-validation.json",
-        "generator": "tools/run_campaign_qa.py"
+        "generator": "tools/run_campaign_qa.py",
+        "exact_tested_commit": "e7c7ff07c2a4cc25660dd6ef9ea54086ed258d9b",
+        "receipt_generated": true,
+        "source_fingerprints": 59,
+        "process_checks": {
+          "tests": 0,
+          "build_a": 0,
+          "audit_a": 0,
+          "build_b": 0,
+          "audit_b": 0
+        },
+        "changed_outputs": [
+          "campaign_1378/scenario-inputs.json"
+        ]
       },
       "limitations": [
         "Register transcription only; original images,case outcomes and actual issue/receipt dates uninspected",
