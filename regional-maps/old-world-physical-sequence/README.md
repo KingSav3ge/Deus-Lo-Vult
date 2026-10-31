@@ -8,6 +8,7 @@ This sequence continues the Europe-first physical work from the [Alpine delivery
 | [02 — Pyrenees](increments/02-pyrenees/README.md) | Exact 01 candidate | 13,313 / 16,733 | 91.44 → 21.85 m |
 | [03 — Balkans and Adriatic neighbours](increments/03-balkans/README.md) | Exact 02 candidate | 72,861 / 85,381 | 88.16 → 20.34 m |
 | [04 — Carpathians](increments/04-carpathians/README.md) | Exact 03 candidate | 31,401 / 42,723 | 44.30 → 15.52 m |
+| [05 — Iberian interior](increments/05-iberia/README.md) | Exact 04 candidate | 52,512 / 66,077 | 54.44 → 15.84 m |
 
 These values measure agreement within one public terrain provider hierarchy. They do not establish independent surveyed accuracy or historical terrain reconstruction. Editor, map compilation, movement, ports/crossings, campaign, battle, end-turn and save/reload checks remain unrun. The Castile crash is not addressed or certified resolved.
 
@@ -40,6 +41,8 @@ The [area study](area-study.json) used the same projection, physical-node sampli
 | Carpathians | 66,633 | 47.41 m | 15.66 m | 31.76 m |
 
 Pyrenees was selected for the largest mean reduction per interior node and the smallest, nonoverlapping next scope. Balkans and Carpathians followed, with actual increment measurements excluding already fully refined parent nodes. Different study-window sizes mean these are not a survey of all possible areas or a proof of a global optimum. The study itself contains measurements only; applied results are recorded per increment. Further areas are compared before application.
+
+The [second study](area-study-2-partial.json) completed cached comparisons for the Apennines, Iberian interior and British Isles. Iberia had the largest mean reduction among those completed windows and was applied next, with existing Pyrenean coverage protected. Acquisition for Scandinavia and the later planned areas was interrupted by executor HTTP 503 transport failures; absent measurements are not filled or treated as completed. The checked code and available source data remain usable offline.
 
 Every increment pins raw tile URLs, hashes and lengths, projected coordinates, sampled zoom-5/7/8 arrays, the original source edition and its parent. Zoom 8 is held out of the output recipe. The original zoom-5 region-centre samples are checked against the pinned method archive to detect projection or half-pixel mistakes. The same [Terrarium encoding](https://github.com/tilezen/joerd/blob/master/docs/formats.md), [Robinson projection](https://proj.org/en/stable/operations/projections/robin.html) and [provider attribution](../../docs/world-redraw/terrain-provider-attribution.md) apply throughout.
 
