@@ -884,13 +884,14 @@
       "substantive_changes": [
         "Exact published shim/250byte probe obtained and replayed; old7e snapshot56file hashes verified",
         "Reject repository tests/tools bytecode before execution and at stability gates; valid caches cannot replace pinned source",
-        "Nine additional guard regressions,including clean failed RUN for malformed test-written counts; no research/productionbuilder/auditor changes"
+        "Nine additional guard regressions,including clean failed RUN for malformed test-written counts; no research/productionbuilder/auditor changes",
+        "Pin known acceptance-fixtures-005.json consumed by test discovery; missing/changed bytes cannot evade source identity checks"
       ],
       "validation": {
         "status": "pending_pinned_runner_execution",
         "tests_passed": null,
         "prior_tests": 233,
-        "new_tests": 9,
+        "new_tests": 10,
         "scenarios": 9,
         "catalogue_records": 22,
         "expected_inputs": 36,
@@ -903,7 +904,9 @@
         "Owner exact coordinator replay is not independent QA; all guard clearance remains pending",
         "028cache false-success and024exact false-success history preserved; no retroactive research qualification"
       ],
-      "next_batch": "Independent029guard challenge; then resume balanced1220primary chronology while preserving historical/source-access gaps."
+      "next_batch": "Independent029guard challenge; then resume balanced1220primary chronology while preserving historical/source-access gaps.",
+      "intermediate_implementation": "3925b7d51f2c6bb5402b0551f405a8ec1ff3cb32",
+      "intermediate_result": "242tests passed; full external replay then exposed omitted acceptance-fixture input,now added to QA pin inventory"
     }
   ],
   "bookmarks": [

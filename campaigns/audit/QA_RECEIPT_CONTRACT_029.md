@@ -28,7 +28,7 @@ Preexisting generated workspace caches were preserved externally with byte hashe
 then removed from the execution source; no game/source asset was replaced.
 A future cache causes a clear failed RUN,not silent deletion or acceptance.
 
-Nine added regressions cover timestamp-size,unchecked-hash and tool caches,a
+Ten added regressions cover timestamp-size,unchecked-hash and tool caches,a
 cache introduced during a passing test,the exact coordinator shim and250-byte
 probe,and empty/duplicate-key/nonfinite test-written result files. Such worker
 files are preserved as untrusted bytes; incomplete execution always produces a
@@ -41,3 +41,9 @@ Python sandbox,remote-branch attestation or native/game qualification is claimed
 Independent successor QA remains pending. Research026/027and all prior receipts
 remain separately pinned; this correction changes no research or production
 builder/auditor bytes.
+
+The known campaigns/audit/acceptance-fixtures-005.json consumed by test discovery
+is now explicitly Git-pinned in the QA inventory as well. The first external
+full-suite replay omitted it and failed cleanly; that failed replay is retained,
+not counted as a successful run. The intermediate3925b7d242-test run remains
+history; the final successor includes this fixture and its mutation regression.

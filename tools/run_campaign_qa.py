@@ -28,6 +28,7 @@ import sysconfig
 import threading
 
 FIXED = {
+    'campaigns/audit/acceptance-fixtures-005.json',
     'config/campaign-bookmarks.json', 'CURRENT-REGION-CROSSWALK.json',
     'historical-registry/faction-registry.json',
     'data/world/maps/campaign/Ascendance_Editing/descr_strat.txt',

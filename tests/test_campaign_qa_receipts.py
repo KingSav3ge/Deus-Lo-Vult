@@ -25,7 +25,7 @@ class QAReceiptTests(unittest.TestCase):
         self.root = Path(self.tmp.name)/'source';self.root.mkdir()
         for group in ['campaigns/scenarios', 'campaigns/events', 'campaigns/research']:
             shutil.copytree(ROOT/group, self.root/group)
-        paths = ['config/campaign-bookmarks.json', 'CURRENT-REGION-CROSSWALK.json',
+        paths = ['campaigns/audit/acceptance-fixtures-005.json', 'config/campaign-bookmarks.json', 'CURRENT-REGION-CROSSWALK.json',
                  'historical-registry/faction-registry.json', base.b.NATIVE,
                  base.b.OVERLAY+'descr_strat.txt', base.b.OVERLAY+'descr_events.txt',
                  'tools/build_campaign_candidates.py', 'tools/audit_campaign_build.py',
@@ -260,6 +260,11 @@ class QAReceiptTests(unittest.TestCase):
     def test_exact_coordinator_shadow_shim_does_not_execute(self):
         self.pin("import unittest\nclass Probe(unittest.TestCase):\n def test_probe(self):self.fail('must execute')\n");(self.root/'tools/unittest.py').write_text(COORDINATOR_SHIM)
         report=self.failed(self.invoke(isolated=False));self.assertEqual(report['measured_test_result']['failures'],1);self.assertFalse((self.root.parent/'synthetic-import-trace.jsonl').exists())
+
+
+    def test_known_acceptance_fixture_bytes_are_pinned_before_test_import(self):
+        self.pin();path=self.root/'campaigns/audit/acceptance-fixtures-005.json';path.write_bytes(path.read_bytes()+b'\n')
+        report=self.failed(self.invoke());self.assertIn('source byte mismatch',report['error']);self.assertIn('acceptance-fixtures-005.json',report['error']);self.assertEqual(report['checks'],[])
 
 
 if __name__ == '__main__':
