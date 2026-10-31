@@ -879,7 +879,7 @@
     {
       "id": "campaign-batch-029",
       "parent_commit": "6a5a7f627238d927e5b0e8299a1e2c812c870b10",
-      "result_commit": null,
+      "result_commit": "f49cef86a8f0e1cab1f29524190e16e764817a67",
       "scope": "Exact coordinator guard fixtures and repository bytecode-cache rejection",
       "substantive_changes": [
         "Exact published shim/250byte probe obtained and replayed; old7e snapshot56file hashes verified",
@@ -888,8 +888,8 @@
         "Pin known acceptance-fixtures-005.json consumed by test discovery; missing/changed bytes cannot evade source identity checks"
       ],
       "validation": {
-        "status": "pending_pinned_runner_execution",
-        "tests_passed": null,
+        "status": "passed",
+        "tests_passed": 243,
         "prior_tests": 233,
         "new_tests": 10,
         "scenarios": 9,
@@ -897,7 +897,20 @@
         "expected_inputs": 36,
         "native_runtime": "not_run",
         "receipt": "campaigns/audit/batch-029-validation.json",
-        "generator": "tools/run_campaign_qa.py"
+        "generator": "tools/run_campaign_qa.py",
+        "exact_tested_commit": "f49cef86a8f0e1cab1f29524190e16e764817a67",
+        "receipt_generated": true,
+        "source_fingerprints": 62,
+        "completed_test_ids": 243,
+        "process_checks": {
+          "tests": 0,
+          "build_a": 0,
+          "audit_a": 0,
+          "build_b": 0,
+          "audit_b": 0
+        },
+        "build_identical_to_batch_027": true,
+        "exact_coordinator_probe_results": "campaigns/audit/batch-029-probes/CLASSIFICATION.json"
       },
       "limitations": [
         "Trusted POSIX interpreter/stdlib/host and reviewed pinned code; no arbitrary-hostile-code or authenticated-channel claim",
@@ -1007,7 +1020,7 @@
     "Each historical bookmark requires independent starting conditions."
   ],
   "receipt_guard_independent_qa": {
-    "status": "pending_029_successor_challenge_including_bytecode",
+    "status": "pending_independent_029_successor_challenge",
     "implementation": "7e12f96aee4b80540addbe1df48d7c411d23ee52",
     "receipt": "5c588502de3125db9e8abd45b4edfe5d627cd7ec",
     "owner_checks_are_not_independent_clearance": true,
@@ -1017,8 +1030,9 @@
     ],
     "exact_coordinator_fixture_access": "resolved:issuecomment-6540283661; exact250byte probe and shim obtained",
     "owner_equivalent_reproductions": "both reproduced false success before correction; not claimed exact coordinator replay",
-    "successor_implementation": "62816236e13d9f42968e565bfa894fd60e9ea78c",
-    "successor_receipt_path": "campaigns/audit/batch-028-validation.json",
-    "cache_finding": "valid timestamp/size pyc can replace verified test source at028; retained as failed acceptance evidence"
+    "successor_implementation": "f49cef86a8f0e1cab1f29524190e16e764817a67",
+    "successor_receipt_path": "campaigns/audit/batch-029-validation.json",
+    "cache_finding": "valid timestamp/size pyc can replace verified test source at028; retained as failed acceptance evidence",
+    "superseded_028": "62816236/6a5a7f62:positive233test run preserved; cachecounterexample means notindependentlycleared"
   }
 }

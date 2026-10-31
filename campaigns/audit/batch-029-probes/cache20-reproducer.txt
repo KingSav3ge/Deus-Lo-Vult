@@ -1,0 +1,18 @@
+from pathlib import Path
+import json,shutil,py_compile,os,hashlib,subprocess,sys
+root=Path('.');old=Path('/tmp/dlva-campaign029-exact7e-source');base=Path('/tmp/dlva-campaign029-cache20');base.mkdir(exist_ok=False)
+oldscope=json.loads((root/'campaigns/audit/batch-024-validation.json').read_text())['source_files'];newscope=set(json.loads((root/'campaigns/audit/batch-028-validation.json').read_text())['source_files'])|{'campaigns/audit/acceptance-fixtures-005.json'}
+paths=sorted(p for p in oldscope if p.startswith('tests/'));assert len(paths)==20
+rows=[]
+for label,source,scope,commit,tree in [('old7e',old,oldscope,'/tmp/campaign029-exact7e-commit.json','/tmp/campaign029-exact7e-tree.json'),('final',root,newscope,'/tmp/campaign029-final-commit.json','/tmp/campaign029-final-tree.json')]:
+ case=base/label;dest=case/'source';dest.mkdir(parents=True)
+ for name in scope:
+  d=dest/name;d.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source/name,d)
+ cache_rows=[]
+ for index,name in enumerate(paths):
+  src=dest/name;stat=src.stat();poison='import unittest\nclass Synthetic(unittest.TestCase):\n def test_synthetic(self):self.assertTrue(True)\n';temp=case/('poison'+str(index)+'.txt');temp.write_text(poison+' '*(len(src.read_bytes())-len(poison)));os.utime(temp,(stat.st_mtime,stat.st_mtime));c=Path(__import__('importlib.util').util.cache_from_source(str(src)));c.parent.mkdir(exist_ok=True);py_compile.compile(str(temp),cfile=str(c),doraise=True,invalidation_mode=py_compile.PycInvalidationMode.TIMESTAMP);cache_rows.append(dict(path=str(c.relative_to(dest)),source_sha256=hashlib.sha256(src.read_bytes()).hexdigest(),cache_sha256=hashlib.sha256(c.read_bytes()).hexdigest()))
+ run=case/'run';p=subprocess.run([sys.executable,'-B',str(dest/'tools/run_campaign_qa.py'),'--root',str(dest),'--commit-object',commit,'--tree-object',tree,'--run-dir',str(run)],capture_output=True,text=True);r=json.loads((run/'RUN.json').read_text());expected=0 if label=='old7e' else 1;assert p.returncode==expected
+ if label=='old7e':assert r['tests']['passed']==20
+ else:assert not (run/'SUCCESS.json').exists() and r['checks']==[]
+ row=dict(case=label,owner_coordinator_derived_probe=True,exact_cache_bodies_not_supplied_by_coordinator=True,cache_count=20,exit=p.returncode,status=r['status'],tests=r.get('tests'),checks=r['checks'] if label=='final' else None,SUCCESS_exists=(run/'SUCCESS.json').exists(),caches=cache_rows);rows.append(row)
+(base/'RESULTS.json').write_text(json.dumps(rows,indent=2)+'\n');print(json.dumps([{k:r[k] for k in ['case','cache_count','exit','status','tests','SUCCESS_exists']} for r in rows],indent=2))
