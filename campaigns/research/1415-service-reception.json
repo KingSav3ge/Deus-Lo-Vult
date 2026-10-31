@@ -21,6 +21,10 @@
     {
       "id": "CP-JAN-HUS",
       "name": "Jan Hus, subject of the protest"
+    },
+    {
+      "id": "CP-JEROME-PRAGUE",
+      "name": "Jerome of Prague, subject of a qualified report"
     }
   ],
   "claims": [
@@ -88,23 +92,73 @@
       "source_ids": [
         "CES-055",
         "CES-056",
-        "CES-057"
+        "CES-057",
+        "CES-058"
       ],
       "source_locators": {
         "CES-055": "Documentdate2September1415",
         "CES-056": "p1translated defense ofHus",
-        "CES-057": "Copies and later translation distinction"
+        "CES-057": "Copies and later translation distinction",
+        "CES-058": "Printed422:Prague,second day ofSeptember1415; documentary subscription,not scenario start"
       },
-      "statement": "The protest’s writers defend Hus and challenge the council’s treatment of him.",
+      "statement": "The protest\u2019s writers defend Hus and challenge the council\u2019s treatment of him.",
       "limits": "Documentary date and attributed protest,not Hus alive then,universalBohemian support,full doctrinal consensus or forced religious change. Copysealcounts not aggregated.",
       "review": "qualified_reconstruction_or_protest_not_native_state",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1415-PROTEST-FUTURE-OBEDIENCE",
+      "person_id": "CP-JAN-HUS",
+      "entity_id": "DLVA-0059",
+      "native_actor_id": null,
+      "role": "protest_about_hus_conditioned_future_obedience",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1415-09-02",
+        "latest": "1415-09-02",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-058"
+      ],
+      "source_locators": {
+        "CES-058": "Printed422:future pontiff,qualified obedience,and defense declaration"
+      },
+      "statement": "The writers propose appeal to a future uncontested pope and obedience in lawful matters consonant with reason and divine law; they declare intent to defend preachers.",
+      "limits": "Documentary intent,not observed obedience,universal doctrine or later action. No named pope,appointment,rebellion or religious starting state follows.",
+      "review": "attributed_documentary_intent_or_report_not_native_state",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1415-JEROME-QUALIFIED-REPORT",
+      "person_id": "CP-JEROME-PRAGUE",
+      "entity_id": "DLVA-0059",
+      "native_actor_id": null,
+      "role": "subject_of_protest_qualified_fate_report",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1415-09-02",
+        "latest": "1415-09-02",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-058"
+      ],
+      "source_locators": {
+        "CES-058": "Printed420:imprisonment and qualified killing clause"
+      },
+      "statement": "The letter condemns Jerome\u2019s imprisonment and qualifies its suggestion that he may also have been killed.",
+      "limits": "Document date is not Jerome\u2019s death date or proof that the report was true. His actual fate requires separate evidence; no death or alive-ruler assignment.",
+      "review": "attributed_documentary_intent_or_report_not_native_state",
       "automatic_assignment": false
     }
   ],
   "unresearched_fields": [
     "Original Tunstall muster/account images and actual attendance/deployment",
     "Lancashire company strength/overlap with contracted retinue",
-    "Complete1415Latin protest,signatories and printed translation variants",
+    "Manuscript/printed-variant and signatory collation; relevant Latin edition clauses read in025,not complete critical certification",
     "Date-specific religious populations,obediences and all native starting states"
   ]
 }

@@ -128,3 +128,9 @@ SUCCESS.json unchanged, derive ledger counts from it, and retain failed RUN.json
 as failure evidence. No manual success/count flag exists. Batch023's initial
 false receipt remains preserved/superseded; corrected reception evidence and
 all native blocking are unchanged. This is a QA script, not a scheduled task.
+
+Batch025 resolves the publisherPDF access gap through the ADS mirror of Small.
+Relevant Latin clauses and subscription support two additional attributed assertions;
+printed-version comparison remains separate. No new event execution is added.
+Manuscript/signatory collation, damaged OCR and original muster remain open.
+Checks use the024process-gated receipt workflow; all starting states remain null.

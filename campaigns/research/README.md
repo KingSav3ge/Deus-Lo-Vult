@@ -236,3 +236,9 @@ September context keeps local obedience/recognition open, with no claimant
 faction, territorial transfer or deposition. Only relevant Kaminsky introduction
 and notes were inspected; manuscript and full documentary collation remain open.
 The ecclesiastical entity reference assigns no Papal States land or native actor.
+
+Batch025 resolves the publisherPDF access gap through the ADS mirror of Small.
+Relevant Latin clauses and subscription support two additional attributed assertions;
+printed-version comparison remains separate. No new event execution is added.
+Manuscript/signatory collation, damaged OCR and original muster remain open.
+Checks use the024process-gated receipt workflow; all starting states remain null.
