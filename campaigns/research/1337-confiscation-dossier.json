@@ -1,0 +1,110 @@
+{
+  "schema_version": 2,
+  "id": "CR-1337-CONFISCATION-DOSSIER",
+  "bookmark_ids": [
+    "campaign_1337"
+  ],
+  "year": 1337,
+  "research_coverage": {
+    "earliest": "1337-01-01",
+    "latest": "1337-12-31",
+    "precision": "year",
+    "calendar": "historical_Julian_label_no_conversion"
+  },
+  "native_adapter_blocked": true,
+  "native_starting_state_applied": false,
+  "people": [
+    {
+      "id": "CP-PHILIP-VI-FRANCE",
+      "name": "Philip VI of France"
+    },
+    {
+      "id": "CP-GASCON-SENESCHAL-DOSSIER",
+      "name": "Seneschal of Gascony, unnamed in inspected summary"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CR1337-ROYAL-LETTER-INVENTORY",
+      "person_id": "CP-PHILIP-VI-FRANCE",
+      "entity_id": "DLVA-0039",
+      "native_actor_id": null,
+      "role": "inventory_reported_royal_letter_date",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1337-05-24",
+        "latest": "1337-05-24",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-047",
+        "CES-049"
+      ],
+      "source_locators": {
+        "CES-047": "Item12:letters datedVincennes24May",
+        "CES-049": "776:commission24May and copy reference"
+      },
+      "statement": "The inventory dates royal letters ordering enforcement to24May.",
+      "limits": "Reported document label; not fresh original reading or actual seizure.1338variant in another cited work remains uncollated; earlier year-only assertion unchanged.",
+      "review": "reported_document_date_not_complete_historical_certification",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1337-SUBCOMMISSION-INVENTORY",
+      "person_id": "CP-PHILIP-VI-FRANCE",
+      "entity_id": "DLVA-0039",
+      "native_actor_id": null,
+      "role": "inventory_reported_subcommission_date",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1337-06-03",
+        "latest": "1337-06-03",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-047"
+      ],
+      "source_locators": {
+        "CES-047": "Item12:commission atBragerac3June"
+      },
+      "statement": "The inventory separately dates the local commission to3June.",
+      "limits": "Delegated enforcement distinct from royal decision and notification; no delivery, territorial possession or appointed native office inferred.",
+      "review": "reported_document_date_not_complete_historical_certification",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1337-REFUSAL-REPORT-INVENTORY",
+      "person_id": "CP-GASCON-SENESCHAL-DOSSIER",
+      "entity_id": "DLVA-0021",
+      "native_actor_id": null,
+      "role": "inventory_reported_response",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1337-06-13",
+        "latest": "1337-06-13",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-047",
+        "CES-049"
+      ],
+      "source_locators": {
+        "CES-047": "Item12:13June report,Libourne refusal/appeal",
+        "CES-049": "776:report13June,f280"
+      },
+      "statement": "The summary reports notification, refusal and an appeal by the Gascon seneschal.",
+      "limits": "Summary not verbatim deposition; unnamed officeholder not automatically identified with a known person. Refusal does not certify all local control or a completed appellate proceeding.",
+      "review": "reported_document_date_not_complete_historical_certification",
+      "automatic_assignment": false
+    }
+  ],
+  "unresearched_fields": [
+    "Full confiscation letters and original report wording/authenticity",
+    "1337versus1338year variant in cited scholarship",
+    "Original medieval archival shelfmarks and copy transmission",
+    "Actual territorial possession, compliance and all native starting states"
+  ]
+}

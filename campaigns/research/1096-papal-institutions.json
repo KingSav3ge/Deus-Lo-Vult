@@ -1,0 +1,116 @@
+{
+  "schema_version": 2,
+  "id": "CR-1096-PAPAL-INSTITUTIONS",
+  "bookmark_ids": [
+    "campaign_1096"
+  ],
+  "year": 1096,
+  "research_coverage": {
+    "earliest": "1088-01-01",
+    "latest": "1099-12-31",
+    "precision": "range",
+    "calendar": "historical_Julian_label_no_conversion"
+  },
+  "native_adapter_blocked": true,
+  "native_starting_state_applied": false,
+  "people": [
+    {
+      "id": "CP-URBAN-II",
+      "name": "Urban II (Odo of Lagery)"
+    },
+    {
+      "id": "CP-BERNARD-BOLOGNA",
+      "name": "Bernard, bishop endorsed in the Bologna letter"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CR1096-URBAN-PONTIFICATE",
+      "person_id": "CP-URBAN-II",
+      "entity_id": "DLVA-0085",
+      "native_actor_id": null,
+      "role": "pontiff",
+      "date_mode": "continuous_office",
+      "date": {
+        "earliest": "1088-03-12",
+        "latest": "1099-07-29",
+        "precision": "range",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-013"
+      ],
+      "source_locators": {
+        "CES-013": "Official beginning/end fields"
+      },
+      "statement": "Urban’s pontificate is dated 12 March 1088–29 July 1099.",
+      "limits": "Office tenure is distinct from control of Rome, rival obediences and native faction leadership.",
+      "review": "field_scoped_evidence_not_scenario_assignment",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1096-BERNARD-ENDORSEMENT",
+      "person_id": "CP-BERNARD-BOLOGNA",
+      "entity_id": "DLVA-0085",
+      "native_actor_id": null,
+      "role": "institutional_endorsement",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1096-09-19",
+        "latest": "1096-09-19",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-014",
+        "CES-015"
+      ],
+      "source_locators": {
+        "CES-014": "CCX section 5, Bernard endorsement; section 12 dateline",
+        "CES-015": "Bologna opening/date and witness discussion"
+      },
+      "statement": "The Bologna letter commends Bishop Bernard to its audience.",
+      "limits": "Date is letter dating, not Bernard’s appointment or accession day. No ownership of Bologna is inferred.",
+      "review": "field_scoped_evidence_not_scenario_assignment",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1096-BOLOGNA-PARTICIPATION-POLICY",
+      "person_id": "CP-URBAN-II",
+      "entity_id": "DLVA-0085",
+      "native_actor_id": null,
+      "role": "prescriptive_policy_notice",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1096-09-19",
+        "latest": "1096-09-19",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-014",
+        "CES-015"
+      ],
+      "source_locators": {
+        "CES-014": "CCX sections 8–10: clerics/monks, parishioners, married men; section 12 date",
+        "CES-015": "Bologna opening/date; summary cautions"
+      },
+      "statement": "The letter requires episcopal or abbatial permission for clerics/monks, clerical consultation for parishioners, and wives’ concurrence for young married travellers.",
+      "limits": "Audience-specific prescription, not observed enforcement, automatic enlistment, universal commencement date or proof of departure.",
+      "review": "field_scoped_evidence_not_scenario_assignment",
+      "automatic_assignment": false,
+      "policy_scope": "letter_audience_only",
+      "compliance": "unobserved",
+      "enforced_in_game": false
+    }
+  ],
+  "unresearched_fields": [
+    "Exact campaign start date",
+    "Rival papal obedience and territorial holdings",
+    "Bernard appointment date and local political powers",
+    "Actual departure/compliance/enforcement",
+    "Army composition and diplomacy",
+    "Alexios and other date-specific1096 actors",
+    "Full modern critical chapter and manuscript collation"
+  ]
+}

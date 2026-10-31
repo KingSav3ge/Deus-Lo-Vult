@@ -1,0 +1,112 @@
+{
+  "schema_version": 2,
+  "id": "CR-1337-AQUITAINE",
+  "bookmark_ids": [
+    "campaign_1337"
+  ],
+  "year": 1337,
+  "research_coverage": {
+    "earliest": "1337-01-01",
+    "latest": "1337-12-31",
+    "precision": "year",
+    "calendar": "historical_Julian_label_no_conversion"
+  },
+  "native_adapter_blocked": true,
+  "native_starting_state_applied": false,
+  "people": [
+    {
+      "id": "CP-ROGER-NORMAN-1337",
+      "name": "Roger Norman, shipping commissioner in the roll"
+    },
+    {
+      "id": "CP-JOHN-CHARNELS-1337",
+      "name": "John de Charnels, royal clerk"
+    },
+    {
+      "id": "CP-PHILIP-VI-FRANCE",
+      "name": "Philip VI of France"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CR1337-SHIPPING-COMMISSION",
+      "person_id": "CP-ROGER-NORMAN-1337",
+      "entity_id": "DLVA-0021",
+      "native_actor_id": null,
+      "role": "royal_shipping_commission",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1337-02-03",
+        "latest": "1337-02-03",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-032",
+        "CES-033"
+      ],
+      "source_locators": {
+        "CES-032": "m40 entry1,3February1337",
+        "CES-033": "Introduction,preparations versus expedition"
+      },
+      "statement": "The roll calendars authority for Roger Norman and Thomas de Bindon to requisition ships for Gascony.",
+      "limits": "Document date; no fleet completion, departure, native spawn or punitive arrest effect.",
+      "review": "document_or_context_not_start_assignment",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1337-CHARNELS-APPOINTMENT",
+      "person_id": "CP-JOHN-CHARNELS-1337",
+      "entity_id": "DLVA-0021",
+      "native_actor_id": null,
+      "role": "receiver_appointment_document",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1337-03-03",
+        "latest": "1337-03-03",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-032"
+      ],
+      "source_locators": {
+        "CES-032": "m40 entry2,3March1337"
+      },
+      "statement": "The roll calendars Charnels’s appointment as receiver of victuals, with accounting obligations.",
+      "limits": "Point appointment record; no continuous tenure, delivered inventory or native office assigned.",
+      "review": "document_or_context_not_start_assignment",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1337-AQUITAINE-CONFISCATION",
+      "person_id": "CP-PHILIP-VI-FRANCE",
+      "entity_id": "DLVA-0039",
+      "native_actor_id": null,
+      "role": "reported_confiscation_declaration",
+      "date_mode": "possible_occurrence",
+      "date": {
+        "earliest": "1337-01-01",
+        "latest": "1337-12-31",
+        "precision": "year",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-034"
+      ],
+      "source_locators": {
+        "CES-034": "1337 confiscation and notification paragraphs"
+      },
+      "statement": "The lecture describes Philip’s declaration confiscating Edward’s French lands in1337.",
+      "limits": "Year-only review; legal declaration is distinct from notification, possession and conquest. No war or ownership state forced.",
+      "review": "document_or_context_not_start_assignment",
+      "automatic_assignment": false
+    }
+  ],
+  "unresearched_fields": [
+    "Confiscation instrument, exact declaration/service dates and diplomatic arguments",
+    "Actual compliance, shipping, victual delivery and troop movements",
+    "Date-specific local custody, effective control, holdings and frontiers",
+    "Exact campaign starts and all starting-state fields"
+  ]
+}

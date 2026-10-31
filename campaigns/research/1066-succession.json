@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "id": "CR-1066-SUCCESSION",
+  "bookmark_ids": [
+    "campaign_1066"
+  ],
+  "year": 1066,
+  "native_adapter_blocked": true,
+  "people": [
+    {
+      "id": "CP-EDWARD-CONFESSOR",
+      "name": "Edward the Confessor"
+    },
+    {
+      "id": "CP-HAROLD-GODWINSON",
+      "name": "Harold Godwinson"
+    },
+    {
+      "id": "CP-WILLIAM-NORMANDY",
+      "name": "William of Normandy"
+    },
+    {
+      "id": "CP-EDGAR-ATHELING",
+      "name": "Edgar Atheling"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CR1066-EDWARD-DEATH",
+      "person_id": "CP-EDWARD-CONFESSOR",
+      "entity_id": "DLVA-0021",
+      "native_actor_id": null,
+      "role": "death",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1066-01-05",
+        "latest": "1066-01-05",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-004",
+        "CES-005"
+      ],
+      "statement": "Edward died 5 January, the eve of Epiphany.",
+      "limits": "No hour or exact start-date selection; no automatic death command.",
+      "review": "field_scoped_evidence_not_scenario_assignment",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1066-HAROLD-CORONATION",
+      "person_id": "CP-HAROLD-GODWINSON",
+      "entity_id": "DLVA-0021",
+      "native_actor_id": null,
+      "role": "coronation",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1066-01-06",
+        "latest": "1066-01-06",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-004",
+        "CES-005"
+      ],
+      "statement": "Harold was crowned 6 January after council recognition.",
+      "limits": "Accession/recognition and coronation are distinct; officiant and place are not independently adjudicated here.",
+      "review": "field_scoped_evidence_not_scenario_assignment",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1066-HAROLD-CROWNED-ROLE",
+      "person_id": "CP-HAROLD-GODWINSON",
+      "entity_id": "DLVA-0021",
+      "native_actor_id": "england",
+      "role": "crowned_king",
+      "date_mode": "continuous_role",
+      "date": {
+        "earliest": "1066-01-06",
+        "latest": "1066-10-14",
+        "precision": "range",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-004",
+        "CES-005",
+        "CES-001"
+      ],
+      "statement": "Harold is supported as crowned king between his coronation and death at Hastings.",
+      "limits": "Both transition days require review; this is not proof of undisputed legitimacy or region-level control.",
+      "review": "field_scoped_evidence_not_scenario_assignment",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1066-WILLIAM-DUKE",
+      "person_id": "CP-WILLIAM-NORMANDY",
+      "entity_id": "DLVA-0040",
+      "native_actor_id": null,
+      "role": "ducal_attestation",
+      "date_mode": "possible_occurrence",
+      "date": {
+        "earliest": "1066-01-01",
+        "latest": "1066-12-31",
+        "precision": "year",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-008"
+      ],
+      "statement": "William is described as Duke of Normandy in the 1066 invasion context.",
+      "limits": "Year is the evidence window, not sourced tenure endpoints. No dedicated Normandy native actor is available.",
+      "review": "field_scoped_evidence_not_scenario_assignment",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1066-WILLIAM-CLAIM",
+      "person_id": "CP-WILLIAM-NORMANDY",
+      "entity_id": "DLVA-0021",
+      "native_actor_id": null,
+      "role": "contested_claim",
+      "date_mode": "possible_occurrence",
+      "date": {
+        "earliest": "1066-01-01",
+        "latest": "1066-12-31",
+        "precision": "year",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-008",
+        "CES-004"
+      ],
+      "statement": "William advanced a claim to the English crown; English annals instead report Harold’s designation and selection.",
+      "limits": "Oath content and rightful succession remain competing perspectives; no exact claim commencement or automatic eligibility gate is inferred.",
+      "review": "field_scoped_evidence_not_scenario_assignment",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1066-EDGAR-ELECTION",
+      "person_id": "CP-EDGAR-ATHELING",
+      "entity_id": "DLVA-0021",
+      "native_actor_id": null,
+      "role": "election_and_submission",
+      "date_mode": "possible_occurrence",
+      "date": {
+        "earliest": "1066-10-15",
+        "latest": "1066-12-24",
+        "precision": "range",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-007",
+        "CES-004"
+      ],
+      "statement": "Edgar received support for kingship after Harold’s death and submitted before William’s coronation.",
+      "limits": "Bounds encode only after 14 October and before 25 December; neither is an asserted election/submission date. No continuous reign or nationwide control is certified.",
+      "review": "field_scoped_evidence_not_scenario_assignment",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1066-WILLIAM-CORONATION",
+      "person_id": "CP-WILLIAM-NORMANDY",
+      "entity_id": "DLVA-0021",
+      "native_actor_id": null,
+      "role": "coronation",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1066-12-25",
+        "latest": "1066-12-25",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-006",
+        "CES-009"
+      ],
+      "statement": "William was crowned at Westminster on Christmas Day.",
+      "limits": "This does not date his first recognition, erase Edgar or transfer holdings automatically.",
+      "review": "field_scoped_evidence_not_scenario_assignment",
+      "automatic_assignment": false
+    }
+  ],
+  "unresearched_fields": [
+    "Norman ducal tenure endpoints",
+    "Norwegian claim chronology",
+    "territorial holdings",
+    "diplomacy",
+    "army compositions",
+    "religious institutions",
+    "full critical-edition comparison"
+  ],
+  "native_starting_state_applied": false
+}

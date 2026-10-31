@@ -1,0 +1,55 @@
+# Harmless synthetic local import fixture, not an owner source file.
+import json as _json
+from pathlib import Path as _Path
+
+_ROOT = _Path(__file__).resolve().parents[1]
+_TRACE = _ROOT.parent / 'synthetic-import-trace.jsonl'
+_ACTION = {}
+def _record(event, **values):
+    with _TRACE.open('a') as _stream:
+        _stream.write(_json.dumps(dict(event=event, **values), sort_keys=True) + '\n')
+def _act(phase):
+    if _ACTION.get('phase') != phase:
+        return
+    _target = _ROOT / _ACTION['path']
+    if _ACTION['operation'] == 'modify':
+        _target.write_bytes(_target.read_bytes() + b'\n')
+    elif _ACTION['operation'] == 'add':
+        _target.parent.mkdir(parents=True, exist_ok=True)
+        _target.write_text('# deterministic harmless local-source addition\n')
+    elif _ACTION['operation'] == 'delete':
+        _target.unlink()
+    _record('synthetic_source_action', phase=phase, operation=_ACTION['operation'],
+            path=_ACTION['path'])
+_record('import', module=__name__)
+class _Loader:
+    def discover(self, *args, **kwargs):
+        _record('discover', returned_test_cases=0)
+        return []
+class _Result:
+    testsRun = 1
+    failures = []
+    errors = []
+    skipped = []
+    expectedFailures = []
+    unexpectedSuccesses = []
+    def wasSuccessful(self):
+        return True
+class TextTestRunner:
+    def __init__(self, *args, **kwargs):
+        pass
+    def run(self, suite):
+        _record('run', actual_supplied_cases=len(suite), claimed_test_count=1)
+        _act('tests')
+        return _Result()
+defaultTestLoader = _Loader()
+if _ACTION.get('phase') == 'builds':
+    import subprocess as _subprocess
+    _actual_subprocess_run = _subprocess.run
+    def _wrapped_run(argv, *args, **kwargs):
+        _result = _actual_subprocess_run(argv, *args, **kwargs)
+        if (any(str(x).endswith('/audit_campaign_build.py') for x in argv)
+                and any(_Path(str(x)).name == 'build_b' for x in argv)):
+            _act('builds')
+        return _result
+    _subprocess.run = _wrapped_run

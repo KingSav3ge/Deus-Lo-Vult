@@ -1,0 +1,70 @@
+"""One real fixture via the existing QA test helper; no full suite or source edits.
+
+Python 3 + Git and an exact source snapshot are required. All retained evidence
+is copied to a fresh external directory. No network, private data or game use.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+
+PROBE = '''import json,os,sys
+from pathlib import Path
+Path(sys.argv[-1]).write_text('{"run": 1, "failures": 0, "errors": 0, "skipped": 0, "expected_failures": 0, "unexpected_successes": 0}')
+print("spoofed OK before any test completed",flush=True)
+os._exit(0)
+'''
+PROBE_SHA='3e32999e769098cf754cf7e490b56678a0f464ae6f0b814f974a08f6cdcdad39'
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--source',required=True,type=Path)
+    p.add_argument('--output-parent',required=True,type=Path)
+    p.add_argument('--expected-guard-sha256')
+    args=p.parse_args();source=args.source.resolve();parent=args.output_parent.resolve()
+    if parent==source or source in parent.parents:p.error('Output must be outside source')
+    raw=PROBE.encode();assert len(raw)==250 and hashlib.sha256(raw).hexdigest()==PROBE_SHA
+    guard_sha=hashlib.sha256((source/'tools/run_campaign_qa.py').read_bytes()).hexdigest()
+    if args.expected_guard_sha256 and guard_sha!=args.expected_guard_sha256:p.error('Guard hash differs from requested pin')
+    parent.mkdir(parents=True,exist_ok=True)
+    output=Path(tempfile.mkdtemp(prefix='forged-counts-reproduction-',dir=parent))
+    sys.path.insert(0,str(source/'tests'))
+    import test_campaign_qa_receipts as helper
+    case=helper.QAReceiptTests('test_real_success_records_process_exits_and_exact_identity')
+    case.setUp()
+    try:
+        # These are new, helper-created fixture paths, not the supplied source.
+        case.git('init','-q');case.git('config','core.autocrlf','false')
+        case.git('config','commit.gpgsign','false')
+        pinned=case.pin(PROBE)
+        assert case.probe.read_bytes()==raw, 'Fixture body must remain the original250bytes'
+        result=case.invoke()
+        retained=output/'fixture';shutil.copytree(Path(case.tmp.name),retained)
+        run=retained/'run';run_report=json.loads((run/'RUN.json').read_text()) if (run/'RUN.json').exists() else None
+        success=json.loads((run/'SUCCESS.json').read_text()) if (run/'SUCCESS.json').exists() else None
+        record={'original_guard_pin':'7e12f96aee4b80540addbe1df48d7c411d23ee52',
+                'original_receipt_pin':'5c588502de3125db9e8abd45b4edfe5d627cd7ec',
+                'original_independent_fixture_commit':'4257b1dfb4786355d3376cdd413dde36ae40e5e6',
+                'fresh_helper_fixture_commit':pinned,'guard_sha256':guard_sha,
+                'original_probe_bytes':len(raw),'original_probe_sha256':PROBE_SHA,
+                'expected':'Reject/no SUCCESS: worker did not complete a genuine unittest result',
+                'exit_code':result.returncode,'stdout':result.stdout,'stderr':result.stderr,
+                'RUN':run_report,'SUCCESS':success,'test_methods_declared':0,
+                'completion_protocol_regression_reproduced':result.returncode==0 and run_report is not None and run_report.get('status')=='passed' and success is not None and success.get('status')=='passed',
+                'scope':'Trusted repository/interpreter; test-side earlyexit/result protocol regression, not arbitrary-hostile-code or native attestation',
+                'full_suite_executed':False,'supplied_source_modified':False}
+        (output/'result.json').write_text(json.dumps(record,indent=2)+'\n')
+        print(json.dumps({'result':str(output/'result.json'),'fixture_commit':pinned,
+                          'exit_code':result.returncode,'RUN':run_report.get('status') if run_report else None,
+                          'SUCCESS':success.get('status') if success else None,
+                          'regression_reproduced':record['completion_protocol_regression_reproduced']},indent=2))
+    finally:
+        case.tearDown()
+    return 0
+
+
+if __name__=='__main__':raise SystemExit(main())

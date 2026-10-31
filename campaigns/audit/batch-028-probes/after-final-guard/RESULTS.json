@@ -1,0 +1,33 @@
+[
+  {
+    "case": "unpinned_tools_unittest_shadow",
+    "fixture_commit": "053fcebbd2a17adf0ddbe0ff99a55974d940197b",
+    "remote_branch_commit": false,
+    "actual_exit": 1,
+    "actual_status": "failed",
+    "worker_exit": 1,
+    "measured_tests": {
+      "run": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0
+    },
+    "SUCCESS_json_exists": false,
+    "error": "process check failed: tests",
+    "fixture_origin": "same owner-equivalent probe bytes as old false-success reproduction; exact coordinator snippet unavailable"
+  },
+  {
+    "case": "forged_result_import_exit",
+    "fixture_commit": "d7376d7c770d2e023f528dfa02872a60b6fda8bc",
+    "remote_branch_commit": false,
+    "actual_exit": 1,
+    "actual_status": "failed",
+    "worker_exit": 0,
+    "measured_tests": null,
+    "SUCCESS_json_exists": false,
+    "error": "test-result.json is not authoritative: incomplete test execution protocol",
+    "fixture_origin": "same owner-equivalent probe bytes as old false-success reproduction; exact coordinator snippet unavailable"
+  }
+]
