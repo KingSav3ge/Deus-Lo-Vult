@@ -1,139 +1,26 @@
 {
-  "schema_version": 1,
-  "baseline_commit": "72bd500173a0ba7ca828a62d027c1e27ee9acbf6",
-  "integration_branch": "main",
-  "task_branch": "dlva/personalities/leader-succession-audit",
-  "evidence_recorded_at": "2026-10-30T20:46:16.399095+00:00",
-  "execution": "Local Windows Python3.12.14; isolated verified text-source snapshot; GitHub connector source access.",
+  "edition": "2026.10.30.3",
   "status": "PASS",
-  "commands": [
-    {
-      "command": "python -B Ascendance_AI/validate.py",
-      "exit_code": 0,
-      "result": "109 profiles;872 decision cases; label resolution, byte-preserving assignment, rivals/partners, front limits, opening consolidation and mapping override passed."
-    },
-    {
-      "command": "python -B -m unittest discover -s tests -p test_ai_lifecycle.py -v",
-      "exit_code": 0,
-      "tests": 10,
-      "result": "All passed; independent review also ran and passed these tests."
-    },
-    {
-      "command": "python -B Ascendance_AI/audit_lifecycle.py --root . --baseline-sha 72bd500173a0ba7ca828a62d027c1e27ee9acbf6 --output Ascendance_AI/audits/lifecycle-current",
-      "exit_code": 0,
-      "checks": 15,
-      "result": "All passed;93 actor records generated."
-    }
-  ],
-  "source_acquisition": {
-    "method": "GitHub connector; immutable commit and returned Git tree",
-    "verified_inputs": [
-      {
-        "path": "CURRENT-BUILD.json",
-        "git_blob_sha1": "9c24bee9632d8c20f52d8db05c7f8335e45b5f54",
-        "bytes": 67121
-      },
-      {
-        "path": "FACTION-ROSTER.csv",
-        "git_blob_sha1": "b8fa154c4ca6c34ddccca72d6827b1e0a9917611",
-        "bytes": 36611
-      },
-      {
-        "path": "Ascendance_AI/build.py",
-        "git_blob_sha1": "4d7a87df4714f44252ba2aa8b59a157e1b6c7622",
-        "bytes": 12493
-      },
-      {
-        "path": "Ascendance_AI/validate.py",
-        "git_blob_sha1": "771dd00792dbc2a80caa537993404ff5a68dc921",
-        "bytes": 5169
-      },
-      {
-        "path": "Ascendance_AI/personalities.json",
-        "git_blob_sha1": "47d9c4e064e875de7704259b478e7d37089d7778",
-        "bytes": 181866
-      },
-      {
-        "path": "Ascendance_AI/canonical_mapping.json",
-        "git_blob_sha1": "3b213ee75a99dc9f850f83263aaa7c495cd97eaf",
-        "bytes": 2477
-      },
-      {
-        "path": "Ascendance_AI/source/descr_campaign_ai_db_ex.xml",
-        "git_blob_sha1": "f81e23c4510b596fa59a76da15b12184f1b61a1a",
-        "bytes": 73965
-      },
-      {
-        "path": "Ascendance_AI/data/descr_campaign_ai_db_ex.xml",
-        "git_blob_sha1": "893d4d61359848a9221ae5f2922be378b160f927",
-        "bytes": 1352550
-      },
-      {
-        "path": "data/descr_campaign_ai_db_ex.xml",
-        "git_blob_sha1": "893d4d61359848a9221ae5f2922be378b160f927",
-        "bytes": 1352550
-      },
-      {
-        "path": "data/descr_sm_factions.txt",
-        "git_blob_sha1": "e6650f88009dc6a460905f32bb07a6381a384b8b",
-        "bytes": 83063
-      },
-      {
-        "path": "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt",
-        "git_blob_sha1": "ffb9bfd02dd789995ac0642a80f9672f0363e469",
-        "bytes": 81722
-      },
-      {
-        "path": "runtime-overlay/OVERLAY.json",
-        "git_blob_sha1": "cd982358b26d1d9a4c28067d17cc200c1edc29f7",
-        "bytes": 7652
-      },
-      {
-        "path": "runtime-overlay/files/data/descr_sm_factions.txt",
-        "git_blob_sha1": "02888642f598eda60c141e51499c9941408105e3",
-        "bytes": 82235
-      },
-      {
-        "path": "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt",
-        "git_blob_sha1": "e30af2b2ffc73c8a68f7c11bc0e04cec386cf68b",
-        "bytes": 377599
-      },
-      {
-        "path": "tools/verify_runtime_source.py",
-        "git_blob_sha1": "f3db9e792967c481df1a22205b843920b6d2344c",
-        "bytes": 29693
-      },
-      {
-        "path": "tools/prepare_faction_status_experiment.py",
-        "git_blob_sha1": "4d2428846c36247fb238c6c515a065e38db48a8f",
-        "bytes": 11567
-      },
-      {
-        "path": "reports/coordinator/runtime-source-preflight.json",
-        "git_blob_sha1": "f82f9859970a7c186810950790108f2a7a321dd9",
-        "bytes": 136718
-      },
-      {
-        "path": "tools/prepare_runtime_overlay.py",
-        "git_blob_sha1": "5d74b718025c6250804ed6f4e2159f3b342f711e",
-        "bytes": 4800
-      }
-    ],
-    "all_input_bytes_preserved": true
+  "input_anchor_commit": "ef1d11500ef9a8bb9bda83542c15417ab00dd93c",
+  "baseline_scope": "Input bytes and auditor dependencies are pinned by the active audit. The final source/package/publication commits are recorded separately.",
+  "audit_checks": 15,
+  "evidence_checks": 6,
+  "unit_tests": {
+    "command": "python -B -m unittest discover -s tests -v",
+    "executed": 140,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "reports/coordinator/unit-tests.txt"
   },
-  "review": {
-    "result": "No blocking findings",
-    "scope": "Audit tool, focused tests, generated observations and source boundaries."
+  "lifecycle_focused_tests": {
+    "owner_audit": 13,
+    "evidence_verifier": 9
   },
-  "scope_limits": {
-    "overlay_inputs_hash_checked": 2,
-    "full_41_file_overlay_validator_rerun": false,
-    "full_build_archive_matrix_checks_rerun": false,
-    "native_game_or_editor_tests_run": false,
-    "native_cause_inferred": false,
-    "cloud_environment_status_available": false,
-    "native_or_overlay_profile_matrix_edits": false,
-    "source_qualification": "source_editor_checkpoint"
-  },
-  "direct_git_error": "fatal: unable to access https://github.com/KingSav3ge/Deus-Lo-Vult.git/: Could not resolve host: github.com"
+  "ai_decision_cases": 872,
+  "current_matrix_checks": 16,
+  "native_tested": false,
+  "native_cause_inferred": false,
+  "source_audit_command": "python -B Ascendance_AI/audit_lifecycle.py --root . --baseline-sha ef1d11500ef9a8bb9bda83542c15417ab00dd93c --output Ascendance_AI/audits/lifecycle-current",
+  "readonly_evidence_command": "python -B tools/verify_ai_lifecycle.py",
+  "original_owner_evidence": "Ascendance_AI/audits/history/leader-succession-e16ed49/"
 }
