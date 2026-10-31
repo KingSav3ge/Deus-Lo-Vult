@@ -11,7 +11,7 @@ b=importlib.util.module_from_spec(spec);spec.loader.exec_module(b)
 class CampaignTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name)/'source';self.root.mkdir()
-        for p in ['campaigns/scenarios','campaigns/events']: shutil.copytree(ROOT/p,self.root/p)
+        for p in ['campaigns/scenarios','campaigns/events','campaigns/research']: shutil.copytree(ROOT/p,self.root/p)
         for p in ['config/campaign-bookmarks.json','historical-registry/faction-registry.json','CURRENT-REGION-CROSSWALK.json','tools/build_campaign_candidates.py',b.NATIVE,b.OVERLAY+'descr_strat.txt',b.OVERLAY+'descr_events.txt']:
             dest=self.root/p;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/p,dest)
     def tearDown(self): self.tmp.cleanup()
@@ -62,4 +62,38 @@ class CampaignTests(unittest.TestCase):
         self.mutate(lambda d:d[0]['execution'].update(adapter='invented.lua'));self.rejected()
     def test_protected_output(self):
         with self.assertRaises(ValueError): b.build(self.root,self.root/'data'/'candidate')
+    def research_mutate(self, fn):
+        self.mutate(fn,'campaigns/research/1066-succession.json')
+    def test_research_missing_person(self):
+        self.research_mutate(lambda d:d['claims'][0].update(person_id='missing'));self.rejected()
+    def test_research_missing_source(self):
+        self.research_mutate(lambda d:d['claims'][0]['source_ids'].append('missing'));self.rejected()
+    def test_research_duplicate_claim(self):
+        self.research_mutate(lambda d:d['claims'].append(copy.deepcopy(d['claims'][0])));self.rejected()
+    def test_research_mapping_cannot_invent_normandy_actor(self):
+        self.research_mutate(lambda d:d['claims'][3].update(native_actor_id='england'));self.rejected()
+    def test_research_native_promotion(self):
+        self.research_mutate(lambda d:d.update(native_starting_state_applied=True));self.rejected()
+    def test_research_wrong_bookmark(self):
+        self.research_mutate(lambda d:d['bookmark_ids'].append('campaign_1096'));self.rejected()
+    def test_research_point_false_precision(self):
+        self.research_mutate(lambda d:d['claims'][0]['date'].update(latest='1066-01-06'));self.rejected()
+    def test_research_missing_limits(self):
+        self.research_mutate(lambda d:d['claims'][0].update(limits=''));self.rejected()
+    def test_research_exclusive_role_overlap(self):
+        def corrupt(d):
+            c=copy.deepcopy(d['claims'][2]);c.update(id='CONFLICT',person_id='CP-WILLIAM-NORMANDY');d['claims'].append(c)
+        self.research_mutate(corrupt);self.rejected()
+    def test_research_role_transition_days(self):
+        c=b.read(self.root,'campaigns/research/1066-succession.json')['claims'][2]
+        self.assertEqual([b.research_status(c,d) for d in [None,'1066-01-05','1066-01-06','1066-07-01','1066-10-14','1066-10-15']],['start_unresolved','outside_recorded_interval','transition_day_review','supported_role_interval','transition_day_review','outside_recorded_interval'])
+    def test_research_edgar_window_stays_uncertain(self):
+        c=b.read(self.root,'campaigns/research/1066-succession.json')['claims'][5]
+        self.assertEqual([b.research_status(c,d) for d in ['1066-10-14','1066-10-15','1066-11-01','1066-12-24','1066-12-25']],['before_possible_window','uncertain_occurrence_within_window','uncertain_occurrence_within_window','uncertain_occurrence_within_window','after_possible_window'])
+    def test_research_bundle_preserves_unknown_ruler(self):
+        out=Path(self.tmp.name)/'out';b.build(self.root,out)
+        d=b.read(out,'campaign_1066/scenario-inputs.json')
+        self.assertIsNone(d['scenario']['starting_state']['rulers'])
+        self.assertEqual(len(d['historical_research'][0]['packet']['claims']),7)
+        self.assertTrue(all(c['status']=='start_unresolved' for c in d['historical_research'][0]['date_review']))
 if __name__=='__main__': unittest.main()

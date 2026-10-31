@@ -96,3 +96,10 @@ current crosswalk geography and an independently sourced dated political scope.
 No default lifecycle repair, native test, release qualification or deployment has
 been performed. Run broader package qualification only when preparing a combined
 source edition; these workstream files are intentionally outside the sealed ZIP.
+
+## Batch 002 continuation
+
+The1066 succession packet and proposed-date review extend the foundation. See
+[research notes](research/README.md). The packet does not fill starting-state
+fields; all nine dates remain undecided and native_adapter_blocked stays true.
+Batch001 checks remain historical; batch002 has its own exact tested-commit receipt.

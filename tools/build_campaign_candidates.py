@@ -57,7 +57,75 @@ def audit(root):
         raise ValueError('overlay event entrypoint changed; re-audit')
     return {'observed_start':'1180 summer', 'observed_timescale':'0.50',
             'turn_mapping':'half-year numeric increment suggested; day/season scheduling not native-verified',
-            'native_adapter':None, 'native_runtime':'not_run'}
+            'native_adapter':None, 'native_adapter_blocked':True, 'native_runtime':'not_run'}
+
+def research_status(claim, proposed_date):
+    """Date-sensitive evidence review only; never select a starting ruler."""
+    if proposed_date is None:
+        return 'start_unresolved'
+    when = date_label(proposed_date)
+    lo, hi = claim['date']['earliest'], claim['date']['latest']
+    if claim['date_mode'] == 'continuous_role':
+        if when in {lo, hi}:
+            return 'transition_day_review'
+        return 'supported_role_interval' if lo < when < hi else 'outside_recorded_interval'
+    if claim['date_mode'] == 'point':
+        return 'dated_fact_day_review' if when == lo else ('future_context' if when < lo else 'past_context')
+    if when < lo:
+        return 'before_possible_window'
+    if when > hi:
+        return 'after_possible_window'
+    return 'uncertain_occurrence_within_window'
+
+def load_research(root, scenarios, sources, registry, actors):
+    packets = unique([read(root, str(p.relative_to(root))) for p in sorted((root/'campaigns/research').glob('*.json'))])
+    all_claims = []
+    for packet in packets.values():
+        if packet['schema_version'] != 1 or packet['native_starting_state_applied'] or not packet['native_adapter_blocked']:
+            raise ValueError('research cannot promote native state')
+        people = unique(packet['people'])
+        if not packet['bookmark_ids'] or len(packet['bookmark_ids']) != len(set(packet['bookmark_ids'])):
+            raise ValueError('research applicability')
+        for bid in packet['bookmark_ids']:
+            if bid not in scenarios or packet['id'] not in scenarios[bid]['research_packet_ids'] or packet['year'] != scenarios[bid]['year']:
+                raise ValueError('research bookmark join')
+        claims = unique(packet['claims']); all_claims.extend(claims.values())
+        for c in claims.values():
+            if c['person_id'] not in people or c['entity_id'] not in registry:
+                raise ValueError('research person/entity join')
+            actor = c['native_actor_id']
+            if actor is not None and (actor not in actors or actor not in registry[c['entity_id']]['editor_integration']['editor_faction_ids']):
+                raise ValueError('research native correspondence join')
+            if not c['source_ids'] or set(c['source_ids']) - sources.keys():
+                raise ValueError('research source join')
+            if c['automatic_assignment'] or not c['statement'] or not c['limits']:
+                raise ValueError('research assignment or missing uncertainty')
+            d = c['date']; lo, hi = date_label(d['earliest']), date_label(d['latest'])
+            if lo > hi or lo[:4] != str(packet['year']) or hi[:4] != str(packet['year']) or d['calendar'] != 'historical_Julian_label_no_conversion':
+                raise ValueError('research date interval')
+            if d['precision'] not in {'day', 'range', 'year'} or (d['precision'] == 'day' and lo != hi):
+                raise ValueError('research date precision')
+            if d['precision'] == 'year' and (lo[4:] != '-01-01' or hi[4:] != '-12-31'):
+                raise ValueError('research year precision')
+            if c['date_mode'] not in {'point', 'continuous_role', 'possible_occurrence'}:
+                raise ValueError('research date mode')
+            if c['date_mode'] == 'point' and (lo != hi or d['precision'] != 'day'):
+                raise ValueError('research point requires sourced day')
+            if c['date_mode'] == 'continuous_role' and (lo >= hi or d['precision'] != 'range' or c['role'] != 'crowned_king'):
+                raise ValueError('unsupported continuous role')
+    unique(all_claims)
+    # A second crowned-king assertion cannot silently occupy the same supported
+    # interior interval. Contested claims and election windows are not exclusive roles.
+    exclusive = [c for c in all_claims if c['date_mode'] == 'continuous_role']
+    for i, c in enumerate(exclusive):
+        for other in exclusive[i+1:]:
+            if c['entity_id'] == other['entity_id'] and c['person_id'] != other['person_id'] and max(c['date']['earliest'], other['date']['earliest']) < min(c['date']['latest'], other['date']['latest']):
+                raise ValueError('overlapping exclusive research roles require explicit conflict review')
+    for s in scenarios.values():
+        ids = s['research_packet_ids']
+        if len(ids) != len(set(ids)) or any(pid not in packets or s['id'] not in packets[pid]['bookmark_ids'] for pid in ids):
+            raise ValueError('reciprocal research join')
+    return packets
 
 def load_validate(root):
     selected = read(root, 'config/campaign-bookmarks.json')['selected_bookmarks']
@@ -119,6 +187,7 @@ def load_validate(root):
         for dep in e['dependencies']:
             if dep not in events or events[dep]['ordering'] >= e['ordering'] or not set(e['bookmark_ids']) <= set(events[dep]['bookmark_ids']):
                 raise ValueError('missing, cyclic, unordered or inapplicable dependency')
+    load_research(root, scenario_map, sources, registry, actors)
     return scenarios, events, audit(root)
 
 def build(root, output):
@@ -136,9 +205,12 @@ def build(root, output):
             folder=stage/s['id']; folder.mkdir()
             bundle={'scenario':s,'status':'review_inputs_not_native_scenario','engine_audit':engine,
                     'timeline':[dict(event=events[eid],temporal_class=temporal_class(events[eid],s['exact_start_date'])) for eid in sorted(s['event_ids'], key=lambda eid:(events[eid]['date']['earliest'],events[eid]['ordering'],eid))]}
+            packets = {p['id']:p for p in [read(root, str(p.relative_to(root))) for p in sorted((root/'campaigns/research').glob('*.json'))]}
+            bundle['historical_research'] = [dict(packet=packets[pid], date_review=[dict(claim_id=c['id'], status=research_status(c,s['exact_start_date'])) for c in packets[pid]['claims']]) for pid in s['research_packet_ids']]
             (folder/'scenario-inputs.json').write_text(json.dumps(bundle,indent=2,ensure_ascii=False)+'\n')
         hashes={str(p.relative_to(stage)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(stage.rglob('*.json'))}
         inputs = [root/'config/campaign-bookmarks.json',root/'CURRENT-REGION-CROSSWALK.json',root/'historical-registry/faction-registry.json',root/NATIVE,root/(OVERLAY+'descr_strat.txt'),root/(OVERLAY+'descr_events.txt'),root/'tools/build_campaign_candidates.py'] + sorted((root/'campaigns/scenarios').glob('*.json')) + sorted((root/'campaigns/events').glob('*.json'))
+        inputs += sorted((root/'campaigns/research').glob('*.json'))
         fingerprints = {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
         (stage/'BUILD.json').write_text(json.dumps({'schema_version':1,'native_files_generated':0,'runtime_tested':False,'inputs':fingerprints,'outputs':hashes},indent=2)+'\n')
         stage.rename(output)
@@ -148,8 +220,13 @@ if __name__ == '__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1])
     p.add_argument('--output',type=Path)
+    p.add_argument('--review-date',help='Historical Julian date label; review only, never chooses a bookmark date')
     args=p.parse_args(); root=args.root.resolve()
-    if args.output:
+    if args.review_date:
+        s,e,a=load_validate(root)
+        rows=[dict(packet_id=p['id'],claim_id=c['id'],status=research_status(c,args.review_date)) for p in [read(root,str(p.relative_to(root))) for p in sorted((root/'campaigns/research').glob('*.json'))] for c in p['claims']]
+        print(json.dumps({'proposed_review_date':date_label(args.review_date),'native_adapter_blocked':True,'native_starting_state_applied':False,'claims':rows},indent=2))
+    elif args.output:
         print('Built scenarios/events:',build(root,args.output))
     else:
         s,e,a=load_validate(root); print(json.dumps({'scenarios':len(s),'events':len(e),'audit':a},indent=2))

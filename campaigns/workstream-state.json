@@ -5,7 +5,7 @@
   "stage": "candidate_review_foundation_implemented_native_adapter_blocked",
   "canonical_native_changed": false,
   "runtime_tested": false,
-  "next_batch": "Research 1066 England/Normandy ruler and claim intervals, 1096 actor scope and 1185 succession; verify matched M2EX calendar/script documentation before native adapter work.",
+  "next_batch": "Research Norman ducal tenure endpoints and Norwegian1066 claim chronology; then independently sourced holdings,1096 actors and1185 succession. Keep exact start-date and native adapter decisions blocked.",
   "batches": [
     {
       "id": "campaign-batch-001",
@@ -33,6 +33,33 @@
         "All rulers/holdings/diplomacy/armies/institutions/religion starting fields remain unresearched"
       ],
       "next_batch": "Research 1066 England/Normandy ruler and claim intervals, 1096 actor scope and 1185 succession; verify matched M2EX calendar/script documentation before native adapter work."
+    },
+    {
+      "id": "campaign-batch-002",
+      "parent_commit": "ca3a878cb11ada1e24413f90b30f9cfe4698d324",
+      "result_commit": null,
+      "scope": "1066 English succession/Norman claim evidence and date-sensitive review, without scenario assignments",
+      "substantive_changes": [
+        "Seven assertions for four people, six new scoped source records",
+        "Distinct point facts, transition-day role interval and uncertain occurrence windows",
+        "Builder includes research packets and proposed-date review; no automatic ruler choice",
+        "Twelve additional regressions; existing19 retained"
+      ],
+      "validation": {
+        "tests_passed": 31,
+        "new_tests": 12,
+        "scenarios": 9,
+        "executable_event_records_added": 0,
+        "native_adapter_blocked": true,
+        "native_runtime": "not_run"
+      },
+      "limitations": [
+        "Full critical edition and manuscript collation not done",
+        "Contested legitimacy and Edgar exact dates remain unresolved",
+        "No Norman actor allocated; ducal tenure endpoints and Norwegian claims pending",
+        "Starting-state fields remain null; no native calendar/persistence contract verified"
+      ],
+      "next_batch": "Research Norman ducal tenure endpoints and Norwegian1066 claim chronology; then independently sourced holdings,1096 actors and1185 succession. Keep exact start-date and native adapter decisions blocked."
     }
   ],
   "bookmarks": [
@@ -41,7 +68,7 @@
       "year": 1066,
       "era": "early_medieval",
       "exact_start_date": null,
-      "research": "pending",
+      "research": "partial_field_scoped_1066_succession_packet_not_starting_state",
       "candidate_files": "review_inputs_implemented_not_native",
       "event_catalogue": "two_researched_records_one_access_limited_lead_across_early_group",
       "native_runtime": "not_run"
