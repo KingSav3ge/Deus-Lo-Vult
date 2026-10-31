@@ -1,0 +1,110 @@
+{
+  "schema_version": 2,
+  "id": "CR-1415-CONSTANCE-INDENTURE",
+  "bookmark_ids": [
+    "campaign_1415"
+  ],
+  "year": 1415,
+  "research_coverage": {
+    "earliest": "1415-01-01",
+    "latest": "1415-12-31",
+    "precision": "year",
+    "calendar": "historical_Julian_label_no_conversion"
+  },
+  "native_adapter_blocked": true,
+  "native_starting_state_applied": false,
+  "people": [
+    {
+      "id": "CP-JOHN-XXIII-COSSA",
+      "name": "Baldassare Cossa, claimant John XXIII"
+    },
+    {
+      "id": "CP-THOMAS-TUNSTALL",
+      "name": "Sir Thomas Tunstall"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CR1415-CONCILIAR-AUTHORITY",
+      "person_id": "CP-JOHN-XXIII-COSSA",
+      "entity_id": "DLVA-0085",
+      "native_actor_id": null,
+      "role": "subject_of_conciliar_authority_declaration",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1415-04-06",
+        "latest": "1415-04-06",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-039",
+        "CES-040",
+        "CES-042"
+      ],
+      "source_locators": {
+        "CES-039": "Decree body:obedience in faith, schism and reform",
+        "CES-040": "Description:fifth session6April; earlier30March version distinct",
+        "CES-042": "Session5 clauses1–3"
+      },
+      "statement": "The decree declares conciliar authority in specified matters and restricts John XXIII’s removal of the curia.",
+      "limits": "Documentary declaration, not universal acceptance, actual curial compliance, territorial sovereignty or automatic deposition. Papal States entity is contextual, not an identity assertion that the council was its ruler.",
+      "review": "documentary_assertion_not_automatic_starting_state",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1415-TUNSTALL-INDENTURE",
+      "person_id": "CP-THOMAS-TUNSTALL",
+      "entity_id": "DLVA-0021",
+      "native_actor_id": null,
+      "role": "contracting_party_document_attestation",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1415-04-29",
+        "latest": "1415-04-29",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-041"
+      ],
+      "source_locators": {
+        "CES-041": "Closing date Westminster29April, third regnal year; TNA E101/69/7/484"
+      },
+      "statement": "The translated closing records Tunstall’s sealed military indenture at Westminster.",
+      "limits": "Search-indexed excerpt only;29April is the contract date, not service commencement, sailing, muster or a selected campaign start.",
+      "review": "documentary_assertion_not_automatic_starting_state",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1415-TUNSTALL-REDIRECTION",
+      "person_id": "CP-THOMAS-TUNSTALL",
+      "entity_id": "DLVA-0021",
+      "native_actor_id": null,
+      "role": "conditional_service_clause",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1415-04-29",
+        "latest": "1415-04-29",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-041"
+      ],
+      "source_locators": {
+        "CES-041": "Clause:contrary orders before crossing, service wherever king directs"
+      },
+      "statement": "A conditional clause provides for redirected service before crossing.",
+      "limits": "Contractual possibility, not evidence that redirection occurred or any particular army was deployed. Quantities/pay clauses not inspected and no unit stats assigned.",
+      "review": "documentary_assertion_not_automatic_starting_state",
+      "automatic_assignment": false
+    }
+  ],
+  "unresearched_fields": [
+    "Full Latin Haec sancta versions and manuscript comparison",
+    "Local reception, claimant obedience and conciliar institutions at a chosen date",
+    "Original French Tunstall indenture, quantities, pay and muster/compliance records",
+    "All date-specific rulers, holdings, diplomatic states and armies"
+  ]
+}

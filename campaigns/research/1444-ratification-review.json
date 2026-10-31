@@ -1,0 +1,114 @@
+{
+  "schema_version": 2,
+  "id": "CR-1444-RATIFICATION-REVIEW",
+  "bookmark_ids": [
+    "campaign_1444"
+  ],
+  "year": 1444,
+  "research_coverage": {
+    "earliest": "1444-01-01",
+    "latest": "1444-12-31",
+    "precision": "year",
+    "calendar": "historical_Julian_label_no_conversion"
+  },
+  "native_adapter_blocked": true,
+  "native_starting_state_applied": false,
+  "people": [
+    {
+      "id": "CP-BRANKOVIC-GEORGE",
+      "name": "Đurađ/George Branković"
+    },
+    {
+      "id": "CP-HUNYADI-JANOS",
+      "name": "János Hunyadi"
+    },
+    {
+      "id": "CP-WLADYSLAW-VARNA",
+      "name": "Władysław of Poland and Hungary"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CR1444-ANNAL-PEACE-LABEL",
+      "person_id": "CP-BRANKOVIC-GEORGE",
+      "entity_id": "DLVA-0126",
+      "native_actor_id": null,
+      "role": "annal_reported_peace_date",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1444-08-15",
+        "latest": "1444-08-15",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-050"
+      ],
+      "source_locators": {
+        "CES-050": "246note8,year6952and15August"
+      },
+      "statement": "The quoted annal dates the despot’s peace to15August.",
+      "limits": "Source date label, not automatic ratification for Hungary or territorial return; variants/full transmission uncollated.",
+      "review": "attributed_record_not_adjudicated_diplomatic_state",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1444-RATIFICATION-CHRONOLOGY",
+      "person_id": "CP-HUNYADI-JANOS",
+      "entity_id": "DLVA-0108",
+      "native_actor_id": null,
+      "role": "critical_ratification_context",
+      "date_mode": "possible_occurrence",
+      "date": {
+        "earliest": "1444-08-01",
+        "latest": "1444-08-31",
+        "precision": "range",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-052",
+        "CES-053"
+      ],
+      "source_locators": {
+        "CES-052": "248,254–255:15AugustVárad argument",
+        "CES-053": "Abstract:4Augustconfirmation and antedated manifesto"
+      },
+      "statement": "Critical accounts require separating manifesto, confirmation and oath stages.",
+      "limits": "15August reconstruction and4August confirmation hypothesis are not silently equated. Full2007argument inaccessible; no exact native peace date adopted.",
+      "review": "attributed_record_not_adjudicated_diplomatic_state",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1444-ROYAL-COMPLIANCE-ALLEGATION",
+      "person_id": "CP-WLADYSLAW-VARNA",
+      "entity_id": "DLVA-0108",
+      "native_actor_id": null,
+      "role": "royal_letter_noncompliance_allegation",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1444-09-22",
+        "latest": "1444-09-22",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-051",
+        "CES-052"
+      ],
+      "source_locators": {
+        "CES-051": "255note45Latin excerpt",
+        "CES-052": "255letter date/recipient"
+      },
+      "statement": "The king’s letter acknowledges some castle returns while alleging unfulfilled obligations.",
+      "limits": "Self-justifying allegation, not adjudicated treaty breach; no automatic war or partial ownership mapping.",
+      "review": "attributed_record_not_adjudicated_diplomatic_state",
+      "automatic_assignment": false
+    }
+  ],
+  "unresearched_fields": [
+    "Full annal variants and royal letter edition/manuscripts",
+    "Actual ratification actors, venue/date, legal effect and local performance",
+    "Full2007antedating argument and later critical comparison",
+    "No precise starting states, holdings or Murad/Mehmed transition certified"
+  ]
+}

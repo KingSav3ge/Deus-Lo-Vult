@@ -153,3 +153,86 @@ about the coordinator's independent QA outcome. Native gates remain blocked.
 
 Charter body and editorial heading remain separate. Day precision awaits edition
 checking; no property, revenue or custody change is inferred. See CES-020/021.
+
+## Batch 009: Latin subscription date for the Acre grant
+
+Strehlke1869 p17 no18 (cartulary I,9 no11), accessed as Internet Archive OCR,
+has a closing `kal. iunii` following its1185 year/indiction dateline. The online
+translation omits that closing day phrase. CES-022 records the Latin edition
+separately; CES-020/021 retain the previously consulted translation/header. The
+three stable documentary-role assertion IDs now use1June1185 as the document
+date. This is a point attestation, not a continuous tenure, accession, regency
+appointment, custody or scenario start. The surrounding succession assertions
+stay year-level uncertain, and every actual start/state field remains null.
+
+The day before/on/after reviews report future context, dated-fact review and past
+context. No new executable event or actor assignment follows. Four new regression
+methods protect the source locator/access limit, review boundaries and separation
+from succession/start chronology; the earlier date-precision test follows the
+new evidence. The policy-corrected validator/builder bytes remain unchanged.
+
+Only edition OCR was inspected: the PDF timed out, page-number endpoint redirected
+to an inaccessible host, and the bookreader page was unavailable. Page-image and
+manuscript checks, and Mayer2010 re-edition comparison, remain open. Do not
+describe this as completed critical/manuscript collation. Next obtain the May1185
+charter or critical regency/guardianship discussion before adopting a death or
+accession terminus; otherwise advance the scoped1096 actor queue.
+
+## Batch010: reported May attestations and chronology limits
+
+CES-023 is Mayer's1959/60 study, with pp183–185 text and pp184–185 images inspected.
+Two reported16May attestations remain separate from primary charter collation.
+His argument distinguishes title use from appointment and replacement from death;
+the earlier narrative date conflict remains unresolved. No death/start bound is
+changed. Delaborde43, newer criticism and guardianship evidence remain open.
+
+## Batch011: first1220 Transoxiana increment
+
+Three field-scoped assertions and two non-executable city contexts use translated
+Ibn al-Athir/Juvaini and institutional scholarship. Bukhara's reportedFebruary
+fall andMarch encampment remain distinct, unreconciled stages; both cities keep
+year-only occurrence windows. Earlier khutba/sadr intervention is1217–1218
+context, not a certified1220 ruler or religious starting state. Numbers, sweeping
+logistical claims, hostile ethnography and later ruins are not simulation inputs.
+
+The current crosswalk represents Bukhara and a Samarkand extension, with empty
+fixture owners and uncertified frontiers. Joins are location references only.
+Native mongols/kwarezm slots certify no1220 leadership or lifecycle. Existing
+policy checks now exercise six records; no validator or engine API is added.
+Oxford's chapter redirected to an inaccessible endpoint; Juvaini is an edited
+excerpt, with full Boyle/Persian collation pending. Next inspect detailed
+siege/citadel chronology or broaden1280 institutional/primary research.
+
+## Batch012: Moclín1280 narrative and limits
+
+The chronicle quotation accessed through Martínez Martín is a separate source
+layer from his22June commentary and Cervantes' qualified23June identification.
+A June-wide window preserves the disagreement;21June remains an uninspected
+403-source lead. The escort/ambush account distinguishes wounds from later death.
+Ayala's loss-population caution prevents turning reported totals into units.
+No forced outcome, institutional merger or exact Moclín region join is emitted.
+Full chronicle/manuscript and Arabic comparison remain open. Next1337 anchors.
+
+## Batch014:1337 Aquitaine documentary preparation
+
+Gascon RollC61/49 m40 entries1–2 supply two document dates; the calendar is
+separate from its editorial introduction. Shipping authority and victuals office
+appointment establish neither sailing nor deliveries or continuous office.
+A secondary confiscation account remains year-level context pending the actual
+instrument. Legal declaration, notification, possession and conquest are distinct.
+No force is spawned and no war/ownership/title state changes. Southampton host
+timed out; the project's gasconrolls.org edition text was accessible. Manuscript
+images/Latin and confiscation instruments remain uninspected. Next1378 schism.
+Raw-overlay provenance correction013 stays separately pinned and its coordinator
+exact-repro follow-up remains open. New builds verify actual raw overlay bytes.
+
+## Batch017:1378 rival elections and challenges
+
+Three assertions/two historical contexts separate election evidence, coercion
+allegations and rival claims. Latin declaration, translated excerpt and critical
+chronology retain2/5/9August readings without treating them as one document.
+Urban's paired official dates do not equate election and coronation. Clement's
+September context keeps local obedience/recognition open, with no claimant
+faction, territorial transfer or deposition. Only relevant Kaminsky introduction
+and notes were inspected; manuscript and full documentary collation remain open.
+The ecclesiastical entity reference assigns no Papal States land or native actor.

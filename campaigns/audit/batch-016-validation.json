@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "batch": "campaign-batch-016",
+  "parent_commit": "76d8768183c3b13fb15e1da9db56f259c4043721",
+  "tested_commit": "f73a52063f83a2481a30c95968c77d6e8f96ce44",
+  "scope": "Required-input completeness for provenance auditor; no research or builder changes",
+  "coordinator_exact_reproducer": "https://github.com/KingSav3ge/Deus-Lo-Vult/pull/9#issuecomment-6539332080",
+  "coordinator_reproducer_obtained": true,
+  "defect": "Auditor previously verified only listed hashes. Deleting a consumed input or substituting an unrelated single README fingerprint could falsely pass with a matching owner receipt.",
+  "input_contract": {
+    "basis": "Independent validated source; never receipt entries/count",
+    "static": [
+      "config/campaign-bookmarks.json",
+      "CURRENT-REGION-CROSSWALK.json",
+      "historical-registry/faction-registry.json",
+      "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt",
+      "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+      "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_events.txt",
+      "tools/build_campaign_candidates.py"
+    ],
+    "globbed": [
+      "campaigns/scenarios/*.json",
+      "campaigns/events/*.json",
+      "campaigns/research/*.json"
+    ],
+    "required_canonical_files": "Nine accepted scenario paths plus catalogue.json and sources.json must exist; source validation checks exactly nine scenarios and reciprocal research packet joins before inventory derivation",
+    "comparison": "Exact input-path set equality AND exact expected count; canonical contained paths; duplicate keys rejected before comparison",
+    "profiles": {
+      "batch011": {
+        "expected_input_count": 25,
+        "expected_input_paths": [
+          "CURRENT-REGION-CROSSWALK.json",
+          "campaigns/events/catalogue.json",
+          "campaigns/events/sources.json",
+          "campaigns/research/1066-norman-norwegian.json",
+          "campaigns/research/1066-succession.json",
+          "campaigns/research/1096-papal-institutions.json",
+          "campaigns/research/1185-acre-charter.json",
+          "campaigns/research/1185-jerusalem-succession.json",
+          "campaigns/research/1185-regency-attestation.json",
+          "campaigns/research/1220-transoxiana.json",
+          "campaigns/scenarios/campaign_1066.json",
+          "campaigns/scenarios/campaign_1096.json",
+          "campaigns/scenarios/campaign_1185.json",
+          "campaigns/scenarios/campaign_1220.json",
+          "campaigns/scenarios/campaign_1280.json",
+          "campaigns/scenarios/campaign_1337.json",
+          "campaigns/scenarios/campaign_1378.json",
+          "campaigns/scenarios/campaign_1415.json",
+          "campaigns/scenarios/campaign_1444.json",
+          "config/campaign-bookmarks.json",
+          "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt",
+          "historical-registry/faction-registry.json",
+          "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_events.txt",
+          "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+          "tools/build_campaign_candidates.py"
+        ]
+      },
+      "batch012": {
+        "expected_input_count": 26,
+        "expected_input_paths": [
+          "CURRENT-REGION-CROSSWALK.json",
+          "campaigns/events/catalogue.json",
+          "campaigns/events/sources.json",
+          "campaigns/research/1066-norman-norwegian.json",
+          "campaigns/research/1066-succession.json",
+          "campaigns/research/1096-papal-institutions.json",
+          "campaigns/research/1185-acre-charter.json",
+          "campaigns/research/1185-jerusalem-succession.json",
+          "campaigns/research/1185-regency-attestation.json",
+          "campaigns/research/1220-transoxiana.json",
+          "campaigns/research/1280-moclin.json",
+          "campaigns/scenarios/campaign_1066.json",
+          "campaigns/scenarios/campaign_1096.json",
+          "campaigns/scenarios/campaign_1185.json",
+          "campaigns/scenarios/campaign_1220.json",
+          "campaigns/scenarios/campaign_1280.json",
+          "campaigns/scenarios/campaign_1337.json",
+          "campaigns/scenarios/campaign_1378.json",
+          "campaigns/scenarios/campaign_1415.json",
+          "campaigns/scenarios/campaign_1444.json",
+          "config/campaign-bookmarks.json",
+          "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt",
+          "historical-registry/faction-registry.json",
+          "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_events.txt",
+          "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+          "tools/build_campaign_candidates.py"
+        ]
+      },
+      "current": {
+        "expected_input_count": 27,
+        "expected_input_paths": [
+          "CURRENT-REGION-CROSSWALK.json",
+          "campaigns/events/catalogue.json",
+          "campaigns/events/sources.json",
+          "campaigns/research/1066-norman-norwegian.json",
+          "campaigns/research/1066-succession.json",
+          "campaigns/research/1096-papal-institutions.json",
+          "campaigns/research/1185-acre-charter.json",
+          "campaigns/research/1185-jerusalem-succession.json",
+          "campaigns/research/1185-regency-attestation.json",
+          "campaigns/research/1220-transoxiana.json",
+          "campaigns/research/1280-moclin.json",
+          "campaigns/research/1337-aquitaine.json",
+          "campaigns/scenarios/campaign_1066.json",
+          "campaigns/scenarios/campaign_1096.json",
+          "campaigns/scenarios/campaign_1185.json",
+          "campaigns/scenarios/campaign_1220.json",
+          "campaigns/scenarios/campaign_1280.json",
+          "campaigns/scenarios/campaign_1337.json",
+          "campaigns/scenarios/campaign_1378.json",
+          "campaigns/scenarios/campaign_1415.json",
+          "campaigns/scenarios/campaign_1444.json",
+          "config/campaign-bookmarks.json",
+          "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt",
+          "historical-registry/faction-registry.json",
+          "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_events.txt",
+          "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+          "tools/build_campaign_candidates.py"
+        ]
+      }
+    },
+    "counts_are_source_specific_not_hardcoded": true
+  },
+  "tests": {
+    "passed": 150,
+    "prior": 143,
+    "new_inventory_methods": 7,
+    "deleted_required_input_applications": 27,
+    "duplicate_JSON_input_probe": true,
+    "unexpected_real_file_probe": true,
+    "same_count_substitution_probe": true,
+    "source_and_entry_deleted_probe": true,
+    "matching_owner_removed_overlay_CLI": true,
+    "matching_owner_README_only_CLI": true,
+    "original_coordinator13_retained": true,
+    "policy_negative_applications": 18
+  },
+  "coordinator_four_cases": {
+    "old94e3_expected_and_observed": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "successor_expected_and_observed": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "result_file": "campaigns/audit/batch-016-fixture-results.json",
+    "export_limit": "Verified source snapshot with same mutations/matching owner receipts; not a git archive/full clone",
+    "batch012_all26_input_blobs_match_predecessor_Git": true
+  },
+  "positive_controls": {
+    "batch011": "25inputs/9outputsPASS",
+    "batch012": "26inputs/9outputsPASS",
+    "current": "27inputs/9outputsPASS",
+    "current_fresh_pair_deterministic": true,
+    "current_BUILD_identical_to015": true,
+    "current_BUILD_sha256": "67dc6410239b9c6fa20d7f5f2de0f495289133e69715b7bc040f63351a6d69d2",
+    "batch012_all9_hashes_preserved": true
+  },
+  "build_receipt": {
+    "schema_version": 1,
+    "native_files_generated": 0,
+    "runtime_tested": false,
+    "bundle_count": 9,
+    "inputs": {
+      "config/campaign-bookmarks.json": "820d5fe11a06eb70e14c1fb8521c3822c603db394316f04ed262acc55180204c",
+      "CURRENT-REGION-CROSSWALK.json": "45edac643488fe285635e8daad9bc2ff973ec703118eb74412883d9d5c8813fe",
+      "historical-registry/faction-registry.json": "1f44e5b8aebd9eeeb83e05da9e533f109352c309b78a91395de7ef900ee5ee9f",
+      "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt": "1f2ffbe942bae3ddfd6f33d92ff0d1a4eff730bac18a61cc318123bbe8fd4bd3",
+      "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt": "5b1da5af9f007fcafea600bbc9125789194902c3b28e3c9f9fe9518e0550ac85",
+      "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_events.txt": "f81be0bc329bf19c5f8d892d347639f639ac80dc60e7edf11e9881758400c447",
+      "tools/build_campaign_candidates.py": "4e5147c97e9240a84ddd21b2c219b7b6ef0a9492ccfec271e0dd5b5140d9150f",
+      "campaigns/scenarios/campaign_1066.json": "f61f87ec66749bd7fd98f48c13904a919d7a47cf9ee7d0a1747edd782d57dbd3",
+      "campaigns/scenarios/campaign_1096.json": "48a58eb151b6a424a44bd9bf9f94097246728baa3b4b3b452b8ad3b9d7dea461",
+      "campaigns/scenarios/campaign_1185.json": "fea421d9d83c1a09b5657fd242ba747ec73bb61bc85366aac5a3890af621c4eb",
+      "campaigns/scenarios/campaign_1220.json": "3fbbf29ce130d311ec161243160a4dad21a60953c9b4da7da275619c9d901496",
+      "campaigns/scenarios/campaign_1280.json": "1bbd0eb2f443001b460557fbde4f3c21bccb73d52b10ed1f1d30fc5b74f81e1d",
+      "campaigns/scenarios/campaign_1337.json": "3b5628258e335645493dc05a22ef894bc034349263bf3a4915f5740862b66853",
+      "campaigns/scenarios/campaign_1378.json": "18068101756c47dcf7add85dff48a0646150b4c18c90133248bba5a2e467f3a4",
+      "campaigns/scenarios/campaign_1415.json": "0a9ae8f3a9ad74405d67f832e2a69d090ec9a4b9945cc25b58cb99a379c690a4",
+      "campaigns/scenarios/campaign_1444.json": "6be27eac3b887b00142bec579b88f0e05d726e373a1248a29c7a949aaf8c653a",
+      "campaigns/events/catalogue.json": "96b9904754e10ef40abb77942e2d28b74aefad82e7cab4fb31e16b9e769094e8",
+      "campaigns/events/sources.json": "10d1f58ccb3b641be56f6ace1dd70a9ef022d85b37382d2194fc242f51bfa452",
+      "campaigns/research/1066-norman-norwegian.json": "b34242d4126ed9906d23a14bb0b10ba073ec753d6ade84130f7aea423f31ed5b",
+      "campaigns/research/1066-succession.json": "af7559e06be665edf8388e0422d9d42d8be1619a367f041f9b162c0a7c0de710",
+      "campaigns/research/1096-papal-institutions.json": "c85eed254ebcf817ab46e9213f0e4aa24e21afc6698e454be16178f539640f57",
+      "campaigns/research/1185-acre-charter.json": "bbcd6cd2674e245679c99afed647271937246a497421e8070ee4c6b7be9f3009",
+      "campaigns/research/1185-jerusalem-succession.json": "ae4d3391c4deecaeca53e4cfb9443df621cfdd17fcafa7c424690f1392f60818",
+      "campaigns/research/1185-regency-attestation.json": "eab23902cec06e8cb7a68cbed6124e9be621479e83c2400411e9d55e57b2d0ec",
+      "campaigns/research/1220-transoxiana.json": "3e0163a52b591a51a9b174a00ba17cc840ee647680662760d2c534e0b9c3470d",
+      "campaigns/research/1280-moclin.json": "47384b9c7340525c70bbcea3677e496c3d17ad8d52b6ca7594c0c337aa3fd53b",
+      "campaigns/research/1337-aquitaine.json": "2a07a6d6bf94d2247c18a00187a5c354f779a9997b35e62d6ceb4d68ad791963"
+    },
+    "outputs": {
+      "campaign_1066/scenario-inputs.json": "7f0e100c96aa54505327cdbbf2fe304b591edb36de2c7b8e1662454447a2064e",
+      "campaign_1096/scenario-inputs.json": "ff6541ce32a5822aa321eb1d4cecb3a0cc4478f30f00a3a3fe39c9f6d09cb12d",
+      "campaign_1185/scenario-inputs.json": "dcf0fcd1a1061bee3cb1a79c38b8eed0ce1a64d88f803948b1361981eeecf565",
+      "campaign_1220/scenario-inputs.json": "c173a5064302c291e969b7e44914efde062913fd94ec3fae094a816f68ece5e0",
+      "campaign_1280/scenario-inputs.json": "6ac81b8fbc753a908b8d70a0d92d86f68b3f50ad70f380f546dcb84ad0bacb7c",
+      "campaign_1337/scenario-inputs.json": "e58389ee2002e6dd2ceb800d38d65c843c17265a6b26e7f259e966c1224cea81",
+      "campaign_1378/scenario-inputs.json": "7879e3e2d4c5170bedb9ab770bdeefea3ef182e90f02ec61c92bb5a798911394",
+      "campaign_1415/scenario-inputs.json": "beb7341b5e1904515ec147afa099eb45b553e4b0a3fce83caf15058c26b407e5",
+      "campaign_1444/scenario-inputs.json": "209f83fdf353e7674ccf7ecdbf84060547cbac17e3ada2d0730bce80cd774b40"
+    }
+  },
+  "production_builder_unchanged": true,
+  "research_scenarios_catalogue_unchanged": true,
+  "original_byte_transform_evidence_preserved": true,
+  "prior_correction": {
+    "implementation": "5a62a4e29af2a650f2e68b99736fc21cb2281e0d",
+    "receipt": "76d8768183c3b13fb15e1da9db56f259c4043721",
+    "exact011BUILD_sha256": "a6031777cdd4c5192c071353c24a366ef26aae288d71b97d9b3def635ddc5fa5"
+  },
+  "research014": {
+    "implementation": "97393901ac4cfee3cbc193990b53dd81b33b9b4a",
+    "receipt": "18c1912b16590b62efcc116d05f96ed13a5449a7"
+  },
+  "limits": [
+    "Complete-input and byte provenance are relative to the independently supplied validated source root; no automatic remote commit attestation",
+    "Current27inputs verified byte-exact toGit in015; selected source snapshot, no full clone/LFS/package claim",
+    "No independent016re-QA or native compatibility claimed"
+  ],
+  "native_adapter_blocked": true,
+  "starts_and_starting_states_null": true,
+  "native_observations": {
+    "editor": "not_run",
+    "campaign_start": "not_run",
+    "battle": "not_run",
+    "end_turn": "not_run",
+    "save_reload": "not_run"
+  },
+  "source_blobs_matched": 61,
+  "other_preexisting_remote_blobs_unchanged": 1052
+}
