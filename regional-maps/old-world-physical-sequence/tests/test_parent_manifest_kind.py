@@ -10,6 +10,31 @@ import sequence as s
 
 
 class TerrainParentKindTests(unittest.TestCase):
+    def test_unknown_wrapper_cannot_hide_an_explicit_source_exclusion(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); source = root/'source'; parent = root/'parent'
+            source.mkdir(); parent.mkdir(); (source/'CURRENT-BUILD.json').write_text('{}')
+            (parent/'CANDIDATE.json').write_text(json.dumps({'kind': 'FUTURE_TERRAIN_REVIEW',
+                'source_quality_exclusions': [{'native_positive_support_nodes': [[6278, 1228]]}]}))
+            spec = root/'sources.json'; spec.write_text(json.dumps({
+                'baseline_build_sha256': s.c.sha(source/'CURRENT-BUILD.json'),
+                'parent_candidate_manifest_sha256': s.c.sha(parent/'CANDIDATE.json')}))
+            with patch.object(s.c, 'metadata', return_value=({}, {})):
+                with self.assertRaisesRegex(ValueError, 'exclusion-aware'):
+                    s.load(source, parent, spec)
+
+    def test_combined_quality_feature_control_also_requires_an_exclusion_aware_successor(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); source = root/'source'; parent = root/'parent'
+            source.mkdir(); parent.mkdir(); (source/'CURRENT-BUILD.json').write_text('{}')
+            (parent/'CANDIDATE.json').write_text(json.dumps({'kind': 'COMBINED_SOURCE_QUALITY_FEATURE_CANDIDATE'}))
+            spec = root/'sources.json'; spec.write_text(json.dumps({
+                'baseline_build_sha256': s.c.sha(source/'CURRENT-BUILD.json'),
+                'parent_candidate_manifest_sha256': s.c.sha(parent/'CANDIDATE.json')}))
+            with patch.object(s.c, 'metadata', return_value=({}, {})):
+                with self.assertRaisesRegex(ValueError, 'exclusion-aware'):
+                    s.load(source, parent, spec)
+
     def test_source_quality_control_requires_an_exclusion_aware_successor(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); source = root/'source'; parent = root/'parent'

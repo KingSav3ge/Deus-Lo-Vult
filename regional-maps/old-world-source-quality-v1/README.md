@@ -1,5 +1,7 @@
 # Carpathian source-quality fallback — C07
 
+The [explicitly requalified C07/F03 combined review](evidence/combined-C07-F03/README.md) provides one pinned four-map packet from original source, with 14 producer and 19 independent fresh-consumer checks. It preserves both Rhône reference curves and this source exclusion. The separate terrain packet below remains exact historical component evidence; no blind packet stacking is needed.
+
 **Unpromoted source-review candidate.** C07 starts only from exact C06 at `b3cdae8ecab3286646d4af6c2730234249730cc6`, manifest `5c34e7199f4f86cde897b060c3edcd51acaeff973012b232b811836c40a2ced1`. Qualified published source remains `61422607177de62a4ea4b076778196146d21be43`, Edition 2026.10.30.3. No published native file, current download, game installation or runtime control changes.
 
 ![Native before/after and unchanged raw source](evidence/carpathian-source-withhold-before-after.png)

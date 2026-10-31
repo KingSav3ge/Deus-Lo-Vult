@@ -1,5 +1,7 @@
 # Upper Rhône F03 — retain both reference curves
 
+An [explicit combined C07/F03 review](../../../old-world-source-quality-v1/evidence/combined-C07-F03/README.md) requalifies the terrain fallback and this feature result together as one pinned packet from original source. Its native holds remain open.
+
 **Unpromoted source-review candidate; native terrain/river holds remain open.** F03 is an eight-pixel reversion/correction from F02 at `ccb46a346ec07f21968cddc3bab30204ac037c61`, manifest `cd4e23f68d246aebe5183051c3447b298de6c4088e6c4f20fe28467ed5b94916`. Its cumulative result changes only **four feature pixels** from exact C06: two blue removals and two additions. It preserves the original 35-node component, every source/ford/crossing and town/port carrier. All 390 other native files remain exact C06, including every height, roughness, coast/water, region/ID, ownership and access layer. The original two fixed shore-land bands and marker footprints are untouched.
 
 ![Before F02 and after F03 against both references](evidence/upper-rhone-before-after.png)
