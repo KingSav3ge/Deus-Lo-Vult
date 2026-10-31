@@ -1,10 +1,10 @@
-# Deus Lo Vult: Ascendance — Source Edition 2026.10.30.2
+# Deus Lo Vult: Ascendance — Source Edition 2026.10.30.3
 
 **`main` is the authoritative combined source.** The former `dlva/current` reference is obsolete: its consolidated content is present in the baseline `e47832befd58fa5f21b938829d6bb6ac248d935d`, and the branch is absent from the verified remote refs. Owner branches are reviewed inputs to combined editions, not alternative installation roots.
 
 **[Download the current combined DLVA ZIP](https://github.com/KingSav3ge/Deus-Lo-Vult/blob/main/downloads/dlv-ascendance-current.zip?raw=true)** · [SHA-256](downloads/dlv-ascendance-current.zip.sha256) · [Editor instructions](OPEN-IN-EDITOR.txt) · [M2EX target](INSTALL-M2EX.txt)
 
-This edition is a **source/editor checkpoint** (`source_editor_checkpoint`). Its qualification is recorded in [CURRENT-BUILD.json](CURRENT-BUILD.json) and the [coordination record](config/dlva-coordination.json). Read the matching archive receipt and validation report before using a downloaded build; a branch name alone does not identify tested bytes. See the [combined build policy](docs/BUILD_VERSION_POLICY.md).
+This edition is prepared as a **source/editor checkpoint** (`source_editor_checkpoint`). Candidate preparation, qualification and publication are separate; the actual outcomes are recorded in [CURRENT-BUILD.json](CURRENT-BUILD.json) and the [coordination record](config/dlva-coordination.json). Read the matching archive receipt and validation report before using a downloaded build; a branch name alone does not identify tested bytes. See the [combined build policy](docs/BUILD_VERSION_POLICY.md).
 
 The ZIP extracts into `dlv_ascendance/` and contains native files. Open its `data/` folder in Campaign Editor and select `Ascendance_Editing`. GitHub's generic Code → Download ZIP can contain LFS pointers for loose TGA/HGT files; use the named current ZIP or hydrate the checkout. An editor opening or portable validation pass does not establish gameplay readiness.
 
@@ -32,12 +32,27 @@ The current source includes a separately audited one-pixel river-source repair a
 - Personalities commit `6e8fdf2c19b95cc04fa11e03b5b51ffd356e601d`: current-source matrix generation and reconciliation. The combined matrix is regenerated against the integrated registry; its receipt identifies actual inputs. Existing 109 personality profiles and native AI behaviour remain unchanged. Workbook edits are not imported as game behaviour.
 - Systems/QA: combined metadata, workstream coordination, package qualification and the bounded faction-status investigation. [Coordinator instructions](docs/COORDINATOR.md) and [machine-readable state](config/dlva-coordination.json) record exact accepted inputs, current checks and remaining gates.
 
-Edition 2026.10.30.2 adds runtime-source preflight and read-only installation
-identity capture for controlled Windows diagnosis. No owner branch has advanced
-since the prior edition, and no native map, AI profile, registry, editor fixture
-or runtime-overlay bytes change in this cycle. The new checks resolve source
-references; they do not establish a campaign-start fix. See the
-[native test handoff](docs/FACTION_STATUS_TEST_HANDOFF.md).
+Edition **2026.10.30.3** integrates two reviewed evidence deliveries from the
+published `72bd500173a0ba7ca828a62d027c1e27ee9acbf6` baseline:
+
+- Personalities audit `e16ed496a463e29e4d52300af93864e04ae24d8a`: a 93-actor lifecycle/leadership inventory, audit tools and regressions. The provisional scenario has 65 named starting leaders and zero explicit heirs. Forty-six existing canonical-to-overlay differences remove `spawned_on_event`; this edition does not introduce or reverse those differences. Neither observation identifies the campaign-start crash cause.
+- Registry/personality research `777d7b329a28422d88441251d47478ea250bd281`: fifteen correspondence rows across thirteen empty actors, followed by five field-scoped Kyiv/Armenia claims and five packet-local `DIR` sources. The Kyiv chronology contradiction and Armenian narrative/access limits remain unresolved. Packet sources are not additions to the canonical 110-source registry.
+
+Current audit and dependent matrix exports are regenerated against the combined
+source, with input fingerprints and historical owner evidence retained. Final
+portable/package results belong to the [qualification receipt](reports/coordinator/qualification.json),
+not this preparation summary. All 391 native files, 109 profiles, canonical
+registry 0.3.0 and the 41-file default overlay remain unchanged. The existing
+runtime preflight, installation identity collector and external 27-actor
+dormant-declaration experiment remain diagnostic tools, not native fixes. See
+the [native test handoff](docs/FACTION_STATUS_TEST_HANDOFF.md).
+
+The new delivery reports combined registry/personality responsibility. This hub
+has not independently read that live chat assignment; the three existing owner
+registrations remain in place. [Coordinated research scope](docs/FACTION_REGISTRY_PERSONALITY_WORKSTREAM.md)
+describes the evidence queue without inventing a new owner chat. The separate
+WorldWard Studio documentation-only commit `12cf0d8217a851d5da715f80b6c6c0a5d8e4fb8e`
+is not selected for this DLVA edition; its branch and plugin work are preserved.
 
 Native religion/guild integration from `a8edf36e4d43105b7ed0c7ecd5c18440bd3407c8` is already included: twelve religions, seven generated icons, 42 approved proportional normalizations, nineteen guilds and 310 accepted triggers. Do not rerun an older V8 migration over the current map. Conflicting donor definitions, unported scripts and unresolved assets remain explicit integration work.
 
@@ -77,6 +92,8 @@ python -B tools/verify_runtime_map.py
 python -B tools/audit_physical_refinement.py
 python -B tools/verify_map_refinement.py
 python -B tools/verify_runtime_source.py
+python -B tools/verify_ai_lifecycle.py
+python -B tools/verify_research_packets.py
 python -B verify_download.py --candidate .
 ```
 

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "edition": "2026.10.30.2",
+  "edition": "2026.10.30.3",
   "qualification": "source_editor_checkpoint",
   "primary_branch": "main",
-  "previous_primary_commit": "267cbba0dc33123a3721315186577ed625953c8d",
-  "owner_integration_commit": "bde86c4326a3260cee02c1b2d406d759cddf6478",
+  "previous_primary_commit": "72bd500173a0ba7ca828a62d027c1e27ee9acbf6",
+  "owner_integration_commit": "b10c5759236d4fc2485ddcc7e839694d249a87b0",
   "source_of_truth": "CURRENT-BUILD.json",
   "selected_deliveries": [
     {
@@ -142,13 +142,56 @@
       "thread_status": "not_read_tools_unavailable",
       "disposition": "accepted_source_editor_only",
       "dispatch_status": "not_dispatched_tools_unavailable"
+    },
+    {
+      "workstream": "ai_lifecycle",
+      "branch": "dlva/personalities/leader-succession-audit",
+      "commit": "e16ed496a463e29e4d52300af93864e04ae24d8a",
+      "baseline_commit": "72bd500173a0ba7ca828a62d027c1e27ee9acbf6",
+      "changed_paths": [
+        "Ascendance_AI/audit_lifecycle.py",
+        "Ascendance_AI/audits/lifecycle-current/README.md",
+        "Ascendance_AI/audits/lifecycle-current/actors.csv",
+        "Ascendance_AI/audits/lifecycle-current/audit.json",
+        "Ascendance_AI/audits/lifecycle-current/validation.json",
+        "tests/test_ai_lifecycle.py"
+      ],
+      "disposition": "accepted_source_audit_and_research_only",
+      "owner_chat_status": "not_read_tools_unavailable",
+      "dispatch_status": "not_dispatched_tools_unavailable",
+      "routing": "Related existing AI and Registry owner registrations are preserved; no new chat owner is inferred."
+    },
+    {
+      "workstream": "registry_personality_research",
+      "branch": "dlva/registry-personality/combined-responsibility",
+      "commit": "777d7b329a28422d88441251d47478ea250bd281",
+      "baseline_commit": "72bd500173a0ba7ca828a62d027c1e27ee9acbf6",
+      "changed_paths": [
+        "Ascendance_AI/README.md",
+        "docs/FACTION_REGISTRY_PERSONALITY_WORKSTREAM.md",
+        "historical-registry/README.md",
+        "historical-registry/research/dated-identity-review/README.md",
+        "historical-registry/research/dated-identity-review/access-limits.json",
+        "historical-registry/research/dated-identity-review/claims.csv",
+        "historical-registry/research/dated-identity-review/claims.json",
+        "historical-registry/research/dated-identity-review/sources.json",
+        "historical-registry/research/empty-actor-review/README.md",
+        "historical-registry/research/empty-actor-review/evidence.csv",
+        "historical-registry/research/empty-actor-review/evidence.json",
+        "historical-registry/research/empty-actor-review/receipt.json"
+      ],
+      "disposition": "accepted_source_audit_and_research_only",
+      "owner_chat_status": "not_read_tools_unavailable",
+      "dispatch_status": "not_dispatched_tools_unavailable",
+      "routing": "Related existing AI and Registry owner registrations are preserved; no new chat owner is inferred."
     }
   ],
   "components": {
     "map": "river-source-refinement-v1",
     "registry": "0.3.0",
-    "ai": "109 preserved profiles; matrix reconciled with registry 0.3.0",
-    "runtime_overlay": "recorded provisional overlay unchanged"
+    "ai": "109 preserved profiles; reconciled matrix and source leader/succession audit",
+    "runtime_overlay": "recorded provisional overlay unchanged",
+    "research_evidence": "13-actor triage;5 Kyiv/Armenia field-scoped claims with5 packet-local sources"
   },
   "integration_decisions": [
     "Use main for active source and download links; preserve historical dlva/current receipts.",
@@ -156,18 +199,25 @@
     "Accept registry0.3 research representation without assigning owners or certifying historical bookmarks.",
     "Preserve AI owner export historically; regenerate active matrix after registry integration.",
     "Keep canonical547-owner editor fixture and41-file provisional runtime overlay separate and unchanged.",
-    "Dormant faction candidate is external scenario-only experiment; no deployment or native success claimed."
+    "Dormant faction candidate is external scenario-only experiment; no deployment or native success claimed.",
+    "Accept e16ed49 as implemented source audit with10 corruption regressions; preserve its original evidence historically and refresh active fingerprints after metadata freeze.",
+    "Accept777d7b3 as scoped research evidence, retaining unknowns and conflicting chronology; no canonical registry/profile/native changes.",
+    "Joint delivery responsibility is reported provenance; registered owner chat IDs remain unchanged.",
+    "Preserve12cf0d8 WorldWard plugin-workflow documentation on its branch; it is not selected as implemented DLVA owner work."
   ],
   "checks": {
     "status": "portable_passed",
-    "unit_tests": 89,
-    "ai_decision_cases": 872,
-    "runtime_source_control_checks": 31,
-    "runtime_hypothesis_checks": 32,
-    "matrix_checks": 16,
     "report": "reports/coordinator/qualification.json",
     "exact_package_gate_report": "reports/current-build-validation.json",
-    "archive_and_publication_receipts": "downloads/dlv-ascendance-current.zip.receipt.json and downloads/dlva-source-edition-2026.10.30.2.publication.json"
+    "archive_and_publication_receipts": "downloads/dlv-ascendance-current.zip.receipt.json and downloads/dlva-source-edition-2026.10.30.3.publication.json",
+    "unit_tests": 140,
+    "ai_decision_cases": 872,
+    "matrix_checks": 16,
+    "runtime_source_control_checks": 31,
+    "runtime_hypothesis_checks": 32,
+    "ai_lifecycle_audit_checks": 15,
+    "ai_lifecycle_evidence_checks": 6,
+    "research_packet_checks": 29
   },
   "native_qualification": {
     "state": "blocked_missing_windows_execution_target",
@@ -180,7 +230,9 @@
     "next_experiment": "docs/FACTION_STATUS_TEST_HANDOFF.md",
     "runtime_source_preflight": "reports/coordinator/runtime-source-preflight.json",
     "installed_capture": "not_run_missing_intended_windows_target",
-    "registry_context": "reports/coordinator/runtime-registry-context.json"
+    "registry_context": "reports/coordinator/runtime-registry-context.json",
+    "ai_lifecycle_audit": "Ascendance_AI/audits/lifecycle-current/audit.json",
+    "research_packet_validation": "reports/coordinator/research-packet-validation.json"
   },
   "monitoring": {
     "observer_running": false,
@@ -188,24 +240,32 @@
     "owner_chat_status": "unavailable",
     "notice": "Records and work orders do not dispatch/wake owner chats. Recheck exact remote heads before each integration."
   },
-  "next_work_orders": "docs/work-orders/2026.10.30.2.md",
+  "next_work_orders": "docs/work-orders/2026.10.30.3.md",
   "publication": {
     "authority": "User coordinator direction authorizes exact qualified source publication to main.",
-    "state": "Portable source/editor payload; consult external receipts for archive gates and publication.",
-    "receipt": "downloads/dlva-source-edition-2026.10.30.2.publication.json",
+    "state": "Portable source/editor payload; exact archive and remote publication are established by external receipts.",
+    "receipt": "downloads/dlva-source-edition-2026.10.30.3.publication.json",
     "resulting_git_commit": "Resolve main containing this payload; coordinator remote readback records the resulting commit separately to avoid a self-reference."
   },
   "cycle_scope": {
-    "type": "systems_qa_runtime_diagnostics",
-    "new_owner_deliveries": false,
-    "owner_tips_unchanged": true,
+    "type": "reviewed_lifecycle_and_research_integration",
+    "new_owner_deliveries": true,
     "native_data_changed": false,
-    "source_anchor": "267cbba0dc33123a3721315186577ed625953c8d",
+    "canonical_registry_and_profiles_changed": false,
+    "source_anchor": "72bd500173a0ba7ca828a62d027c1e27ee9acbf6",
     "implementation": [
-      "tools/verify_runtime_source.py",
-      "tools/capture_runtime_identity.py"
+      "Ascendance_AI/audit_lifecycle.py",
+      "tools/verify_ai_lifecycle.py",
+      "tools/verify_research_packets.py"
     ],
-    "registry_context": "reports/coordinator/runtime-registry-context.json",
-    "prior_cycle_evidence": "reports/coordinator/history/2026.10.30.1/"
-  }
+    "prior_cycle_evidence": "reports/coordinator/history/2026.10.30.2/"
+  },
+  "reviewed_not_selected": [
+    {
+      "branch": "codex/worldward-studio-repository-20261030",
+      "commit": "12cf0d8217a851d5da715f80b6c6c0a5d8e4fb8e",
+      "scope": "33-line standalone plugin workflow document; no implementation",
+      "disposition": "preserved_on_existing_branch_not_imported"
+    }
+  ]
 }

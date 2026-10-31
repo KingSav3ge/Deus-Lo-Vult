@@ -4,7 +4,23 @@ The primary source and integration branch is `main`. This hub reviews exact
 deliveries from Map, AI personalities and Historical registry before combining
 them. `config/dlva-coordination.json` records the selected commits, owner chats,
 qualification and next tasks. See [edition policy](BUILD_VERSION_POLICY.md) and
-[current work orders](work-orders/2026.10.30.2.md).
+[current work orders](work-orders/2026.10.30.3.md).
+
+Edition 2026.10.30.3 is prepared from published main
+`72bd500173a0ba7ca828a62d027c1e27ee9acbf6`, selecting exact lifecycle audit
+`e16ed496a463e29e4d52300af93864e04ae24d8a` and research delivery
+`777d7b329a28422d88441251d47478ea250bd281`. Candidate preparation, actual
+qualification and source publication remain separate recorded steps. No native,
+profile, canonical registry or default-overlay input changes in this cycle.
+
+A delivered document reports combined Registry/Personalities ownership. This hub
+has not read that live assignment and does not change routing from the three
+user-registered owner chats on that report alone. Use the existing Registry and
+Personalities destinations to coordinate the shared evidence queue; retain their
+separate data contracts. No new combined thread is invented. See
+[coordinated scope](FACTION_REGISTRY_PERSONALITY_WORKSTREAM.md). The separate
+WorldWard Studio workflow-only commit `12cf0d8217a851d5da715f80b6c6c0a5d8e4fb8e`
+is not a DLVA implementation delivery and remains outside this edition.
 
 Before each integration, read applicable AGENTS.md and current handoffs, inspect
 status, HEAD, origin, local commits and worktrees, then fetch current remote refs.
@@ -23,6 +39,22 @@ Require implemented work, exact changed paths and meaningful validation for each
 selected owner. Rebuild dependent exports after integration: the AI matrix must
 fingerprint the accepted registry and native source, not merely the owner's old
 baseline. Carry uncertainty and field-level historical review forward.
+
+Treat lifecycle and historical evidence as inputs to diagnosis, not as native
+outcomes. The current source contains 65 provisional leaders and no explicit
+heirs; 46 existing overlay differences remove `spawned_on_event`. Neither fact
+proves the faction-status crash cause or authorizes restoring flags/adding heirs.
+Keep the thirteen-actor/fifteen-row correspondence triage separate from five new
+field-scoped claims and their five packet-local `DIR` sources. Those sources do
+not increment or certify the canonical 110-source registry. Preserve the Kyiv
+date conflict and Armenian source/perspective limits.
+
+Run `tools/verify_ai_lifecycle.py` and `tools/verify_research_packets.py` for fresh
+evidence and CSV/JSON/identity joins, alongside native-source and matrix checks.
+Regenerate active exports after integrated input/metadata changes, preserving
+historical owner receipts. Validators establish source/evidence consistency,
+not historical truth or executed engine behavior. Final counts/results belong
+in `reports/coordinator/qualification.json`, not a copied narrative pass count.
 
 Qualify hydrated asset bytes and run the relevant owner tests, AI decision cases,
 cross-workstream matrix checks, physical/map reconstruction and current verifier.

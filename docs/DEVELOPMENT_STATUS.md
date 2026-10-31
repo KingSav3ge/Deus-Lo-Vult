@@ -1,6 +1,6 @@
-# Current development status — DLVA Source Edition 2026.10.30.2
+# Current development status — DLVA Source Edition 2026.10.30.3
 
-This combined edition is a `source_editor_checkpoint` targeting the authoritative `main` branch. It combines the reviewed map, personalities and registry deliveries recorded in [config/dlva-coordination.json](../config/dlva-coordination.json). [CURRENT-BUILD.json](../CURRENT-BUILD.json) records exact native hashes; [the coordinator](COORDINATOR.md) owns acceptance and combined publication. The earlier `dlva/current` pointer is obsolete. Historical V8/V3 receipts keep their original source identities.
+This combined candidate targets `source_editor_checkpoint` qualification for publication on authoritative `main`. It combines the reviewed map, personalities and registry deliveries recorded in [config/dlva-coordination.json](../config/dlva-coordination.json). [CURRENT-BUILD.json](../CURRENT-BUILD.json) records exact native hashes; [the coordinator](COORDINATOR.md) owns acceptance and combined publication. The earlier `dlva/current` pointer is obsolete. Historical V8/V3 receipts keep their original source identities.
 
 The active native editor tree has 391 files, a 4080 × 2040 region canvas, 1874 definitions, 1844 town markers, 625 ports, 93 actors, 547 original assignments and 109 AI profiles. One separately audited river-source pixel follows the original runtime map corrections; all terrain, marker, identity and ownership contracts remain explicit. See [map handoff](MAP_REFINEMENT_HANDOFF.md).
 
@@ -10,13 +10,31 @@ The twelve religions, nineteen guilds, 310 accepted triggers and original 42 pro
 
 ## Evidence and open gates
 
-Edition 2026.10.30.2 is a systems/QA increment from `267cbba`, with no new owner
-delivery and no native data or default-overlay change. Runtime preflight now
-checks cross-file actor/label/unit/ownership consistency and rejects malformed
-fixture records. An installation identity collector records actual executable,
-installed-file and cache hashes without executing or modifying the target.
-Its fixture tests exercise evidence collection; no real Windows capture or
-native test occurred here. A source-consistency pass is not crash-cause evidence.
+Edition 2026.10.30.3 is an evidence/integration increment from published
+`72bd500173a0ba7ca828a62d027c1e27ee9acbf6`, accepting lifecycle audit
+`e16ed496a463e29e4d52300af93864e04ae24d8a` and research packet
+`777d7b329a28422d88441251d47478ea250bd281`. No native data, canonical registry,
+profile or default-overlay bytes change.
+
+The audit inventories 93 actors and 65 provisional leaders with zero explicit
+heirs. Forty-six pre-existing canonical-to-overlay differences remove
+`spawned_on_event`; the audit does not make those edits or identify a crash cause.
+Current JSON/CSV and dependent exports are regenerated and checked for input
+freshness; historical owner results remain separate.
+
+The research adds fifteen correspondence rows across thirteen empty actors, and
+five field-scoped Kyiv/Armenia claims with five local `DIR` sources. These sources
+remain outside the canonical S-number catalogue. A Kyiv ruler-date contradiction
+and the Armenian narrative's viewpoint, translation/continuation context and
+missing independent dated evidence remain explicit. No historical actor link,
+profile value or summer-1180 ownership is promoted on this packet alone.
+
+The delivered claim of combined registry/personality ownership is not a live
+assignment independently verified in this hub. Existing Map, Personalities and
+Faction Registry chat registrations remain; the [coordinated research scope](FACTION_REGISTRY_PERSONALITY_WORKSTREAM.md)
+does not invent a combined owner thread. No chat was read, messaged or awakened.
+The WorldWard Studio guide-only branch is preserved separately and not selected.
+No Forge Site/plugin or cloud-environment publication is part of this source cycle.
 
 Portable, owner and package results are recorded by the current [coordination state](../config/dlva-coordination.json) and [build validation](../reports/current-build-validation.json). Prior validation reports describe their named baselines; they are not automatic passes for this combined edition. A successful source/archive check does not establish Windows editor or game behaviour.
 

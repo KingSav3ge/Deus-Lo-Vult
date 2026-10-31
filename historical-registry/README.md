@@ -55,3 +55,11 @@ Refresh the current package with `python tools/package_current.py`, then run `py
 For **Map**, new undated locators are research leads. Existing owners, slots, RGB values and coordinates are preserved. Caddo/Wichita labels and the Timucua–Mayaimi association need local review. For **Personalities**, nine new phases describe particular contexts; local political actors and dated rulers still need research before implementation. Blank fields are unknown. No AI profiles, algorithms, runtime scripts or game-runtime tests are included.
 
 Summer 1180 remains an editor fixture. The four January 1 dates are research views, not locked campaign starts. Content/event support policy is separate from the 1000–1799 registry interval; see `config/campaign-bookmarks.json`. Formation and dissolution are never forced by a date. Chats do not synchronize automatically; transfer the branch/PR or versioned exports explicitly.
+
+## Coordinated registry/personality research
+
+The delivered research packet reports combined scope; this hub has not independently
+read that live assignment. Follow [the coordinated research scope](../docs/FACTION_REGISTRY_PERSONALITY_WORKSTREAM.md)
+for the joint evidence queue and separate research/profile/native contracts.
+The existing Map, Personalities and Faction Registry owner registrations remain;
+no new combined chat, automatic synchronization or dispatch is implied.

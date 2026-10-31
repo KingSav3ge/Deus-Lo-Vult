@@ -154,6 +154,16 @@ def verify(root=ROOT, archive=False):
               runtime_source['status'] == 'PASS'
               and runtime_source['native_tested'] is False
               and runtime_source['runtime_verified'] is False, runtime_source)
+    if build.get('ai_lifecycle_audit'):
+        from verify_ai_lifecycle import verify as verify_lifecycle
+        lifecycle = verify_lifecycle(root)
+        check('current_leader_lifecycle_evidence_matches_source_and_csv',
+              lifecycle['status'] == 'PASS', lifecycle)
+    if build.get('research_evidence_packets'):
+        from verify_research_packets import verify as verify_research
+        research = verify_research(root)
+        check('research_packets_preserve_baselines_and_resolve_structural_joins',
+              research['status'] == 'PASS', research)
     audit = json.loads((root/'reports/consolidation/branch-audit.json').read_text())
     check('eight_source_branches_dispositioned', len(audit['branches']) == 8
           and all(row['commit'] and row['disposition'] for row in audit['branches']))

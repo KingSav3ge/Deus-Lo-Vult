@@ -1,12 +1,12 @@
-# DLVA Source Edition 2026.10.30.2 — combined handoff
+# DLVA Source Edition 2026.10.30.3 — combined handoff
 
-Use `main` as the authoritative combined branch and `CURRENT-BUILD.json` as the source contract. The edition is qualified as a `source_editor_checkpoint`, not a runnable release. The original consolidated baseline is `e47832befd58fa5f21b938829d6bb6ac248d935d`; live refs exposed `main` and the three owner branches, with no `dlva/current` branch. Original source receipts keep their historical names and hashes. See the [build policy](BUILD_VERSION_POLICY.md), [coordinator instructions](COORDINATOR.md) and [exact coordination record](../config/dlva-coordination.json).
+Use `main` as the authoritative combined branch and `CURRENT-BUILD.json` as the source contract. The edition is prepared as a `source_editor_checkpoint`, not a runnable release. Preparation, completed qualification and remote publication are recorded separately in the coordinator receipts. The original consolidated baseline is `e47832befd58fa5f21b938829d6bb6ac248d935d`; the obsolete `dlva/current` content is already present in that ancestry. Current source selection is `main`; historical branch names in original receipts remain provenance, not a live-ref inventory. Original source receipts keep their historical names and hashes. See the [build policy](BUILD_VERSION_POLICY.md), [coordinator instructions](COORDINATOR.md) and [exact coordination record](../config/dlva-coordination.json).
 
 ## Included source
 
 The active tree has 391 native files, a 4080 × 2040 region canvas, 1874 region definitions, 1844 towns, 625 ports, 93 actors, 547 original assignments and 109 AI profiles. The registry is 0.3.0 with 366 research records, 42 behavioural phases, 33 formation designs and 110 sources. Research/community identities, geographic editing identities and playable engine factions have separate meanings. Undated or later research does not establish town founding, campaign ownership or summer-1180 certification.
 
-| Owner delivery | Exact selected commit | Included work |
+| Retained earlier delivery | Exact source commit | Included work |
 | --- | --- | --- |
 | Map | `44f92c752120861f9bbd288d551dd012f3271d72` | One-pixel river-source repair and physical/passage audits; preserved markers, ownership, terrain and reversible predecessor receipts. |
 | Personalities | `6e8fdf2c19b95cc04fa11e03b5b51ffd356e601d` | Current-source matrix generator and reconciliation; combined matrix regenerated for the integrated research inputs. Native AI profiles remain unchanged. |
@@ -16,22 +16,49 @@ The native build already includes systems integration from `a8edf36e4d43105b7ed0
 
 ## Owner routing
 
-This QA cycle builds on published `267cbba0dc33123a3721315186577ed625953c8d`.
-The three selected owner tips are unchanged; they have not been reapplied.
-New implementation is limited to portable runtime-source consistency checks,
-an external installation identity collector, corruption regressions and scoped
-coordinator evidence. All 391 native files and the recorded runtime overlay
-remain exact to edition 2026.10.30.1.
+This cycle builds on published edition 2026.10.30.2 at
+`72bd500173a0ba7ca828a62d027c1e27ee9acbf6`. The accepted additions are:
 
-`tools/verify_runtime_source.py` joins both scenarios, selection lists, faction
-definitions, AI labels, unit references and original/provisional ownership. Its
-actor inventory and [registry context](../reports/coordinator/runtime-registry-context.json)
-keep engine state separate from research identity. Eight empty actors have no
-registry correspondence; five have provisional-present January-1180 references.
-Neither fact establishes summer-fixture ownership or executable resurrection.
-Use `tools/capture_runtime_identity.py` on the actual Windows test installation
-before and after the scenario experiment. Neither tool executes the game or
-qualifies native behavior.
+| Current evidence delivery | Exact reviewed commit | Scope |
+| --- | --- | --- |
+| Personalities lifecycle audit | `e16ed496a463e29e4d52300af93864e04ae24d8a` | Tools, regressions and actor-level leadership/family-tree/lifecycle evidence; no profile, native or overlay mutation. |
+| Registry/personality research | `777d7b329a28422d88441251d47478ea250bd281` | Thirteen-actor correspondence triage and five field-scoped Kyiv/Armenia claims, with five local `DIR` source receipts and explicit access/perspective limits. |
+
+The source audit records 93 actors, 65 provisional runtime characters all marked
+as leaders, and zero explicit heirs. The canonical editor fixture has no starting
+characters. Forty-six existing canonical-to-overlay lifecycle differences remove
+`spawned_on_event`; these are observations of unchanged source, not new removals
+or a demonstrated cause/fix. Missing relationship records do not prove the engine
+lacks succession. Audit JSON/CSV freshness and joins are independently checked by
+`tools/verify_ai_lifecycle.py`; older owner receipts retain their original inputs.
+
+The research triage retains fifteen rows for thirteen empty actors, including
+multiple existing Armenia/Kiev links. Eight actor slots remain unlinked; five have
+provisional-present January-1180 references. Five further claims consult five
+packet-local `DIR` sources, leaving the canonical registry at 366 records, 42
+phases and 110 S-numbered sources. Kyiv's broad 1176–1194 ruler list conflicts
+with an 1181 accession biography; Armenian narrative viewpoints and missing
+independent dated accounts limit conclusions. No exact summer-1180 ruler,
+ownership or numeric personality is established. `tools/verify_research_packets.py`
+checks packet structure, joins, CSV/JSON agreement and protected source scope;
+it is not independent historical confirmation.
+
+The delivered combined-workstream document reports an assignment not independently
+verified in this hub. It is retained as a coordinated research proposal while the
+three user-supplied owner registrations below remain authoritative here. See
+[research scope](FACTION_REGISTRY_PERSONALITY_WORKSTREAM.md). No new owner chat,
+live status, dispatch or wake-up is inferred. The documentation-only WorldWard
+Studio commit `12cf0d8217a851d5da715f80b6c6c0a5d8e4fb8e` is held outside this
+integration, with its source branch/plugin work preserved.
+
+All 391 native files, 109 profiles, canonical registry and recorded runtime
+overlay remain exact to edition 2026.10.30.2. Current audit/matrix exports are
+regenerated for the new combined metadata; check their fingerprints and final
+qualification receipt rather than copying an older green report.
+
+`tools/verify_runtime_source.py` and `tools/capture_runtime_identity.py` remain the
+portable source/installation checks for actual Windows diagnosis. Source preflight
+and research identities do not establish native execution or resurrection support.
 
 These chat IDs were supplied by the user. Their current live status has not been read; listing a work order is not dispatching it.
 
@@ -60,6 +87,6 @@ Major content support ends at 1780, minimal events at January 1, 1800, with inte
 
 ## Verification and publication
 
-In a hydrated checkout run `python -B tools/verify_current.py --archive`; omit `--archive` for a clean extraction of the named current ZIP. The map checks include `tools/verify_runtime_map.py`, `tools/verify_map_refinement.py` and `tools/audit_physical_refinement.py`; the portable verifier is `python -B verify_download.py --candidate .`. Matrix and registry checks must use the exact integrated inputs. Check [coordination state](../config/dlva-coordination.json) and [current validation](../reports/current-build-validation.json) for results actually executed on this edition.
+In a hydrated checkout run `python -B tools/verify_current.py --archive`; omit `--archive` for a clean extraction of the named current ZIP. The map checks include `tools/verify_runtime_map.py`, `tools/verify_map_refinement.py` and `tools/audit_physical_refinement.py`; the portable verifier is `python -B verify_download.py --candidate .`. Matrix, lifecycle and research-packet checks must use the exact integrated inputs. Run `python -B tools/verify_ai_lifecycle.py` and `python -B tools/verify_research_packets.py` for the current evidence. Check [coordination state](../config/dlva-coordination.json) and [current validation](../reports/current-build-validation.json) for results actually executed on this edition.
 
 Build the replacement with `tools/package_current.py` in a separate candidate root; verify its archive and clean extraction before replacing the usable current ZIP. The external receipt identifies package bytes. Native campaign start, battle, end-turn and save/reload remain open gates and are required before any runnable/1.0 claim. Publishing an accurately labelled source checkpoint does not close them.
