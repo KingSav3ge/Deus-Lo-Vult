@@ -1,0 +1,112 @@
+{
+  "schema_version": 2,
+  "id": "CR-1378-PAPAL-CLAIMS",
+  "bookmark_ids": [
+    "campaign_1378"
+  ],
+  "year": 1378,
+  "research_coverage": {
+    "earliest": "1378-01-01",
+    "latest": "1378-12-31",
+    "precision": "year",
+    "calendar": "historical_Julian_label_no_conversion"
+  },
+  "native_adapter_blocked": true,
+  "native_starting_state_applied": false,
+  "people": [
+    {
+      "id": "CP-URBAN-VI-PRIGNANO",
+      "name": "Bartolomeo Prignano, Urban VI"
+    },
+    {
+      "id": "CP-CLEMENT-VII-GENEVA-1378",
+      "name": "Robert of Geneva, claimant Clement VII"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CR1378-URBAN-ELECTION",
+      "person_id": "CP-URBAN-VI-PRIGNANO",
+      "entity_id": "DLVA-0085",
+      "native_actor_id": null,
+      "role": "papal_election_record",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1378-04-08",
+        "latest": "1378-04-08",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-035",
+        "CES-038"
+      ],
+      "source_locators": {
+        "CES-035": "Beginning pontificate paired8,18April",
+        "CES-038": "Annotation note4:8April election"
+      },
+      "statement": "The chronology records Urban’s election on8April.",
+      "limits": "Point election evidence; no universal recognition, native leadership or continuous territorial sovereignty.",
+      "review": "ecclesiastical_claim_context_not_territorial_assignment",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1378-CARDINALS-CHALLENGE",
+      "person_id": "CP-URBAN-VI-PRIGNANO",
+      "entity_id": "DLVA-0085",
+      "native_actor_id": null,
+      "role": "reported_election_validity_challenge",
+      "date_mode": "possible_occurrence",
+      "date": {
+        "earliest": "1378-08-01",
+        "latest": "1378-08-31",
+        "precision": "range",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-036",
+        "CES-037",
+        "CES-038"
+      ],
+      "source_locators": {
+        "CES-036": "2August heading; coercion allegations",
+        "CES-037": "5August heading and translated allegations",
+        "CES-038": "Introduction:9August action"
+      },
+      "statement": "Dissident cardinals alleged coercion and challenged Urban’s election.",
+      "limits": "August readings2/5/9 are not silently collapsed into one document/date. Allegations do not establish legal invalidity or observed universal compliance.",
+      "review": "ecclesiastical_claim_context_not_territorial_assignment",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1378-CLEMENT-RIVAL-ELECTION",
+      "person_id": "CP-CLEMENT-VII-GENEVA-1378",
+      "entity_id": "DLVA-0085",
+      "native_actor_id": null,
+      "role": "rival_papal_election_context",
+      "date_mode": "possible_occurrence",
+      "date": {
+        "earliest": "1378-09-01",
+        "latest": "1378-09-30",
+        "precision": "range",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-038"
+      ],
+      "source_locators": {
+        "CES-038": "Political context,20September election atFondi; annotation note3"
+      },
+      "statement": "Kaminsky describes the rival election of Robert of Geneva as Clement VII atFondi.",
+      "limits": "September context;20September source reading retained, other day variants require critical comparison. No native claimant faction or forced obedience.",
+      "review": "ecclesiastical_claim_context_not_territorial_assignment",
+      "automatic_assignment": false
+    }
+  ],
+  "unresearched_fields": [
+    "August document identity, composition and promulgation dates",
+    "Full election/coronation record and September day variants",
+    "Date-specific local/court obediences and diplomatic recognition",
+    "Papal States holdings, offices, garrisons and all native starting states"
+  ]
+}

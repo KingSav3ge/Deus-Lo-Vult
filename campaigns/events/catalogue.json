@@ -364,5 +364,79 @@
       "persistent_state": "requires_verified_save_reload_adapter",
       "effects": []
     }
+  },
+  {
+    "id": "CE-1378-CARDINALS-CHALLENGE",
+    "title": "Cardinals challenge:evidence/date review",
+    "kind": "historical_context",
+    "date": {
+      "earliest": "1378-08-01",
+      "latest": "1378-08-31",
+      "precision": "range",
+      "calendar": "historical_Julian_label_no_conversion"
+    },
+    "bookmark_ids": [
+      "campaign_1378"
+    ],
+    "source_ids": [
+      "CES-036",
+      "CES-037",
+      "CES-038"
+    ],
+    "entity_ids": [
+      "DLVA-0085"
+    ],
+    "actor_ids": [],
+    "region_ids": [],
+    "summary": "Ecclesiastical claim context only; no automatic deposition, religious conversion, obedience, faction creation or ownership transfer.",
+    "review": "partisan_sources_and_chronology_limits",
+    "dependencies": [],
+    "ordering": 10,
+    "execution": {
+      "adapter": null,
+      "state_key": "CE-1378-CARDINALS-CHALLENGE",
+      "frequency": "once_per_campaign",
+      "missing_actor": "block_gameplay_allow_context",
+      "pre_start": "context_only",
+      "on_boundary": "review_only",
+      "persistent_state": "requires_verified_save_reload_adapter",
+      "effects": []
+    }
+  },
+  {
+    "id": "CE-1378-RIVAL-ELECTION",
+    "title": "Rival election:obedience unresolved",
+    "kind": "historical_context",
+    "date": {
+      "earliest": "1378-09-01",
+      "latest": "1378-09-30",
+      "precision": "range",
+      "calendar": "historical_Julian_label_no_conversion"
+    },
+    "bookmark_ids": [
+      "campaign_1378"
+    ],
+    "source_ids": [
+      "CES-038"
+    ],
+    "entity_ids": [
+      "DLVA-0085"
+    ],
+    "actor_ids": [],
+    "region_ids": [],
+    "summary": "Ecclesiastical claim context only; no automatic deposition, religious conversion, obedience, faction creation or ownership transfer.",
+    "review": "partisan_sources_and_chronology_limits",
+    "dependencies": [],
+    "ordering": 20,
+    "execution": {
+      "adapter": null,
+      "state_key": "CE-1378-RIVAL-ELECTION",
+      "frequency": "once_per_campaign",
+      "missing_actor": "block_gameplay_allow_context",
+      "pre_start": "context_only",
+      "on_boundary": "review_only",
+      "persistent_state": "requires_verified_save_reload_adapter",
+      "effects": []
+    }
   }
 ]

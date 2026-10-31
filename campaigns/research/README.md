@@ -225,3 +225,14 @@ timed out; the project's gasconrolls.org edition text was accessible. Manuscript
 images/Latin and confiscation instruments remain uninspected. Next1378 schism.
 Raw-overlay provenance correction013 stays separately pinned and its coordinator
 exact-repro follow-up remains open. New builds verify actual raw overlay bytes.
+
+## Batch017:1378 rival elections and challenges
+
+Three assertions/two historical contexts separate election evidence, coercion
+allegations and rival claims. Latin declaration, translated excerpt and critical
+chronology retain2/5/9August readings without treating them as one document.
+Urban's paired official dates do not equate election and coronation. Clement's
+September context keeps local obedience/recognition open, with no claimant
+faction, territorial transfer or deposition. Only relevant Kaminsky introduction
+and notes were inspected; manuscript and full documentary collation remain open.
+The ecclesiastical entity reference assigns no Papal States land or native actor.
