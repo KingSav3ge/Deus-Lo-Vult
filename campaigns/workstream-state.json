@@ -795,7 +795,7 @@
     {
       "id": "campaign-batch-027",
       "parent_commit": "c4bab607b34ac55da37c164febf0429fa090ebf4",
-      "result_commit": null,
+      "result_commit": "46150c215a5560b7bb225b1feb48f7522d5e9bf6",
       "scope": "1280 institutional context:earlier fiscal directive and later reported office attestation",
       "substantive_changes": [
         "Two assertions in a separate1280research packet; earlier/later evidence not treated as continuous starting state",
@@ -803,8 +803,8 @@
         "Six regressions; required inventory36with new reciprocally joined packet; guard/productiontools unchanged"
       ],
       "validation": {
-        "status": "pending_pinned_runner_execution",
-        "tests_passed": null,
+        "status": "passed",
+        "tests_passed": 221,
         "prior_tests": 215,
         "new_tests": 6,
         "scenarios": 9,
@@ -812,7 +812,20 @@
         "expected_inputs": 36,
         "native_runtime": "not_run",
         "receipt": "campaigns/audit/batch-027-validation.json",
-        "generator": "tools/run_campaign_qa.py"
+        "generator": "tools/run_campaign_qa.py",
+        "exact_tested_commit": "46150c215a5560b7bb225b1feb48f7522d5e9bf6",
+        "receipt_generated": true,
+        "source_fingerprints": 61,
+        "process_checks": {
+          "tests": 0,
+          "build_a": 0,
+          "audit_a": 0,
+          "build_b": 0,
+          "audit_b": 0
+        },
+        "changed_outputs": [
+          "campaign_1280/scenario-inputs.json"
+        ]
       },
       "limitations": [
         "Damaged copy transcript/OCR only; original letter and actual fiscal enforcement uninspected",
@@ -868,7 +881,7 @@
       "year": 1280,
       "era": "middle_medieval",
       "exact_start_date": null,
-      "research": "field_scoped_moclin_context_chronology_open",
+      "research": "field_scoped_moclin_and_earlier_later_institutional_evidence_no_starting_state",
       "candidate_files": "review_inputs_implemented_not_native",
       "event_catalogue": "one_month_window_historical_context",
       "native_runtime": "not_run"
@@ -888,7 +901,7 @@
       "year": 1378,
       "era": "late_medieval",
       "exact_start_date": null,
-      "research": "field_scoped_papal_claims_obedience_open",
+      "research": "field_scoped_papal_claims_and_curial_petition_mandates_outcomes_and_obedience_open",
       "candidate_files": "review_inputs_implemented_not_native",
       "event_catalogue": "two_historical_context_windows",
       "native_runtime": "not_run"
