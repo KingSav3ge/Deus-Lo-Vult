@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "candidate_id": "F03-two-reference-rhone",
+  "reference_kind": "swisstopo-regio-snapshot-v1",
+  "candidate_manifest_sha256": "932112e7c575fef5831515e0d37a85b8c1d580b6429a89178ce9e0d4c0184cbf",
+  "source_receipt_sha256": "bbbf343e5a6e89679544e0449753d308a4c1eb78728602f6c5c73e6691dab3b1",
+  "control_manifest_sha256": "5c34e7199f4f86cde897b060c3edcd51acaeff973012b232b811836c40a2ced1",
+  "candidate_feature_sha256": "5b3bf2241d6fa53228a60a19d13ddfb33faf91506d0e1f16cda31406f91b78d6",
+  "coverage": {
+    "before": {
+      "samples": 1284,
+      "sum_squared_fixed_units": "699476071894466",
+      "maximum_squared_fixed_units": "7407612559520",
+      "RMS_sampled_source_to_path_projected_metres": 3798.2257691373743,
+      "maximum_sampled_source_to_path_projected_metres": 14006.060121453676,
+      "conservative_curve_to_path_maximum_projected_metres": 14211.903474628329
+    },
+    "after": {
+      "samples": 1284,
+      "sum_squared_fixed_units": "670360462467857",
+      "maximum_squared_fixed_units": "7407612559520",
+      "RMS_sampled_source_to_path_projected_metres": 3718.3352232998213,
+      "maximum_sampled_source_to_path_projected_metres": 14006.060121453676,
+      "conservative_curve_to_path_maximum_projected_metres": 14211.903474628329
+    },
+    "exact_maximum_nonworsening": true,
+    "exact_sum_squared_nonworsening": true,
+    "exact_pointwise_nonworsening": true,
+    "regressed_samples": 0,
+    "largest_regressions": [],
+    "sampling_cover_bound_fixed_units": 40000,
+    "interpretation": "Source curve positional fidelity on the unchanged regional grid, not surveyed medieval channels or native flow."
+  },
+  "native_files_modified": false,
+  "native_runtime_tested": false
+}

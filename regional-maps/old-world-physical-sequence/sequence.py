@@ -29,11 +29,19 @@ CHANGED = c.CHANGED
 def load(source,parent,specpath):
     _,build=c.metadata(source)
     spec=json.loads(specpath.read_text())
+    if 'coverage_recipe' in spec:
+        raise ValueError('Coastal guard exception is held; preserve the two fixed shore-land bands')
     if spec['baseline_build_sha256']!=c.sha(source/'CURRENT-BUILD.json'):
         raise ValueError('Wrong published source baseline')
     if spec['parent_candidate_manifest_sha256']!=c.sha(parent/'CANDIDATE.json'):
         raise ValueError('Wrong parent candidate; cumulative packets cannot be stacked blindly')
     manifest=json.loads((parent/'CANDIDATE.json').read_text())
+    if manifest.get('kind')=='FEATURE_OVERLAY_SOURCE_CANDIDATE':
+        raise ValueError('Feature overlays are not terrain-sequence parents; use their exact terrain control')
+    if manifest.get('source_quality_exclusions') or manifest.get('kind') in ('SOURCE_QUALITY_WITHHOLD_CANDIDATE','COMBINED_SOURCE_QUALITY_FEATURE_CANDIDATE'):
+        raise ValueError('Source-quality controls require exclusion-aware recipes; do not reintroduce held fine-source pixels')
+    if any('coverage_recipe' in row for row in manifest.get('refinement_chain',[])):
+        raise ValueError('Held coastal exception cannot be inherited; use the six-area terrain control')
     expected=dict(build['native_data'])
     for name,item in manifest['maps'].items():
         expected['world/maps/base/'+name]={'bytes':item['bytes'],'sha256':item['after_sha256']}
