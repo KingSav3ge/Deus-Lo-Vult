@@ -69,3 +69,11 @@ and Forge evidence, and notify only substantive progress or blockers. Do not
 create more automations. Direct cross-chat message tools were unavailable during
 setup; the Forge board and this PR provide a portable handoff, not proof that
 Benni has read it.
+
+The consolidated `verify_current.py --archive` run on the support branch passed
+25/27 top-level checks. Its two failures are `current_payload_inventory_exact`
+and `every_archive_member_matches_current_checkout`: the seven added support
+files are absent from the preserved published inventory/ZIP. A separate inventory
+comparison found no missing or changed existing payload members. Do not report
+this branch as a qualified combined release. Packaging remains a later coordinator
+step; the original archive and integrity receipts are preserved.
