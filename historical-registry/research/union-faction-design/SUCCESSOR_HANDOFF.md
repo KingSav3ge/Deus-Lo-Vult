@@ -1,0 +1,19 @@
+# Union research successor handoff
+
+Current selected main:61422607177de62a4ea4b076778196146d21be43, edition2026.10.30.3.
+PR8 is merged at its selected research tip777d7b3; the later Swiss and Hanseatic
+packets from953129b and bfe6f54 were not in that accepted delivery. This successor
+preserves their exact research-directory bytes and adds the Three Leagues packet.
+It does not rewrite coordinator owner registrations or the qualified source
+metadata. The original owner branch and all published receipts remain intact.
+
+New evidence and design:three-leagues/ (8claims,2institutional accounts, distinct
+constituents, shared1524constitution, member/subject separation and dated collective
+personality rationale). Pending work remains Swabian city-league identity and
+primary instruments/membership research for all three union proposals. Do not
+confuse the1488Swabian League with earlier city leagues without source review.
+
+The user's live instruction supplies the union-faction design authority. It does
+not expand this bounded task into native slot allocation, historical certification,
+canonical registry import or executable personality switching. Existing stable
+IDs, profile mappings, native state and fixture ownership are preserved.
