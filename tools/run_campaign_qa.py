@@ -148,6 +148,10 @@ def in_scope(path):
 
 
 def snapshot(root, entries):
+    caches = sorted(str(p.relative_to(root)) for folder in ['tools','tests']
+                    for p in (root/folder).rglob('*') if p.is_file() and p.suffix in {'.pyc','.pyo'})
+    if caches:
+        raise ValueError('repository bytecode cache disallowed: ' + repr(caches))
     expected = {p for p, row in entries.items() if row['type'] != 'tree' and in_scope(p)}
     actual = set(FIXED)
     for group in GROUPS:

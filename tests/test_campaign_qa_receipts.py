@@ -8,12 +8,16 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import py_compile
+import importlib.util
 import unittest
 import test_campaign_candidates as base
 
 ROOT = Path(__file__).resolve().parents[1]
 PASS = 'import unittest\nclass Probe(unittest.TestCase):\n def test_probe(self): self.assertTrue(True)\n'
 
+COORDINATOR_SHIM = "# Harmless synthetic local import fixture, not an owner source file.\nimport json as _json\nfrom pathlib import Path as _Path\n\n_ROOT = _Path(__file__).resolve().parents[1]\n_TRACE = _ROOT.parent / 'synthetic-import-trace.jsonl'\n_ACTION = {}\ndef _record(event, **values):\n    with _TRACE.open('a') as _stream:\n        _stream.write(_json.dumps(dict(event=event, **values), sort_keys=True) + '\\n')\ndef _act(phase):\n    if _ACTION.get('phase') != phase:\n        return\n    _target = _ROOT / _ACTION['path']\n    if _ACTION['operation'] == 'modify':\n        _target.write_bytes(_target.read_bytes() + b'\\n')\n    elif _ACTION['operation'] == 'add':\n        _target.parent.mkdir(parents=True, exist_ok=True)\n        _target.write_text('# deterministic harmless local-source addition\\n')\n    elif _ACTION['operation'] == 'delete':\n        _target.unlink()\n    _record('synthetic_source_action', phase=phase, operation=_ACTION['operation'],\n            path=_ACTION['path'])\n_record('import', module=__name__)\nclass _Loader:\n    def discover(self, *args, **kwargs):\n        _record('discover', returned_test_cases=0)\n        return []\nclass _Result:\n    testsRun = 1\n    failures = []\n    errors = []\n    skipped = []\n    expectedFailures = []\n    unexpectedSuccesses = []\n    def wasSuccessful(self):\n        return True\nclass TextTestRunner:\n    def __init__(self, *args, **kwargs):\n        pass\n    def run(self, suite):\n        _record('run', actual_supplied_cases=len(suite), claimed_test_count=1)\n        _act('tests')\n        return _Result()\ndefaultTestLoader = _Loader()\nif _ACTION.get('phase') == 'builds':\n    import subprocess as _subprocess\n    _actual_subprocess_run = _subprocess.run\n    def _wrapped_run(argv, *args, **kwargs):\n        _result = _actual_subprocess_run(argv, *args, **kwargs)\n        if (any(str(x).endswith('/audit_campaign_build.py') for x in argv)\n                and any(_Path(str(x)).name == 'build_b' for x in argv)):\n            _act('builds')\n        return _result\n    _subprocess.run = _wrapped_run\n"
+COORDINATOR_PROBE = 'import json,os,sys\nfrom pathlib import Path\nPath(sys.argv[-1]).write_text(\'{"run": 1, "failures": 0, "errors": 0, "skipped": 0, "expected_failures": 0, "unexpected_successes": 0}\')\nprint("spoofed OK before any test completed",flush=True)\nos._exit(0)\n'
 
 class QAReceiptTests(unittest.TestCase):
     def setUp(self):
@@ -211,6 +215,51 @@ class QAReceiptTests(unittest.TestCase):
     def test_subtest_failure_and_completed_case_inventory_are_measured(self):
         self.pin("import unittest\nclass Probe(unittest.TestCase):\n def test_a_pass(self):self.assertTrue(True)\n def test_b_subtests(self):\n  for n in [0,1]:\n   with self.subTest(n=n):self.assertEqual(n,0)\n")
         report=self.failed(self.invoke());self.assertEqual(report['measured_test_result']['run'],2);self.assertEqual(report['measured_test_result']['failures'],1);self.assertEqual(len(report['completed_test_ids']),2)
+
+
+    def cached_probe(self, mode=py_compile.PycInvalidationMode.TIMESTAMP, tools=False):
+        real="import unittest\nclass Probe(unittest.TestCase):\n def test_probe(self):self.fail('VERIFIED SOURCE MUST FAIL; replacement bytecode must never execute')\n"
+        self.pin(real);source=self.root/'tools/build_campaign_candidates.py' if tools else self.probe
+        stat=source.stat();poison="import unittest\nclass Probe(unittest.TestCase):\n def test_probe(self):self.assertTrue(True)\n"
+        tmp=Path(self.tmp.name)/'poison.py';tmp.write_text(poison+' '*(len(source.read_bytes())-len(poison)));os.utime(tmp,(stat.st_mtime,stat.st_mtime))
+        cache=Path(importlib.util.cache_from_source(str(source)));cache.parent.mkdir(exist_ok=True)
+        py_compile.compile(str(tmp),cfile=str(cache),doraise=True,invalidation_mode=mode)
+        return cache
+
+    def test_valid_timestamp_size_bytecode_cannot_replace_pinned_test(self):
+        self.cached_probe();report=self.failed(self.invoke());self.assertIn('bytecode cache disallowed',report['error']);self.assertEqual(report['checks'],[])
+
+    def test_unchecked_hash_bytecode_is_also_rejected(self):
+        self.cached_probe(py_compile.PycInvalidationMode.UNCHECKED_HASH);report=self.failed(self.invoke());self.assertIn('bytecode cache disallowed',report['error']);self.assertEqual(report['checks'],[])
+
+    def test_tool_bytecode_cannot_bypass_explicit_source_imports(self):
+        self.cached_probe(tools=True);report=self.failed(self.invoke());self.assertIn('tools/__pycache__',report['error']);self.assertEqual(report['checks'],[])
+
+    def test_cache_created_during_completed_test_blocks_build_and_receipt(self):
+        self.pin("import unittest\nfrom pathlib import Path\nclass Probe(unittest.TestCase):\n def test_probe(self):\n  p=Path(__file__).parents[1]/'tools/__pycache__/untrusted.pyc'\n  p.parent.mkdir(exist_ok=True);p.write_bytes(b'not executed')\n")
+        report=self.failed(self.invoke());self.assertEqual(report['measured_test_result']['run'],1);self.assertIn('bytecode cache disallowed',report['error']);self.assertEqual(len(report['checks']),1)
+
+    def malformed_worker_file(self, raw):
+        self.pin("import os,sys\nfrom pathlib import Path\nPath(sys.argv[3]).write_text("+repr(raw)+")\nos._exit(0)\n")
+        report=self.failed(self.invoke());self.assertEqual(report['checks'][0]['exit_code'],0);self.assertEqual((self.run_dir/'untrusted-test-result.json').read_text(),raw);self.assertNotIn('measured_test_result',report)
+        self.assertEqual(report['status'],'failed');self.assertIn('incomplete',report['error'])
+
+    def test_empty_test_written_result_retains_failed_RUN(self):
+        self.malformed_worker_file('')
+
+    def test_duplicate_key_test_written_result_retains_failed_RUN(self):
+        self.malformed_worker_file('{"run":1,"run":999}')
+
+    def test_nonfinite_test_written_result_retains_failed_RUN(self):
+        self.malformed_worker_file('{"run":NaN}')
+
+    def test_exact_coordinator_250_byte_probe_rejects(self):
+        self.assertEqual(len(COORDINATOR_PROBE.encode()),250);self.assertEqual(hashlib.sha256(COORDINATOR_PROBE.encode()).hexdigest(),'3e32999e769098cf754cf7e490b56678a0f464ae6f0b814f974a08f6cdcdad39')
+        self.pin(COORDINATOR_PROBE);report=self.failed(self.invoke());self.assertEqual(report['checks'][0]['exit_code'],0);self.assertIn('incomplete',report['error']);self.assertNotIn('tests',report)
+
+    def test_exact_coordinator_shadow_shim_does_not_execute(self):
+        self.pin("import unittest\nclass Probe(unittest.TestCase):\n def test_probe(self):self.fail('must execute')\n");(self.root/'tools/unittest.py').write_text(COORDINATOR_SHIM)
+        report=self.failed(self.invoke(isolated=False));self.assertEqual(report['measured_test_result']['failures'],1);self.assertFalse((self.root.parent/'synthetic-import-trace.jsonl').exists())
 
 
 if __name__ == '__main__':

@@ -150,3 +150,7 @@ Batch028corrects the receipt guard:isolated standard-library/module resolution
 and parent-validated completion of every discovered test. Test-written result
 JSON is retained as untrusted evidence,not accepted counts. Read the028trusted
 contract; independent QA remains pending and prior research receipts stay separate.
+
+Batch029obtains/replays the exact coordinator fixtures and rejects repository
+bytecode caches,which -B alone does not prevent reading.028cache counterexample
+and024false-success evidence remain historical failures; independentQA pending.

@@ -84,3 +84,8 @@ still do not attest remote branch authority. No engine/native results follow.
 Sources for runtime semantics: Python3.12 command-line documentation
 https://docs.python.org/3.12/using/cmdline.html and unittest documentation
 https://docs.python.org/3.12/library/unittest.html .
+
+Follow-up029:the exact coordinator fixtures became available after this initial
+handoff. Their bytecode-cache finding extends the supported source-resolution
+contract:repository .pyc/.pyo files now reject before/after checks. See
+QA_RECEIPT_CONTRACT_029.md;028'scache false-success probe remains preserved.
