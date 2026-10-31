@@ -1,71 +1,41 @@
-# Unreleased source integration candidate
+# Source-only distribution candidate 2026.10.31.1
 
-This branch combines reviewed dependency tooling and campaign review-input work
-against main `61422607177de62a4ea4b076778196146d21be43`. The exact machine-readable
-scope is in [SOURCE-CANDIDATE-20261031.json](SOURCE-CANDIDATE-20261031.json).
+This is candidate.1 on `dlva/integration/source-review-20261031`, based on input
+`5b2aea446b659d673368a41a5e6ab9f9eae8ed81` and verified main
+`61422607177de62a4ea4b076778196146d21be43`. Main is not advanced. The selected
+owner pins and original feature-stack ancestry remain in
+[SOURCE-CANDIDATE-20261031.json](SOURCE-CANDIDATE-20261031.json).
 
-The `.3` build metadata, payload inventory, ZIP and historical qualification
-receipts remain the inherited baseline distribution. They do not package or
-qualify the additional files on this branch. This candidate has no new release
-edition, replacement ZIP or native-readiness claim. Actual combined checks and
-the final tested integration commit are reported separately by the coordinator.
+The current ZIP is regenerated from the new payload after metadata/fingerprint
+refresh. It is not a renamed `.3` archive. The prior `.3` ZIP and sidecars are
+preserved externally and remain available at the immutable baseline commit.
+The baseline_distribution block names that historical identity and pinned URL;
+the candidate_distribution block names this new preparation. Final source/ZIP
+hashes and actual qualification results are recorded externally to avoid cycles.
 
-## Selected source and ancestry
+The packager builds `downloads/dlv-ascendance-current.zip` under `dlv_ascendance/`.
+`PACKAGE-CONTENTS.json` hashes the actual payload and excludes itself and
+`reports/current-build-validation.json` for cycle avoidance. The ZIP includes
+both; its external receipt hashes every member. Candidate qualification checks
+all safe unique paths, actual file bytes, CRC, full source/archive verification
+and a fresh extraction. No logs, temporary QA directories, private donor bundles
+or untracked payloads may silently enter the package.
 
-| Workstream | Selected source | Ownership and scope |
-| --- | --- | --- |
-| Dependency tooling | `0f1e52e748ecc43680b0afce5f2a24dd0b8d1354` | PR #14 remains stacked on original feature branch `1c45b05cc7b3f3acf79ff490d376b6b3dd399a85`; authored generic tooling and synthetic tests only. |
-| Campaign policy correction | `1b0170366e5bdb98115f23211e0abaa0cd349f44` | Exact `pre_start`/`on_boundary` policies are enforced; the existing campaign owner and earlier acceptance receipts remain intact. |
-| Acre research | `7cf0f46b1081b43b173eef5aa04d573fa2367b67` | Provisional charter attestations and source layers preserve date uncertainty and null native assignments. |
-| Campaign delivery receipt | `271333fd443ac219f192d34ac8cfee52892256ae` | Metadata-only child of the research implementation; it does not replace the tested implementation identity. |
+The qualification tier is source/editor only and runtime-unqualified. The actual
+branch/origin and main-unpublished state are explicit across metadata. No new map
+increment or native content is activated; all391 native files, maps, overlay,
+registry and profiles retain their accepted baseline bytes. Existing source
+ownership, historical receipts and exact implementation-versus-receipt pins stay
+intact. The derived matrix and lifecycle evidence are refreshed for current
+metadata without changing semantic profiles, map geometry or native actors.
 
-Non-fast-forward merges on this review branch retain both complete owner
-histories and the original feature-stack ancestry. Owner branches are not
-rewritten. No new map increment is selected: native rasters, regional-map
-artifacts, crosswalks, ownership, registry, profiles and default overlay remain
-exact to main. Existing accepted baseline map work stays preserved.
+Dependency aliases, member targets, constant folding and invocation semantics
+remain unverified. Research attestations and broad date windows do not choose
+rulers or actual starts. API compatibility, native campaign/battle/end-turn and
+save/reload gates remain unrun. The inherited campaign-start crash is unresolved.
 
-The campaign component has nine review-input bundles, not nine native campaigns.
-All actual starting rulers, holdings, diplomacy, armies, institutions and
-religion fields remain unknown, and exact starts/seasons remain null. Research
-assertions never become automatic ruler assignments, map ownership or executable
-events. Editorial headings and broad occurrence windows retain their limitations.
-
-## Appropriate source checks
-
-Use the full existing Python test suite, campaign validator and deterministic
-builder in new external output directories. Read-only native-source, AI matrix,
-lifecycle, registry/research, physical-map and sealed-receipt checks remain
-applicable to unchanged protected inputs. Source-byte and ancestry comparisons
-must show the selected owner files match their exact commits.
-
-`tools/verify_current.py --archive` checks the published distribution's exact
-payload as well as baseline source contracts. The new candidate intentionally
-contains additional source; its inherited `.3` inventory/archive alignment is
-unqualified until a separately prepared replacement package is built and
-independently extracted. Record that result honestly rather than changing old
-expected hashes or repackaging simply to force a pass.
-
-The coordinator's final external receipt identifies the exact tested integration
-commit, command outcomes, source-tree preservation and remote branch readback.
-An older owner report or inherited green `.3` receipt does not attest this whole
-branch. Component checks remain attached to their original implementation pins.
-
-## Explicit remaining limits
-
-The dependency walk is bounded static analysis. Reports retain
-`dependency_closure_verified=false`; alias/binding resolution, member targets,
-constant folding and invocation analysis are not performed. These documented
-limits are not additional acceptance conditions for the scoped tooling repair.
-Private-source coverage and M2EX API compatibility are not established by public
-synthetic tests. No private donor bundle, donor code or detailed private report
-is added to this candidate.
-
-Campaign research/source checks do not authenticate every cited document or
-establish exact native calendar, persistence or activation semantics. Historical
-uncertainty and unknown starting fields remain explicit. The inherited native
-campaign-start failure remains unresolved; no cache, executable, game, battle,
-end-turn or save/reload gate has been tested here.
-
-This is a separate branch for source review. It grants no main merge, automatic
-PR approval, deployment, environment/Forge publication or native activation.
+No main merge, PR approval, deployment, environment/Forge publication or native
+activation is authorized by this candidate preparation. Actual final source,
+archive and qualification evidence is in
+`downloads/dlva-source-candidate-2026.10.31.1.qualification.json` alongside the ZIP's
+all-member receipt and checksum; these excluded receipts do not hash themselves.

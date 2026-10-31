@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "edition": "2026.10.30.3",
+  "edition": "2026.10.31.1",
   "qualification": "source_editor_checkpoint",
   "primary_branch": "main",
-  "previous_primary_commit": "72bd500173a0ba7ca828a62d027c1e27ee9acbf6",
-  "owner_integration_commit": "b10c5759236d4fc2485ddcc7e839694d249a87b0",
+  "previous_primary_commit": "61422607177de62a4ea4b076778196146d21be43",
+  "owner_integration_commit": "aec37063ebd4ca49d16b3c6794a9a45f1d749173",
   "source_of_truth": "CURRENT-BUILD.json",
   "selected_deliveries": [
     {
@@ -184,6 +184,27 @@
       "owner_chat_status": "not_read_tools_unavailable",
       "dispatch_status": "not_dispatched_tools_unavailable",
       "routing": "Related existing AI and Registry owner registrations are preserved; no new chat owner is inferred."
+    },
+    {
+      "workstream": "dependency_tooling",
+      "branch": "dlva/features/dependency-validation-20261031",
+      "commit": "0f1e52e748ecc43680b0afce5f2a24dd0b8d1354",
+      "stack_base_commit": "1c45b05cc7b3f3acf79ff490d376b6b3dd399a85",
+      "owner_thread_id": "01a18fcb-337e-725b-b607-45b3ad7c20d0",
+      "original_owner_thread_id": "01a18f2b-a06d-7447-afe2-4a6ef55270ce",
+      "disposition": "accepted_bounded_static_source_only",
+      "dependency_closure_verified": false,
+      "runtime_api_compatibility": "untested"
+    },
+    {
+      "workstream": "campaign_source",
+      "branch": "dlva/campaigns/nine-bookmark-events",
+      "commit": "7cf0f46b1081b43b173eef5aa04d573fa2367b67",
+      "policy_implementation": "1b0170366e5bdb98115f23211e0abaa0cd349f44",
+      "delivery_receipt_commit": "271333fd443ac219f192d34ac8cfee52892256ae",
+      "owner_thread_id": "01a18fab-c95d-768d-bfc0-51c2ba9810ef",
+      "disposition": "accepted_review_inputs_and_uncertain_research_only",
+      "native_starting_state_applied": false
     }
   ],
   "components": {
@@ -191,7 +212,9 @@
     "registry": "0.3.0",
     "ai": "109 preserved profiles; reconciled matrix and source leader/succession audit",
     "runtime_overlay": "recorded provisional overlay unchanged",
-    "research_evidence": "13-actor triage;5 Kyiv/Armenia field-scoped claims with5 packet-local sources"
+    "research_evidence": "13-actor triage;5 Kyiv/Armenia field-scoped claims with5 packet-local sources",
+    "dependency_tooling": "Bounded literal-import/source-metadata tooling; full closure false, APIs untested",
+    "campaign_review_inputs": "Nine inert review inputs, strict validation, uncertain dated research; null actual starts and starting states"
   },
   "integration_decisions": [
     "Use main for active source and download links; preserve historical dlva/current receipts.",
@@ -206,18 +229,16 @@
     "Preserve12cf0d8 WorldWard plugin-workflow documentation on its branch; it is not selected as implemented DLVA owner work."
   ],
   "checks": {
-    "status": "portable_passed",
+    "status": "candidate_regeneration_pending_external_qualification",
     "report": "reports/coordinator/qualification.json",
-    "exact_package_gate_report": "reports/current-build-validation.json",
-    "archive_and_publication_receipts": "downloads/dlv-ascendance-current.zip.receipt.json and downloads/dlva-source-edition-2026.10.30.3.publication.json",
-    "unit_tests": 140,
-    "ai_decision_cases": 872,
-    "matrix_checks": 16,
-    "runtime_source_control_checks": 31,
-    "runtime_hypothesis_checks": 32,
-    "ai_lifecycle_audit_checks": 15,
-    "ai_lifecycle_evidence_checks": 6,
-    "research_packet_checks": 29
+    "source_gate_report": "reports/current-build-validation.json",
+    "external_candidate_qualification": "downloads/dlva-source-candidate-2026.10.31.1.qualification.json",
+    "prior_integration_source_tests": {
+      "tested_commit": "5b2aea446b659d673368a41a5e6ab9f9eae8ed81",
+      "executed": 319,
+      "passed": 319
+    },
+    "native_tested": false
   },
   "native_qualification": {
     "state": "blocked_missing_windows_execution_target",
@@ -240,25 +261,24 @@
     "owner_chat_status": "unavailable",
     "notice": "Records and work orders do not dispatch/wake owner chats. Recheck exact remote heads before each integration."
   },
-  "next_work_orders": "docs/work-orders/2026.10.30.3.md",
+  "next_work_orders": "docs/work-orders/2026.10.31.1-candidate.1.md",
   "publication": {
-    "authority": "User coordinator direction authorizes exact qualified source publication to main.",
-    "state": "Portable source/editor payload; exact archive and remote publication are established by external receipts.",
-    "receipt": "downloads/dlva-source-edition-2026.10.30.3.publication.json",
-    "resulting_git_commit": "Resolve main containing this payload; coordinator remote readback records the resulting commit separately to avoid a self-reference."
+    "authority": "Explicit user request authorizes regenerated source-only distribution on the separate candidate branch; no main merge, PR approval or native activation.",
+    "state": "candidate_branch_only_main_unpublished",
+    "actual_branch": "dlva/integration/source-review-20261031",
+    "unchanged_main_baseline": "61422607177de62a4ea4b076778196146d21be43",
+    "receipt": "downloads/dlva-source-candidate-2026.10.31.1.qualification.json",
+    "resulting_git_commit": "External final receipt records the artifact commit separately to avoid self-reference."
   },
   "cycle_scope": {
-    "type": "reviewed_lifecycle_and_research_integration",
+    "type": "source_only_distribution_regeneration",
+    "input_integration_commit": "5b2aea446b659d673368a41a5e6ab9f9eae8ed81",
+    "main_baseline": "61422607177de62a4ea4b076778196146d21be43",
     "new_owner_deliveries": true,
     "native_data_changed": false,
     "canonical_registry_and_profiles_changed": false,
-    "source_anchor": "72bd500173a0ba7ca828a62d027c1e27ee9acbf6",
-    "implementation": [
-      "Ascendance_AI/audit_lifecycle.py",
-      "tools/verify_ai_lifecycle.py",
-      "tools/verify_research_packets.py"
-    ],
-    "prior_cycle_evidence": "reports/coordinator/history/2026.10.30.2/"
+    "new_map_candidates_included": false,
+    "prior_cycle_evidence": "reports/coordinator/history/2026.10.30.3/"
   },
   "reviewed_not_selected": [
     {
@@ -267,5 +287,16 @@
       "scope": "33-line standalone plugin workflow document; no implementation",
       "disposition": "preserved_on_existing_branch_not_imported"
     }
-  ]
+  ],
+  "distribution_origin": {
+    "candidate_id": "source-review-20261031.1",
+    "state": "candidate_branch_only_main_unpublished",
+    "actual_branch": "dlva/integration/source-review-20261031",
+    "authoritative_primary_branch": "main",
+    "unchanged_main_baseline": "61422607177de62a4ea4b076778196146d21be43",
+    "input_integration_commit": "5b2aea446b659d673368a41a5e6ab9f9eae8ed81",
+    "final_payload_source_commit": "Recorded externally after sealing to avoid self-reference.",
+    "candidate_package_qualification": "Separate external archive and clean-extraction receipts record actual outcomes.",
+    "native_runtime_tested": false
+  }
 }

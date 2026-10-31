@@ -1,5 +1,5 @@
 {
-  "checkpoint": "dlva-source-edition-20261030.3",
+  "checkpoint": "dlva-source-edition-20261031.1-candidate.1",
   "status": "SOURCE_EDITOR_CHECKPOINT_RUNTIME_UNQUALIFIED",
   "counts": {
     "region_definitions": 1874,
@@ -36,10 +36,14 @@
   "runtime_tested": false,
   "inventory_excludes": [
     "PACKAGE-CONTENTS.json",
-    "manifest-standalone.json",
-    "repository-manifest.json"
+    ".git",
+    "downloads",
+    "regional-maps",
+    "__pycache__",
+    ".venv",
+    "reports/current-build-validation.json"
   ],
-  "inventory_policy": "These three inventory files exclude themselves to avoid circular hashes; an external ZIP receipt must hash every archive member.",
+  "inventory_policy": "active_data describes native bytes. PACKAGE-CONTENTS.json is the actual source payload inventory; it excludes itself and reports/current-build-validation.json to avoid cycles. The external ZIP receipt hashes every packaged member including both.",
   "active_data": {
     "descr_climates.txt": {
       "bytes": 7094,
@@ -1609,14 +1613,27 @@
   "runtime_verified_playable": false,
   "runtime_map_compatibility": "validation/runtime-map-compatibility/changes.json",
   "map_refinement": "validation/map-refinement-v1/changes.json",
-  "edition": "2026.10.30.3",
+  "edition": "2026.10.31.1",
   "qualification": "source_editor_checkpoint",
   "components": {
     "map": "river-source-refinement-v1",
     "registry": "0.3.0",
     "ai": "109 preserved profiles; reconciled matrix and source leader/succession audit",
     "runtime_overlay": "recorded provisional overlay unchanged",
-    "research_evidence": "13-actor triage;5 Kyiv/Armenia field-scoped claims with5 packet-local sources"
+    "research_evidence": "13-actor triage;5 Kyiv/Armenia field-scoped claims with5 packet-local sources",
+    "dependency_tooling": "Bounded literal-import/source-metadata tooling; full closure false, APIs untested",
+    "campaign_review_inputs": "Nine inert review inputs, strict validation, uncertain dated research; null actual starts and starting states"
   },
-  "native_data_changed_from_previous_edition": false
+  "native_data_changed_from_previous_edition": false,
+  "distribution_origin": {
+    "candidate_id": "source-review-20261031.1",
+    "state": "candidate_branch_only_main_unpublished",
+    "actual_branch": "dlva/integration/source-review-20261031",
+    "authoritative_primary_branch": "main",
+    "unchanged_main_baseline": "61422607177de62a4ea4b076778196146d21be43",
+    "input_integration_commit": "5b2aea446b659d673368a41a5e6ab9f9eae8ed81",
+    "final_payload_source_commit": "Recorded externally after sealing to avoid self-reference.",
+    "candidate_package_qualification": "Separate external archive and clean-extraction receipts record actual outcomes.",
+    "native_runtime_tested": false
+  }
 }

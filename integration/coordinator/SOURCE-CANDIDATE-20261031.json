@@ -1,8 +1,8 @@
 {
   "schema": "dlva-source-integration-candidate/1",
-  "candidate_id": "source-review-20261031",
+  "candidate_id": "source-review-20261031.1",
   "branch": "dlva/integration/source-review-20261031",
-  "state": "unreleased_source_review_candidate",
+  "state": "source_only_distribution_candidate",
   "main_baseline": "61422607177de62a4ea4b076778196146d21be43",
   "integration_method": "Non-fast-forward merges on the candidate branch preserve both accepted owner histories and the original feature stack.",
   "merge_commits": {
@@ -45,25 +45,16 @@
     "acre_date_status_checks": 21
   },
   "combined_checks_record": "Actual combined test commands/results and final integration commit identity are recorded in the separate coordinator return and external receipt; this file records scope/provenance only.",
-  "inherited_distribution": {
-    "edition": "2026.10.30.3",
-    "archive": "downloads/dlv-ascendance-current.zip",
-    "archive_bytes": 80809530,
-    "archive_sha256": "ac37bde34ba540700b52128e9d67947203c2739e37201d97e3b96949cc1fcd9d",
-    "current_build_sha256": "3062e41dc69fde3f2a678f6d2f97fe0a893df5eeeea59d7a14904d93e40e5ef1",
-    "package_contents_sha256": "cc9817d8f122d34f656cec7db0def36202ae93576c9253987beaae88e4a90f4e",
-    "scope": "Sealed baseline distribution only; it does not package the new source candidate."
-  },
   "qualification": {
     "source_review_only": true,
-    "new_release_edition_assigned": false,
-    "candidate_package_built": false,
-    "candidate_package_and_extraction_qualified": false,
+    "new_release_edition_assigned": true,
     "dependency_closure_verified": false,
     "runtime_api_compatibility": "untested",
     "native_runtime_tested": false,
     "runtime_verified_playable": false,
-    "historical_claims_independently_authenticated": false
+    "historical_claims_independently_authenticated": false,
+    "qualification_record": "Actual package/extraction outcome is recorded externally after sealing, not asserted by preparation metadata.",
+    "package_qualification_evidence": "downloads/dlva-source-candidate-2026.10.31.1.qualification.json; final outcomes are external to the sealed payload."
   },
   "excluded": {
     "new_map_candidates": "All post-baseline map candidates are excluded; data/ and regional-maps/ retain the exact verified main baseline.",
@@ -75,13 +66,30 @@
     "default runtime overlay",
     "canonical registry and AI profiles",
     "existing map reconstruction receipts and all baseline regional maps",
-    "sealed baseline ZIP, inventory and build metadata",
-    "owner branch history and independent receipts"
+    "owner branch history and independent receipts",
+    "Exact historical baseline metadata/exports archived under reports/coordinator/history/2026.10.30.3 and AI history; original .3 ZIP preserved outside candidate payload."
   ],
   "remaining_limits": [
     "Alias/binding/member resolution, constant folding and invocation analysis are not performed by the bounded dependency walker.",
     "Private-source and runtime/API coverage are not certified by the public synthetic regressions.",
     "Research windows, editorial dates and attestations do not select rulers, holdings or actual campaign start dates.",
-    "Normal combined-package/extraction qualification is required before any new published edition; native execution gates remain open."
-  ]
+    "Main publication remains a separate action; native execution gates remain open."
+  ],
+  "baseline_distribution": {
+    "edition": "2026.10.30.3",
+    "archive_bytes": 80809530,
+    "archive_sha256": "ac37bde34ba540700b52128e9d67947203c2739e37201d97e3b96949cc1fcd9d",
+    "current_build_sha256": "3062e41dc69fde3f2a678f6d2f97fe0a893df5eeeea59d7a14904d93e40e5ef1",
+    "package_contents_sha256": "cc9817d8f122d34f656cec7db0def36202ae93576c9253987beaae88e4a90f4e",
+    "scope": "Historical baseline distribution pinned at main614; unchanged copy preserved externally.",
+    "archive_url": "https://github.com/KingSav3ge/Deus-Lo-Vult/blob/61422607177de62a4ea4b076778196146d21be43/downloads/dlv-ascendance-current.zip?raw=true"
+  },
+  "candidate_distribution": {
+    "edition": "2026.10.31.1",
+    "checkpoint": "dlva-source-edition-20261031.1-candidate.1",
+    "archive": "downloads/dlv-ascendance-current.zip",
+    "input_integration_commit": "5b2aea446b659d673368a41a5e6ab9f9eae8ed81",
+    "source_commit_and_archive_hashes": "External qualification receipt after source sealing and actual package verification.",
+    "main_publication": false
+  }
 }

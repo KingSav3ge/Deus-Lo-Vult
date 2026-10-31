@@ -1,0 +1,26 @@
+{
+  "edition": "2026.10.30.3",
+  "status": "PASS",
+  "input_anchor_commit": "ef1d11500ef9a8bb9bda83542c15417ab00dd93c",
+  "baseline_scope": "Input bytes and auditor dependencies are pinned by the active audit. The final source/package/publication commits are recorded separately.",
+  "audit_checks": 15,
+  "evidence_checks": 6,
+  "unit_tests": {
+    "command": "python -B -m unittest discover -s tests -v",
+    "executed": 140,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "reports/coordinator/unit-tests.txt"
+  },
+  "lifecycle_focused_tests": {
+    "owner_audit": 13,
+    "evidence_verifier": 9
+  },
+  "ai_decision_cases": 872,
+  "current_matrix_checks": 16,
+  "native_tested": false,
+  "native_cause_inferred": false,
+  "source_audit_command": "python -B Ascendance_AI/audit_lifecycle.py --root . --baseline-sha ef1d11500ef9a8bb9bda83542c15417ab00dd93c --output Ascendance_AI/audits/lifecycle-current",
+  "readonly_evidence_command": "python -B tools/verify_ai_lifecycle.py",
+  "original_owner_evidence": "Ascendance_AI/audits/history/leader-succession-e16ed49/"
+}

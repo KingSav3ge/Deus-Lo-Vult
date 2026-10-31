@@ -1,0 +1,24 @@
+DLVA SOURCE EDITION 2026.10.30.3 - M2EX RUNTIME STATUS
+
+The current source includes a one-pixel river-source refinement after the tested
+runtime-map corrections. It has not been installed, compiled, or tested in M2EX.
+The predecessor compiled and reached faction selection, then crashed at campaign
+start in WORLD::determine_faction_status. Those observations do not validate this
+revision. It is not verified runnable 1.0. See docs/MAP_REFINEMENT_HANDOFF.md.
+
+The inspected engine is development x64 078b01a2c (Oct 5 2026). Original SHA-256:
+4a4e204658a80067be9af737e4357a67b9109dc284f0c8df78acc12163cd408d
+A separately approved 64 MiB-stack test copy was used. Neither executable is
+published here. tools/prepare_m2ex_stack_copy.py reproduces the exact separate
+copy without modifying the original or launching anything. It did not fix the
+predecessor faction-status recursion; it is not a verified successor fix.
+
+On the predecessor, the local Rocc structural scaffold was replaced and backed up. No Rocc gameplay
+or Paradox assets were imported. Full faction art, recruitment, historical starts
+and dependency-held DLV/BB systems remain unfinished.
+
+See runtime-overlay/README.md for staging the exact provisional local adapters
+with hash-verified user-supplied DLV and KU donor inputs. Raw donor assets are not
+redistributed in this package. Staging does not install or launch the game.
+
+See docs/RUNTIME_VALIDATION.md for the map handoff and current crash evidence.
