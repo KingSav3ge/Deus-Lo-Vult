@@ -1,5 +1,7 @@
 # DLVA Source Edition 2026.10.30.3 — combined handoff
 
+> **Unreleased source integration candidate.** This branch combines accepted dependency and campaign work for review. The `.3` build metadata and download remain the inherited baseline distribution. See [candidate scope, exact pins and qualification limits](../integration/coordinator/SOURCE-CANDIDATE-20261031.md). Native readiness remains blocked.
+
 Use `main` as the authoritative combined branch and `CURRENT-BUILD.json` as the source contract. The edition is prepared as a `source_editor_checkpoint`, not a runnable release. Preparation, completed qualification and remote publication are recorded separately in the coordinator receipts. The original consolidated baseline is `e47832befd58fa5f21b938829d6bb6ac248d935d`; the obsolete `dlva/current` content is already present in that ancestry. Current source selection is `main`; historical branch names in original receipts remain provenance, not a live-ref inventory. Original source receipts keep their historical names and hashes. See the [build policy](BUILD_VERSION_POLICY.md), [coordinator instructions](COORDINATOR.md) and [exact coordination record](../config/dlva-coordination.json).
 
 ## Included source

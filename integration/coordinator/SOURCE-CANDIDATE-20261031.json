@@ -1,0 +1,87 @@
+{
+  "schema": "dlva-source-integration-candidate/1",
+  "candidate_id": "source-review-20261031",
+  "branch": "dlva/integration/source-review-20261031",
+  "state": "unreleased_source_review_candidate",
+  "main_baseline": "61422607177de62a4ea4b076778196146d21be43",
+  "integration_method": "Non-fast-forward merges on the candidate branch preserve both accepted owner histories and the original feature stack.",
+  "merge_commits": {
+    "dependency": "43f9fc2981a1ecb596a1040c8213dae2e4c18d41",
+    "campaign": "aec37063ebd4ca49d16b3c6794a9a45f1d749173"
+  },
+  "selected_sources": {
+    "dependency": {
+      "branch": "dlva/features/dependency-validation-20261031",
+      "commit": "0f1e52e748ecc43680b0afce5f2a24dd0b8d1354",
+      "pull_request": 14,
+      "stack_base_branch": "dlva/features/overnight-20261030",
+      "stack_base_commit": "1c45b05cc7b3f3acf79ff490d376b6b3dd399a85",
+      "original_owner_execution_thread": "01a18f2b-a06d-7447-afe2-4a6ef55270ce",
+      "scoped_repair_owner_execution_thread": "01a18fcb-337e-725b-b607-45b3ad7c20d0",
+      "supported_contract": "Known literal source imports and metadata assertions with explicit conditional/optional/unknown evidence; full closure is not verified."
+    },
+    "campaign": {
+      "branch": "dlva/campaigns/nine-bookmark-events",
+      "policy_implementation": "1b0170366e5bdb98115f23211e0abaa0cd349f44",
+      "policy_receipt": "719f06b45a02018ce4c39424b4b6d8fcd8d1d089",
+      "research_implementation": "7cf0f46b1081b43b173eef5aa04d573fa2367b67",
+      "delivery_receipt": "271333fd443ac219f192d34ac8cfee52892256ae",
+      "pull_request": 9,
+      "owner_execution_thread": "01a18fab-c95d-768d-bfc0-51c2ba9810ef",
+      "historical_acceptance_implementation": "195c85fbbd7da0543c6cc0aa8d1c82eacdd0fe14",
+      "historical_acceptance_receipt": "25f43471f343ab31984e2a15f924bbc081804e4d",
+      "scope": "Nine isolated review inputs, strict inert-policy validation, source-layered research, null actual starts and starting states; no native scenarios."
+    }
+  },
+  "independent_component_checks": {
+    "dependency_feature_tests": 70,
+    "dependency_unchanged_coordinator_cases": 31,
+    "dependency_supported_cli_probes": 15,
+    "policy_implementation_tests": 105,
+    "acre_implementation_tests": 109,
+    "policy_rejection_paths": 24,
+    "original_thirteen_rejection_paths_on_final_acre_inputs": 39,
+    "acre_provenance_checks": 18,
+    "acre_date_status_checks": 21
+  },
+  "combined_checks_record": "Actual combined test commands/results and final integration commit identity are recorded in the separate coordinator return and external receipt; this file records scope/provenance only.",
+  "inherited_distribution": {
+    "edition": "2026.10.30.3",
+    "archive": "downloads/dlv-ascendance-current.zip",
+    "archive_bytes": 80809530,
+    "archive_sha256": "ac37bde34ba540700b52128e9d67947203c2739e37201d97e3b96949cc1fcd9d",
+    "current_build_sha256": "3062e41dc69fde3f2a678f6d2f97fe0a893df5eeeea59d7a14904d93e40e5ef1",
+    "package_contents_sha256": "cc9817d8f122d34f656cec7db0def36202ae93576c9253987beaae88e4a90f4e",
+    "scope": "Sealed baseline distribution only; it does not package the new source candidate."
+  },
+  "qualification": {
+    "source_review_only": true,
+    "new_release_edition_assigned": false,
+    "candidate_package_built": false,
+    "candidate_package_and_extraction_qualified": false,
+    "dependency_closure_verified": false,
+    "runtime_api_compatibility": "untested",
+    "native_runtime_tested": false,
+    "runtime_verified_playable": false,
+    "historical_claims_independently_authenticated": false
+  },
+  "excluded": {
+    "new_map_candidates": "All post-baseline map candidates are excluded; data/ and regional-maps/ retain the exact verified main baseline.",
+    "private_source_payloads": "No private donor bundle, recovered donor code, private detailed report or source-library contents are added. Existing owner-authored tools and public minimal handoffs are retained."
+  },
+  "preserved_contracts": [
+    "391 canonical native files",
+    "547-assignment editor fixture",
+    "default runtime overlay",
+    "canonical registry and AI profiles",
+    "existing map reconstruction receipts and all baseline regional maps",
+    "sealed baseline ZIP, inventory and build metadata",
+    "owner branch history and independent receipts"
+  ],
+  "remaining_limits": [
+    "Alias/binding/member resolution, constant folding and invocation analysis are not performed by the bounded dependency walker.",
+    "Private-source and runtime/API coverage are not certified by the public synthetic regressions.",
+    "Research windows, editorial dates and attestations do not select rulers, holdings or actual campaign start dates.",
+    "Normal combined-package/extraction qualification is required before any new published edition; native execution gates remain open."
+  ]
+}

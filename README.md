@@ -1,5 +1,7 @@
 # Deus Lo Vult: Ascendance — Source Edition 2026.10.30.3
 
+> **Unreleased source integration candidate.** This branch combines accepted dependency and campaign work for review. The `.3` build metadata and download remain the inherited baseline distribution. See [candidate scope, exact pins and qualification limits](integration/coordinator/SOURCE-CANDIDATE-20261031.md). Native readiness remains blocked.
+
 **`main` is the authoritative combined source.** The former `dlva/current` reference is obsolete: its consolidated content is present in the baseline `e47832befd58fa5f21b938829d6bb6ac248d935d`, and the branch is absent from the verified remote refs. Owner branches are reviewed inputs to combined editions, not alternative installation roots.
 
 **[Download the current combined DLVA ZIP](https://github.com/KingSav3ge/Deus-Lo-Vult/blob/main/downloads/dlv-ascendance-current.zip?raw=true)** · [SHA-256](downloads/dlv-ascendance-current.zip.sha256) · [Editor instructions](OPEN-IN-EDITOR.txt) · [M2EX target](INSTALL-M2EX.txt)
