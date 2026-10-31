@@ -712,7 +712,7 @@
     {
       "id": "campaign-batch-025",
       "parent_commit": "5c588502de3125db9e8abd45b4edfe5d627cd7ec",
-      "result_commit": null,
+      "result_commit": "c538b4f6d250dc724fc57ef0182a50783b2a24e5",
       "scope": "1415 Latin Protest clauses and distinct version chronology via accessible ADS edition",
       "substantive_changes": [
         "Two attributed documentary assertions; existing2Septembernotice gains edition corroboration,not a second execution",
@@ -720,8 +720,8 @@
         "Six regressions; original023research and024runner remain independently pinned"
       ],
       "validation": {
-        "status": "pending_pinned_runner_execution",
-        "tests_passed": null,
+        "status": "passed",
+        "tests_passed": 209,
         "prior_tests": 203,
         "new_tests": 6,
         "scenarios": 9,
@@ -729,7 +729,20 @@
         "expected_inputs": 34,
         "native_runtime": "not_run",
         "receipt": "campaigns/audit/batch-025-validation.json",
-        "generator": "tools/run_campaign_qa.py"
+        "generator": "tools/run_campaign_qa.py",
+        "exact_tested_commit": "c538b4f6d250dc724fc57ef0182a50783b2a24e5",
+        "receipt_generated": true,
+        "source_fingerprints": 57,
+        "process_checks": {
+          "tests": 0,
+          "build_a": 0,
+          "audit_a": 0,
+          "build_b": 0,
+          "audit_b": 0
+        },
+        "changed_outputs": [
+          "campaign_1415/scenario-inputs.json"
+        ]
       },
       "limitations": [
         "Printed edition relevant clauses/OCR only; damaged opening420and manuscript/signatory/all-variant collation remain open",
