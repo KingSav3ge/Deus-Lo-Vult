@@ -171,3 +171,43 @@ and one optional import, with zero identified required gaps. Satellite runtime
 requirement/fatality remains unknown and all M2EX API compatibility remains
 untested. Integration QA must recheck the pinned successor before promotion;
 this work does not merge or activate it.
+
+## Expression and closure successor from cb45f9f
+
+Coordinator re-QA closed the loop/root findings at `cb45f9f` but identified
+multiline RHS, lambda and unbraced-handler scope failures. This successor retains
+all 54 preceding tests unchanged and passes 70 tests. The exact 21 synthetic
+fixtures from [the coordinator expression handoff](https://github.com/KingSav3ge/Deus-Lo-Vult/pull/14#issuecomment-6538431206)
+are stored in `tests/fixtures/gr-expression-coordinator.json`; both unchanged
+coordinator standalone reproducers pass (ten earlier cases and 21 expression
+cases). The four additional owner-audit groups have direct regressions.
+
+An unfinished operator RHS now keeps its enclosing context across a newline.
+Lambda and anonymous-function bodies have explicit extents, including unbraced
+bodies and bodies within argument lists. Bound-environment and default-parameter
+expressions retain their enclosing creation-time context; function bodies retain
+unknown invocation. Grouping parentheses around only a bare/root-qualified loader
+callee preserve discovery without resolving aliases or member methods. A complete
+postfix increment/decrement does not absorb the next independent statement.
+
+The source walk remains bounded. It does not resolve local aliases/shadowing,
+member targets, higher-order invocation, generated code or complete Squirrel
+grammar. Concatenated and computed module names remain dynamic review cases;
+parenthesized module arguments are not constant-folded. Short-circuit/ternary
+execution, unmodelled nested scopes and class/table behavior retain uncertainty.
+This source syntax work does not establish the target engine's dialect or APIs.
+The pinned [upstream compiler reference](https://github.com/albertodemichelis/squirrel/blob/f9267f2f2a9afa1face89d8ea078c686331e30d1/squirrel/sqcompiler.cpp)
+supports the structural interpretation; no Squirrel code was executed here.
+
+Both report modes now emit `analysis_limits` and
+`dependency_closure_verified=false`. An empty alias/member inventory therefore
+does not certify absence of dependencies. A successful CLI exit continues to
+cover only identified required literal source imports. Required missing or
+ambiguous imports fail with a report; optional and uncertain cases preserve
+their evidence. External API compatibility remains untested and satellite
+runtime requirement/fatality remains unknown.
+
+Detailed source-specific evidence remains in private Library artifacts. This
+Git delivery contains authored tooling, synthetic fixtures/tests and the bounded
+handoff. Independent coordinator re-QA of the exact successor remains required;
+no native activation, merge or combined release is performed.

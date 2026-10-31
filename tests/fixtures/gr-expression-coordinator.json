@@ -1,0 +1,176 @@
+{
+  "source": "https://github.com/KingSav3ge/Deus-Lo-Vult/pull/14#issuecomment-6538431206",
+  "synthetic_only": true,
+  "cases": [
+    {
+      "id": "disabled_multiline_plus",
+      "sources": {
+        "script/main.nut": "if (false) local value = \"prefix\" +\n require(\"gap\");"
+      },
+      "expected_exit": 0,
+      "expected_gap_requirement": "disabled"
+    },
+    {
+      "id": "disabled_singleline_plus",
+      "sources": {
+        "script/main.nut": "if (false) local value = \"prefix\" + require(\"gap\");"
+      },
+      "expected_exit": 0,
+      "expected_gap_requirement": "disabled"
+    },
+    {
+      "id": "disabled_parenthesized_plus",
+      "sources": {
+        "script/main.nut": "if (false) local value = (\"prefix\" +\n require(\"gap\"));"
+      },
+      "expected_exit": 0,
+      "expected_gap_requirement": "disabled"
+    },
+    {
+      "id": "conditional_multiline_plus",
+      "sources": {
+        "script/main.nut": "if (flag) local value = \"prefix\" +\n require(\"gap\");"
+      },
+      "expected_exit": 0,
+      "expected_gap_requirement": "conditional"
+    },
+    {
+      "id": "conditional_singleline_plus",
+      "sources": {
+        "script/main.nut": "if (flag) local value = \"prefix\" + require(\"gap\");"
+      },
+      "expected_exit": 0,
+      "expected_gap_requirement": "conditional"
+    },
+    {
+      "id": "lambda_multiline",
+      "sources": {
+        "script/main.nut": "local callback = @(x)\n require(\"gap\");"
+      },
+      "expected_exit": 0,
+      "expected_gap_requirement": "unknown"
+    },
+    {
+      "id": "lambda_singleline",
+      "sources": {
+        "script/main.nut": "local callback = @(x) require(\"gap\");"
+      },
+      "expected_exit": 0,
+      "expected_gap_requirement": "unknown"
+    },
+    {
+      "id": "disabled_multiline_star",
+      "sources": {
+        "script/main.nut": "if (false) local value = 1 *\n require(\"gap\");"
+      },
+      "expected_exit": 0,
+      "expected_gap_requirement": "disabled"
+    },
+    {
+      "id": "disabled_multiline_and",
+      "sources": {
+        "script/main.nut": "if (false) local value = flag &&\n require(\"gap\");"
+      },
+      "expected_exit": 0,
+      "expected_gap_requirement": "disabled"
+    },
+    {
+      "id": "disabled_multiline_root",
+      "sources": {
+        "script/main.nut": "if (false) local value = \"prefix\" +\n ::require(\"gap\");"
+      },
+      "expected_exit": 0,
+      "expected_gap_requirement": "disabled"
+    },
+    {
+      "id": "disabled_braced_multiline_plus",
+      "sources": {
+        "script/main.nut": "if (false) { local value = \"prefix\" +\n require(\"gap\"); }"
+      },
+      "expected_exit": 0,
+      "expected_gap_requirement": "disabled"
+    },
+    {
+      "id": "function_body_multiline_plus",
+      "sources": {
+        "script/main.nut": "function later() { local value = \"prefix\" +\n require(\"gap\"); }"
+      },
+      "expected_exit": 0,
+      "expected_gap_requirement": "unknown"
+    },
+    {
+      "id": "optional_unbraced_multiline_plus",
+      "sources": {
+        "script/main.nut": "try local value = \"prefix\" +\n require(\"gap\"); catch(e) {}"
+      },
+      "expected_exit": 0,
+      "expected_gap_requirement": "optional"
+    },
+    {
+      "id": "optional_unbraced_singleline_plus",
+      "sources": {
+        "script/main.nut": "try local value = \"prefix\" + require(\"gap\"); catch(e) {}"
+      },
+      "expected_exit": 0,
+      "expected_gap_requirement": "optional"
+    },
+    {
+      "id": "required_multiline_plus",
+      "sources": {
+        "script/main.nut": "if (true) local value = \"prefix\" +\n require(\"gap\");"
+      },
+      "expected_exit": 1,
+      "expected_gap_requirement": "required"
+    },
+    {
+      "id": "root_required_ambiguous",
+      "sources": {
+        "script/main.nut": "::require(\"gap\");",
+        "a/gap.nut": "",
+        "b/gap.nut": ""
+      },
+      "expected_exit": 1,
+      "expected_gap_requirement": "required"
+    },
+    {
+      "id": "nested_else_root_context",
+      "sources": {
+        "script/main.nut": "if (true) if (false) require(\"off\"); else ::require(\"gap\");"
+      },
+      "expected_exit": 1,
+      "expected_gap_requirement": "required"
+    },
+    {
+      "id": "class_then_root_external",
+      "sources": {
+        "script/main.nut": "class Deferred { function member() { require(\"body\"); } } ::require(\"game.ui\");"
+      },
+      "expected_exit": 0,
+      "expected_gap_requirement": null
+    },
+    {
+      "id": "disabled_multiline_after_assignment",
+      "sources": {
+        "script/main.nut": "if (false) local value =\n require(\"gap\");"
+      },
+      "expected_exit": 0,
+      "expected_gap_requirement": "disabled"
+    },
+    {
+      "id": "conditional_parenthesized_plus",
+      "sources": {
+        "script/main.nut": "if (flag) local value = (\"prefix\" +\n require(\"gap\"));"
+      },
+      "expected_exit": 0,
+      "expected_gap_requirement": "conditional"
+    },
+    {
+      "id": "lambda_parenthesized_newline_body",
+      "sources": {
+        "script/main.nut": "local callback = @(x)\n (require(\"gap\"));"
+      },
+      "expected_exit": 0,
+      "expected_gap_requirement": "unknown"
+    }
+  ]
+}

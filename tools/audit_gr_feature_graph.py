@@ -85,6 +85,14 @@ def assess(result):
     result["static_validation"] = "failed_required_dependencies" if result["required_dependency_failures"] else "passed_known_required_dependencies"
     result["runtime_api_compatibility"] = "untested"
     result["runtime_tested"] = False
+    result["dependency_closure_verified"] = False
+    result["analysis_limits"] = {
+        "grammar": "bounded_lexical_walk_not_a_full_compiler",
+        "alias_and_binding_resolution": "not_performed",
+        "member_loader_resolution": "not_performed",
+        "constant_folding": "not_performed",
+        "function_invocation_analysis": "not_performed",
+    }
     return result
 
 
