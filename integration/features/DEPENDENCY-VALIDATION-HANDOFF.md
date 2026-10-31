@@ -132,13 +132,17 @@ still a bounded lexical walker, not a complete Squirrel compiler or an execution
 proof. [Upstream statement grammar](https://raw.githubusercontent.com/albertodemichelis/squirrel/master/doc/source/reference/language/statements.rst)
 is the structural reference, not an M2EX API qualification.
 
-The expanded suite passes **53 tests**, retaining every previous test unchanged.
-Eleven new tests include 39 adversarial CLI cases across adjacent compound
+The expanded suite passes **54 tests**, retaining every previous test unchanged.
+Twelve new tests include 49 adversarial CLI cases across adjacent compound
 statements, nested blocks, root qualification, required transitive modules and
 optional/conditional/disabled/unknown contexts. Both exact coordinator repros
 now produce an identified required gap and exit 1; malformed input exits 2.
 Additional regressions retain dynamic-call review and exclude function
 declarations named `require` from the call inventory.
+All six exact coordinator failures and four formatting/object-method controls
+from [the independent QA handoff](https://github.com/KingSav3ge/Deus-Lo-Vult/pull/14#issuecomment-6538153251)
+are retained as regressions. The coordinator's unchanged standalone reproducer
+also passes all ten cases and exits 0 against this successor.
 
 For real-source coverage, the current private source-review package was
 materialized at Library `libfile_d12bb725b33c8191af73438bcf89ba5b`, version 1,

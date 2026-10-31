@@ -55,6 +55,29 @@ def cli(root, text, additional=None):
 
 
 class GRContextTests(unittest.TestCase):
+    def test_all_six_coordinator_regressions_and_four_formatting_controls(self):
+        cases = [
+            ('while_scope_leak', 'while (false) {} require("gap");', {}, 1),
+            ('for_scope_leak', 'for (local i=0; i<0; ++i) {} require("gap");', {}, 1),
+            ('foreach_scope_leak', 'foreach (x in []) {} require("gap");', {}, 1),
+            ('disabled_function_scope_leak', 'if (false) function unused() {} require("gap");', {}, 1),
+            ('root_qualified_require_omitted', '::require("gap");', {}, 1),
+            ('root_qualified_transitive_omitted', 'require("shared");', {'shared': b'::require("gap");'}, 1),
+            ('direct_control', 'require("gap");', {}, 1),
+            ('newline_control', 'while (false) {}\nrequire("gap");', {}, 1),
+            ('semicolon_control', 'while (false) {}; require("gap");', {}, 1),
+            ('member_method_control', 'object.require("gap");', {}, 0),
+        ]
+        for name, source, extra, expected in cases:
+            with self.subTest(case=name), tempfile.TemporaryDirectory() as tmp:
+                result, report = cli(Path(tmp), source, extra)
+                self.assertEqual(result.returncode, expected, result.stderr)
+                failures = [edge for edge in report['required_dependency_failures'] if edge['name'] == 'gap']
+                self.assertEqual(len(failures), int(expected == 1))
+                self.assertEqual(report['runtime_api_compatibility'], 'untested')
+                self.assertFalse(report['runtime_tested'])
+                self.assertFalse(report['donor_code_executed'])
+
     def test_exact_root_qualified_repro_is_required_and_cli_exits_one(self):
         with tempfile.TemporaryDirectory() as tmp:
             result, report = cli(Path(tmp), '::require("gap");')
