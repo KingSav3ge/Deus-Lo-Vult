@@ -140,3 +140,8 @@ Three assertions separate petition,conditional relief and hearing from outcomes.
 Written9/17June labels are not certified issue/receipt dates; the editor’s
 production warning and internal date discrepancy remain explicit. No event or
 native ownership/tax/office instruction is added. Guard024awaits independentQA.
+
+Batch027 adds1280institutional context:an earlier copied fiscal directive and
+a later reported master-title attestation. Temporary demand restrictions retain
+exceptions; neither establishes actual compliance or continuous1280office.
+Original copies/charters and merger chronology remain open; exact starts null.
