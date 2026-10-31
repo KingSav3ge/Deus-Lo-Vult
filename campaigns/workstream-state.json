@@ -837,7 +837,7 @@
     {
       "id": "campaign-batch-028",
       "parent_commit": "3e7864a09f9ff55d3ca29cd940eacdca075ea029",
-      "result_commit": null,
+      "result_commit": "62816236e13d9f42968e565bfa894fd60e9ea78c",
       "scope": "Receipt guard correction:isolated module resolution and completed discovered-test execution",
       "substantive_changes": [
         "Isolated no-site processes,standard-library unittest origin,restricted pinned test imports and actual runner-path check",
@@ -845,8 +845,8 @@
         "Twelve new CLI regressions; prior research and production builder/auditor unchanged; no retroactive clearance"
       ],
       "validation": {
-        "status": "pending_pinned_runner_execution",
-        "tests_passed": null,
+        "status": "passed",
+        "tests_passed": 233,
         "prior_tests": 221,
         "new_tests": 12,
         "scenarios": 9,
@@ -854,7 +854,20 @@
         "expected_inputs": 36,
         "native_runtime": "not_run",
         "receipt": "campaigns/audit/batch-028-validation.json",
-        "generator": "tools/run_campaign_qa.py"
+        "generator": "tools/run_campaign_qa.py",
+        "exact_tested_commit": "62816236e13d9f42968e565bfa894fd60e9ea78c",
+        "receipt_generated": true,
+        "source_fingerprints": 61,
+        "completed_test_ids": 233,
+        "process_checks": {
+          "tests": 0,
+          "build_a": 0,
+          "audit_a": 0,
+          "build_b": 0,
+          "audit_b": 0
+        },
+        "build_identical_to_batch_027": true,
+        "probes": "campaigns/audit/batch-028-probes/CLASSIFICATION.json"
       },
       "limitations": [
         "Trusted POSIX Python/stdlib/host and reviewed pinned tests; no arbitrary hostile-code or event-channel-forgery protection",
@@ -962,7 +975,7 @@
     "Each historical bookmark requires independent starting conditions."
   ],
   "receipt_guard_independent_qa": {
-    "status": "pending_successor_challenge_after_two_false_success_findings",
+    "status": "pending_independent_successor_challenge",
     "implementation": "7e12f96aee4b80540addbe1df48d7c411d23ee52",
     "receipt": "5c588502de3125db9e8abd45b4edfe5d627cd7ec",
     "owner_checks_are_not_independent_clearance": true,
@@ -971,6 +984,8 @@
       "synthetic pinned test forges positive result JSON and exits early"
     ],
     "exact_coordinator_fixture_access": "not_available_in_PR_comments_or_personal_context; requested_in_issuecomment-6540185153",
-    "owner_equivalent_reproductions": "both reproduced false success before correction; not claimed exact coordinator replay"
+    "owner_equivalent_reproductions": "both reproduced false success before correction; not claimed exact coordinator replay",
+    "successor_implementation": "62816236e13d9f42968e565bfa894fd60e9ea78c",
+    "successor_receipt_path": "campaigns/audit/batch-028-validation.json"
   }
 }
