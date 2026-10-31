@@ -126,3 +126,62 @@ version; the new report records the expanded checks. These source checks support
 continued review, not promotion or a native runtime pass. Visual seam quality,
 roughness gameplay effects, independent accuracy, coordinator integration and
 Windows cache/game gates remain open.
+
+## Candidate 06 review: structural pass, Carpathian apron issue
+
+Delivery `b3cdae8ecab3286646d4af6c2730234249730cc6` adds the British Isles as
+increment 06. Its packet CRC, member set, lengths and hashes pass. Fresh extraction
+and replay against exact candidate 05 passes 13 sequence and 16 physical checks,
+all six ordered reversals and original 18+8 proofs. The independent support audit
+passes 11 checks using the same five windows above plus inclusive British bounds
+`5162 786 5793 1289`: 237,209 changed height nodes, 293,581 roughness pixels,
+zero out-of-window/water/classification/encoding/palette errors, all 2,469 marker
+platforms unchanged, and all other 388 native files exact. Eighteen owner sequence
+regressions pass. [Pinned review evidence](../reports/map-audit-support/review-b3cdae8/REVIEW.json).
+
+New boundary diagnostics found an actionable inherited **Carpathian transition
+apron outlier**, even though the structural checks pass. At image/node
+`(6278,1228)` (approximately 19.22685° E, 50.10942° N in the pinned projection),
+baseline HGT is **223.7946**, cumulative candidate HGT **1678.4597**, held-out
+zoom-8 sample **232.8306**, and zoom-7 sample **2098.5833**. The maximum
+absolute reference error over all 31,401 changed Carpathian nodes rises from
+**606.08 to 1445.63** encoded-height units, while the mean improves
+73.08 → 19.46. The existing headline quality metric measures only fully refined
+interior nodes, excluding this transition-apron point. This is a quality-review
+blocker for promotion, not a native-format failure or proof of a surveyed height.
+
+Benni should inspect/replay the relevant raw tile samples and the transition recipe,
+explain the isolated fine/held-out mismatch, and select any correction explicitly.
+Do not silently clamp a height, fit output to held-out data, mutate the frozen
+packet, or claim the whole Carpathian improvement fails. Return a reversible
+successor and checks if a change is justified. No raster change was made here.
+
+Two read-only diagnostic tools now cover the omitted review area:
+
+```sh
+python -B tools/audit_height_seams.py --before /path/to/parent/map_heights.hgt \
+  --after /path/to/candidate/map_heights.hgt
+python -B tools/audit_reference_outliers.py --delta /path/to/native-delta.npz \
+  --reference /path/to/inputs/dem.npz --terrain /path/to/descr_terrain.txt
+```
+
+The first reports changed/unchanged land-edge step distributions and the worst
+increases with exact node coordinates/input hashes. Quantization can create such
+boundaries inside refined terrain; these are **not automatically window seams or
+artifacts**. The British maximum increase (~484.89 units at node 5396,901) has much
+closer source/held-out agreement than the Carpathian point, so height steps alone
+cannot judge correctness. Visual inspection of the supplied British comparison
+shows increased Scottish/Welsh relief and the retained water/coast representation;
+that preview cannot certify local seams or movement.
+
+The second diagnostic measures reference errors over **every changed node**,
+including aprons, and lists worst regressions. British all-changed mean error
+improves 64.14 → 14.49 and maximum error 612.79 → 399.42. Both tools reject
+nonfinite/shape-invalid inputs, retain same-provider limitations and make no
+runtime pass claim. Seven new diagnostics regressions and the existing nine
+elevation tests pass. Raw provider tiles were not fetched again in this review.
+
+Forge reports an earlier automatic-approval denial of Benni's PR11 metadata update.
+This support work does not retry that action or change PR11. Evidence and code
+updates remain on the authorized support PR10. Native promotion, archive refresh,
+installation and cache/game execution remain outstanding.
