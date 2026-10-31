@@ -1,12 +1,3 @@
-# Current source lifecycle evidence
+# Current source-only lifecycle evidence
 
-This source-only audit was regenerated after candidate metadata was frozen at
-collection context `17feea7f783469b99486d55a4c4457b97a301bad`. Its input byte/Git-blob fingerprints bind
-actual source and current preflight bytes; the collection SHA is not a remote
-HEAD or runtime assertion. Prior published evidence is preserved under
-`Ascendance_AI/audits/history/2026.10.30.3/lifecycle-current/`.
-
-The independent validation report checks fresh source agreement, typed actor
-records and CSV serialization. No succession fix, native cause, game execution
-or runtime compatibility is inferred. All native source, actors and profile
-settings remain unchanged.
+Collection context: preparation commit `604cf028b50d20f6a15d81c2c0cf018c8d63b083`, edition2026.10.31.2. Input fingerprints bind the actual current source bytes; this is not a claim that the later sealed source commit was known before generation. The source audit and CSV preserve unknown dates/tenure and native blocking. Independent validation passes six checks. No native runtime or historical truth is certified.
