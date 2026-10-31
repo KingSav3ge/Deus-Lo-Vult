@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "batch": "campaign-batch-002",
+  "tested_commit": "a094954f70b4d099069ba8b8ab369e0d37d38601",
+  "source_parent": "ca3a878cb11ada1e24413f90b30f9cfe4698d324",
+  "verified_main": "61422607177de62a4ea4b076778196146d21be43",
+  "execution": "Local Python against selected-text snapshot, all campaign/tool/test blobs checked against exact implementation tree; no clone or LFS hydration claimed",
+  "context_byte_limit": "Three unchanged context files (crosswalk, overlay strat/events) have normalized newlines in local snapshot; actual local input SHA256s are in build_receipt; original Git identities recorded below.",
+  "tests": {
+    "passed": 31,
+    "new": 12,
+    "existing": 19
+  },
+  "native_adapter_blocked": true,
+  "unmodified_preexisting_remote_blobs": 1000,
+  "build_receipt": {
+    "schema_version": 1,
+    "native_files_generated": 0,
+    "runtime_tested": false,
+    "inputs": {
+      "config/campaign-bookmarks.json": "820d5fe11a06eb70e14c1fb8521c3822c603db394316f04ed262acc55180204c",
+      "CURRENT-REGION-CROSSWALK.json": "db1a233a688126bceeb5dd7eeb314e96682a1f9c96cff2710a9bc600d937428f",
+      "historical-registry/faction-registry.json": "1f44e5b8aebd9eeeb83e05da9e533f109352c309b78a91395de7ef900ee5ee9f",
+      "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt": "1f2ffbe942bae3ddfd6f33d92ff0d1a4eff730bac18a61cc318123bbe8fd4bd3",
+      "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt": "67bbf08a98d73b4493fe1fb65d3877abd759ae2d7ed1344d4e2d0a8efd5d9d12",
+      "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_events.txt": "eca9698af4511f0a1fa29ed2d9f7d4115f36992376dcf6d25d5792e2bb255c0e",
+      "tools/build_campaign_candidates.py": "2a1900616ddf1cf3e2d99854521e85b6a99e727cc1c6e08a7213bea03188ac91",
+      "campaigns/scenarios/campaign_1066.json": "da988659affb28dd36422cf0c9f09a8b2729d8eb6d28c74eb99b4ef9486813bd",
+      "campaigns/scenarios/campaign_1096.json": "0e12083a9db577fcb025ece6e82d47f45694f84bd68c5ebfbf581224234b7a87",
+      "campaigns/scenarios/campaign_1185.json": "6efe76ddd1697d4b063f955cb33ccf3dde56e0429b7f2ff76cfb30d2dcfdfefa",
+      "campaigns/scenarios/campaign_1220.json": "5e429f14322b6c24876cb3e821f9c185e6021364346dffcdb77f8a1b64fe5134",
+      "campaigns/scenarios/campaign_1280.json": "e7684609079df2d5ce19ac52a43492aacd0f99e92e755ee8bd0388fc99cf4753",
+      "campaigns/scenarios/campaign_1337.json": "a03ca5f2beb696827d119e99b3c41beb536045f53285b1a93e8aae55226aeee0",
+      "campaigns/scenarios/campaign_1378.json": "18068101756c47dcf7add85dff48a0646150b4c18c90133248bba5a2e467f3a4",
+      "campaigns/scenarios/campaign_1415.json": "0a9ae8f3a9ad74405d67f832e2a69d090ec9a4b9945cc25b58cb99a379c690a4",
+      "campaigns/scenarios/campaign_1444.json": "6be27eac3b887b00142bec579b88f0e05d726e373a1248a29c7a949aaf8c653a",
+      "campaigns/events/catalogue.json": "1e52c2f1b16b01985c635613aa904075f774305498c096e635b52b07a44cd450",
+      "campaigns/events/sources.json": "1cf4395070d68325a36d6de3eddbf5c4eb617b481613947953121a7e90ba0745",
+      "campaigns/research/1066-succession.json": "af7559e06be665edf8388e0422d9d42d8be1619a367f041f9b162c0a7c0de710"
+    },
+    "outputs": {
+      "campaign_1066/scenario-inputs.json": "11dbb5a4513c7499bb66f2a8411767d2d6aeb4a3141e10a00d2d3d96d0160da5",
+      "campaign_1096/scenario-inputs.json": "32772b329f13ca6604f86009103f87189074005ddb4579ac9b61c0dc1c0ccd4c",
+      "campaign_1185/scenario-inputs.json": "4fa5b0cda5455873d169471e42f518daf524f0bd74ef5872eea1d374e551d5d8",
+      "campaign_1220/scenario-inputs.json": "058320d9b854655c48eb84e5ab5e7d62d7b6a7af412af3f1bbc41ce68e6d464b",
+      "campaign_1280/scenario-inputs.json": "7c45479066dcc01dd2fd996131fec560d7dbed59e1f9cd456f845bd6dfb5f55d",
+      "campaign_1337/scenario-inputs.json": "24a732a87f9717bdddf053710f29dc90917104b48696ffbc3e1e4beb44a0e444",
+      "campaign_1378/scenario-inputs.json": "7879e3e2d4c5170bedb9ab770bdeefea3ef182e90f02ec61c92bb5a798911394",
+      "campaign_1415/scenario-inputs.json": "beb7341b5e1904515ec147afa099eb45b553e4b0a3fce83caf15058c26b407e5",
+      "campaign_1444/scenario-inputs.json": "209f83fdf353e7674ccf7ecdbf84060547cbac17e3ada2d0730bce80cd774b40"
+    }
+  },
+  "context_git_blobs": [
+    {
+      "path": "CURRENT-REGION-CROSSWALK.json",
+      "git_blob_sha": "e3a5dfbdf8bc3f61d7985f1059040639bcf6539f"
+    },
+    {
+      "path": "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt",
+      "git_blob_sha": "ffb9bfd02dd789995ac0642a80f9672f0363e469"
+    },
+    {
+      "path": "historical-registry/faction-registry.json",
+      "git_blob_sha": "e0cc2aad36c660a02b183f07af42f8249c8c5164"
+    },
+    {
+      "path": "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_events.txt",
+      "git_blob_sha": "24b3d8c69eb274d2d46cb619a035aebd3403e293"
+    },
+    {
+      "path": "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+      "git_blob_sha": "e30af2b2ffc73c8a68f7c11bc0e04cec386cf68b"
+    }
+  ],
+  "native_observations": {
+    "editor": "not_run",
+    "campaign_start": "not_run",
+    "battle": "not_run",
+    "end_turn": "not_run",
+    "save_reload": "not_run"
+  }
+}

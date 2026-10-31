@@ -1,0 +1,235 @@
+{
+  "schema_version": 2,
+  "id": "CR-1066-NORMAN-NORWEGIAN",
+  "bookmark_ids": [
+    "campaign_1066"
+  ],
+  "year": 1066,
+  "research_coverage": {
+    "earliest": "1031-01-01",
+    "latest": "1087-12-31",
+    "precision": "range",
+    "calendar": "historical_Julian_label_no_conversion"
+  },
+  "native_adapter_blocked": true,
+  "native_starting_state_applied": false,
+  "people": [
+    {
+      "id": "CP-WILLIAM-NORMANDY",
+      "name": "William of Normandy"
+    },
+    {
+      "id": "CP-HARALD-HARDRADA",
+      "name": "Harald Hardrada"
+    },
+    {
+      "id": "CP-TOSTIG-GODWINSON",
+      "name": "Tostig Godwinson"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CR1066-WILLIAM-DUCAL-BOUNDS",
+      "person_id": "CP-WILLIAM-NORMANDY",
+      "entity_id": "DLVA-0040",
+      "native_actor_id": null,
+      "role": "duke",
+      "date_mode": "tenure_bounds",
+      "date": {
+        "earliest": "1031-01-01",
+        "latest": "1087-09-09",
+        "precision": "range",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-004",
+        "CES-010"
+      ],
+      "source_locators": {
+        "CES-004": "Annal 1031, Robert/William succession; annal 1087, death after Nativity and Robert in Normandy",
+        "CES-010": "Opening succession 1035;9 September 1087 death and Normandy bequest"
+      },
+      "statement": "William’s ducal title is reviewed separately from English kingship and territorial control.",
+      "limits": "Succession day unknown; conflicting start years retained, not equated. No dedicated Normandy actor, personal-union merger or native ruler assignment.",
+      "review": "field_scoped_evidence_not_scenario_assignment",
+      "automatic_assignment": false,
+      "tenure_endpoints": {
+        "start": {
+          "earliest": "1031-01-01",
+          "latest": "1035-12-31",
+          "precision": "range",
+          "calendar": "historical_Julian_label_no_conversion"
+        },
+        "end": {
+          "earliest": "1087-09-09",
+          "latest": "1087-09-09",
+          "precision": "day",
+          "calendar": "historical_Julian_label_no_conversion"
+        },
+        "start_alternatives": [
+          {
+            "source_id": "CES-004",
+            "date": {
+              "earliest": "1031-01-01",
+              "latest": "1031-12-31",
+              "precision": "year",
+              "calendar": "historical_Julian_label_no_conversion"
+            },
+            "status": "consulted_composite_annal_placement_not_certified"
+          },
+          {
+            "source_id": "CES-010",
+            "date": {
+              "earliest": "1035-01-01",
+              "latest": "1035-12-31",
+              "precision": "year",
+              "calendar": "historical_Julian_label_no_conversion"
+            },
+            "status": "institutional_year_no_day"
+          }
+        ],
+        "chronology_status": "open_source_disagreement",
+        "preferred_start_year": null
+      }
+    },
+    {
+      "id": "CR1066-HARALD-CLAIM-TRADITION",
+      "person_id": "CP-HARALD-HARDRADA",
+      "entity_id": "DLVA-0021",
+      "native_actor_id": null,
+      "role": "retrospective_claim_report",
+      "date_mode": "possible_occurrence",
+      "date": {
+        "earliest": "1066-01-01",
+        "latest": "1066-12-31",
+        "precision": "year",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-012",
+        "CES-011"
+      ],
+      "source_locators": {
+        "CES-012": "Harald saga chapter 82 pp 777–778: Tostig invokes Magnus/Hardacanutte",
+        "CES-011": "Claimant or opportunist? and Tostig sections"
+      },
+      "statement": "The later saga puts an inherited-English-claim argument into Tostig’s recruitment dialogue.",
+      "limits": "This is a narrative about 1066, not a contemporary legal instrument or a demonstrated public claim date. No hereditary right or treaty is certified.",
+      "review": "field_scoped_evidence_not_scenario_assignment",
+      "automatic_assignment": false,
+      "evidence_basis": "later_saga_narrative",
+      "claim_authority": "unverified"
+    },
+    {
+      "id": "CR1066-HARALD-TOSTIG-COOPERATION",
+      "person_id": "CP-TOSTIG-GODWINSON",
+      "entity_id": "DLVA-0095",
+      "native_actor_id": null,
+      "role": "military_cooperation_attestation",
+      "date_mode": "possible_occurrence",
+      "date": {
+        "earliest": "1066-01-01",
+        "latest": "1066-09-25",
+        "precision": "range",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-004",
+        "CES-011"
+      ],
+      "source_locators": {
+        "CES-004": "Annal 1066: Tostig joins Harald, Fulford and Stamford Bridge",
+        "CES-011": "Invasion section, collaboration before battles"
+      },
+      "statement": "Tostig collaborated with Harald during the northern expedition.",
+      "limits": "Window bounds are evidence scope, not a dated alliance treaty; no diplomatic state or command hierarchy is generated.",
+      "review": "field_scoped_evidence_not_scenario_assignment",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1066-HARALD-FULFORD",
+      "person_id": "CP-HARALD-HARDRADA",
+      "entity_id": "DLVA-0095",
+      "native_actor_id": null,
+      "role": "historical_battle",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1066-09-20",
+        "latest": "1066-09-20",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-004",
+        "CES-011"
+      ],
+      "source_locators": {
+        "CES-004": "Annal 1066: battle with Edwin/Morcar, eve of StMatthew",
+        "CES-011": "Battle of Fulford section,20 September"
+      },
+      "statement": "Harald’s force fought at Fulford on 20 September.",
+      "limits": "Historical context only; no forced victory or York ownership transition. Day label is corroborated institutionally; detailed deployments remain unresearched.",
+      "review": "field_scoped_evidence_not_scenario_assignment",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1066-HARALD-DEATH",
+      "person_id": "CP-HARALD-HARDRADA",
+      "entity_id": "DLVA-0095",
+      "native_actor_id": null,
+      "role": "death",
+      "date_mode": "point",
+      "date": {
+        "earliest": "1066-09-25",
+        "latest": "1066-09-25",
+        "precision": "day",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-004",
+        "CES-011"
+      ],
+      "source_locators": {
+        "CES-004": "Annal 1066: Stamford Bridge, Harald/Tostig killed",
+        "CES-011": "Stamford Bridge section, Monday 25 September and deaths"
+      },
+      "statement": "Harald was killed in the historical battle at Stamford Bridge on 25 September.",
+      "limits": "Day requires review; no native death, victory or succession command. Legendary negotiations and cause-of-wound details are not certified.",
+      "review": "field_scoped_evidence_not_scenario_assignment",
+      "automatic_assignment": false
+    },
+    {
+      "id": "CR1066-HARALD-NORWAY-TITLE",
+      "person_id": "CP-HARALD-HARDRADA",
+      "entity_id": "DLVA-0095",
+      "native_actor_id": "norway",
+      "role": "royal_title_attestation",
+      "date_mode": "possible_occurrence",
+      "date": {
+        "earliest": "1066-01-01",
+        "latest": "1066-09-25",
+        "precision": "range",
+        "calendar": "historical_Julian_label_no_conversion"
+      },
+      "source_ids": [
+        "CES-004"
+      ],
+      "source_locators": {
+        "CES-004": "Annal 1066 distinguishes Harald king of Norway from Harold king of the English"
+      },
+      "statement": "The Chronicle describes Harald as king of Norway in the 1066 expedition.",
+      "limits": "This attests a title; it does not date his Norwegian accession, define effective holdings, or make him king of England. The consulted composite uses inconsistent Harald/Harold epithets; contextual identification is not a critical name-text collation.",
+      "review": "field_scoped_evidence_not_scenario_assignment",
+      "automatic_assignment": false
+    }
+  ],
+  "unresearched_fields": [
+    "Critical-edition resolution of1031/1035 annal discrepancy",
+    "Exact ducal accession day",
+    "Contemporary confirmation of alleged succession pact",
+    "Exact start of Harald English claim",
+    "Norwegian accession/co-rule chronology",
+    "Dated holdings/diplomacy/armies/institutions",
+    "Native calendar and persistence contracts"
+  ]
+}
