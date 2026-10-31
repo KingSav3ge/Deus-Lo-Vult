@@ -145,3 +145,8 @@ Batch027 adds1280institutional context:an earlier copied fiscal directive and
 a later reported master-title attestation. Temporary demand restrictions retain
 exceptions; neither establishes actual compliance or continuous1280office.
 Original copies/charters and merger chronology remain open; exact starts null.
+
+Batch028corrects the receipt guard:isolated standard-library/module resolution
+and parent-validated completion of every discovered test. Test-written result
+JSON is retained as untrusted evidence,not accepted counts. Read the028trusted
+contract; independent QA remains pending and prior research receipts stay separate.

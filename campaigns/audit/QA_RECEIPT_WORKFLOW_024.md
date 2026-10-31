@@ -62,3 +62,12 @@ and actually executes passing/failing test processes, build/audit processes,
 timeouts and source corruption. These are offline receipt-gate tests, not game
 execution. Current canonical fixtures, research payloads, builder and auditor
 are unchanged by024. Editor/campaign/battle/end-turn/save-reload remain not_run.
+
+## Correction028 supersedes the result-file acceptance mechanism
+
+Use `python -I -S -B` and read QA_RECEIPT_CONTRACT_028.md. The parent now measures
+completed discovered-test execution through a dedicated pipe; it never accepts
+a test-written positive result file as evidence. Retain test-events.jsonl and any
+untrusted-test-result.json alongside logs. Guard024's independent clearance is
+pending after the reported false-success findings; historical receipts stay
+preserved. This change does not requalify prior research receipts retroactively.

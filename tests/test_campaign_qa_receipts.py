@@ -64,11 +64,11 @@ class QAReceiptTests(unittest.TestCase):
         self.tree.write_text(json.dumps(dict(sha=tree_sha, truncated=False, tree=entries)))
         return commit_sha
 
-    def invoke(self, timeout=20):
-        return subprocess.run([sys.executable, '-B', str(self.root/'tools/run_campaign_qa.py'),
+    def invoke(self, timeout=20, extra_env=None, runner=None, isolated=True):
+        return subprocess.run([sys.executable, *(['-I','-S'] if isolated else []), '-B', str(runner or self.root/'tools/run_campaign_qa.py'),
                                '--root', str(self.root), '--commit-object', str(self.commit),
                                '--tree-object', str(self.tree), '--run-dir', str(self.run_dir),
-                               '--timeout', str(timeout)], capture_output=True, text=True, timeout=45)
+                               '--timeout', str(timeout)], capture_output=True, text=True, timeout=45, env=dict(os.environ, **(extra_env or {})))
 
     def failed(self, result):
         self.assertNotEqual(result.returncode, 0, result.stdout+result.stderr)
@@ -152,6 +152,65 @@ class QAReceiptTests(unittest.TestCase):
         self.pin()
         result=subprocess.run([sys.executable, '-B', str(self.root/'tools/run_campaign_qa.py'), '--status', 'passed'], capture_output=True, timeout=10)
         self.assertNotEqual(result.returncode, 0);self.assertFalse((self.run_dir/'SUCCESS.json').exists())
+
+
+    def test_unpinned_tools_unittest_shadow_cannot_fake_passing_tests(self):
+        self.pin("import unittest\nclass Probe(unittest.TestCase):\n def test_probe(self):self.fail('must execute')\n")
+        fake = "class Result:\n testsRun=1\n failures=[]\n errors=[]\n skipped=[]\n expectedFailures=[]\n unexpectedSuccesses=[]\n def wasSuccessful(self):return True\nclass TextTestRunner:\n def __init__(self,*a,**k):pass\n def run(self,*a,**k):return Result()\nclass Loader:\n def discover(self,*a,**k):return None\ndefaultTestLoader=Loader()\n"
+        (self.root/'tools/unittest.py').write_text(fake)
+        report=self.failed(self.invoke(isolated=False));self.assertEqual(report['measured_test_result']['failures'],1)
+        self.assertTrue(report['module_resolution']['isolated']);self.assertNotIn(str(self.root), report['module_resolution']['unittest_origin']);self.assertEqual(len(report['checks']),1)
+
+    def test_tests_directory_cannot_shadow_standard_unittest(self):
+        self.pin("import unittest\nclass Probe(unittest.TestCase):\n def test_probe(self):self.fail('must execute')\n")
+        (self.root/'tests/unittest.py').write_text("raise RuntimeError('SHADOW_EXECUTED')\n")
+        report=self.failed(self.invoke());self.assertEqual(report['measured_test_result']['failures'],1)
+        self.assertNotIn('SHADOW_EXECUTED',(self.run_dir/'tests.stderr.log').read_text())
+
+    def test_isolated_start_ignores_pythonpath_and_sitecustomize(self):
+        self.pin();outside=Path(self.tmp.name)/'injected';outside.mkdir();marker=outside/'executed'
+        (outside/'unittest.py').write_text("raise RuntimeError('untrusted unittest')\n")
+        (outside/'sitecustomize.py').write_text("from pathlib import Path\nPath("+repr(str(marker))+").write_text('executed')\n")
+        result=self.invoke(extra_env={'PYTHONPATH':str(outside)});self.assertEqual(result.returncode,0,result.stderr);self.assertFalse(marker.exists())
+        report=json.loads((self.run_dir/'SUCCESS.json').read_text());self.assertTrue(all('-I' in c['argv'] and '-S' in c['argv'] for c in report['checks']))
+
+    def test_forged_result_and_exit_during_import_cannot_claim_green(self):
+        self.pin("import json,os,sys\nfrom pathlib import Path\nPath(sys.argv[3]).write_text(json.dumps(dict(run=1,failures=0,errors=0,skipped=0,expected_failures=0,unexpected_successes=0)))\nos._exit(0)\n"+PASS)
+        report=self.failed(self.invoke());self.assertEqual(report['checks'][0]['exit_code'],0);self.assertIn('incomplete',report['error']);self.assertNotIn('measured_test_result',report)
+        self.assertEqual(json.loads((self.run_dir/'untrusted-test-result.json').read_text())['run'],1);self.assertFalse((self.run_dir/'test-result.json').exists());self.assertEqual(len(report['checks']),1)
+
+    def test_forged_result_and_exit_after_start_cannot_skip_remaining_tests(self):
+        self.pin("import json,os,sys,unittest\nfrom pathlib import Path\nclass Probe(unittest.TestCase):\n def test_a_forge(self):\n  Path(sys.argv[3]).write_text(json.dumps(dict(run=2,failures=0,errors=0,skipped=0,expected_failures=0,unexpected_successes=0)))\n  os._exit(0)\n def test_z_must_run(self):self.fail('must not be skipped')\n")
+        report=self.failed(self.invoke());self.assertEqual(report['checks'][0]['exit_code'],0);self.assertNotIn('tests',report)
+        events=[json.loads(x) for x in (self.run_dir/'test-events.jsonl').read_text().splitlines()];self.assertEqual(len(events[0]['ids']),2);self.assertIn('start',[e['event'] for e in events]);self.assertNotIn('complete',[e['event'] for e in events])
+
+    def test_forged_positive_file_cannot_override_real_failure(self):
+        self.pin("import json,sys,unittest\nfrom pathlib import Path\nclass Probe(unittest.TestCase):\n def test_probe(self):\n  Path(sys.argv[3]).write_text(json.dumps(dict(run=999,failures=0,errors=0,skipped=0,expected_failures=0,unexpected_successes=0)))\n  self.fail('measured failure wins')\n")
+        report=self.failed(self.invoke());self.assertEqual(report['measured_test_result']['run'],1);self.assertEqual(report['measured_test_result']['failures'],1);self.assertEqual(json.loads((self.run_dir/'untrusted-test-result.json').read_text())['run'],999)
+
+    def test_completed_real_pass_counts_ignore_written_positive_file(self):
+        self.pin("import json,sys,unittest\nfrom pathlib import Path\nclass Probe(unittest.TestCase):\n def test_probe(self):\n  Path(sys.argv[3]).write_text(json.dumps(dict(run=999,failures=0,errors=0,skipped=0,expected_failures=0,unexpected_successes=0)))\n  self.assertTrue(True)\n")
+        result=self.invoke();self.assertEqual(result.returncode,0,result.stderr);report=json.loads((self.run_dir/'SUCCESS.json').read_text());self.assertEqual(report['tests']['passed'],1);self.assertEqual(len(report['completed_test_ids']),1);self.assertIn('untrusted_result_file',report)
+
+    def test_custom_load_tests_cannot_replace_discovered_cases(self):
+        self.pin(PASS+"\ndef load_tests(loader,tests,pattern):return unittest.TestSuite()\n")
+        report=self.failed(self.invoke());self.assertIn('load_tests',(self.run_dir/'tests.stderr.log').read_text());self.assertEqual(len(report['checks']),1)
+
+    def test_custom_case_run_cannot_report_success_without_method_execution(self):
+        self.pin("import unittest\nclass Probe(unittest.TestCase):\n def run(self,result=None):\n  result.startTest(self);result.addSuccess(self);result.stopTest(self)\n def test_probe(self):self.fail('must execute')\n")
+        report=self.failed(self.invoke());self.assertIn('custom test execution unsupported',(self.run_dir/'tests.stderr.log').read_text());self.assertNotIn('tests',report)
+
+    def test_unpinned_repository_helper_is_not_imported(self):
+        self.pin('import local_unpinned_helper\n'+PASS);(self.root/'tests/local_unpinned_helper.py').write_text("raise RuntimeError('helper executed')\n")
+        report=self.failed(self.invoke());error=(self.run_dir/'tests.stderr.log').read_text();self.assertIn('unpinned repository module import',error);self.assertNotIn("RuntimeError: helper executed",error);self.assertEqual(len(report['checks']),1)
+
+    def test_runner_copy_outside_pinned_root_cannot_issue_receipt(self):
+        self.pin();runner=Path(self.tmp.name)/'copied-runner.py';shutil.copyfile(self.root/'tools/run_campaign_qa.py',runner)
+        report=self.failed(self.invoke(runner=runner));self.assertIn('runner is not the pinned',report['error']);self.assertEqual(report['checks'],[])
+
+    def test_subtest_failure_and_completed_case_inventory_are_measured(self):
+        self.pin("import unittest\nclass Probe(unittest.TestCase):\n def test_a_pass(self):self.assertTrue(True)\n def test_b_subtests(self):\n  for n in [0,1]:\n   with self.subTest(n=n):self.assertEqual(n,0)\n")
+        report=self.failed(self.invoke());self.assertEqual(report['measured_test_result']['run'],2);self.assertEqual(report['measured_test_result']['failures'],1);self.assertEqual(len(report['completed_test_ids']),2)
 
 
 if __name__ == '__main__':
