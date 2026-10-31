@@ -34,3 +34,12 @@ settlement clauses,32episode-specific membership records and a single-faction
 proposal retaining DLVA-0365. Separates1167and1226episodes,Milan identities,
 truce and final settlement;unverified exact Constance heading date excluded.
 Primary critical editions,admission chronology and collective voting remain open.
+
+## Swiss membership batch
+
+Adds swiss-membership/:8claims/3museum historian articles,11selected member/pact
+records and one Swiss Confederation proposal retainingDLVA-0052. Separates
+1351pact context,later charters,restricted1481admission and1526oath rupture from
+state formation,dissolution and uniform equality. Origins debate attributed;
+canonical1291unchanged. Partial roster,primary instrument review and associate/
+subject relations remain open. No native or canonical changes.
