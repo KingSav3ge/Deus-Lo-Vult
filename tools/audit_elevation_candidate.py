@@ -23,15 +23,58 @@ def identity(path):
                 'sha256': hashlib.file_digest(stream, 'sha256').hexdigest()}
 
 
+def validate_bounds(bounds, width, height):
+    boxes = [bounds] if len(bounds) == 4 and all(isinstance(v, (int, np.integer)) for v in bounds) else bounds
+    if not boxes or any(len(b) != 4 or not (0 <= b[0] <= b[2] < width and
+                                          0 <= b[1] <= b[3] < height) for b in boxes):
+        raise ValueError('Bounds must be inclusive image/node coordinates inside the grid')
+    return boxes
+
+
+def outside_union(xx, yy, boxes):
+    covered = np.zeros(len(xx), dtype=bool)
+    for x0, y0, x1, y1 in boxes:
+        covered |= (xx >= x0) & (xx <= x1) & (yy >= y0) & (yy <= y1)
+    return int(np.count_nonzero(~covered))
+
+
+def roughness_delta(before, after, bounds):
+    if before.shape != after.shape or after.ndim != 3 or after.shape[2] != 3:
+        raise ValueError('Roughness TGAs must share an RGB grid')
+    count = outside = invalid = 0
+    for y in range(0, after.shape[0], 64):
+        b = after[y:y+64]
+        changed = np.any(before[y:y+64] != b, axis=2)
+        yy, xx = np.nonzero(changed)
+        count += len(xx)
+        outside += outside_union(xx, yy + y, bounds)
+        invalid += int(np.count_nonzero(changed &
+                       (~np.all(b == b[..., :1], axis=2) | (b[..., 0] > 47))))
+    return {'changed_roughness_pixels': int(count), 'outside_approved_bounds': outside,
+            'changed_pixels_with_invalid_palette': invalid}
+
+
+def marker_platform_delta(regions, before, after):
+    # Each region tile's marker platform occupies node [2x:2x+3, 2y:2y+3].
+    if before.shape != after.shape or before.shape[:2] != (2*regions.shape[0]+1, 2*regions.shape[1]+1):
+        raise ValueError('Marker region grid and height node grid disagree')
+    yy, xx = np.nonzero(np.all(regions == 0, axis=2) | np.all(regions == 255, axis=2))
+    changed = set()
+    for x, y in zip(xx, yy):
+        cy, cx = np.nonzero(np.any(before[2*y:2*y+3, 2*x:2*x+3] !=
+                                  after[2*y:2*y+3, 2*x:2*x+3], axis=2))
+        changed.update((int(2*x+dx), int(2*y+dy)) for dx, dy in zip(cx, cy))
+    return {'marker_tiles_checked': len(xx), 'changed_platform_nodes': len(changed),
+            'first_changed_node_coordinates': [list(p) for p in sorted(changed)[:20]]}
+
+
 def height_delta(before, after, values, low, high, bounds):
     if before.shape != after.shape or after.ndim != 3 or after.shape[2] != 3:
         raise ValueError('Height TGAs must share an RGB node grid')
     if values.shape != after.shape[:2]:
         raise ValueError('HGT dimensions differ from TGA')
-    x0, y0, x1, y1 = bounds
     h, w = after.shape[:2]
-    if not (0 <= x0 <= x1 < w and 0 <= y0 <= y1 < h):
-        raise ValueError('Bounds must be inclusive image/node coordinates inside the grid')
+    boxes = validate_bounds(bounds, w, h)
     changed_count = outside = mismatch = nonfinite = sign_changed = water_changed = bad_sign = 0
     bbox = None
     for y in range(0, h, 64):
@@ -44,7 +87,7 @@ def height_delta(before, after, values, low, high, bounds):
             bbox = row_box if bbox is None else [min(bbox[0], row_box[0]), min(bbox[1], row_box[1]),
                                                   max(bbox[2], row_box[2]), max(bbox[3], row_box[3])]
             changed_count += len(xx)
-            outside += int(np.count_nonzero((xx < x0) | (xx > x1) | (yy < y0) | (yy > y1)))
+            outside += outside_union(xx, yy, boxes)
         land_before = np.all(a == a[..., :1], axis=2) & (a[..., 0] > 0)
         land_after = np.all(b == b[..., :1], axis=2) & (b[..., 0] > 0)
         sign_changed += int(np.count_nonzero(land_before != land_after))
@@ -86,8 +129,19 @@ def audit(baseline, candidate, bounds):
     terrain = (baseline / BASE / 'descr_terrain.txt').read_text(encoding='utf-8-sig')
     low = float(re.search(r'min_sea_height\s+(-?[\d.]+)', terrain)[1])
     high = float(re.search(r'max_land_height\s+(-?[\d.]+)', terrain)[1])
-    delta = height_delta(before, after, values, low, high, bounds)
-    checks = {'native_file_set_preserved': set(actual) == set(proposed),
+    boxes = validate_bounds(bounds, w, h)
+    delta = height_delta(before, after, values, low, high, boxes)
+    regions = np.asarray(Image.open(baseline / BASE / 'map_regions.tga').convert('RGB'))
+    platforms = marker_platform_delta(regions, before, after)
+    rough_before = np.asarray(Image.open(baseline / BASE / 'map_roughness.tga').convert('RGB'))
+    rough_after = np.asarray(Image.open(candidate / BASE / 'map_roughness.tga').convert('RGB'))
+    if rough_after.shape[:2] != (h-1, w-1):
+        raise ValueError('Roughness dimensions must be one less than the node grid')
+    rough = roughness_delta(rough_before, rough_after, boxes)
+    checks = {'marker_platform_heights_preserved': platforms['changed_platform_nodes'] == 0,
+              'roughness_changes_inside_approved_bounds': rough['outside_approved_bounds'] == 0,
+              'changed_roughness_palette_legal': rough['changed_pixels_with_invalid_palette'] == 0,
+              'native_file_set_preserved': set(actual) == set(proposed),
               'only_height_and_roughness_files_changed': not bool(changed - ALLOWED),
               'protected_contracts_and_region_PNG_exact': protected_exact,
               'height_change_present': delta['changed_height_nodes'] > 0,
@@ -98,9 +152,10 @@ def audit(baseline, candidate, bounds):
     return {'status': 'PASS' if all(checks.values()) else 'FAIL', 'checks': checks,
             'baseline_build_sha256': identity(baseline / 'CURRENT-BUILD.json')['sha256'],
             'changed_native_files': {name: {'before': actual.get(name), 'after': proposed.get(name)}
-                                     for name in sorted(changed)}, 'height_delta': delta,
+                                     for name in sorted(changed)}, 'height_delta': delta, 'approved_node_bounds_union': boxes,
+            'roughness_delta': rough, 'marker_platforms': platforms,
             'native_tested': False,
-            'scope': 'Elevation-only scope and encoding audit. Roughness spatial scope, physical gameplay '
+            'scope': 'Elevation-only scope and encoding audit. Physical gameplay '
                      'checks, independent terrain accuracy, seam quality, receipt reversal and cache plan '
                      'require separate review. A PASS is not candidate acceptance.'}
 
@@ -109,7 +164,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--baseline', type=Path, required=True)
     parser.add_argument('--candidate', type=Path, required=True)
-    parser.add_argument('--node-bounds', type=int, nargs=4, required=True,
+    parser.add_argument('--node-bounds', type=int, nargs=4, action='append', required=True,
                         metavar=('X0', 'Y0', 'X1', 'Y1'))
     args = parser.parse_args()
     result = audit(args.baseline.resolve(), args.candidate.resolve(), args.node_bounds)

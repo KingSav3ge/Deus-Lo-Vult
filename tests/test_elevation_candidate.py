@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from audit_elevation_candidate import height_delta
+from audit_elevation_candidate import height_delta, roughness_delta, marker_platform_delta
 
 
 class HeightDeltaTests(unittest.TestCase):
@@ -54,6 +54,36 @@ class HeightDeltaTests(unittest.TestCase):
         d = self.delta()
         self.assertEqual(d['changed_height_nodes'], 0)
         self.assertIsNone(d['changed_node_bbox_inclusive'])
+
+    def test_union_rejects_edits_in_gap_between_windows(self):
+        self.bounds = [[0, 0, 1, 4], [5, 0, 6, 4]]
+        self.assertEqual(self.delta()['outside_approved_node_bounds'], 1)
+        self.bounds.append([3, 2, 3, 2])
+        self.assertEqual(self.delta()['outside_approved_node_bounds'], 0)
+
+    def test_roughness_scope_and_palette(self):
+        before = np.zeros((5, 7, 3), dtype=np.uint8)
+        after = before.copy()
+        after[2, 3] = 20
+        d = roughness_delta(before, after, [[2, 1, 4, 3]])
+        self.assertEqual(d['outside_approved_bounds'], 0)
+        self.assertEqual(d['changed_pixels_with_invalid_palette'], 0)
+        after[4, 6] = [48, 0, 0]
+        d = roughness_delta(before, after, [[2, 1, 4, 3]])
+        self.assertEqual(d['outside_approved_bounds'], 1)
+        self.assertEqual(d['changed_pixels_with_invalid_palette'], 1)
+
+    def test_marker_platform_boundary_and_last_node(self):
+        regions = np.full((2, 3, 3), 10, dtype=np.uint8)
+        regions[1, 2] = 0
+        before = np.full((5, 7, 3), 10, dtype=np.uint8)
+        after = before.copy()
+        after[4, 6] = 20
+        d = marker_platform_delta(regions, before, after)
+        self.assertEqual(d['changed_platform_nodes'], 1)
+        self.assertEqual(d['first_changed_node_coordinates'], [[6, 4]])
+        with self.assertRaises(ValueError):
+            marker_platform_delta(regions, before[:4], after[:4])
 
     def test_invalid_shape_and_bounds(self):
         with self.assertRaises(ValueError):

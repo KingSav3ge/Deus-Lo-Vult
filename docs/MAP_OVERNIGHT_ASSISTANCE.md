@@ -77,3 +77,52 @@ files are absent from the preserved published inventory/ZIP. A separate inventor
 comparison found no missing or changed existing payload members. Do not report
 this branch as a qualified combined release. Packaging remains a later coordinator
 step; the original archive and integrity receipts are preserved.
+
+## Independent review of delivery 75eecff — candidate 05
+
+Benni's cumulative Alps/Pyrenees/Balkans/Carpathians/Iberia packet is now available
+in PR 11 at `75eecff72de819d73752ce0e0f5f2a485b735be9`. The independent
+[review receipt](../reports/map-audit-support/review-75eecff/REVIEW.json) pins its
+manifest, packet and review-tool hashes. Candidate 04 and 05 archives passed CRC,
+exact member-set, length and hash checks before extraction into separate copied
+source trees. Published native bytes remain untouched.
+
+The authored sequence verifier was rerun on actual extracted candidate 05 with
+its exact candidate-04 parent: **13/13** checks pass, including all **16** physical
+checks, full native reproduction and ordered reversal through all five increments
+to the exact baseline, then the original **18+8** map/source-marker proofs.
+Recomputed Iberian mean difference from the committed zoom-8 array is
+54.4383 → 15.8415 m over 71,799 interior nodes. Raw public tiles were not downloaded
+again in this review. Provider-hierarchy agreement does not establish independent
+surveyed or historical accuracy.
+
+The separate support auditor passes **11/11** checks on the cumulative packet:
+212,126 changed height nodes, 258,262 changed roughness pixels, zero out-of-window
+changes, zero changed existing water nodes or land/water conversions, exact signed
+HGT/TGA decode and unchanged platform heights at all **2,469** marker tiles
+(1,844 towns + 625 ports). All other 388 native files and the crosswalk/contracts/
+region PNG remain exact. Nine elevation-support regressions, four installed-map
+regressions, nine Alpine and fifteen sequence/coast/registration regressions pass.
+
+The CLI now accepts repeated `--node-bounds` for an explicit union, so unrelated
+space between refinement windows is not silently approved. For this exact
+cumulative candidate, convert its five half-open recipe boxes to inclusive bounds:
+
+```sh
+python -B tools/audit_elevation_candidate.py \
+  --baseline /path/to/preserved/6142260-source \
+  --candidate /path/to/extracted/candidate05 \
+  --node-bounds 5740 1270 6369 1549 \
+  --node-bounds 5636 1438 5937 1595 \
+  --node-bounds 6126 1378 6839 1821 \
+  --node-bounds 6152 1196 6651 1491 \
+  --node-bounds 5400 1480 5995 1821
+```
+
+Changed roughness must also remain within that union and use grayscale 0–47.
+The auditor independently checks the entire 3×3 physical-node town/port platforms.
+The initial single-box/no-change report above is historical evidence of the first
+version; the new report records the expanded checks. These source checks support
+continued review, not promotion or a native runtime pass. Visual seam quality,
+roughness gameplay effects, independent accuracy, coordinator integration and
+Windows cache/game gates remain open.
