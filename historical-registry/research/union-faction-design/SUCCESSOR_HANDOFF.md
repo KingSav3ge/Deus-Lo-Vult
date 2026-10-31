@@ -17,3 +17,12 @@ The user's live instruction supplies the union-faction design authority. It does
 not expand this bounded task into native slot allocation, historical certification,
 canonical registry import or executable personality switching. Existing stable
 IDs, profile mappings, native state and fixture ownership are preserved.
+
+## Swabian municipal batch
+
+Adds swabian-city-league/:8claims/3institutional scholarly articles,14caption
+founders and a Swabian League of Cities proposal. Distinguishes1376formation,
+1381coalition retaining component identities,1389dissolution,1390renewal and
+the mixed city/nobility1488institution. A Reutlingen narrative chronology
+problem is explicitly excluded from claims. Primary instruments and1390roster
+remain open. No native or canonical registry changes.
