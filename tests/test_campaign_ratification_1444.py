@@ -20,6 +20,6 @@ class Ratification1444Tests(unittest.TestCase):
         path=self.root/'campaigns/scenarios/campaign_1444.json';d=b.read(self.root,str(path.relative_to(self.root)));d['research_packet_ids'].remove(self.packet()['id']);path.write_text(json.dumps(d))
         with self.assertRaises(ValueError):b.load_validate(self.root)
     def test_bundle_keeps_context_inert_and_start_null(self):
-        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,20));d=b.read(out,'campaign_1444/scenario-inputs.json');self.assertEqual(d['historical_research'][-1]['packet']['id'],self.packet()['id']);self.assertIsNone(d['scenario']['exact_start_date']);self.assertTrue(all(x is None for x in d['scenario']['starting_state'].values()))
+        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,22));d=b.read(out,'campaign_1444/scenario-inputs.json');self.assertEqual(d['historical_research'][-1]['packet']['id'],self.packet()['id']);self.assertIsNone(d['scenario']['exact_start_date']);self.assertTrue(all(x is None for x in d['scenario']['starting_state'].values()))
         for x in d['timeline']:self.assertEqual(x['event']['execution']['effects'],[]);self.assertIsNone(x['event']['execution']['adapter'])
 if __name__=='__main__':unittest.main()

@@ -778,5 +778,79 @@
       "persistent_state": "requires_verified_save_reload_adapter",
       "effects": []
     }
+  },
+  {
+    "id": "CE-1415-TUNSTALL-SERVICE-REVIEW",
+    "title": "Tunstall service:records and attendance open",
+    "kind": "historical_context",
+    "date": {
+      "earliest": "1415-01-01",
+      "latest": "1415-12-31",
+      "precision": "year",
+      "calendar": "historical_Julian_label_no_conversion"
+    },
+    "bookmark_ids": [
+      "campaign_1415"
+    ],
+    "source_ids": [
+      "CES-054"
+    ],
+    "entity_ids": [
+      "DLVA-0021"
+    ],
+    "actor_ids": [],
+    "region_ids": [],
+    "summary": "Qualified retinue review only; no deployed army or duplicate Lancashire force.",
+    "review": "qualified_service_and_reception_evidence",
+    "dependencies": [],
+    "ordering": 30,
+    "execution": {
+      "adapter": null,
+      "state_key": "CE-1415-TUNSTALL-SERVICE-REVIEW",
+      "frequency": "once_per_campaign",
+      "missing_actor": "block_gameplay_allow_context",
+      "pre_start": "context_only",
+      "on_boundary": "review_only",
+      "persistent_state": "requires_verified_save_reload_adapter",
+      "effects": []
+    }
+  },
+  {
+    "id": "CE-1415-BOHEMIAN-PROTEST",
+    "title": "Bohemian Protest:attributed reception",
+    "kind": "dated_notice",
+    "date": {
+      "earliest": "1415-09-02",
+      "latest": "1415-09-02",
+      "precision": "day",
+      "calendar": "historical_Julian_label_no_conversion"
+    },
+    "bookmark_ids": [
+      "campaign_1415"
+    ],
+    "source_ids": [
+      "CES-055",
+      "CES-056",
+      "CES-057"
+    ],
+    "entity_ids": [
+      "DLVA-0059"
+    ],
+    "actor_ids": [],
+    "region_ids": [],
+    "summary": "Dated protest notice; no universal religious reception,conversion,rebellion or diplomatic state.",
+    "review": "qualified_service_and_reception_evidence",
+    "dependencies": [],
+    "ordering": 40,
+    "execution": {
+      "adapter": null,
+      "state_key": "CE-1415-BOHEMIAN-PROTEST",
+      "frequency": "once_per_campaign",
+      "missing_actor": "block_gameplay_allow_context",
+      "pre_start": "context_only",
+      "on_boundary": "review_only",
+      "persistent_state": "requires_verified_save_reload_adapter",
+      "effects": []
+    }
   }
 ]

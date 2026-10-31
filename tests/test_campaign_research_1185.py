@@ -29,7 +29,7 @@ class JerusalemResearchTests(unittest.TestCase):
         self.assertEqual(sources['CES-019']['access'],'search_excerpt_only_fulltext_403')
         self.assertTrue(all('CES-019' not in c['source_ids'] for c in p['claims']))
     def test_bundle_adds_no_native_starting_state_or_event(self):
-        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,20))
+        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,22))
         d=b.read(out,'campaign_1185/scenario-inputs.json')
         self.assertIsNone(d['scenario']['exact_start_date']);self.assertTrue(all(x is None for x in d['scenario']['starting_state'].values()))
         self.assertEqual(len(d['historical_research'][0]['packet']['claims']),4)

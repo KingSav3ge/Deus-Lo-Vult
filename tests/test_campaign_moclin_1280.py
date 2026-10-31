@@ -23,7 +23,7 @@ class MoclinTests(unittest.TestCase):
         with self.assertRaises(ValueError):b.build(self.root,out)
         self.assertFalse(out.exists())
     def test_1280_bundle_preserves_unknown_start_and_six_other_windows(self):
-        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,20));d=b.read(out,'campaign_1280/scenario-inputs.json')
+        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,22));d=b.read(out,'campaign_1280/scenario-inputs.json')
         self.assertEqual(d['historical_research'][0]['packet']['id'],'CR-1280-MOCLIN')
         self.assertIsNone(d['scenario']['exact_start_date']);self.assertTrue(all(v is None for v in d['scenario']['starting_state'].values()))
         self.assertTrue(self.packet()['native_adapter_blocked']);self.assertTrue(all(c['native_actor_id'] is None for c in self.packet()['claims']))
