@@ -4862,8 +4862,8 @@
           "sha256": "90e68fbd03f0b05740b961a9f3e468e177813e81f0544f0fbfadf74e47559e82"
         },
         "CURRENT-BUILD.json": {
-          "bytes": 69847,
-          "sha256": "88676cea46d92daf4aa460d3fd5d4fd57bf881102371f3458faf4bd221b0ff23"
+          "bytes": 70269,
+          "sha256": "580b8b4654024f50f50e66c15e421ef1337ee02eb3dc71b23e861c2b5bb124ff"
         },
         "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt": {
           "bytes": 81722,
@@ -5075,7 +5075,8 @@
         "current_contracts_and_overlay_bytes": true,
         "held_guard_inactive_and_exact_reference": true,
         "optional_J04_bytes_and_once_only_baseline": true,
-        "readiness_provenance_and_correction_limits": true
+        "readiness_provenance_and_correction_limits": true,
+        "portable_source_correction_and_retained_windows_hold": true
       },
       "details": {
         "canonical_native_391_bytes": {
@@ -5147,12 +5148,12 @@
       },
       "inputs": {
         "integration/coordinator/UNIFIED-SOURCE-MANIFEST.json": {
-          "bytes": 5089,
-          "sha256": "2b5d959a9238ca382333ad90c4bd7e44e26cddec82d02996549821b0311dfbac"
+          "bytes": 7181,
+          "sha256": "f07d37acba67cd215249de0619e85f885779ad33dfd9026db476f8bda006b2e7"
         },
         "CURRENT-BUILD.json": {
-          "bytes": 69847,
-          "sha256": "88676cea46d92daf4aa460d3fd5d4fd57bf881102371f3458faf4bd221b0ff23"
+          "bytes": 70269,
+          "sha256": "580b8b4654024f50f50e66c15e421ef1337ee02eb3dc71b23e861c2b5bb124ff"
         },
         "reports/coordinator/history/2026.10.31.2/qualified-source/CURRENT-BUILD.json": {
           "bytes": 69297,
@@ -7005,6 +7006,42 @@
         "campaigns/scenarios/campaign_1444.json": {
           "bytes": 744,
           "sha256": "099ae8a52ae50c4d790e8887d4da5d9828ef49703e38662d2ec4554da8261206"
+        },
+        "tools/build_campaign_candidates.py": {
+          "bytes": 27516,
+          "sha256": "b248a7a6e9fe3ce105617235f0464c1d067416829ea3bfa2e1d16e97ed924b11"
+        },
+        "tools/audit_campaign_build.py": {
+          "bytes": 4762,
+          "sha256": "221df06c67f0c04cdb8249a132a2b83603ee2eeab7bdf82ba4694392399753b7"
+        },
+        "tools/verify_current.py": {
+          "bytes": 12474,
+          "sha256": "6bb83bad62665125219524421e8dd990ffa19d14df468aa4d830e5274c78f56d"
+        },
+        "tests/test_faction_status_experiment.py": {
+          "bytes": 11152,
+          "sha256": "1500cb02157f11d374b576681b1fbe0817ddc864015873958705e5c69adf8af9"
+        },
+        "tests/test_campaign_portable_receipts.py": {
+          "bytes": 2366,
+          "sha256": "7cb5f54a47b93f5fb8cde9fcb66248f4e749e62b077903e0328e785a13e3476a"
+        },
+        "tools/capture_runtime_identity.py": {
+          "bytes": 15087,
+          "sha256": "a031f0c4d2dbe3bed1b156a39d018ff3099c3d400110de11e12e567760bd6e35"
+        },
+        "tests/test_runtime_identity.py": {
+          "bytes": 11741,
+          "sha256": "405bb21ba93da2f513305a2834f931eb83ee83714acba7b6c8afdabc06cd4e38"
+        },
+        "reports/coordinator/source-sync-20261031-4/portable-corrections.patch": {
+          "bytes": 13545,
+          "sha256": "9986da0383b64159fc8d44e916c53139f565ec35e29e58449d10b5d64e750547"
+        },
+        "docs/WINDOWS-VALIDATION-STATUS.json": {
+          "bytes": 2005,
+          "sha256": "72a1816ca2362cb457219146cdc6ebd1225b3e823473fd6db99273508b6f459d"
         }
       },
       "native_runtime_tested": false,
@@ -7015,7 +7052,7 @@
   "branch": "main",
   "source_commit": "ede21662659ffbc1c99af6525df7245969a09404",
   "native_files": 391,
-  "edition": "2026.10.31.3",
+  "edition": "2026.10.31.4",
   "qualification": "source_editor_checkpoint",
   "runtime_tested": false,
   "runtime_verified_playable": false
