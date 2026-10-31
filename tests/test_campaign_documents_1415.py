@@ -24,7 +24,9 @@ class Documents1415Tests(unittest.TestCase):
         s={x['id']:x for x in b.read(self.root,'campaigns/events/sources.json')}
         self.assertEqual(s['CES-041']['access'],'search_indexed_excerpt_direct_timeout')
         for x in d['timeline']:
-            self.assertEqual(x['event']['kind'],'dated_notice');self.assertEqual(x['event']['execution']['effects'],[]);self.assertIsNone(x['event']['execution']['adapter'])
+            
+            if x['event']['id'] in ['CE-1415-CONSTANCE-DECLARATION','CE-1415-TUNSTALL-INDENTURE']:self.assertEqual(x['event']['kind'],'dated_notice')
+            self.assertEqual(x['event']['execution']['effects'],[]);self.assertIsNone(x['event']['execution']['adapter'])
         self.assertIsNone(d['scenario']['exact_start_date']);self.assertTrue(all(x is None for x in d['scenario']['starting_state'].values()))
     def test_new_packet_cannot_lose_reciprocal_scenario_join(self):
         p=self.root/'campaigns/scenarios/campaign_1415.json';d=b.read(self.root,str(p.relative_to(self.root)));d['research_packet_ids']=[];p.write_text(__import__('json').dumps(d))

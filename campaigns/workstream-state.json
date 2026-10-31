@@ -636,8 +636,8 @@
     },
     {
       "id": "campaign-batch-023",
-      "parent_commit": "229fbb4fbbedc827c6a98cf4ce6954d9a1ce1069",
-      "result_commit": "f0537aa2236b14391ee4cacf2272c2cdebd2ca65",
+      "parent_commit": "5ceded06c9ce2c8edce7086301366baf85021262",
+      "result_commit": null,
       "scope": "1415 Tunstall archival reconstruction and attributed Bohemian reception",
       "substantive_changes": [
         "Three assertions,four source layers,two inert records",
@@ -652,14 +652,22 @@
         "catalogue_records": 22,
         "expected_inputs": 34,
         "native_runtime": "not_run",
-        "receipt": "campaigns/audit/batch-023-validation.json",
-        "exact_tested_commit": "f0537aa2236b14391ee4cacf2272c2cdebd2ca65"
+        "receipt": "campaigns/audit/batch-023-validation.json"
       },
       "limitations": [
         "Originalmuster/accounts uninspected; no actualarmy/deployment certified",
         "Primaryprotest excerpt throughlatertranslation; fullLatin/copy/signatory collation unrun,SmallPDF403"
       ],
-      "next_batch": "Obtain original1415muster/accounts and fullLatinprotest before actual attendance/reception certification;1337original instrument/copy/year and1444fullratification sources remain open. Prefer independent accessible documentary work to repeated blocked retrieval."
+      "next_batch": "Obtain original1415muster/accounts and fullLatinprotest before actual attendance/reception certification;1337original instrument/copy/year and1444fullratification sources remain open. Prefer independent accessible documentary work to repeated blocked retrieval.",
+      "original_parent_commit": "229fbb4fbbedc827c6a98cf4ce6954d9a1ce1069",
+      "superseded_candidate": {
+        "implementation": "f0537aa2236b14391ee4cacf2272c2cdebd2ca65",
+        "receipt": "5ceded06c9ce2c8edce7086301366baf85021262",
+        "actual_test_result": "189run,188passed,1failed",
+        "reason": "Old1415notice test applied dated_notice assertion to newly added historical_context; receipt erroneously claimed allpassed before result inspection",
+        "correction": "Scope kind assertion to original two notice IDs; retain no-effects assertions for every1415record; fresh full suite required",
+        "evidence": "campaigns/audit/batch-023-initial-result.json"
+      }
     }
   ],
   "bookmarks": [
