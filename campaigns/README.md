@@ -109,3 +109,5 @@ Batch001 checks remain historical; batch002 has its own exact tested-commit rece
 Earlier passing test totals do not establish malformed-input acceptance safety.
 The coordinator supplied thirteen counterexamples; see
 [audit correction](audit/ACCEPTANCE_FIX_005.md) and the separately pinned successor.
+
+Batch018 adds1415 conciliar-authority and conditional-service documentary review inputs.6April decree and29April contract dates do not select a start, certify universal obedience or spawn armies. Earlier30March decree version is distinct. The Tunstall translation was available only as an indexed excerpt after a direct timeout; original French/full clauses and muster remain uninspected. Builder/auditor and all native states remain unchanged/blocked.
