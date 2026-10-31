@@ -121,3 +121,10 @@ Batch021 adds a derivative1337confiscation dossier:inventory-reported royal lett
 Batch022 adds1444ratification review and22Septemberroyal letter. Annal15Augustlabel does not itself certify all-party ratification; Engel’s15AugustVárad reconstruction and Łukasiewicz’s4Augustconfirmation/antedating hypothesis remain separate.2007fulltext restricted,primaryannal/letter excerpts only throughEngel. Royal allegations do not adjudicate performance or trigger war/ownership; priorJune12document/request remain unchanged.
 
 Batch023 adds qualified1415Tunstall service and Bohemian Protest reception. Academic retinue total24includesTunstall; originalmuster/accounts uninspected and apparentbattleattendance staysqualified. SeparateLancashirecompany is not added without overlap/strength evidence. EdinburghdatesProtest2September; translateddefense is an attributedclaim,not universalreligion. Foxe’s54sealtransmission differsfromEdinburgh100sealcopy; no aggregation/fullLatin certification. Nativefields remainnull/blocked.
+
+Batch024 adds tools/run_campaign_qa.py for process-gated, source-pinned offline
+success receipts. Use campaigns/audit/QA_RECEIPT_WORKFLOW_024.md; copy generated
+SUCCESS.json unchanged, derive ledger counts from it, and retain failed RUN.json
+as failure evidence. No manual success/count flag exists. Batch023's initial
+false receipt remains preserved/superseded; corrected reception evidence and
+all native blocking are unchanged. This is a QA script, not a scheduled task.
