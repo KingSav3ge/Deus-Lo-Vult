@@ -363,12 +363,24 @@ def verify(root=ROOT):
         finish(stage)
 
         if 'source_portability_correction' in m:
+            stage = 'retained_user_merged_J04_reference'
+            retained = path('regional-maps/old-world-conservative-v2/evidence/DLVA-J04-conservative-old-world.zip')
+            with retained.open('rb') as stream:
+                first = stream.read(256)
+                if first.startswith(b'version https://git-lfs.github.com/spec/v1'):
+                    require(first == ('version https://git-lfs.github.com/spec/v1\noid sha256:' +
+                        J04_PACKET + '\nsize 28549964\n').encode(), 'merged retained J04 pointer differs')
+                else:
+                    stream.seek(0)
+                    require(stream_record(stream) == {'bytes': 28549964, 'sha256': J04_PACKET},
+                            'merged retained J04 archive identity differs')
+            finish(stage)
             stage = 'portable_source_correction_and_retained_windows_hold'
             correction = m['source_portability_correction']
             require(correction['baseline'] == m.get('portability_baseline', m['prior_canonical_main'])
                     and correction['editor_diagnostic_owner_pin'] == m['selected_sources']['editor_diagnostics'],
                     'source correction provenance differs')
-            false_flags(correction, ['Windows_execution_rerun', 'runtime_identity_guard_changed',
+            false_flags(correction, ['Windows_execution_rerun',
                                      'symlink_privileges_or_security_changed', 'native_files_changed'])
             require(set(correction['files']) == {'tools/build_campaign_candidates.py',
                     'tools/audit_campaign_build.py', 'tools/verify_current.py',
@@ -376,10 +388,22 @@ def verify(root=ROOT):
                     'source correction file set differs')
             for relative, record in correction['files'].items():
                 match(relative, record)
-            require(set(correction['unchanged_capture_files']) == {
-                    'tools/capture_runtime_identity.py', 'tests/test_runtime_identity.py'},
+            require(set(correction['unchanged_capture_files']) == {'tests/test_runtime_identity.py'},
                     'capture preservation file set differs')
             for relative, record in correction['unchanged_capture_files'].items():
+                match(relative, record)
+            identity = m['windows_identity_correction']
+            require(correction['runtime_identity_guard_changed'] is True
+                    and identity['reviewer_snapshot_sha256'] ==
+                    '0255bc204d8e7dcbd54156a013915640334ee4756cd4302247005d50ef3fd586'
+                    and identity['Windows_full_suite_qualified'] is False
+                    and identity['cross_API_Windows_change_time_guaranteed'] is False,
+                    'identity correction provenance or boundary differs')
+            require(set(identity['files']) == {'tools/capture_runtime_identity.py',
+                    'tests/test_runtime_identity_stat_guard.py'}, 'identity correction files differ')
+            for relative, record in identity['files'].items():
+                match(relative, record)
+            for relative, record in m['editor_source_preflight']['files'].items():
                 match(relative, record)
             require(fingerprint(correction['patch'])['sha256'] == correction['patch_sha256'],
                     'source correction patch differs')

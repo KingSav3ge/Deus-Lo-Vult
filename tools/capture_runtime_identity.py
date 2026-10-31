@@ -60,6 +60,31 @@ def unique_object(items):
     return result
 
 
+def _file_states_unchanged(before, opened, after, current):
+    """Compare stable identities without equating Windows stat/fstat ctime.
+
+    Python 3.12 on Windows can expose birthtime from path stat and change time
+    from descriptor stat. Keep ctime race checks within each API family there.
+    This does not claim a common Windows change-time check across the open gap.
+    """
+    states = (before, opened, after, current)
+    common = lambda s: (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns)
+    if not all(common(s) == common(before) for s in states):
+        return False
+    if os.name != 'nt':
+        return all(s.st_ctime_ns == before.st_ctime_ns for s in states)
+    if (before.st_ctime_ns != current.st_ctime_ns
+            or opened.st_ctime_ns != after.st_ctime_ns):
+        return False
+    present = [hasattr(s, 'st_birthtime_ns') for s in states]
+    if any(present):
+        if not all(present):
+            return False
+        if not all(s.st_birthtime_ns == before.st_birthtime_ns for s in states):
+            return False
+    return True
+
+
 def file_identity(path, reject_pointer=False):
     """Hash in bounded chunks and reject links, special files and moving inputs."""
     path = plain_path(path)
@@ -82,9 +107,7 @@ def file_identity(path, reject_pointer=False):
             block = stream.read(1024 * 1024)
         after = os.fstat(stream.fileno())
     current = path.stat()
-    signature = lambda s: (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
-    if not (signature(before) == signature(opened) == signature(after)
-            == signature(current)) or size != before.st_size:
+    if not _file_states_unchanged(before, opened, after, current) or size != before.st_size:
         raise ValueError('A selected file changed during capture; retry when idle')
     return {'bytes': size, 'sha256': sha.hexdigest(), 'mtime_ns': before.st_mtime_ns}
 

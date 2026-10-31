@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED_DIRS = {'.git', 'downloads', '__pycache__', '.venv'}
 REPORT = 'reports/current-build-validation.json'
 RETAINED_OPTIONAL_ARCHIVE = 'optional-review/J04/DLVA-J04-conservative-old-world.zip'
+RETAINED_REVIEW_ARCHIVES = {RETAINED_OPTIONAL_ARCHIVE,
+    'regional-maps/old-world-conservative-v2/evidence/DLVA-J04-conservative-old-world.zip'}
 
 
 def sha(path):
@@ -29,7 +31,7 @@ def payload_files(root=ROOT):
         rel = p.relative_to(root)
         if any(part in EXCLUDED_DIRS for part in rel.parts) or p.name == '.git':
             continue
-        if source_only and rel.as_posix() == RETAINED_OPTIONAL_ARCHIVE:
+        if source_only and rel.as_posix() in RETAINED_REVIEW_ARCHIVES:
             continue
         if p.is_symlink():
             raise ValueError(f'Symlink in delivery: {rel}')
@@ -60,7 +62,7 @@ def verify(root=ROOT, archive=False):
     check('all_delivery_bytes_materialized_no_LFS_pointers', not pointers, pointers)
     if pointers:
         return {'status':'FAIL','checks':checks,'details':details,
-                'resolution':'Use downloads/dlv-ascendance-current.zip or run git lfs pull.'}
+                'resolution':'Hydrate required Git LFS source assets; exclude historical archives. See OPEN-IN-EDITOR.txt.'}
     native = {p.relative_to(root/'data').as_posix(): {'bytes':p.stat().st_size, 'sha256':sha(p)}
               for p in (root/'data').rglob('*') if p.is_file()}
     check('all_391_native_files_match_current_declared_manifest', native == build['native_data'] and len(native) == 391)

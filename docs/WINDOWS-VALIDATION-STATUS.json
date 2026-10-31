@@ -35,10 +35,10 @@
   "current_edition_Windows_validation": "NOT_RUN",
   "simulated_cp1252_and_Windows_paths": "Two focused source regressions passed; not actual Windows qualification",
   "remaining_holds": [
-    "Runtime identity: stat/fstat signature discrepancy not diagnosed; guard unchanged",
-    "Symlink fixture WinError1314 capability errors not cleared; no privilege change",
-    "Actual editor selected/resolved paths and successful render not observed",
-    "Desktop legacy57bf preservation/cutover not performed"
+    "Current edition Windows tests pending after measured ctime correction; original 467-test failures retained",
+    "Symlink fixtures WinError1314 before rejection assertions; no privilege/security change",
+    "Current source editor render not observed; repaired older Steam .3 map opened according to Ian",
+    "Legacy57bf backup/cutover not performed; single Windows writer controls guarded synchronization"
   ],
   "desktop_staging": "C:\\Users\\ian_c\\Documents\\Codex\\2026-10-30\\task-2\\desktop-main-sync-20261031T130909Z\\canonical-main",
   "desktop_legacy_HEAD": "57bf674ac2a577b98758e2cf3aefe3bea3b60c31",
@@ -81,6 +81,38 @@
     "bounded_host_next": "Freshly read/hash the expected top-level data file and inspect full data-folder/campaign resolution. Preserve unsaved editor work. Do not duplicate definitions into campaign folder without established lookup contract.",
     "successful_map_render_observed": false,
     "screenshot_shows_editor_UI": true,
-    "current_host_PID_or_file_presence_not_rechecked": true
+    "current_host_PID_or_file_presence_not_rechecked": false,
+    "fresh_host_file_read": "Existing Windows owner confirms exact global native file present, 83063 bytes, SHA90c7e3ed2b1c8c927b55818e5294477a2c9e8707d6ca729117d51c5587b5fa91; no campaign duplicate"
+  },
+  "windows_identity_proposal_applied": {
+    "owner_thread": "01a18f92-6e0e-73a3-8bc6-d536537320fd",
+    "reviewer_snapshot_sha256": "0255bc204d8e7dcbd54156a013915640334ee4756cd4302247005d50ef3fd586",
+    "scope": "Measured Python3.12 Windows path-stat/fd-stat ctime split; common dev/inode/size/mtime across four snapshots, same-API ctime pairs, all-or-none equal birthtime when available. POSIX ctime across all snapshots unchanged.",
+    "files": {
+      "tools/capture_runtime_identity.py": {
+        "bytes": 16025,
+        "sha256": "921d9f8515648e8a75deecf388de3623f251fcc7c48f9eec1ff733035949c7ea"
+      },
+      "tests/test_runtime_identity_stat_guard.py": {
+        "bytes": 2739,
+        "sha256": "f3557278a7ab6d74903a1ab0231d8a67bcf9e9b1918868122c2e70e057f10a5e"
+      }
+    },
+    "Windows_full_suite_qualified": false,
+    "cross_API_Windows_change_time_guaranteed": false,
+    "residual_boundary": "Windows ctime is not compared across the pre-open API gap. Stronger common ChangeTime guarantees require separately reviewed FILE_BASIC_INFO/FileId work; no such guarantee is claimed.",
+    "symlink_privileges_changed": false,
+    "original_runtime_identity_tests_unchanged": true
+  },
+  "latest_editor_state": {
+    "attribution": "Ian and existing Windows owner relays, not cloud observation",
+    "older_repaired_Steam_edition": "2026.10.31.3",
+    "older_map_opened": "USER_REPORTED_SUCCESS",
+    "current_source_render_observed": false,
+    "user_saved_and_closed": true,
+    "fresh_owner_CIM_editor_processes": "NONE",
+    "faction_file_host_present": true,
+    "faction_file_lookup_error_root_cause": "NOT_ESTABLISHED",
+    "UI_binding_retries_authorized": false
   }
 }

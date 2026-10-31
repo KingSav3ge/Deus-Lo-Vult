@@ -28,7 +28,7 @@ class SourceOnlyDistribution(unittest.TestCase):
             (root/'CURRENT-BUILD.json').write_text(json.dumps({
                 'source_distribution': {'kind': 'hydrated_git_checkout'}}), encoding='utf-8')
             pointer = b'version https://git-lfs.github.com/spec/v1\noid sha256:'+b'0'*64+b'\nsize 123\n'
-            for name in [verify_current.RETAINED_OPTIONAL_ARCHIVE, 'data/world/maps/base/map_regions.tga']:
+            for name in [*verify_current.RETAINED_REVIEW_ARCHIVES, 'data/world/maps/base/map_regions.tga']:
                 path = root/name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(pointer)

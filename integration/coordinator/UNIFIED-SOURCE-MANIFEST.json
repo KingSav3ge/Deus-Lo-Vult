@@ -2,9 +2,9 @@
   "schema": "dlva-unified-source-inclusion/1",
   "edition": "2026.10.31.5",
   "authoritative_branch": "main",
-  "prior_canonical_main": "2a1a29f399e667917f46456db9054938c9b698c5",
+  "prior_canonical_main": "200029477beb0729b9524b1fd76ed9d76c35b48a",
   "prior_integration": "2a1a29f399e667917f46456db9054938c9b698c5",
-  "integration_anchor": "5ce60ecea1dd18ccc4a0919d4a717383648a266e",
+  "integration_anchor": "2da8dc524bc776ac9597148eee5fc1d7f5f18360",
   "prior_qualified_artifact": "2a1a29f399e667917f46456db9054938c9b698c5",
   "prior_qualified_payload": "4a2bf60b92e1cec1fbc1bb2b9fa06606d7109aca",
   "selected_sources": {
@@ -18,7 +18,7 @@
     "campaign_input_completeness": "f73a52063f83a2481a30c95968c77d6e8f96ce44",
     "union_research": "e28d4506c047423ffeaaf95c1a29ee4634999199",
     "native_trait_tooling": "f374158fe083e8411c37e6669fe68c18baf3abb2",
-    "editor_diagnostics": "5ce60ecea1dd18ccc4a0919d4a717383648a266e"
+    "editor_diagnostics": "2da8dc524bc776ac9597148eee5fc1d7f5f18360"
   },
   "campaign_research": [
     {
@@ -113,7 +113,7 @@
   "source_qualification_boundary": "Structural/source/editor checkpoint; attributed historical research, literal/tooling limits and held components remain explicit; no native playability.",
   "source_portability_correction": {
     "baseline": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5",
-    "editor_diagnostic_owner_pin": "5ce60ecea1dd18ccc4a0919d4a717383648a266e",
+    "editor_diagnostic_owner_pin": "2da8dc524bc776ac9597148eee5fc1d7f5f18360",
     "patch": "reports/coordinator/source-sync-20261031-4/portable-corrections.patch",
     "patch_sha256": "9986da0383b64159fc8d44e916c53139f565ec35e29e58449d10b5d64e750547",
     "files": {
@@ -126,8 +126,8 @@
         "sha256": "221df06c67f0c04cdb8249a132a2b83603ee2eeab7bdf82ba4694392399753b7"
       },
       "tools/verify_current.py": {
-        "bytes": 13805,
-        "sha256": "5efcea34494450d1f421503ed44d6c29842214f018bebeb3c3b017ba1c8bf3ba"
+        "bytes": 13982,
+        "sha256": "84db9011f0e37372691a0088a1b3703e3716d8dede2d8b7c63f4827c13ba7821"
       },
       "tests/test_faction_status_experiment.py": {
         "bytes": 11152,
@@ -145,14 +145,10 @@
       "Portable faction output path assertion"
     ],
     "Windows_execution_rerun": false,
-    "runtime_identity_guard_changed": false,
+    "runtime_identity_guard_changed": true,
     "symlink_privileges_or_security_changed": false,
     "native_files_changed": false,
     "unchanged_capture_files": {
-      "tools/capture_runtime_identity.py": {
-        "bytes": 15087,
-        "sha256": "a031f0c4d2dbe3bed1b156a39d018ff3099c3d400110de11e12e567760bd6e35"
-      },
       "tests/test_runtime_identity.py": {
         "bytes": 11741,
         "sha256": "405bb21ba93da2f513305a2834f931eb83ee83714acba7b6c8afdabc06cd4e38"
@@ -169,7 +165,8 @@
     "requires_LFS_hydration": true,
     "archive_required": false,
     "retained_optional_archives": [
-      "optional-review/J04/DLVA-J04-conservative-old-world.zip"
+      "optional-review/J04/DLVA-J04-conservative-old-world.zip",
+      "regional-maps/old-world-conservative-v2/evidence/DLVA-J04-conservative-old-world.zip"
     ]
   },
   "portability_baseline": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5",
@@ -180,5 +177,61 @@
     "prior_archive_sha256": "c7ccdc79eea0e6025b6775b412d9f49d4806767d93a1011498676081a1a9a886",
     "prior_archive_preserved_unchanged": "downloads/history/2026.10.31.4/dlv-ascendance-current.zip",
     "current_entrypoint": "README.md"
+  },
+  "windows_identity_correction": {
+    "owner_thread": "01a18f92-6e0e-73a3-8bc6-d536537320fd",
+    "reviewer_snapshot_sha256": "0255bc204d8e7dcbd54156a013915640334ee4756cd4302247005d50ef3fd586",
+    "scope": "Measured Python3.12 Windows path-stat/fd-stat ctime split; common dev/inode/size/mtime across four snapshots, same-API ctime pairs, all-or-none equal birthtime when available. POSIX ctime across all snapshots unchanged.",
+    "files": {
+      "tools/capture_runtime_identity.py": {
+        "bytes": 16025,
+        "sha256": "921d9f8515648e8a75deecf388de3623f251fcc7c48f9eec1ff733035949c7ea"
+      },
+      "tests/test_runtime_identity_stat_guard.py": {
+        "bytes": 2739,
+        "sha256": "f3557278a7ab6d74903a1ab0231d8a67bcf9e9b1918868122c2e70e057f10a5e"
+      }
+    },
+    "Windows_full_suite_qualified": false,
+    "cross_API_Windows_change_time_guaranteed": false,
+    "residual_boundary": "Windows ctime is not compared across the pre-open API gap. Stronger common ChangeTime guarantees require separately reviewed FILE_BASIC_INFO/FileId work; no such guarantee is claimed.",
+    "symlink_privileges_changed": false,
+    "original_runtime_identity_tests_unchanged": true
+  },
+  "editor_source_preflight": {
+    "scope": "Read-only exact 391 native bytes, required editor files, TGA/HGT headers, optional exact clean Git root/HEAD. No GUI, no game, no archive.",
+    "files": {
+      "tools/preflight_editor_source.py": {
+        "bytes": 5694,
+        "sha256": "5d6c2364843cea0196df8fbab8e8aef67987172644e43e958825e63f896497b4"
+      },
+      "tools/editor-diagnostics/Open-ExistingCampaignEditor.ps1": {
+        "bytes": 1556,
+        "sha256": "d936d9a2dcac52ad39672b47b18301eaf20bf508b9c33529f869d870e6935723"
+      },
+      "tests/test_editor_source_preflight.py": {
+        "bytes": 3582,
+        "sha256": "bf87ab045341c3fd8622ca205702d9f53aab96c09da693863289271da3f8021f"
+      }
+    },
+    "launcher": "Existing explicit executable; no editor command-line arguments, no control of a running editor; optional launch only."
+  },
+  "latest_user_main_reconciliation": {
+    "main": "200029477beb0729b9524b1fd76ed9d76c35b48a",
+    "merge_commit": "163952f51b1913af98a85c6174205c323b5eabe9",
+    "PR16": {
+      "commit": "9070173d0d4310b5dc79384383f9f6ff7156ce27",
+      "scope": "Capture labels/docs; reconciled current source-only guide"
+    },
+    "PR17": {
+      "commit": "53af687e424db8e5152a75878f7113557522e8d7",
+      "scope": "Additional map review-source/evidence only; canonical maps unchanged; experiments remain held"
+    },
+    "PR18": {
+      "commit": "200029477beb0729b9524b1fd76ed9d76c35b48a",
+      "scope": "Historical pinned campaign/union compatibility checker/receipt; not a fresh qualification of the current expanded research"
+    },
+    "native_files_changed": false,
+    "merge_implies_qualification": false
   }
 }

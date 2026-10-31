@@ -16,3 +16,8 @@ The native definition file is data/descr_sm_factions.txt:83063bytes,93records, S
 
 STABLE SOURCE PREFLIGHT / EXISTING EDITOR
 Run tools/preflight_editor_source.py against the final reviewed staging source. The launcher tools/editor-diagnostics/Open-ExistingCampaignEditor.ps1 takes explicit existing Python/editor paths, validates source first, and never invents editor command-line arguments or controls a running editor. The latest reported editor executable is under the Steam game root; the older Documents/DLVA path is historical. Benni is the sole Windows writer. User has reported the repaired Steam map opened; this is USER-REPORTED, not cloud/agent-observed GUI or native gameplay qualification. A later faction-file lookup error remains under read-only investigation. Ian reported Saved and closed; the Windows owner confirmed no editor processes remain.
+
+REPEATABLE COMMANDS
+See docs/EDITOR-SOURCE-WORKFLOW.md for the exact PowerShell interfaces. From the chosen source root:
+  python -B tools/preflight_editor_source.py --root <source-root> --expected-commit <full-candidate-SHA>
+Select <source-root>\data and Ascendance_Editing. The launcher requires explicit existing SourceRoot/PythonExe/EditorExe/ExpectedCommit and optional -Launch; it uses no editor arguments. Candidate Windows verification precedes main promotion.

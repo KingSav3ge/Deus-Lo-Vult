@@ -15,3 +15,11 @@ The PR15diagnostic script was parsed/executed by the existing Windows task, but 
 ## Later faction-file lookup screenshot
 
 A later user screenshot shows the editor UI and reports no descr_sm_factions.txt in the Ascendance_Editing campaign folder or its data folder. This supersedes any inference that no editor is currently open; the earlier host process observation remains time-scoped. The repository still has the exact83063-byte native file at data/descr_sm_factions.txt with93records. The current host file and full resolved data folder require a fresh read-only check. No faction data is changed or copied into the campaign directory; no successful map render is established by this screenshot.
+
+## Stable editor-source candidate update
+
+Ian reports that the repaired older Steam Source Edition .3 map opened. This is user-reported editor success, not agent-observed rendering of this new source. He saved and closed; the Windows owner freshly confirms no editor processes. The global `data/descr_sm_factions.txt` exists with its exact manifest hash; do not duplicate it into campaign folders. The subsequent editor lookup issue remains distinct from missing repository content.
+
+The measured Python 3.12 Windows path-stat versus fd-stat ctime discrepancy is corrected while retaining common dev/inode/size/mtime, same-API ctime pairs, conditional birthtime and all original link/hash/length/source-recheck safeguards. This does not guarantee common Windows ChangeTime across the open gap. Synthetic source checks are not Windows execution. The original failed logs remain unchanged; full current Windows qualification is pending. WinError1314 symlink fixture setup remains an explicit unsupported gate, with no privilege/security change.
+
+Use `tools/preflight_editor_source.py` to validate all 391 native files and the required editor files, then the existing-editor launcher or manual folder selection. Publish one candidate branch for the sole Windows writer to test before main promotion. No new archive, terrain activation, source-library import, game launch or UI binding is included.

@@ -84,3 +84,7 @@ This task branch adds QA files without changing or repackaging the published
 2026.10.30.3 distribution. It is not a combined-release qualification. Use the
 normal coordinator source/package/extraction process before any main publication;
 no owner proposal, native scenario or donor payload is merged by this delivery.
+
+## Freshness note after user PR18 merge
+
+This preserved receipt and checker concern the exact older commits named above. They are not current campaign research qualification. The unified source keeps newer accepted research and its independent receipts separately; do not relabel the 29-check historical result as covering them. The checker can still be run against its explicit pinned text snapshots.

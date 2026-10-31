@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from verify_current import ROOT, REPORT, RETAINED_OPTIONAL_ARCHIVE, inventory
+from verify_current import ROOT, REPORT, RETAINED_REVIEW_ARCHIVES, inventory
 
 
 def write_text(path, text):
@@ -14,7 +14,7 @@ def refresh_inventory(root):
     build = json.loads((root/'CURRENT-BUILD.json').read_text(encoding='utf-8'))
     excludes = ['PACKAGE-CONTENTS.json', REPORT, '.git', 'downloads', '__pycache__', '.venv']
     if build.get('source_distribution', {}).get('kind') == 'hydrated_git_checkout':
-        excludes.append(RETAINED_OPTIONAL_ARCHIVE)
+        excludes.extend(sorted(RETAINED_REVIEW_ARCHIVES))
     write_text(root/'PACKAGE-CONTENTS.json', json.dumps({
         'checkpoint': build['checkpoint'], 'status': build['status'],
         'counts': build['counts'], 'frame': build['frame'], 'files': inventory(root),
