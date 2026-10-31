@@ -20,7 +20,7 @@ class Varna1444Tests(unittest.TestCase):
         path=self.root/'campaigns/events/catalogue.json';d=b.read(self.root,str(path.relative_to(self.root)));next(x for x in d if x['id']=='CE-1444-VARNA-CONTEXT')['region_ids']=['Invented_Varna_Province'];path.write_text(json.dumps(d))
         with self.assertRaises(ValueError):b.load_validate(self.root)
     def test_bundle_keeps_uncertain_start_and_no_native_transition(self):
-        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,17));d=b.read(out,'campaign_1444/scenario-inputs.json');self.assertEqual(d['historical_research'][0]['packet']['id'],self.packet()['id']);self.assertIsNone(d['scenario']['exact_start_date']);self.assertTrue(all(x is None for x in d['scenario']['starting_state'].values()))
+        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,18));d=b.read(out,'campaign_1444/scenario-inputs.json');self.assertEqual(d['historical_research'][0]['packet']['id'],self.packet()['id']);self.assertIsNone(d['scenario']['exact_start_date']);self.assertTrue(all(x is None for x in d['scenario']['starting_state'].values()))
         for c in self.packet()['claims']:self.assertFalse(c['automatic_assignment']);self.assertIsNone(c['native_actor_id'])
         for x in d['timeline']:self.assertEqual(x['event']['execution']['effects'],[]);self.assertIsNone(x['event']['execution']['adapter'])
 if __name__=='__main__':unittest.main()

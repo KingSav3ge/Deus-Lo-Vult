@@ -662,5 +662,44 @@
       "persistent_state": "requires_verified_save_reload_adapter",
       "effects": []
     }
+  },
+  {
+    "id": "CE-1337-CONFISCATION-DOSSIER",
+    "title": "Confiscation dossier:stages and transmission open",
+    "kind": "historical_context",
+    "date": {
+      "earliest": "1337-05-24",
+      "latest": "1337-06-13",
+      "precision": "range",
+      "calendar": "historical_Julian_label_no_conversion"
+    },
+    "bookmark_ids": [
+      "campaign_1337"
+    ],
+    "source_ids": [
+      "CES-047",
+      "CES-048",
+      "CES-049"
+    ],
+    "entity_ids": [
+      "DLVA-0039",
+      "DLVA-0021"
+    ],
+    "actor_ids": [],
+    "region_ids": [],
+    "summary": "Inventory-reported documentary stages only; date labels and copy transmission need comparison. No automatic war, seizure or owner change.",
+    "review": "inventory_source_limits_not_original_instrument",
+    "dependencies": [],
+    "ordering": 5,
+    "execution": {
+      "adapter": null,
+      "state_key": "CE-1337-CONFISCATION-DOSSIER",
+      "frequency": "once_per_campaign",
+      "missing_actor": "block_gameplay_allow_context",
+      "pre_start": "context_only",
+      "on_boundary": "review_only",
+      "persistent_state": "requires_verified_save_reload_adapter",
+      "effects": []
+    }
   }
 ]
