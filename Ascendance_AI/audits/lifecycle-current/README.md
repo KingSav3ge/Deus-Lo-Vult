@@ -1,3 +1,3 @@
 # Current source-only lifecycle evidence
 
-Collection context: preparation commit `604cf028b50d20f6a15d81c2c0cf018c8d63b083`, edition2026.10.31.2. Input fingerprints bind the actual current source bytes; this is not a claim that the later sealed source commit was known before generation. The source audit and CSV preserve unknown dates/tenure and native blocking. Independent validation passes six checks. No native runtime or historical truth is certified.
+Collection context: preparation commit `b5080e30a1cc18181499e4b4e27cdf531d745d5c`, Source Edition 2026.10.31.3. Input fingerprints bind the current source bytes. This preparation identity precedes the separately sealed qualified source. Unknown dates and tenure, null starts and native blocking remain. Independent validation checks source structure and joins; no native execution or historical truth is certified.
