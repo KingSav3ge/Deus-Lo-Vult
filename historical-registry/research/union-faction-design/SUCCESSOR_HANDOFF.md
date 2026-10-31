@@ -43,3 +43,12 @@ records and one Swiss Confederation proposal retainingDLVA-0052. Separates
 state formation,dissolution and uniform equality. Origins debate attributed;
 canonical1291unchanged. Partial roster,primary instrument review and associate/
 subject relations remain open. No native or canonical changes.
+
+## Collective personality comparison
+
+Adds personality-design-matrix/:5factions/16phases,minimum claim/source anchors,
+exact priority/constraint/qualification preservation and15input fingerprints.
+New tools/verify_union_design_matrix.py checks joins,CSV/JSON,scope flags and
+source phases;4semantic negative controls reject corruption. No new external
+research,no numeric personality settings and no executable matrix regeneration.
+Institutional differences remain dated;canonical IDs and unknowns preserved.

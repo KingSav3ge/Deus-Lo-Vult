@@ -1,0 +1,23 @@
+{
+  "positive_validation": {
+    "status": "PASS",
+    "factions": 5,
+    "phase_rows": 16,
+    "fingerprinted_inputs": 15,
+    "errors": [],
+    "limits": "Checks local evidence consistency only; no external quotation verification, historical certification or native execution."
+  },
+  "negative_controls": {
+    "broken_claim_join": "REJECTED",
+    "implementation_claim": "REJECTED",
+    "dropped_qualification": "REJECTED",
+    "changed_evidence_input": "REJECTED"
+  },
+  "native_tested": false,
+  "baseline_research_check": {
+    "command": "python -B tools/verify_research_packets.py",
+    "status": "PASS",
+    "checks": 29,
+    "scope": "Previously integrated triage/DIR evidence."
+  }
+}
