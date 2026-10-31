@@ -1,0 +1,98 @@
+# Isolated historical campaign candidates
+
+These are implemented **review inputs**, not playable or installable native scenarios.
+No 1180 holdings, generic leaders or armies are copied into a historical start.
+All nine accepted years have independent files under `scenarios/`; unknown fields
+remain null. Dates remain undecided, including engine season. Only Early Medieval
+has initial event research; the remaining six catalogues are explicitly empty.
+
+Run from repository root:
+
+```sh
+python -B tools/build_campaign_candidates.py
+python -B -m unittest discover -s tests -p test_campaign_candidates.py -v
+python -B tools/build_campaign_candidates.py --output /tmp/dlva-new-review-bundle
+```
+
+Output must be a new directory. Nine `scenario-inputs.json` bundles contain joined,
+chronologically ordered event records and start-date applicability classifications.
+`BUILD.json` fingerprints all actual local inputs and outputs. No `descr_strat`,
+`descr_events`, campaign script, localization override or native data is generated.
+A full clone can run the same commands; this batch was executed using a GitHub
+text-file subset. Binary rasters were neither read nor transformed. Source API
+blob identities are preserved separately in `audit/source-receipt.json`; local
+text snapshot SHA256 values describe the exact local inputs, including newline
+normalization, not necessarily original Git blob bytes.
+
+## Calendar and execution audit — batch 001
+
+Source: cba29c6f63b8e8eddd956c07df88347192738463; main independently resolves to
+61422607177de62a4ea4b076778196146d21be43. No previous implemented batches existed.
+The complete, non-truncated recursive branch tree contains no AGENTS.md, campaign
+script or Lua entrypoint. Both canonical and default-overlay scenarios use
+`start_date 1180 summer`, `end_date 9999 winter`, `timescale 0.50`. This is source
+syntax evidence; the half-year increment suggested by 0.50 is not a verified
+M2EX mapping to days, turn callbacks, seasons or a custom calendar. No arithmetic
+conversion to native event turns is emitted. Historical date labels stay Julian,
+without Gregorian conversion; Julian century leap years are checked accordingly.
+
+The overlay `descr_events.txt` contains one comment and no imported events.
+`data/descr_event_effects.txt` defines sound/impact effects, not campaign events.
+`data/text/event_titles.txt` has keyed localization entries, not event execution.
+The larger historic/event-string resources are inventoried, not fully content-audited.
+The only standalone script found is overlay `data/scripts/city_view.txt`: it sets
+`view_city_event` inside a script block. This does not establish a persistent
+campaign dispatcher or a save-safe event counter API. `dlva.cfg` configures the
+mod/file-first/log/game settings and supplies no campaign scripting entrypoint.
+M2EX source-constraints documentation does not verify calendar/event APIs for the
+actual executable. A matched authoritative engine contract and native observations
+are required before an executable adapter can be added.
+
+All 33 canonical formation designs explicitly report non-executable status and
+require province/dynastic/runtime bindings. Their dates never become automatic
+unions or annexations here. The separate union owner currently has Swiss and
+Hanseatic proposals on PR8; reviewed Forge evidence reports no canonical slot
+allocation. The map owner's PR11 has cumulative Alps/Pyrenees physical candidates;
+this batch uses only the unchanged current crosswalk for region joins. Neither
+owner branch is edited or imported.
+
+## Research and current limits
+
+`events/sources.json` records URL, locator, access level, source type and limits.
+`events/catalogue.json` contains three stable records:
+
+- Hastings: institutional evidence for historical battle context. Normandy's
+  registry identity DLVA-0040 has no engine actor; do not equate the 1180 England
+  slot/Normandy ownership with a researched January or October 1066 setup.
+- Adhemar: Urban's December 1095 letter, section 6 in Fordham's translated primary
+  collection, gives an intended Assumption departure. The August 15 label is an
+  explicit interpretation, not proof of actual departure or all crusader movement.
+- Thessalonica: only a research lead with year precision. DIR full-text access
+  timed out twice. Search evidence about siege arrivals does not certify capture
+  chronology, ruler changes, or a day-level gameplay trigger.
+
+All records have empty effects and null adapters. Historical context may describe
+what happened historically even if a player's world diverges; it must never be
+shown as a claim about the current game world. The dated notice concerns an
+announced intention only. No battle, victory, death, spawn, union or ownership
+change is forced. Once-per-campaign keys and missing-actor/persistence policies
+are candidate contracts, not tested runtime behavior. The validator rejects
+executable effects, unsupported adapters and conditional gameplay records until
+that contract is deliberately upgraded with engine evidence.
+
+The validator checks accepted years, reciprocal bookmark/event joins, sources,
+registry identities, actual native actor declarations, active non-wasteland
+crosswalk regions, date precision/intervals, dependency ordering/applicability,
+duplicate IDs/state keys, repeated scenario events and changed fixture calendars.
+Temporal classification distinguishes before, on, after and uncertain overlap
+with a start date. An undecided start remains `start_unresolved`; there is no
+implied January 1 or summer default. Unknown starting states are enforced by this
+first schema; a later researched state batch must explicitly extend the validator.
+
+Next: research date-bounded ruler/claim intervals for England and Normandy in 1066,
+then 1096 actors and 1185 Jerusalem/Byzantine transitions. Find the matched native
+calendar and campaign-script documentation. Add actual holdings only after joining
+current crosswalk geography and an independently sourced dated political scope.
+No default lifecycle repair, native test, release qualification or deployment has
+been performed. Run broader package qualification only when preparing a combined
+source edition; these workstream files are intentionally outside the sealed ZIP.

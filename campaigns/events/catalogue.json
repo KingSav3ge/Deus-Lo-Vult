@@ -1,0 +1,118 @@
+[
+  {
+    "id": "CE-1066-HASTINGS",
+    "title": "Hastings: historical battle context",
+    "kind": "historical_context",
+    "date": {
+      "precision": "day",
+      "earliest": "1066-10-14",
+      "latest": "1066-10-14",
+      "calendar": "historical_Julian_label_no_conversion"
+    },
+    "bookmark_ids": [
+      "campaign_1066"
+    ],
+    "source_ids": [
+      "CES-001"
+    ],
+    "entity_ids": [
+      "DLVA-0021",
+      "DLVA-0040"
+    ],
+    "actor_ids": [
+      "england"
+    ],
+    "region_ids": [],
+    "summary": "Harold and William contested the English crown at Hastings. This is a historical account, never an instruction to kill a ruler or transfer England. Normandy has no dedicated native actor mapping.",
+    "review": "field_scoped_institutional_evidence",
+    "dependencies": [],
+    "ordering": 10,
+    "execution": {
+      "adapter": null,
+      "state_key": "CE-1066-HASTINGS",
+      "frequency": "once_per_campaign",
+      "missing_actor": "block_gameplay_allow_context",
+      "pre_start": "context_only",
+      "on_boundary": "review_only",
+      "persistent_state": "requires_verified_save_reload_adapter",
+      "effects": []
+    }
+  },
+  {
+    "id": "CE-1096-ADHEMAR-INTENT",
+    "title": "Adhemar: intended departure",
+    "kind": "dated_notice",
+    "date": {
+      "precision": "day",
+      "earliest": "1096-08-15",
+      "latest": "1096-08-15",
+      "calendar": "historical_Julian_label_no_conversion"
+    },
+    "bookmark_ids": [
+      "campaign_1096"
+    ],
+    "source_ids": [
+      "CES-002"
+    ],
+    "entity_ids": [],
+    "actor_ids": [
+      "papal_states"
+    ],
+    "region_ids": [],
+    "summary": "Urban’s December 1095 letter appoints Adhemar to lead and gives Assumption as his intended departure. August 15 is a feast-date interpretation; this does not establish an actual departure or spawn an army.",
+    "review": "translated_primary_intention_only",
+    "dependencies": [],
+    "ordering": 10,
+    "execution": {
+      "adapter": null,
+      "state_key": "CE-1096-ADHEMAR-INTENT",
+      "frequency": "once_per_campaign",
+      "missing_actor": "block_gameplay_allow_context",
+      "pre_start": "context_only",
+      "on_boundary": "review_only",
+      "persistent_state": "requires_verified_save_reload_adapter",
+      "effects": []
+    }
+  },
+  {
+    "id": "CE-1185-THESSALONICA-LEAD",
+    "title": "Thessalonica siege research lead",
+    "kind": "historical_context",
+    "date": {
+      "precision": "year",
+      "earliest": "1185-01-01",
+      "latest": "1185-12-31",
+      "calendar": "historical_Julian_label_no_conversion"
+    },
+    "bookmark_ids": [
+      "campaign_1185"
+    ],
+    "source_ids": [
+      "CES-003"
+    ],
+    "entity_ids": [
+      "DLVA-0154"
+    ],
+    "actor_ids": [
+      "byzantium",
+      "sicily"
+    ],
+    "region_ids": [
+      "Thessalonica_Province"
+    ],
+    "summary": "Norman attack on Thessalonica is a research lead. Siege arrivals and capture must be distinguished; full-text and primary chronology remain unavailable.",
+    "review": "unreviewed_access_limited",
+    "dependencies": [],
+    "ordering": 10,
+    "execution": {
+      "adapter": null,
+      "state_key": "CE-1185-THESSALONICA-LEAD",
+      "frequency": "once_per_campaign",
+      "missing_actor": "block_gameplay_allow_context",
+      "pre_start": "context_only",
+      "on_boundary": "review_only",
+      "persistent_state": "requires_verified_save_reload_adapter",
+      "effects": []
+    }
+  }
+]

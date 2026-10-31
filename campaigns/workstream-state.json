@@ -2,11 +2,39 @@
   "schema_version": 1,
   "source_baseline": "61422607177de62a4ea4b076778196146d21be43",
   "branch": "dlva/campaigns/nine-bookmark-events",
-  "stage": "selection_recorded_implementation_pending",
+  "stage": "candidate_review_foundation_implemented_native_adapter_blocked",
   "canonical_native_changed": false,
   "runtime_tested": false,
-  "next_batch": "Audit current calendar, campaign inputs and actual event/scripting entry points; implement a candidate data and validation foundation.",
-  "batches": [],
+  "next_batch": "Research 1066 England/Normandy ruler and claim intervals, 1096 actor scope and 1185 succession; verify matched M2EX calendar/script documentation before native adapter work.",
+  "batches": [
+    {
+      "id": "campaign-batch-001",
+      "parent_commit": "cba29c6f63b8e8eddd956c07df88347192738463",
+      "result_commit": "Resolve commit containing this batch and its separate PR/Forge receipt; avoids self-reference.",
+      "substantive_changes": [
+        "Nine independent scenario review-input files with explicit unknown starting states",
+        "Three stable Early event records: two field-scoped researched records and one access-limited 1185 lead",
+        "Reusable strict validator and deterministic nine-bundle builder",
+        "Calendar/entrypoint/formation/crosswalk audit and source blob receipt"
+      ],
+      "validation": {
+        "unit_tests_passed": 19,
+        "builder_scenarios": 9,
+        "catalogue_records": 3,
+        "deterministic_build": true,
+        "native_files_generated": 0,
+        "native_runtime": "not_run"
+      },
+      "limitations": [
+        "GitHub selected-text snapshot, not a full hydrated clone",
+        "M2EX day/turn mapping and persistent campaign dispatcher unverified",
+        "Exact start dates undecided",
+        "Full 1185 source timed out twice; capture-day chronology unverified",
+        "All rulers/holdings/diplomacy/armies/institutions/religion starting fields remain unresearched"
+      ],
+      "next_batch": "Research 1066 England/Normandy ruler and claim intervals, 1096 actor scope and 1185 succession; verify matched M2EX calendar/script documentation before native adapter work."
+    }
+  ],
   "bookmarks": [
     {
       "id": "campaign_1066",
@@ -14,8 +42,8 @@
       "era": "early_medieval",
       "exact_start_date": null,
       "research": "pending",
-      "candidate_files": "pending",
-      "event_catalogue": "pending",
+      "candidate_files": "review_inputs_implemented_not_native",
+      "event_catalogue": "two_researched_records_one_access_limited_lead_across_early_group",
       "native_runtime": "not_run"
     },
     {
@@ -24,8 +52,8 @@
       "era": "early_medieval",
       "exact_start_date": null,
       "research": "pending",
-      "candidate_files": "pending",
-      "event_catalogue": "pending",
+      "candidate_files": "review_inputs_implemented_not_native",
+      "event_catalogue": "two_researched_records_one_access_limited_lead_across_early_group",
       "native_runtime": "not_run"
     },
     {
@@ -34,8 +62,8 @@
       "era": "early_medieval",
       "exact_start_date": null,
       "research": "pending",
-      "candidate_files": "pending",
-      "event_catalogue": "pending",
+      "candidate_files": "review_inputs_implemented_not_native",
+      "event_catalogue": "two_researched_records_one_access_limited_lead_across_early_group",
       "native_runtime": "not_run"
     },
     {
@@ -44,8 +72,8 @@
       "era": "middle_medieval",
       "exact_start_date": null,
       "research": "pending",
-      "candidate_files": "pending",
-      "event_catalogue": "pending",
+      "candidate_files": "review_inputs_implemented_not_native",
+      "event_catalogue": "empty_unresearched",
       "native_runtime": "not_run"
     },
     {
@@ -54,8 +82,8 @@
       "era": "middle_medieval",
       "exact_start_date": null,
       "research": "pending",
-      "candidate_files": "pending",
-      "event_catalogue": "pending",
+      "candidate_files": "review_inputs_implemented_not_native",
+      "event_catalogue": "empty_unresearched",
       "native_runtime": "not_run"
     },
     {
@@ -64,8 +92,8 @@
       "era": "middle_medieval",
       "exact_start_date": null,
       "research": "pending",
-      "candidate_files": "pending",
-      "event_catalogue": "pending",
+      "candidate_files": "review_inputs_implemented_not_native",
+      "event_catalogue": "empty_unresearched",
       "native_runtime": "not_run"
     },
     {
@@ -74,8 +102,8 @@
       "era": "late_medieval",
       "exact_start_date": null,
       "research": "pending",
-      "candidate_files": "pending",
-      "event_catalogue": "pending",
+      "candidate_files": "review_inputs_implemented_not_native",
+      "event_catalogue": "empty_unresearched",
       "native_runtime": "not_run"
     },
     {
@@ -84,8 +112,8 @@
       "era": "late_medieval",
       "exact_start_date": null,
       "research": "pending",
-      "candidate_files": "pending",
-      "event_catalogue": "pending",
+      "candidate_files": "review_inputs_implemented_not_native",
+      "event_catalogue": "empty_unresearched",
       "native_runtime": "not_run"
     },
     {
@@ -94,8 +122,8 @@
       "era": "late_medieval",
       "exact_start_date": null,
       "research": "pending",
-      "candidate_files": "pending",
-      "event_catalogue": "pending",
+      "candidate_files": "review_inputs_implemented_not_native",
+      "event_catalogue": "empty_unresearched",
       "native_runtime": "not_run"
     }
   ],
