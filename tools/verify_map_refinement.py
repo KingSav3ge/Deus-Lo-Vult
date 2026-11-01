@@ -64,7 +64,9 @@ def verify(root=ROOT):
               for p in (root / 'data').rglob('*') if p.is_file()}
     historical = historical_native_manifest(root, native)
     changed = {name for name, item in historical.items() if item != before['native_data'].get(name)}
-    checks['all_other_390_native_files_exact_predecessor'] = (
+    unchanged_check = ('other_390_historical_identities_reconstructed_after_verified_naming_delta'
+                       if build.get('faction_display_names') else 'all_other_390_native_files_exact_predecessor')
+    checks[unchanged_check] = (
         set(historical) == set(before['native_data']) and changed == {FEATURES} and len(native) == 391)
     item = receipt['maps']['map_features.tga']
     checks['feature_manifest_and_delta_hashes_agree'] = (

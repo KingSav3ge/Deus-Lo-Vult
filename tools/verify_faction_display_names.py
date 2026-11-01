@@ -16,6 +16,9 @@ CONTRACT = 'config/faction-display-names.json'
 BASELINE = 'e39441e0552e20cfdfa2eb29151af509b75e2e60'
 PRIOR_BUILD = 'reports/coordinator/history/2026.10.31.2/qualified-source/CURRENT-BUILD.json'
 NATIVE_LABELS = {'text/expanded.txt', 'text/expanded_geo.txt'}
+CSV_FIELDS = {'FACTION-ROSTER.csv': ('canonical_id', 'display_name'),
+              'Ascendance_AI/canonical-faction-roster.csv': ('canonical_id', 'display_name'),
+              'FACTION-ROSTER-WITH-HISTORY.csv': ('Editor faction ID', 'Display name')}
 VIEW = 'historical-registry/faction-display-view.json'
 KEY_LINE = re.compile(r'(?m)^(\{(?P<key>[^}\r\n]+)\}[ \t]*)(?P<value>[^\r\n]*)')
 
@@ -40,7 +43,7 @@ def strict_json(raw):
 
 
 def clean_label(value):
-    require(type(value) is str and value and value == value.strip()
+    require(type(value) is str and value and value == value.strip() and value.isprintable()
             and not any(c in value for c in '{}\r\n\t\0'), 'Invalid display label')
     require(not re.search(r'\bDLVA(?:\b|_)', value, re.I), 'DLVA branding in display value')
     return value
@@ -165,6 +168,8 @@ def verify(root=ROOT):
         values = {key: a['native_value'] if key == a['canonical_id'].upper() else a['basic_name']
                   for a in actors for key in (a['canonical_id'].upper(), 'ST_' + a['canonical_id'].upper())}
         for actor in actors:
+            require(actor['basic_name'] == REVIEWED_BASIC_NAMES[actor['canonical_id']],
+                    'Basic English name differs from the bounded reviewed mapping')
             require(actor['display_name'] == label_for(actor), 'Display convention differs: ' + actor['canonical_id'])
             require(actor['native_value'] == native_value_for(actor),
                     'Native value duplicates composition or differs from the English formal/exception value')
@@ -174,16 +179,23 @@ def verify(root=ROOT):
                     'Formal title outside the bounded owner review')
             require(actor['descriptive_suffix'] == ('Piast Principalities'
                     if actor['canonical_id'] == 'poland' else None), 'Unreviewed descriptive title')
-            require(actor['legacy_alias_status'] == 'Previously displayed/search compatibility only; not attested historical official names'
-                    and actor['legacy_display_search_aliases'], 'Legacy alias attribution missing')
+            aliases = actor['legacy_display_search_aliases']
+            require(type(aliases) is list and aliases and all(type(s) is str and s.strip() for s in aliases)
+                    and len(aliases) == len(set(aliases)), 'Legacy aliases require a nonempty unique list of strings')
+            require(actor['legacy_alias_status'] == 'Previously displayed/search compatibility only; not attested historical official names',
+                    'Legacy alias attribution missing')
         checks['93_actor_mapping_and_context'] = True
         for name, entry in contract['baseline_files'].items():
             raw = (root / name).read_bytes()
             require(entry['before'] == BASELINE_FILE_RECORDS[name], 'Baseline source fingerprint changed: ' + name)
-            if entry['kind'] == 'localization':
+            if name not in CSV_FIELDS:
+                require(entry['kind'] == 'localization' and set(entry['old_values']) == keys,
+                        'Localization replacement key scope changed')
                 require(localization_values(raw, keys) == values, 'Localization label mismatch: ' + name)
                 restored = replace_localization(raw, entry['old_values'])
             else:
+                require(entry['kind'] == 'csv' and (entry['id_field'], entry['display_field']) == CSV_FIELDS[name],
+                        'CSV replacement field scope changed')
                 require({x[entry['id_field']]: x[entry['display_field']] for x in csv_rows(raw)}
                         == {a['canonical_id']: a['display_name'] for a in actors}, 'Roster label mismatch: ' + name)
                 restored = replace_csv(raw, entry['id_field'], entry['display_field'], entry['old_values'])
@@ -340,6 +352,101 @@ REVIEWED_TITLES = {'england': ('Kingdom of England', 'DLVA-0021'),
  'siena': ('Commune of Siena', 'DLVA-0082'),
  'iceland': ('Icelandic Commonwealth', 'DLVA-0097'),
  'tripoli': ('County of Tripoli', 'DLVA-0168')}
+
+
+REVIEWED_BASIC_NAMES = {'england': 'England',
+ 'france': 'France',
+ 'hre': 'Holy Roman Empire',
+ 'spain': 'Castile',
+ 'venice': 'Venice',
+ 'sicily': 'Sicily',
+ 'milan': 'Lombard League',
+ 'scotland': 'Scotland',
+ 'byzantium': 'Byzantine Empire',
+ 'russia': 'Novgorod',
+ 'moors': 'Almohad Caliphate',
+ 'turks': 'Rum',
+ 'egypt': 'Ayyubids',
+ 'denmark': 'Denmark',
+ 'portugal': 'Portugal',
+ 'poland': 'Poland',
+ 'hungary': 'Hungary',
+ 'papal_states': 'Patrimonium Sancti Petri',
+ 'aztecs': 'Mexica',
+ 'mongols': 'Mongols',
+ 'timurids': 'Georgia',
+ 'slave': 'Independent Sovereignties',
+ 'flanders': 'Flanders',
+ 'kiev': 'Kiev',
+ 'ireland': 'Ireland',
+ 'lit': 'Lithuania',
+ 'teutons': 'Teutonic Order',
+ 'elo': 'Jerusalem',
+ 'armenia': 'Cilicia',
+ 'hedjaz': 'Hejaz',
+ 'norway': 'Norway',
+ 'antioch': 'Antioch',
+ 'apachean': 'Apachean',
+ 'aragon': 'Aragon',
+ 'barons_alliance': 'Barons’ Alliance',
+ 'berbers': 'Berbers',
+ 'bulgaria': 'Bulgaria',
+ 'chichimeca': 'Chichimeca',
+ 'cumans': 'Cumans',
+ 'kalmar_union': 'Kalmar Union',
+ 'karaman': 'Karaman',
+ 'kwarezm': 'Khwarezm',
+ 'makuria': 'Makuria',
+ 'mayans': 'Mayans',
+ 'miskito': 'Miskito',
+ 'moscow': 'Moscow',
+ 'persians': 'Persians',
+ 'tarascans': 'Tarascans',
+ 'tlaxcalans': 'Tlaxcalans',
+ 'utes': 'Utes',
+ 'vladimir': 'Vladimir',
+ 'wales': 'Wales',
+ 'dlva_spain_formed': 'Spain',
+ 'kingdom_of_leon': 'León',
+ 'kingdom_of_navarre': 'Navarre',
+ 'dlva_timurid_empire': 'Timurids',
+ 'dlva_russia_formed': 'Russia',
+ 'dlva_cahokia': 'Cahokia',
+ 'dlva_caddo': 'Caddo Communities',
+ 'dlva_wichita': 'Ancestral Wichita Communities',
+ 'dlva_pawnee': 'Ancestral Pawnee Communities',
+ 'dlva_pueblo': 'Ancestral Pueblo Communities',
+ 'dlva_haudenosaunee': 'Iroquoian Communities',
+ 'dlva_mikmaq': "Mi'kmaq Communities",
+ 'dlva_abenaki': 'Abenaki Communities',
+ 'dlva_taino': 'Taino Chiefdoms',
+ 'dlva_timucua': 'Timucua Communities',
+ 'sweden': 'Sweden',
+ 'dlva_cree': 'Cree Communities',
+ 'dlva_ojibwe': 'Ancestral Anishinaabe Communities',
+ 'dlva_algonquin': 'Ottawa Valley Communities',
+ 'dlva_innu': 'Ancestral Innu Communities',
+ 'dlva_blackfoot': 'Northern Plains Communities',
+ 'dlva_dakota': 'Upper Mississippi Communities',
+ 'muisca': 'Cundiboyacense Communities',
+ 'tairona': 'Sierra Nevada Communities',
+ 'zenu': 'Sinu–San Jorge Chiefdoms',
+ 'marajoara': 'Marajoara Chiefdoms',
+ 'dlva_ilkhanate': 'Ilkhanate',
+ 'bohemia': 'Bohemia',
+ 'serbia': 'Serbia',
+ 'bosnia': 'Bosnia',
+ 'brittany': 'Brittany',
+ 'toulouse': 'Toulouse',
+ 'genoa': 'Genoa',
+ 'florence': 'Florence',
+ 'pisa': 'Pisa',
+ 'siena': 'Siena',
+ 'iceland': 'Iceland',
+ 'abbasids': 'Abbasid Caliphate (Baghdad)',
+ 'zengids_aleppo': 'Zengids of Aleppo',
+ 'zengids_mosul': 'Zengids of Mosul',
+ 'tripoli': 'Tripoli'}
 
 
 if __name__ == '__main__':

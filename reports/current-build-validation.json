@@ -3,6 +3,7 @@
   "checks": {
     "all_delivery_bytes_materialized_no_LFS_pointers": true,
     "all_391_native_files_match_current_declared_manifest": true,
+    "English_faction_values_keys_aliases_dates_and_display_views": true,
     "current_native_manifest_agrees": true,
     "repository_metadata_describes_current_native_source": true,
     "combined_edition_and_primary_source_agree": true,
@@ -28,6 +29,28 @@
   },
   "details": {
     "all_delivery_bytes_materialized_no_LFS_pointers": [],
+    "English_faction_values_keys_aliases_dates_and_display_views": {
+      "status": "PASS",
+      "checks": {
+        "93_actor_mapping_and_context": true,
+        "exact_value_only_reconstruction_of_seven_baseline_files": true,
+        "display_mirrors_and_legacy_search_alias_retention": true,
+        "366_research_IDs_references_and_date_scoped_display_view": true,
+        "exact_two_native_text_changes_other_389_manifest_rows_unchanged": true
+      },
+      "details": {
+        "reviewed_formal_titles": 28,
+        "documented_title_exceptions": 65,
+        "native_text_files_changed": [
+          "text/expanded.txt",
+          "text/expanded_geo.txt"
+        ],
+        "research_records_unchanged": 366
+      },
+      "historical_truth_certified": false,
+      "editor_render_tested": false,
+      "native_runtime_tested": false
+    },
     "portable_native_checks": {
       "status": "PASS",
       "checks": {
@@ -571,7 +594,7 @@
         "map_features.tga_current_matches_native_manifest": true,
         "map_features.tga_runtime_amendment_sha256": true,
         "map_features.tga_reconstructs_exact_sealed_source": true,
-        "only_two_declared_native_files_changed": true,
+        "only_two_map_amendments_after_verified_naming_delta": true,
         "exact_region_and_feature_delta_counts": true,
         "features_only_remove_blue_pixels": true,
         "canvas_town_and_port_counts": true,
@@ -591,7 +614,7 @@
           "original_runtime_receipt_unchanged": true,
           "only_features_declared_in_successor": true,
           "build_selects_successor_receipt": true,
-          "all_other_390_native_files_exact_predecessor": true,
+          "other_390_historical_identities_reconstructed_after_verified_naming_delta": true,
           "feature_manifest_and_delta_hashes_agree": true,
           "single_pixel_delta_reconstructs_exact_runtime_predecessor": true
         },
@@ -4695,7 +4718,7 @@
       "inputs": {
         "runtime-overlay/OVERLAY.json": {
           "bytes": 7652,
-          "sha256": "c034ac12001fe8f9eb47df364cc5927d80e2d934b0ce18613b55cfdea67d2b83"
+          "sha256": "eac870213014f574743d275e1279eb8a3780e6c91de0ba3d2dfaa2bee9f938ca"
         },
         "runtime-overlay/files/data/descr_character.txt": {
           "bytes": 131735,
@@ -4758,12 +4781,12 @@
           "sha256": "182e7174234a6b936e7761b9f7bcfd9742a2d279799a057741922a05b67a6f87"
         },
         "runtime-overlay/files/data/text/english/expanded.txt": {
-          "bytes": 209250,
-          "sha256": "0693edbec431be0ca5354f23930f3390364c7de4713fdba0240e9ec7f068246a"
+          "bytes": 208280,
+          "sha256": "f753a5bf18052e0c5882a7027792aa0539cb01ccdd88318a6369a409a90ad69b"
         },
         "runtime-overlay/files/data/text/english/expanded_geo.txt": {
-          "bytes": 175388,
-          "sha256": "3759a01859c722c2be4d090ec725f4ede85aab6652ea909ea427ecaee99fda2c"
+          "bytes": 174594,
+          "sha256": "4b2d0d2679690f49b078ea3ff24389b429ac8961e2bd3cd2f3b5cd328385a87d"
         },
         "runtime-overlay/files/data/text/english/export_VnVs.txt": {
           "bytes": 788834,
@@ -4862,20 +4885,20 @@
           "sha256": "90e68fbd03f0b05740b961a9f3e468e177813e81f0544f0fbfadf74e47559e82"
         },
         "CURRENT-BUILD.json": {
-          "bytes": 70858,
-          "sha256": "14681ebae5604a0ee6b0e4cba562dc4081754718b35805162be553d41a83e22e"
+          "bytes": 71363,
+          "sha256": "dce0ba74d27f4bcbb0ef5102f09562c296bbf88fc8e52f6f7df5b97bf8b038b2"
         },
         "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt": {
           "bytes": 81722,
           "sha256": "1f2ffbe942bae3ddfd6f33d92ff0d1a4eff730bac18a61cc318123bbe8fd4bd3"
         },
         "FACTION-ROSTER.csv": {
-          "bytes": 36611,
-          "sha256": "7a90bf84daf446bd29a05d426fa80d6072312a4cff54ce9ecb95eb4867bc4e2c"
+          "bytes": 36618,
+          "sha256": "146b67841d4ab7dd763b8977bc57165f268b0c10f59b05f963e9fd4949940b36"
         },
         "Ascendance_AI/canonical-faction-roster.csv": {
-          "bytes": 36611,
-          "sha256": "7a90bf84daf446bd29a05d426fa80d6072312a4cff54ce9ecb95eb4867bc4e2c"
+          "bytes": 36618,
+          "sha256": "146b67841d4ab7dd763b8977bc57165f268b0c10f59b05f963e9fd4949940b36"
         },
         "data/descr_sm_factions.txt": {
           "bytes": 83063,
@@ -5052,8 +5075,8 @@
           "sha256": "589ed857886a37acf42a2a6eaef421e13c597ea849809af3bc39192e93e59f64"
         },
         "FACTION-ROSTER.csv": {
-          "bytes": 36611,
-          "sha256": "7a90bf84daf446bd29a05d426fa80d6072312a4cff54ce9ecb95eb4867bc4e2c"
+          "bytes": 36618,
+          "sha256": "146b67841d4ab7dd763b8977bc57165f268b0c10f59b05f963e9fd4949940b36"
         },
         "historical-registry/tables/sources.csv": {
           "bytes": 32293,
@@ -5151,12 +5174,12 @@
       },
       "inputs": {
         "integration/coordinator/UNIFIED-SOURCE-MANIFEST.json": {
-          "bytes": 10916,
-          "sha256": "bc539853c657702a54741285cd01290085d3f9e6872f39dcc262af6a7dc591c2"
+          "bytes": 11545,
+          "sha256": "47e36d48170517649f336fbe5a92a714cbefb33fb876ec86bee6832344226e53"
         },
         "CURRENT-BUILD.json": {
-          "bytes": 70858,
-          "sha256": "14681ebae5604a0ee6b0e4cba562dc4081754718b35805162be553d41a83e22e"
+          "bytes": 71363,
+          "sha256": "dce0ba74d27f4bcbb0ef5102f09562c296bbf88fc8e52f6f7df5b97bf8b038b2"
         },
         "reports/coordinator/history/2026.10.31.2/qualified-source/CURRENT-BUILD.json": {
           "bytes": 69297,
@@ -5695,8 +5718,8 @@
           "sha256": "d16fb49949e0c516e2cec6d8ebe9f89429f27fcaad4105d0adea7d700c562c8e"
         },
         "data/text/expanded.txt": {
-          "bytes": 209250,
-          "sha256": "0693edbec431be0ca5354f23930f3390364c7de4713fdba0240e9ec7f068246a"
+          "bytes": 208280,
+          "sha256": "f753a5bf18052e0c5882a7027792aa0539cb01ccdd88318a6369a409a90ad69b"
         },
         "data/text/nogarrison_dlv_campaign_regions_and_settlement_names.txt": {
           "bytes": 162814,
@@ -5747,8 +5770,8 @@
           "sha256": "a88ffd2e6c7df9cd90160dd2b2331f6c5c8f9c1a673e232c0871925afbdb508f"
         },
         "data/text/expanded_geo.txt": {
-          "bytes": 175388,
-          "sha256": "3759a01859c722c2be4d090ec725f4ede85aab6652ea909ea427ecaee99fda2c"
+          "bytes": 174594,
+          "sha256": "4b2d0d2679690f49b078ea3ff24389b429ac8961e2bd3cd2f3b5cd328385a87d"
         },
         "data/text/strat.txt": {
           "bytes": 191458,
@@ -6740,7 +6763,7 @@
         },
         "runtime-overlay/OVERLAY.json": {
           "bytes": 7652,
-          "sha256": "c034ac12001fe8f9eb47df364cc5927d80e2d934b0ce18613b55cfdea67d2b83"
+          "sha256": "eac870213014f574743d275e1279eb8a3780e6c91de0ba3d2dfaa2bee9f938ca"
         },
         "runtime-overlay/files/data/descr_character.txt": {
           "bytes": 131735,
@@ -6803,12 +6826,12 @@
           "sha256": "182e7174234a6b936e7761b9f7bcfd9742a2d279799a057741922a05b67a6f87"
         },
         "runtime-overlay/files/data/text/english/expanded.txt": {
-          "bytes": 209250,
-          "sha256": "0693edbec431be0ca5354f23930f3390364c7de4713fdba0240e9ec7f068246a"
+          "bytes": 208280,
+          "sha256": "f753a5bf18052e0c5882a7027792aa0539cb01ccdd88318a6369a409a90ad69b"
         },
         "runtime-overlay/files/data/text/english/expanded_geo.txt": {
-          "bytes": 175388,
-          "sha256": "3759a01859c722c2be4d090ec725f4ede85aab6652ea909ea427ecaee99fda2c"
+          "bytes": 174594,
+          "sha256": "4b2d0d2679690f49b078ea3ff24389b429ac8961e2bd3cd2f3b5cd328385a87d"
         },
         "runtime-overlay/files/data/text/english/export_VnVs.txt": {
           "bytes": 788834,
@@ -7015,8 +7038,8 @@
           "sha256": "221df06c67f0c04cdb8249a132a2b83603ee2eeab7bdf82ba4694392399753b7"
         },
         "tools/verify_current.py": {
-          "bytes": 14088,
-          "sha256": "de290d7d5ba18b3fcd9a9cd34caa532187a92b407d199c54526bd85b5db66873"
+          "bytes": 14352,
+          "sha256": "cbc46a0bf025c9f0735b2753fda8297e10168c8757585192aba98c48e2dac745"
         },
         "tests/test_faction_status_experiment.py": {
           "bytes": 11152,

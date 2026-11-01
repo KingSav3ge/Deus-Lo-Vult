@@ -47,7 +47,9 @@ def verify(root=ROOT):
         check(name+'_reconstructs_exact_sealed_source',hashlib.sha256(out.getvalue()).hexdigest()==item['baseline_sha256']==old['native_data']['world/maps/base/'+name]['sha256'])
     historical=historical_native_manifest(root,current['native_data'])
     changed={k for k,v in historical.items() if v!=old['native_data'].get(k)}
-    check('only_two_declared_native_files_changed',set(current['native_data'])==set(old['native_data']) and changed=={'world/maps/base/map_regions.tga','world/maps/base/map_features.tga'})
+    change_check=('only_two_map_amendments_after_verified_naming_delta'
+                  if current.get('faction_display_names') else 'only_two_declared_native_files_changed')
+    check(change_check,set(current['native_data'])==set(old['native_data']) and changed=={'world/maps/base/map_regions.tga','world/maps/base/map_features.tga'})
     regions=arrays['map_regions.tga'];features=arrays['map_features.tga'];h,w=regions.shape[:2]
     check('exact_region_and_feature_delta_counts',len(proof['maps']['map_regions.tga']['pixel_changes'])==4 and len(proof['maps']['map_features.tga']['pixel_changes'])==546)
     check('features_only_remove_blue_pixels',all(r['before_RGB']==[0,0,255] and r['after_RGB']==[0,0,0] for r in proof['maps']['map_features.tga']['pixel_changes']))

@@ -45,3 +45,7 @@ The [65-row review list](../validation/faction-naming/review-list.csv) distingui
 ## Qualification boundary
 
 The confirmed `e39441e` map/factions load result is user-reported and belongs to that frozen source. This successor needs its own source checks and later safe Windows update/editor confirmation. Windows synchronization/reload is controlled by the sole Windows owner after saved/closed state. Native gameplay remains unqualified; the Windows WinError1314 symlink-fixture gate and runtime-identity ChangeTime boundary remain. No new ZIP, geography change, Forge change or source-library import is included.
+
+## Adversarial source checks
+
+Nineteen naming regressions include coherent output/hash rebuilds with control/line-separator labels, wrong basic realm, duplicate-prefix native values, changed keys/slots/aliases, malformed alias dictionaries, unauthorized formal titles, all-bookmark claims, stale views, BOM/newline loss, unrelated localization key changes, native manifest changes and attempts to redirect the restoration contract into non-display keys or source-alias columns. Reviewed basic names and formal titles are bounded source-review inputs; machine checks do not establish general historical truth or infer language from arbitrary prose.

@@ -34,6 +34,32 @@ class FactionDisplayNames(unittest.TestCase):
         self.assertEqual(report['status'], 'FAIL', report)
         self.assertIn(message, report['details']['error'])
 
+    def rebuild_displays(self, contract):
+        # Deliberately bypass label validation so a coherent malicious input
+        # cannot pass merely by refreshing every derived hash and display.
+        for a in contract['actors']:
+            suffix = a['formal_name'] or a['descriptive_suffix']
+            a['display_name'] = a['basic_name'] + (' - ' + suffix if suffix else '')
+            a['native_value'] = suffix or a['basic_name']
+        values = {k: a['native_value'] if k == a['canonical_id'].upper() else a['basic_name']
+                  for a in contract['actors'] for k in (a['canonical_id'].upper(), 'ST_' + a['canonical_id'].upper())}
+        for path, entry in contract['baseline_files'].items():
+            p = self.root / path
+            raw = p.read_bytes()
+            if entry['kind'] == 'localization':
+                raw = names.replace_localization(raw, values)
+            else:
+                raw = names.replace_csv(raw, entry['id_field'], entry['display_field'],
+                    {a['canonical_id']: a['display_name'] for a in contract['actors']})
+            p.write_bytes(raw)
+        self.write(names.CONTRACT, contract)
+        records = self.read('historical-registry/faction-registry.json')['records']
+        self.write(names.VIEW, names.registry_view(contract, records))
+        build = self.read('CURRENT-BUILD.json')
+        for n in names.NATIVE_LABELS:
+            build['native_data'][n] = names.fingerprint((self.root / 'data' / n).read_bytes())
+        self.write('CURRENT-BUILD.json', build)
+
     def test_reviewed_source_passes_without_Git_or_editor_execution(self):
         report = names.verify(self.root)
         self.assertEqual(report['status'], 'PASS', report)
@@ -139,3 +165,41 @@ class FactionDisplayNames(unittest.TestCase):
         self.assert_naming_failure('Unexpected native file or geometry change')
         with self.assertRaisesRegex(ValueError, 'Naming-only delta failed'):
             names.historical_native_manifest(self.root, native)
+
+    def test_control_and_Unicode_line_separator_labels_reject_even_after_rebuild(self):
+        for value in ['\x1b[31mEngland', 'England\u2028Injected', 'England\x85Injected']:
+            with self.subTest(value=repr(value)):
+                with self.assertRaisesRegex(ValueError, 'Invalid display label'):
+                    names.clean_label(value)
+                contract = self.read(names.CONTRACT)
+                contract['actors'][0]['basic_name'] = value
+                self.rebuild_displays(contract)
+                self.assert_naming_failure('Basic English name differs')
+
+    def test_alias_objects_and_duplicates_are_rejected(self):
+        contract = self.read(names.CONTRACT)
+        original = contract['actors'][0]['legacy_display_search_aliases']
+        contract['actors'][0]['legacy_display_search_aliases'] = {s: 'object payload' for s in original}
+        self.write(names.CONTRACT, contract)
+        self.assert_naming_failure('unique list of strings')
+        contract['actors'][0]['legacy_display_search_aliases'] = original + original[:1]
+        self.write(names.CONTRACT, contract)
+        self.assert_naming_failure('unique list of strings')
+
+    def test_rebuilt_wrong_basic_realm_name_does_not_pass(self):
+        contract = self.read(names.CONTRACT)
+        contract['actors'][0]['basic_name'] = 'France'
+        self.rebuild_displays(contract)
+        self.assert_naming_failure('Basic English name differs')
+
+    def test_old_value_contract_cannot_expand_to_unrelated_keys(self):
+        contract = self.read(names.CONTRACT)
+        contract['baseline_files']['data/text/expanded.txt']['old_values']['UNRELATED_KEY'] = 'old'
+        self.write(names.CONTRACT, contract)
+        self.assert_naming_failure('replacement key scope changed')
+
+    def test_csv_contract_cannot_redirect_replacements_into_source_aliases(self):
+        contract = self.read(names.CONTRACT)
+        contract['baseline_files']['FACTION-ROSTER.csv']['display_field'] = 'source_aliases'
+        self.write(names.CONTRACT, contract)
+        self.assert_naming_failure('field scope changed')
