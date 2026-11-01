@@ -1,0 +1,79 @@
+{
+  "recorded_at_utc": "2026-11-01T03:52:53.812378+00:00",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "environment": "Cloud Linux; no new Windows or native execution",
+  "commands": [
+    {
+      "cwd": "repo",
+      "command": "python -B historical-registry/research/burgundy-receipt-inventory-v1/audit_receipts.py --expect vulnerable --output historical-registry/research/burgundy-receipt-inventory-v1/original-empty-inventory-false-pass.json",
+      "exit_code": 0,
+      "stage": "before correction"
+    },
+    {
+      "cwd": "repo",
+      "command": "python -B historical-registry/research/burgundy-receipt-inventory-v1/audit_receipts.py --expect fixed --output historical-registry/research/burgundy-receipt-inventory-v1/corrected-empty-inventory-results.json",
+      "exit_code": 0,
+      "stage": "after correction"
+    },
+    {
+      "cwd": "repo",
+      "command": "python -B -m unittest discover -s historical-registry/research/burgundy-receipt-inventory-v1 -p test_inventory.py -v",
+      "exit_code": 0,
+      "tests_passed": 11
+    },
+    {
+      "cwd": "historical-registry/research/burgundy-identity-review-v1",
+      "command": "python -B -m unittest discover -s . -p test_review.py -v",
+      "exit_code": 0,
+      "tests_passed": 7
+    },
+    {
+      "cwd": "historical-registry/research/burgundy-arras-1435-terms-v1",
+      "command": "python -B -m unittest discover -s . -p test_review.py -v",
+      "exit_code": 0,
+      "tests_passed": 7
+    },
+    {
+      "cwd": "historical-registry/research/burgundy-arras-primary-edition-v1",
+      "command": "python -B -m unittest discover -s . -p test_scope.py -v",
+      "exit_code": 0,
+      "tests_passed": 8
+    }
+  ],
+  "new_full_verifier_regression_methods": 11,
+  "existing_and_dependent_tests": 22,
+  "all_tests_passed": 33,
+  "dependent_primary_full_verifier": {
+    "status": "PASS",
+    "checks_passed": 14,
+    "checks_total": 14,
+    "checks": {
+      "distinct_context_ids_resolve_without_registry_edits": true,
+      "four_unique_claims_resolve_source_and_field_joins": true,
+      "citations_keep_printed_and_pdf_page_numbering": true,
+      "sommes_reservation_does_not_erase_older_variant": true,
+      "homage_has_both_personal_succession_endpoints": true,
+      "french_land_scope_not_extended_to_imperial_county": true,
+      "editorial_ratification_report_not_promoted_to_inspected_instrument": true,
+      "printed_pages_not_claimed_as_independent_manuscript_inspection": true,
+      "dated_personality_inference_adds_no_native_values": true,
+      "later_reference_does_not_change_start_or_runtime": true,
+      "placement_order_retained": true,
+      "source_page_receipts_cover_consulted_pdf": true,
+      "source_excerpts_preserved_with_explicit_utf8": true,
+      "fixed_protected_inventory_and_exact_bytes": true
+    },
+    "native_tested": false,
+    "limit": "Citation, scope and byte-preservation checks; not historical truth or engine certification."
+  },
+  "valid_identity_and_terms_full_verifiers": [
+    19,
+    20
+  ],
+  "empty_identity_and_terms_checks_passed": [
+    18,
+    19
+  ],
+  "coordinator_handoff": "https://github.com/KingSav3ge/Deus-Lo-Vult/pull/22#issuecomment-6552982774",
+  "independent_combined_source_qualification": "PENDING_COORDINATOR_REVIEW"
+}
