@@ -1,0 +1,11 @@
+# Alpine Rhine source handoff
+
+Branch `dlva/map/alpine-rhine-route-only`, baseline **`4cac49448cf89e734ff06c945ae0b9a94c608cd2`** (.7). Use the exact published candidate commit accompanying this handoff. Immutable Rhône diagnosis was published first at **`b1b93eb2cf85be2db149b2d36ffd5001a6964c2b`**; its source-supported hillside and rejected8/22-loss shortcut are preserved.
+
+The separate Alpine Rhine proposal changes only2pixels/2native blue-channel bytes: remove `[3005,674]`, add `[3006,673]`. Candidate SHA256 **`dd23981ac84a3efd96133544bbe665e08b2201ea0c68096af49921f74e6ac5f4`**. All390 other native files, three contracts, markers,625ports and547owners remain exact. Whole35-node source component/endpoints persist; exact byte reversal to current801a features passes.
+
+22 delivered/22 cold independent consumer,16 actual physical,18+8 unchanged source-chain and11 regressions pass. Both frozen complete reference selections reconstruct from raw pages/member:19 Swiss LineStrings/145 segments and NE2 separate lines/50segments.229+551 full-frame reverse samples have zero losses;681 forward samples/path have nonworsening maximum and sum-squared distances. Actual HGT accumulated rise1939.553375→1715.758698m; maximum522.1875m unchanged. Geometry drives acceptance, not the height metric. Two native comparison figures were visually inspected.
+
+Run the explicit Windows commands in [README.md](README.md); `review_delivery.py --baseline-root <isolated-source> --delivery <delivery> --output <new-dir>` creates a cold payload and separate391-file native audit copy. Preserve source edition `.7` and the old diagnosis's `.6` identity distinction. Frozen receipts bind actual bytes; cross-platform PNG encoding is not certified.
+
+Windows independent cold QA for this candidate is still pending. No native/editor/river flow/navigation/gameplay or map/location readiness claim. The inherited Swiss forward offset and wider route/geography gaps remain. No F03, R01 or J04 stacking, no canonical/installed/loaded map activation, ZIP, cache, executable, game or Main push. Only integration owner `01a18d26` can incorporate a separately qualified source amendment. Forge and this branch expose the evidence; no direct chat delivery or acknowledgment is claimed.

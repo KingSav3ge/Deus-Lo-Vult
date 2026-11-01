@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "checks": {
+    "successor_delta_reconstructs_exact_runtime_predecessor": true,
+    "map_regions.tga_current_matches_native_manifest": true,
+    "map_regions.tga_runtime_amendment_sha256": true,
+    "map_regions.tga_reconstructs_exact_sealed_source": true,
+    "map_features.tga_current_matches_native_manifest": true,
+    "map_features.tga_runtime_amendment_sha256": true,
+    "map_features.tga_reconstructs_exact_sealed_source": true,
+    "only_two_map_amendments_after_verified_naming_delta": true,
+    "exact_region_and_feature_delta_counts": true,
+    "features_only_remove_blue_pixels": true,
+    "canvas_town_and_port_counts": true,
+    "PNG_matches_native_TGA": true,
+    "crosswalk_has_only_approved_marker_edits": true,
+    "at_most_one_port_per_region": true,
+    "sealed_marker_contract_has_only_explicit_amendments": true,
+    "original_547_owner_editor_scenario_exact": true,
+    "river_components_preserved_and_crossroads_absent": true,
+    "blue_cyan_transit_is_acyclic": true
+  },
+  "successor": {
+    "status": "PASS",
+    "checks": {
+      "predecessor_source_commit_pinned": true,
+      "predecessor_native_manifest_exact": true,
+      "original_runtime_receipt_unchanged": true,
+      "only_features_declared_in_successor": true,
+      "build_selects_successor_receipt": true,
+      "other_390_historical_identities_reconstructed_after_verified_naming_delta": true,
+      "feature_manifest_and_delta_hashes_agree": true,
+      "single_pixel_delta_reconstructs_exact_runtime_predecessor": true
+    },
+    "baseline_commit": "e47832befd58fa5f21b938829d6bb6ac248d935d",
+    "errors": [],
+    "runtime_tested_this_run": false
+  },
+  "runtime_playability_verified": false
+}
