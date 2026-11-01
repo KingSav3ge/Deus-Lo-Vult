@@ -238,7 +238,7 @@ class RegionAmendment(unittest.TestCase):
         self.write(guard.CROSSWALK, raw)
         self.receipt['crosswalk']['after'] = guard.fingerprint(raw)
         self.write(guard.RECEIPT, encoded(self.receipt))
-        with self.assertRaisesRegex(ValueError, 'outside area tokens'):
+        with self.assertRaisesRegex(ValueError, 'outside declared tokens'):
             guard.reconstruct(self.root)
 
     def test_duplicate_and_nonfinite_json_reject(self):
@@ -266,6 +266,144 @@ class RegionAmendment(unittest.TestCase):
         self.rejected('not selected')
         self.assertEqual(guard.predecessor_native_manifest(self.root, self.build['native_data']),
                          self.build['native_data'])
+
+
+class ProvisionalPortAssociation(unittest.TestCase):
+    """A tiny closed-profile fixture; no real map or historical harbor is created."""
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.a, self.b, self.c = (10, 20, 30), (40, 50, 60), (70, 80, 90)
+        sea, white = (41, 140, 233), (255, 255, 255)
+        image = [[self.a, sea, sea, sea], [self.b, self.a, white, sea],
+                 [self.c, self.c, sea, sea]]
+        self.before_map = tga(image)
+        image[1][1] = self.b
+        self.map = tga(image)
+        self.before_rows = [dict(index=i + 1, region='Region' + str(i + 1),
+             settlement='Town' + str(i + 1), rgb=list(color), candidate_tiles=area,
+             ports_game_xy=[[2, 1]] if i == 0 else [], owner='byzantium')
+             for i, (color, area) in enumerate(zip((self.a, self.b, self.c), (3, 1, 2)))]
+        self.rows = copy.deepcopy(self.before_rows)
+        self.rows[0].update(candidate_tiles=1, ports_game_xy=[])
+        self.rows[1].update(candidate_tiles=3, ports_game_xy=[[2, 1]])
+        self.before_contract = dict(schema_version=4, scenario='unchanged', baseline_marker_pins=[
+            dict(region='Region1', settlement='Town1', owner='byzantium', kind='port',
+                 port_ordinal=0, game_xy=[2, 1])])
+        self.contract_raw = guard.amended_region_contract(encoded(self.before_contract),
+            self.before_rows[0], self.before_rows[1], dict(game_xy=[2, 1]))
+        self.contract = guard.strict_json(self.contract_raw)
+        self.assertEqual(encoded(self.contract), self.contract_raw)
+        native = {'unchanged/' + str(i): guard.fingerprint(b'unchanged') for i in range(390)}
+        native[guard.REGIONS] = guard.fingerprint(self.before_map)
+        self.before_build = dict(frame=dict(width=4, height=3),
+            counts=dict(native_data_files=391, region_definitions=3, city_markers=0, port_markers=1),
+            native_data=native, native_data_changed_from_previous_edition=False)
+        self.build = copy.deepcopy(self.before_build)
+        self.build['native_data'][guard.REGIONS] = guard.fingerprint(self.map)
+        self.build.update(region_map_amendment=guard.RECEIPT,
+            region_map_amendment_owner_commit='a' * 40, native_data_changed_from_previous_edition=True)
+        self.association = dict(guard.PROVISIONAL_TIOS_ASSOCIATION, from_index=1,
+            from_region='Region1', to_index=2, to_region='Region2', image_xy=[2, 1], game_xy=[2, 1])
+        self.receipt = dict(schema='dlva-b3-region-map-amendment/1', baseline_commit=guard.BASELINE_COMMIT,
+            owner_commit='a' * 40,
+            region_map=dict(before=guard.fingerprint(self.before_map), after=guard.fingerprint(self.map)),
+            crosswalk=dict(before=guard.fingerprint(encoded(self.before_rows)),
+                after=guard.fingerprint(encoded(self.rows)), area_changes=[
+                    dict(index=1, region='Region1', before_tiles=3, after_tiles=1),
+                    dict(index=2, region='Region2', before_tiles=1, after_tiles=3)]),
+            pixels=[dict(image_xy=[1, 1], game_xy=[1, 1], before_RGB=list(self.a), after_RGB=list(self.b))],
+            port_associations=[self.association], region_count_contract=dict(
+                before=guard.fingerprint(encoded(self.before_contract)),
+                after=guard.fingerprint(encoded(self.contract))))
+        for target, replacement in [(guard.BASELINE_RECORDS, {
+                'CURRENT-BUILD.json': guard.fingerprint(encoded(self.before_build)),
+                guard.CROSSWALK: guard.fingerprint(encoded(self.before_rows))}),
+                (guard.BASELINE_REGION_CONTRACT, guard.fingerprint(encoded(self.before_contract))),
+                (guard.PROVISIONAL_TIOS_ASSOCIATION, self.association)]:
+            mocked = patch.dict(target, replacement, clear=True)
+            mocked.start(); self.addCleanup(mocked.stop)
+        self.write(guard.FOLDER + '/baseline/CURRENT-BUILD.json', encoded(self.before_build))
+        self.write(guard.FOLDER + '/baseline/' + guard.CROSSWALK, encoded(self.before_rows))
+        self.write(guard.FOLDER + '/baseline/' + guard.REGION_CONTRACT, encoded(self.before_contract))
+        self.flush()
+
+    def write(self, name, raw):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+
+    def flush(self):
+        for name, raw in [('CURRENT-BUILD.json', encoded(self.build)),
+                          ('data/' + guard.REGIONS, self.map),
+                          (guard.CROSSWALK, encoded(self.rows)),
+                          (guard.REGION_CONTRACT, encoded(self.contract)),
+                          (guard.RECEIPT, encoded(self.receipt))]:
+            self.write(name, raw)
+
+    def test_answered_association_restores_marker_contract_and_crosswalk(self):
+        proof = guard.reconstruct(self.root)
+        self.assertEqual(proof.crosswalk, encoded(self.before_rows))
+        self.assertEqual(proof.region_contract, encoded(self.before_contract))
+        self.assertEqual(proof.regions, self.before_map)
+        self.assertEqual(proof.report['provisional_port_associations'], 1)
+        self.assertFalse(proof.report['geographic_or_editor_native_runtime_qualification'])
+
+    def test_unknown_duplicate_or_null_association_is_rejected(self):
+        original = copy.deepcopy(self.receipt['port_associations'])
+        wrong = copy.deepcopy(original); wrong[0]['user_message'] = 'unanswered'
+        for value in (wrong, original * 2, [], None):
+            self.receipt['port_associations'] = value
+            self.flush()
+            with self.assertRaises(ValueError):
+                guard.reconstruct(self.root)
+
+    def test_area_updates_must_include_the_unchanged_white_marker_carrier(self):
+        self.rows[0]['candidate_tiles'] = 2
+        self.rows[1]['candidate_tiles'] = 2
+        self.receipt['crosswalk']['after'] = guard.fingerprint(encoded(self.rows))
+        self.flush()
+        with self.assertRaisesRegex(ValueError, 'area differs'):
+            guard.reconstruct(self.root)
+
+    def test_duplicate_port_or_owner_changes_cannot_be_blessed(self):
+        self.rows[0]['ports_game_xy'] = [[2, 1]]
+        self.receipt['crosswalk']['after'] = guard.fingerprint(encoded(self.rows))
+        self.flush()
+        with self.assertRaisesRegex(ValueError, 'port list'):
+            guard.reconstruct(self.root)
+        self.rows[0]['ports_game_xy'] = []
+        self.rows[1]['owner'] = 'england'
+        self.receipt['crosswalk']['after'] = guard.fingerprint(encoded(self.rows))
+        self.flush()
+        with self.assertRaisesRegex(ValueError, 'Unrelated crosswalk'):
+            guard.reconstruct(self.root)
+
+    def test_port_requires_actual_white_pixel_target_carrier_and_sea(self):
+        raw = bytearray(self.map)
+        # Left cardinal neighbor becomes an unrelated registered region.
+        offset = 18 + 3 * ((3 - 1 - 1) * 4 + 1)
+        raw[offset:offset + 3] = bytes(self.c[::-1])
+        with self.assertRaisesRegex(ValueError, 'carrier or sea adjacency'):
+            guard.verify_port_fixture(self.root, bytes(raw), self.receipt, self.before_rows, 4, 3)
+        offset = 18 + 3 * ((3 - 1 - 1) * 4 + 2)
+        raw[offset:offset + 3] = bytes(self.b[::-1])
+        with self.assertRaisesRegex(ValueError, 'port pixel'):
+            guard.verify_port_fixture(self.root, bytes(raw), self.receipt, self.before_rows, 4, 3)
+
+    def test_other_marker_contract_changes_reject_even_when_resealed(self):
+        self.contract['scenario'] = 'changed'
+        self.receipt['region_count_contract']['after'] = guard.fingerprint(encoded(self.contract))
+        self.flush()
+        with self.assertRaisesRegex(ValueError, 'outside the explicit fixture amendment'):
+            guard.reconstruct(self.root)
+
+    def test_frozen_marker_contract_cannot_be_replaced(self):
+        self.write(guard.FOLDER + '/baseline/' + guard.REGION_CONTRACT,
+                   encoded(self.before_contract) + b' ')
+        with self.assertRaisesRegex(ValueError, 'Frozen b3 marker contract'):
+            guard.reconstruct(self.root)
 
 
 if __name__ == '__main__':
