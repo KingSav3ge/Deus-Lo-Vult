@@ -14,7 +14,7 @@ SQUARE = [[0,0],[4,0],[4,4],[0,4],[0,0]]
 class PolygonPortabilityTests(unittest.TestCase):
     def test_core_has_no_plotting_imports(self):
         for name in ['geo.py','benchmark.py','verify_evidence.py','independent_review.py']:
-            for node in ast.walk(ast.parse((HERE/name).read_text())):
+            for node in ast.walk(ast.parse((HERE/name).read_text(encoding='utf-8'))):
                 if isinstance(node,ast.Import):
                     self.assertFalse(any(n.name.split('.')[0]=='matplotlib' for n in node.names),name)
                 elif isinstance(node,ast.ImportFrom):
@@ -56,11 +56,11 @@ class PolygonPortabilityTests(unittest.TestCase):
         file=HERE/'portability-v1/LEGACY-POLYGON-MASKS.json'
         self.assertEqual(hashlib.sha256(file.read_bytes()).hexdigest(),
                          'e0d65d982f2b2649fa4e3d9bd048c052162c6e8ac4f5cf0454b676e33e85b4e9')
-        frozen=json.loads(file.read_text())
+        frozen=json.loads(file.read_text(encoding='utf-8'))
         self.assertEqual(frozen['source_commit'],'6c5ad00df2a915651604ab236ad3a82a287c9281')
         source=HERE/'inputs/ne50-lakes.geojson'
         self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(),frozen['NE50_lakes_sha256'])
-        features=json.loads(source.read_text())['features']
+        features=json.loads(source.read_text(encoding='utf-8'))['features']
         y,x=np.mgrid[1740:1955,7244:7445];lon,lat=ll_for_nodes(x,y)
         points=np.column_stack((lon.ravel(),lat.ravel()));valid=in_bbox(lon,lat).ravel()
         self.assertEqual(int(valid.sum()),25043)

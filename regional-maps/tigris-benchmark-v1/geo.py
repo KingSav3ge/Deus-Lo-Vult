@@ -87,7 +87,7 @@ class Copernicus:
         if key not in self.cache:
             name = f'N{key[0]:02d}-E{key[1]:03d}'
             p = self.folder/(name+'.tif')
-            receipt = json.loads((self.folder/(name+'.receipt.json')).read_text())
+            receipt = json.loads((self.folder/(name+'.receipt.json')).read_text(encoding='utf-8'))
             expected = receipt.get('sha256')
             if identity(p)['sha256'] != expected:
                 raise ValueError('COG receipt hash mismatch: '+name)

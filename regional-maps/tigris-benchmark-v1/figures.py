@@ -11,7 +11,7 @@ from benchmark import write_json
 
 
 def render(evidence):
-    report=json.loads((evidence/'BENCHMARK.json').read_text())
+    report=json.loads((evidence/'BENCHMARK.json').read_text(encoding='utf-8'))
     nodes=np.load(evidence/'nodes.npy',allow_pickle=False)
     nx0,ny0,nx1,ny1=report['bounds']['physical_envelope_half_open']
     shape=(ny1-ny0,nx1-nx0)

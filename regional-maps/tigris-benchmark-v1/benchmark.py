@@ -25,17 +25,17 @@ def write_json(path, obj):
 
 def check_inputs(root):
     inputs = HERE/'inputs'
-    frozen = json.loads((HERE/'INPUTS.json').read_text())
+    frozen = json.loads((HERE/'INPUTS.json').read_text(encoding='utf-8'))
     actual = {p.relative_to(inputs).as_posix():identity(p) for p in inputs.rglob('*') if p.is_file()}
     if frozen['files'] != actual: raise ValueError('Frozen reference inventory differs')
     if identity(inputs/'PROTOCOL.json')['sha256'] != PROTOCOL_SHA:
         raise ValueError('Premeasurement protocol changed')
-    baseline = json.loads((inputs/'BASELINE.json').read_text())
+    baseline = json.loads((inputs/'BASELINE.json').read_text(encoding='utf-8'))
     if baseline['baseline_commit'] != SOURCE or not baseline['native_391_entries_equal_control']:
         raise ValueError('Wrong explicit source identity')
     for name, expected in baseline['files'].items():
         if identity(root/name) != expected: raise ValueError('Bound source differs: '+name)
-    declared = json.loads((root/'CURRENT-BUILD.json').read_text())['native_data']
+    declared = json.loads((root/'CURRENT-BUILD.json').read_text(encoding='utf-8'))['native_data']
     actual = {p.relative_to(root/'data').as_posix():identity(p) for p in (root/'data').rglob('*') if p.is_file()}
     if len(actual) != 391 or actual != declared or actual != baseline['fresh_native_inventory']:
         raise ValueError('Hydrated 391-file native baseline mismatch')
@@ -64,7 +64,7 @@ def terrain_strata(native, reference, valid, water, platform, shore, barrier, la
 
 def lake_data(path, points):
     out = []
-    for i,f in enumerate(json.loads(path.read_text())['features']):
+    for i,f in enumerate(json.loads(path.read_text(encoding='utf-8'))['features']):
         g=f['geometry'];polys=g['coordinates'] if g['type']=='MultiPolygon' else [g['coordinates']]
         a=np.array([xy for p in polys for ring in p for xy in ring])
         if a[:,0].max()<BBOX[0] or a[:,0].min()>BBOX[2] or a[:,1].max()<BBOX[1] or a[:,1].min()>BBOX[3]:continue
@@ -147,7 +147,7 @@ def measure(root):
               'meaning':'Original Terrarium-derived coarse array is native provenance, NOT independent terrain evidence.'}
     hydro=np.all(features==[0,0,255],axis=2)|np.all(features==[0,255,255],axis=2)|np.all(features==255,axis=2)
     xy=np.column_stack((EDGE[0]+(rx.ravel()+.5)*RES,EDGE[1]-(ry.ravel()+.5)*RES))
-    ne50=json.loads((HERE/'inputs/ne50-rivers.geojson').read_text())
+    ne50=json.loads((HERE/'inputs/ne50-rivers.geojson').read_text(encoding='utf-8'))
     f50=ne50['features'][398];f10=ne10['features'][209]
     if (f50['properties'].get('name'),f50['properties'].get('featurecla'))!=('Tigris','River') or (f10['properties'].get('name'),f10['properties'].get('rivernum'))!=('Tigris',135):
         raise ValueError('Tigris identity changed')
@@ -239,7 +239,7 @@ def measure(root):
         profiles.append(np.column_stack((plon,plat,hz,cz)))
     geod=Geod(ellps='WGS84');area,_=geod.polygon_area_perimeter([42,45.5,45.5,42],[32.5,32.5,37.5,37.5])
     region_markers=[]
-    cross=json.loads((root/'CURRENT-REGION-CROSSWALK.json').read_text())
+    cross=json.loads((root/'CURRENT-REGION-CROSSWALK.json').read_text(encoding='utf-8'))
     expected=set()
     for row in cross:
         for kind,points in [('town',[row['city_game_xy']] if row['city_game_xy'] else []),('port',row['ports_game_xy'])]:

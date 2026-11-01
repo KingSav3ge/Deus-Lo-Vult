@@ -17,7 +17,7 @@ from scipy.spatial import cKDTree
 
 def review(root,evidence):
     here=Path(__file__).resolve().parent
-    report=json.loads((evidence/'BENCHMARK.json').read_text())
+    report=json.loads((evidence/'BENCHMARK.json').read_text(encoding='utf-8'))
     n=np.load(evidence/'nodes.npy',allow_pickle=False)
     checks={}
     def check(name,ok):
@@ -25,7 +25,7 @@ def review(root,evidence):
         if not ok:raise ValueError('Independent check failed: '+name)
     check('explicit_new_source_identity',report['baseline_commit']=='cd25dcbf4a99e652f0adf759a3afed986041047a' and not report['full_source_qualification_transferred'])
     check('actual_sample_count_and_unique_nodes',n.shape==(25043,12) and len(set(map(tuple,n[:,:2])))==25043)
-    projection=json.loads((root/'regional-maps/old-world-physical-v1/inputs/projection.json').read_text())
+    projection=json.loads((root/'regional-maps/old-world-physical-v1/inputs/projection.json').read_text(encoding='utf-8'))
     inv=Transformer.from_crs(projection['proj_string'],'EPSG:4326',always_xy=True,force_over=True)
     forward=Transformer.from_crs('EPSG:4326',projection['proj_string'],always_xy=True,force_over=True)
     res=projection['metres_per_projected_pixel'];ex,ey=projection['projected_top_left_edge']
@@ -56,7 +56,7 @@ def review(root,evidence):
     for south in range(32,38):
         for west in range(42,46):
             p=here/f'inputs/cog/N{south:02d}-E{west:03d}.tif'
-            receipt=json.loads(p.with_suffix('.receipt.json').read_text())
+            receipt=json.loads(p.with_suffix('.receipt.json').read_text(encoding='utf-8'))
             check(f'COG_{south}_{west}_hash',hashlib.sha256(p.read_bytes()).hexdigest()==receipt['sha256'])
             with Image.open(p) as im:
                 keys=im.tag_v2[34735];items=[keys[i:i+4] for i in range(4,len(keys),4)]

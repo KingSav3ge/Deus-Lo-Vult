@@ -24,7 +24,7 @@ def compare_json(expected,actual,path='root'):
 
 
 def verify(source,evidence):
-    inventory=json.loads((evidence/'OUTPUTS.json').read_text())
+    inventory=json.loads((evidence/'OUTPUTS.json').read_text(encoding='utf-8'))
     allowed=CORE|{'REGIONAL-COMPARISON.png','TRANSVERSE-PROFILES.png'}
     if not CORE<=inventory.keys() or not inventory.keys()<=allowed:
         raise ValueError('Strict output inventory incomplete or unexpected')
@@ -32,8 +32,8 @@ def verify(source,evidence):
     actual={p.name:identity(p) for p in evidence.iterdir() if p.is_file() and p.name!='OUTPUTS.json'}
     if inventory!=actual:raise ValueError('Evidence bytes/inventory mismatch')
     report,arrays,columns=measure(source)
-    compare_json(json.loads((evidence/'BENCHMARK.json').read_text()),report)
-    compare_json(json.loads((evidence/'COLUMNS.json').read_text()),columns)
+    compare_json(json.loads((evidence/'BENCHMARK.json').read_text(encoding='utf-8')),report)
+    compare_json(json.loads((evidence/'COLUMNS.json').read_text(encoding='utf-8')),columns)
     for name,array in arrays.items():
         saved=np.load(evidence/(name+'.npy'),allow_pickle=False)
         if saved.shape!=array.shape or not np.allclose(saved,array,rtol=0,atol=1e-5):

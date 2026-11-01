@@ -1,0 +1,14 @@
+{
+  "source_commit": "ec34ad9b3fb642af942965d00ec6202481c9da5d",
+  "status": "REPRODUCED_CP1252_DEFAULT_FAILURE",
+  "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 13, in <module>\n  File \"/workspace/scratch/dlva-tigris-cd25dcb/regional-maps/tigris-benchmark-v1/benchmark.py\", line 67, in lake_data\n    for i,f in enumerate(json.loads(path.read_text())['features']):\n                                    ^^^^^^^^^^^^^^^^\n  File \"<stdin>\", line 11, in cp_default\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1028, in read_text\n    return f.read()\n           ^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/encodings/cp1252.py\", line 23, in decode\n    return codecs.charmap_decode(input,self.errors,decoding_table)[0]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeDecodeError: 'charmap' codec can't decode byte 0x81 in position 551: character maps to <undefined>\n",
+  "calls": [
+    {
+      "path": "regional-maps/tigris-benchmark-v1/inputs/ne50-lakes.geojson",
+      "declared_encoding": null
+    }
+  ],
+  "no_environment_or_data_changes": true,
+  "role": "Test-only default-codec fault injection on unmodified ec34 core, not a compatibility shim",
+  "attributed_actual_Windows": "Python3.12.14 cp1252 UTF8mode0; verify/cold and legacy-mask test failed,11oldPASS/6newPASS1ERROR/independent75PASS; full traces retained byWindowsowner in tigris-review-ec34/replay/commands"
+}
