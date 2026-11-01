@@ -1,0 +1,24 @@
+{
+  "baseline_commit": "cd2011ff67c46c40a830a18b8b2270590b65c8a0",
+  "production_code_change": "Only explicit UTF-8 decoding for the builder evidence-excerpt read",
+  "corrected_builder_sha256": "32ae22b1cd1c8468f8a8d4688157c310242f0aa7181705e3101fa8f6e65040bc",
+  "baseline_simulated_cold_builder_error": "FPR-C03",
+  "corrected_cold_pipeline": {
+    "tests_passed": 17,
+    "full_verifier_checks_in_positive_test": 33,
+    "setup": "Fresh external directory containing only copied builder script, source_inputs/, evidence_excerpts/, new_sources.json. No pre-generated tables or workbook.",
+    "simulation": "cp1252 for unspecified Path.open text encodings; CRLF for unspecified text writes",
+    "output_equivalence": "JSON values including exact strings; CSV bytes; every XLSX cell. Physical JSON line endings and XLSX timestamps/container bytes are not claimed identical.",
+    "test_log": "test_burgundian_duchy_and_county_are_distinct (test_pool.PoolDesignTests.test_burgundian_duchy_and_county_are_distinct) ... ok\ntest_complete_model_passes (test_pool.PoolDesignTests.test_complete_model_passes) ... ok\ntest_constituent_is_not_silently_moved_to_another_crown (test_pool.PoolDesignTests.test_constituent_is_not_silently_moved_to_another_crown) ... ok\ntest_faction_territory_cannot_be_finalized_before_map_and_locations (test_pool.PoolDesignTests.test_faction_territory_cannot_be_finalized_before_map_and_locations) ... ok\ntest_framework_is_not_silently_promoted_to_state (test_pool.PoolDesignTests.test_framework_is_not_silently_promoted_to_state) ... ok\ntest_historical_date_cannot_become_a_trigger (test_pool.PoolDesignTests.test_historical_date_cannot_become_a_trigger) ... ok\ntest_no_false_historical_absence_from_omitted_roster (test_pool.PoolDesignTests.test_no_false_historical_absence_from_omitted_roster) ... ok\ntest_registry_alias_is_not_guessed_from_roster_id (test_pool.PoolDesignTests.test_registry_alias_is_not_guessed_from_roster_id) ... ok\ntest_research_pool_does_not_activate_native_factions (test_pool.PoolDesignTests.test_research_pool_does_not_activate_native_factions) ... ok\ntest_restoration_target_must_resolve (test_pool.PoolDesignTests.test_restoration_target_must_resolve) ... ok\ntest_subordinate_polity_is_not_disqualified (test_pool.PoolDesignTests.test_subordinate_polity_is_not_disqualified) ... ok\ntest_unlisted_later_polity_cannot_be_dropped (test_pool.PoolDesignTests.test_unlisted_later_polity_cannot_be_dropped) ... ok\ntest_cold_build_does_not_bypass_hash_or_completeness_checks (test_pool_cold_build.ColdBuildTests.test_cold_build_does_not_bypass_hash_or_completeness_checks) ... /tmp/tmpo5oiiycl/build_pool.py:364: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpo5oiiycl/source_inputs/historical-registry/tables/sources.csv' mode='r' encoding='utf-8-sig'>\n  for row in csv.DictReader((INPUT / 'historical-registry/tables/sources.csv').open(encoding='utf-8-sig')):\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\ntest_cold_builder_rejects_altered_source_excerpt (test_pool_cold_build.ColdBuildTests.test_cold_builder_rejects_altered_source_excerpt) ... ok\ntest_cold_cp1252_build_then_full_verify_preserves_generated_data (test_pool_cold_build.ColdBuildTests.test_cold_cp1252_build_then_full_verify_preserves_generated_data) ... /tmp/tmpxmjbohv0/build_pool.py:364: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpxmjbohv0/source_inputs/historical-registry/tables/sources.csv' mode='r' encoding='utf-8-sig'>\n  for row in csv.DictReader((INPUT / 'historical-registry/tables/sources.csv').open(encoding='utf-8-sig')):\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\ntest_full_verifier_preserves_non_ascii_excerpt_with_cp1252_default (test_pool_verifier_encoding.PoolVerifierEncodingTests.test_full_verifier_preserves_non_ascii_excerpt_with_cp1252_default) ... ok\ntest_full_verifier_still_rejects_mutated_excerpt_with_cp1252_default (test_pool_verifier_encoding.PoolVerifierEncodingTests.test_full_verifier_still_rejects_mutated_excerpt_with_cp1252_default) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 14.477s\n\nOK\n"
+  },
+  "previous_packet_files_preserved_except_builder": 44,
+  "other_previous_packet_files_changed": [],
+  "relayed_windows_failure": {
+    "path": "C:\\Users\\ian_c\\Documents\\Codex\\2026-10-30\\task-2\\registry-pool-utf8-qa-cd201\\COLD-BUILDER-DEFECT.json",
+    "reported_sha256": "55f32c9e98f0348ed86e3de439dbd1730a3afaeb2d167516cad8e7a581b0390e",
+    "independently_read_in_cloud": false
+  },
+  "windows_cold_pipeline_tested_here": false,
+  "native_tested": false,
+  "existing_source_resource_warning_retained": true
+}

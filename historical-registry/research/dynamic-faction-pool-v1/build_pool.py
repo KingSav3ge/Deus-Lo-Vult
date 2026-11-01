@@ -303,7 +303,7 @@ def build():
     source_ids = {row['source_id'] for row in evidence_sources if row['content_used']}
     assert all(c['source_id'] in source_ids for c in claims)
     for claim in claims:
-        text = (ROOT / 'evidence_excerpts' / (claim['source_id'] + '.txt')).read_text()
+        text = (ROOT / 'evidence_excerpts' / (claim['source_id'] + '.txt')).read_text(encoding='utf-8')
         assert claim['excerpt'] in text, claim['claim_id']
     save_json('new_claims.json', claims)
     save_csv('new_claims.csv', claims)
