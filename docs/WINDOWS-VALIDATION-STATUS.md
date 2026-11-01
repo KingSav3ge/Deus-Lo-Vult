@@ -1,3 +1,13 @@
+# Accepted authoring/Burgundy successor Windows scope
+
+Actual final source **`a1408f3abc399437429fb21ce9a57f0d5f9d49d7`** independently PASSED on Windows:122 focused tests (19naming,4native-baseline,23pool/UTF8/cold/provenance,43AI,33research),25 source checks and6 editor preflight checks; zero failures/errors/skips. Full research verifiers19/19,20/20,14/14;4 valid receipts and89 negative controls behave correctly. AI109profiles/872decisions+8controls pass. Fresh actual93-actor scenario/XML/report bytes equal Main's builder using identical input paths.
+
+Receipt SHA256 **5120f6814ce45161f928489d96ba7471496839987b547c394f8590a9c376d93a**, relayed by the existing sole Windows owner; the cloud did not read that filesystem. All391 native files match previousMain4cac with zero pointers; overlay/config/registry/profile/mapping/labels and d73/UTF8/cold-builder bytes/tests remain exact. All57 selected research files match ownerdf (56packet+1handoff); original46files/12quotes/56null cells are preserved. The temporary folder-only57-vs56 count error is retained as QA scope history, not a source defect.
+
+Full555 Windows, exact candidate GUI, native AI/gameplay and historical calibration remain unrun. WinError1314 remains an unsupported fixture setup gate. Historical source/legal/manuscript and geography/location limits remain. Publication is docs/status/receipt/inventory-only relative to accepteda140; exact final Main/cloud/desktop pins are recorded externally after their respective operations. Current [machine-readable qualification](QUALIFIED-SOURCE-20261101-AUTHORING-BURGUNDY.json) supersedes earlier pending source snapshots only within these stated scopes.
+
+The following is dated .7 predecessor/preparation/failure history, preserved without relabeling its runs as this122-test result.
+
 # Qualified Source Edition .7 Windows scope
 
 Exact source **`8a231251abb3ec8b3807946619638c4af2371a27`** independently PASSED on Windows:25source checks,6editor preflight checks,391native files/0pointers and57focused tests (19naming,11AIreferences,4previous-native-baseline,23pool). Zero failures/errors/skips. Full validpool33/33; all4missing/empty/duplicate/unexpected receipts correctly FAIL32/33 solelyprovenance. All391native files and the entire overlay are byte-equal to user-confirmedc3.

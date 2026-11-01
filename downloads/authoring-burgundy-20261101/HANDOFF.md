@@ -1,3 +1,11 @@
+# Accepted Main source publication
+
+Exact qualified source **`a1408f3abc399437429fb21ce9a57f0d5f9d49d7`** passed122actual focused Windows tests,25source/6editor checks,53research verifier checks,4valid+89negative inventory cases,AI109/872+8controls and fresh93-actor output equivalence. ReceiptSHA5120f6814ce45161f928489d96ba7471496839987b547c394f8590a9c376d93a. Linux-tested source `27037500dccb4befb2fb691701794ea452c0ad95` passed555root+33research tests and83negatives. Full555 Windows/exactGUI/nativeAI/gameplay/historicalcalibration remain unrun.
+
+All391 native files and overlay remain byte-identical4cac. Final publication is docs/status/receipts/inventory-only relative to accepteda140; all code/test/config/owner-research/native bytes must remain exact. Main is primary; final cloud/Main identity and later guarded desktop/launcher parity are recorded externally, with4cac fallback retained. No receipt-only edition bump, ZIP or native activation.
+
+Current qualification: [machine-readable scope](../../docs/QUALIFIED-SOURCE-20261101-AUTHORING-BURGUNDY.json). The exact old pending receipt read by Windows is preserved at `downloads/history/authoring-burgundy-qualified-a1408f3/qualification.json` (SHAd5c1d872eae4ad20f8ddaf7684aecd837c5b2237f6301f3fbde477ecc22de529). The following preparation handoff retains its original dated pending flags; those are superseded only by the actual a140 result above.
+
 # Corrected authoring and Burgundy research source candidate
 
 Branch `dlva/integration/authoring-burgundy-20261101`; tested source `27037500dccb4befb2fb691701794ea452c0ad95`, based on frozen authoring `7d89c45f0b4b4b0a6c021c9cde0a5f7664802b06` and Main `4cac49448cf89e734ff06c945ae0b9a94c608cd2`.

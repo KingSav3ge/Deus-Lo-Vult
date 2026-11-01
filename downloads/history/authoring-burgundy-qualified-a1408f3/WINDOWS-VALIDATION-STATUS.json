@@ -1,0 +1,211 @@
+{
+  "schema": "dlva-windows-validation-status/1",
+  "tested_source_commit": "a5b0a35176f36d73d5e73385f2a66d19546bb5a5",
+  "existing_run": {
+    "tests": 467,
+    "failures": 5,
+    "errors": 43,
+    "errors_by_class": {
+      "UnicodeEncodeError": 35,
+      "ValueError": 5,
+      "OSError": 3
+    },
+    "archive_validator": "FAILED cp1252 UnicodeDecodeError at verify_current.py:91",
+    "successful_archive_validation_JSON": false
+  },
+  "evidence": {
+    "attribution": "Seven complete parts relayed by existing Windows task; original file hash supplied, not independently rehashed by cloud coordinator",
+    "bytes": 27137,
+    "sha256": "ed14825fdbe6810741688072190dd1d83791b3e962edb3cabc3490e1ede1ff09",
+    "original_directory": "C:\\Users\\ian_c\\Documents\\Codex\\2026-10-30\\task-2\\windows-validation-evidence-20261031T1551Z"
+  },
+  "recorded_prerequisite_header": {
+    "python": "3.12.14 MSC v.1944 AMD64",
+    "Pillow": "12.3.0",
+    "NumPy": "2.3.5",
+    "header_was_separate_from_validation_commands": true
+  },
+  "unrecorded": [
+    "PYTHONUTF8",
+    "PYTHONIOENCODING",
+    "active_code_page",
+    "full_inherited_environment"
+  ],
+  "current_edition": "2026.10.31.7",
+  "current_edition_Windows_validation": "NOT_RUN",
+  "simulated_cp1252_and_Windows_paths": "Two focused source regressions passed; not actual Windows qualification",
+  "remaining_holds": [
+    "New combined d73 source pin Windows/negative qualification and safe synchronization pending; Main c888 unchanged",
+    "WinError1314 symlink-fixture setup privilege gate unsupported; no security change",
+    "Full Windows suite not run; baseline Linux530 final source seal9cb6c6d7324727b50d8519fb08c3dd980b5e9094; new candidate Linux counts in its own qualification",
+    "Native gameplay remains unqualified; editor-load confirmation is not campaign playability",
+    "Campaign1428 successor publication held; native starting states remain unknown"
+  ],
+  "desktop_staging": "C:\\Users\\ian_c\\Documents\\Codex\\2026-10-30\\task-2\\desktop-main-sync-20261031T130909Z\\canonical-main",
+  "desktop_legacy_HEAD": "57bf674ac2a577b98758e2cf3aefe3bea3b60c31",
+  "desktop_backup_performed": true,
+  "desktop_cutover_performed": true,
+  "native_game_tested": false,
+  "latest_editor_asset_relay": {
+    "attribution": "Existing Windows task, reported17:04/17:05UTC; not cloud execution",
+    "repaired_root": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Medieval II Total War\\mods\\Deus-Lo-Vult-main",
+    "native_files_matching": 391,
+    "TGA_fully_decoded": 98,
+    "HGT": "8161x4081 signed float32, finite, exact original length",
+    "before_and_after_files": 1861,
+    "files_changed": 99,
+    "files_added_deleted_unexpected": 0,
+    "existing_ZIP_pointers_left_untouched": 2,
+    "old_screenshot_root": "C:\\Modding\\Medieval 2 Total War Modding\\Medieval II Total War EX\\mods\\Deus-Lo-Vult-main",
+    "old_screenshot_three_map_files": "ABSENT at17:05 readonly check",
+    "editor_process_observed": false,
+    "editor_render_observed": false,
+    "desktop_control_blocker": "Initialization failed twice: kernel-assets path os error3",
+    "PR15_script_parsed_and_executed": true,
+    "host_after_report_sha256": "b3c46e1053507e91bf12e741b3bbf68a5865dcc33c3f16d366d5a3d686af90ba",
+    "evidence_directory": "C:\\Users\\ian_c\\Documents\\Codex\\2026-10-30\\task-2\\editor-repair-20261031T1623Z"
+  },
+  "later_user_faction_lookup_screenshot": {
+    "source": "Later user screenshot; no host file read performed by cloud",
+    "observed_error": "no descr_sm_factions.txt in campaign/Ascendance_Editing or its data folder",
+    "shown_game_root": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Medieval II Total War",
+    "mod": "mods/Deus-Lo-Vult-main",
+    "campaign": "Ascendance_Editing",
+    "required_native_file": {
+      "relative_path": "data/descr_sm_factions.txt",
+      "bytes": 83063,
+      "sha256": "90c7e3ed2b1c8c927b55818e5294477a2c9e8707d6ca729117d51c5587b5fa91",
+      "records": 93,
+      "repository_file_present": true,
+      "LFS_pointer": false
+    },
+    "bounded_host_next": "Freshly read/hash the expected top-level data file and inspect full data-folder/campaign resolution. Preserve unsaved editor work. Do not duplicate definitions into campaign folder without established lookup contract.",
+    "successful_map_render_observed": false,
+    "screenshot_shows_editor_UI": true,
+    "current_host_PID_or_file_presence_not_rechecked": false,
+    "fresh_host_file_read": "Existing Windows owner confirms exact global native file present, 83063 bytes, SHA90c7e3ed2b1c8c927b55818e5294477a2c9e8707d6ca729117d51c5587b5fa91; no campaign duplicate"
+  },
+  "windows_identity_proposal_applied": {
+    "owner_thread": "01a18f92-6e0e-73a3-8bc6-d536537320fd",
+    "reviewer_snapshot_sha256": "0255bc204d8e7dcbd54156a013915640334ee4756cd4302247005d50ef3fd586",
+    "scope": "Measured Python3.12 Windows path-stat/fd-stat ctime split; common dev/inode/size/mtime across four snapshots, same-API ctime pairs, all-or-none equal birthtime when available. POSIX ctime across all snapshots unchanged.",
+    "files": {
+      "tools/capture_runtime_identity.py": {
+        "bytes": 16025,
+        "sha256": "921d9f8515648e8a75deecf388de3623f251fcc7c48f9eec1ff733035949c7ea"
+      },
+      "tests/test_runtime_identity_stat_guard.py": {
+        "bytes": 2739,
+        "sha256": "f3557278a7ab6d74903a1ab0231d8a67bcf9e9b1918868122c2e70e057f10a5e"
+      }
+    },
+    "Windows_full_suite_qualified": false,
+    "cross_API_Windows_change_time_guaranteed": false,
+    "residual_boundary": "Windows ctime is not compared across the pre-open API gap. Stronger common ChangeTime guarantees require separately reviewed FILE_BASIC_INFO/FileId work; no such guarantee is claimed.",
+    "symlink_privileges_changed": false,
+    "original_runtime_identity_tests_unchanged": true
+  },
+  "latest_editor_state": {
+    "scope": "Latest bounded parent process readback after c3 user confirmation",
+    "matching_processes_reported": 0,
+    "fresh_process_recheck_required_before_sync": true,
+    "current_live_process_absence_claimed_by_cloud": false,
+    "UI_binding_retry": false,
+    "native_game_launched": false
+  },
+  "historical_status_snapshot": {
+    "Git_source": "c3c65620efc9f6dae44c2a634983bab413c43160",
+    "note": "Earlier failures/unknown fields remain historical. Old current-status claims are superseded only by the specifically pinned observations below."
+  },
+  "current_edition_Windows_validation_scope": "Corrected d73 .7 combined source not yet run on Windows. Older8e18 valid-input partial51/25/6 passes remain true and overallfalse; source391 unchanged.",
+  "desktop_cutover_source_commit": "e39441e0552e20cfdfa2eb29151af509b75e2e60",
+  "desktop_canonical_root": "C:\\Users\\ian_c\\Documents\\DLVA\\Deus-Lo-Vult",
+  "desktop_source_commit_before_successor_sync": "c8881a316448547b57436c8ca2e889a7af652ec4",
+  "desktop_successor_sync": "PENDING .7 candidate qualification; canonical desktop/launcher remain c888",
+  "legacy_backup": "C:\\Users\\ian_c\\Documents\\DLVA\\_WorkspaceBackups\\legacy-57bf674-20261101T000010Z\\Deus-Lo-Vult",
+  "stable_cutover_UTC": "2026-11-01T00:00:11Z",
+  "legacy_all_12_untracked_and_git_LFS_preserved_reported": true,
+  "qualified_stable_source": {
+    "commit": "e39441e0552e20cfdfa2eb29151af509b75e2e60",
+    "source_checks": 24,
+    "editor_checks": 6,
+    "focused_Windows_tests_passed": 27,
+    "unsupported_fixture_errors": 1,
+    "unsupported_gate": "WinError1314 symlink-fixture setup before rejection assertions",
+    "full_511_Windows_suite_claimed": false,
+    "user_observation": "Map and factions load",
+    "observation_kind": "USER_REPORTED for new canonical .5 folder; not cloud/tool-observed GUI or native gameplay"
+  },
+  "qualified_naming_source": {
+    "commit": "c3c65620efc9f6dae44c2a634983bab413c43160",
+    "Windows_checks": {
+      "naming_tests": 19,
+      "source_checks": 25,
+      "naming_checks": 5,
+      "editor_asset_checks": 6,
+      "map_refinement_checks": 8,
+      "runtime_map_reconstruction_checks": 18
+    },
+    "full_Windows_suite_claimed": false,
+    "user_observation": {
+      "text": "Map and English labels load correctly",
+      "observer": "Ian",
+      "scope": "Isolated naming-review-c3c6562 data, Ascendance_Editing; prompted specifically for no duplicate England prefix",
+      "tool_observed": false,
+      "receipt_sha256": "a19414a581803d7da7ceb9b0d05576b493b4a09a8730c498e1008e60ea2500ab"
+    },
+    "isolated_data_root": "C:\\Users\\ian_c\\Documents\\Codex\\2026-10-30\\task-2\\naming-review-c3c6562\\data",
+    "independent_audit_sha256": "018f1e272d60a352194ad826a7826226b4340f8f4a609c1c66b2c1479cecb577",
+    "post_render_preflight_sha256": "ec3efddb524e02b7df05e9f06325b57442470b7fd3177d548a74876e39f433af",
+    "source_clean_after_render_reported": true,
+    "all_391_payloads_and_389_nonlocalization_payloads_verified_reported": true,
+    "28_reviewed_titles": 28,
+    "65_exceptions_or_holds": 65
+  },
+  "qualified_final_naming_source": {
+    "commit": "c8881a316448547b57436c8ca2e889a7af652ec4",
+    "Windows_source_checks": 25,
+    "editor_checks": 6,
+    "naming_checks": 5,
+    "naming_tests": 19,
+    "native_files": 391,
+    "LFS_pointers": 0,
+    "native_and_overlay_equal_user_confirmed_c3": true,
+    "exact_final_folder_GUI_rerun": false,
+    "full_Windows_suite_claimed": false,
+    "completion_receipt_sha256": "8681d5b4fa1fc1971abfa925019cc1091d31293623fdadd427b85865115c0290",
+    "source_receipt_sha256": "9551420c2f1e8818afcee3edc40075d783dba01c03ace9456845d2128c631cb9",
+    "preflight_sha256": "04dc05f7b66a9ad102e0919fbc7b999e6bd33310b5e93388ad6df94033bd1b97",
+    "attribution": "Existing sole Windows owner relay; no cloud Windows filesystem access"
+  },
+  "previous_candidate_partial_Windows": {
+    "commit": "8e18fb6042a9d8582c4ad4d5c43bb81008224f42",
+    "code_source": "d7c2864dacb1175aa8070f0ae9391ef7ab9217d0",
+    "source_checks": 25,
+    "editor_checks": 6,
+    "focused_tests_passed": 51,
+    "test_breakdown": {
+      "naming": 19,
+      "AI_references": 11,
+      "native_change_baseline": 4,
+      "pool_encoding_cold": 17
+    },
+    "all391native_match_c888": true,
+    "overall_qualification": false,
+    "reason": "Separate4fe receipt-completeness false-success probes not covered by valid-input pass",
+    "evidence_path": "C:\\Users\\ian_c\\Documents\\Codex\\2026-10-30\\task-2\\integration-windows-partial-8e18\\PARTIAL-QUALIFICATION-HELD.json",
+    "evidence_sha256": null,
+    "attribution": "Sole Windows owner factual relay; cloud has not read the Windows file"
+  },
+  "status_is_source_preparation_snapshot": true,
+  "final_exact_pin_qualification_receipt": "downloads/dlva-source-only-2026.10.31.7.qualification.json",
+  "owner_provenance_component_Windows": {
+    "commit": "d73d8b4a8ce5e741b4c255928d4d27085bb6806f",
+    "valid_checks_passed": 33,
+    "tests_passed": 23,
+    "original_four_invalid_receipts": "Each FAIL32/33 solely downloaded_source_matches_git_blob_and_sha256_receipts=false",
+    "receipt_sha256": "84d8685ed76835a76fc9001196700eb845ef01548385bc097f8be2c54e529e3a",
+    "attribution": "Actual Windows results relayed by sole Windows owner; cloud did not read Windows file",
+    "new_combined_source_qualified_by_this_component_alone": false
+  }
+}

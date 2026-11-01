@@ -1,6 +1,6 @@
 {
   "schema": "dlva-authoring-burgundy-combined-source-qualification/1",
-  "status": "PASS_LINUX_COMBINED_SOURCE_PENDING_WINDOWS",
+  "status": "QUALIFIED_SOURCE_WITH_BOUNDED_WINDOWS",
   "tested_source_commit": "27037500dccb4befb2fb691701794ea452c0ad95",
   "branch": "dlva/integration/authoring-burgundy-20261101",
   "baseline_Main": "4cac49448cf89e734ff06c945ae0b9a94c608cd2",
@@ -79,7 +79,7 @@
     "No1415production-to1428migration or native placement"
   ],
   "historical_truth_or_native_AI_behavior_certified": false,
-  "combined_Windows_run": false,
+  "combined_Windows_run": true,
   "full_Windows555_run": false,
   "GUI_or_native_gameplay_run": false,
   "Main_or_canonical_Windows_updated": false,
@@ -167,5 +167,53 @@
       "bytes": 270897,
       "sha256": "fd48cb4fe1632881fe76b8ad61fb0f541a805e00f6a55580bc01ec5f80d66810"
     }
-  }
+  },
+  "qualified_Windows_source_commit": "a1408f3abc399437429fb21ce9a57f0d5f9d49d7",
+  "Windows": {
+    "actual_final_candidate_run": true,
+    "focused_unit_tests": 122,
+    "breakdown": {
+      "naming": 19,
+      "native_baseline": 4,
+      "pool_UTF8_cold_provenance": 23,
+      "AI": 43,
+      "research": 33
+    },
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source_checks": 25,
+    "editor_preflight_checks": 6,
+    "research_full_verifier_checks": [
+      19,
+      20,
+      14
+    ],
+    "independent_receipt_valid_cases": 4,
+    "independent_receipt_negatives_rejected": 89,
+    "negative_scope": "Exact83 prior cases plus6 payload/pre-read cases; all reject solely intended fingerprint assertion",
+    "AI_profiles": 109,
+    "AI_decision_cases": 872,
+    "AI_independent_controls": 8,
+    "fresh_actual93_actor_scenario_XML_report_equal_previous_Main_builder": true,
+    "native_files": 391,
+    "native_LFS_pointers": 0,
+    "native_files_equal_previous_Main": true,
+    "all57_selected_research_files_equal_owner_df259": true,
+    "packet_files": 56,
+    "additional_handoff_files": 1,
+    "preserved_other_research_files": 46,
+    "preserved_quote_files": 12,
+    "preserved_null_starting_state_cells": 56,
+    "full_555_Windows_suite_run": false,
+    "exact_candidate_GUI_observed": false,
+    "native_AI_gameplay_or_historical_calibration_tested": false,
+    "receipt_sha256": "5120f6814ce45161f928489d96ba7471496839987b547c394f8590a9c376d93a",
+    "receipt_path": "C:\\Users\\ian_c\\Documents\\Codex\\2026-10-30\\task-2\\combined-authoring-burgundy-qa-a140\\COMBINED-WINDOWS-QUALIFICATION.json",
+    "attribution": "Fresh final exact-candidate Windows execution and independent readback relayed by sole Windows owner; cloud did not read Windows filesystem",
+    "QA_scope_history": "Initial57-vs56 packet-folder-only count mistake preserved as QA scope history, not a source defect"
+  },
+  "Main_publication": "AUTHORIZED regular fast-forward; actual final pin recorded externally",
+  "publication_scope": "Documentation, qualified status, receipts and source inventory only relative to exact accepted a140. Code, tests, config, native, overlay, profiles and owner research must remain byte-identical.",
+  "historical_original_pending_qualification": "downloads/history/authoring-burgundy-qualified-a1408f3/qualification.json"
 }

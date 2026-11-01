@@ -1,17 +1,17 @@
-DLVA SOURCE EDITION 2026.10.31.7 — QUALIFIED SOURCE CHECKPOINT
+DLVA SOURCE EDITION 2026.10.31.7 — ACCEPTED AUTHORING/RESEARCH SUCCESSOR
 
-Exact source 8a231251abb3ec8b3807946619638c4af2371a27 passed Windows25source+6editor checks and57focused tests, zero errors/failures/skips. All391native files and the entire overlay are byte-equal to user-confirmedc3. Full545Windows suite, exact.7GUI and nativegameplay are unrun. See docs/QUALIFIED-SOURCE-20261031-7.json and the qualification receipt for exact scope.
+Exact a1408f3abc399437429fb21ce9a57f0d5f9d49d7 passed122 focused Windows tests,25source checks and6editor preflight checks, zero failures/errors/skips. All391 native files and overlay equal previous Main4cac. Full555 Windows, exact candidate GUI, native AI/gameplay and historical calibration remain unrun. Current scope: docs/QUALIFIED-SOURCE-20261101-AUTHORING-BURGUNDY.json.
 
-Clone/update MAIN with actual GitLFS payloads; no ZIP is required. Final publication changes only docs/receipts/inventory relative to qualified8a. The sole Windows writer safely synchronizes the existing canonical source and launcher to the final published Main pin with fresh process/dirty/hash guards. This text does not claim that desktop update already occurred or authorize overwriting loaded work.
+Clone/update MAIN with actual Git LFS payloads, excluding historical archives; no ZIP is required. Generic GitHub source exports may contain pointers. Final publication changes only docs/status/receipts/inventory relative to accepteda140. Existing .7 native manifests remain exact; check Git HEAD for source identity.
 
-Read README.md, docs/WINDOWS-VALIDATION-STATUS.md and integration/coordinator/POOL-MAP-CANDIDATE-20261101.json. Hydrate actual Git LFS assets, excluding historical archives. No ZIP is required. Do not use GitHub pointer-only exports as editor assets.
+Read README.md, docs/WINDOWS-VALIDATION-STATUS.md and integration/coordinator/AUTHORING-BURGUNDY-SCOPE.json. The sole Windows writer safely synchronizes the existing canonical source and launcher after publication with fresh process/dirty/hash guards. Current desktop/launcher remain4cac until that operation actually completes; cloud publication does not update or reload them.
 
-Read-only source preflight:
-  python -B tools/preflight_editor_source.py --root <source-root> --expected-commit <full-tested-source-SHA>
-The existing PowerShell launcher takes -SourceRoot -PythonExe -EditorExe -ExpectedCommit and optional -Launch; no invented editor arguments. Existing Documents\DLVA\Editor-Testing wrapper stays separately pinned by the Windows owner.
+Read-only preflight:
+  python -B tools/preflight_editor_source.py --root <source-root> --expected-commit <exact-full-source-SHA>
+The existing PowerShell launcher takes -SourceRoot -PythonExe -EditorExe -ExpectedCommit and optional -Launch; no invented editor arguments. Existing Documents\DLVA\Editor-Testing wrapper is separately pinned by its Windows owner.
 
-When safely qualified/selected, use <source-root>\data, campaign Ascendance_Editing, then Load. data/descr_sm_factions.txt belongs at data root,83063bytes/SHA90c7e3ed2b1c8c927b55818e5294477a2c9e8707d6ca729117d51c5587b5fa91; do not duplicate it into the campaign. Native regions4080x2040/type2/24bpp; heights8161x4081; HGT signedfloat32 retained.
+After safe synchronization/selection, use <source-root>\data, campaign Ascendance_Editing, then Load. data/descr_sm_factions.txt belongs at data root,83063bytes/SHA90c7e3ed2b1c8c927b55818e5294477a2c9e8707d6ca729117d51c5587b5fa91; do not duplicate it into the campaign. Native regions4080x2040/type2/24bpp; heights8161x4081; HGT signedfloat32 retained. This payload matches the user-confirmed English-label source; a new exact-folder GUI result is not claimed.
 
-OPTIONAL REVIEW ONLY: regional-maps/anatolian-region-v1 applies/reconstructs ONLY against e39441e0552e20cfdfa2eb29151af509b75e2e60 (.5), once only. NEVER apply it to this .7 or the .6 source, nor stack with another candidate. promotable=false. J04 is separately restricted to61422607177de62a4ea4b076778196146d21be43 once only. Neither packet is active here.
+OPTIONAL REVIEW ONLY: existing Anatolian packet applies ONLY to e39441e0552e20cfdfa2eb29151af509b75e2e60 (.5), once; never this source or a stacked packet. J04 has its separate614226 baseline. New map packets,4f02,prototype and PR21 are not included here. Geography must qualify before locations, then faction territories.
 
-Unsupported WinError1314 symlink-fixture setup and native gameplay gates remain. Editor loading is not campaign start, movement, end-turn or save/load certification. No UI binding, launch, installation/cache change or source-library import is requested by these instructions.
+WinError1314 symlink-fixture setup and native gameplay gates remain. No UI binding, launch, installation/cache change or source-library import is requested by these instructions. Guarded desktop/launcher parity is recorded outside Main after it actually completes.
