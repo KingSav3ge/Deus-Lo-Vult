@@ -182,7 +182,7 @@ for sheet in wb:
   for i in range(2,sheet.max_row+1):sheet.row_dimensions[i].height=100 if sheet.title in ['Faction Matrix','Profile Variants'] else 65
 wb.save(out/workbook_name)
 assert load_workbook(out/workbook_name,read_only=True)['Faction Matrix'].max_row==len(ids)+1
-inputs=['FACTION-ROSTER.csv',str(strat_path.relative_to(src)),str(xml_path.relative_to(src)),
+inputs=['FACTION-ROSTER.csv',strat_path.relative_to(src).as_posix(),xml_path.relative_to(src).as_posix(),
  'Ascendance_AI/personalities.json','Ascendance_AI/canonical_mapping.json',
  'historical-registry/tables/behaviour.csv','historical-registry/registry-editor-crosswalk.csv',
  'historical-registry/tables/sources.csv','CAMPAIGN-SUPPORT-POLICY.json']

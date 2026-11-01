@@ -4,7 +4,7 @@ This review branch contains actual map corrections from exact owner `84c87b9cbfe
 
 Ian's answered provisional Tios association is included: the unchanged coastal port at image `[3417,790]` / game `[3417,1249]` associates with Tios822. This is a testing fixture association; its historical harbor identity and final location remain provisional. Nayin's passable pocket is retained. No old full-raster packet is stacked.
 
-Combined Linux qualification passes616root tests and25source gates with SciPy imports blocked. Exact combined Windows/default launcher and editor opening remain pending. Main/desktop/launcher remain b3 until a separately qualified successor is accepted. [Current scope](docs/MAP-COMPLETION-CANDIDATE.md) and [owner recipe](validation/old-world-map-v1/README.md). This is a bounded correction, not completion of the Old World map or certification of native navigation/gameplay.
+The d5 Linux baseline passed616root tests and25source gates with SciPy imports blocked. Its Windows run passed25source/6preflight and110of111focused tests; the sole hold was cold matrix receipt-key formatting. This successor fixes the two keys and passes the extended cold-export regression plus16strict matrix checks. [Narrow successor scope](downloads/coherent-map-20261101/matrix-posix-successor.json). Exact successor Windows requalification and changed-map editor opening remain pending. Main/desktop/launcher remain b3 until a separately qualified successor is accepted. [Current scope](docs/MAP-COMPLETION-CANDIDATE.md) and [owner recipe](validation/old-world-map-v1/README.md). This is a bounded correction, not completion of the Old World map or certification of native navigation/gameplay.
 
 Review the pinned candidate independently and preserve unsaved or dirty work:
 

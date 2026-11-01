@@ -1,0 +1,111 @@
+{
+  "status": "MATRIX_POSIX_KEYS_FIXED_LINUX_COLD_PASS_WINDOWS_REQUALIFICATION_PENDING",
+  "predecessor_commit": "d5cc8de7d770f64f9789c77485eccedba2f148e9",
+  "candidate_branch": "dlva/integration/map-completion-20261101",
+  "production_change": "Only the two relative scenario/XML receipt-key expressions now call .as_posix(); strict verifier and actual source reads remain unchanged.",
+  "failed_Windows_predecessor": {
+    "attribution": "Sole Windows owner relay; cloud has not read the local Windows reports. Original reports preserved by that owner.",
+    "status": "NARROW_HOLD_ONE_MATRIX_COLD_EXPORT_TEST",
+    "source_checks_pass": 25,
+    "preflight_checks_pass": 6,
+    "declared_pwsh_nonlaunching_exit": 0,
+    "focused_tests_pass": 110,
+    "focused_tests_total": 111,
+    "errors": 0,
+    "skips": 0,
+    "environment": "Python3.12.14 cp1252/UTF8mode0; PYTHONPATH absent; no SciPy",
+    "complete_receipt": {
+      "bytes": 11031,
+      "sha256": "f39571307114fffef0bb44798777f5e05588492991b38cddf136354fea1c8c5d"
+    },
+    "diagnosis_sha256": "90d52161b84a95f547755fb6786e5e0e1206bdb410d0ee788877ea56e3d8a6ea"
+  },
+  "Linux_narrow_checks": {
+    "cold_export_tests": 1,
+    "actual_input_cp1252_default_and_Windows_relative_path_proxy": true,
+    "strict_generated_matrix_checks": 16,
+    "strict_current_matrix_checks": 16,
+    "negative_source_replay_controls": 3,
+    "native_or_fresh_Windows_qualification_claimed": false,
+    "strict_backslash_key_negative_controls": 3,
+    "source25_with_SciPy_blocked": 25
+  },
+  "matrix_input_readset": {
+    "FACTION-ROSTER.csv": {
+      "bytes": 36618,
+      "sha256": "146b67841d4ab7dd763b8977bc57165f268b0c10f59b05f963e9fd4949940b36"
+    },
+    "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt": {
+      "bytes": 81722,
+      "sha256": "1f2ffbe942bae3ddfd6f33d92ff0d1a4eff730bac18a61cc318123bbe8fd4bd3"
+    },
+    "data/descr_campaign_ai_db_ex.xml": {
+      "bytes": 1352550,
+      "sha256": "97d4aa69e2c59d3251b4f22fc44f258a7edab59c0391efdf93301144bb9055e4"
+    },
+    "Ascendance_AI/personalities.json": {
+      "bytes": 181866,
+      "sha256": "c9903882aa7c08040be591f6f5c3d4d39c1a7f0613d1165364d94df23693a789"
+    },
+    "Ascendance_AI/canonical_mapping.json": {
+      "bytes": 2477,
+      "sha256": "12e444ae80d81db967ff2eb7fac62caf4aa6c7af0c7cab4541ee6138c380a411"
+    },
+    "historical-registry/tables/behaviour.csv": {
+      "bytes": 19205,
+      "sha256": "8350bdf390b49d1ba40c61b7a12b54901c5d0c57b4ad2ee5e54ab1de2210224c"
+    },
+    "historical-registry/registry-editor-crosswalk.csv": {
+      "bytes": 74069,
+      "sha256": "589ed857886a37acf42a2a6eaef421e13c597ea849809af3bc39192e93e59f64"
+    },
+    "historical-registry/tables/sources.csv": {
+      "bytes": 32293,
+      "sha256": "e71b751cdb58e08f555e636a7523167c28a639b5a0d3b7519f6bc4f90e75d3fb"
+    },
+    "CAMPAIGN-SUPPORT-POLICY.json": {
+      "bytes": 939,
+      "sha256": "712822c2d0e155b4ee7301e30bf7f869ca9480494f844617925eb07fdfefe634"
+    },
+    "CURRENT-BUILD.json": {
+      "bytes": 75466,
+      "sha256": "3d7c6095b7bd36dea73b6ce03b0f149eab6f1cbe9524c221a2ed85ca967dbdff"
+    },
+    "CURRENT-REGION-CROSSWALK.json": {
+      "bytes": 921976,
+      "sha256": "3ecc54d6367739494505a544fddb0c6a2629223f7efd2f849d4d81a55fa3a8fd"
+    },
+    "repository-manifest.json": {
+      "bytes": 8641,
+      "sha256": "b592c237cc5522f1a19a4c17376421bb8c0d8574a07ed4bcd61063779335d6c1"
+    },
+    "historical-registry/faction-registry.json": {
+      "bytes": 704846,
+      "sha256": "1f44e5b8aebd9eeeb83e05da9e533f109352c309b78a91395de7ef900ee5ee9f"
+    },
+    "Ascendance_AI/data/descr_campaign_ai_db_ex.xml": {
+      "bytes": 1352550,
+      "sha256": "97d4aa69e2c59d3251b4f22fc44f258a7edab59c0391efdf93301144bb9055e4"
+    }
+  },
+  "all_14_inputs_byte_identical_to_d5": true,
+  "producer_after": {
+    "bytes": 17691,
+    "sha256": "fcac3460df0a8e45ae849aa5e6cc35e9d44f38e810f159824564345a414f874d"
+  },
+  "regression_after": {
+    "bytes": 4609,
+    "sha256": "1a116058e9adc8e9557157fd153b42b0a2a28e519e1decd3677ef361d03de04e"
+  },
+  "current_matrix_refresh": "Only SOURCE_RECEIPT.exporter_sha256 updated byte-in-place. Original14input hashes/collection context and allCSV/XLSX datasets preserved; not a new dataset generation.",
+  "actual391native_and_overlay_payload": "Unchanged from d5/84c; final source/preflight must recheck declared exact bytes. No raster or map recipe changes.",
+  "Windows_requalification": "PENDING_EXACT_SUCCESSOR; rerun the fixed cold-export test and appropriate default source/preflight/nonlaunching checks. Original110passing tests/component84c remain scoped evidence, not a claimed fresh full Windows suite.",
+  "prior_Linux_root_suite": "616tests actually ran against d5 implementation. This successor runs the extended affected cold test and strict matrix checker;616is not claimed as freshly rerun.",
+  "whole_OldWorld_complete": false,
+  "Kizilirmak_feature_gate": "OPEN",
+  "exact_changed_map_editor_open": "PENDING",
+  "native_gameplay": false,
+  "new_archives": 0,
+  "source_library_actions": 0,
+  "final_clean_pin_checks": "External publication receipt binds final source25/preflight6 results without a self-referential source commit."
+}
