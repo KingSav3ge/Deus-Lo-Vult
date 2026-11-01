@@ -1,0 +1,1260 @@
+{
+  "baseline_commit": "c8881a316448547b57436c8ca2e889a7af652ec4",
+  "status": "DIAGNOSED_SOURCE_ENCODING_AND_BANK_ALIAS_NATIVE_RULE_UNRESOLVED",
+  "encoding": {
+    "TGA_type": 2,
+    "TGA_bpp": 24,
+    "TGA_dimensions": [
+      8161,
+      4081
+    ],
+    "TGA_descriptor": 0,
+    "HGT_header_endian": "little",
+    "HGT_scalar_type": "IEEE754 float32 little-endian",
+    "HGT_stored_rows": "south-to-north; reversed for image coordinates",
+    "nodes_checked": 33305041,
+    "signed_TGA_HGT_decode_mismatches": 0,
+    "nonfinite_HGT_values": 0,
+    "invalid_signs": 0,
+    "declared_max_land_height": 9511.272,
+    "declared_min_sea_height": -3122.256,
+    "land_gray_quantum_source_metres": 37.29910588235295,
+    "declared_fractal_multiplier": 0.5,
+    "native_engine_height_scale_verified": false,
+    "fractal_application_to_river_mesh_verified": false
+  },
+  "registration": {
+    "region_centre_to_node": "(2*x+1,2*y+1)",
+    "node_world": "edge+(i,-j)*resolution/2",
+    "projection_origin_includes521crop": true,
+    "regional_projected_step_m": 5146.083829366276,
+    "node_projected_step_m": 2573.041914683138,
+    "projected_metres_not_equal_ground_distance": true,
+    "engine_river_mesh_sample_convention_verified": false
+  },
+  "pinned_raw_tile_receipts": [
+    {
+      "archive_member": "terrain-cache/terrarium/5/16/11.png",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/5/16/11.png",
+      "path": "terrarium/5/16/11.png",
+      "bytes": 87345,
+      "sha256": "08bd81fcdfa625ce4e207063949420054024d8881a4dd72dee1297cbd83ff4bb",
+      "headers": {
+        "last-modified": "Wed, 29 Nov 2017 22:25:04 GMT",
+        "etag": "\"870827f1b81f479b3f944f4b22e8fac1\"",
+        "content-length": "87345"
+      }
+    },
+    {
+      "archive_member": "terrain-cache/terrarium/7/66/45.png",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/66/45.png",
+      "path": "terrarium/7/66/45.png",
+      "bytes": 102807,
+      "sha256": "058ac8c71951f0a01a3b22d9e74e81cb529038464912b8a4b07009dfd5d73949",
+      "headers": {
+        "content-length": "102807",
+        "last-modified": "Wed, 15 Nov 2017 20:58:48 GMT",
+        "etag": "\"e9b46292281e53b959b22de552e98202\""
+      }
+    },
+    {
+      "archive_member": "terrain-cache/terrarium/8/132/90.png",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/132/90.png",
+      "path": "terrarium/8/132/90.png",
+      "bytes": 83981,
+      "sha256": "0103278d19df2392e733da279e80863c1abb0df2c58d5ccff0c5047f23d672fb",
+      "headers": {
+        "last-modified": "Wed, 15 Nov 2017 20:58:49 GMT",
+        "etag": "\"7d432d8ae6f8b44a41a0a14cf218e6fc\"",
+        "content-length": "83981"
+      }
+    },
+    {
+      "archive_member": "terrain-cache/terrarium/8/133/90.png",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/133/90.png",
+      "path": "terrarium/8/133/90.png",
+      "bytes": 99364,
+      "sha256": "f911d5a290e7e8f0fff3850a59cd4ccd78f834a310d169bdf5f19784f86a8331",
+      "headers": {
+        "last-modified": "Wed, 15 Nov 2017 21:05:07 GMT",
+        "etag": "\"7d06d8b21c64ff6addd87f346ce932be\"",
+        "content-length": "99364"
+      }
+    }
+  ],
+  "representative_samples": [
+    {
+      "name": "lower_centre",
+      "native_image_xy": [
+        2975.0,
+        693.0
+      ],
+      "physical_node_xy": [
+        5951.0,
+        1387.0
+      ],
+      "wgs84_lon_lat": [
+        7.194865138161233,
+        46.17693275308413
+      ],
+      "native_HGT_bilinear_on_declared_node_grid_m": 783.28125,
+      "raw_provider_direct_m": {
+        "5": 774.48657147285,
+        "7": 472.9562463614553,
+        "8": 472.73820446824834
+      },
+      "cached_physical_grid_bilinear_m": {
+        "5": 774.486572265625,
+        "7": 472.95623779296875,
+        "8": 472.7381896972656
+      },
+      "gray_RGB_at_exact_integer_node": [
+        21,
+        21,
+        21
+      ]
+    },
+    {
+      "name": "higher_centre",
+      "native_image_xy": [
+        2974.0,
+        693.0
+      ],
+      "physical_node_xy": [
+        5949.0,
+        1387.0
+      ],
+      "wgs84_lon_lat": [
+        7.133583911405039,
+        46.17693275308413
+      ],
+      "native_HGT_bilinear_on_declared_node_grid_m": 1566.5625,
+      "raw_provider_direct_m": {
+        "5": 1547.9711366782078,
+        "7": 1779.9970001093477,
+        "8": 1782.783099124687
+      },
+      "cached_physical_grid_bilinear_m": {
+        "5": 1547.97119140625,
+        "7": 1779.9969482421875,
+        "8": 1782.7830810546875
+      },
+      "gray_RGB_at_exact_integer_node": [
+        42,
+        42,
+        42
+      ]
+    },
+    {
+      "name": "nearest_Swiss_curve",
+      "native_image_xy": [
+        2974.432410305351,
+        693.5993601210627
+      ],
+      "physical_node_xy": [
+        5949.864820610702,
+        1388.1987202421253
+      ],
+      "wgs84_lon_lat": [
+        7.1479469086370395,
+        46.14747600956177
+      ],
+      "native_HGT_bilinear_on_declared_node_grid_m": 1065.2436705452728,
+      "raw_provider_direct_m": {
+        "5": 1049.2224809795123,
+        "7": 462.44158537155545,
+        "8": 466.6977846612751
+      },
+      "cached_physical_grid_bilinear_m": {
+        "5": 1056.8886006565517,
+        "7": 506.3382818764752,
+        "8": 493.4053919498524
+      },
+      "gray_RGB_at_exact_integer_node": null
+    }
+  ],
+  "transects": {
+    "bank_normal_to_Swiss_curve": {
+      "native_image_xy": [
+        [
+          2975.163761099727,
+          694.6130790246873
+        ],
+        [
+          2975.127193560008,
+          694.562393079506
+        ],
+        [
+          2975.090626020289,
+          694.5117071343249
+        ],
+        [
+          2975.0540584805703,
+          694.4610211891436
+        ],
+        [
+          2975.0174909408515,
+          694.4103352439623
+        ],
+        [
+          2974.9809234011327,
+          694.3596492987812
+        ],
+        [
+          2974.944355861414,
+          694.3089633535999
+        ],
+        [
+          2974.907788321695,
+          694.2582774084186
+        ],
+        [
+          2974.8712207819763,
+          694.2075914632375
+        ],
+        [
+          2974.8346532422574,
+          694.1569055180562
+        ],
+        [
+          2974.7980857025386,
+          694.106219572875
+        ],
+        [
+          2974.76151816282,
+          694.0555336276938
+        ],
+        [
+          2974.724950623101,
+          694.0048476825125
+        ],
+        [
+          2974.6883830833826,
+          693.9541617373313
+        ],
+        [
+          2974.651815543664,
+          693.9034757921501
+        ],
+        [
+          2974.615248003945,
+          693.8527898469688
+        ],
+        [
+          2974.578680464226,
+          693.8021039017876
+        ],
+        [
+          2974.5421129245074,
+          693.7514179566064
+        ],
+        [
+          2974.5055453847885,
+          693.7007320114251
+        ],
+        [
+          2974.4689778450697,
+          693.6500460662439
+        ],
+        [
+          2974.432410305351,
+          693.5993601210627
+        ],
+        [
+          2974.395842765632,
+          693.5486741758814
+        ],
+        [
+          2974.3592752259133,
+          693.4979882307002
+        ],
+        [
+          2974.3227076861945,
+          693.447302285519
+        ],
+        [
+          2974.2861401464756,
+          693.3966163403377
+        ],
+        [
+          2974.249572606757,
+          693.3459303951565
+        ],
+        [
+          2974.213005067038,
+          693.2952444499753
+        ],
+        [
+          2974.176437527319,
+          693.244558504794
+        ],
+        [
+          2974.139869987601,
+          693.1938725596128
+        ],
+        [
+          2974.103302447882,
+          693.1431866144316
+        ],
+        [
+          2974.066734908163,
+          693.0925006692503
+        ],
+        [
+          2974.0301673684444,
+          693.0418147240691
+        ],
+        [
+          2973.9935998287256,
+          692.9911287788879
+        ],
+        [
+          2973.9570322890067,
+          692.9404428337067
+        ],
+        [
+          2973.920464749288,
+          692.8897568885254
+        ],
+        [
+          2973.883897209569,
+          692.8390709433442
+        ],
+        [
+          2973.8473296698503,
+          692.788384998163
+        ],
+        [
+          2973.8107621301315,
+          692.7376990529817
+        ],
+        [
+          2973.7741945904127,
+          692.6870131078005
+        ],
+        [
+          2973.737627050694,
+          692.6363271626193
+        ],
+        [
+          2973.701059510975,
+          692.585641217438
+        ]
+      ],
+      "native_HGT_grid_bilinear_m": [
+        1296.9743612689574,
+        1272.9490883481192,
+        1248.37075662586,
+        1216.7951091225673,
+        1183.7092706958158,
+        1155.2210315021844,
+        1132.2565778400563,
+        1111.5043620986698,
+        1092.9643842780426,
+        1076.636644378138,
+        1062.521142398987,
+        1050.6178783405637,
+        1040.9268522028822,
+        1028.2947284830466,
+        1019.436291398453,
+        1015.0023292503337,
+        1014.9928420386906,
+        1019.4078297635142,
+        1028.2472924248118,
+        1044.5198981278527,
+        1065.2436705452728,
+        1089.8388581927293,
+        1118.2632224927977,
+        1149.2495467757062,
+        1183.5542274872228,
+        1221.1772646273134,
+        1262.1186581960421,
+        1306.3784081933786,
+        1353.9565146189166,
+        1404.8529774734448,
+        1459.0677967565812,
+        1516.6009724682692,
+        1575.2821612414934,
+        1624.1273808873423,
+        1671.3134259389776,
+        1716.8402963963485,
+        1760.707992259412,
+        1802.9165135282562,
+        1843.4658602028362,
+        1882.356032283114,
+        1919.5870297691672
+      ],
+      "raw_provider_m": {
+        "5": [
+          1284.198868645619,
+          1256.7889477442704,
+          1230.0698462288415,
+          1204.0416037146128,
+          1178.7042597824518,
+          1154.0578539801943,
+          1130.1024258207344,
+          1106.8380147852545,
+          1084.264660320791,
+          1064.8920764188183,
+          1050.5806466557028,
+          1038.8461633282004,
+          1029.6887726142616,
+          1023.1086205653728,
+          1019.1058531090381,
+          1017.6806160472638,
+          1018.8330550572556,
+          1022.5633156909649,
+          1028.871543375462,
+          1037.7578834127166,
+          1049.2224809795123,
+          1068.0012684921564,
+          1104.8166648368729,
+          1143.5468650492621,
+          1184.1919766277806,
+          1226.7521069757563,
+          1270.97744222059,
+          1316.0814040706987,
+          1362.2003427511397,
+          1409.334314900987,
+          1457.483377107966,
+          1506.6475859118914,
+          1556.8269978022286,
+          1607.9971480762629,
+          1656.9002728317178,
+          1704.3702977112177,
+          1750.4071425671746,
+          1795.0107273218314,
+          1838.1809719681428,
+          1879.917796567877,
+          1920.221121253222
+        ],
+        "7": [
+          1213.1325773303681,
+          1321.0524099274057,
+          1416.7740895333159,
+          1509.1001908998285,
+          1589.6737141347216,
+          1661.6655018377821,
+          1710.659778744261,
+          1736.6552375433937,
+          1575.0024940083504,
+          1404.1105898221,
+          1226.7011042298311,
+          1064.666343530112,
+          900.6951689815367,
+          743.9179648030848,
+          631.9284724844015,
+          543.9118093662345,
+          474.99414638393336,
+          463.2884438031294,
+          462.61665918870904,
+          462.5237869038579,
+          462.44158537155545,
+          461.86614590520463,
+          464.7443465372653,
+          557.5704548787295,
+          695.7128518688172,
+          843.4162744979474,
+          1024.2029230884693,
+          1215.1537669211357,
+          1400.829039905892,
+          1526.1304867033405,
+          1595.0856858919499,
+          1695.4668712561743,
+          1792.1300491730692,
+          1864.983206446752,
+          1943.8461477306585,
+          2053.725956305304,
+          2178.94844240479,
+          2287.0115766537206,
+          2320.4179757638935,
+          2258.816114858801,
+          2168.0451219603074
+        ],
+        "8": [
+          1275.8072560659855,
+          1358.9180902254184,
+          1402.3365756012913,
+          1482.7415639254612,
+          1602.9596422008635,
+          1725.0333193890633,
+          1744.0975964965144,
+          1680.6673788321891,
+          1563.9664487797595,
+          1413.0869476221308,
+          1240.6515569880476,
+          1047.6284410708126,
+          879.9443637375997,
+          725.193244815295,
+          588.4289137879896,
+          494.0906854941061,
+          464.68725874122197,
+          462.5636609795399,
+          461.10534425873374,
+          463.35324018782774,
+          466.6977846612751,
+          464.53452882505206,
+          463.8099203689103,
+          465.75218175859163,
+          625.4143325788042,
+          830.602816691887,
+          1088.310573186582,
+          1233.7021665220461,
+          1354.5313482569727,
+          1504.0178214329408,
+          1622.9646482085363,
+          1728.162766046752,
+          1792.571599763174,
+          1850.1304778347612,
+          1948.9721296855878,
+          2058.819207790707,
+          2175.384075720841,
+          2279.4761267869753,
+          2287.237469294834,
+          2219.071092816387,
+          2123.8758604027958
+        ]
+      },
+      "cached_grid_bilinear_m": {
+        "5": [
+          1289.2380275113278,
+          1263.684349857804,
+          1237.5959434737572,
+          1206.1853197082169,
+          1173.489304498661,
+          1145.0861658450297,
+          1122.1057144073543,
+          1101.2949808094083,
+          1082.6539650512082,
+          1066.1826671327183,
+          1051.8810870539692,
+          1039.7492248149356,
+          1029.7870804156312,
+          1017.1017606423887,
+          1008.3890248596647,
+          1004.2828592491466,
+          1004.7832638108355,
+          1009.8902385447244,
+          1019.6037834508195,
+          1036.193624453514,
+          1056.8886006565517,
+          1081.2085578887493,
+          1109.1643416630056,
+          1140.6727772917616,
+          1175.1622848225456,
+          1212.6328642553217,
+          1253.0845155901595,
+          1296.5172388270253,
+          1342.9310339655349,
+          1392.3259010064357,
+          1444.7018399493647,
+          1500.058850794266,
+          1557.191456523999,
+          1608.7924538739405,
+          1658.5565182014718,
+          1706.4836495065365,
+          1752.5738477890895,
+          1796.8271130492253,
+          1839.2434452868952,
+          1879.8228445020593,
+          1918.5653106947998
+        ],
+        "7": [
+          1407.1922497314208,
+          1457.995820805381,
+          1510.8351745860075,
+          1494.610115534508,
+          1450.2696729961071,
+          1401.1089674760378,
+          1347.0264828658858,
+          1285.2388008231133,
+          1215.7459213478114,
+          1138.5478444398063,
+          1053.6445700992892,
+          961.0360983260514,
+          860.7224291201929,
+          776.1107546571174,
+          702.6865819540865,
+          638.7989684650822,
+          584.4479141901487,
+          539.6334191291867,
+          504.35548328225116,
+          500.6509692089841,
+          506.3382818764752,
+          517.1431414613884,
+          536.6893990135519,
+          648.1482962602273,
+          763.0262847795473,
+          881.3233645712944,
+          1003.039535635899,
+          1128.1747979731479,
+          1256.7291515824595,
+          1388.702596464972,
+          1524.0951326201287,
+          1662.9067600476897,
+          1788.2475937327556,
+          1833.7921477927403,
+          1876.6206421951986,
+          1916.733076940117,
+          1954.1294520274923,
+          1988.8097674573328,
+          2020.7740232296328,
+          2050.0222193443997,
+          2076.5543558016225
+        ],
+        "8": [
+          1407.8501601773949,
+          1451.5447421293923,
+          1494.3588942318675,
+          1467.0676995235353,
+          1414.7417865558841,
+          1366.7702182719797,
+          1318.7581422948574,
+          1261.2746429300862,
+          1194.3197201777489,
+          1117.8933740376897,
+          1031.995604510086,
+          936.626411594739,
+          831.7857952917428,
+          744.2740177314196,
+          669.5165180960496,
+          605.6528853055609,
+          552.683119359987,
+          510.6072202592493,
+          479.42518800339303,
+          482.14921237459697,
+          493.4053919498524,
+          508.5489058796147,
+          531.1566461368286,
+          643.8987479614509,
+          759.9610180445386,
+          879.3434563858685,
+          1002.046062985883,
+          1128.0688378443633,
+          1257.4117809607442,
+          1390.0748923361302,
+          1526.0581719699817,
+          1665.3616198620534,
+          1791.3649466795862,
+          1838.274042701618,
+          1881.5685562584722,
+          1921.2484873501332,
+          1957.3138359766003,
+          1989.7646021378778,
+          2018.6007858339613,
+          2043.8223870648635,
+          2065.429405830564
+        ]
+      }
+    },
+    "between_the_two_native_centres": {
+      "native_image_xy": [
+        [
+          2975.0,
+          693.0
+        ],
+        [
+          2974.9375,
+          693.0
+        ],
+        [
+          2974.875,
+          693.0
+        ],
+        [
+          2974.8125,
+          693.0
+        ],
+        [
+          2974.75,
+          693.0
+        ],
+        [
+          2974.6875,
+          693.0
+        ],
+        [
+          2974.625,
+          693.0
+        ],
+        [
+          2974.5625,
+          693.0
+        ],
+        [
+          2974.5,
+          693.0
+        ],
+        [
+          2974.4375,
+          693.0
+        ],
+        [
+          2974.375,
+          693.0
+        ],
+        [
+          2974.3125,
+          693.0
+        ],
+        [
+          2974.25,
+          693.0
+        ],
+        [
+          2974.1875,
+          693.0
+        ],
+        [
+          2974.125,
+          693.0
+        ],
+        [
+          2974.0625,
+          693.0
+        ],
+        [
+          2974.0,
+          693.0
+        ]
+      ],
+      "native_HGT_grid_bilinear_m": [
+        783.28125,
+        820.5803527832031,
+        857.8794555664062,
+        895.1785583496094,
+        932.4776611328125,
+        969.7767639160156,
+        1007.0758666992188,
+        1044.3749694824219,
+        1081.674072265625,
+        1142.2851257324219,
+        1202.8961791992188,
+        1263.5072326660156,
+        1324.1182861328125,
+        1384.7293395996094,
+        1445.3403930664062,
+        1505.9514465332031,
+        1566.5625
+      ],
+      "raw_provider_m": {
+        "5": [
+          774.48657147285,
+          775.8772671213691,
+          777.267962769888,
+          803.8979329904386,
+          862.7033600133059,
+          921.5087870361731,
+          980.3142140590404,
+          1039.1196410819075,
+          1097.9250681047747,
+          1156.7304951276421,
+          1215.5359221505091,
+          1274.3413491733766,
+          1333.1467761962435,
+          1391.952203219111,
+          1450.7576302419782,
+          1499.5415321831297,
+          1547.9711366782078
+        ],
+        "7": [
+          472.9562463614553,
+          473.69612140805435,
+          542.8049461653943,
+          621.7868530817829,
+          701.1304772350038,
+          847.3708689987416,
+          993.6112607624796,
+          1141.8004854232906,
+          1302.2719122546619,
+          1462.743339086033,
+          1611.8378568287274,
+          1729.938271010938,
+          1848.0386851931494,
+          1886.9066864001265,
+          1806.9613875391206,
+          1727.0160886772803,
+          1779.9970001093477
+        ],
+        "8": [
+          472.73820446824834,
+          504.5520724521051,
+          559.8838676716008,
+          637.792657352812,
+          747.92243226716,
+          877.6440269813465,
+          1025.1804953973517,
+          1170.558529404071,
+          1332.9724904931586,
+          1519.4380539702622,
+          1688.2311220039157,
+          1839.1454402938737,
+          1950.3152538297745,
+          1870.0595038914657,
+          1708.3719460692469,
+          1603.180088210463,
+          1782.783099124687
+        ]
+      },
+      "cached_grid_bilinear_m": {
+        "5": [
+          774.486572265625,
+          814.9163818359375,
+          855.34619140625,
+          895.7760009765625,
+          936.205810546875,
+          976.6356201171875,
+          1017.0654296875,
+          1057.4952392578125,
+          1097.925048828125,
+          1154.1808166503906,
+          1210.4365844726562,
+          1266.6923522949219,
+          1322.9481201171875,
+          1379.2038879394531,
+          1435.4596557617188,
+          1491.7154235839844,
+          1547.97119140625
+        ],
+        "7": [
+          472.95623779296875,
+          576.6207046508789,
+          680.2851715087891,
+          783.9496383666992,
+          887.6141052246094,
+          991.2785720825195,
+          1094.9430389404297,
+          1198.6075057983398,
+          1302.27197265625,
+          1361.9875946044922,
+          1421.7032165527344,
+          1481.4188385009766,
+          1541.1344604492188,
+          1600.850082397461,
+          1660.5657043457031,
+          1720.2813262939453,
+          1779.9969482421875
+        ],
+        "8": [
+          472.7381896972656,
+          580.2674827575684,
+          687.7967758178711,
+          795.3260688781738,
+          902.8553619384766,
+          1010.3846549987793,
+          1117.913948059082,
+          1225.4432411193848,
+          1332.9725341796875,
+          1389.1988525390625,
+          1445.4251708984375,
+          1501.6514892578125,
+          1557.8778076171875,
+          1614.1041259765625,
+          1670.3304443359375,
+          1726.5567626953125,
+          1782.7830810546875
+        ]
+      }
+    }
+  },
+  "hypothetical_sampling_offsets": [
+    {
+      "physical_node_offset_from_region_centre": [
+        -1,
+        -1
+      ],
+      "lower_sample_m": 1342.767822265625,
+      "higher_sample_m": 2051.450927734375,
+      "signed_step_m": 708.68310546875,
+      "engine_uses_this_rule": false
+    },
+    {
+      "physical_node_offset_from_region_centre": [
+        0,
+        -1
+      ],
+      "lower_sample_m": 1007.0758666992188,
+      "higher_sample_m": 1790.3570556640625,
+      "signed_step_m": 783.2811889648438,
+      "engine_uses_this_rule": false
+    },
+    {
+      "physical_node_offset_from_region_centre": [
+        1,
+        -1
+      ],
+      "lower_sample_m": 820.580322265625,
+      "higher_sample_m": 1342.767822265625,
+      "signed_step_m": 522.1875,
+      "engine_uses_this_rule": false
+    },
+    {
+      "physical_node_offset_from_region_centre": [
+        -1,
+        0
+      ],
+      "lower_sample_m": 1081.674072265625,
+      "higher_sample_m": 1939.553466796875,
+      "signed_step_m": 857.87939453125,
+      "engine_uses_this_rule": false
+    },
+    {
+      "physical_node_offset_from_region_centre": [
+        0,
+        0
+      ],
+      "lower_sample_m": 783.28125,
+      "higher_sample_m": 1566.5625,
+      "signed_step_m": 783.28125,
+      "engine_uses_this_rule": false
+    },
+    {
+      "physical_node_offset_from_region_centre": [
+        1,
+        0
+      ],
+      "lower_sample_m": 745.9821166992188,
+      "higher_sample_m": 1081.674072265625,
+      "signed_step_m": 335.69195556640625,
+      "engine_uses_this_rule": false
+    },
+    {
+      "physical_node_offset_from_region_centre": [
+        -1,
+        1
+      ],
+      "lower_sample_m": 1044.375,
+      "higher_sample_m": 1491.9642333984375,
+      "signed_step_m": 447.5892333984375,
+      "engine_uses_this_rule": false
+    },
+    {
+      "physical_node_offset_from_region_centre": [
+        0,
+        1
+      ],
+      "lower_sample_m": 820.580322265625,
+      "higher_sample_m": 1305.46875,
+      "signed_step_m": 484.888427734375,
+      "engine_uses_this_rule": false
+    },
+    {
+      "physical_node_offset_from_region_centre": [
+        1,
+        1
+      ],
+      "lower_sample_m": 1044.375,
+      "higher_sample_m": 1044.375,
+      "signed_step_m": 0.0,
+      "engine_uses_this_rule": false
+    }
+  ],
+  "immutable_F03_readonly_context": {
+    "source_commit": "d266ffc363c27898f2f65e463200e5105886a267",
+    "virtual_native_sha256": "5b3bf2241d6fa53228a60a19d13ddfb33faf91506d0e1f16cda31406f91b78d6",
+    "profile": {
+      "accumulated_positive_rise_m": 4438.593719482422,
+      "maximum_positive_step_m": 783.28125
+    },
+    "edge_retained": true,
+    "context_written_or_applied": false
+  },
+  "official_height_snapshot": {
+    "source": "Swiss federal geo.admin.ch point-height service",
+    "documentation_url": "https://docs.geo.admin.ch/access-data/get-point-height.html",
+    "captured_utc": "2026-11-01T02:48:14.026251+00:00",
+    "attribution": "\u00a9swisstopo",
+    "method": "Documented GET height endpoint, explicit EPSG:2056 LV95; geographic transform; modern terrain observations only.",
+    "vertical_datum": "Not supplied in point responses; no sub-metre cross-datum accuracy inferred",
+    "source_ancestry_caution": "Independent service/retrieval, not proof of statistically independent underlying surveys versus Terrarium EU-DEM sources.",
+    "measurements": [
+      {
+        "name": "lower_native_centre",
+        "native_image_xy": [
+          2975.0,
+          693.0
+        ],
+        "wgs84_lon_lat": [
+          7.194865138161233,
+          46.17693275308413
+        ],
+        "lv95_easting_northing": [
+          2581174.3897079383,
+          1113969.877406416
+        ],
+        "url": "https://api3.geo.admin.ch/rest/services/height?easting=2581174.390&northing=1113969.877&sr=2056",
+        "request_coordinate_rounding_m": 0.001,
+        "status": 200,
+        "height_m": 476.1,
+        "raw_body_utf8": "{\"height\":\"476.1\"}\n",
+        "body_sha256": "8dba3073e3aec3dd141f61779c9e6d135874f7da3c9db1116e070da8964675d8",
+        "headers": {
+          "content-type": "application/json",
+          "date": "Sun, 01 Nov 2026 02:48:13 GMT"
+        }
+      },
+      {
+        "name": "higher_native_centre",
+        "native_image_xy": [
+          2974.0,
+          693.0
+        ],
+        "wgs84_lon_lat": [
+          7.133583911405039,
+          46.17693275308413
+        ],
+        "lv95_easting_northing": [
+          2576442.0579297543,
+          1113986.4986952813
+        ],
+        "url": "https://api3.geo.admin.ch/rest/services/height?easting=2576442.058&northing=1113986.499&sr=2056",
+        "request_coordinate_rounding_m": 0.001,
+        "status": 200,
+        "height_m": 1811.2,
+        "raw_body_utf8": "{\"height\":\"1811.2\"}\n",
+        "body_sha256": "63cc390c99ac0519aeea5afa61c1b1951f53506296a60471838f622ca91a3b3f",
+        "headers": {
+          "content-type": "application/json",
+          "date": "Sun, 01 Nov 2026 02:48:13 GMT"
+        }
+      },
+      {
+        "name": "nearest_frozen_Swiss_curve_to_higher_centre",
+        "native_image_xy": [
+          2974.432410305351,
+          693.5993601210627
+        ],
+        "wgs84_lon_lat": [
+          7.1479469086370395,
+          46.14747600956177
+        ],
+        "lv95_easting_northing": [
+          2577539.032044365,
+          1110707.7087131208
+        ],
+        "url": "https://api3.geo.admin.ch/rest/services/height?easting=2577539.032&northing=1110707.709&sr=2056",
+        "request_coordinate_rounding_m": 0.001,
+        "status": 200,
+        "height_m": 460.0,
+        "raw_body_utf8": "{\"height\":\"460.0\"}\n",
+        "body_sha256": "9bc859067e26703dc349fb4b125650b6a7e39b560e05e1a748799da4e5bc4792",
+        "headers": {
+          "content-type": "application/json",
+          "date": "Sun, 01 Nov 2026 02:48:13 GMT"
+        }
+      }
+    ]
+  },
+  "geometry_corner_experiment": {
+    "native_edits_written": false,
+    "remove_blue": [
+      2974,
+      693
+    ],
+    "add_blue": [
+      2975,
+      694
+    ],
+    "source_component_nodes": 35,
+    "trial_component_nodes": 35,
+    "source_centre_profile": {
+      "accumulated_positive_rise_m": 4848.883941650391,
+      "maximum_positive_step_m": 783.28125
+    },
+    "trial_centre_profile": {
+      "accumulated_positive_rise_m": 4363.995513916016,
+      "maximum_positive_step_m": 447.58929443359375
+    },
+    "full_source_reverse_coverage": {
+      "Swiss": {
+        "complete_source_samples": 1284,
+        "regressed_samples": 8,
+        "first_regressions": [
+          {
+            "sample_microtiles": [
+              2973950864,
+              693911200
+            ],
+            "before_squared_microtiles": 2414346496,
+            "after_squared_microtiles": 7885440000
+          },
+          {
+            "sample_microtiles": [
+              2973997438,
+              693886293
+            ],
+            "before_squared_microtiles": 6563844,
+            "after_squared_microtiles": 12929281849
+          },
+          {
+            "sample_microtiles": [
+              2974044013,
+              693861386
+            ],
+            "before_squared_microtiles": 1937144169,
+            "after_squared_microtiles": 19213840996
+          },
+          {
+            "sample_microtiles": [
+              2974069863,
+              693850296
+            ],
+            "before_squared_microtiles": 4880838769,
+            "after_squared_microtiles": 22411287616
+          },
+          {
+            "sample_microtiles": [
+              2974104146,
+              693841017
+            ],
+            "before_squared_microtiles": 10846389316,
+            "after_squared_microtiles": 25275594289
+          },
+          {
+            "sample_microtiles": [
+              2974130188,
+              693832684
+            ],
+            "before_squared_microtiles": 16948915344,
+            "after_squared_microtiles": 27994643856
+          },
+          {
+            "sample_microtiles": [
+              2974156230,
+              693824352
+            ],
+            "before_squared_microtiles": 24407812900,
+            "after_squared_microtiles": 30852219904
+          },
+          {
+            "sample_microtiles": [
+              2974195897,
+              693804044
+            ],
+            "before_squared_microtiles": 38375634609,
+            "after_squared_microtiles": 38398753936
+          }
+        ]
+      },
+      "NaturalEarth": {
+        "complete_source_samples": 533,
+        "regressed_samples": 22,
+        "first_regressions": [
+          {
+            "sample_microtiles": [
+              2973886012,
+              693828750
+            ],
+            "before_squared_microtiles": 12993264144,
+            "after_squared_microtiles": 29326562500
+          },
+          {
+            "sample_microtiles": [
+              2973935663,
+              693787078
+            ],
+            "before_squared_microtiles": 4139249569,
+            "after_squared_microtiles": 45335778084
+          },
+          {
+            "sample_microtiles": [
+              2973985315,
+              693745405
+            ],
+            "before_squared_microtiles": 215649225,
+            "after_squared_microtiles": 64818614025
+          },
+          {
+            "sample_microtiles": [
+              2974034967,
+              693703733
+            ],
+            "before_squared_microtiles": 1222691089,
+            "after_squared_microtiles": 87774135289
+          },
+          {
+            "sample_microtiles": [
+              2974084618,
+              693662060
+            ],
+            "before_squared_microtiles": 7160205924,
+            "after_squared_microtiles": 114203443600
+          },
+          {
+            "sample_microtiles": [
+              2974134270,
+              693620388
+            ],
+            "before_squared_microtiles": 18028432900,
+            "after_squared_microtiles": 144105270544
+          },
+          {
+            "sample_microtiles": [
+              2974183922,
+              693578716
+            ],
+            "before_squared_microtiles": 33827302084,
+            "after_squared_microtiles": 177480208656
+          },
+          {
+            "sample_microtiles": [
+              2974233574,
+              693537043
+            ],
+            "before_squared_microtiles": 54556813476,
+            "after_squared_microtiles": 214329183849
+          },
+          {
+            "sample_microtiles": [
+              2974283226,
+              693495371
+            ],
+            "before_squared_microtiles": 80216967076,
+            "after_squared_microtiles": 254650427641
+          },
+          {
+            "sample_microtiles": [
+              2974332877,
+              693453698
+            ],
+            "before_squared_microtiles": 110807097129,
+            "after_squared_microtiles": 298445875204
+          },
+          {
+            "sample_microtiles": [
+              2974382529,
+              693412026
+            ],
+            "before_squared_microtiles": 146328435841,
+            "after_squared_microtiles": 345713424676
+          },
+          {
+            "sample_microtiles": [
+              2974432181,
+              693370354
+            ],
+            "before_squared_microtiles": 137162085316,
+            "after_squared_microtiles": 322418416761
+          }
+        ]
+      }
+    },
+    "geometry_coverage_gate_passed": false
+  },
+  "conclusion": [
+    "Encoding and declared grid registration explain all33,305,041 values exactly; the783.28125m centre rise is not sign/endian/crop/units corruption.",
+    "Both problematic node heights equal rounded frozen zoom5 DEM samples. Finer cached/raw DEM and independently retrieved official point heights place the high centre on a real hillside, not the river.",
+    "The river symbol grid samples locations kilometres from the modern valley. Native interpolation/carving/vertical transforms are not established by source-only centre or minimum-node metrics.",
+    "No terrain flattening/correction is staged. Lowering the high bank to force monotonic centres would contradict the elevation evidence.",
+    "Continue a separate evidence-supported Old World alignment gap; towns/ports/faction holdings stay downstream."
+  ],
+  "limits": [
+    "DEM zoom7 and8 share a provider hierarchy; the official service is a separate retrieval but underlying survey independence and cross-datum sub-metre accuracy are not certified.",
+    "Bilinear traces and nine offset samples are source-space diagnostics, not assertions about engine river rendering or pathfinding.",
+    "Modern river geometry is not a surveyed medieval channel. Native rendering/gameplay and map/location readiness remain unqualified."
+  ],
+  "native_files_modified": false,
+  "new_terrain_candidate": false,
+  "held_packets_applied": false,
+  "geography_ready_for_locations": false
+}
