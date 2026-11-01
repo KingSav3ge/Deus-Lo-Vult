@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "dbd334d250792cdf4dba6fa96ed160dd4eafc201",
+  "main_observed_commit": "c8881a316448547b57436c8ca2e889a7af652ec4",
+  "registry_context_ids": [
+    "DLVA-0044",
+    "DLVA-0045",
+    "DLVA-0057"
+  ],
+  "new_canonical_ids": [],
+  "reference_date": "1435-09-21",
+  "claims": [
+    {
+      "claim_id": "COS-C01",
+      "source_id": "COS-01",
+      "source_layer": "PRINTED_TREATY_TEXT",
+      "printed_pages": [
+        139
+      ],
+      "pdf_pages_one_based": [
+        150
+      ],
+      "article": "Somme grant, continued",
+      "claim": "The printed Somme grant reserves faith/homage, ressort and sovereignty to the king. This is a reservation within that grant, not a waiver of those rights across all Burgundian possessions.",
+      "supports": [
+        "somme.reading_in_printed_edition",
+        "somme.interpretation"
+      ],
+      "excerpt": "fors les",
+      "uncertainty": "The compared modern October transcription reads sors. Neither edition establishes the letters of an original manuscript inspected here; the instruments and their witnesses differ."
+    },
+    {
+      "claim_id": "COS-C02",
+      "source_id": "COS-01",
+      "source_layer": "PRINTED_TREATY_TEXT",
+      "printed_pages": [
+        143,
+        144
+      ],
+      "pdf_pages_one_based": [
+        154,
+        155
+      ],
+      "article": "28",
+      "claim": "Philip receives a personal exemption for the specified present, granted and inherited lands within the kingdom of France. If the king dies first Philip must render the due obligations to the successor; if Philip dies first his heirs must render them to the king. The exemption is not hereditary or perpetual.",
+      "supports": [
+        "homage.personal_only",
+        "homage.land_scope",
+        "homage.succession_branches"
+      ],
+      "excerpt": "de sa personne",
+      "uncertainty": "These are the printed terms of the delegates treaty. A separately inspected final royal ratification remains outstanding; no implementation or evidence of subsequent performance is asserted."
+    },
+    {
+      "claim_id": "COS-C03",
+      "source_id": "COS-01",
+      "source_layer": "PRINTED_TREATY_TEXT",
+      "printed_pages": [
+        144
+      ],
+      "pdf_pages_one_based": [
+        155
+      ],
+      "article": "29",
+      "claim": "The duke is to name and recognize the French king as sovereign lord without prejudice to the personal exemption; the acknowledgment is limited to lands and lordships held in the kingdom of France. It cannot assign one French relationship to the entire composite or the imperial County of Burgundy.",
+      "supports": [
+        "recognition.compatible_with_personal_exemption",
+        "recognition.land_scope"
+      ],
+      "excerpt": "ne se estendent",
+      "uncertainty": "French-scope wording does not itself establish the County of Burgundy imperial relationship; that distinction is separately sourced in the earlier identity review."
+    },
+    {
+      "claim_id": "COS-C04",
+      "source_id": "COS-01",
+      "source_layer": "EDITORIAL_COMMENTARY",
+      "printed_pages": [
+        118,
+        151
+      ],
+      "pdf_pages_one_based": [
+        129,
+        162
+      ],
+      "article": "Introduction; p.151 note 2",
+      "claim": "Cosneau reports royal ratification on 10 December 1435 and refers to Olivier de La Marche, volume I, p.210. His introduction distinguishes the ratified charter edition from the delegates instrument printed here. The ratification instrument itself has not been inspected in this batch.",
+      "supports": [
+        "ratification.reported_date",
+        "ratification.evidence_layer",
+        "witness_review.ratification_referral"
+      ],
+      "excerpt": "10 déc.",
+      "uncertainty": "An editorial date and referral are not an independently consulted ratification instrument or proof of its exact clauses."
+    }
+  ],
+  "somme": {
+    "reading_in_printed_edition": "fors",
+    "comparison_source_id": "ARR-01",
+    "comparison_term_id": "ARR-T04",
+    "comparison_reading_preserved": "sors",
+    "interpretation": "ROYAL_RIGHTS_RESERVED_WITHIN_THIS_GRANT",
+    "manuscript_lettering_verified": false,
+    "whole_burgundian_framework_status_inferred": false
+  },
+  "homage": {
+    "personal_only": true,
+    "hereditary_exemption": false,
+    "land_scope": "SPECIFIED_LANDS_WITHIN_KINGDOM_OF_FRANCE",
+    "succession_branches": [
+      {
+        "first_death": "FRENCH_KING",
+        "obligor": "PHILIP",
+        "recipient": "KINGS_SON_AND_CROWN_SUCCESSOR",
+        "result": "DUE_OBLIGATIONS_RESUME"
+      },
+      {
+        "first_death": "PHILIP",
+        "obligor": "DUKES_HEIRS_AND_SUCCESSORS",
+        "recipient": "FRENCH_KING",
+        "result": "DUE_OBLIGATIONS_RESUME"
+      }
+    ],
+    "automatic_homage_for_imperial_county": false,
+    "native_event_implemented": false
+  },
+  "recognition": {
+    "compatible_with_personal_exemption": true,
+    "land_scope": "LANDS_HELD_IN_KINGDOM_OF_FRANCE",
+    "all_composite_possessions_given_one_overlord": false,
+    "imperial_county_relationship_established_by_this_clause": false
+  },
+  "ratification": {
+    "reported_date": "1435-12-10",
+    "evidence_layer": "EDITORIAL_COMMENTARY",
+    "status": "REPORTED_REFERRAL_NOT_INSPECTED_ROYAL_INSTRUMENT",
+    "royal_instrument_inspected": false,
+    "exact_ratification_clauses_established": false,
+    "final_royal_ratification_hold_closed": false
+  },
+  "witness_review": {
+    "printed_edition_basis_as_reported": "BNF galerie des Chartes no.406; p.151 note 4: Chartes de Colbert,203",
+    "earlier_BUR06_edition_basis_as_reported": "Copy B, ADN B304 no.15658; original A BNF Colbert365 no.203 described",
+    "same_203_original_possible": true,
+    "old_and_modern_shelfmark_equivalence_verified": false,
+    "independent_manuscript_corroboration_claimed": false,
+    "ratification_referral": "Olivier de La Marche, ed. H. Beaune and J. d’Arbaumont, volume I, p.210; Cosneau p.118 describes a Cote-d’Or charter behind that edition",
+    "ratification_referral_consulted": false,
+    "original_medieval_manuscript_images_inspected": false,
+    "printed_book_page_images_inspected": [
+      129,
+      150,
+      154,
+      155,
+      162
+    ]
+  },
+  "personality_rationale": {
+    "reference_date": "1435-09-21",
+    "claim_ids": [
+      "COS-C01",
+      "COS-C02",
+      "COS-C03"
+    ],
+    "status": "HISTORICAL_INFERENCE_NOT_MEASURED_TEMPERAMENT",
+    "rationale": "The terms distinguish negotiated personal privilege, retained royal rights and future obligations. A dated bargaining rationale can recognize those relationships without assigning all Burgundy a permanently loyal or disloyal persona. This does not measure Philip’s temperament or settle the collective behavior of every constituent.",
+    "native_profile_key": null,
+    "numeric_controls": {},
+    "runtime_implemented": false
+  },
+  "integration_boundary": {
+    "historical_dates_are_activation_gates": false,
+    "historical_1428_start_state_added": false,
+    "native_slots_changed": [],
+    "native_ownership_assignments": [],
+    "native_profile_changes": [],
+    "runtime_implemented": false,
+    "unpublished_campaign_candidate_imported": false,
+    "placement_dependency_order": [
+      "qualified_geography",
+      "qualified_locations_and_ports",
+      "territorial_faction_assignments"
+    ]
+  }
+}
