@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "tested_source_commit": "27037500dccb4befb2fb691701794ea452c0ad95",
+  "research_tests_executed": 33,
+  "research_tests_passed": 33,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "test_commands": [
+    {
+      "packet": "inventory",
+      "executed": 11,
+      "passed": 11,
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "historical-registry/research/burgundy-receipt-inventory-v1",
+        "-p",
+        "test_inventory.py",
+        "-v"
+      ],
+      "log_sha256": "a773737d1a50b44f696eeb9bd03f76217e496ff2012b9675dcabd796200210d1"
+    },
+    {
+      "packet": "identity",
+      "executed": 7,
+      "passed": 7,
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "historical-registry/research/burgundy-identity-review-v1",
+        "-p",
+        "test_review.py",
+        "-v"
+      ],
+      "log_sha256": "944d80f0b1638a4f5b3713d02e93e5d11eeb889234e31d68a808608e9cef225a"
+    },
+    {
+      "packet": "terms",
+      "executed": 7,
+      "passed": 7,
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "historical-registry/research/burgundy-arras-1435-terms-v1",
+        "-p",
+        "test_review.py",
+        "-v"
+      ],
+      "log_sha256": "9ed07861c894c8c5ba39309fc73fa31842fd9feec38aebd01b12e0ba2a04fa9d"
+    },
+    {
+      "packet": "primary",
+      "executed": 8,
+      "passed": 8,
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "historical-registry/research/burgundy-arras-primary-edition-v1",
+        "-p",
+        "test_scope.py",
+        "-v"
+      ],
+      "log_sha256": "b45321b017a734df215f347d74e8648c6554717de99e8c6a9d0f7ecf6ae6438b"
+    }
+  ],
+  "full_verifiers": [
+    {
+      "packet": "identity",
+      "passed": 19,
+      "total": 19
+    },
+    {
+      "packet": "terms",
+      "passed": 20,
+      "total": 20
+    },
+    {
+      "packet": "primary",
+      "passed": 14,
+      "total": 14
+    }
+  ],
+  "active_native_data_written": false
+}

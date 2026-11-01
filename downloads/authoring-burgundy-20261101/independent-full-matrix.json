@@ -1,0 +1,801 @@
+{
+  "pin": "27037500dccb4befb2fb691701794ea452c0ad95",
+  "mutation_scope": "Deep-copy parsed model and change only the named receipt array/row; full verifier and real protected context",
+  "results": [
+    {
+      "packet": "identity",
+      "required_count": 3,
+      "positive_cases": 2,
+      "negative_cases": 40,
+      "checker_sha256": "0aed87534a12d7cb8ccb60f97917ed1c4719e5bd292483432589a2f4a7e181a2",
+      "results": [
+        {
+          "case": "original",
+          "actual": "PASS",
+          "checks_passed": 19,
+          "checks_total": 19,
+          "failed_checks": []
+        },
+        {
+          "case": "reordered",
+          "actual": "PASS",
+          "checks_passed": 19,
+          "checks_total": 19,
+          "failed_checks": []
+        },
+        {
+          "case": "missing:historical-registry/faction-registry.json",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "missing:historical-registry/research/dynamic-faction-pool-v1/starting_roster_evidence.json",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "missing:historical-registry/research/dynamic-faction-pool-v1/source_inputs/DLVA_Nine_Campaign_Faction_Rosters_v1.xlsx",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "empty",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "duplicate_append",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "same_count_duplicate",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "unexpected_valid_hash_append",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "same_count_unexpected_valid_hash",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "non_list:None",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "non_list:{}",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "non_list:''",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "non_list:False",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "non_list:3",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "missing_inventory_field",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "non_row:None",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "non_row:[]",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "non_row:'row'",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "typed:bytes:True",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "typed:bytes:False",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "typed:bytes:-1",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "typed:bytes:1.0",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "typed:bytes:'704846'",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "typed:bytes:None",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "typed:path:None",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "typed:path:7",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "typed:path:[]",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "typed:path:'../faction-registry.json'",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "typed:sha256:None",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "typed:sha256:1",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "typed:sha256:[]",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "typed:sha256:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "typed:sha256:'gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg'",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "typed:sha256:'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "typed:sha256:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "missing_row_field:path",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "missing_row_field:bytes",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "missing_row_field:sha256",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "extra_row_field",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "wrong_actual_fingerprint:bytes",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        },
+        {
+          "case": "wrong_actual_fingerprint:sha256",
+          "actual": "FAIL",
+          "checks_passed": 18,
+          "checks_total": 19,
+          "failed_checks": [
+            "input_fingerprints_current"
+          ]
+        }
+      ]
+    },
+    {
+      "packet": "terms",
+      "required_count": 6,
+      "positive_cases": 2,
+      "negative_cases": 43,
+      "checker_sha256": "743f8c47bade25cf005a7222c58a710528b09cf7314c21915b9187104541a56b",
+      "results": [
+        {
+          "case": "original",
+          "actual": "PASS",
+          "checks_passed": 20,
+          "checks_total": 20,
+          "failed_checks": []
+        },
+        {
+          "case": "reordered",
+          "actual": "PASS",
+          "checks_passed": 20,
+          "checks_total": 20,
+          "failed_checks": []
+        },
+        {
+          "case": "missing:historical-registry/faction-registry.json",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "missing:historical-registry/research/burgundy-identity-review-v1/review.json",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "missing:historical-registry/research/burgundy-identity-review-v1/claims.json",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "missing:Ascendance_AI/build.py",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "missing:Ascendance_AI/personalities.json",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "missing:Ascendance_AI/canonical_mapping.json",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "empty",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "duplicate_append",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "same_count_duplicate",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "unexpected_valid_hash_append",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "same_count_unexpected_valid_hash",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "non_list:None",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "non_list:{}",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "non_list:''",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "non_list:False",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "non_list:3",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "missing_inventory_field",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "non_row:None",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "non_row:[]",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "non_row:'row'",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "typed:bytes:True",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "typed:bytes:False",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "typed:bytes:-1",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "typed:bytes:1.0",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "typed:bytes:'704846'",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "typed:bytes:None",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "typed:path:None",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "typed:path:7",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "typed:path:[]",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "typed:path:'../faction-registry.json'",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "typed:sha256:None",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "typed:sha256:1",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "typed:sha256:[]",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "typed:sha256:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "typed:sha256:'gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg'",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "typed:sha256:'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "typed:sha256:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "missing_row_field:path",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "missing_row_field:bytes",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "missing_row_field:sha256",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "extra_row_field",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "wrong_actual_fingerprint:bytes",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        },
+        {
+          "case": "wrong_actual_fingerprint:sha256",
+          "actual": "FAIL",
+          "checks_passed": 19,
+          "checks_total": 20,
+          "failed_checks": [
+            "protected_inputs_keep_exact_fingerprints"
+          ]
+        }
+      ]
+    }
+  ],
+  "native_tested": false,
+  "windows_tested": false
+}
