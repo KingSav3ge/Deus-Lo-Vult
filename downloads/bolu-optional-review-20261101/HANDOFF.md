@@ -1,3 +1,13 @@
+# Accepted Main OPTIONAL REVIEW source — native activation held
+
+Exactaf46e3f748ca38f3aa684c03a71cca5497ce03ff passed actual combinedWindows25true source+6preflight,strict75packet,delivered28/24,identity15API and fresh integratedcold28/24 on the explicit originalcd25 profile. Unchanged component24map/11identity regressions,16physical/18+8baseline,raw28/fine10 were reused after exact code/fixture/input equivalence; no false fresh claim. ReceiptSHAccbce2de8a6d386474e15a70c53ead5dc6e1333259bd0be2da524d8c208331fd.
+
+The visible map is unchanged. All391active native files and85owner files remain exact; candidate payloads stay underdelivery/candidate. Native_promotable=false and allmarker/corridor/shoreline/river/access/frontier/placement holds remain. Full555Windows,GUI/native tests unrun. Current scope: ../../docs/QUALIFIED-SOURCE-20261101-BOLU-OPTIONAL.json.
+
+Final publication is coordinator docs/status/receipts/inventory-only relative to qualifiedaf46. Maincd25 fallback is retained; no newedition/ZIP/activation/PRapproval. Canonical Windows/launcher synchronization occurs only through the existing sole writer after finalpin, with parity recorded externally. Old pendingqualification/HANDOFF are byte-exact in downloads/history/bolu-optional-qualified-af46e3f; the oldqualificationSHA isb0e30a2220deef7c212638fae9f66639b55af2d5d4358c57f5a19fcaf52df502.
+
+The following preparation handoff is dated context, not the current pending state.
+
 # Optional Bolu source integration — native activation held
 
 Branch `dlva/integration/bolu-review-20261101`; tested source `be06ce1f673c741da2017ecb4c9cbcfa9565c23e` on protected Main `cd25dcbf4a99e652f0adf759a3afed986041047a`. Exact map component `9bcc94e2e8485f5b56d116a1a14c5652d467d2ab` and semantic annex `0ecaa4914b05b7d2b574847f873e69e53595ddbb` remain immutable:76mapfiles (75sealedmembers+manifest),9annexfiles,8existingprotectedinputs.

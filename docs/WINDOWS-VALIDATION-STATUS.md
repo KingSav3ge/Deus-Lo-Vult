@@ -1,3 +1,15 @@
+# Accepted optional Bolu-source Windows scope
+
+Exact **af46e3f748ca38f3aa684c03a71cca5497ce03ff** passed the correct tools/verify_current.py with exactly25true gates and6preflight gates in clean detachedGit staging. Fresh packet75,deliveredcandidate28/area24,identity15API and integratedcodecold28/24 pass on the declared originalcd25profile. Map24/identity11 regressions,physical16/baseline18+8,raw28/fine10 were reused only after exact consumed-code/fixture/input equivalence. Full555Windows,GUI andnative tests remain unrun.
+
+ReceiptSHA **ccbce2de8a6d386474e15a70c53ead5dc6e1333259bd0be2da524d8c208331fd**; staticinclusionSHA **2d8b348d2e90ab5cff6eb50a23a1135e356bbe7869065213d5ff6a1eddc81ccd**, relayed by the sole Windows owner. The cloud did not read that filesystem. The first command's8-checkboundary/count-label mismatch was caught; correct25gatechecker actually ran. This is preserved QA scope history, not a source defect/hidden failed test.
+
+The Windows scope reports2,538stagedfiles and2,324requiredPACKAGEinventoryrows. Those rows exclude self/currentreport: the independent source-binding count including those two entries is2,326. All76map+nineannex files are exact; all391activeNative/overlay/ownership/coordinates/rootcrosswalk remain unchanged. Four held/download pointers remain outside native/requiredpayloads. The visiblemap is unchanged; native_promotable=false and alllocalmarker/corridor/shoreline/river/access/placement holds remain.
+
+Current [machine-readable scope](QUALIFIED-SOURCE-20261101-BOLU-OPTIONAL.json). Original owner subtrees and historical Windows preparation JSON stay exact. Final publication is coordinator docs/status/receipts/inventory-only relative to qualifiedaf46; later canonical/launcher parity stays external.
+
+The following is inheritedcd25 authoring/research and earlier history. Its counts/pins are not relabeled as fresh optional-source execution.
+
 # Accepted authoring/Burgundy successor Windows scope
 
 Actual final source **`a1408f3abc399437429fb21ce9a57f0d5f9d49d7`** independently PASSED on Windows:122 focused tests (19naming,4native-baseline,23pool/UTF8/cold/provenance,43AI,33research),25 source checks and6 editor preflight checks; zero failures/errors/skips. Full research verifiers19/19,20/20,14/14;4 valid receipts and89 negative controls behave correctly. AI109profiles/872decisions+8controls pass. Fresh actual93-actor scenario/XML/report bytes equal Main's builder using identical input paths.

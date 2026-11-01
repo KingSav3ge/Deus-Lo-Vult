@@ -2,7 +2,7 @@
 
 Protected Main/cloud/desktop/launcher checkpoint: `cd25dcbf4a99e652f0adf759a3afed986041047a`, clean and hydrated. Exact Windows-qualified sourcea140 passed122 focused tests; final publication/native equivalence and canonical25source+6preflight passed separately. All391 active native files remain exact. Exactcd25 GUI, full555Windows and native gameplay remain unrun. Older .6/.7 preparation holds are dated context, not current source blockers.
 
-This branch, `dlva/integration/bolu-review-20261101`, integrates two immutable OPTIONAL REVIEW sources for combined qualification: Bolu packet9bcc94e and semantic annex0ecaa491. It performs no native amendment or active rebind. [Exact current integration judgment](../integration/coordinator/BOLU-OPTIONAL-REVIEW-SCOPE.json). Main stays protected until a later independently accepted source step.
+Main now includes two immutable OPTIONAL REVIEW sources accepted at combinedWindows pin `af46e3f748ca38f3aa684c03a71cca5497ce03ff`: Bolu packet9bcc94e and semantic annex0ecaa491. Fresh Windows25source/6preflight, packet75, delivered28/24, identity15API and integrated cold28/24 pass. Other exact component regressions/physical/raw/fine checks were reused honestly. This changes no active native files, visible map or binding. [Current acceptance](QUALIFIED-SOURCE-20261101-BOLU-OPTIONAL.json) and [source-preparation integration judgment](../integration/coordinator/BOLU-OPTIONAL-REVIEW-SCOPE.json). The next native activation still needs its own explicit local decision; this publication is not that action.
 
 ## Local order and measurable dependencies
 
