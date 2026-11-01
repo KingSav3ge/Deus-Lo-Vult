@@ -23,6 +23,17 @@ REGIONS = 'world/maps/base/map_regions.tga'
 FEATURES = 'world/maps/base/map_features.tga'
 CROSSWALK = 'CURRENT-REGION-CROSSWALK.json'
 REGION_CONTRACT = 'REGION-COUNT-CONTRACT.json'
+KIZ_FOLDER = 'validation/kizilirmak-map-amendment-b2'
+KIZ_RECEIPT = KIZ_FOLDER + '/changes.json'
+KIZ_BASELINE_COMMIT = 'b2bc11f4b32ddcc8e771ec8c8ffe50a3b9dd406d'
+KIZ_OWNER_COMMIT = 'a856a6279b71890f10970788756f1956aaa2517a'
+KIZ_BASELINE_BUILD = {'bytes': 75466, 'sha256':
+    '3d7c6095b7bd36dea73b6ce03b0f149eab6f1cbe9524c221a2ed85ca967dbdff'}
+KIZ_PARENT_RECEIPT = {'bytes': 808728, 'sha256':
+    '943f722666d8256226e0f3fb5505e4f5c9fadd595166143073a892d4ac44b1aa'}
+KIZ_FEATURE_OUTPUT = {'bytes': 24969644, 'sha256':
+    'a52b6f0d2e41c6ba885bac2690e580365270004eca6ce7b4ffb09cb2ca3ecd0e'}
+KIZ_SOURCE, KIZ_TERMINAL = (3530, 822), (3486, 784)
 BASELINE_REGION_CONTRACT = {'bytes': 558538, 'sha256':
     '24acd8586dc8416c71d8e182e64f1eda7213771a2a6009a1b3efd075cd533443'}
 PROVISIONAL_TIOS_ASSOCIATION = {
@@ -238,6 +249,107 @@ def rollback_route_features(raw, pixels, width, height):
     return bytes(restored)
 
 
+def rollback_kizilirmak(raw, pixels, crossings, width, height):
+    """Undo a closed schematic source/crossing profile, without a geometry claim."""
+    header = struct.pack('<BBBHHBHHHHBB', 0, 0, 2, 0, 0, 0, 0, 0, width, height, 24, 0)
+    require(len(raw) == 18 + 3 * width * height + 26 and raw[:18] == header,
+            'Kizilirmak TGA header or length differs')
+    require(type(pixels) is list and len(pixels) == 201, 'Kizilirmak requires201 declared cells')
+    restored, path, colors = bytearray(raw), [], {}
+    def point(value):
+        require(type(value) is list and len(value) == 2 and all(type(v) is int for v in value),
+                'Invalid Kizilirmak coordinates')
+        x, y = value
+        require(0 <= x < width and 0 <= y < height, 'Kizilirmak coordinate outside frame')
+        return x, y
+    for row in pixels:
+        require(type(row) is dict and set(row) ==
+                {'image_xy', 'game_xy', 'before_RGB', 'after_RGB'}, 'Invalid Kizilirmak pixel row')
+        x, y = point(row['image_xy'])
+        require(point(row['game_xy']) == (x, height - 1 - y), 'Kizilirmak game coordinates differ')
+        before, after = rgb(row['before_RGB']), rgb(row['after_RGB'])
+        require((x, y) not in colors and before == (0, 0, 0)
+                and after in {(0, 0, 255), (0, 255, 255), (255, 255, 255)},
+                'Kizilirmak duplicate, before color or feature category differs')
+        offset = 18 + 3 * ((height - 1 - y) * width + x)
+        require(raw[offset:offset + 3] == bytes(after[::-1]), 'Kizilirmak after-value differs')
+        restored[offset:offset + 3] = b'\0\0\0'
+        path.append((x, y)); colors[(x, y)] = after
+    require(Counter(colors.values()) == {(0, 0, 255): 180, (0, 255, 255): 20, (255, 255, 255): 1}
+            and path[0] == KIZ_SOURCE and path[-1] == KIZ_TERMINAL
+            and colors[path[0]] == (255, 255, 255), 'Kizilirmak source/color/terminal profile differs')
+    require(all(abs(a[0] - b[0]) + abs(a[1] - b[1]) == 1 for a, b in zip(path, path[1:])),
+            'Kizilirmak ordered path is not cardinal')
+    for i, (x, y) in enumerate(path):
+        degree = sum((x + dx, y + dy) in colors for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)))
+        require(degree == (1 if i in (0, 200) else 2), 'Kizilirmak path branches or loops')
+    require(type(crossings) is list and len(crossings) == 12, 'Kizilirmak requires12 generic opportunities')
+    cyan = {p for p, c in colors.items() if c == (0, 255, 255)}
+    positions = {p: i for i, p in enumerate(path)}
+    anchors, listed = [], []
+    for site in crossings:
+        require(type(site) is dict and set(site) == {'anchor_image_xy', 'span_image_xy'},
+                'Invalid Kizilirmak crossing row')
+        anchor, span = point(site['anchor_image_xy']), site['span_image_xy']
+        require(type(span) is list and len(span) in (1, 2), 'Invalid generic crossing span')
+        span = [point(p) for p in span]
+        require(anchor in span and all(p in cyan for p in span) and len(set(span)) == len(span)
+                and (len(span) == 1 or abs(span[0][0] - span[1][0]) + abs(span[0][1] - span[1][1]) == 1),
+                'Generic crossing is not a distinct one/two-cell cyan span')
+        anchors.append(positions[anchor]); listed.extend(span)
+    require(len(listed) == len(set(listed)) == 20 and set(listed) == cyan,
+            'Generic crossing inventory does not cover exactly20 cyan cells')
+    require(all(abs(a - b) >= 16 for i, a in enumerate(anchors) for b in anchors[i + 1:]),
+            'Generic crossing anchors violate16-edge spacing')
+    return bytes(restored)
+
+
+def unwind_kizilirmak(root, current):
+    """Verify the newest exact delta before supplying an older local proof view."""
+    if not current.get('kizilirmak_map_amendment'):
+        return current, None, None
+    require(current['kizilirmak_map_amendment'] == KIZ_RECEIPT
+            and current.get('kizilirmak_map_amendment_owner_commit') == KIZ_OWNER_COMMIT,
+            'Kizilirmak admission is not the selected exact owner')
+    raw = read_file(root, KIZ_FOLDER + '/baseline/CURRENT-BUILD.json')
+    require(fingerprint(raw) == KIZ_BASELINE_BUILD, 'Frozen b2 build differs')
+    baseline = strict_json(raw)
+    require(fingerprint(read_file(root, RECEIPT)) == KIZ_PARENT_RECEIPT,
+            'Existing b3 amendment receipt differs from accepted b2')
+    for key in ('frame', 'counts', 'region_map_amendment', 'region_map_amendment_owner_commit', 'map_refinement'):
+        require(json.dumps(current.get(key), sort_keys=True) == json.dumps(baseline.get(key), sort_keys=True),
+                'Kizilirmak changed predecessor binding: ' + key)
+    require(current.get('native_data_changed_from_previous_edition') is True,
+            'Kizilirmak native-change declaration missing')
+    native, before = current['native_data'], baseline['native_data']
+    require(type(native) is dict and len(native) == 391 and set(native) == set(before),
+            'Kizilirmak native inventory differs')
+    for item in native.values(): record(item)
+    require({name for name in native if native[name] != before[name]} == {FEATURES},
+            'Kizilirmak changed an undeclared native identity')
+    receipt = strict_json(read_file(root, KIZ_RECEIPT))
+    require(type(receipt) is dict and set(receipt) ==
+            {'schema', 'baseline_commit', 'owner_commit', 'feature_map', 'pixels', 'generic_crossings'}
+            and receipt['schema'] == 'dlva-kizilirmak-feature-amendment/1'
+            and receipt['baseline_commit'] == KIZ_BASELINE_COMMIT and receipt['owner_commit'] == KIZ_OWNER_COMMIT,
+            'Wrong Kizilirmak receipt schema or identity')
+    item = receipt['feature_map']
+    require(type(item) is dict and set(item) == {'before', 'after'}
+            and record(item['before']) == before[FEATURES]
+            and record(item['after']) == native[FEATURES] == KIZ_FEATURE_OUTPUT,
+            'Kizilirmak feature identities differ')
+    actual = read_file(root, 'data/' + FEATURES)
+    require(fingerprint(actual) == KIZ_FEATURE_OUTPUT, 'Actual Kizilirmak features differ')
+    restored = rollback_kizilirmak(actual, receipt['pixels'], receipt['generic_crossings'],
+                                   current['frame']['width'], current['frame']['height'])
+    require(fingerprint(restored) == before[FEATURES], 'Kizilirmak delta does not reconstruct exact b2 features')
+    report = {'status': 'PASS_EXACT_B2_FEATURE_ROLLBACK', 'baseline_commit': KIZ_BASELINE_COMMIT,
+              'owner_commit': KIZ_OWNER_COMMIT, 'changed_pixels': 201, 'changed_channel_bytes': 223,
+              'generic_crossing_opportunities': 12, 'cyan_cells': 20,
+              'actual_all_native_hashes_checked_here': False, 'physical_banks_or_navigation_qualified_here': False}
+    return dict(current, native_data=before), restored, report
+
+
 def amended_region_contract(before_raw, source, target, item):
     """Change one pin in place, its schema and one added chain pointer only."""
     expected = strict_json(before_raw)
@@ -313,6 +425,7 @@ def reconstruct(root=ROOT):
     root = Path(root)
     current = strict_json(read_file(root, 'CURRENT-BUILD.json'))
     require(type(current) is dict, 'Current build must be a JSON object')
+    current, prefix_features, prefix_report = unwind_kizilirmak(root, current)
     require(current.get('region_map_amendment') == RECEIPT,
             'The b3 region amendment profile is not selected')
     snapshots = {}
@@ -364,7 +477,8 @@ def reconstruct(root=ROOT):
                 and item['kind'] == 'six_route_only_black_blue_cells'
                 and record(item['before']) == before_native[FEATURES]
                 and record(item['after']) == native[FEATURES], 'Feature manifest or profile differs')
-        actual_features = read_file(root, 'data/' + FEATURES)
+        actual_features = (prefix_features if prefix_features is not None
+                           else read_file(root, 'data/' + FEATURES))
         require(fingerprint(actual_features) == native[FEATURES], 'Current feature bytes differ')
         restored_features = rollback_route_features(actual_features, receipt['feature_pixels'],
                            current['frame']['width'], current['frame']['height'])
@@ -393,6 +507,9 @@ def reconstruct(root=ROOT):
               'other_declared_native_records_unchanged': True,
               'actual_all_native_hashes_checked_here': False,
               'geographic_or_editor_native_runtime_qualification': False}
+    if prefix_report is not None:
+        report['upstream_Kizilirmak_amendment'] = prefix_report
+        report['total_changed_feature_pixels_from_b3'] = 207
     return Predecessor(baseline, restored, restored_cw, report, region_contract, restored_features)
 
 

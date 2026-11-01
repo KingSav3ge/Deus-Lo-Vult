@@ -211,6 +211,21 @@ def verify(root=ROOT):
             require(native_choice.get('region_map_amendment_applied') is True
                     and native_choice.get('native_geography_changed') is True,
                     'Region amendment incorrectly declared unchanged')
+        if b.get('kizilirmak_map_amendment'):
+            from verify_region_map_amendment import KIZ_BASELINE_COMMIT, KIZ_RECEIPT, KIZ_OWNER_COMMIT, FEATURES
+            require(region_amendment is not None
+                    and region_amendment.report.get('upstream_Kizilirmak_amendment', {}).get('status')
+                    == 'PASS_EXACT_B2_FEATURE_ROLLBACK'
+                    and m.get('kizilirmak_map_amendment') == {
+                        'baseline': KIZ_BASELINE_COMMIT, 'receipt': KIZ_RECEIPT,
+                        'owner_commit': KIZ_OWNER_COMMIT, 'changed_native_paths': [FEATURES],
+                        'parent_region_receipt': RECEIPT}
+                    and native_choice.get('kizilirmak_map_amendment_applied') is True,
+                    'Explicit Kizilirmak predecessor/profile differs')
+        else:
+            require(not m.get('kizilirmak_map_amendment')
+                    and not native_choice.get('kizilirmak_map_amendment_applied'),
+                    'Unselected Kizilirmak profile declared active')
         false_flags(native_choice, ['map_packet_applied'])
         false_flags(m['held_merged_map_source'], ['canonical_native_applied'])
         require(m['held_merged_map_source'].get('qualification_not_inferred_from_merge') is True,
