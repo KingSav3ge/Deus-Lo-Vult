@@ -1,0 +1,111 @@
+{
+  "status": "LATER_MANUAL_NATIVE_GATE_BLOCKED_UNRUN",
+  "current_benchmark_source": "cd25dcbf4a99e652f0adf759a3afed986041047a",
+  "inherited_diagnosis_pin": "11cfecd06e6d9c7f1facc655feaa5c32b2781d59",
+  "inherited_case_source": "4cac49448cf89e734ff06c945ae0b9a94c608cd2",
+  "source_native_bytes_equal_current": true,
+  "old_whole_source_or_engine_qualification_transferred": false,
+  "inherited_source_case": {
+    "source_pin": "4cac49448cf89e734ff06c945ae0b9a94c608cd2",
+    "image_bridge_xy": [
+      [
+        3496,
+        1007
+      ],
+      [
+        3497,
+        1007
+      ],
+      [
+        3498,
+        1007
+      ],
+      [
+        3499,
+        1007
+      ],
+      [
+        3500,
+        1007
+      ],
+      [
+        3501,
+        1007
+      ]
+    ],
+    "game_bridge_xy": [
+      [
+        3496,
+        1032
+      ],
+      [
+        3497,
+        1032
+      ],
+      [
+        3498,
+        1032
+      ],
+      [
+        3499,
+        1032
+      ],
+      [
+        3500,
+        1032
+      ],
+      [
+        3501,
+        1032
+      ]
+    ],
+    "source_HGT_centres": [
+      37.29910659790039,
+      -12.244141578674316,
+      -12.244141578674316,
+      -12.244141578674316,
+      -12.244141578674316,
+      37.29910659790039
+    ],
+    "unobserved": [
+      "actual two-way army crossing",
+      "local naval transit",
+      "bridge rendering/clearance",
+      "compiled-map/cache identity on intended engine"
+    ],
+    "source_heights_are_not_bridge_deck_heights": true,
+    "no_new_game_launch_or_install_authorized_by_this_case": true
+  },
+  "north_water_image_xy": [
+    3494,
+    995
+  ],
+  "south_water_image_xy": [
+    3511,
+    1033
+  ],
+  "north_water_game_xy": [
+    3494,
+    1044
+  ],
+  "south_water_game_xy": [
+    3511,
+    1006
+  ],
+  "local_static_water_path_edges": 55,
+  "prerequisites_before_any_later_manual_test": [
+    "Record the exact intended engine executable path, SHA256, version/build and launcher command/config; the Campaign Editor is not the gameplay engine.",
+    "Record exact source commit, CURRENT-BUILD SHA and all391 native sizes/hashes, plus13 base files. Current case selectscd25; any future changed source needs explicit requalification.",
+    "Record selected mod/data root and campaign/save paths and actual loaded map/compiled-cache paths, sizes, timestamps and hashes. Source-matched compiled cache must be proven; unknown or stale identity blocks the test. Do not delete caches to guess.",
+    "First demonstrate a known-good control campaign/save using the SAME executable/config and source-matched cache. A readable editor map or older .3 open is not that control.",
+    "Preserve unsaved work and canonical source. Use a separately approved isolated test copy/save with already valid controllable land units and naval vessels near these probes; no placement/ownership/console/fixture invention.",
+    "No launch, install, software or cache operation is authorized or performed by this source handoff."
+  ],
+  "minimal_observations_after_prerequisites": [
+    "With a valid controlled land unit, observe actual movement from game[3496,1032] across four wet green cells[3497..3500,1032] to[3501,1032], and reverse. Record preview versus executed movement separately, bridge rendering and any failure.",
+    "With an existing valid fleet, observe local naval transit north game[3494,1044] to south[3511,1006] AND reverse through Suez near the bridge, distinguishing this local route from a global route around Africa. Static55-edge path is context only.",
+    "Save exact source/executable/cache/control identities, command/config, movement start/end coordinates, logs/screenshots and outcome. A control failure, unavailable valid units or unsupported UI is a blocker, not a map failure/pass. End-turn/save-reload/battle readiness remain separate unrun gates."
+  ],
+  "no_launch_install_cache_or_gameplay_performed": true,
+  "geography_ready_for_locations": false
+}

@@ -1,0 +1,105 @@
+{
+  "status": "MEASURED_PARTIAL_RANK2_COVERAGE_NOT_ACCEPTANCE",
+  "source_commit": "cd25dcbf4a99e652f0adf759a3afed986041047a",
+  "scope": {
+    "WGS84_bbox_area_square_km": 177176.54330050733,
+    "geographic_bbox": [
+      42.0,
+      32.5,
+      45.5,
+      37.5
+    ],
+    "image_envelope_half_open": [
+      3622,
+      870,
+      3722,
+      977
+    ],
+    "in_bbox_physical_nodes": 25043,
+    "in_bbox_region_centres": 6234,
+    "marine_coast_in_scope": false,
+    "physical_envelope_half_open": [
+      7244,
+      1740,
+      7445,
+      1955
+    ],
+    "physical_envelope_nodes": 43215
+  },
+  "layers": [
+    "regions/land-water",
+    "river features",
+    "signed TGA/HGT",
+    "ground",
+    "roughness",
+    "access mask",
+    "marker footprints"
+  ],
+  "reference_pins": "INPUTS.json / SOURCES.json / premeasurement PROTOCOL.json",
+  "fresh_evidence": {
+    "native_inventory_files": 391,
+    "bound_metadata_contract_and_reference_files": 16,
+    "raw_COGs": 24,
+    "native_physical_nodes": 25043,
+    "regional_centres": 6234,
+    "source_checks": 13,
+    "independent_local_checks": 75,
+    "regressions": 11
+  },
+  "reused_evidence": [
+    "Accepted Main source qualification attributed in BASELINE; full source/555 tests not rerun.",
+    "Unchanged391bytes preserve original1844town/625port/547owner payloads, but global marker/assignment audits and33,305,041-node encoding study are not fresh claims here.",
+    "Suez11cf independent Windows QA is attributed prior evidence; no repeat Suez suspicion audit or native test."
+  ],
+  "active_baseline": {
+    "source": "cd25dcbf4a99e652f0adf759a3afed986041047a",
+    "native_byte_control": "4cac49448cf89e734ff06c945ae0b9a94c608cd2",
+    "full_source_qualification_transferred": false
+  },
+  "inactive_candidates_preserved_separately": [
+    "430d region pilot onlye394",
+    "d266 Rhone route",
+    "6833 Alpine Rhine route",
+    "J04 only614"
+  ],
+  "findings": [
+    "No regional signed TGA/HGT, native ground/land-water, mask or marker-contract inconsistency was found; 183 platform nodes and20markers preserved.",
+    "Southern dry-mask product difference mean9.98m versus northern102.11m. Northern maximum910.64m; native broad relief is smoother than90m reference, not a proven corrupt byte/sample.",
+    "Original50.585km blue-only reverse residual is retained.40 ledger-backed navigation-water cells explain the apparent lower Tigris gap; separate jointNE50maximum4.998km. Not engine/historic certification.",
+    "788native water nodes use existing signed-water representation; product/shore samples remain visible. NE50classes do not date medieval lakes."
+  ],
+  "concrete_gaps": [
+    {
+      "priority": 1,
+      "topic": "Northern foothill/valley relief",
+      "next_evidence": "Local Copernicus filling/editing/water quality masks and an independently attributable elevation/contour product; datum reconciliation before a coherent terrain candidate. Another Terrarium zoom is insufficient.",
+      "placement_implication": "Do not finalize mountain-pass/location access from smoothed source or a DSM point alone."
+    },
+    {
+      "priority": 2,
+      "topic": "Mesopotamian inland-water temporal scope",
+      "next_evidence": "Dated historical/cartographic and hydrological evidence for Tharthar/Habbaniyah/Razzaza and adjacent managed corridors; keep existing natural depressions and actual modern shoreline distinctions explicit.",
+      "placement_implication": "Present shore/dry-ground fields cannot certify medieval settlement or harbour positions."
+    },
+    {
+      "priority": 3,
+      "topic": "Elevated inland-water/native interpretation",
+      "next_evidence": "Intended executable, terrain/mesh/water-surface contract and valid controlled native observations; current source negative-water versus above-sea-levelDSM contrast alone is not a raster-fix instruction.",
+      "placement_implication": "Native usability and navigation remain unqualified."
+    }
+  ],
+  "coverage_not_extended": [
+    "Africa not sampled by this partial rank2 benchmark",
+    "Whole West Asia or full Tigris basin not qualified",
+    "Marine coast outside this inland domain",
+    "Approved crop and Americas unchanged"
+  ],
+  "new_native_candidate": false,
+  "native_files_modified": 0,
+  "changed_pixels_nodes_bytes": 0,
+  "reversal": "NOT_APPLICABLE_NO_NATIVE_DELTA",
+  "native_rendering_compilation_gameplay_navigation": false,
+  "ready_for_locations": false,
+  "ready_for_faction_territory": false,
+  "manual_Suez_case": "SUEZ-LATER-MANUAL-CASE.json"
+}

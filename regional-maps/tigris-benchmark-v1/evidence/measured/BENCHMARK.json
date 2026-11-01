@@ -1,0 +1,1152 @@
+{
+  "access": {
+    "barrier_region_cells": 0,
+    "land_region_cells": 6019,
+    "static_mask_only": true,
+    "water_region_cells": 215
+  },
+  "baseline_commit": "cd25dcbf4a99e652f0adf759a3afed986041047a",
+  "bounds": {
+    "WGS84_bbox_area_square_km": 177176.54330050733,
+    "geographic_bbox": [
+      42.0,
+      32.5,
+      45.5,
+      37.5
+    ],
+    "image_envelope_half_open": [
+      3622,
+      870,
+      3722,
+      977
+    ],
+    "in_bbox_physical_nodes": 25043,
+    "in_bbox_region_centres": 6234,
+    "marine_coast_in_scope": false,
+    "physical_envelope_half_open": [
+      7244,
+      1740,
+      7445,
+      1955
+    ],
+    "physical_envelope_nodes": 43215
+  },
+  "candidate": false,
+  "checks": {
+    "391_native_files_fresh_exact": true,
+    "COG_complete_finite_bbox": true,
+    "access_barrier_matches_native_ground": true,
+    "bound_source_files_exact": true,
+    "finite_regional_HGT": true,
+    "local_access_barrier_avoids_markers_and_water": true,
+    "local_signed_HGT_TGA_bit_agreement": true,
+    "marker_contract_bijection": true,
+    "no_native_candidate_or_source_writes": true,
+    "protocol_and_raw_inputs_exact": true,
+    "region_and_height_land_agree": true,
+    "roughness_grayscale_0_47": true,
+    "water_sign_and_ground_nodes_agree": true
+  },
+  "encoding": {
+    "full_resolution_COG_tiles_decoded": 24,
+    "land_quantum_metres": 37.29910588235295,
+    "marker_platform_nodes": 183,
+    "native_metres_not_engine_mesh_units_certified": true,
+    "negative_water_nodes": 788,
+    "one_quantum_positive_nodes": 3714,
+    "physical_ground_palette_counts": {
+      "0,0,0": 11065,
+      "0,128,0": 129,
+      "101,124,0": 4032,
+      "128,128,64": 7739,
+      "196,0,0": 788,
+      "96,160,64": 1290
+    },
+    "positive_land_nodes": 24255,
+    "sea_quantum_metres": 12.244141176470588,
+    "signed_HGT_TGA_mismatches": 0
+  },
+  "full_source_qualification_transferred": false,
+  "geography_ready_for_locations": false,
+  "hydrography": {
+    "Tigris_fixed_two_tile_band_cells": 147,
+    "all_hydro_components_inside_bbox_cardinal": 5,
+    "all_in_bbox_hydrographic_cells": 254,
+    "all_same_family_reference_coverage": {
+      "NE10": {
+        "clipped_segments": 523,
+        "dense_reference_points": 1604,
+        "native_band_to_reference_projected_metres": {
+          "count": 147,
+          "maximum": 8452.113750141976,
+          "mean": 2080.209715598488,
+          "median": 1705.1667695975113,
+          "minimum": 6.65187977217717,
+          "p05": 216.1567057155895,
+          "p95": 5596.259446190598,
+          "rms": 2701.007867439757
+        },
+        "reference_to_native_band_projected_metres": {
+          "count": 1604,
+          "maximum": 50434.34950001057,
+          "mean": 6949.731489869762,
+          "median": 2520.8677640008177,
+          "minimum": 88.36730351541067,
+          "p05": 738.2792163617698,
+          "p95": 35313.95965961978,
+          "rms": 12654.364296843321
+        },
+        "reverse_over_one_regional_tile": 406,
+        "reverse_over_two_regional_tiles": 293
+      },
+      "NE50": {
+        "clipped_segments": 75,
+        "dense_reference_points": 836,
+        "native_band_to_reference_projected_metres": {
+          "count": 147,
+          "maximum": 8456.309278312641,
+          "mean": 2093.273534465087,
+          "median": 1789.8481314199014,
+          "minimum": 11.986189401103776,
+          "p05": 304.0429447386145,
+          "p95": 4916.113089124591,
+          "rms": 2580.064922385019
+        },
+        "reference_to_native_band_projected_metres": {
+          "count": 836,
+          "maximum": 50584.77203339012,
+          "mean": 6564.113159223451,
+          "median": 2391.134670247074,
+          "minimum": 199.74470085315275,
+          "p05": 754.9263848690857,
+          "p95": 36091.59270361099,
+          "rms": 12651.513320181914
+        },
+        "reverse_over_one_regional_tile": 166,
+        "reverse_over_two_regional_tiles": 135
+      }
+    },
+    "band_DSM_metres": {
+      "count": 147,
+      "maximum": 534.4063911631197,
+      "mean": 172.7486834261499,
+      "median": 156.1238438500922,
+      "minimum": 19.70085416096409,
+      "p05": 35.39567948784231,
+      "p95": 366.43596976346595,
+      "rms": 207.13908695256438
+    },
+    "band_component_labels": [
+      1,
+      4,
+      5
+    ],
+    "band_marker_platform_centres": 0,
+    "band_native_signed_metres": {
+      "count": 147,
+      "maximum": 559.486572265625,
+      "mean": 176.59984949332517,
+      "median": 149.19642639160156,
+      "minimum": 37.29910659790039,
+      "p05": 37.29910659790039,
+      "p95": 399.1004302978511,
+      "rms": 214.7303320825473
+    },
+    "band_native_water_cells": 0,
+    "band_source_barrier_cells": 0,
+    "full_window_DSM_above_neighbourhood_min_metres": {
+      "count": 146,
+      "maximum": 220.32877168265412,
+      "mean": 27.231544194505645,
+      "median": 12.77955705396942,
+      "minimum": 0.0,
+      "p05": 0.30834406326511754,
+      "p95": 96.60740125749015,
+      "rms": 45.92921520039428
+    },
+    "full_window_native_above_neighbourhood_dry_min_metres": {
+      "count": 146,
+      "maximum": 186.49551391601562,
+      "mean": 20.182392799690977,
+      "median": 0.0,
+      "minimum": 0.0,
+      "p05": 0.0,
+      "p95": 74.59820556640625,
+      "rms": 36.393966199966115
+    },
+    "interpretation": "Fixed band can contain tributary/confluence cells; coarse centre and neighbourhood heights are not river-bed, longitudinal flow, or navigation samples.",
+    "other_hydrographic_cells": 107,
+    "separate_joint_representation_diagnostic": {
+      "archived_accepted_Tigris_port_regions": [
+        "Antiochia_Sittacene_Province",
+        "Artemita_Province",
+        "Baqubah_Province",
+        "Samarra_Province"
+      ],
+      "archived_path_cells_in_bbox": 40,
+      "archived_path_cells_still_water": 40,
+      "archived_receipt_status": "APPLIED_VALIDATED_RIVER_PORT_GEOMETRY",
+      "band_documented_water_cells": 40,
+      "joint_blue_plus_documented_water_cells": 187,
+      "premodern_exact_channel_or_actual_navigation_certified": false,
+      "reason": "Blue-only reverse gap is tested against the archived navigable-river path, retaining original metrics unchanged.",
+      "reference_coverage": {
+        "NE10": {
+          "joint_native_to_reference_projected_metres": {
+            "count": 187,
+            "maximum": 8452.113750141976,
+            "mean": 2028.360944674133,
+            "median": 1682.6052539226307,
+            "minimum": 6.65187977217717,
+            "p05": 167.57183336842888,
+            "p95": 5558.838093420062,
+            "rms": 2623.0118984497294
+          },
+          "reference_to_native_blue_or_documented_water_projected_metres": {
+            "count": 1604,
+            "maximum": 5976.450823866228,
+            "mean": 2178.6799403986815,
+            "median": 2152.666782277222,
+            "minimum": 88.36730351541067,
+            "p05": 659.9929196453595,
+            "p95": 4140.825678657739,
+            "rms": 2409.0939570734695
+          },
+          "reverse_over_one_regional_tile": 23,
+          "reverse_over_two_regional_tiles": 0
+        },
+        "NE50": {
+          "joint_native_to_reference_projected_metres": {
+            "count": 187,
+            "maximum": 8456.309278312641,
+            "mean": 2048.3340277820957,
+            "median": 1789.8481314199014,
+            "minimum": 11.986189401103776,
+            "p05": 269.789653698062,
+            "p95": 4844.575753409425,
+            "rms": 2511.564105081178
+          },
+          "reference_to_native_blue_or_documented_water_projected_metres": {
+            "count": 836,
+            "maximum": 4997.725245832955,
+            "mean": 2062.872485596514,
+            "median": 2111.487974046885,
+            "minimum": 199.74470085315275,
+            "p05": 657.8727613800561,
+            "p95": 3413.7337679697794,
+            "rms": 2218.1873773696016
+          },
+          "reverse_over_one_regional_tile": 0,
+          "reverse_over_two_regional_tiles": 0
+        }
+      }
+    }
+  },
+  "inland_waters": [
+    {
+      "DSM_surface_metres": {
+        "count": 207,
+        "maximum": 53.91976897723886,
+        "mean": 44.13175880348444,
+        "median": 44.0,
+        "minimum": 43.99999999999999,
+        "p05": 44.0,
+        "p95": 44.0,
+        "rms": 44.141142917218865
+      },
+      "class": "Lake",
+      "index": 59,
+      "medieval_shoreline_qualified": false,
+      "name": "Lake Tharthar",
+      "native_positive_nodes": 2,
+      "native_signed_metres": {
+        "count": 207,
+        "maximum": 37.29910659790039,
+        "mean": -11.7654628523306,
+        "median": -12.244141578674316,
+        "minimum": -12.244141578674316,
+        "p05": -12.244141578674316,
+        "p95": -12.244141578674316,
+        "rms": 12.724475696177453
+      },
+      "native_water_nodes": 205,
+      "physical_nodes": 207,
+      "reference_bbox": [
+        43.066016,
+        33.70625,
+        43.492773,
+        34.32915
+      ]
+    },
+    {
+      "DSM_surface_metres": {
+        "count": 197,
+        "maximum": 58.997386985824186,
+        "mean": 24.38502663740599,
+        "median": 23.48454050589838,
+        "minimum": 18.499999999999996,
+        "p05": 18.5,
+        "p95": 33.17579778059539,
+        "rms": 25.052000394689575
+      },
+      "class": "Alkaline Lake",
+      "index": 60,
+      "medieval_shoreline_qualified": false,
+      "name": "Razzaza Lake",
+      "native_positive_nodes": 7,
+      "native_signed_metres": {
+        "count": 197,
+        "maximum": 37.29910659790039,
+        "mean": -10.483721592704656,
+        "median": -12.244141578674316,
+        "minimum": -12.244141578674316,
+        "p05": -12.244141578674316,
+        "p95": -12.244141578674316,
+        "rms": 13.929331073897176
+      },
+      "native_water_nodes": 190,
+      "physical_nodes": 197,
+      "reference_bbox": [
+        43.423047,
+        32.531006,
+        43.878418,
+        33.079443
+      ]
+    },
+    {
+      "DSM_surface_metres": {
+        "count": 82,
+        "maximum": 1333.1823330636212,
+        "mean": 1269.7862517854564,
+        "median": 1268.0,
+        "minimum": 1268.0,
+        "p05": 1268.0,
+        "p95": 1272.219797025318,
+        "rms": 1269.8070113212475
+      },
+      "class": "Alkaline Lake",
+      "index": 68,
+      "medieval_shoreline_qualified": false,
+      "name": "Lake Urmia",
+      "native_positive_nodes": 0,
+      "native_signed_metres": {
+        "count": 82,
+        "maximum": -12.244141578674316,
+        "mean": -12.244141578674316,
+        "median": -12.244141578674316,
+        "minimum": -12.244141578674316,
+        "p05": -12.244141578674316,
+        "p95": -12.244141578674316,
+        "rms": 12.244141578674315
+      },
+      "native_water_nodes": 82,
+      "physical_nodes": 82,
+      "reference_bbox": [
+        45.01543,
+        37.134863,
+        45.857715,
+        38.264258
+      ]
+    },
+    {
+      "DSM_surface_metres": {
+        "count": 54,
+        "maximum": 53.49355442931076,
+        "mean": 45.31422967670005,
+        "median": 43.5,
+        "minimum": 43.5,
+        "p05": 43.5,
+        "p95": 50.825911651648916,
+        "rms": 45.3944120730437
+      },
+      "class": "Lake",
+      "index": 317,
+      "medieval_shoreline_qualified": false,
+      "name": "Lake Habbaniyah",
+      "native_positive_nodes": 0,
+      "native_signed_metres": {
+        "count": 54,
+        "maximum": -12.244141578674316,
+        "mean": -12.244141578674316,
+        "median": -12.244141578674316,
+        "minimum": -12.244141578674316,
+        "p05": -12.244141578674316,
+        "p95": -12.244141578674316,
+        "rms": 12.244141578674316
+      },
+      "native_water_nodes": 54,
+      "physical_nodes": 54,
+      "reference_bbox": [
+        43.304297,
+        33.190381,
+        43.595313,
+        33.435107
+      ]
+    }
+  ],
+  "locations_or_territory_moved": false,
+  "native_compilation_editor_navigation_gameplay_tested": false,
+  "native_files_changed": 0,
+  "original_source_comparison": {
+    "all_centres_native_minus_original_coarse_source_metres": {
+      "count": 6234,
+      "maximum": 19.2899227142334,
+      "mean": -6.287671648159523,
+      "median": 0.09491729736328125,
+      "minimum": -1298.2957763671875,
+      "p05": -17.973153686523435,
+      "p95": 16.733817291259765,
+      "rms": 82.28460709130363
+    },
+    "dry_unprotected_centres": 5780,
+    "dry_unprotected_native_minus_original_coarse_source_metres": {
+      "count": 5780,
+      "maximum": 19.2899227142334,
+      "mean": 0.34848114132468677,
+      "median": 0.4857025146484375,
+      "minimum": -18.645416259765625,
+      "p05": -16.522706604003908,
+      "p95": 16.81720886230469,
+      "rms": 10.602529559297711
+    },
+    "dry_unprotected_quantized_original_exact_centres": 3879,
+    "meaning": "Original Terrarium-derived coarse array is native provenance, NOT independent terrain evidence."
+  },
+  "protected_markers": [
+    {
+      "DSM_surface_metres": 36.75808057824139,
+      "actual_marker_matches_contract": true,
+      "game_xy": [
+        3694,
+        1081
+      ],
+      "image_xy": [
+        3694,
+        958
+      ],
+      "kind": "town",
+      "native_centre_metres": 37.29910659790039,
+      "region": "Baghdad_Province",
+      "settlement": "Baghdad"
+    },
+    {
+      "DSM_surface_metres": 29.586799040289275,
+      "actual_marker_matches_contract": true,
+      "game_xy": [
+        3699,
+        1069
+      ],
+      "image_xy": [
+        3699,
+        970
+      ],
+      "kind": "town",
+      "native_centre_metres": 37.29910659790039,
+      "region": "Hilla_Province",
+      "settlement": "Hilla"
+    },
+    {
+      "DSM_surface_metres": 28.63940096469868,
+      "actual_marker_matches_contract": true,
+      "game_xy": [
+        3704,
+        1072
+      ],
+      "image_xy": [
+        3704,
+        967
+      ],
+      "kind": "port",
+      "native_centre_metres": 37.29910659790039,
+      "region": "Hilla_Province",
+      "settlement": "Hilla"
+    },
+    {
+      "DSM_surface_metres": 240.36945284972717,
+      "actual_marker_matches_contract": true,
+      "game_xy": [
+        3651,
+        1144
+      ],
+      "image_xy": [
+        3651,
+        895
+      ],
+      "kind": "town",
+      "native_centre_metres": 223.7946319580078,
+      "region": "Mosul_Province",
+      "settlement": "Mosul"
+    },
+    {
+      "DSM_surface_metres": 411.85733947409125,
+      "actual_marker_matches_contract": true,
+      "game_xy": [
+        3668,
+        1140
+      ],
+      "image_xy": [
+        3668,
+        899
+      ],
+      "kind": "town",
+      "native_centre_metres": 410.2901611328125,
+      "region": "Erbil_Province",
+      "settlement": "Erbil"
+    },
+    {
+      "DSM_surface_metres": 168.8658290773836,
+      "actual_marker_matches_contract": true,
+      "game_xy": [
+        3668,
+        1076
+      ],
+      "image_xy": [
+        3668,
+        963
+      ],
+      "kind": "town",
+      "native_centre_metres": 149.19642639160156,
+      "region": "Hit_Province",
+      "settlement": "Hit"
+    },
+    {
+      "DSM_surface_metres": 116.78870016196235,
+      "actual_marker_matches_contract": true,
+      "game_xy": [
+        3673,
+        1108
+      ],
+      "image_xy": [
+        3673,
+        931
+      ],
+      "kind": "town",
+      "native_centre_metres": 111.8973159790039,
+      "region": "Tikrit_Province",
+      "settlement": "Tikrit"
+    },
+    {
+      "DSM_surface_metres": 69.23101017849777,
+      "actual_marker_matches_contract": true,
+      "game_xy": [
+        3675,
+        1095
+      ],
+      "image_xy": [
+        3675,
+        944
+      ],
+      "kind": "port",
+      "native_centre_metres": 74.59821319580078,
+      "region": "Tikrit_Province",
+      "settlement": "Tikrit"
+    },
+    {
+      "DSM_surface_metres": 77.69224972945007,
+      "actual_marker_matches_contract": true,
+      "game_xy": [
+        3679,
+        1099
+      ],
+      "image_xy": [
+        3679,
+        940
+      ],
+      "kind": "town",
+      "native_centre_metres": 74.59821319580078,
+      "region": "Samarra_Province",
+      "settlement": "Samarra"
+    },
+    {
+      "DSM_surface_metres": 45.07288782995103,
+      "actual_marker_matches_contract": true,
+      "game_xy": [
+        3697,
+        1090
+      ],
+      "image_xy": [
+        3697,
+        949
+      ],
+      "kind": "town",
+      "native_centre_metres": 37.29910659790039,
+      "region": "Baqubah_Province",
+      "settlement": "Baqubah"
+    },
+    {
+      "DSM_surface_metres": 23.324674569072506,
+      "actual_marker_matches_contract": true,
+      "game_xy": [
+        3707,
+        1071
+      ],
+      "image_xy": [
+        3707,
+        968
+      ],
+      "kind": "port",
+      "native_centre_metres": 37.29910659790039,
+      "region": "Baqubah_Province",
+      "settlement": "Baqubah"
+    },
+    {
+      "DSM_surface_metres": 383.19153542010986,
+      "actual_marker_matches_contract": true,
+      "game_xy": [
+        3680,
+        1126
+      ],
+      "image_xy": [
+        3680,
+        913
+      ],
+      "kind": "town",
+      "native_centre_metres": 410.2901611328125,
+      "region": "Kirkuk_Province",
+      "settlement": "Kirkuk"
+    },
+    {
+      "DSM_surface_metres": 74.21969657148608,
+      "actual_marker_matches_contract": true,
+      "game_xy": [
+        3668,
+        1101
+      ],
+      "image_xy": [
+        3668,
+        938
+      ],
+      "kind": "port",
+      "native_centre_metres": 111.8973159790039,
+      "region": "Kirkuk_Province",
+      "settlement": "Kirkuk"
+    },
+    {
+      "DSM_surface_metres": 505.54369588299954,
+      "actual_marker_matches_contract": true,
+      "game_xy": [
+        3632,
+        1163
+      ],
+      "image_xy": [
+        3632,
+        876
+      ],
+      "kind": "town",
+      "native_centre_metres": 559.486572265625,
+      "region": "Cizre_Province",
+      "settlement": "Cizre"
+    },
+    {
+      "DSM_surface_metres": 191.68498139628386,
+      "actual_marker_matches_contract": true,
+      "game_xy": [
+        3680,
+        1118
+      ],
+      "image_xy": [
+        3680,
+        921
+      ],
+      "kind": "town",
+      "native_centre_metres": 186.4955291748047,
+      "region": "Arrapha_Province",
+      "settlement": "Arrapha"
+    },
+    {
+      "DSM_surface_metres": 59.38687518596697,
+      "actual_marker_matches_contract": true,
+      "game_xy": [
+        3665,
+        1104
+      ],
+      "image_xy": [
+        3665,
+        935
+      ],
+      "kind": "port",
+      "native_centre_metres": 74.59821319580078,
+      "region": "Arrapha_Province",
+      "settlement": "Arrapha"
+    },
+    {
+      "DSM_surface_metres": 33.193347975610806,
+      "actual_marker_matches_contract": true,
+      "game_xy": [
+        3703,
+        1081
+      ],
+      "image_xy": [
+        3703,
+        958
+      ],
+      "kind": "town",
+      "native_centre_metres": 37.29910659790039,
+      "region": "Artemita_Province",
+      "settlement": "Artemita"
+    },
+    {
+      "DSM_surface_metres": 29.263763743931914,
+      "actual_marker_matches_contract": true,
+      "game_xy": [
+        3698,
+        1080
+      ],
+      "image_xy": [
+        3698,
+        959
+      ],
+      "kind": "port",
+      "native_centre_metres": 37.29910659790039,
+      "region": "Artemita_Province",
+      "settlement": "Artemita"
+    },
+    {
+      "DSM_surface_metres": 1756.3563372498213,
+      "actual_marker_matches_contract": true,
+      "game_xy": [
+        3687,
+        1151
+      ],
+      "image_xy": [
+        3687,
+        888
+      ],
+      "kind": "town",
+      "native_centre_metres": 1827.6561279296875,
+      "region": "Ormi_Province",
+      "settlement": "Ormi"
+    },
+    {
+      "DSM_surface_metres": 249.2972237323467,
+      "actual_marker_matches_contract": true,
+      "game_xy": [
+        3639,
+        1138
+      ],
+      "image_xy": [
+        3639,
+        901
+      ],
+      "kind": "town",
+      "native_centre_metres": 261.09375,
+      "region": "Gorbatha_Province",
+      "settlement": "Gorbatha"
+    }
+  ],
+  "scope": "Read-only regional source benchmark; not geographic/native acceptance",
+  "source_control_native_byte_identity": "4cac49448cf89e734ff06c945ae0b9a94c608cd2",
+  "status": "PASS",
+  "terrain_comparison": {
+    "all_in_bbox": {
+      "Copernicus_DSM_metres": {
+        "count": 25043,
+        "maximum": 3670.77392274037,
+        "mean": 438.79841655370365,
+        "median": 226.53123736592983,
+        "minimum": 16.052793703343,
+        "p05": 28.446344666763572,
+        "p95": 1744.5991193683014,
+        "rms": 709.9134496210194
+      },
+      "absolute_difference_metres": {
+        "count": 25043,
+        "maximum": 1345.4264746422955,
+        "mean": 55.026542456446336,
+        "median": 15.031820999777722,
+        "minimum": 0.0008829246417789705,
+        "p05": 1.338509594721037,
+        "p95": 272.8386589603164,
+        "rms": 134.78122871385284
+      },
+      "native_metres": {
+        "count": 25043,
+        "maximum": 3133.125,
+        "mean": 438.62653030564894,
+        "median": 223.7946319580078,
+        "minimum": -12.244141578674316,
+        "p05": 37.29910659790039,
+        "p95": 1753.0579833984375,
+        "rms": 706.3769950579699
+      },
+      "native_minus_Copernicus_metres": {
+        "count": 25043,
+        "maximum": 811.7028077429138,
+        "mean": -0.17188624805473723,
+        "median": 1.9172575921681982,
+        "minimum": -1345.4264746422955,
+        "p05": -133.80300292532368,
+        "p95": 164.719810721374,
+        "rms": 134.78122871385284
+      }
+    },
+    "dry_lat_32.5_34": {
+      "Copernicus_DSM_metres": {
+        "count": 6187,
+        "maximum": 376.34720032372854,
+        "mean": 109.15506269760613,
+        "median": 58.454911281714715,
+        "minimum": 16.052793703343,
+        "p05": 23.53755117341392,
+        "p95": 329.6238628328374,
+        "rms": 148.36639918398825
+      },
+      "absolute_difference_metres": {
+        "count": 6187,
+        "maximum": 75.69642639160156,
+        "mean": 9.980089009381105,
+        "median": 8.827357173546233,
+        "minimum": 0.0008829246417789705,
+        "p05": 0.7598499045730002,
+        "p95": 23.276196034225293,
+        "rms": 12.456397424295197
+      },
+      "native_metres": {
+        "count": 6187,
+        "maximum": 372.9910583496094,
+        "mean": 108.81669119253324,
+        "median": 74.59821319580078,
+        "minimum": 37.29910659790039,
+        "p05": 37.29910659790039,
+        "p95": 335.69195556640625,
+        "rms": 146.08177935520513
+      },
+      "native_minus_Copernicus_metres": {
+        "count": 6187,
+        "maximum": 75.69642639160156,
+        "mean": -0.3383715050728909,
+        "median": 0.4446497865571004,
+        "minimum": -48.67191213507817,
+        "p05": -21.050318308710963,
+        "p95": 17.687916317072073,
+        "rms": 12.456397424295197
+      }
+    },
+    "dry_lat_34_35.5": {
+      "Copernicus_DSM_metres": {
+        "count": 7240,
+        "maximum": 1649.9124420011617,
+        "mean": 228.0706730845309,
+        "median": 179.17347540033145,
+        "minimum": 38.687444270296545,
+        "p05": 64.73332103403169,
+        "p95": 650.9665576833725,
+        "rms": 295.1768119819305
+      },
+      "absolute_difference_metres": {
+        "count": 7240,
+        "maximum": 553.7588387135238,
+        "mean": 19.600776944559755,
+        "median": 12.571996872094992,
+        "minimum": 0.003280871905985805,
+        "p05": 1.0833894262954393,
+        "p95": 59.57834091057655,
+        "rms": 35.859112563837186
+      },
+      "native_metres": {
+        "count": 7240,
+        "maximum": 1230.8704833984375,
+        "mean": 231.00717031784478,
+        "median": 186.4955291748047,
+        "minimum": 37.29910659790039,
+        "p05": 74.59821319580078,
+        "p95": 671.3839111328125,
+        "rms": 297.7907664211388
+      },
+      "native_minus_Copernicus_metres": {
+        "count": 7240,
+        "maximum": 257.88234924674543,
+        "mean": 2.9364972333138555,
+        "median": 2.533471353853116,
+        "minimum": -553.7588387135238,
+        "p05": -28.573550867149415,
+        "p95": 45.85924115375259,
+        "rms": 35.859112563837186
+      }
+    },
+    "dry_lat_35.5_37.5": {
+      "Copernicus_DSM_metres": {
+        "count": 9770,
+        "maximum": 3670.77392274037,
+        "mean": 853.4731596825285,
+        "median": 573.6306505512989,
+        "minimum": 149.50222575944213,
+        "p05": 214.5849934843362,
+        "p95": 2222.9623675130965,
+        "rms": 1085.578922381442
+      },
+      "absolute_difference_metres": {
+        "count": 9770,
+        "maximum": 910.6401336778699,
+        "mean": 102.11352882574836,
+        "median": 39.39612686875455,
+        "minimum": 0.002062325123915798,
+        "p05": 2.7060685806290796,
+        "p95": 394.773456295844,
+        "rms": 169.66733436048034
+      },
+      "native_metres": {
+        "count": 9770,
+        "maximum": 3133.125,
+        "mean": 867.4199146751006,
+        "median": 596.7857055664062,
+        "minimum": 149.19642639160156,
+        "p05": 223.7946319580078,
+        "p95": 2200.647216796875,
+        "rms": 1087.5593993803052
+      },
+      "native_minus_Copernicus_metres": {
+        "count": 9770,
+        "maximum": 811.7028077429138,
+        "mean": 13.946754992572032,
+        "median": 7.727500777425263,
+        "minimum": -910.6401336778699,
+        "p05": -282.25362477002284,
+        "p95": 303.684032553742,
+        "rms": 169.66733436048034
+      }
+    },
+    "dry_unprotected": {
+      "Copernicus_DSM_metres": {
+        "count": 23197,
+        "maximum": 3670.77392274037,
+        "mean": 459.7580211294735,
+        "median": 240.27104566820014,
+        "minimum": 16.052793703343,
+        "p05": 32.59397630960269,
+        "p95": 1784.239221812511,
+        "rms": 727.6071380186621
+      },
+      "absolute_difference_metres": {
+        "count": 23197,
+        "maximum": 910.6401336778699,
+        "mean": 51.78711093707009,
+        "median": 14.712786553531544,
+        "minimum": 0.0008829246417789705,
+        "p05": 1.2948691422503202,
+        "p95": 271.30263863780124,
+        "rms": 112.10302795644769
+      },
+      "native_metres": {
+        "count": 23197,
+        "maximum": 3133.125,
+        "mean": 466.45830701750793,
+        "median": 223.7946319580078,
+        "minimum": 37.29910659790039,
+        "p05": 37.29910659790039,
+        "p95": 1790.3570556640625,
+        "rms": 729.0604696918691
+      },
+      "native_minus_Copernicus_metres": {
+        "count": 23197,
+        "maximum": 811.7028077429138,
+        "mean": 6.700285888034448,
+        "median": 2.67999796401034,
+        "minimum": -910.6401336778699,
+        "p05": -130.63618313427602,
+        "p95": 178.70548190754403,
+        "rms": 112.10302795644769
+      },
+      "native_minus_quantized_DSM_metres": {
+        "count": 23197,
+        "maximum": 820.580322265625,
+        "mean": 6.360963484046326,
+        "median": 0.0,
+        "minimum": -895.1785888671875,
+        "p05": -149.1962890625,
+        "p95": 186.4954833984375,
+        "rms": 112.38479836434271
+      },
+      "same_quantized_grey_nodes": 13848,
+      "within_one_quantum_nodes": 18580
+    },
+    "marker_platform": {
+      "Copernicus_DSM_metres": {
+        "count": 183,
+        "maximum": 2250.5212798854895,
+        "mean": 254.1844323570685,
+        "median": 80.13730672204831,
+        "minimum": 22.926959584892117,
+        "p05": 25.744383424728095,
+        "p95": 1518.4793687972196,
+        "rms": 500.5391181592907
+      },
+      "absolute_difference_metres": {
+        "count": 183,
+        "maximum": 422.86515195580205,
+        "mean": 28.66016290723476,
+        "median": 9.699989210624437,
+        "minimum": 0.2195858585954511,
+        "p05": 1.0341695111072844,
+        "p95": 138.78893045434242,
+        "rms": 67.4802510280048
+      },
+      "native_metres": {
+        "count": 183,
+        "maximum": 1827.6561279296875,
+        "mean": 256.0013275823958,
+        "median": 74.59821319580078,
+        "minimum": -12.244141578674316,
+        "p05": 37.29910659790039,
+        "p95": 1529.2633056640625,
+        "rms": 495.48354307894056
+      },
+      "native_minus_Copernicus_metres": {
+        "count": 183,
+        "maximum": 328.8150104713902,
+        "mean": 1.8168952253273147,
+        "median": 3.685237615471465,
+        "minimum": -422.86515195580205,
+        "p05": -46.89746734383468,
+        "p95": 70.17041211999566,
+        "rms": 67.4802510280048
+      }
+    },
+    "native_positive_land": {
+      "Copernicus_DSM_metres": {
+        "count": 24255,
+        "maximum": 3670.77392274037,
+        "mean": 446.9822567301555,
+        "median": 231.64626253476317,
+        "minimum": 16.052793703343,
+        "p05": 30.371127266121018,
+        "p95": 1761.745429823184,
+        "rms": 716.8337418812283
+      },
+      "absolute_difference_metres": {
+        "count": 24255,
+        "maximum": 910.6401336778699,
+        "mean": 50.344556190818864,
+        "median": 14.453875246064058,
+        "minimum": 0.0008829246417789705,
+        "p05": 1.304279538248016,
+        "p95": 266.4207736778348,
+        "rms": 110.01283020786163
+      },
+      "native_metres": {
+        "count": 24255,
+        "maximum": 3133.125,
+        "mean": 453.2744828698562,
+        "median": 223.7946319580078,
+        "minimum": 37.29910659790039,
+        "p05": 37.29910659790039,
+        "p95": 1753.0579833984375,
+        "rms": 717.7563298869978
+      },
+      "native_minus_Copernicus_metres": {
+        "count": 24255,
+        "maximum": 811.7028077429138,
+        "mean": 6.292226139700663,
+        "median": 2.7655971941542816,
+        "minimum": -910.6401336778699,
+        "p05": -124.34319446631187,
+        "p95": 169.76783132584342,
+        "rms": 110.01283020786163
+      }
+    },
+    "native_water": {
+      "Copernicus_DSM_metres": {
+        "count": 788,
+        "maximum": 1333.1823330636212,
+        "mean": 186.896077112283,
+        "median": 43.5,
+        "minimum": 17.0,
+        "p05": 18.5,
+        "p95": 1268.0,
+        "rms": 447.2874164652109
+      },
+      "absolute_difference_metres": {
+        "count": 788,
+        "maximum": 1345.4264746422955,
+        "mean": 199.1402186909573,
+        "median": 55.744141578674316,
+        "minimum": 29.244141578674316,
+        "p05": 30.744141578674316,
+        "p95": 1280.2441415786743,
+        "rms": 452.5402921160113
+      },
+      "native_metres": {
+        "count": 788,
+        "maximum": -12.244141578674316,
+        "mean": -12.244141578674316,
+        "median": -12.244141578674316,
+        "minimum": -12.244141578674316,
+        "p05": -12.244141578674316,
+        "p95": -12.244141578674316,
+        "rms": 12.244141578674316
+      },
+      "native_minus_Copernicus_metres": {
+        "count": 788,
+        "maximum": -29.244141578674316,
+        "mean": -199.1402186909573,
+        "median": -55.744141578674316,
+        "minimum": -1345.4264746422955,
+        "p05": -1280.2441415786743,
+        "p95": -30.744141578674316,
+        "rms": 452.5402921160113
+      }
+    },
+    "product_water_or_shore_neighbourhood": {
+      "Copernicus_DSM_metres": {
+        "count": 1710,
+        "maximum": 2142.2079642391304,
+        "mean": 163.5495037348423,
+        "median": 44.0,
+        "minimum": 16.616074107174537,
+        "p05": 19.467998035445714,
+        "p95": 1271.737275448362,
+        "rms": 415.0834040026654
+      },
+      "absolute_difference_metres": {
+        "count": 1710,
+        "maximum": 1345.4264746422955,
+        "mean": 100.63531460115715,
+        "median": 27.12538704036129,
+        "minimum": 0.0037977465124043874,
+        "p05": 3.1309643007801795,
+        "p95": 1280.2441415786743,
+        "rms": 308.3573599195609
+      },
+      "native_metres": {
+        "count": 1710,
+        "maximum": 1641.16064453125,
+        "mean": 70.04649913854766,
+        "median": 37.29910659790039,
+        "minimum": -12.244141578674316,
+        "p05": -12.244141578674316,
+        "p95": 74.59821319580078,
+        "rms": 266.0463347464407
+      },
+      "native_minus_Copernicus_metres": {
+        "count": 1710,
+        "maximum": 39.07652781270214,
+        "mean": -93.50300459629464,
+        "median": -23.737343841604154,
+        "minimum": -1345.4264746422955,
+        "p05": -1280.2441415786743,
+        "p95": 17.051027813306586,
+        "rms": 308.3573599195609
+      }
+    },
+    "source_access_barrier": {
+      "Copernicus_DSM_metres": {
+        "count": 0
+      },
+      "absolute_difference_metres": {
+        "count": 0
+      },
+      "native_metres": {
+        "count": 0
+      },
+      "native_minus_Copernicus_metres": {
+        "count": 0
+      }
+    }
+  },
+  "uncertainty": [
+    "Copernicus DSM surface, EGM2008, edited modern water; native vertical datum/engine mesh unverified.",
+    "Different acquisition product but potential shared voidfill; not certified per-pixel independence.",
+    "Both river products are Natural Earth family and not dated medieval surveys.",
+    "Modern managed shores/banks, coarse-grid quantization and marker platforms require interpretation; no metric-only terrain edit."
+  ]
+}

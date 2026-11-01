@@ -1,0 +1,99 @@
+{
+  "baseline_commit": "cd25dcbf4a99e652f0adf759a3afed986041047a",
+  "baseline_native_byte_control": "4cac49448cf89e734ff06c945ae0b9a94c608cd2",
+  "region_name": "Mosul-Samarra-Baghdad Tigris corridor and adjacent Mesopotamian foothills",
+  "geographic_bbox_lon_lat": [
+    42,
+    32.5,
+    45.5,
+    37.5
+  ],
+  "native_image_envelope_half_open": [
+    3622,
+    870,
+    3722,
+    977
+  ],
+  "physical_node_envelope_half_open": [
+    7244,
+    1740,
+    7445,
+    1955
+  ],
+  "selection": "All physical nodes/region centres inside the geographic bbox; envelope is only storage/halo. Do not omit a source discrepancy after measurement.",
+  "projection": "Current cropped Robin +lon_0=-60 +R=6371008.8 +over; no second521-column subtraction; regional centre(x,y)->physical(2x+1,2y+1)",
+  "layers": [
+    "regions/coast/inland water",
+    "features/river topology",
+    "signed height TGA/HGT",
+    "ground",
+    "roughness",
+    "physical access masks",
+    "town/port marker neighbourhoods"
+  ],
+  "questions_before_measurement": [
+    "Does actual regional signed TGA/HGT encoding agree with the declared quantization and original coarse source, separating water clamps and protected platforms?",
+    "How do native broad relief and north-to-south floodplain/foothill distributions compare with a differently acquired Copernicus DSM, without fitting offsets, shifts or masks?",
+    "Do major Tigris feature positions remain near mapped drainage and local valley support; where does modern/engineered geometry prevent historical conclusions?",
+    "Are inland-water/land/ground/height and access masks internally consistent, with all marker positions unchanged? No marine coastline is inside this inland benchmark."
+  ],
+  "references": {
+    "elevation": "Copernicus GLO-90 public COG2021 release, dominant TanDEM-X2011-2015, WGS84/EGM2008 orthometric metres. Surface model with vegetation/buildings, water editing and older-source voidfills; per-pixel independence from original SRTM/ASTER/GMTED lineage NOT certified. Not another Terrarium zoom.",
+    "hydrography": "Frozen NE50 Tigris River feature index398 and NE10 Tigris/rivernum135/River. Same Natural Earth family: comparative generalization, not independent surveyed/medieval channels. Preserve lines and all pieces intersecting declared bbox.",
+    "water": "All frozen NE50 lake polygons/classes intersecting bbox, plus accepted source water/navigation masks; date-sensitive reservoirs/managed shorelines reported separately."
+  },
+  "measurement_policy": {
+    "statistics": "Report all in-bounds nodes and separate native water/positive land/marker platform/shoreline/access strata; publish counts and raw differences, no mask tuning. Land representation also compared after declared37.299105882m quantization.",
+    "marker_platform": "Exact [2x:2x+3,2y:2y+3] nodes for every native black/white marker; source bytes retained.",
+    "water_guard": "Native water, all product lake polygons and one regional-cell shoreline neighbourhood are excluded ONLY from dry-terrain accuracy interpretation, not omitted from reports. Product lake geometry has no medieval validity claim.",
+    "engineered_sites": "Mosul reservoir and Tharthar management have modern-date evidence; identify all other product water bodies before interpreting them. No medieval lake/shoreline is reconstructed by deleting a current polygon.",
+    "transverse_profiles": [
+      {
+        "latitude": 35.5,
+        "longitude_range": [
+          42,
+          45.5
+        ]
+      },
+      {
+        "latitude": 34.5,
+        "longitude_range": [
+          42,
+          45.5
+        ]
+      },
+      {
+        "latitude": 33.5,
+        "longitude_range": [
+          42,
+          45.5
+        ]
+      }
+    ],
+    "broad_latitude_strata": [
+      [
+        32.5,
+        34
+      ],
+      [
+        34,
+        35.5
+      ],
+      [
+        35.5,
+        37.5
+      ]
+    ],
+    "no_bias_offset_shift_or_smoothing_fit": true,
+    "native_Tigris_feature_band": "All blue/cyan/white cells within a fixed2-region-tile distance of frozen NE50 Tigris geometry, with all other hydrographic pixels in bbox counted separately. Compare selected band and full reference coverage; do not hide missing or unattributed geometry.",
+    "reference_registration": "Actual GeoTIFF GeoKey1025=2(PixelIsPoint), tiepoint(integer west,north) at pixel0,0, 1200points/degree. SourceCOGs remove shared east/south rows; use cross-tile bilinear sampling, not a half-pixel area shift."
+  },
+  "candidate_policy": "Benchmark first. No native change unless actual evidence supports one coherent separately reversible candidate with full source/reference/topology/protected-marker/HGT/scope/reversal gates; no old packet stacking. A smaller metric alone is not a correction justification.",
+  "outcomes_not_certified": [
+    "exact medieval river/shoreline",
+    "habitability/location placement",
+    "engine units/fractal mesh/sampling",
+    "native crossing/navigation/gameplay"
+  ],
+  "Suez": "Outside benchmark; retain explicit approved exception. Carry separate minimal later manual case with executable/source/cache/control prerequisites; no launch/install now."
+}

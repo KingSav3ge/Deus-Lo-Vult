@@ -1,0 +1,1168 @@
+{
+  "status": "DIAGNOSED_APPROVED_SUEZ_EXCEPTION_STATIC_BRIDGE_NATIVE_HELD",
+  "baseline_commit": "4cac49448cf89e734ff06c945ae0b9a94c608cd2",
+  "source_geographic_scope_cell_centres_lon_lat": [
+    32.1573086864811,
+    29.70515110669425,
+    32.68564440065458,
+    31.535068928661918
+  ],
+  "native_image_bbox_half_open": [
+    3494,
+    995,
+    3512,
+    1034
+  ],
+  "active_passage_cells": 212,
+  "reference_dry_cells_cut_to_water": 162,
+  "reference_natural_water_cells": 50,
+  "scope_table_terrain_source_pin": "61422607177de62a4ea4b076778196146d21be43; inactive only",
+  "fresh_active_evidence": {
+    "13_native_base_files_and_bindings_exact": true,
+    "active212_centres_finite_negative_water_ground": true,
+    "162_artificial_cut_cells_full_node_bands_checked": 648,
+    "cut_HGT_range": [
+      -61.220706939697266,
+      -12.244141578674316
+    ],
+    "global_marker_counts": {
+      "towns": 1844,
+      "ports": 625
+    },
+    "marker_cells_inside_Suez": 0
+  },
+  "land_component_anchor_probes": {
+    "Paris": {
+      "image_xy": [
+        2879,
+        639
+      ],
+      "before_land_component_cells": 914008,
+      "virtual_after_land_component_cells": 1749408
+    },
+    "Cairo": {
+      "image_xy": [
+        3484,
+        1027
+      ],
+      "before_land_component_cells": 835238,
+      "virtual_after_land_component_cells": 1749408
+    },
+    "Sinai": {
+      "image_xy": [
+        3516,
+        1027
+      ],
+      "before_land_component_cells": 914008,
+      "virtual_after_land_component_cells": 1749408
+    },
+    "Khartoum": {
+      "image_xy": [
+        3556,
+        1326
+      ],
+      "before_land_component_cells": 835238,
+      "virtual_after_land_component_cells": 1749408
+    }
+  },
+  "approved_strategic_crossing": {
+    "image_xy": [
+      [
+        3496,
+        1007
+      ],
+      [
+        3497,
+        1007
+      ],
+      [
+        3498,
+        1007
+      ],
+      [
+        3499,
+        1007
+      ],
+      [
+        3500,
+        1007
+      ],
+      [
+        3501,
+        1007
+      ]
+    ],
+    "cells": 6,
+    "dry_bank_cells": 2,
+    "wet_cells": 4,
+    "distinct_source_land_banks": 2,
+    "land_plus_THIS_bridge_joins_Paris_Cairo": true,
+    "other_global_green_crossings_used": false,
+    "bank_barrier_cells": 0,
+    "static_semantics_only": true,
+    "intent_source": {
+      "archive_member": "engine-audit/topology/gameplay_corridors.py",
+      "sha256": "87a9bc7f0f8e89ba52865f8e9d153a89cedb41ed60bd223cbdd36261071d6e1d",
+      "suez_design": {
+        "id": "suez_gameplay",
+        "name": "Suez-area broad gameplay waterway",
+        "nominal_width_region_tiles": 4,
+        "waypoints_lonlat": [
+          [
+            32.3,
+            31.43
+          ],
+          [
+            32.3,
+            31.18
+          ],
+          [
+            32.33,
+            30.96
+          ],
+          [
+            32.31,
+            30.74
+          ],
+          [
+            32.35,
+            30.58
+          ],
+          [
+            32.44,
+            30.4
+          ],
+          [
+            32.51,
+            30.22
+          ],
+          [
+            32.56,
+            30.02
+          ],
+          [
+            32.66,
+            29.73
+          ]
+        ],
+        "crossing_anchor_lonlat": [
+          32.32,
+          30.91
+        ],
+        "connects": [
+          "Mediterranean / Atlantic",
+          "Red Sea / Indian Ocean"
+        ],
+        "geographic_intent": "An explicit user-approved wide game passage across the Suez lowland, not a medieval canal and not a reproduction of the modern canal."
+      },
+      "classification": "USER_APPROVED_GAMEPLAY_GEOGRAPHY",
+      "authorization_evidence_member": "engine-audit/topology/gameplay-corridor-validation.json",
+      "authorization": "Parent relayed explicit user approval for broad Central America waterways and a wide Suez-area game passage; existing 4800x2040 footprint retained.",
+      "original_module_executed": false
+    }
+  },
+  "virtual_counterfactual": {
+    "kind": "BOOLEAN POLICY DIAGNOSTIC ONLY; not a historical/native candidate",
+    "restored_reference_dry_cells": 162,
+    "changed_image_xy": [
+      [
+        3495,
+        999
+      ],
+      [
+        3495,
+        1000
+      ],
+      [
+        3496,
+        1000
+      ],
+      [
+        3497,
+        1000
+      ],
+      [
+        3496,
+        1001
+      ],
+      [
+        3497,
+        1001
+      ],
+      [
+        3498,
+        1001
+      ],
+      [
+        3497,
+        1002
+      ],
+      [
+        3498,
+        1002
+      ],
+      [
+        3499,
+        1002
+      ],
+      [
+        3497,
+        1003
+      ],
+      [
+        3498,
+        1003
+      ],
+      [
+        3499,
+        1003
+      ],
+      [
+        3500,
+        1003
+      ],
+      [
+        3497,
+        1004
+      ],
+      [
+        3498,
+        1004
+      ],
+      [
+        3499,
+        1004
+      ],
+      [
+        3500,
+        1004
+      ],
+      [
+        3497,
+        1005
+      ],
+      [
+        3498,
+        1005
+      ],
+      [
+        3499,
+        1005
+      ],
+      [
+        3500,
+        1005
+      ],
+      [
+        3497,
+        1006
+      ],
+      [
+        3498,
+        1006
+      ],
+      [
+        3499,
+        1006
+      ],
+      [
+        3500,
+        1006
+      ],
+      [
+        3497,
+        1007
+      ],
+      [
+        3498,
+        1007
+      ],
+      [
+        3499,
+        1007
+      ],
+      [
+        3500,
+        1007
+      ],
+      [
+        3497,
+        1008
+      ],
+      [
+        3498,
+        1008
+      ],
+      [
+        3499,
+        1008
+      ],
+      [
+        3500,
+        1008
+      ],
+      [
+        3501,
+        1008
+      ],
+      [
+        3497,
+        1009
+      ],
+      [
+        3498,
+        1009
+      ],
+      [
+        3499,
+        1009
+      ],
+      [
+        3500,
+        1009
+      ],
+      [
+        3501,
+        1009
+      ],
+      [
+        3497,
+        1010
+      ],
+      [
+        3498,
+        1010
+      ],
+      [
+        3499,
+        1010
+      ],
+      [
+        3500,
+        1010
+      ],
+      [
+        3501,
+        1010
+      ],
+      [
+        3497,
+        1011
+      ],
+      [
+        3498,
+        1011
+      ],
+      [
+        3499,
+        1011
+      ],
+      [
+        3500,
+        1011
+      ],
+      [
+        3501,
+        1011
+      ],
+      [
+        3502,
+        1011
+      ],
+      [
+        3498,
+        1012
+      ],
+      [
+        3499,
+        1012
+      ],
+      [
+        3500,
+        1012
+      ],
+      [
+        3501,
+        1012
+      ],
+      [
+        3502,
+        1012
+      ],
+      [
+        3498,
+        1013
+      ],
+      [
+        3499,
+        1013
+      ],
+      [
+        3500,
+        1013
+      ],
+      [
+        3501,
+        1013
+      ],
+      [
+        3502,
+        1013
+      ],
+      [
+        3498,
+        1014
+      ],
+      [
+        3499,
+        1014
+      ],
+      [
+        3500,
+        1014
+      ],
+      [
+        3501,
+        1014
+      ],
+      [
+        3502,
+        1014
+      ],
+      [
+        3499,
+        1015
+      ],
+      [
+        3500,
+        1015
+      ],
+      [
+        3501,
+        1015
+      ],
+      [
+        3502,
+        1015
+      ],
+      [
+        3503,
+        1015
+      ],
+      [
+        3499,
+        1016
+      ],
+      [
+        3500,
+        1016
+      ],
+      [
+        3501,
+        1016
+      ],
+      [
+        3502,
+        1016
+      ],
+      [
+        3503,
+        1016
+      ],
+      [
+        3504,
+        1016
+      ],
+      [
+        3499,
+        1017
+      ],
+      [
+        3500,
+        1017
+      ],
+      [
+        3501,
+        1017
+      ],
+      [
+        3502,
+        1017
+      ],
+      [
+        3503,
+        1017
+      ],
+      [
+        3504,
+        1017
+      ],
+      [
+        3499,
+        1018
+      ],
+      [
+        3500,
+        1018
+      ],
+      [
+        3501,
+        1018
+      ],
+      [
+        3502,
+        1018
+      ],
+      [
+        3503,
+        1018
+      ],
+      [
+        3504,
+        1018
+      ],
+      [
+        3505,
+        1018
+      ],
+      [
+        3500,
+        1019
+      ],
+      [
+        3501,
+        1019
+      ],
+      [
+        3502,
+        1019
+      ],
+      [
+        3503,
+        1019
+      ],
+      [
+        3504,
+        1019
+      ],
+      [
+        3505,
+        1019
+      ],
+      [
+        3506,
+        1019
+      ],
+      [
+        3501,
+        1020
+      ],
+      [
+        3502,
+        1020
+      ],
+      [
+        3503,
+        1020
+      ],
+      [
+        3504,
+        1020
+      ],
+      [
+        3505,
+        1020
+      ],
+      [
+        3506,
+        1020
+      ],
+      [
+        3507,
+        1020
+      ],
+      [
+        3501,
+        1021
+      ],
+      [
+        3502,
+        1021
+      ],
+      [
+        3503,
+        1021
+      ],
+      [
+        3504,
+        1021
+      ],
+      [
+        3505,
+        1021
+      ],
+      [
+        3506,
+        1021
+      ],
+      [
+        3507,
+        1021
+      ],
+      [
+        3508,
+        1021
+      ],
+      [
+        3502,
+        1022
+      ],
+      [
+        3503,
+        1022
+      ],
+      [
+        3504,
+        1022
+      ],
+      [
+        3505,
+        1022
+      ],
+      [
+        3506,
+        1022
+      ],
+      [
+        3507,
+        1022
+      ],
+      [
+        3508,
+        1022
+      ],
+      [
+        3503,
+        1023
+      ],
+      [
+        3504,
+        1023
+      ],
+      [
+        3505,
+        1023
+      ],
+      [
+        3506,
+        1023
+      ],
+      [
+        3507,
+        1023
+      ],
+      [
+        3508,
+        1023
+      ],
+      [
+        3504,
+        1024
+      ],
+      [
+        3505,
+        1024
+      ],
+      [
+        3506,
+        1024
+      ],
+      [
+        3507,
+        1024
+      ],
+      [
+        3508,
+        1024
+      ],
+      [
+        3505,
+        1025
+      ],
+      [
+        3506,
+        1025
+      ],
+      [
+        3507,
+        1025
+      ],
+      [
+        3508,
+        1025
+      ],
+      [
+        3505,
+        1026
+      ],
+      [
+        3506,
+        1026
+      ],
+      [
+        3507,
+        1026
+      ],
+      [
+        3508,
+        1026
+      ],
+      [
+        3509,
+        1026
+      ],
+      [
+        3505,
+        1027
+      ],
+      [
+        3506,
+        1027
+      ],
+      [
+        3507,
+        1027
+      ],
+      [
+        3508,
+        1027
+      ],
+      [
+        3509,
+        1027
+      ],
+      [
+        3505,
+        1028
+      ],
+      [
+        3506,
+        1028
+      ],
+      [
+        3509,
+        1028
+      ],
+      [
+        3510,
+        1028
+      ],
+      [
+        3505,
+        1029
+      ],
+      [
+        3506,
+        1029
+      ],
+      [
+        3507,
+        1029
+      ],
+      [
+        3509,
+        1029
+      ],
+      [
+        3510,
+        1029
+      ],
+      [
+        3506,
+        1030
+      ],
+      [
+        3507,
+        1030
+      ],
+      [
+        3510,
+        1030
+      ],
+      [
+        3511,
+        1030
+      ],
+      [
+        3506,
+        1031
+      ],
+      [
+        3510,
+        1031
+      ],
+      [
+        3511,
+        1031
+      ],
+      [
+        3511,
+        1032
+      ],
+      [
+        3511,
+        1033
+      ]
+    ],
+    "all_outside_cells_exact": true,
+    "exact_boolean_reverse": true,
+    "Paris_Cairo_landmask_components_join": true,
+    "virtual_joined_land_component_cells": 1749408,
+    "native_RGB_region_ids_ground_heights_or_feature_assignments_generated": false,
+    "original_600_water_passage_contract_would_fail_if_treated_as_native": true
+  },
+  "native_evidence_case": {
+    "source_pin": "4cac49448cf89e734ff06c945ae0b9a94c608cd2",
+    "image_bridge_xy": [
+      [
+        3496,
+        1007
+      ],
+      [
+        3497,
+        1007
+      ],
+      [
+        3498,
+        1007
+      ],
+      [
+        3499,
+        1007
+      ],
+      [
+        3500,
+        1007
+      ],
+      [
+        3501,
+        1007
+      ]
+    ],
+    "game_bridge_xy": [
+      [
+        3496,
+        1032
+      ],
+      [
+        3497,
+        1032
+      ],
+      [
+        3498,
+        1032
+      ],
+      [
+        3499,
+        1032
+      ],
+      [
+        3500,
+        1032
+      ],
+      [
+        3501,
+        1032
+      ]
+    ],
+    "source_HGT_centres": [
+      37.29910659790039,
+      -12.244141578674316,
+      -12.244141578674316,
+      -12.244141578674316,
+      -12.244141578674316,
+      37.29910659790039
+    ],
+    "unobserved": [
+      "actual two-way army crossing",
+      "local naval transit",
+      "bridge rendering/clearance",
+      "compiled-map/cache identity on intended engine"
+    ],
+    "source_heights_are_not_bridge_deck_heights": true,
+    "no_new_game_launch_or_install_authorized_by_this_case": true
+  },
+  "bounded_water_mask_route": {
+    "north_image_xy": [
+      3494,
+      995
+    ],
+    "south_image_xy": [
+      3511,
+      1033
+    ],
+    "active_cardinal_path_edges": 55,
+    "active_path_image_xy": [
+      [
+        3494,
+        995
+      ],
+      [
+        3495,
+        995
+      ],
+      [
+        3496,
+        995
+      ],
+      [
+        3497,
+        995
+      ],
+      [
+        3497,
+        996
+      ],
+      [
+        3497,
+        997
+      ],
+      [
+        3498,
+        997
+      ],
+      [
+        3499,
+        997
+      ],
+      [
+        3499,
+        998
+      ],
+      [
+        3500,
+        998
+      ],
+      [
+        3500,
+        999
+      ],
+      [
+        3500,
+        1000
+      ],
+      [
+        3500,
+        1001
+      ],
+      [
+        3500,
+        1002
+      ],
+      [
+        3500,
+        1003
+      ],
+      [
+        3500,
+        1004
+      ],
+      [
+        3500,
+        1005
+      ],
+      [
+        3500,
+        1006
+      ],
+      [
+        3500,
+        1007
+      ],
+      [
+        3500,
+        1008
+      ],
+      [
+        3501,
+        1008
+      ],
+      [
+        3501,
+        1009
+      ],
+      [
+        3501,
+        1010
+      ],
+      [
+        3501,
+        1011
+      ],
+      [
+        3502,
+        1011
+      ],
+      [
+        3502,
+        1012
+      ],
+      [
+        3502,
+        1013
+      ],
+      [
+        3502,
+        1014
+      ],
+      [
+        3502,
+        1015
+      ],
+      [
+        3503,
+        1015
+      ],
+      [
+        3503,
+        1016
+      ],
+      [
+        3504,
+        1016
+      ],
+      [
+        3504,
+        1017
+      ],
+      [
+        3504,
+        1018
+      ],
+      [
+        3505,
+        1018
+      ],
+      [
+        3505,
+        1019
+      ],
+      [
+        3506,
+        1019
+      ],
+      [
+        3506,
+        1020
+      ],
+      [
+        3507,
+        1020
+      ],
+      [
+        3507,
+        1021
+      ],
+      [
+        3508,
+        1021
+      ],
+      [
+        3508,
+        1022
+      ],
+      [
+        3508,
+        1023
+      ],
+      [
+        3508,
+        1024
+      ],
+      [
+        3508,
+        1025
+      ],
+      [
+        3508,
+        1026
+      ],
+      [
+        3509,
+        1026
+      ],
+      [
+        3509,
+        1027
+      ],
+      [
+        3509,
+        1028
+      ],
+      [
+        3510,
+        1028
+      ],
+      [
+        3510,
+        1029
+      ],
+      [
+        3510,
+        1030
+      ],
+      [
+        3511,
+        1030
+      ],
+      [
+        3511,
+        1031
+      ],
+      [
+        3511,
+        1032
+      ],
+      [
+        3511,
+        1033
+      ]
+    ],
+    "virtual_reference_restore_route_exists": false,
+    "scope": "Path only inside inherited212-cell Suez passage. Whole oceans remain connected elsewhere; no engine navigation claim."
+  },
+  "dated_primary_sources": {
+    "captured_utc": "2026-11-01T04:40:16.740737+00:00",
+    "sources": [
+      {
+        "id": "SCA",
+        "publisher": "Suez Canal Authority",
+        "url": "https://www.suezcanal.gov.eg/English/About/SuezCanal/Pages/CanalCharacteristics.aspx",
+        "excerpt": "17 November 1869",
+        "fact": "The authority dates the modern canal opening to17 November1869; this is not a medieval shoreline reconstruction.",
+        "access_error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "id": "NASA",
+        "publisher": "NASA Earth Observatory",
+        "url": "https://science.nasa.gov/earth/earth-observatory/the-new-suez-canal-87948/",
+        "excerpt": "initially opened in November 1869",
+        "fact": "NASA dates the modern maritime canal opening toNovember1869; actual engine navigation remains unrelated to this date evidence.",
+        "status": 200,
+        "body_bytes": 316701,
+        "body_sha256": "abd3ab305062536d8d812c837cdc808febcc83b2de1e14579cccf78783b6a78e",
+        "response_date": "Sun, 01 Nov 2026 04:40:16 GMT",
+        "excerpt_found": true
+      }
+    ],
+    "limit": "Short source claims, not republished articles or precise medieval channel geometry. Ancient Nile-to-Red-Sea canals are not treated as an open modern Mediterranean-Red-Sea route."
+  },
+  "disposition": "Retain the explicitly user-approved gameplay exception and its six-cell army crossing. This source fault hypothesis is cleared: the water passage is intentional and the bridge joins two distinct source banks. Its label is gameplay geography, not a medieval canal. No new permission is required to retain the existing contract.",
+  "exact_blocker": "Source checks cannot establish actual engine crossing/movement or the map as a whole. Existing Suez gameplay approval persists; no fresh user prompt is needed. A historical-isthmus correction is not authorized by finding an intentional exception and would need a separately scoped replacement contract, dated shore/lake evidence and source/native qualification.",
+  "next_source_work": "Any separately authorized successor must preserve natural shore/lakes from dated evidence, choose region IDs without invented ownership, qualify local signed heights/ground/features, protect markers/platforms/crossings and prove full-frame topology/scope/reversal. No cumulative packet stacking.",
+  "old_candidates_applied": false,
+  "new_native_candidate": false,
+  "canonical_native_files_modified": false,
+  "native_compilation_navigation_gameplay_tested": false,
+  "geography_ready_for_locations": false
+}
