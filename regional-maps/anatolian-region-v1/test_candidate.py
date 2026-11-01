@@ -60,7 +60,13 @@ class CandidateGuardTests(unittest.TestCase):
             self.assertFalse(any('\\' in key for key in [*receipt['files'], *receipt['source_inputs']]))
             # Keep the consumer strict; the cold output must pass without repair.
             self.assertEqual(consumer.verify(ROOT, output)['status'], 'PASS')
-            self.assertEqual((output/'CANDIDATE.json').read_bytes(), (DELIVERY/'CANDIDATE.json').read_bytes())
+            for name in ['candidate/map_regions.tga', 'candidate/CURRENT-REGION-CROSSWALK.json', 'changes.json']:
+                self.assertEqual((output/name).read_bytes(), (DELIVERY/name).read_bytes())
+            # Pillow/zlib versions can change lossless PNG encoding. Require
+            # native pixel identity and each output's own strictly checked hashes.
+            for name in ['candidate/map_regions.native.png', 'protected-mask.png']:
+                self.assertTrue(np.array_equal(np.asarray(Image.open(output/name)),
+                                               np.asarray(Image.open(DELIVERY/name))))
 
     def test_lfs_pointer_is_rejected_before_output_created(self):
         with tempfile.TemporaryDirectory() as temp:
