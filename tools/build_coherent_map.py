@@ -34,6 +34,8 @@ def build(root,output):
     snapshot=root/FOLDER/'baseline';source=snapshot/'map_regions.tga'
     if sha(source)!='ec1166297a0bfce02a06cc3ee2e87040a3c9e6274e8d7a2685f025664d23ec9c':
         raise ValueError('Exact qualified b3 region bytes required; no stacking')
+    if sha(snapshot/'CURRENT-BUILD.json')!='b8875279a25830ad074cbc473159124587c6ab9b59ed28f388520e3b784bba4c' or sha(snapshot/'CURRENT-REGION-CROSSWALK.json')!='45edac643488fe285635e8daad9bc2ff973ec703118eb74412883d9d5c8813fe':
+        raise ValueError('Exact b3 metadata snapshots required')
     build=json.loads((snapshot/'CURRENT-BUILD.json').read_text(encoding='utf-8'))
     for name in ['map_heights.hgt','map_heights.tga','map_ground_types.tga','map_roughness.tga','map_features.tga']:
         path=root/'data/world/maps/base'/name;expected=build['native_data']['world/maps/base/'+name]
@@ -54,8 +56,20 @@ def build(root,output):
     for r in rows:
         mask=(proposed==r['index'])&~marker[y0:y1,x0:x1]
         view[mask]=r['rgb']
+    # Individually reviewed inland artifacts. These are editing-district
+    # decisions, not a global connected-component cleanup or historical border.
+    for donor,recipient,expected,city in [(1662,1674,686,(3440,355)),(418,799,39,(3613,880))]:
+        cc,n=ndi.label(old_labels==donor);cx,cy=city
+        detached=(cc>0)&(cc!=cc[cy,cx])
+        if n!=2 or int(detached.sum())!=expected or np.any(detached&protection):
+            raise ValueError('Unexpected reviewed inland component '+str(donor))
+        if not np.any(ndi.binary_dilation(detached)&(old_labels==recipient)):
+            raise ValueError('Recipient must already adjoin detached body')
+        after[detached]=rows[recipient-1]['rgb']
     areas={'Taif_Province':(5782,3880),'Inapha_Province':(6097,7999),
-           'Eregli_Province':(2061,1553),'Bithynium_Province':(77,431),'Tios_Province':(120,274)}
+           'Eregli_Province':(2061,1553),'Bithynium_Province':(77,431),'Tios_Province':(120,274),
+           'DLVA8_EA_Northern_Russia_10_Region':(2846,2160),'DLVA8_EA_Northern_Russia_22_Region':(3013,3699),
+           'Nusaybin_Province':(196,157),'Antiochia_Arabis_Province':(345,384)}
     cw=rewrite_crosswalk((snapshot/'CURRENT-REGION-CROSSWALK.json').read_bytes(),areas,True)
     new_rows=json.loads(cw);new_labels=labels(after,new_rows)
     changed=np.any(before!=after,axis=2);yy,xx=np.where(changed)
@@ -66,7 +80,7 @@ def build(root,output):
     for a,b in np.unique(np.column_stack((old_labels[changed],new_labels[changed])),axis=0):
         pairs[f'{a}->{b}']=int(((old_labels==a)&(new_labels==b)&changed).sum())
     receipt={'baseline_commit':BASELINE,'before_sha256':sha(source),'after_sha256':sha(output/'map_regions.tga'),
-             'stages':['Taif_inland_satellite','Bolu_terrain_district_and_approved_Tios_fixture'],
+             'stages':['Taif_inland_satellite','Bolu_terrain_district_and_approved_Tios_fixture','Mezen_Vym_editing_body','Nusaybin_footplain_strip'],
              'changed_pixels':int(changed.sum()),'pairs':pairs,'area_changes':{k:list(v) for k,v in areas.items()},
              'port_association':{'image_xy':[3417,790],'game_xy':[3417,1249],'before_id':347,'after_id':822,
                                  'coordinates_or_pixel_moved':False,'historical_site_final':False,

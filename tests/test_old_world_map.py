@@ -48,7 +48,7 @@ class OldWorldMapGuards(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             output=Path(temp)/'cold';coherent_producer.build(ROOT,output)
             self.assertEqual(hashlib.sha256((output/'map_regions.tga').read_bytes()).hexdigest(),
-                             '4dd471ae669e15ee1d1ac1527e9f6ad330ddf6b6a99460031091dd5b7f5566b8')
+                             '6c490c73f9c91825a142a27f801f6f8efeb794d8c631a15d4c1e5269e8c50419')
             self.assertEqual((output/'CURRENT-REGION-CROSSWALK.json').read_bytes(),(ROOT/'CURRENT-REGION-CROSSWALK.json').read_bytes())
             self.assertTrue(np.array_equal(np.asarray(Image.open(output/'map_regions.native.png')),
                                            np.asarray(Image.open(ROOT/'map_regions.native.png'))))
@@ -77,7 +77,7 @@ class OldWorldMapGuards(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root=self.fixture(temp);p=root/'CURRENT-REGION-CROSSWALK.json';rows=json.loads(p.read_text(encoding='utf-8'))
             rows[429]['owner']='byzantium';p.write_text(json.dumps(rows),encoding='utf-8')
-            with self.assertRaisesRegex(ValueError,'only_five_areas'):
+            with self.assertRaisesRegex(ValueError,'only_nine_areas'):
                 consumer.verify(root)
 
     def test_resealed_protected_cell_instead_of_satellite_rejected(self):
@@ -103,7 +103,7 @@ class OldWorldMapGuards(unittest.TestCase):
             root=self.fixture(temp);p=root/'CURRENT-REGION-CROSSWALK.json';rows=json.loads(p.read_text(encoding='utf-8'))
             rows[821]['ports_game_xy']=[];rows[755]['ports_game_xy']=[[3417,1249]]
             p.write_text(json.dumps(rows),encoding='utf-8')
-            with self.assertRaisesRegex(ValueError,'only_five_areas|approved_amendment_is_exact_154_cell_coastal_component'):
+            with self.assertRaisesRegex(ValueError,'only_nine_areas|approved_amendment_is_exact_154_cell_coastal_component'):
                 consumer.verify(root)
 
     def test_coherent_cold_builder_rejects_changed_physical_input(self):
