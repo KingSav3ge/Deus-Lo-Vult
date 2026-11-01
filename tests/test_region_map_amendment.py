@@ -1,0 +1,272 @@
+"""Adversarial rollback fixtures; synthetic geometry is not a map-owner candidate."""
+import copy
+import json
+from pathlib import Path
+import struct
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+import verify_region_map_amendment as guard
+
+
+def encoded(value):
+    return (json.dumps(value, indent=2) + '\n').replace('\n', '\r\n').encode('utf-8')
+
+
+def tga(colors, width=4, height=3):
+    header = struct.pack('<BBBHHBHHHHBB', 0, 0, 2, 0, 0, 0, 0, 0, width, height, 24, 0)
+    body = b''.join(bytes(color[::-1]) for row in reversed(colors) for color in row)
+    return header + body + b'\0' * 8 + b'TRUEVISION-XFILE.\0'
+
+
+class RegionAmendment(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.colors = [(10, 20, 30), (40, 50, 60), (70, 80, 90)]
+        self.before_image = [[self.colors[y]] * 4 for y in range(3)]
+        self.before_map = tga(self.before_image)
+        image = copy.deepcopy(self.before_image)
+        image[0][0] = self.colors[1]
+        self.map = tga(image)
+        self.before_rows = [dict(index=i + 1, region='Region' + str(i + 1),
+                                 rgb=list(color), candidate_tiles=4, owner='')
+                            for i, color in enumerate(self.colors)]
+        self.rows = copy.deepcopy(self.before_rows)
+        self.rows[0]['candidate_tiles'] = 3
+        self.rows[1]['candidate_tiles'] = 5
+        native = {'unchanged/' + str(i): guard.fingerprint(b'unchanged') for i in range(390)}
+        native[guard.REGIONS] = guard.fingerprint(self.before_map)
+        self.before_build = dict(frame=dict(width=4, height=3),
+            counts=dict(native_data_files=391, region_definitions=3, city_markers=0, port_markers=0),
+            native_data=native, native_data_changed_from_previous_edition=False)
+        self.build = copy.deepcopy(self.before_build)
+        self.build['native_data'][guard.REGIONS] = guard.fingerprint(self.map)
+        self.build.update(region_map_amendment=guard.RECEIPT,
+                          region_map_amendment_owner_commit='a' * 40,
+                          native_data_changed_from_previous_edition=True)
+        self.receipt = dict(schema='dlva-b3-region-map-amendment/1',
+            baseline_commit=guard.BASELINE_COMMIT, owner_commit='a' * 40,
+            region_map=dict(before=guard.fingerprint(self.before_map), after=guard.fingerprint(self.map)),
+            crosswalk=dict(before=guard.fingerprint(encoded(self.before_rows)),
+                           after=guard.fingerprint(encoded(self.rows)), area_changes=[
+                dict(index=1, region='Region1', before_tiles=4, after_tiles=3),
+                dict(index=2, region='Region2', before_tiles=4, after_tiles=5)]),
+            pixels=[dict(image_xy=[0, 0], game_xy=[0, 2],
+                         before_RGB=list(self.colors[0]), after_RGB=list(self.colors[1]))])
+        profile = {'CURRENT-BUILD.json': guard.fingerprint(encoded(self.before_build)),
+                   guard.CROSSWALK: guard.fingerprint(encoded(self.before_rows))}
+        # Only unit fixtures replace pinned fingerprints; production has no override.
+        mock_profile = patch.dict(guard.BASELINE_RECORDS, profile, clear=True)
+        mock_profile.start(); self.addCleanup(mock_profile.stop)
+        self.write(guard.FOLDER + '/baseline/CURRENT-BUILD.json', encoded(self.before_build))
+        self.write(guard.FOLDER + '/baseline/' + guard.CROSSWALK, encoded(self.before_rows))
+        self.flush()
+
+    def write(self, name, raw):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+
+    def flush(self):
+        self.write('CURRENT-BUILD.json', encoded(self.build))
+        self.write('data/' + guard.REGIONS, self.map)
+        self.write(guard.CROSSWALK, encoded(self.rows))
+        self.write(guard.RECEIPT, encoded(self.receipt))
+
+    def rejected(self, pattern=None):
+        self.flush()
+        with self.assertRaisesRegex(ValueError, pattern or '.'):
+            guard.reconstruct(self.root)
+
+    def refresh_map_claims(self):
+        self.build['native_data'][guard.REGIONS] = guard.fingerprint(self.map)
+        self.receipt['region_map']['after'] = guard.fingerprint(self.map)
+
+    def refresh_crosswalk_claims(self):
+        self.receipt['crosswalk']['after'] = guard.fingerprint(encoded(self.rows))
+
+    def test_complete_delta_restores_exact_tga_and_crlf_crosswalk(self):
+        proof = guard.reconstruct(self.root)
+        self.assertEqual(proof.regions, self.before_map)
+        self.assertEqual(proof.crosswalk, encoded(self.before_rows))
+        self.assertEqual(proof.build, self.before_build)
+        self.assertFalse(proof.report['actual_all_native_hashes_checked_here'])
+        self.assertFalse(proof.report['geographic_or_editor_native_runtime_qualification'])
+
+    def test_actual_bottom_up_bgr_layout_and_game_coordinates(self):
+        proof = guard.reconstruct(self.root)
+        self.assertEqual(proof.regions[18:21], bytes(self.colors[2][::-1]))
+        self.assertEqual(proof.regions[18 + 3 * 8:18 + 3 * 9], bytes(self.colors[0][::-1]))
+
+    def test_extra_current_pixel_rejects_even_after_resealing_manifest(self):
+        self.map = self.map[:18] + bytes(self.colors[0][::-1]) + self.map[21:]
+        self.refresh_map_claims()
+        self.rejected('does not reconstruct b3')
+
+    def test_missing_and_duplicate_pixels_reject(self):
+        original = copy.deepcopy(self.receipt['pixels'])
+        for pixels in ([], original * 2):
+            with self.subTest(pixels=len(pixels)):
+                self.receipt['pixels'] = pixels
+                self.rejected()
+
+    def test_out_of_bounds_and_boolean_coordinates_reject(self):
+        for point in ([4, 0], [-1, 0], [0, 3], [False, 0], [0.0, 0]):
+            with self.subTest(point=point):
+                self.receipt['pixels'][0]['image_xy'] = point
+                self.rejected()
+
+    def test_game_coordinate_mismatch_and_boolean_reject(self):
+        for game in ([0, 0], [False, 2], [0, 2.0]):
+            self.receipt['pixels'][0]['game_xy'] = game
+            self.rejected('coordinates')
+
+    def test_wrong_before_value_cannot_restore_baseline(self):
+        self.receipt['pixels'][0]['before_RGB'] = list(self.colors[2])
+        self.rejected('does not reconstruct b3')
+
+    def test_wrong_after_value_rejects(self):
+        self.receipt['pixels'][0]['after_RGB'] = list(self.colors[2])
+        self.rejected('after-value')
+
+    def test_reserved_marker_and_water_changes_reject(self):
+        for color in ([0, 0, 0], [255, 255, 255], [41, 140, 233]):
+            self.receipt['pixels'][0]['before_RGB'] = color
+            self.rejected('reserved')
+
+    def test_unregistered_and_malformed_rgb_reject(self):
+        for color in ([1, 2, 3], [True, 20, 30], [256, 20, 30], [10, 20]):
+            self.receipt['pixels'][0]['before_RGB'] = color
+            self.rejected()
+
+    def test_unchanged_pixel_or_extra_row_field_rejects(self):
+        self.receipt['pixels'][0]['before_RGB'] = list(self.colors[1])
+        self.rejected('unchanged')
+        self.receipt['pixels'][0]['before_RGB'] = list(self.colors[0])
+        self.receipt['pixels'][0]['ignored'] = True
+        self.rejected('pixel row')
+
+    def test_tga_header_and_footer_tamper_reject_after_resealing(self):
+        original = self.map
+        for offset in (17, len(original) - 1):
+            raw = bytearray(original); raw[offset] ^= 1; self.map = bytes(raw)
+            self.refresh_map_claims()
+            self.rejected()
+
+    def test_unhydrated_map_rejects(self):
+        self.map = b'version https://git-lfs.github.com/spec/v1\n'
+        self.refresh_map_claims()
+        self.rejected('Unhydrated')
+
+    def test_baseline_bytes_cannot_impersonate_declared_successor(self):
+        self.map = self.before_map
+        self.rejected('Current region bytes')
+
+    def test_verification_is_repeatable_and_does_not_write_inputs(self):
+        before = {p.relative_to(self.root).as_posix(): guard.fingerprint(p.read_bytes())
+                  for p in self.root.rglob('*') if p.is_file()}
+        one, two = guard.reconstruct(self.root), guard.reconstruct(self.root)
+        self.assertEqual(one, two)
+        after = {p.relative_to(self.root).as_posix(): guard.fingerprint(p.read_bytes())
+                 for p in self.root.rglob('*') if p.is_file()}
+        self.assertEqual(before, after)
+
+    def test_normalized_manifest_requires_the_actual_declared_input(self):
+        self.assertEqual(guard.predecessor_native_manifest(self.root, self.build['native_data']),
+                         self.before_build['native_data'])
+        wrong = copy.deepcopy(self.build['native_data'])
+        wrong['unchanged/0']['sha256'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'Caller native manifest'):
+            guard.predecessor_native_manifest(self.root, wrong)
+
+    def test_undeclared_native_manifest_change_and_file_inventory_reject(self):
+        self.build['native_data']['unchanged/0']['sha256'] = '0' * 64
+        self.rejected('Undeclared native')
+        self.build['native_data']['unchanged/0'] = guard.fingerprint(b'unchanged')
+        del self.build['native_data']['unchanged/1']
+        self.rejected('Undeclared native')
+
+    def test_noninteger_native_size_cannot_pass_equality(self):
+        self.build['native_data']['unchanged/0']['bytes'] = 9.0
+        self.rejected('file identity')
+
+    def test_baseline_pin_or_snapshot_tamper_rejects(self):
+        self.receipt['baseline_commit'] = '0' * 40
+        self.rejected('schema or baseline')
+        self.receipt['baseline_commit'] = guard.BASELINE_COMMIT
+        self.write(guard.FOLDER + '/baseline/' + guard.CROSSWALK,
+                   encoded(self.before_rows) + b' ')
+        self.rejected('Frozen b3 snapshot')
+
+    def test_owner_selection_or_change_flag_cannot_be_forged_by_coercion(self):
+        for owner in ('b' * 40, guard.BASELINE_COMMIT, 'A' * 40):
+            self.receipt['owner_commit'] = owner
+            self.rejected('Owner delivery')
+        self.receipt['owner_commit'] = 'a' * 40
+        for flag in (False, 1, None):
+            self.build['native_data_changed_from_previous_edition'] = flag
+            self.rejected('declaration')
+
+    def test_wrong_crosswalk_area_rejects_after_resealing(self):
+        self.rows[0]['candidate_tiles'] = 2
+        self.refresh_crosswalk_claims()
+        self.rejected('area differs')
+
+    def test_missing_duplicate_extra_area_receipts_reject(self):
+        original = copy.deepcopy(self.receipt['crosswalk']['area_changes'])
+        for rows in ([], original[:1], original + original[:1], original[::-1]):
+            self.receipt['crosswalk']['area_changes'] = rows
+            self.rejected('inventory incomplete')
+
+    def test_boolean_area_receipt_rejects(self):
+        self.receipt['crosswalk']['area_changes'][0]['index'] = True
+        self.rejected('change row')
+
+    def test_unrelated_crosswalk_owner_field_rejects(self):
+        self.rows[0]['owner'] = 'england'
+        self.refresh_crosswalk_claims()
+        self.rejected('Unrelated crosswalk')
+
+    def test_crosswalk_formatting_cannot_be_silently_normalized(self):
+        raw = json.dumps(self.rows).encode('utf-8')
+        self.write(guard.CROSSWALK, raw)
+        self.receipt['crosswalk']['after'] = guard.fingerprint(raw)
+        self.write(guard.RECEIPT, encoded(self.receipt))
+        with self.assertRaisesRegex(ValueError, 'outside area tokens'):
+            guard.reconstruct(self.root)
+
+    def test_duplicate_and_nonfinite_json_reject(self):
+        for raw in (b'{"a":1,"a":2}', b'{"a":NaN}', b'{"a":1e999}'):
+            with self.assertRaises(ValueError):
+                guard.strict_json(raw)
+
+    def test_non_object_current_build_is_a_controlled_rejection(self):
+        for value in ([], None, True, 'not a build'):
+            self.write('CURRENT-BUILD.json', encoded(value))
+            with self.assertRaisesRegex(ValueError, 'JSON object'):
+                guard.reconstruct(self.root)
+            with self.assertRaisesRegex(ValueError, 'JSON object'):
+                guard.predecessor_native_manifest(self.root, {})
+
+    def test_numeric_frame_or_count_coercion_rejects(self):
+        self.build['frame']['width'] = 4.0
+        self.rejected('declaration')
+        self.build['frame']['width'] = 4
+        self.build['counts']['city_markers'] = False
+        self.rejected('declaration')
+
+    def test_unselected_amendment_rejects_without_implicit_normalization(self):
+        del self.build['region_map_amendment']
+        self.rejected('not selected')
+        self.assertEqual(guard.predecessor_native_manifest(self.root, self.build['native_data']),
+                         self.build['native_data'])
+
+
+if __name__ == '__main__':
+    unittest.main()
