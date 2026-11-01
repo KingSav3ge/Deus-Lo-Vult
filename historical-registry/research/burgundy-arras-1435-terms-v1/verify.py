@@ -5,6 +5,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[2]
+REQUIRED_INPUT_PATHS = frozenset({
+    'historical-registry/faction-registry.json',
+    'historical-registry/research/burgundy-identity-review-v1/review.json',
+    'historical-registry/research/burgundy-identity-review-v1/claims.json',
+    'Ascendance_AI/build.py',
+    'Ascendance_AI/personalities.json',
+    'Ascendance_AI/canonical_mapping.json',
+})
 
 
 def read(path):
@@ -15,6 +23,35 @@ def load_model(root=ROOT):
     return {name: read(root / (name + '.json')) for name in (
         'review', 'claims', 'sources', 'actor-citation-review', 'terms',
         'witness-chain', 'personality-rationale', 'source-receipt', 'transcription-scope')}
+
+
+def input_fingerprints_match(rows, repo):
+    """Validate the independent inventory and every row before reading payloads."""
+    if not isinstance(rows, list) or len(rows) != len(REQUIRED_INPUT_PATHS):
+        return False
+    paths = set()
+    for row in rows:
+        if not isinstance(row, dict) or set(row) != {'path', 'bytes', 'sha256'}:
+            return False
+        path, size, digest = row['path'], row['bytes'], row['sha256']
+        if not isinstance(path, str) or path not in REQUIRED_INPUT_PATHS or path in paths:
+            return False
+        if type(size) is not int or size < 0:
+            return False
+        if not isinstance(digest, str) or len(digest) != 64 \
+                or any(c not in '0123456789abcdef' for c in digest):
+            return False
+        paths.add(path)
+    if paths != REQUIRED_INPUT_PATHS:
+        return False
+    for row in rows:
+        try:
+            raw = (repo / row['path']).read_bytes()
+        except OSError:
+            return False
+        if len(raw) != row['bytes'] or hashlib.sha256(raw).hexdigest() != row['sha256']:
+            return False
+    return True
 
 
 def check_model(model, canonical_ids):
@@ -108,9 +145,8 @@ def verify(root=ROOT, repo=REPO):
     model = load_model(root)
     canonical = {r['id'] for r in read(repo / 'historical-registry/faction-registry.json')['records']}
     checks = check_model(model, canonical)
-    checks['protected_inputs_keep_exact_fingerprints'] = all(
-        hashlib.sha256((repo / r['path']).read_bytes()).hexdigest() == r['sha256']
-        and (repo / r['path']).stat().st_size == r['bytes'] for r in model['source-receipt']['files'])
+    checks['protected_inputs_keep_exact_fingerprints'] = input_fingerprints_match(
+        model['source-receipt'].get('files'), repo)
     checks['short_source_excerpts_preserved_with_explicit_utf8'] = all(
         (root / (s['source_id'] + '-excerpts.txt')).read_text(encoding='utf-8')
         == '\n'.join(s['excerpts']) + '\n' for s in model['sources'])

@@ -6,6 +6,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[2]
+REQUIRED_INPUT_PATHS = frozenset({
+    'historical-registry/faction-registry.json',
+    'historical-registry/research/dynamic-faction-pool-v1/starting_roster_evidence.json',
+    'historical-registry/research/dynamic-faction-pool-v1/source_inputs/DLVA_Nine_Campaign_Faction_Rosters_v1.xlsx',
+})
 
 
 def read(path):
@@ -16,6 +21,35 @@ def load_model(root=ROOT):
     return {name: read(root / (name + '.json')) for name in (
         'review', 'claims', 'relationships', 'sources', 'campaign-1428-evidence',
         'personality-rationale', 'source-receipt')}
+
+
+def input_fingerprints_match(rows, repo):
+    """Validate the independent inventory and every row before reading payloads."""
+    if not isinstance(rows, list) or len(rows) != len(REQUIRED_INPUT_PATHS):
+        return False
+    paths = set()
+    for row in rows:
+        if not isinstance(row, dict) or set(row) != {'path', 'bytes', 'sha256'}:
+            return False
+        path, size, digest = row['path'], row['bytes'], row['sha256']
+        if not isinstance(path, str) or path not in REQUIRED_INPUT_PATHS or path in paths:
+            return False
+        if type(size) is not int or size < 0:
+            return False
+        if not isinstance(digest, str) or len(digest) != 64 \
+                or any(c not in '0123456789abcdef' for c in digest):
+            return False
+        paths.add(path)
+    if paths != REQUIRED_INPUT_PATHS:
+        return False
+    for row in rows:
+        try:
+            raw = (repo / row['path']).read_bytes()
+        except OSError:
+            return False
+        if len(raw) != row['bytes'] or hashlib.sha256(raw).hexdigest() != row['sha256']:
+            return False
+    return True
 
 
 def check_model(model, canonical, original_starts):
@@ -84,9 +118,8 @@ def verify(root=ROOT, repo=REPO):
     canonical = {r['id']: r for r in read(repo / 'historical-registry/faction-registry.json')['records']}
     starts = read(repo / 'historical-registry/research/dynamic-faction-pool-v1/starting_roster_evidence.json')
     checks = check_model(model, canonical, starts)
-    checks['input_fingerprints_current'] = all(
-        hashlib.sha256((repo / r['path']).read_bytes()).hexdigest() == r['sha256']
-        and (repo / r['path']).stat().st_size == r['bytes'] for r in model['source-receipt']['inputs'])
+    checks['input_fingerprints_current'] = input_fingerprints_match(
+        model['source-receipt'].get('inputs'), repo)
     checks['preserved_short_excerpts_match_declared_captures'] = all(
         (root / (s['source_id'] + '-excerpts.txt')).read_text(encoding='utf-8')
         == '\n'.join(s['excerpt_strings']) + '\n'

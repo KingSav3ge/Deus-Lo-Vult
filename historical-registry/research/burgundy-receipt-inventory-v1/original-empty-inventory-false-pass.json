@@ -1,0 +1,186 @@
+{
+  "checkers_root": "/workspace/DLVA-Burgundy-Receipt-Inventory",
+  "protected_input_root": "/workspace/DLVA-Burgundy-Receipt-Inventory",
+  "results": [
+    {
+      "packet": "identity",
+      "original_research_pin": "ea51362ceab224f0817c75e0dd50f7f9aec75adf",
+      "checker_sha256": "2e1758fa974a72b768b7d9126d05c74893aef64f074dd5ca87dc26a74ca128d1",
+      "receipt_sha256": "aae6acd83ca123e70c21f4e06a32764ce724a20458f145f6f5f931cc2921c39b",
+      "receipt_array": "inputs",
+      "original_rows": 3,
+      "original": {
+        "status": "PASS",
+        "checks_passed": 19,
+        "checks_total": 19,
+        "checks": {
+          "three_distinct_stable_ids": true,
+          "canonical_names_aliases_dates_and_classifications_preserved": true,
+          "important_subordinate_identities_included": true,
+          "claim_and_source_joins_resolve": true,
+          "duchy_and_county_keep_different_overlord_contexts": true,
+          "composite_has_no_invented_single_overlord": true,
+          "seven_original_1428_rows_preserved": true,
+          "held_campaign_candidate_not_imported": true,
+          "exact_campaign_day_and_activation_not_invented": true,
+          "contradictory_1428_summaries_retained": true,
+          "personal_homage_exception_not_blanket_sovereignty": true,
+          "no_native_allocation_or_automatic_relationship": true,
+          "geography_then_locations_then_holdings": true,
+          "personality_rationale_is_attributed_inference": true,
+          "uninspected_manuscripts_not_claimed_as_inspected": true,
+          "inherited_date_uncertainties_retained": true,
+          "input_fingerprints_current": true,
+          "preserved_short_excerpts_match_declared_captures": true,
+          "claim_csv_matches_json": true
+        },
+        "native_tested": false,
+        "limit": "Evidence structure and preserved attribution only; no certification of historical truth or engine behavior."
+      },
+      "mutation": "deepcopy(load_model); replace only receipt array with []",
+      "empty_inventory": {
+        "status": "PASS",
+        "checks_passed": 19,
+        "checks_total": 19,
+        "checks": {
+          "three_distinct_stable_ids": true,
+          "canonical_names_aliases_dates_and_classifications_preserved": true,
+          "important_subordinate_identities_included": true,
+          "claim_and_source_joins_resolve": true,
+          "duchy_and_county_keep_different_overlord_contexts": true,
+          "composite_has_no_invented_single_overlord": true,
+          "seven_original_1428_rows_preserved": true,
+          "held_campaign_candidate_not_imported": true,
+          "exact_campaign_day_and_activation_not_invented": true,
+          "contradictory_1428_summaries_retained": true,
+          "personal_homage_exception_not_blanket_sovereignty": true,
+          "no_native_allocation_or_automatic_relationship": true,
+          "geography_then_locations_then_holdings": true,
+          "personality_rationale_is_attributed_inference": true,
+          "uninspected_manuscripts_not_claimed_as_inspected": true,
+          "inherited_date_uncertainties_retained": true,
+          "input_fingerprints_current": true,
+          "preserved_short_excerpts_match_declared_captures": true,
+          "claim_csv_matches_json": true
+        },
+        "native_tested": false,
+        "limit": "Evidence structure and preserved attribution only; no certification of historical truth or engine behavior."
+      },
+      "fingerprint_check": "input_fingerprints_current"
+    },
+    {
+      "packet": "terms",
+      "original_research_pin": "dbd334d250792cdf4dba6fa96ed160dd4eafc201",
+      "checker_sha256": "bfad7a1e29c783305f4fecfae5eba600ff5e0b606acc9a3b569326d8f6505fe3",
+      "receipt_sha256": "8fae41b0d1a96c1e2d1d027658c483afb8a243cf4f2f8758d8aaf799275bb616",
+      "receipt_array": "files",
+      "original_rows": 6,
+      "original": {
+        "status": "PASS",
+        "checks_passed": 20,
+        "checks_total": 20,
+        "checks": {
+          "context_ids_resolve_without_new_canonical_ids": true,
+          "six_claims_and_four_attributed_sources_resolve": true,
+          "each_claim_has_scoped_source_layer_locators": true,
+          "term_and_rationale_claim_joins_resolve": true,
+          "editorial_ordinal_rejected_by_dated_chronology": true,
+          "chronology_candidate_not_promoted_to_text_explicit_native_ruler": true,
+          "dependent_edition_pages_not_double_counted_as_witnesses": true,
+          "english_offer_not_reported_as_accepted_settlement": true,
+          "historical_redemption_not_engine_currency_or_activation": true,
+          "peronne_exception_keeps_instrument_scope": true,
+          "reservation_word_not_normalized_into_blanket_waiver": true,
+          "later_reference_not_backdated_to_1428_campaign": true,
+          "no_native_territory_profile_or_runtime_change": true,
+          "related_holds_and_candidate_boundary_remain": true,
+          "geography_locations_holdings_order_retained": true,
+          "personality_rationale_remains_dated_non_numeric_inference": true,
+          "uninspected_images_not_claimed_as_observed": true,
+          "transcription_scope_hashes_join_primary_text_receipts": true,
+          "protected_inputs_keep_exact_fingerprints": true,
+          "short_source_excerpts_preserved_with_explicit_utf8": true
+        },
+        "native_tested": false,
+        "limit": "Source-join and attribution checks only; no independent certification of history or native behavior."
+      },
+      "mutation": "deepcopy(load_model); replace only receipt array with []",
+      "empty_inventory": {
+        "status": "PASS",
+        "checks_passed": 20,
+        "checks_total": 20,
+        "checks": {
+          "context_ids_resolve_without_new_canonical_ids": true,
+          "six_claims_and_four_attributed_sources_resolve": true,
+          "each_claim_has_scoped_source_layer_locators": true,
+          "term_and_rationale_claim_joins_resolve": true,
+          "editorial_ordinal_rejected_by_dated_chronology": true,
+          "chronology_candidate_not_promoted_to_text_explicit_native_ruler": true,
+          "dependent_edition_pages_not_double_counted_as_witnesses": true,
+          "english_offer_not_reported_as_accepted_settlement": true,
+          "historical_redemption_not_engine_currency_or_activation": true,
+          "peronne_exception_keeps_instrument_scope": true,
+          "reservation_word_not_normalized_into_blanket_waiver": true,
+          "later_reference_not_backdated_to_1428_campaign": true,
+          "no_native_territory_profile_or_runtime_change": true,
+          "related_holds_and_candidate_boundary_remain": true,
+          "geography_locations_holdings_order_retained": true,
+          "personality_rationale_remains_dated_non_numeric_inference": true,
+          "uninspected_images_not_claimed_as_observed": true,
+          "transcription_scope_hashes_join_primary_text_receipts": true,
+          "protected_inputs_keep_exact_fingerprints": true,
+          "short_source_excerpts_preserved_with_explicit_utf8": true
+        },
+        "native_tested": false,
+        "limit": "Source-join and attribution checks only; no independent certification of history or native behavior."
+      },
+      "fingerprint_check": "protected_inputs_keep_exact_fingerprints"
+    }
+  ],
+  "eight_unique_protected_inputs": [
+    {
+      "path": "historical-registry/faction-registry.json",
+      "sha256": "1f44e5b8aebd9eeeb83e05da9e533f109352c309b78a91395de7ef900ee5ee9f",
+      "bytes": 704846
+    },
+    {
+      "path": "historical-registry/research/dynamic-faction-pool-v1/starting_roster_evidence.json",
+      "sha256": "9f32e7a9c5090818816eb87d8b7941a555810898a54ef9b982231cb73271973e",
+      "bytes": 1406495
+    },
+    {
+      "path": "historical-registry/research/dynamic-faction-pool-v1/source_inputs/DLVA_Nine_Campaign_Faction_Rosters_v1.xlsx",
+      "sha256": "fafcae392c92b855a677dee13f9d6178537913ae6c19696c7706a905d3cfcbd2",
+      "bytes": 230993
+    },
+    {
+      "path": "historical-registry/research/burgundy-identity-review-v1/review.json",
+      "sha256": "0b1a304ed689c4a9cbb18a960af3333ec5dc148beefdc57ef78d0317eae99eac",
+      "bytes": 9873
+    },
+    {
+      "path": "historical-registry/research/burgundy-identity-review-v1/claims.json",
+      "sha256": "8f69c32cd68d952c5e405025046f532ada4c389bd458b6dada4e0d8ae1b938a7",
+      "bytes": 5230
+    },
+    {
+      "path": "Ascendance_AI/build.py",
+      "sha256": "439a71cca7a6dd69b4020b3bebe517e01b1b2c6b4299c55e56dddb0ea2cce8bf",
+      "bytes": 17006
+    },
+    {
+      "path": "Ascendance_AI/personalities.json",
+      "sha256": "c9903882aa7c08040be591f6f5c3d4d39c1a7f0613d1165364d94df23693a789",
+      "bytes": 181866
+    },
+    {
+      "path": "Ascendance_AI/canonical_mapping.json",
+      "sha256": "12e444ae80d81db967ff2eb7fac62caf4aa6c7af0c7cab4541ee6138c380a411",
+      "bytes": 2477
+    }
+  ],
+  "source_or_receipt_files_modified": false,
+  "native_tested": false,
+  "expected_mode": "vulnerable",
+  "observed_expected_outcome": true
+}
