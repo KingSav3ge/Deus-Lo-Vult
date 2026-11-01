@@ -1,5 +1,7 @@
 # Deus Lo Vult: Ascendance — Source Edition 2026.10.31.7
 
+**Isolated authoring successor:** branch `dlva/integration/personality-authoring-20261101` adds the reviewed `d0e168ae25cadc385c213a5578f062c117f628c6` authoring guards to qualified Main `4cac49448cf89e734ff06c945ae0b9a94c608cd2`. It rejects malformed numeric controls and unknown authoring styles before staging XML. Existing profiles, active AI XML, native files and maps are unchanged. [Integration scope](integration/coordinator/PERSONALITY-AUTHORING-SCOPE.json) records the separate research holds. The Windows qualification below belongs to inherited Main; this candidate needs its own combined Windows review before promotion.
+
 **Qualified SOURCE checkpoint. Exact source `8a231251abb3ec8b3807946619638c4af2371a27` passed25 Windows source checks,6 editor preflight checks and57 focused tests; all391 native files and the entire overlay match the user-confirmed English-label source. This publication changes documentation/receipts only. Full Windows545 suite, exact .7 GUI and native gameplay remain unrun.**
 
 Start with this hydrated Git source; no new ZIP is supplied:
