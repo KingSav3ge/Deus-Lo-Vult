@@ -1,0 +1,39 @@
+{
+  "status": "HOLD_PROVENANCE_INPUT_COMPLETENESS",
+  "candidate_published_before_new_hold_arrived": true,
+  "published_head": "8e18fb6042a9d8582c4ad4d5c43bb81008224f42",
+  "tested_source": "d7c2864dacb1175aa8070f0ae9391ef7ab9217d0",
+  "Main_remains": "c8881a316448547b57436c8ca2e889a7af652ec4",
+  "source_pin_at_fault": "4fe59667004194c03f04617363f3df5001ed26f0",
+  "fault": "Downloaded-source receipt iterates only present entries without exact independent4-path set/count/uniqueness",
+  "expected_paths": [
+    "repository-manifest.json",
+    "config/campaign-bookmarks.json",
+    "historical-registry/faction-registry.json",
+    "historical-registry/tables/sources.csv"
+  ],
+  "Windows_negative_probes_false_PASS": [
+    "missing row",
+    "empty files",
+    "duplicate row",
+    "unexpected workbook row"
+  ],
+  "Windows_defect_receipt_sha256": "2d3056c7a95611113ba4b9317984f1fc0f7f1f6d9891c972c4a4a53e77dc9601",
+  "prior_positive_results_preserved": {
+    "Linux_units": 545,
+    "source_checks": 25,
+    "pool_tests": 17,
+    "cold_output_verifier_checks": 33,
+    "map_consumer": 26,
+    "map_regressions": 13
+  },
+  "next_action": "Same faction owner correction and independent full-verifier/cold-generated negative regressions; no competing patch",
+  "further_publication_promotion_Windows_sync": "HOLD",
+  "canonical_native_files_changed": 0,
+  "new_source_writes_to_published_candidate_after_hold": false,
+  "candidate_publication_for_review_preserved": true,
+  "Main_promotion": "HOLD",
+  "overall_candidate_qualification": "HOLD",
+  "staging_other_Windows_gates": "Permitted by soleWindowsowner coordination; notoverallqualification",
+  "source_code_unchanged": true
+}

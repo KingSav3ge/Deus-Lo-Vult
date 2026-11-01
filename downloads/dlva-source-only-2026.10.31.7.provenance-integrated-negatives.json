@@ -1,0 +1,57 @@
+{
+  "status": "PASS_ALL_FOUR_FALSE_SUCCESSES_CORRECTLY_REJECTED",
+  "tested_source_commit": "715d74579c1e0c1816dcd84219029a2bc34fbcd0",
+  "owner_correction": "d73d8b4a8ce5e741b4c255928d4d27085bb6806f",
+  "verifier_sha256": "b06c3c19472cbc9c66e683bcec08c71ae7ab3faf73d61527539546da4f0ebc1a",
+  "source_receipt_sha256": "aa24a144785d80c47194e48fc6a406dba3121d052fa9f784329a75b6236fbea1",
+  "positive_checks": 33,
+  "results": [
+    {
+      "mutation": "missing_repository_manifest",
+      "expected": "FAIL provenance inventory",
+      "actual": "FAIL",
+      "checks_passed": 32,
+      "checks_total": 33,
+      "failed": [
+        "downloaded_source_matches_git_blob_and_sha256_receipts"
+      ],
+      "uploaded_workbook_separate_pin_passed": true
+    },
+    {
+      "mutation": "empty_inventory",
+      "expected": "FAIL provenance inventory",
+      "actual": "FAIL",
+      "checks_passed": 32,
+      "checks_total": 33,
+      "failed": [
+        "downloaded_source_matches_git_blob_and_sha256_receipts"
+      ],
+      "uploaded_workbook_separate_pin_passed": true
+    },
+    {
+      "mutation": "duplicate_row",
+      "expected": "FAIL provenance inventory",
+      "actual": "FAIL",
+      "checks_passed": 32,
+      "checks_total": 33,
+      "failed": [
+        "downloaded_source_matches_git_blob_and_sha256_receipts"
+      ],
+      "uploaded_workbook_separate_pin_passed": true
+    },
+    {
+      "mutation": "unexpected_workbook_as_git_source",
+      "expected": "FAIL provenance inventory",
+      "actual": "FAIL",
+      "checks_passed": 32,
+      "checks_total": 33,
+      "failed": [
+        "downloaded_source_matches_git_blob_and_sha256_receipts"
+      ],
+      "uploaded_workbook_separate_pin_passed": true
+    }
+  ],
+  "source_files_modified": false,
+  "Main_advanced": false,
+  "scope": "Full integrated verifier via in-memory receipt substitution; real source bytes unchanged; independent cold/frozen matrices recorded separately."
+}
