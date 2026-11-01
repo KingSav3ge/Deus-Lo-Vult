@@ -1,5 +1,7 @@
 # Deus Lo Vult: Ascendance — Source Edition 2026.10.31.7
 
+**Isolated optional-review successor:** branch `dlva/integration/bolu-review-20261101` carries exact Bolu packet `9bcc94e2e8485f5b56d116a1a14c5652d467d2ab` and identity annex `0ecaa4914b05b7d2b574847f873e69e53595ddbb` above protected Main `cd25dcbf4a99e652f0adf759a3afed986041047a`. All391 active native files, root crosswalk, IDs, coordinates and ownership remain unchanged. Candidate payloads remain under `delivery/candidate`, with native activation held. See the [integration judgment](integration/coordinator/BOLU-OPTIONAL-REVIEW-SCOPE.json) and [current work order](docs/NEXT-BOUNDED-WORK.md). Component Windows results do not substitute for new combined-source qualification. The acceptance below describes inherited Main.
+
 **Accepted authoring and research successor.** Exact source `a1408f3abc399437429fb21ce9a57f0d5f9d49d7` passed **122 focused Windows tests,25 source checks and6 editor preflight checks**, with zero failures/errors/skips. The Linux-tested source `27037500dccb4befb2fb691701794ea452c0ad95` passed555 root tests and33 research tests. All391 native files and the entire overlay remain byte-identical to previous Main `4cac49448cf89e734ff06c945ae0b9a94c608cd2`. Final publication changes only documentation, status, receipts and inventory relative to accepteda140. Full555 Windows, exact candidate GUI, native AI/gameplay and historical calibration remain unrun.
 
 Use hydrated Main; no new ZIP is supplied:
