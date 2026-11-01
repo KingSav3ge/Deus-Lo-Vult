@@ -1,0 +1,26 @@
+{
+  "url": "https://wms.geo.admin.ch/?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0",
+  "body_identity": {
+    "bytes": 2680465,
+    "sha256": "6a6ac7a7815f4cbb7577b81a66783efef5e3d82967d18bf72a143b063b8ae1c6"
+  },
+  "selected_layers": [
+    {
+      "name": "ch.swisstopo.hiks-dufour",
+      "title": "Dufourkarte Erstausgabe",
+      "dimensions": []
+    },
+    {
+      "name": "ch.swisstopo.hiks-siegfried",
+      "title": "Siegfriedkarte",
+      "dimensions": [
+        {
+          "name": "time",
+          "default": "1915",
+          "values": "1870/1949"
+        }
+      ]
+    }
+  ],
+  "Dufour_legend_data_status": "31.12.1864"
+}
