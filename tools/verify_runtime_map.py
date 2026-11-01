@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import numpy as np
 from PIL import Image
+from verify_faction_display_names import historical_native_manifest
 
 ROOT=Path(__file__).resolve().parents[1]
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -44,7 +45,8 @@ def verify(root=ROOT):
             restored[y,x]=row['before_RGB']
         out=io.BytesIO();Image.fromarray(restored).save(out,format='TGA',compression=None)
         check(name+'_reconstructs_exact_sealed_source',hashlib.sha256(out.getvalue()).hexdigest()==item['baseline_sha256']==old['native_data']['world/maps/base/'+name]['sha256'])
-    changed={k for k,v in current['native_data'].items() if v!=old['native_data'].get(k)}
+    historical=historical_native_manifest(root,current['native_data'])
+    changed={k for k,v in historical.items() if v!=old['native_data'].get(k)}
     check('only_two_declared_native_files_changed',set(current['native_data'])==set(old['native_data']) and changed=={'world/maps/base/map_regions.tga','world/maps/base/map_features.tga'})
     regions=arrays['map_regions.tga'];features=arrays['map_features.tga'];h,w=regions.shape[:2]
     check('exact_region_and_feature_delta_counts',len(proof['maps']['map_regions.tga']['pixel_changes'])==4 and len(proof['maps']['map_features.tga']['pixel_changes'])==546)

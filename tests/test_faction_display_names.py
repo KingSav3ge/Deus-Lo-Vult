@@ -1,0 +1,141 @@
+"""Presentation-only naming regressions against actual reviewed source bytes."""
+import json
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+import verify_faction_display_names as names
+
+
+class FactionDisplayNames(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory(prefix='dlva-naming-')
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        inputs = set(names.BASELINE_FILE_RECORDS) | set(names.UNCHANGED_INPUT_RECORDS)
+        inputs.update([names.CONTRACT, names.VIEW, names.PRIOR_BUILD, 'CURRENT-BUILD.json'])
+        for name in inputs:
+            dest = self.root / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / name, dest)
+
+    def read(self, name):
+        return json.loads((self.root / name).read_bytes())
+
+    def write(self, name, value):
+        (self.root / name).write_text(json.dumps(value, ensure_ascii=False), encoding='utf-8')
+
+    def assert_naming_failure(self, message):
+        report = names.verify(self.root)
+        self.assertEqual(report['status'], 'FAIL', report)
+        self.assertIn(message, report['details']['error'])
+
+    def test_reviewed_source_passes_without_Git_or_editor_execution(self):
+        report = names.verify(self.root)
+        self.assertEqual(report['status'], 'PASS', report)
+        self.assertEqual(report['details']['reviewed_formal_titles'], 28)
+        self.assertEqual(report['details']['research_records_unchanged'], 366)
+        self.assertFalse(report['historical_truth_certified'])
+
+    def test_consumer_specific_England_Castile_Georgia_do_not_double_prefix(self):
+        contract = self.read(names.CONTRACT)
+        actors = {a['canonical_id']: a for a in contract['actors']}
+        for key, basic, formal in [('england', 'England', 'Kingdom of England'),
+                                  ('spain', 'Castile', 'Kingdom of Castile'),
+                                  ('timurids', 'Georgia', 'Kingdom of Georgia')]:
+            self.assertEqual(actors[key]['display_name'], basic + ' - ' + formal)
+            self.assertEqual(actors[key]['native_value'], formal)
+            values = names.localization_values((self.root / 'data/text/expanded.txt').read_bytes(),
+                                                {key.upper(), 'ST_' + key.upper()})
+            self.assertEqual(values[key.upper()], formal)
+            self.assertEqual(values['ST_' + key.upper()], basic)
+            self.assertEqual(key + ' - ' + values[key.upper()], key + ' - ' + formal)
+
+    def test_composed_native_value_is_rejected(self):
+        contract = self.read(names.CONTRACT)
+        contract['actors'][0]['native_value'] = 'England - Kingdom of England'
+        self.write(names.CONTRACT, contract)
+        self.assert_naming_failure('Native value duplicates')
+
+    def test_changed_localization_key_is_rejected(self):
+        p = self.root / 'data/text/expanded.txt'
+        p.write_bytes(p.read_bytes().replace('{ENGLAND}'.encode('utf-16-le'),
+                                             '{ENGLAND_NEW}'.encode('utf-16-le')))
+        self.assert_naming_failure('Missing selected localization')
+
+    def test_unrelated_localization_changes_cannot_be_blessed(self):
+        p = self.root / 'data/text/expanded_geo.txt'
+        p.write_bytes(p.read_bytes() + '\n{UNRELATED_ADDITION}Changed'.encode('utf-16-le'))
+        self.assert_naming_failure('Non-display bytes')
+
+    def test_lost_BOM_or_newline_normalization_is_rejected(self):
+        p = self.root / 'data/text/expanded.txt'
+        original = p.read_bytes()
+        p.write_bytes(original[2:])
+        self.assert_naming_failure('BOM')
+        p.write_bytes(original.decode('utf-16-le').replace('\r\n', '\n').encode('utf-16-le'))
+        self.assert_naming_failure('Non-display bytes')
+
+    def test_source_alias_and_roster_slot_changes_reject(self):
+        p = self.root / 'FACTION-ROSTER.csv'
+        original = p.read_bytes()
+        p.write_bytes(original.replace(b'DLV:england', b'DLV:changed'))
+        self.assert_naming_failure('Non-display bytes')
+        p.write_bytes(original.replace(b'england,England', b'new_slot,England'))
+        self.assert_naming_failure('93 actor identities')
+
+    def test_duplicate_actor_mapping_rejects(self):
+        contract = self.read(names.CONTRACT)
+        contract['actors'].append(contract['actors'][0])
+        self.write(names.CONTRACT, contract)
+        self.assert_naming_failure('93 actor identities')
+
+    def test_formal_kingdom_cannot_be_invented_for_fragmented_Poland(self):
+        contract = self.read(names.CONTRACT)
+        actor = next(a for a in contract['actors'] if a['canonical_id'] == 'poland')
+        actor.update(formal_name='Kingdom of Poland', descriptive_suffix=None,
+                     registry_display_entity='DLVA-0112', label_kind='conventional_polity_title',
+                     display_name='Poland - Kingdom of Poland', native_value='Kingdom of Poland')
+        self.write(names.CONTRACT, contract)
+        self.assert_naming_failure('bounded owner review')
+
+    def test_universal_or_selected_bookmark_claim_is_rejected(self):
+        contract = self.read(names.CONTRACT)
+        contract['actors'][0]['valid_for_all_bookmarks'] = True
+        self.write(names.CONTRACT, contract)
+        self.assert_naming_failure('universal title')
+        contract['actors'][0]['valid_for_all_bookmarks'] = False
+        contract['context']['historical_bookmark_certified'] = True
+        self.write(names.CONTRACT, contract)
+        self.assert_naming_failure('not a selected historical start')
+
+    def test_historical_research_and_ID_changes_are_rejected(self):
+        d = self.read('historical-registry/faction-registry.json')
+        d['records'][0]['id'] = 'DLVA-9999'
+        self.write('historical-registry/faction-registry.json', d)
+        self.assert_naming_failure('Research, IDs')
+
+    def test_stale_registry_display_view_rejects(self):
+        d = self.read(names.VIEW)
+        d['records'][0]['display_name'] = 'Wrong old display'
+        self.write(names.VIEW, d)
+        self.assert_naming_failure('display view differs')
+
+    def test_legacy_display_alias_loss_rejects(self):
+        d = self.read(names.CONTRACT)
+        d['actors'][0]['legacy_display_search_aliases'] = ['England']
+        self.write(names.CONTRACT, d)
+        self.assert_naming_failure('Legacy display/search alias removed')
+
+    def test_additional_native_manifest_change_and_invalid_normalization_reject(self):
+        build = self.read('CURRENT-BUILD.json')
+        native = build['native_data']
+        native['world/maps/base/map_regions.tga']['sha256'] = '0' * 64
+        self.write('CURRENT-BUILD.json', build)
+        self.assert_naming_failure('Unexpected native file or geometry change')
+        with self.assertRaisesRegex(ValueError, 'Naming-only delta failed'):
+            names.historical_native_manifest(self.root, native)

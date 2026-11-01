@@ -154,14 +154,18 @@ def verify(root=ROOT):
                 and m.get('edition') == b.get('edition') and m.get('authoritative_branch') == b.get('branch') == 'main',
                 'wrong unified manifest/edition/branch')
         false_flags(m, ['native_runtime_tested'])
-        false_flags(b, ['runtime_tested', 'runtime_verified_playable', 'native_data_changed_from_previous_edition'])
+        false_flags(b, ['runtime_tested', 'runtime_verified_playable'])
+        naming = b.get('faction_display_names')
+        require(b.get('native_data_changed_from_previous_edition') is bool(naming),
+                'Native display-change flag differs')
         false_flags(b['runtime_validation'], ['map_cache_compiled', 'front_end_observed', 'faction_selection_observed',
                     'campaign_start_stable', 'battle_test_passed', 'end_turn_passed', 'save_reload_passed'])
         require(b.get('canonical_merged_components_are_not_automatically_qualified') is True
                 and m.get('accepted_dependency_pin') == m['selected_sources']['dependency_tooling']
                 == '0f1e52e748ecc43680b0afce5f2a24dd0b8d1354', 'dependency/qualification policy differs')
         native_choice = m['active_native_choice']
-        require(native_choice.get('kind') == 'unchanged_canonical_baseline'
+        require(native_choice.get('kind') == ('canonical_geography_with_English_faction_display_names'
+                if naming else 'unchanged_canonical_baseline')
                 and native_choice.get('baseline') == BASELINE
                 and type(native_choice.get('native_files')) is int and native_choice['native_files'] == 391,
                 'active native choice changed')
@@ -174,7 +178,9 @@ def verify(root=ROOT):
         stage = 'canonical_native_391_bytes'
         previous = load(PREVIOUS_BUILD)
         native = b['native_data']
-        require(type(native) is dict and len(native) == 391 and native == previous['native_data'],
+        from verify_faction_display_names import historical_native_manifest
+        historical_native = historical_native_manifest(root, native)
+        require(type(native) is dict and len(native) == 391 and historical_native == previous['native_data'],
                 'native identity differs from preserved qualified .2 source')
         require(b.get('counts', {}).get('native_data_files') == 391
                 and {p.relative_to(root/'data').as_posix() for p in (root/'data').rglob('*') if p.is_file()} == set(native),

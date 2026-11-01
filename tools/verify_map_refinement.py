@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from verify_faction_display_names import historical_native_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 RECEIPT = 'validation/map-refinement-v1/changes.json'
@@ -61,9 +62,10 @@ def verify(root=ROOT):
     }
     native = {p.relative_to(root / 'data').as_posix(): {'bytes': p.stat().st_size, 'sha256': sha(p)}
               for p in (root / 'data').rglob('*') if p.is_file()}
-    changed = {name for name, item in native.items() if item != before['native_data'].get(name)}
+    historical = historical_native_manifest(root, native)
+    changed = {name for name, item in historical.items() if item != before['native_data'].get(name)}
     checks['all_other_390_native_files_exact_predecessor'] = (
-        set(native) == set(before['native_data']) and changed == {FEATURES} and len(native) == 391)
+        set(historical) == set(before['native_data']) and changed == {FEATURES} and len(native) == 391)
     item = receipt['maps']['map_features.tga']
     checks['feature_manifest_and_delta_hashes_agree'] = (
         native[FEATURES] == build['native_data'][FEATURES]

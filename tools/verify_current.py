@@ -66,6 +66,10 @@ def verify(root=ROOT, archive=False):
     native = {p.relative_to(root/'data').as_posix(): {'bytes':p.stat().st_size, 'sha256':sha(p)}
               for p in (root/'data').rglob('*') if p.is_file()}
     check('all_391_native_files_match_current_declared_manifest', native == build['native_data'] and len(native) == 391)
+    if build.get('faction_display_names'):
+        from verify_faction_display_names import verify as verify_names
+        naming = verify_names(root)
+        check('English_faction_values_keys_aliases_dates_and_display_views', naming['status'] == 'PASS', naming)
     source = json.loads((root/'manifest-standalone.json').read_text(encoding='utf-8'))
     check('current_native_manifest_agrees', source['active_data'] == native and source['counts'] == build['counts'])
     repo = json.loads((root/'repository-manifest.json').read_text(encoding='utf-8'))

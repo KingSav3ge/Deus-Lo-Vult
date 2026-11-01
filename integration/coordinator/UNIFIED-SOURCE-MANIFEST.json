@@ -54,10 +54,16 @@
     "new_regressions": 3
   },
   "active_native_choice": {
-    "kind": "unchanged_canonical_baseline",
+    "kind": "canonical_geography_with_English_faction_display_names",
     "baseline": "61422607177de62a4ea4b076778196146d21be43",
     "native_files": 391,
-    "map_packet_applied": false
+    "map_packet_applied": false,
+    "display_baseline": "e39441e0552e20cfdfa2eb29151af509b75e2e60",
+    "native_text_changes": [
+      "text/expanded.txt",
+      "text/expanded_geo.txt"
+    ],
+    "native_geography_changed": false
   },
   "optional_J04": {
     "implementation": "017f585085ce465d80041c6aaa63f300790ee0c2",
@@ -126,8 +132,8 @@
         "sha256": "221df06c67f0c04cdb8249a132a2b83603ee2eeab7bdf82ba4694392399753b7"
       },
       "tools/verify_current.py": {
-        "bytes": 14088,
-        "sha256": "de290d7d5ba18b3fcd9a9cd34caa532187a92b407d199c54526bd85b5db66873"
+        "bytes": 14352,
+        "sha256": "cbc46a0bf025c9f0735b2753fda8297e10168c8757585192aba98c48e2dac745"
       },
       "tests/test_faction_status_experiment.py": {
         "bytes": 11152,
@@ -233,5 +239,15 @@
     },
     "native_files_changed": false,
     "merge_implies_qualification": false
+  },
+  "faction_display_names": {
+    "baseline": "e39441e0552e20cfdfa2eb29151af509b75e2e60",
+    "contract": "config/faction-display-names.json",
+    "native_text_files_changed": 2,
+    "other_native_files_unchanged": 389,
+    "native_slots": 93,
+    "registry_research_records_unchanged": 366,
+    "current_Windows_editor_source_updated": false,
+    "naming_successor_editor_qualification": "NOT_RUN"
   }
 }

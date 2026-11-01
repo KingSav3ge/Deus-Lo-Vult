@@ -63,3 +63,7 @@ read that live assignment. Follow [the coordinated research scope](../docs/FACTI
 for the joint evidence queue and separate research/profile/native contracts.
 The existing Map, Personalities and Faction Registry owner registrations remain;
 no new combined chat, automatic synchronization or dispatch is implied.
+
+## English display view in the naming candidate
+
+`faction-display-view.json` is a separate presentation layer with 366 stable research IDs and attributed editor links. Reviewed basic/formal English values are scoped to the existing editing fixture, not all historical starts. The canonical research datasets, historical alternate names, source references and dated classifications remain unchanged. Legacy native/roster display text is retained as explicitly unverified search compatibility in `config/faction-display-names.json`, not historical official-name evidence. See `docs/FACTION-NAMING-REVIEW.md` and the unresolved-title review CSV.

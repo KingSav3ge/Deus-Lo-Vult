@@ -1,6 +1,6 @@
 {
   "checkpoint": "dlva-source-edition-20261031.5",
-  "status": "source_editor_checkpoint_Windows_and_render_unqualified",
+  "status": "isolated_English_faction_naming_candidate_editor_successor_NOT_RUN",
   "counts": {
     "region_definitions": 1874,
     "retained_source_region_IDs": 1803,
@@ -579,8 +579,8 @@
       "sha256": "d16fb49949e0c516e2cec6d8ebe9f89429f27fcaad4105d0adea7d700c562c8e"
     },
     "text/expanded.txt": {
-      "bytes": 209250,
-      "sha256": "0693edbec431be0ca5354f23930f3390364c7de4713fdba0240e9ec7f068246a"
+      "bytes": 208280,
+      "sha256": "f753a5bf18052e0c5882a7027792aa0539cb01ccdd88318a6369a409a90ad69b"
     },
     "text/nogarrison_dlv_campaign_regions_and_settlement_names.txt": {
       "bytes": 162814,
@@ -631,8 +631,8 @@
       "sha256": "a88ffd2e6c7df9cd90160dd2b2331f6c5c8f9c1a673e232c0871925afbdb508f"
     },
     "text/expanded_geo.txt": {
-      "bytes": 175388,
-      "sha256": "3759a01859c722c2be4d090ec725f4ede85aab6652ea909ea427ecaee99fda2c"
+      "bytes": 174594,
+      "sha256": "4b2d0d2679690f49b078ea3ff24389b429ac8961e2bd3cd2f3b5cd328385a87d"
     },
     "text/strat.txt": {
       "bytes": 191458,
@@ -1633,7 +1633,7 @@
     "editor_diagnostics": "PR16 read-only capture labeling correction; original PR15 host execution reported; current-source editor rendering not observed",
     "portable_source_corrections": "Explicit UTF-8 JSON and POSIX receipt paths; simulated regressions only, Windows identity/symlink holds remain"
   },
-  "native_data_changed_from_previous_edition": false,
+  "native_data_changed_from_previous_edition": true,
   "distribution_origin": {
     "actual_branch": "main",
     "preparation_branch": "dlva/integration/source-sync-20261031-5",
@@ -1656,5 +1656,14 @@
       "optional-review/J04/DLVA-J04-conservative-old-world.zip",
       "regional-maps/old-world-conservative-v2/evidence/DLVA-J04-conservative-old-world.zip"
     ]
+  },
+  "faction_display_names": {
+    "contract": "config/faction-display-names.json",
+    "validator": "tools/verify_faction_display_names.py",
+    "display_view": "historical-registry/faction-display-view.json",
+    "tested_editor_baseline": "e39441e0552e20cfdfa2eb29151af509b75e2e60",
+    "candidate_scope": "Two native localization files plus presentation mirrors/exports; geography and scenarios unchanged",
+    "successor_editor_render_observed": false,
+    "native_runtime_tested": false
   }
 }
