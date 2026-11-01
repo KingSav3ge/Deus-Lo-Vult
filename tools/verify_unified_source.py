@@ -26,6 +26,12 @@ GUARD_CODE = {
     'tests/test_campaign_qa_receipts.py': 'e93df87f6f75df7a98a31a0f401104f9e915c5f0dea9a69053b29f1b17a69ee6',
 }
 ASSETS = {'.tga', '.hgt', '.zip', '.png', '.npz', '.dds', '.cas', '.mesh', '.texture', '.modeldb'}
+UNCHANGED_NATIVE_BASELINE = {
+    'commit': 'c8881a316448547b57436c8ca2e889a7af652ec4',
+    'path': 'reports/coordinator/history/2026.10.31.6/CURRENT-BUILD.json',
+    'bytes': 73137,
+    'sha256': '093bec5ef8447c3d376bfff2392796fd338b3e577846288ed2ba9ec6476441e5',
+}
 
 
 def require(value, message):
@@ -68,6 +74,18 @@ def hash_record(row):
 def false_flags(obj, names):
     require(type(obj) is dict and all(obj.get(name) is False for name in names),
             'required false flags changed: '+', '.join(names))
+
+
+def unchanged_native_baseline(current, previous, declaration):
+    """Inherited display labels do not imply a delta from the previous edition."""
+    require(declaration == UNCHANGED_NATIVE_BASELINE, 'Unrecognized unchanged-native baseline')
+    require(current.get('native_data_changed_from_previous_edition') is False,
+            'Unchanged-native baseline requires an explicit false change flag')
+    require(previous.get('edition') == '2026.10.31.6'
+            and type(previous.get('native_data')) is dict and len(previous['native_data']) == 391
+            and current.get('native_data') == previous['native_data'],
+            'Native manifest differs from the qualified previous edition')
+    return True
 
 
 def zip_members(archive):
@@ -156,8 +174,14 @@ def verify(root=ROOT):
         false_flags(m, ['native_runtime_tested'])
         false_flags(b, ['runtime_tested', 'runtime_verified_playable'])
         naming = b.get('faction_display_names')
-        require(b.get('native_data_changed_from_previous_edition') is bool(naming),
-                'Native display-change flag differs')
+        if m.get('unchanged_native_baseline'):
+            reference = m['unchanged_native_baseline']
+            require(reference == UNCHANGED_NATIVE_BASELINE, 'Unrecognized unchanged-native reference')
+            match(reference['path'], {'bytes': reference['bytes'], 'sha256': reference['sha256']})
+            unchanged_native_baseline(b, load(reference['path']), reference)
+        else:
+            require(b.get('native_data_changed_from_previous_edition') is bool(naming),
+                    'Native display-change flag differs')
         false_flags(b['runtime_validation'], ['map_cache_compiled', 'front_end_observed', 'faction_selection_observed',
                     'campaign_start_stable', 'battle_test_passed', 'end_turn_passed', 'save_reload_passed'])
         require(b.get('canonical_merged_components_are_not_automatically_qualified') is True
