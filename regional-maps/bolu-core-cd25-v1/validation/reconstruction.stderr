@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/dlva-bolu-core-cd25/regional-maps/bolu-core-cd25-v1/check_reconstruction.py", line 54, in <module>
+    a=p.parse_args();print(json.dumps(check(a.baseline_root.resolve(),a.delivery.resolve()),indent=2))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/dlva-bolu-core-cd25/regional-maps/bolu-core-cd25-v1/check_reconstruction.py", line 42, in check
+    runtime=load(root/'tools/verify_runtime_map.py','bolu_existing_map_chain')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/dlva-bolu-core-cd25/regional-maps/bolu-core-cd25-v1/check_reconstruction.py", line 16, in load
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/workspace/scratch/dlva-bolu-core-cd25/tools/verify_runtime_map.py", line 10, in <module>
+    from verify_faction_display_names import historical_native_manifest
+ModuleNotFoundError: No module named 'verify_faction_display_names'

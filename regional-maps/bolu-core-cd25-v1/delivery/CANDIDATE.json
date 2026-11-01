@@ -1,0 +1,54 @@
+{
+  "schema": "dlva-region-candidate/1",
+  "baseline_commit": "cd25dcbf4a99e652f0adf759a3afed986041047a",
+  "baseline_checkpoint": "dlva-source-edition-20261031.7",
+  "kind": "optional_review_only",
+  "native_runtime_tested": false,
+  "promotable": false,
+  "changed_native_paths": [
+    "data/world/maps/base/map_regions.tga"
+  ],
+  "changed_metadata_paths": [
+    "map_regions.native.png",
+    "CURRENT-REGION-CROSSWALK.json"
+  ],
+  "changed_region_ids": [
+    "Eregli_Province",
+    "Bithynium_Province"
+  ],
+  "files": {
+    "candidate/CURRENT-REGION-CROSSWALK.json": {
+      "bytes": 921976,
+      "sha256": "c552b971c0a854d12c4b259e48de7e8756b3490aaf73bddacf3e7a53d8394198"
+    },
+    "candidate/map_regions.native.png": {
+      "bytes": 398505,
+      "sha256": "988c6a4f1a151ab7775c3c76edf0ea605eb6339941486d463232449e7d564556"
+    },
+    "candidate/map_regions.tga": {
+      "bytes": 24969644,
+      "sha256": "3852c7d2e70c39e2340f7afe086235b3bb647ed0dc9bd6715f65c04ed1ce1d53"
+    },
+    "changes.json": {
+      "bytes": 13401,
+      "sha256": "3a15bbd439f95e6a31affccc15f1565ea74f1b2f91269a9cb3befbdbb20fcc97"
+    },
+    "protected-mask.png": {
+      "bytes": 127503,
+      "sha256": "2b111b0dea1e9eb23468bed086f8fa28851a8e31994541cc545160bb065d7483"
+    }
+  },
+  "protected_tiles": 5532324,
+  "larger_holds": [
+    "Eregli inland Cybistra vs Black Sea Heraclea identity unresolved; ID347 not rebound",
+    "Kizilirmak reach absent from native feature coverage; dry route is not access proof",
+    "Pleiades supplies core geography, not a historical frontier",
+    "Bithynium inherited town offset retained; no marker relocation",
+    "Eight Heraclea fine/coarse shoreline cells remain provisional",
+    "Historical-metadata owner review and native/editor/navigation gates remain separate"
+  ],
+  "source_inputs": {
+    "inputs/baseline.json": "592ad8f2c6e7c5112f28c3624ff9f1d4dafe50a39b7048e8463e4bf5359f2e0d",
+    "inputs/pleiades-anchors.json": "f233c3ce8ee6dafe5bbd6fe9fec4e56e0341e359f869a25d6832e199acb58e17"
+  }
+}
