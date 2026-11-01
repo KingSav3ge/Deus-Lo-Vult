@@ -1,10 +1,12 @@
 """Regression checks using the actual successor raster and its frozen predecessor."""
 import hashlib
+import io
 import json
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 from PIL import Image
@@ -18,8 +20,27 @@ from verify_map_refinement import restore_predecessor, tga_bytes
 class MapRefinement(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.receipt = json.loads((ROOT / 'validation/map-refinement-v1/changes.json').read_text())
-        cls.image = np.asarray(Image.open(ROOT / 'data/world/maps/base/map_features.tga').convert('RGB'))
+        cls.receipt = json.loads((ROOT / 'validation/map-refinement-v1/changes.json').read_text(encoding='utf-8'))
+        cls.image = np.asarray(Image.open(ROOT / 'validation/old-world-map-v1/baseline/map_features.tga').convert('RGB'))
+
+    def test_current_route_delta_restores_the_historical_fixture_before_old_source_repair(self):
+        from verify_region_map_amendment import reconstruct
+        proof = reconstruct(ROOT)
+        self.assertEqual(proof.report['changed_feature_pixels'], 6)
+        restored = np.asarray(Image.open(io.BytesIO(proof.features)).convert('RGB'))
+        self.assertTrue(np.array_equal(restored, self.image))
+        before = restore_predecessor(restored, self.receipt)
+        self.assertEqual(hashlib.sha256(tga_bytes(before)).hexdigest(),
+                         '03e93298ab00d7f7322f4e25c21a209c88ad765d1cc5cbc68667964a0bcf3005')
+
+    def test_failed_historical_source_receipt_returns_failure_before_further_replay(self):
+        import verify_map_refinement
+        import verify_runtime_map
+        with patch.object(verify_map_refinement, 'verify', return_value={'status': 'FAIL'}):
+            result = verify_runtime_map.verify(ROOT)
+        self.assertEqual(result['status'], 'FAIL')
+        self.assertFalse(result['checks']['successor_delta_reconstructs_exact_runtime_predecessor'])
+        self.assertFalse(result['runtime_playability_verified'])
 
     def test_undeclared_pixel_is_rejected(self):
         changed = self.image.copy()

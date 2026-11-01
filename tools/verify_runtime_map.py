@@ -23,13 +23,15 @@ def verify(root=ROOT):
         from verify_region_map_amendment import reconstruct
         region_amendment=reconstruct(root)
         check('region_amendment_reconstructs_exact_b3',
-              region_amendment.report['status']=='PASS_EXACT_B3_REGION_ROLLBACK')
+              region_amendment.report['status']=='PASS_EXACT_B3_MAP_ROLLBACK')
     base=root/'data/world/maps/base'
     successor=None
     if current.get('map_refinement'):
         from verify_map_refinement import RECEIPT, restore_predecessor, tga_bytes, verify as verify_successor
         successor=verify_successor(root)
         check('successor_delta_reconstructs_exact_runtime_predecessor',successor['status']=='PASS')
+        if successor['status']!='PASS':
+            return {'status':'FAIL','checks':checks,'successor':successor,'runtime_playability_verified':False}
         successor_receipt=read(root/RECEIPT)
     arrays={}
     for name,item in proof['maps'].items():
@@ -38,6 +40,13 @@ def verify(root=ROOT):
         if region_amendment and name=='map_regions.tga':
             image=np.asarray(Image.open(io.BytesIO(region_amendment.regions)).convert('RGB'))
             predecessor_sha=hashlib.sha256(region_amendment.regions).hexdigest()
+        elif region_amendment and region_amendment.features is not None and name=='map_features.tga':
+            image=np.asarray(Image.open(io.BytesIO(region_amendment.features)).convert('RGB'))
+            if successor:
+                image=restore_predecessor(image,successor_receipt)
+                predecessor_sha=hashlib.sha256(tga_bytes(image)).hexdigest()
+            else:
+                predecessor_sha=hashlib.sha256(region_amendment.features).hexdigest()
         elif successor and name=='map_features.tga':
             try:
                 image=restore_predecessor(image,successor_receipt)
@@ -59,7 +68,8 @@ def verify(root=ROOT):
     change_check=('only_two_map_amendments_after_verified_naming_delta'
                   if current.get('faction_display_names') else 'only_two_declared_native_files_changed')
     check(change_check,set(current['native_data'])==set(old['native_data']) and changed=={'world/maps/base/map_regions.tga','world/maps/base/map_features.tga'})
-    regions=arrays['map_regions.tga'];features=arrays['map_features.tga'];h,w=regions.shape[:2]
+    regions=arrays['map_regions.tga'];features=(np.asarray(Image.open(io.BytesIO(region_amendment.features)).convert('RGB'))
+            if region_amendment and region_amendment.features is not None else arrays['map_features.tga']);h,w=regions.shape[:2]
     check('exact_region_and_feature_delta_counts',len(proof['maps']['map_regions.tga']['pixel_changes'])==4 and len(proof['maps']['map_features.tga']['pixel_changes'])==546)
     check('features_only_remove_blue_pixels',all(r['before_RGB']==[0,0,255] and r['after_RGB']==[0,0,0] for r in proof['maps']['map_features.tga']['pixel_changes']))
     check('canvas_town_and_port_counts',(w,h)==(4080,2040) and int(np.all(regions==0,axis=2).sum())==1844 and int(np.all(regions==255,axis=2).sum())==625)

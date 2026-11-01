@@ -1,15 +1,29 @@
 {
-  "status": "TAIF_COMBINED_SOURCE_PREPARATION_NOT_YET_QUALIFIED",
+  "status": "PASS_LINUX_COMBINED_PENDING_WINDOWS_EDITOR",
   "baseline_Main": "b3b84e4b88bbbea56fdfe12614a154b691132b3d",
-  "owner_commit": "66fe2a9d821316aae0a88eb8efd3d1566e0a352e",
+  "owner_commit": "84c87b9cbfe206e95dd3ffd777f56fb6fdd7b347",
   "edition": "2026.11.01.1",
   "region_amendment": "validation/region-map-amendment-b3/changes.json",
   "native_files": 391,
-  "changed_native_files": 1,
-  "unchanged_native_files": 390,
-  "changed_pixels": 1902,
-  "changed_native_bytes": 5706,
+  "changed_native_files": 2,
+  "unchanged_native_files": 389,
+  "changed_region_pixels": 3134,
+  "changed_region_RGB_bytes": 9402,
+  "changed_feature_pixels": 6,
+  "changed_feature_channel_bytes": 6,
   "area_changes": [
+    {
+      "index": 347,
+      "region": "Eregli_Province",
+      "before_tiles": 2061,
+      "after_tiles": 1553
+    },
+    {
+      "index": 418,
+      "region": "Nusaybin_Province",
+      "before_tiles": 196,
+      "after_tiles": 157
+    },
     {
       "index": 430,
       "region": "Taif_Province",
@@ -17,33 +31,88 @@
       "after_tiles": 3880
     },
     {
+      "index": 756,
+      "region": "Bithynium_Province",
+      "before_tiles": 77,
+      "after_tiles": 431
+    },
+    {
+      "index": 799,
+      "region": "Antiochia_Arabis_Province",
+      "before_tiles": 345,
+      "after_tiles": 384
+    },
+    {
+      "index": 822,
+      "region": "Tios_Province",
+      "before_tiles": 120,
+      "after_tiles": 274
+    },
+    {
       "index": 921,
       "region": "Inapha_Province",
       "before_tiles": 6097,
       "after_tiles": 7999
+    },
+    {
+      "index": 1662,
+      "region": "DLVA8_EA_Northern_Russia_10_Region",
+      "before_tiles": 2846,
+      "after_tiles": 2160
+    },
+    {
+      "index": 1674,
+      "region": "DLVA8_EA_Northern_Russia_22_Region",
+      "before_tiles": 3013,
+      "after_tiles": 3699
     }
   ],
-  "Bolu_Tios_native_applied": false,
+  "Bolu_Tios_native_applied": true,
   "Bolu_Tios_user_choice": {
-    "message": "01a19728-afed-76c7-b38c-10a3e7dc5d6a",
-    "choice": "Use provisional Tios association",
-    "status": "Binding for later owner successor, not this Taif increment."
+    "from_index": 347,
+    "from_region": "Eregli_Province",
+    "to_index": 822,
+    "to_region": "Tios_Province",
+    "image_xy": [
+      3417,
+      790
+    ],
+    "game_xy": [
+      3417,
+      1249
+    ],
+    "user_message": "01a19728-afed-76c7-b38c-10a3e7dc5d6a"
   },
   "component_Windows": {
     "status": "PASS_SCOPED_COMPONENT_ONLY",
-    "consumer_checks": 23,
-    "regressions": 7,
-    "receipt_sha256": "5c0358f303ebb77e69dc56b7f52c064be8355b8ddd31cc9b2647c25b55cea52c",
-    "cold_TGA_and_CW_byte_exact": true,
+    "native_checks": 40,
+    "full_reference_checks": 34,
+    "physical_checks": 16,
+    "regressions": 12,
+    "receipt_sha256": "4f4b69123ad04896d2d42772ec49fe317ffee30bfa9371d1eab8f1f81b434901",
+    "cold_both_TGA_and_CW_byte_exact": true,
     "PNG_decoded_RGB_exact_encoded_identity_not_claimed": true,
-    "all_other_390_native_freshly_hashed": true,
-    "SciPy": "Explicit existing component-QA cache; not default source/preflight/launcher dependency."
+    "all_other_389_native_freshly_hashed": true,
+    "SciPy": "Explicit existing component-QA cache; not a default source/preflight/launcher dependency.",
+    "raw_scope_sha256": "7e5cb496727d3c1dfc0236b3f9864b6aff456f7ae21b473b566dae2509d60f38",
+    "static_review_sha256": "6f9c585d473bf8384be44d51c94b4d786a895479de42c76c9b774235b46249a5"
   },
-  "full_combined_source25": "PENDING_NOT_WAIVED",
+  "full_combined_source25": "PASS_25_WITH_SCIPY_IMPORTS_BLOCKED",
   "combined_Windows": "PENDING",
   "exact_editor_open": "PENDING",
+  "Kizilirmak_feature_coverage": "OPEN_SAME_OWNER_SCHEMATIC_MAINSTEM_EXPERIMENT",
+  "whole_OldWorld_complete": false,
   "native_navigation_gameplay": false,
   "frozen_owner_and_historical_evidence_modified": false,
   "source_library_actions": 0,
-  "new_archives": 0
+  "new_archives": 0,
+  "combined_Linux_root_tests": {
+    "tests": 616,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "runtime": "Python3.13.5 Linux",
+    "test_scope": "Current root tests; distinct from optional source/prototype and full Windows suites"
+  },
+  "qualification_record": "downloads/coherent-map-20261101/qualification.json"
 }

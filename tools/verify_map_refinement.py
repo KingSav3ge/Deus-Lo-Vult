@@ -63,6 +63,8 @@ def verify(root=ROOT):
     native = {p.relative_to(root / 'data').as_posix(): {'bytes': p.stat().st_size, 'sha256': sha(p)}
               for p in (root / 'data').rglob('*') if p.is_file()}
     historical = historical_native_manifest(root, native)
+    from verify_region_map_amendment import predecessor_native_manifest, reconstruct
+    normalized = predecessor_native_manifest(root, native)
     changed = {name for name, item in historical.items() if item != before['native_data'].get(name)}
     unchanged_check = ('other_390_historical_identities_reconstructed_after_verified_naming_delta'
                        if build.get('faction_display_names') else 'all_other_390_native_files_exact_predecessor')
@@ -71,10 +73,13 @@ def verify(root=ROOT):
     item = receipt['maps']['map_features.tga']
     checks['feature_manifest_and_delta_hashes_agree'] = (
         native[FEATURES] == build['native_data'][FEATURES]
-        and native[FEATURES]['sha256'] == item['current_sha256']
+        and normalized[FEATURES]['sha256'] == item['current_sha256']
         and item['predecessor_sha256'] == before['native_data'][FEATURES]['sha256']
         == proof['maps']['map_features.tga']['current_sha256'])
-    image = np.asarray(Image.open(root / 'data' / FEATURES).convert('RGB'))
+    amendment = reconstruct(root) if build.get('region_map_amendment') else None
+    feature_input = (io.BytesIO(amendment.features) if amendment and amendment.features is not None
+                     else root / 'data' / FEATURES)
+    image = np.asarray(Image.open(feature_input).convert('RGB'))
     errors = []
     try:
         restore_predecessor(image, receipt)

@@ -268,6 +268,101 @@ class RegionAmendment(unittest.TestCase):
                          self.build['native_data'])
 
 
+class RouteFeatureAmendment(unittest.TestCase):
+    """Full consumer fixtures for the closed six-cell route profile."""
+    write = RegionAmendment.write
+    rejected = RegionAmendment.rejected
+
+    def setUp(self):
+        RegionAmendment.setUp(self)
+        image = [[(0, 0, 0)] * 4 for _ in range(3)]
+        points = [(x, y) for y in range(2) for x in range(3)]
+        for i, (x, y) in enumerate(points):
+            image[y][x] = (0, 0, 255) if i % 2 else (0, 0, 0)
+        self.before_features = tga(image)
+        self.feature_pixels = []
+        for x, y in points:
+            before = image[y][x]
+            after = (0, 0, 0) if before[2] else (0, 0, 255)
+            image[y][x] = after
+            self.feature_pixels.append(dict(image_xy=[x, y], game_xy=[x, 2 - y],
+                before_RGB=list(before), after_RGB=list(after)))
+        self.features = tga(image)
+        for build in (self.before_build, self.build):
+            del build['native_data']['unchanged/389']
+            build['native_data'][guard.FEATURES] = guard.fingerprint(self.before_features)
+        self.build['native_data'][guard.FEATURES] = guard.fingerprint(self.features)
+        self.receipt.update(feature_map=dict(before=guard.fingerprint(self.before_features),
+            after=guard.fingerprint(self.features), kind='six_route_only_black_blue_cells'),
+            feature_pixels=self.feature_pixels)
+        guard.BASELINE_RECORDS['CURRENT-BUILD.json'] = guard.fingerprint(encoded(self.before_build))
+        self.write(guard.FOLDER + '/baseline/CURRENT-BUILD.json', encoded(self.before_build))
+        self.flush()
+
+    def flush(self):
+        RegionAmendment.flush(self)
+        if hasattr(self, 'features'):
+            self.write('data/' + guard.FEATURES, self.features)
+
+    def reseal(self):
+        self.build['native_data'][guard.FEATURES] = guard.fingerprint(self.features)
+        self.receipt['feature_map']['after'] = guard.fingerprint(self.features)
+
+    def test_both_rasters_restore_exact_predecessors(self):
+        proof = guard.reconstruct(self.root)
+        self.assertEqual(proof.regions, self.before_map)
+        self.assertEqual(proof.features, self.before_features)
+        self.assertEqual(proof.report['changed_feature_pixels'], 6)
+        self.assertEqual(proof.report['changed_native_paths'], sorted([guard.REGIONS, guard.FEATURES]))
+
+    def test_feature_fields_require_complete_pair_and_closed_profile(self):
+        original = copy.deepcopy(self.receipt)
+        for key in ('feature_map', 'feature_pixels'):
+            self.receipt = copy.deepcopy(original)
+            del self.receipt[key]
+            self.rejected('schema or baseline')
+        self.receipt = original
+        self.receipt['feature_map']['kind'] = 'arbitrary_new_rivers'
+        self.rejected('profile differs')
+
+    def test_missing_duplicate_and_boolean_feature_coordinates_reject(self):
+        original = copy.deepcopy(self.receipt['feature_pixels'])
+        for pixels in (original[:-1], original[:5] + original[:1]):
+            self.receipt['feature_pixels'] = pixels
+            self.rejected()
+        self.receipt['feature_pixels'] = original
+        self.receipt['feature_pixels'][0]['image_xy'][0] = False
+        self.rejected('coordinates')
+
+    def test_feature_sources_crossings_or_wrong_after_values_reject(self):
+        original = copy.deepcopy(self.receipt['feature_pixels'])
+        for color in ([255, 255, 255], [0, 255, 0], [0, 0, 0]):
+            self.receipt['feature_pixels'] = copy.deepcopy(original)
+            self.receipt['feature_pixels'][0]['after_RGB'] = color
+            self.rejected('black/blue')
+        self.receipt['feature_pixels'] = original
+        self.receipt['feature_pixels'][0]['before_RGB'], self.receipt['feature_pixels'][0]['after_RGB'] = (
+            self.receipt['feature_pixels'][0]['after_RGB'], self.receipt['feature_pixels'][0]['before_RGB'])
+        self.rejected('after-value')
+
+    def test_extra_feature_pixel_rejects_even_when_resealed(self):
+        raw = bytearray(self.features)
+        raw[18] = 255  # undeclared bottom-left blue channel
+        self.features = bytes(raw)
+        self.reseal()
+        self.rejected('Feature delta does not reconstruct b3')
+
+    def test_feature_header_footer_and_pointer_reject(self):
+        original = self.features
+        for offset in (17, len(original) - 1):
+            raw = bytearray(original); raw[offset] ^= 1; self.features = bytes(raw)
+            self.reseal()
+            self.rejected()
+        self.features = b'version https://git-lfs.github.com/spec/v1\n'
+        self.reseal()
+        self.rejected('Unhydrated')
+
+
 class ProvisionalPortAssociation(unittest.TestCase):
     """A tiny closed-profile fixture; no real map or historical harbor is created."""
     def setUp(self):

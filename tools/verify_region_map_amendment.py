@@ -1,7 +1,7 @@
 """Reconstruct the exact b3 region source before replaying historical proofs.
 
-This profile permits region colors/areas and one answered provisional port binding.
-It checks declared
+This profile permits region colors/areas, one answered provisional port binding
+and an optional six-cell black/blue route amendment. It checks declared
 native identities; the enclosing source verifier still hashes all native files.
 Rollback consistency does not certify geography, owner approval or engine use.
 """
@@ -20,6 +20,7 @@ BASELINE_COMMIT = 'b3b84e4b88bbbea56fdfe12614a154b691132b3d'
 FOLDER = 'validation/region-map-amendment-b3'
 RECEIPT = FOLDER + '/changes.json'
 REGIONS = 'world/maps/base/map_regions.tga'
+FEATURES = 'world/maps/base/map_features.tga'
 CROSSWALK = 'CURRENT-REGION-CROSSWALK.json'
 REGION_CONTRACT = 'REGION-COUNT-CONTRACT.json'
 BASELINE_REGION_CONTRACT = {'bytes': 558538, 'sha256':
@@ -210,6 +211,33 @@ def rollback_crosswalk(raw, before_raw, area_delta, declared_changes, associatio
     return bytes(restored)
 
 
+def rollback_route_features(raw, pixels, width, height):
+    """Undo the explicitly reviewed six black/blue route cells, never crossings."""
+    header = struct.pack('<BBBHHBHHHHBB', 0, 0, 2, 0, 0, 0, 0, 0, width, height, 24, 0)
+    require(len(raw) == 18 + 3 * width * height + 26 and raw[:18] == header,
+            'Feature TGA header or length differs')
+    require(type(pixels) is list and len(pixels) == 6, 'Feature profile requires exactly six route cells')
+    restored, seen = bytearray(raw), set()
+    for row in pixels:
+        require(type(row) is dict and set(row) ==
+                {'image_xy', 'game_xy', 'before_RGB', 'after_RGB'}, 'Invalid feature row')
+        point, game = row['image_xy'], row['game_xy']
+        require(type(point) is list and len(point) == 2 and all(type(n) is int for n in point)
+                and type(game) is list and len(game) == 2 and all(type(n) is int for n in game),
+                'Invalid feature coordinates')
+        x, y = point
+        require(game == [x, height - 1 - y] and 0 <= x < width and 0 <= y < height
+                and (x, y) not in seen, 'Duplicate or out-of-bounds feature coordinates')
+        seen.add((x, y))
+        before, after = rgb(row['before_RGB']), rgb(row['after_RGB'])
+        require(before != after and {before, after} == {(0, 0, 0), (0, 0, 255)},
+                'Feature profile permits only black/blue route edits')
+        offset = 18 + 3 * ((height - 1 - y) * width + x)
+        require(raw[offset:offset + 3] == bytes(after[::-1]), 'Feature after-value differs')
+        restored[offset:offset + 3] = bytes(before[::-1])
+    return bytes(restored)
+
+
 def amended_region_contract(before_raw, source, target, item):
     """Change one pin in place, its schema and one added chain pointer only."""
     expected = strict_json(before_raw)
@@ -277,6 +305,7 @@ class Predecessor:
     crosswalk: bytes
     report: dict
     region_contract: bytes | None = None
+    features: bytes | None = None
 
 
 def reconstruct(root=ROOT):
@@ -295,8 +324,11 @@ def reconstruct(root=ROOT):
     before_rows = strict_json(snapshots[CROSSWALK])
     receipt = strict_json(read_file(root, RECEIPT))
     base_fields = {'schema', 'baseline_commit', 'owner_commit', 'region_map', 'crosswalk', 'pixels'}
+    port_fields = {'port_associations', 'region_count_contract'}
+    feature_fields = {'feature_map', 'feature_pixels'}
     require(type(receipt) is dict and set(receipt) in (
-            base_fields, base_fields | {'port_associations', 'region_count_contract'})
+            base_fields, base_fields | port_fields, base_fields | feature_fields,
+            base_fields | port_fields | feature_fields)
             and receipt['schema'] == 'dlva-b3-region-map-amendment/1'
             and receipt['baseline_commit'] == BASELINE_COMMIT, 'Wrong amendment schema or baseline')
     require(type(receipt['owner_commit']) is str
@@ -312,8 +344,9 @@ def reconstruct(root=ROOT):
     require(type(native) is dict, 'Invalid native manifest')
     for item in native.values():
         record(item)
+    changed_native = {REGIONS, FEATURES} if 'feature_map' in receipt else {REGIONS}
     require(type(native) is dict and set(native) == set(before_native) and len(native) == 391
-            and {n for n in native if native[n] != before_native[n]} == {REGIONS},
+            and {n for n in native if native[n] != before_native[n]} == changed_native,
             'Undeclared native manifest change')
     require(type(receipt['region_map']) is dict and set(receipt['region_map']) == {'before', 'after'},
             'Invalid region identity declaration')
@@ -324,6 +357,19 @@ def reconstruct(root=ROOT):
     restored, area_delta = rollback_regions(regions, receipt['pixels'], before_rows,
                                             current['frame']['width'], current['frame']['height'])
     require(fingerprint(restored) == before_native[REGIONS], 'Pixel delta does not reconstruct b3')
+    restored_features = None
+    if 'feature_map' in receipt:
+        item = receipt['feature_map']
+        require(type(item) is dict and set(item) == {'before', 'after', 'kind'}
+                and item['kind'] == 'six_route_only_black_blue_cells'
+                and record(item['before']) == before_native[FEATURES]
+                and record(item['after']) == native[FEATURES], 'Feature manifest or profile differs')
+        actual_features = read_file(root, 'data/' + FEATURES)
+        require(fingerprint(actual_features) == native[FEATURES], 'Current feature bytes differ')
+        restored_features = rollback_route_features(actual_features, receipt['feature_pixels'],
+                           current['frame']['width'], current['frame']['height'])
+        require(fingerprint(restored_features) == before_native[FEATURES],
+                'Feature delta does not reconstruct b3')
     cw = receipt['crosswalk']
     require(type(cw) is dict and set(cw) == {'before', 'after', 'area_changes'},
             'Invalid crosswalk declaration')
@@ -338,14 +384,16 @@ def reconstruct(root=ROOT):
     region_contract = (verify_port_fixture(root, regions, receipt, before_rows,
                       current['frame']['width'], current['frame']['height'])
                       if associations is not None else None)
-    report = {'status': 'PASS_EXACT_B3_REGION_ROLLBACK', 'baseline_commit': BASELINE_COMMIT,
+    report = {'status': 'PASS_EXACT_B3_MAP_ROLLBACK', 'baseline_commit': BASELINE_COMMIT,
               'owner_commit': receipt['owner_commit'], 'changed_pixels': len(receipt['pixels']),
               'changed_area_rows': len(cw['area_changes']), 'native_manifest_rows': 391,
               'provisional_port_associations': int(associations is not None),
+              'changed_feature_pixels': 6 if restored_features is not None else 0,
+              'changed_native_paths': sorted(changed_native),
               'other_declared_native_records_unchanged': True,
               'actual_all_native_hashes_checked_here': False,
               'geographic_or_editor_native_runtime_qualification': False}
-    return Predecessor(baseline, restored, restored_cw, report, region_contract)
+    return Predecessor(baseline, restored, restored_cw, report, region_contract, restored_features)
 
 
 def predecessor_native_manifest(root, native):

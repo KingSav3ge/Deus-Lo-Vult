@@ -1,10 +1,12 @@
-# Deus Lo Vult: Ascendance — map source candidate 2026.11.01.1
+# Deus Lo Vult: Ascendance — coherent map source candidate 2026.11.01.1
 
-This branch contains the first actual Taif region repair, based on protected Main `b3b84e4b88bbbea56fdfe12614a154b691132b3d`. Exactly 1,902 unmarked inland cells move from Taif430 to adjacent editing district921. Taif retains its town body; the 390 other native files, all markers, IDs and faction assignments remain unchanged. This is a coherent editing-district correction, not a surveyed medieval frontier or final place identity.
+This review branch contains actual map corrections from exact owner `84c87b9cbfe206e95dd3ffd777f56fb6fdd7b347`, based on protected Main `b3b84e4b88bbbea56fdfe12614a154b691132b3d`. It changes 3,134 region-color cells across Taif, Bolu/Tios, northern Russia and Nusaybin, plus six European river-route cells recomputed together from b3. The 389 other native files remain exact b3. Heights, coast, ground, climate, marker pixels and coordinates, native IDs and faction assignments stay fixed.
 
-Full combined source, Windows and exact editor qualification are pending. Main/desktop/launcher remain the b3 control until a separately qualified successor is accepted. [Current scope](docs/MAP-COMPLETION-CANDIDATE.md) and [owner recipe](validation/old-world-map-v1/README.md). No native movement or gameplay is certified.
+Ian's answered provisional Tios association is included: the unchanged coastal port at image `[3417,790]` / game `[3417,1249]` associates with Tios822. This is a testing fixture association; its historical harbor identity and final location remain provisional. Nayin's passable pocket is retained. No old full-raster packet is stacked.
 
-Review the explicitly pinned candidate branch; do not overwrite unsaved or dirty work:
+Combined Linux qualification passes616root tests and25source gates with SciPy imports blocked. Exact combined Windows/default launcher and editor opening remain pending. Main/desktop/launcher remain b3 until a separately qualified successor is accepted. [Current scope](docs/MAP-COMPLETION-CANDIDATE.md) and [owner recipe](validation/old-world-map-v1/README.md). This is a bounded correction, not completion of the Old World map or certification of native navigation/gameplay.
+
+Review the pinned candidate independently and preserve unsaved or dirty work:
 
 ```sh
 git clone --branch dlva/integration/map-completion-20261101 https://github.com/KingSav3ge/Deus-Lo-Vult.git
@@ -12,8 +14,8 @@ cd Deus-Lo-Vult
 git lfs pull --exclude="downloads/**,**/*.zip"
 ```
 
-The strict b3 rollback restores exact predecessor TGA/crosswalk bytes before replaying the historical map and naming proofs. Current manifests describe the changed native bytes. Archived failures and frozen9bcc/0ecaa/legacy packets remain unchanged; no old optional packet is applied or stacked.
+The strict b3 rollback restores exact predecessor region/feature TGA bytes, the CRLF crosswalk and the prior port fixture before replaying historical naming, river and Suez proofs. Current manifests describe the changed native bytes. Frozen9bcc/0ecaa, original map proofs and failed historical reports remain unchanged.
 
-The approved provisional Tios port association belongs to the map owner's later Bolu/Tios successor. It is not installed by this Taif-only increment. Geography and coherent regions precede local towns/ports, then faction holdings. Engine navigation/gameplay and the existing runtime pause remain separate.
+Kızılırmak's unrepresented mainstem reach remains a material feature gate. A schematic feature-only experiment belongs to the existing map owner; it must preserve qualified heights/coast/markers and avoid invented crossings or reservoir geometry. Geography and coherent regions precede qualified local towns/ports, then faction territories. Current testing markers do not establish historical sites. Engine tests and the existing runtime pause remain separate.
 
-The predecessor source and editor instructions are preserved under `reports/coordinator/history/b3-map-control/`. No new ZIP, package installation, source-library transaction, executable/cache/Steam action, force push or PR approval is part of this candidate.
+The preceding accepted entrypoints are preserved under `reports/coordinator/history/b3-map-control/`. No new ZIP, installation, source-library transaction, executable/cache/Steam action, force push or PR approval is part of this candidate.

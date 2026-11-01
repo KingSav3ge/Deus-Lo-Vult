@@ -1,10 +1,10 @@
-# Current changed-map candidate: combined Windows/editor gates pending
+# Current coherent-map candidate Windows boundary
 
-Protected source/desktop/launcher control is b3b84e4b88bbbea56fdfe12614a154b691132b3d. The private2026.11.01.1 integration contains the actual Taif-only66fe native region increment: one changed map/390unchanged native files. Whole-payload equivalence to the oldc3 GUI is false; localization values remain equivalent.
+Protected Main/desktop/launcher remain b3b84e4b88bbbea56fdfe12614a154b691132b3d. The private2026.11.01.1 candidate admits exact84c coherent regions and six European feature cells: two changed native files/389unchanged. Whole-payload c3 GUI equivalence is false; localization values remain identical.
 
-Exact owner66fe passed Windows23component checks and7copy-only regressions with explicitly scoped existingSciPy; cold/raw rollback and full protected-mask checks passed, receipt5c0358f303ebb77e69dc56b7f52c064be8355b8ddd31cc9b2647c25b55cea52c. Those results are not final combined source25/default-preflight/launcher or editor acceptance. Actual final-pin default Windows commands must run without the externalSciPy QA cache. No fullWindows suite or native navigation/gameplay is claimed.
+Exact84c passed actual Windows40native/34reference/16physical/12regressions, cold both TGAs and CRLFcrosswalk byte-exact, decodedPNG equality and independent raw scope. Receipt4f4b69123ad04896d2d42772ec49fe317ffee30bfa9371d1eab8f1f81b434901. Only the answered fixed-coordinate port association changes. Optional component QA used explicitly scoped existingSciPy. These are owner-component results, not final combined source/default-preflight/launcher or editor acceptance.
 
-Current combined results are recorded in downloads/coherent-map-20261101/qualification.json. Main remains the workingb3control until a qualified successor is accepted; the later Bolu/Tios proposal is not installed in this Taif increment. The following accepted optional-source and older results describe the preceding control lineage, not a GUI observation or unchanged-map claim for this candidate. Historical JSON/failure evidence is untouched.
+The integration's exact final pin still needs default Windows source25/preflight6 and existing-launcher checks without the SciPy QA cache, followed by the controlled editor-open gate. No full Windows suite, native navigation or gameplay is claimed. The old18/25 owner report and all historical failed evidence remain preserved. The following dated records describe preceding source controls; their unchanged-map/GUI claims do not transfer to the newly changed native rasters.
 
 # Accepted optional Bolu-source Windows scope
 

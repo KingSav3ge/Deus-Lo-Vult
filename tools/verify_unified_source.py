@@ -182,7 +182,7 @@ def verify(root=ROOT):
                     and m.get('region_map_amendment') == {
                         'baseline': BASELINE_COMMIT, 'receipt': RECEIPT,
                         'owner_commit': b['region_map_amendment_owner_commit'],
-                        'native_files': 391, 'changed_native_paths': [REGIONS],
+                        'native_files': 391, 'changed_native_paths': region_amendment.report['changed_native_paths'],
                         'historical_windows_edition': region_amendment.build['edition']},
                     'Explicit amended-native profile differs')
         elif m.get('unchanged_native_baseline'):
