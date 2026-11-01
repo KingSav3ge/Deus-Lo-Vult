@@ -7,12 +7,13 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'tools'))
-from verify_unified_source import completed_naming_windows_receipt
+sys.path.insert(0, str(ROOT))
+from prototypes.political_allegiance.legacy_source6_receipt import completed_naming_windows_receipt
 
 
 class CompletedNamingReceipt(unittest.TestCase):
     def setUp(self):
-        self.receipt = json.loads((ROOT/'docs/WINDOWS-VALIDATION-STATUS.json').read_bytes())
+        self.receipt = json.loads((ROOT/'prototypes/political_allegiance/fixtures/qualified-source6-Windows.json').read_bytes())
 
     def test_exact_attributed_completed_receipt_is_accepted(self):
         self.assertTrue(completed_naming_windows_receipt(self.receipt))

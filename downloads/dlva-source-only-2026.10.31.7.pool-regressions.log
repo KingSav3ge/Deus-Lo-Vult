@@ -1,0 +1,37 @@
+test_burgundian_duchy_and_county_are_distinct (test_pool.PoolDesignTests.test_burgundian_duchy_and_county_are_distinct) ... ok
+test_complete_model_passes (test_pool.PoolDesignTests.test_complete_model_passes) ... ok
+test_constituent_is_not_silently_moved_to_another_crown (test_pool.PoolDesignTests.test_constituent_is_not_silently_moved_to_another_crown) ... ok
+test_faction_territory_cannot_be_finalized_before_map_and_locations (test_pool.PoolDesignTests.test_faction_territory_cannot_be_finalized_before_map_and_locations) ... ok
+test_framework_is_not_silently_promoted_to_state (test_pool.PoolDesignTests.test_framework_is_not_silently_promoted_to_state) ... ok
+test_historical_date_cannot_become_a_trigger (test_pool.PoolDesignTests.test_historical_date_cannot_become_a_trigger) ... ok
+test_no_false_historical_absence_from_omitted_roster (test_pool.PoolDesignTests.test_no_false_historical_absence_from_omitted_roster) ... ok
+test_registry_alias_is_not_guessed_from_roster_id (test_pool.PoolDesignTests.test_registry_alias_is_not_guessed_from_roster_id) ... ok
+test_research_pool_does_not_activate_native_factions (test_pool.PoolDesignTests.test_research_pool_does_not_activate_native_factions) ... ok
+test_restoration_target_must_resolve (test_pool.PoolDesignTests.test_restoration_target_must_resolve) ... ok
+test_subordinate_polity_is_not_disqualified (test_pool.PoolDesignTests.test_subordinate_polity_is_not_disqualified) ... ok
+test_unlisted_later_polity_cannot_be_dropped (test_pool.PoolDesignTests.test_unlisted_later_polity_cannot_be_dropped) ... ok
+test_cold_build_does_not_bypass_hash_or_completeness_checks (test_pool_cold_build.ColdBuildTests.test_cold_build_does_not_bypass_hash_or_completeness_checks) ... /tmp/tmpi8pskd6f/build_pool.py:364: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpi8pskd6f/source_inputs/historical-registry/tables/sources.csv' mode='r' encoding='utf-8-sig'>
+  for row in csv.DictReader((INPUT / 'historical-registry/tables/sources.csv').open(encoding='utf-8-sig')):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_cold_builder_rejects_altered_source_excerpt (test_pool_cold_build.ColdBuildTests.test_cold_builder_rejects_altered_source_excerpt) ... ok
+test_cold_cp1252_build_then_full_verify_preserves_generated_data (test_pool_cold_build.ColdBuildTests.test_cold_cp1252_build_then_full_verify_preserves_generated_data) ... /tmp/tmp0c1okkg7/build_pool.py:364: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp0c1okkg7/source_inputs/historical-registry/tables/sources.csv' mode='r' encoding='utf-8-sig'>
+  for row in csv.DictReader((INPUT / 'historical-registry/tables/sources.csv').open(encoding='utf-8-sig')):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_bad_row_shapes_and_types_fail_before_payload_reads (test_pool_provenance_inventory.ProvenanceInventoryTests.test_bad_row_shapes_and_types_fail_before_payload_reads) ... ok
+test_cold_generated_output_retains_all_four_receipt_negative_controls (test_pool_provenance_inventory.ProvenanceInventoryTests.test_cold_generated_output_retains_all_four_receipt_negative_controls) ... /tmp/tmpymfp0vla/build_pool.py:364: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpymfp0vla/source_inputs/historical-registry/tables/sources.csv' mode='r' encoding='utf-8-sig'>
+  for row in csv.DictReader((INPUT / 'historical-registry/tables/sources.csv').open(encoding='utf-8-sig')):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_complete_reordered_inventory_passes_full_verifier (test_pool_provenance_inventory.ProvenanceInventoryTests.test_complete_reordered_inventory_passes_full_verifier) ... ok
+test_four_rows_still_require_unique_exact_paths (test_pool_provenance_inventory.ProvenanceInventoryTests.test_four_rows_still_require_unique_exact_paths) ... ok
+test_reported_missing_empty_duplicate_unexpected_receipts_fail_full_verifier (test_pool_provenance_inventory.ProvenanceInventoryTests.test_reported_missing_empty_duplicate_unexpected_receipts_fail_full_verifier) ... ok
+test_size_and_digest_claim_mismatches_fail_full_verifier (test_pool_provenance_inventory.ProvenanceInventoryTests.test_size_and_digest_claim_mismatches_fail_full_verifier) ... ok
+test_full_verifier_preserves_non_ascii_excerpt_with_cp1252_default (test_pool_verifier_encoding.PoolVerifierEncodingTests.test_full_verifier_preserves_non_ascii_excerpt_with_cp1252_default) ... ok
+test_full_verifier_still_rejects_mutated_excerpt_with_cp1252_default (test_pool_verifier_encoding.PoolVerifierEncodingTests.test_full_verifier_still_rejects_mutated_excerpt_with_cp1252_default) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 128.096s
+
+OK

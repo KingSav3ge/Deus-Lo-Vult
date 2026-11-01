@@ -1,0 +1,40 @@
+{
+  "r01_baseline_commit": "e39441e0552e20cfdfa2eb29151af509b75e2e60",
+  "current_main_commit": "c8881a316448547b57436c8ca2e889a7af652ec4",
+  "current_main_checkpoint": "dlva-source-edition-20261031.6",
+  "current_main_build_sha256": "093bec5ef8447c3d376bfff2392796fd338b3e577846288ed2ba9ec6476441e5",
+  "native_path_inventory_equal": true,
+  "native_paths_different": {
+    "text/expanded.txt": {
+      "r01_baseline": {
+        "bytes": 209250,
+        "sha256": "0693edbec431be0ca5354f23930f3390364c7de4713fdba0240e9ec7f068246a"
+      },
+      "current_main": {
+        "bytes": 208280,
+        "sha256": "f753a5bf18052e0c5882a7027792aa0539cb01ccdd88318a6369a409a90ad69b"
+      }
+    },
+    "text/expanded_geo.txt": {
+      "r01_baseline": {
+        "bytes": 175388,
+        "sha256": "3759a01859c722c2be4d090ec725f4ede85aab6652ea909ea427ecaee99fda2c"
+      },
+      "current_main": {
+        "bytes": 174594,
+        "sha256": "4b2d0d2679690f49b078ea3ff24389b429ac8961e2bd3cd2f3b5cd328385a87d"
+      }
+    }
+  },
+  "map_region_sha_unchanged": true,
+  "metadata_equal_to_r01_baseline": {
+    "CURRENT-BUILD.json": false,
+    "CURRENT-REGION-CROSSWALK.json": true,
+    "REGION-COUNT-CONTRACT.json": true,
+    "PHYSICAL-ACCESS-CONTRACT.json": true,
+    "map_regions.native.png": true,
+    "regional-maps/world-redraw-review/projection.json": true,
+    "validation/world-redraw-v3/physical-barrier-mask.png": true
+  },
+  "disposition": "R01 remains explicitly bound to .5. No automatic rebase/rebinding or claim of full .6 qualification. Sole integration writer must reconcile the reviewed successor; no source/native changes by this read-only comparison."
+}

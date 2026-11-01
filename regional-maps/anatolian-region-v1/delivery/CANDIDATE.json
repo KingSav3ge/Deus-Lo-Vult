@@ -1,0 +1,52 @@
+{
+  "schema": "dlva-region-candidate/1",
+  "baseline_commit": "e39441e0552e20cfdfa2eb29151af509b75e2e60",
+  "baseline_checkpoint": "dlva-source-edition-20261031.5",
+  "kind": "optional_review_only",
+  "native_runtime_tested": false,
+  "promotable": false,
+  "changed_native_paths": [
+    "data/world/maps/base/map_regions.tga"
+  ],
+  "changed_metadata_paths": [
+    "map_regions.native.png",
+    "CURRENT-REGION-CROSSWALK.json"
+  ],
+  "changed_region_ids": [
+    "Eregli_Province",
+    "Bithynium_Province"
+  ],
+  "files": {
+    "candidate/CURRENT-REGION-CROSSWALK.json": {
+      "bytes": 877428,
+      "sha256": "14b58af65ce6f691ea2d9bacd60ff61bb8b8e3c66c7b02be45170bbbeded7f32"
+    },
+    "candidate/map_regions.native.png": {
+      "bytes": 398505,
+      "sha256": "988c6a4f1a151ab7775c3c76edf0ea605eb6339941486d463232449e7d564556"
+    },
+    "candidate/map_regions.tga": {
+      "bytes": 24969644,
+      "sha256": "3852c7d2e70c39e2340f7afe086235b3bb647ed0dc9bd6715f65c04ed1ce1d53"
+    },
+    "changes.json": {
+      "bytes": 13401,
+      "sha256": "1026127441cc93099473dee5a465d7b64e183a3ffb0eb8cbd280785af51dee53"
+    },
+    "protected-mask.png": {
+      "bytes": 127503,
+      "sha256": "2b111b0dea1e9eb23468bed086f8fa28851a8e31994541cc545160bb065d7483"
+    }
+  },
+  "protected_tiles": 5532324,
+  "larger_holds": [
+    "Eregli inland town vs Black Sea port identity/placement unresolved",
+    "Serres/Thasos identity and placement unresolved; all pixels retained",
+    "Pleiades supplies core geography, not a historical frontier",
+    "Bithynium inherited town offset retained; no marker relocation"
+  ],
+  "source_inputs": {
+    "inputs/baseline.json": "11c04549067b93ec7be439fc80bba21d68fa65ffb42b00b18acf8321f429eab6",
+    "inputs/pleiades-anchors.json": "f233c3ce8ee6dafe5bbd6fe9fec4e56e0341e359f869a25d6832e199acb58e17"
+  }
+}

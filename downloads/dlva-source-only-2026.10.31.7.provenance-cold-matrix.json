@@ -1,0 +1,145 @@
+{
+  "pin": "d73d8b4a8ce5e741b4c255928d4d27085bb6806f",
+  "mode": "cold",
+  "verifier_sha256": "b06c3c19472cbc9c66e683bcec08c71ae7ab3faf73d61527539546da4f0ebc1a",
+  "full_verifier_cases": [
+    {
+      "name": "genuine_exact_four",
+      "status": "PASS",
+      "checks_passed": 33,
+      "checks_total": 33,
+      "failed_checks": [],
+      "separate_workbook_pin_passed": true
+    },
+    {
+      "name": "genuine_exact_four_reordered",
+      "status": "PASS",
+      "checks_passed": 33,
+      "checks_total": 33,
+      "failed_checks": [],
+      "separate_workbook_pin_passed": true
+    },
+    {
+      "name": "missing:config/campaign-bookmarks.json",
+      "status": "FAIL",
+      "checks_passed": 32,
+      "checks_total": 33,
+      "failed_checks": [
+        "downloaded_source_matches_git_blob_and_sha256_receipts"
+      ],
+      "separate_workbook_pin_passed": true
+    },
+    {
+      "name": "missing:historical-registry/faction-registry.json",
+      "status": "FAIL",
+      "checks_passed": 32,
+      "checks_total": 33,
+      "failed_checks": [
+        "downloaded_source_matches_git_blob_and_sha256_receipts"
+      ],
+      "separate_workbook_pin_passed": true
+    },
+    {
+      "name": "missing:historical-registry/tables/sources.csv",
+      "status": "FAIL",
+      "checks_passed": 32,
+      "checks_total": 33,
+      "failed_checks": [
+        "downloaded_source_matches_git_blob_and_sha256_receipts"
+      ],
+      "separate_workbook_pin_passed": true
+    },
+    {
+      "name": "missing:repository-manifest.json",
+      "status": "FAIL",
+      "checks_passed": 32,
+      "checks_total": 33,
+      "failed_checks": [
+        "downloaded_source_matches_git_blob_and_sha256_receipts"
+      ],
+      "separate_workbook_pin_passed": true
+    },
+    {
+      "name": "empty_files",
+      "status": "FAIL",
+      "checks_passed": 32,
+      "checks_total": 33,
+      "failed_checks": [
+        "downloaded_source_matches_git_blob_and_sha256_receipts"
+      ],
+      "separate_workbook_pin_passed": true
+    },
+    {
+      "name": "duplicate_valid_row",
+      "status": "FAIL",
+      "checks_passed": 32,
+      "checks_total": 33,
+      "failed_checks": [
+        "downloaded_source_matches_git_blob_and_sha256_receipts"
+      ],
+      "separate_workbook_pin_passed": true
+    },
+    {
+      "name": "same_count_duplicate",
+      "status": "FAIL",
+      "checks_passed": 32,
+      "checks_total": 33,
+      "failed_checks": [
+        "downloaded_source_matches_git_blob_and_sha256_receipts"
+      ],
+      "separate_workbook_pin_passed": true
+    },
+    {
+      "name": "unexpected_uploaded_workbook",
+      "status": "FAIL",
+      "checks_passed": 32,
+      "checks_total": 33,
+      "failed_checks": [
+        "downloaded_source_matches_git_blob_and_sha256_receipts"
+      ],
+      "separate_workbook_pin_passed": true
+    },
+    {
+      "name": "same_count_unexpected_workbook",
+      "status": "FAIL",
+      "checks_passed": 32,
+      "checks_total": 33,
+      "failed_checks": [
+        "downloaded_source_matches_git_blob_and_sha256_receipts"
+      ],
+      "separate_workbook_pin_passed": true
+    },
+    {
+      "name": "wrong_claim:bytes",
+      "status": "FAIL",
+      "checks_passed": 32,
+      "checks_total": 33,
+      "failed_checks": [
+        "downloaded_source_matches_git_blob_and_sha256_receipts"
+      ],
+      "separate_workbook_pin_passed": true
+    },
+    {
+      "name": "wrong_claim:sha256",
+      "status": "FAIL",
+      "checks_passed": 32,
+      "checks_total": 33,
+      "failed_checks": [
+        "downloaded_source_matches_git_blob_and_sha256_receipts"
+      ],
+      "separate_workbook_pin_passed": true
+    },
+    {
+      "name": "wrong_claim:git_blob_sha",
+      "status": "FAIL",
+      "checks_passed": 32,
+      "checks_total": 33,
+      "failed_checks": [
+        "downloaded_source_matches_git_blob_and_sha256_receipts"
+      ],
+      "separate_workbook_pin_passed": true
+    }
+  ],
+  "typed_shape_probes_before_receipt_payload_reads": 33,
+  "receipt_restored_exactly": true
+}

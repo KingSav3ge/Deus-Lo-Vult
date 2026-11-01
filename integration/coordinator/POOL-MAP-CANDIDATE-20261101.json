@@ -1,0 +1,64 @@
+{
+  "schema": "dlva-pool-map-source-candidate/1",
+  "edition": "2026.10.31.7",
+  "branch": "dlva/integration/pool-optional-map-20261101",
+  "target_branch": "main",
+  "Main_moved": false,
+  "baseline_main": "c8881a316448547b57436c8ca2e889a7af652ec4",
+  "merge_anchor": "c4bac58e25a00ba450f8475e30cfc055353f334a",
+  "included": [
+    {
+      "workstream": "dynamic_faction_pool",
+      "commit": "d73d8b4a8ce5e741b4c255928d4d27085bb6806f",
+      "branch": "dlva/registry/faction-pool-provenance-inventory-v1",
+      "owner_thread": "01a18eec-24f6-747c-9014-8368387860da",
+      "scope": "Same-owner correction includes prior UTF-8/loader work plus exact4-source inventory and typed row/payload validation"
+    },
+    {
+      "workstream": "optional_anatolian_review",
+      "commit": "a8e3ef4ef87ad10f4b2628ce04140f71f407c11f",
+      "implementation_commit": "430d333b3fb3af06d015b07af8b3142efedcc13d",
+      "branch": "dlva/map/anatolian-region-pilot",
+      "owner_thread": "01a18ee9-1470-77e6-b8de-0b3663bd00dd",
+      "scope": "OPTIONAL REVIEW ONLY, .5 e394 baseline only; not applied to .7; promotable=false"
+    }
+  ],
+  "canonical_native_files": 391,
+  "canonical_native_changed": false,
+  "canonical_registry_records": 366,
+  "native_actor_slots": 93,
+  "dynamic_research_nodes": 526,
+  "new_campaign_starting_fields": 0,
+  "allegiance_prototype_included": false,
+  "held_campaign_publication_included": false,
+  "archives_created": 0,
+  "optional_map_applied": false,
+  "optional_map_baseline": "e39441e0552e20cfdfa2eb29151af509b75e2e60",
+  "J04_only_baseline": "61422607177de62a4ea4b076778196146d21be43",
+  "native_adapter_activation": false,
+  "required_order": [
+    "geography/topography/map-layer consistency",
+    "towns/ports/locations",
+    "faction territorial assignment"
+  ],
+  "qualification_receipt": "downloads/dlva-source-only-2026.10.31.7.qualification.json",
+  "research_limits": [
+    "526 design identities do not imply526 native slots or simultaneous coexistence",
+    "Subordinate polities and Burgundy duchy/county/composite remain distinct with dated relationships",
+    "1428 workbook direction does not rewrite1415 source research or invent starts",
+    "Secondary-source excerpt checks do not certify all historical claims"
+  ],
+  "reproducibility_limits": [
+    "Research JSON values, CSV bytes and workbook cells reproduce; XLSX container timestamps/bytes not claimed",
+    "Map nativeTGA/crosswalk/delta bytes reproduce; PNG decoded pixels reproduce, encodedbytes not claimed"
+  ],
+  "prior_held_candidate": "08d4c263f4eb8806a79ce6b90cac67b5d4cc0fc6",
+  "provenance_correction": {
+    "prior": "4fe59667004194c03f04617363f3df5001ed26f0",
+    "corrected": "d73d8b4a8ce5e741b4c255928d4d27085bb6806f",
+    "Linux_full_verifier_negative_gates_passed": true,
+    "new_combined_Windows_gates_passed": false,
+    "Main_promotion": "HOLD",
+    "overall_qualified": false
+  }
+}

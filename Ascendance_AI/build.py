@@ -10,6 +10,69 @@ import xml.etree.ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
 
+def unique_json_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError('Duplicate JSON key: ' + key)
+        result[key] = value
+    return result
+
+
+def read_json_object(path, description):
+    value = json.loads(path.read_text(encoding='utf-8-sig'), object_pairs_hook=unique_json_object)
+    if not isinstance(value, dict):
+        raise ValueError(description + ' must be a JSON object')
+    return value
+
+
+def validate_profile_references(profiles):
+    """Resolve authoring references without changing profiles or native AI rules.
+
+    Historical/descriptive metadata is retained as metadata. These checks do not
+    establish engine support for new fields or introduce historical date gates.
+    """
+    if not isinstance(profiles, dict) or not profiles:
+        raise ValueError('Personalities must be a nonempty JSON object')
+    aliases, dated_profiles = {}, {}
+    for key, profile in profiles.items():
+        if not isinstance(profile, dict):
+            raise ValueError('Invalid personality object: ' + str(key))
+        family = profile.get('family')
+        if not isinstance(family, str) or family not in profiles:
+            raise ValueError('Unknown personality family: ' + str(key) + ' / ' + str(family))
+        base = profiles[family]
+        if not isinstance(base, dict) or base.get('family') != family:
+            raise ValueError('Family must resolve to its base profile: ' + str(family))
+        era_from = profile.get('era_from', 1180)
+        if not isinstance(era_from, int) or isinstance(era_from, bool):
+            raise ValueError('era_from must be an integer authoring year: ' + str(key))
+        phase = (family, era_from)
+        if phase in dated_profiles:
+            raise ValueError('Ambiguous family/year profiles: ' + dated_profiles[phase] + ' / ' + str(key))
+        dated_profiles[phase] = key
+        profile_aliases = profile.get('aliases')
+        if not isinstance(profile_aliases, list):
+            raise ValueError('Personality aliases must be a list: ' + str(key))
+        for alias in profile_aliases:
+            if not isinstance(alias, str) or not alias:
+                raise ValueError('Personality alias must be a nonempty string: ' + str(key))
+            if alias in aliases:
+                raise ValueError('Ambiguous personality alias: ' + alias + ' / ' + str(aliases[alias]) + ' / ' + str(key))
+            aliases[alias] = key
+        for relation in ('rivals', 'partners'):
+            targets = profile.get(relation)
+            if not isinstance(targets, list):
+                raise ValueError('Personality ' + relation + ' must be a list: ' + str(key))
+            for target in targets:
+                if not isinstance(target, str) or target not in profiles:
+                    raise ValueError('Unknown ' + relation + ' family: ' + str(key) + ' / ' + str(target))
+                target_profile = profiles[target]
+                if not isinstance(target_profile, dict) or target_profile.get('family') != target:
+                    raise ValueError(relation + ' must name a family, not an era variant: ' + str(key) + ' / ' + target)
+    return aliases
+
+
 def rule(parent, title, low=None, high=None, **attitude):
     parent.append(ET.Comment(' ' + title + ' '))
     entry = ET.SubElement(parent, 'decision_entry')
@@ -111,14 +174,14 @@ def build(strat_path, database_path, output, mapping_path=None):
     roster = [m.group(2) for m in matches]
     if len(roster) != len(set(roster)):
         raise ValueError('Duplicate campaign faction declarations')
-    profiles = json.loads((HERE / 'personalities.json').read_text())
-    aliases = {a: k for k, p in profiles.items() for a in p['aliases']}
-    overrides = json.loads(mapping_path.read_text()) if mapping_path else {}
+    profiles = read_json_object(HERE / 'personalities.json', 'Personalities')
+    aliases = validate_profile_references(profiles)
+    overrides = read_json_object(mapping_path, 'Mapping') if mapping_path else {}
     for faction, key in overrides.items():
         if faction not in roster:
             raise ValueError('Mapping faction absent from campaign: ' + faction)
-        if key not in profiles:
-            raise ValueError('Unknown personality: ' + key)
+        if not isinstance(key, str) or key not in profiles:
+            raise ValueError('Unknown personality: ' + str(key))
     date = re.search(r'(?m)^[ \t]*start_date[ \t]+(\d+)', text)
     scenario_year = int(date.group(1)) if date else 1180
     assignments = {}

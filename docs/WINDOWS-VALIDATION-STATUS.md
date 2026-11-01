@@ -1,3 +1,25 @@
+# Qualified Source Edition .7 Windows scope
+
+Exact source **`8a231251abb3ec8b3807946619638c4af2371a27`** independently PASSED on Windows:25source checks,6editor preflight checks,391native files/0pointers and57focused tests (19naming,11AIreferences,4previous-native-baseline,23pool). Zero failures/errors/skips. Full validpool33/33; all4missing/empty/duplicate/unexpected receipts correctly FAIL32/33 solelyprovenance. All391native files and the entire overlay are byte-equal to user-confirmedc3.
+
+Receipt SHA256 **37c4751173be18060fc7ac40d8028a073926064ee0be4c144360fffc56263863**, relayed from the existing sole Windows task. This cloud process did not read the Windows filesystem. Full545Windows suite NOTRUN; exact.7GUI unrun; nativegameplayfalse. These remain real limits, along with the inherited WinError1314 symlink-fixture setup gate. No new UI prompt, game launch or native activation.
+
+Final publication is documentation/receipt/inventory-only and requires exact behavior/native/owner-packet equivalence to8a. Main is authoritative after the regular publication. The Windows writer safely records final source/launcher parity outside Main; no source-pin/parity receipt loop is required. [Machine-readable scope](QUALIFIED-SOURCE-20261031-7.json).
+
+The following notes are dated preparation/failure history, retained rather than rewritten as successful runs. Their pending flags are superseded only by the exact8a scoped result above; older8e18 is not qualified by association.
+
+> Older8e18 candidate partial Windows evidence:51focused tests (19naming+11AIreferences+4native-change+17pool),25source and6editor checks passed with391native matches. Overall qualification remained FALSE because4fe receipt completeness failed. Newd73 correction is independently Linux-tested (33valid checks/23tests and frozen+cold negatives) but its new combined source Windows pin remains pending. Main/desktop/launcher stayc888; no inference from older valid-input results.
+
+# Current Windows scope — candidate2026.10.31.7
+
+The new .7 integration source has NOT RUN on Windows. Stable canonical desktop and launcher remain `c8881a316448547b57436c8ca2e889a7af652ec4` on clean main, completed2026-11-01T01:30:09Z. The Windows owner attests25source/6editor/5naming checks and19 naming tests passed, all391native hashes/0pointers and overlay equal user-confirmedc3. Exact final c888-folder GUI was not rerun. Completion SHA8681d5b4fa1fc1971abfa925019cc1091d31293623fdadd427b85865115c0290; source SHA9551420c2f1e8818afcee3edc40075d783dba01c03ace9456845d2128c631cb9; preflight SHA04dc05f7b66a9ad102e0919fbc7b999e6bd33310b5e93388ad6df94033bd1b97. These are attributed relays, not cloud reads of Windows files.
+
+Owner4fe actual Windows cold generation from only declared inputs passes33verifier checks and17tests, receipt4dd6dc719c0c52bb4c83d410a3919f96c78ca58ae77f7b1efafc0f7ac47dd55c. Map430d Windows cold producer→unchanged26-check consumer and13regressions pass, receipt1485871e99151348c0b3fa178f5d0db66bf1b9101639ef803d4680c72dc26631. These qualify those component source contracts, not the final .7 combined source. Earlier484/cd201/0eb failures remain recorded.
+
+Full Windows suite, WinError1314 symlink-fixture setup and native gameplay remain open. Baseline Linux530 authoritative final source is9cb6c6d7324727b50d8519fb08c3dd980b5e9094; this candidate records its own measured Linux run after seal. No prototype, GUI binding, map activation or runtime change is included.
+
+The following dated prepublication .6 notes are preserved history; their pending sync statements are superseded by the exact c888 receipt above.
+
 # Scoped Windows and editor evidence
 
 | Source | Actual evidence | Limits |
@@ -6,7 +28,7 @@
 | Confirmed `.5` `e39441e0552e20cfdfa2eb29151af509b75e2e60` |24 source checks,6 editor checks;27 focused tests pass,1 WinError1314 fixture error; guarded desktop cutover; Ian: “Map and factions load” | Not full511 Windows clearance or gameplay |
 | Naming `c3c65620efc9f6dae44c2a634983bab413c43160` |19 naming tests,25 source checks,5 naming checks,6 editor checks,8 map-refinement proofs,18 runtime-map checks; independent exact value-only audit | File-level qualification; not full530 Windows suite |
 | Naming consumer at samec3 | Ian: “Map and English labels load correctly”; post-render preflight and clean source unchanged | User-observed, not cloud/tool-observed GUI or gameplay |
-| Final `2026.10.31.6`, c8881a316448547b57436c8ca2e889a7af652ec4 | Windows25 source/6 editor/5 naming checks and19 naming tests PASS; clean canonical desktop/launcher parity completed01:30:09UTC; all391native/overlay equal confirmedc3 | Exact final-folder GUI unrun; no full Windows suite or native gameplay claim |
+| Final `2026.10.31.6` bookkeeping successor | Native/editor/AI behavior payload byte-equivalent to c3; actual final Linux/source checks recorded separately | Exact final-source Windows verification and desktop/launcher synchronization pending; do not infer either completed |
 
 The old467-test evidence hash remains ed14825fdbe6810741688072190dd1d83791b3e962edb3cabc3490e1ede1ff09. Its unrecorded environment fields stay unknown. Python3.12.14 defaultcp1252/utf8mode0 applies to later scoped Windows runs, not retroactively to that failed run. The measured stat/fstat ctime correction retains same-API ctime and common identity/birthtime checks; the cross-API pre-open ChangeTime boundary remains documented.
 
@@ -14,6 +36,4 @@ The stable desktop cutover completed2026-11-01T00:00:11Z. Canonical root is `C:\
 
 Windows owner supplied independent audit SHA018f1e272d60a352194ad826a7826226b4340f8f4a609c1c66b2c1479cecb577; consumer confirmation SHAa19414a581803d7da7ceb9b0d05576b493b4a09a8730c498e1008e60ea2500ab; post-render preflight SHAec3efddb524e02b7df05e9f06325b57442470b7fd3177d548a74876e39f433af. Cloud records these as attributed Windows evidence, not independent reads of Windows files.
 
-A bounded process readback found no matching editor after the naming check. Benni must recheck immediately before successor synchronization; this document does not assert an always-idle editor or ask Ian to repeat closing when the actual process guard passes. No UI binding/authorization retry occurred. The sole Windows owner subsequently repinned the canonical checkout/launcher to c888 after fresh guards; `.5` backup remains recoverable. This offline prototype branch has not been Windows-qualified or synchronized. Native game/runtime tests, full Windows suite and the unsupported symlink-fixture gate remain open.
-
-Final naming parity receipts are attributed to the Windows owner, not cloud filesystem reads: COMPLETED SHA256 `8681d5b4fa1fc1971abfa925019cc1091d31293623fdadd427b85865115c0290`, source `9551420c2f1e8818afcee3edc40075d783dba01c03ace9456845d2128c631cb9`, preflight `04dc05f7b66a9ad102e0919fbc7b999e6bd33310b5e93388ad6df94033bd1b97`. The authoritative final Linux530 source seal is `9cb6c6d7324727b50d8519fb08c3dd980b5e9094`. Historical failures remain preserved.
+A bounded process readback found no matching editor after the naming check. Benni must recheck immediately before successor synchronization; this document does not assert an always-idle editor or ask Ian to repeat closing when the actual process guard passes. No UI binding/authorization retry occurred. Existing canonical launcher stays e394 until safely repinned. Native game/runtime tests, full Windows suite and the unsupported symlink-fixture gate remain open.

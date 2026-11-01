@@ -1,3 +1,5 @@
+> Current candidate2026.10.31.7: qualified pool/loader source and OPTIONAL .5-bound Anatolian packet, all391active native files unchanged from c888. Stable Main/Windows remain c888; .7 exact Windows qualification pending. Prototype and held campaign publication excluded. README and POOL-MAP-CANDIDATE-20261101.json define current scope; dated notes below remain history.
+
 > Current milestone: .5 parity/cutover and c3 naming consumer confirmation are complete. The qualified English naming successor changes exactly2native text files, preserves other389native files, and excludes the isolated allegiance prototype/held terrain. Current status is README.md and WINDOWS-VALIDATION-STATUS.md; dated consolidation notes below remain provenance.
 
 # Unified DLVA source coordination

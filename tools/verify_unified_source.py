@@ -26,6 +26,12 @@ GUARD_CODE = {
     'tests/test_campaign_qa_receipts.py': 'e93df87f6f75df7a98a31a0f401104f9e915c5f0dea9a69053b29f1b17a69ee6',
 }
 ASSETS = {'.tga', '.hgt', '.zip', '.png', '.npz', '.dds', '.cas', '.mesh', '.texture', '.modeldb'}
+UNCHANGED_NATIVE_BASELINE = {
+    'commit': 'c8881a316448547b57436c8ca2e889a7af652ec4',
+    'path': 'reports/coordinator/history/2026.10.31.6/CURRENT-BUILD.json',
+    'bytes': 73137,
+    'sha256': '093bec5ef8447c3d376bfff2392796fd338b3e577846288ed2ba9ec6476441e5',
+}
 
 
 def require(value, message):
@@ -70,29 +76,15 @@ def false_flags(obj, names):
             'required false flags changed: '+', '.join(names))
 
 
-def completed_naming_windows_receipt(windows):
-    """Validate the exact attributed .6 receipt, without claiming a host run here."""
-    pin = 'c8881a316448547b57436c8ca2e889a7af652ec4'
-    qualified = windows['qualified_final_naming_source']
-    require(windows['current_edition'] == '2026.10.31.6'
-            and windows['current_edition_Windows_validation'] == 'SCOPED_PASS',
-            'Completed Windows receipt belongs only to the named edition')
-    expected = {'commit': pin, 'Windows_source_checks': 25, 'editor_checks': 6,
-        'naming_checks': 5, 'naming_tests': 19, 'native_files': 391, 'LFS_pointers': 0,
-        'completion_receipt_sha256': '8681d5b4fa1fc1971abfa925019cc1091d31293623fdadd427b85865115c0290',
-        'source_receipt_sha256': '9551420c2f1e8818afcee3edc40075d783dba01c03ace9456845d2128c631cb9',
-        'preflight_sha256': '04dc05f7b66a9ad102e0919fbc7b999e6bd33310b5e93388ad6df94033bd1b97'}
-    require(all(type(qualified.get(key)) is type(value) and qualified[key] == value
-                for key, value in expected.items()), 'Completed naming Windows receipt identity/count differs')
-    require(qualified['native_and_overlay_equal_user_confirmed_c3'] is True,
-            'Completed naming payload equivalence missing')
-    false_flags(qualified, ['exact_final_folder_GUI_rerun', 'full_Windows_suite_claimed'])
-    false_flags(windows, ['native_game_tested'])
-    require(windows['desktop_current'] == {'commit': pin, 'branch': 'main',
-                'clean_reported': True, 'launcher_pin': pin,
-                'root': r'C:\Users\ian_c\Documents\DLVA\Deus-Lo-Vult',
-                'completed_UTC': '2026-11-01T01:30:09Z'},
-            'Completed desktop/launcher parity receipt differs')
+def unchanged_native_baseline(current, previous, declaration):
+    """Inherited display labels do not imply a delta from the previous edition."""
+    require(declaration == UNCHANGED_NATIVE_BASELINE, 'Unrecognized unchanged-native baseline')
+    require(current.get('native_data_changed_from_previous_edition') is False,
+            'Unchanged-native baseline requires an explicit false change flag')
+    require(previous.get('edition') == '2026.10.31.6'
+            and type(previous.get('native_data')) is dict and len(previous['native_data']) == 391
+            and current.get('native_data') == previous['native_data'],
+            'Native manifest differs from the qualified previous edition')
     return True
 
 
@@ -182,8 +174,14 @@ def verify(root=ROOT):
         false_flags(m, ['native_runtime_tested'])
         false_flags(b, ['runtime_tested', 'runtime_verified_playable'])
         naming = b.get('faction_display_names')
-        require(b.get('native_data_changed_from_previous_edition') is bool(naming),
-                'Native display-change flag differs')
+        if m.get('unchanged_native_baseline'):
+            reference = m['unchanged_native_baseline']
+            require(reference == UNCHANGED_NATIVE_BASELINE, 'Unrecognized unchanged-native reference')
+            match(reference['path'], {'bytes': reference['bytes'], 'sha256': reference['sha256']})
+            unchanged_native_baseline(b, load(reference['path']), reference)
+        else:
+            require(b.get('native_data_changed_from_previous_edition') is bool(naming),
+                    'Native display-change flag differs')
         false_flags(b['runtime_validation'], ['map_cache_compiled', 'front_end_observed', 'faction_selection_observed',
                     'campaign_start_stable', 'battle_test_passed', 'end_turn_passed', 'save_reload_passed'])
         require(b.get('canonical_merged_components_are_not_automatically_qualified') is True
@@ -446,13 +444,9 @@ def verify(root=ROOT):
                     and windows['existing_run']['errors'] == 43
                     and windows['existing_run']['errors_by_class'] == {
                         'UnicodeEncodeError': 35, 'ValueError': 5, 'OSError': 3}
-                    and windows['current_edition'] == m['edition'],
-                    'historical Windows failure or current edition differs')
-            if windows['current_edition_Windows_validation'] == 'SCOPED_PASS':
-                completed_naming_windows_receipt(windows)
-            else:
-                require(windows['current_edition_Windows_validation'] == 'NOT_RUN',
-                        'Unrecognized Windows qualification state')
+                    and windows['current_edition'] == m['edition']
+                    and windows['current_edition_Windows_validation'] == 'NOT_RUN',
+                    'historical Windows failure or current unrun state differs')
             false_flags(windows, ['native_game_tested'])
             if windows.get('qualified_naming_source'):
                 qualified = windows['qualified_naming_source']

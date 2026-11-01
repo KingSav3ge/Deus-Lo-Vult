@@ -1,0 +1,66 @@
+{
+  "tested_pin": "4fe59667004194c03f04617363f3df5001ed26f0",
+  "verifier_sha256": "e21818e9a8ac3710b35dd7498918c23df43889fe67b613a545f840cc8ae0a1ad",
+  "original_receipt_sha256": "aa24a144785d80c47194e48fc6a406dba3121d052fa9f784329a75b6236fbea1",
+  "required_downloaded_git_paths": [
+    "repository-manifest.json",
+    "config/campaign-bookmarks.json",
+    "historical-registry/faction-registry.json",
+    "historical-registry/tables/sources.csv"
+  ],
+  "results": [
+    {
+      "case": "drop_repository_manifest",
+      "expected": "REJECT invalid independently downloaded Git-input inventory",
+      "actual_status": "PASS",
+      "checks_passed": 33,
+      "checks_total": 33,
+      "receipt_paths": [
+        "config/campaign-bookmarks.json",
+        "historical-registry/faction-registry.json",
+        "historical-registry/tables/sources.csv"
+      ],
+      "failed_checks": []
+    },
+    {
+      "case": "empty_files",
+      "expected": "REJECT invalid independently downloaded Git-input inventory",
+      "actual_status": "PASS",
+      "checks_passed": 33,
+      "checks_total": 33,
+      "receipt_paths": [],
+      "failed_checks": []
+    },
+    {
+      "case": "duplicate_first_row",
+      "expected": "REJECT invalid independently downloaded Git-input inventory",
+      "actual_status": "PASS",
+      "checks_passed": 33,
+      "checks_total": 33,
+      "receipt_paths": [
+        "repository-manifest.json",
+        "config/campaign-bookmarks.json",
+        "historical-registry/faction-registry.json",
+        "historical-registry/tables/sources.csv",
+        "repository-manifest.json"
+      ],
+      "failed_checks": []
+    },
+    {
+      "case": "add_uploaded_workbook",
+      "expected": "REJECT invalid independently downloaded Git-input inventory",
+      "actual_status": "PASS",
+      "checks_passed": 33,
+      "checks_total": 33,
+      "receipt_paths": [
+        "repository-manifest.json",
+        "config/campaign-bookmarks.json",
+        "historical-registry/faction-registry.json",
+        "historical-registry/tables/sources.csv",
+        "DLVA_Nine_Campaign_Faction_Rosters_v1.xlsx"
+      ],
+      "failed_checks": []
+    }
+  ],
+  "original_packet_receipt_unchanged": true
+}
