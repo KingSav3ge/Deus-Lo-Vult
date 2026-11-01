@@ -1,0 +1,34 @@
+{
+  "baseline_commit": "cd2011ff67c46c40a830a18b8b2270590b65c8a0",
+  "inputs": [
+    {
+      "path": "historical-registry/faction-registry.json",
+      "sha256": "1f44e5b8aebd9eeeb83e05da9e533f109352c309b78a91395de7ef900ee5ee9f",
+      "bytes": 704846
+    },
+    {
+      "path": "historical-registry/research/dynamic-faction-pool-v1/starting_roster_evidence.json",
+      "sha256": "9f32e7a9c5090818816eb87d8b7941a555810898a54ef9b982231cb73271973e",
+      "bytes": 1406495
+    },
+    {
+      "path": "historical-registry/research/dynamic-faction-pool-v1/source_inputs/DLVA_Nine_Campaign_Faction_Rosters_v1.xlsx",
+      "sha256": "fafcae392c92b855a677dee13f9d6178537913ae6c19696c7706a905d3cfcbd2",
+      "bytes": 230993
+    }
+  ],
+  "web_read_evidence": {
+    "scratch_file": "/workspace/scratch/dlva-authoring-burgundy-v1/web-source-read.txt",
+    "sha256": "abc4f1e2d5003135d155383962b112ef46bd658f4dd86ac7fc45b2ab5c9b44b5",
+    "successful_source_ids": [
+      "BUR-01",
+      "BUR-02"
+    ],
+    "failed_later_source_ids": [
+      "BUR-05"
+    ],
+    "scope": "Web tool parsed text, not HTTP raw-body verification; earlier Delft excerpt separately captured and attributed"
+  },
+  "canonical_registry_changed": false,
+  "campaign_candidate_hold_respected": true
+}
