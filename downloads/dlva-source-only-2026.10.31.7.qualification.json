@@ -1,6 +1,6 @@
 {
   "schema": "dlva-pool-map-qualified-source-candidate/1",
-  "status": "PASS_SOURCE_CANDIDATE_PENDING_WINDOWS",
+  "status": "HOLD_SOURCE_RECEIPT_INVENTORY_COMPLETENESS",
   "edition": "2026.10.31.7",
   "branch": "dlva/integration/pool-optional-map-20261101",
   "tested_source_commit": "d7c2864dacb1175aa8070f0ae9391ef7ab9217d0",
@@ -166,5 +166,31 @@
       "bytes": 181706,
       "sha256": "d1e4a02eb893cd2bed5dd65bb71a6f091ec4ea1d85f423f4d7a6d0f53983a4fd"
     }
+  },
+  "Main_promotion_authorized_by_this_receipt": false,
+  "superseding_provenance_hold": {
+    "affected_source": "4fe59667004194c03f04617363f3df5001ed26f0",
+    "original_candidate_head": "8e18fb6042a9d8582c4ad4d5c43bb81008224f42",
+    "exact_required_downloaded_Git_paths": [
+      "repository-manifest.json",
+      "config/campaign-bookmarks.json",
+      "historical-registry/faction-registry.json",
+      "historical-registry/tables/sources.csv"
+    ],
+    "invalid_receipt_variants": [
+      "missing repository-manifest row",
+      "emptyfiles",
+      "duplicatevalidrow",
+      "unexpecteduploadedworkbookwithvalidhashes"
+    ],
+    "expected": "All4reject provenance inventory",
+    "actual_at_4fe": "Each falselyPASS33/33; validinputcold17/33and545sourceunitresults remain true butdo notcovercompleteness",
+    "Windows_defect_receipt_sha256": "2d3056c7a95611113ba4b9317984f1fc0f7f1f6d9891c972c4a4a53e77dc9601",
+    "independent_cloud_negative_results_sha256": "36a65e53f13685797322c76650ed81800ee69f1e13c06cf9fa390125c69996a0",
+    "same_owner_correction_required": true,
+    "competing_fix_created": false,
+    "other_Windows_gates_may_be_staged": true,
+    "overall_qualification_Main_promotion_and_Main_sync": "HOLD untilcorrectedsuccessorandnegativeprobespass",
+    "original_qualification_sha256": "4e42699bfad2647fc28af4c41a59c59ca925e5371c31938b9cd9a0e00502a07f"
   }
 }
