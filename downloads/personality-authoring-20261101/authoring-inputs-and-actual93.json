@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "tested_source_commit": "b8dc05f899dc6679feff30c6556e0d8ec1338a47",
+  "baseline_Main": "4cac49448cf89e734ff06c945ae0b9a94c608cd2",
+  "audit_local_receipt_inventory": "Exactly six fixed independent paths, unique typed byte/hash rows, every fingerprint matches",
+  "expected_local_inputs": [
+    "Ascendance_AI/build.py",
+    "Ascendance_AI/canonical_mapping.json",
+    "Ascendance_AI/personalities.json",
+    "Ascendance_AI/source/descr_campaign_ai_db_ex.xml",
+    "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt",
+    "docs/references/M2EX-source-constraints.json"
+  ],
+  "audit_input_count": 6,
+  "actual_current_actors": 93,
+  "generated_outputs": {
+    "descr_strat.txt": {
+      "sha256": "1f2ffbe942bae3ddfd6f33d92ff0d1a4eff730bac18a61cc318123bbe8fd4bd3",
+      "bytes": 81722,
+      "byte_equal_Main_builder": true
+    },
+    "data/descr_campaign_ai_db_ex.xml": {
+      "sha256": "97d4aa69e2c59d3251b4f22fc44f258a7edab59c0391efdf93301144bb9055e4",
+      "bytes": 1352550,
+      "byte_equal_Main_builder": true
+    },
+    "build_report.json": {
+      "sha256": "63e47bcd4b8f761cad6bdacfb6327973013dcaac2ff1bd79ee2bf45c6b3ae3b4",
+      "bytes": 5987,
+      "byte_equal_Main_builder": true
+    }
+  },
+  "active_generated_files_written": false,
+  "public_M2EX_reference_bodies_freshly_retrieved": false,
+  "installed_executable_or_runtime_AI_tested": false,
+  "native_changed": 0,
+  "explicit_canonical_mapping": true,
+  "comparison_scope": "Baseline Main versus candidate builder with the identical actual93-actor scenario, source database and explicit canonical mapping; generated staging remains external."
+}
