@@ -69,6 +69,10 @@ class IdentityAnnexTests(unittest.TestCase):
         self.mutate('mapping-proposals.json', lambda p: p['existing_bindings_preserved'][0]['city_game_xy'].__setitem__(0, 3488))
         self.rejected('native_crosswalk_binding_ids_names_and_positions_exact')
 
+    def test_windows_readback_is_not_silently_reclassified(self):
+        self.mutate('mapping-proposals.json', lambda p: p['windows_core_cell_relay'].update(rgb=[222, 122, 27]))
+        self.rejected('relayed_windows_cell_matches_unique_crosswalk_without_local_raster_claim')
+
     def test_cibistra_kyzistra_is_not_positive_konya_evidence(self):
         self.mutate('mapping-proposals.json', lambda p: p['transcription_exclusion'].update(
             is_positive_corroboration_of_konya_eregli=True))

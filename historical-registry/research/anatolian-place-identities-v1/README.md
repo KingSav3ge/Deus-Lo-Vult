@@ -60,6 +60,13 @@ binding decision for the map/location owners. No ID split, reassignment or move
 is implemented. Existing region names, indices 347/756, keys, markers and fixture
 owner fields are preserved; fixture ownership is not a historical claim.
 
+The Windows reviewer reports that hydrated cd25 image cell **[3420,804]**, game
+**[3420,1235]**, is RGB **[89,189,101]**, uniquely Eregli_Province/index 347.
+The reported TGA is 24,969,644 bytes, SHA-256
+`ec1166297a0bfce02a06cc3ee2e87040a3c9e6274e8d7a2685f025664d23ec9c`,
+with the three bytes read at offset 15126678. This is an attributed single-cell
+native fact, not a local payload read or evidence of a historical boundary.
+
 Technical coordinates use the pinned Robinson projection and tile centres,
 game_y=2039−image_y. A read-only calculation with existing system libproj agrees
 with the separately relayed Windows subset. Neither environment's calculation
@@ -83,7 +90,7 @@ Run `python -B verify.py` and
 Checks cover distinct IDs, aliases/source layers, eight fixed protected inputs,
 unchanged crosswalks/positions and proposals that cannot certify a frontier.
 No native/gameplay qualification or new personality values are supplied.
-Executed: **14/14 checks and 10/10 regression tests pass**.
+Executed: **15/15 checks and 11/11 regression tests pass**.
 
 For relay to sole map writer **01a18ee9-1470-77e6-b8de-0b3663bd00dd** and
 integration owner **01a18d26-cb17-740a-b727-20d89fc130fb**. This file does not

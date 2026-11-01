@@ -74,6 +74,7 @@ def verify(root=ROOT, repo=REPO):
                     (347, 'port'): [31.720866518027055, 41.4375277889292],
                     (756, 'town'): [32.101474506616235, 40.757451883991976]}
     all_aliases = [a for p in places for a in p['aliases']]
+    core_relay = proposal['windows_core_cell_relay']
     checks = {
         'three_distinct_research_place_ids_not_native_renames': len(places) == 3
         and {p['id'] for p in places} == PLACE_IDS,
@@ -100,6 +101,13 @@ def verify(root=ROOT, repo=REPO):
         proposal['existing_bindings_preserved'] == [r for r in crosswalk if r['index'] in (347, 756)]
         and proposal['stable_editor_refs_as_relayed'] == ['Eregli347', 'Bithynium756']
         and proposal['ownership_fields_in_snapshot_are_fixture_not_historical_claims'] is True,
+        'relayed_windows_cell_matches_unique_crosswalk_without_local_raster_claim':
+        core_relay['image_xy'] == [3420, 804] and core_relay['game_xy'] == [3420, 1235]
+        and [r for r in crosswalk if r['rgb'] == core_relay['rgb']] == [native[347]]
+        and core_relay['unique_crosswalk_region'] == native[347]['region']
+        and core_relay['unique_crosswalk_index'] == 347
+        and core_relay['hydrated_native_read_reported'] is True
+        and core_relay['independently_read_native_payload_here'] is False,
         'three_model_grid_markers_preserve_tile_centres_and_axis_order':
         len(index) == len(markers) == 3 and set(index) == set(expected_proposals)
         and projection['region_dimensions'] == [4080, 2040]
