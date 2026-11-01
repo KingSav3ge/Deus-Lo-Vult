@@ -5,7 +5,6 @@ import json
 import struct
 import numpy as np
 from PIL import Image
-from matplotlib.path import Path as PolygonPath
 from pyproj import Transformer
 
 SOURCE = 'cd25dcbf4a99e652f0adf759a3afed986041047a'
@@ -121,14 +120,59 @@ class Copernicus:
         return a*(1-fx)*(1-fy)+b*fx*(1-fy)+c*(1-fx)*fy+d*fx*fy
 
 
+def _ring_mask(vertices, points):
+    """Even-odd membership after the legacy +1e-12 directed contour margin.
+
+    The half-width is 5e-13 in source coordinate units. Right-hand offsets
+    expand CCW rings and contract CW rings, preserving the former Path call's
+    winding-sensitive margin. Straight joins use the intersection of offset
+    edges. An exact offset-boundary tie uses the half-open ray-crossing rule;
+    the former plotting library documented such ties as undefined.
+    """
+    ring = np.asarray(vertices, dtype='float64')
+    if ring.ndim != 2 or ring.shape[1] != 2 or not np.isfinite(ring).all():
+        raise ValueError('Expected a finite two-dimensional polygon ring')
+    # GeoJSON closure is usual; implicit closure and repeated vertices also
+    # work without creating a zero-length offset edge.
+    ring = ring[np.any(ring != np.roll(ring, 1, axis=0), axis=1)]
+    if len(ring) < 3:
+        raise ValueError('Polygon ring needs three distinct consecutive vertices')
+    edge = np.roll(ring, -1, axis=0)-ring
+    length = np.linalg.norm(edge, axis=1)
+    normal = np.column_stack((edge[:, 1], -edge[:, 0]))/length[:, None]
+    previous = np.roll(normal, 1, axis=0)
+    denominator = 1+np.sum(previous*normal, axis=1)
+    if np.any(denominator <= 1e-14):
+        raise ValueError('Reversing/degenerate polygon join has no stable contour')
+    ring = ring + (previous+normal)*(5e-13/denominator)[:, None]
+    out = np.zeros(len(points), bool)
+    # A bounding box only prunes work; the actual membership test remains the
+    # full ring, including concavities. All points retain their original order.
+    selected = np.all((points >= ring.min(axis=0)) & (points <= ring.max(axis=0)), axis=1)
+    px, py = points[selected].T
+    inside = np.zeros(len(px), bool)
+    for a, b in zip(ring, np.roll(ring, -1, axis=0)):
+        if a[1] == b[1]:
+            continue
+        crossing = (a[1] > py) != (b[1] > py)
+        intersection_x = a[0] + (py-a[1])*(b[0]-a[0])/(b[1]-a[1])
+        inside ^= crossing & (px < intersection_x)
+    out[selected] = inside
+    return out
+
+
 def polygon_mask(geometry, points):
-    """GeoJSON exterior minus every hole; MultiPolygon union, not bbox fill."""
+    """Exterior minus holes; MultiPolygon union; legacy directed tiny margin."""
+    points = np.asarray(points, dtype='float64')
+    if (geometry['type'] not in ('Polygon', 'MultiPolygon') or
+        points.ndim != 2 or points.shape[1] != 2 or not np.isfinite(points).all()):
+        raise ValueError('Expected Polygon/MultiPolygon and finite N-by-2 points')
     polygons = geometry['coordinates'] if geometry['type']=='MultiPolygon' else [geometry['coordinates']]
     out = np.zeros(len(points),bool)
     for rings in polygons:
-        m = PolygonPath(rings[0]).contains_points(points, radius=1e-12)
+        m = _ring_mask(rings[0], points)
         for hole in rings[1:]:
-            m &= ~PolygonPath(hole).contains_points(points, radius=1e-12)
+            m &= ~_ring_mask(hole, points)
         out |= m
     return out
 

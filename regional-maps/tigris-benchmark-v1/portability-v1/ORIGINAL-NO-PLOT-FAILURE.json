@@ -1,0 +1,17 @@
+{
+  "source": "6c5ad00df2a915651604ab236ad3a82a287c9281",
+  "command": [
+    "python",
+    "-S",
+    "-B",
+    "regional-maps/tigris-benchmark-v1/verify_evidence.py",
+    "--baseline",
+    ".",
+    "--evidence",
+    "regional-maps/tigris-benchmark-v1/evidence/measured"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/dlva-tigris-cd25dcb/regional-maps/tigris-benchmark-v1/verify_evidence.py\", line 6, in <module>\n    from benchmark import measure\n  File \"/workspace/scratch/dlva-tigris-cd25dcb/regional-maps/tigris-benchmark-v1/benchmark.py\", line 13, in <module>\n    from geo import (SOURCE, PROTOCOL_SHA, RES, EDGE, BBOX, FWD, INV, identity, tga, hgt,\n  File \"/workspace/scratch/dlva-tigris-cd25dcb/regional-maps/tigris-benchmark-v1/geo.py\", line 8, in <module>\n    from matplotlib.path import Path as PolygonPath\nModuleNotFoundError: No module named 'matplotlib'\n",
+  "profile": "Python-S / existing NumPy,SciPy,Pillow,pyproj,certifi symlink view; Matplotlib absent; no install, module shim or import monkeypatch"
+}

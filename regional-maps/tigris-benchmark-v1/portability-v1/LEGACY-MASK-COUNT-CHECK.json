@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "original_ledger_sha256": "e0d65d982f2b2649fa4e3d9bd048c052162c6e8ac4f5cf0454b676e33e85b4e9",
+  "original_ledger_not_changed": true,
+  "original_source_sha256": "f877c795697df4af9aad5d319fde3f63b53074d9e7dc1fa3908fdf4756cf9e8c",
+  "reported_concern": "User relay labeled Lake Urmia halo_true=82 and in_bbox_true=266; labels were reversed relative to the actual printed tuple order.",
+  "preserved_initial_output": "FROZEN_LEGACY_MASKS [('Lake Tharthar', 207, 207), ('Razzaza Lake', 197, 197), ('Lake Urmia', 82, 266), ('Lake Habbaniyah', 54, 54)]",
+  "initial_tuple_order": [
+    "name",
+    "in_bbox_true",
+    "halo_true"
+  ],
+  "actual_halo_points": 43215,
+  "actual_in_bbox_points": 25043,
+  "results": [
+    {
+      "name": "Lake Tharthar",
+      "mask_dtype": "bool",
+      "mask_itemsize": 1,
+      "raw_boolean_bytes_unique": [
+        0,
+        1
+      ],
+      "halo_count_nonzero": 207,
+      "in_bbox_count_nonzero": 207,
+      "python_packed_bit_count_halo": 207,
+      "python_packed_bit_count_in_bbox": 207,
+      "ordinary_python_bool_count_agrees": true,
+      "original_source_recomputed_mask_exact": true,
+      "subset_consistent": true
+    },
+    {
+      "name": "Razzaza Lake",
+      "mask_dtype": "bool",
+      "mask_itemsize": 1,
+      "raw_boolean_bytes_unique": [
+        0,
+        1
+      ],
+      "halo_count_nonzero": 197,
+      "in_bbox_count_nonzero": 197,
+      "python_packed_bit_count_halo": 197,
+      "python_packed_bit_count_in_bbox": 197,
+      "ordinary_python_bool_count_agrees": true,
+      "original_source_recomputed_mask_exact": true,
+      "subset_consistent": true
+    },
+    {
+      "name": "Lake Urmia",
+      "mask_dtype": "bool",
+      "mask_itemsize": 1,
+      "raw_boolean_bytes_unique": [
+        0,
+        1
+      ],
+      "halo_count_nonzero": 266,
+      "in_bbox_count_nonzero": 82,
+      "python_packed_bit_count_halo": 266,
+      "python_packed_bit_count_in_bbox": 82,
+      "ordinary_python_bool_count_agrees": true,
+      "original_source_recomputed_mask_exact": true,
+      "subset_consistent": true
+    },
+    {
+      "name": "Lake Habbaniyah",
+      "mask_dtype": "bool",
+      "mask_itemsize": 1,
+      "raw_boolean_bytes_unique": [
+        0,
+        1
+      ],
+      "halo_count_nonzero": 54,
+      "in_bbox_count_nonzero": 54,
+      "python_packed_bit_count_halo": 54,
+      "python_packed_bit_count_in_bbox": 54,
+      "ordinary_python_bool_count_agrees": true,
+      "original_source_recomputed_mask_exact": true,
+      "subset_consistent": true
+    }
+  ],
+  "dataset_or_report_changed": false
+}
