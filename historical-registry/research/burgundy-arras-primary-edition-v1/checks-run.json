@@ -1,0 +1,22 @@
+{
+  "executed_at_utc": "2026-11-01T02:51:52.400807+00:00",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "environment": "Cloud Linux; no Windows or engine execution",
+  "commands": [
+    {
+      "command": "python -B verify.py",
+      "exit_code": 0,
+      "checks_passed": 14,
+      "checks_total": 14
+    },
+    {
+      "command": "python -B -m unittest discover -s . -p test_scope.py -v",
+      "exit_code": 0,
+      "tests_passed": 8,
+      "tests_total": 8
+    }
+  ],
+  "protected_inputs": 9,
+  "base_commit": "dbd334d250792cdf4dba6fa96ed160dd4eafc201",
+  "qualification_scope": "This new research packet only; previous guard/native results are inherited evidence, not rerun here."
+}
