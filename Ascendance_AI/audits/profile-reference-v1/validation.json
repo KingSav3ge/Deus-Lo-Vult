@@ -1,0 +1,43 @@
+{
+  "baseline_sha": "e39441e0552e20cfdfa2eb29151af509b75e2e60",
+  "baseline_builder_sha256": "827052aecadf2d383031e48ba2c2aef1c1abeef6c51f371bb20e8de98fb82514",
+  "corrected_builder_sha256": "03df5d521566b384af588dd789e44b905770133701b45824cfb553300ba437e4",
+  "regression_methods": 11,
+  "year_boundary_subcases": 6,
+  "profiles": 109,
+  "decision_cases": 872,
+  "matrix_checks": 16,
+  "lifecycle_checks": 6,
+  "current_actor_assignments": 93,
+  "alias_collision_probe": {
+    "mutation": "Append england to a temporary copy of France aliases",
+    "baseline_england_assignment": "asc_france",
+    "corrected_error": "Ambiguous personality alias: england / england / france",
+    "corrected_output_created": false,
+    "probe_input_unchanged": true,
+    "canonical_definitions_modified": false
+  },
+  "staged_output_comparison": {
+    "data/descr_campaign_ai_db_ex.xml": {
+      "byte_identical_to_before": true,
+      "sha256": "97d4aa69e2c59d3251b4f22fc44f258a7edab59c0391efdf93301144bb9055e4"
+    },
+    "descr_strat.txt": {
+      "byte_identical_to_before": true,
+      "sha256": "1f2ffbe942bae3ddfd6f33d92ff0d1a4eff730bac18a61cc318123bbe8fd4bd3"
+    },
+    "build_report.json": {
+      "byte_identical_to_before": true,
+      "sha256": "6de7f0b829900b448c83490a7bd17b130c9e58e460254ae8c76e96592919d289"
+    }
+  },
+  "native_tested": false,
+  "runtime_verified": false,
+  "commands": [
+    "python -B -m unittest discover -s tests -p test_ai_profile_references.py -v",
+    "python -B Ascendance_AI/validate.py",
+    "python -B tools/verify_current_matrix.py",
+    "python -B tools/verify_ai_lifecycle.py"
+  ],
+  "limits": "Offline reference validation and output-equivalence only; no historical personality re-scoring, native runtime test or overlay promotion."
+}
