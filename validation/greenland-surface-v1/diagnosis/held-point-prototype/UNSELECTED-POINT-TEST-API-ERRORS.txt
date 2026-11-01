@@ -1,0 +1,41 @@
+Preserved regression workspace: /tmp/dlva-greenland-regression-llz3uco2
+test_cold_build_native_byte_identity_and_numeric_evidence (test_greenland_surface.Candidate.test_cold_build_native_byte_identity_and_numeric_evidence) ... ok
+test_context_island_roughness_write_rejected_with_resealed_hash (test_greenland_surface.Candidate.test_context_island_roughness_write_rejected_with_resealed_hash) ... ok
+test_mainland_and_readonly_context_are_distinct (test_greenland_surface.Candidate.test_mainland_and_readonly_context_are_distinct) ... ok
+test_outside_height_mask_rejected_even_with_resealed_hash (test_greenland_surface.Candidate.test_outside_height_mask_rejected_even_with_resealed_hash) ... ok
+test_platform_report_cannot_waive_median_rule (test_greenland_surface.Candidate.test_platform_report_cannot_waive_median_rule) ... ok
+test_resealed_report_scalar_is_recomputed (test_greenland_surface.Candidate.test_resealed_report_scalar_is_recomputed) ... ok
+test_town_fallback_only_existing_positive_stencils (test_greenland_surface.Candidate.test_town_fallback_only_existing_positive_stencils) ... ok
+test_valid_negative_shared_node_keeps_land_with_original_clamp (test_greenland_surface.Candidate.test_valid_negative_shared_node_keeps_land_with_original_clamp) ... ok
+test_actual_tile_boundary_uses_four_distinct_neighbours (test_greenland_surface.Numerical.test_actual_tile_boundary_uses_four_distinct_neighbours) ... ERROR
+test_global_quantizer_roundtrip_and_land_clamp (test_greenland_surface.Numerical.test_global_quantizer_roundtrip_and_land_clamp) ... ok
+test_hgt_header_offset_and_north_south_rows_against_raw_bytes (test_greenland_surface.Numerical.test_hgt_header_offset_and_north_south_rows_against_raw_bytes) ... ok
+test_nodata_is_rejected_but_valid_negative_is_not (test_greenland_surface.Numerical.test_nodata_is_rejected_but_valid_negative_is_not) ... ok
+test_output_collision_rejected_before_any_source_write (test_greenland_surface.Numerical.test_output_collision_rejected_before_any_source_write) ... ok
+test_owned_text_reads_and_writes_declare_utf8 (test_greenland_surface.Numerical.test_owned_text_reads_and_writes_declare_utf8) ... ok
+test_physical_even_node_is_not_a_regional_centre (test_greenland_surface.Numerical.test_physical_even_node_is_not_a_regional_centre) ... ok
+test_pixel_area_half_cell_and_analytic_plane (test_greenland_surface.Numerical.test_pixel_area_half_cell_and_analytic_plane) ... ERROR
+test_roughness_context_three_cells_is_sufficient (test_greenland_surface.Numerical.test_roughness_context_three_cells_is_sufficient) ... ok
+
+======================================================================
+ERROR: test_actual_tile_boundary_uses_four_distinct_neighbours (test_greenland_surface.Numerical.test_actual_tile_boundary_uses_four_distinct_neighbours)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/dlva-greenland-surface-2c455baa/validation/greenland-surface-v1/test_greenland_surface.py", line 44, in test_actual_tile_boundary_uses_four_distinct_neighbours
+    z=g.bilinear(np.array([-45.]),np.array([75.]),pixel,float64=True)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: bilinear() got an unexpected keyword argument 'float64'
+
+======================================================================
+ERROR: test_pixel_area_half_cell_and_analytic_plane (test_greenland_surface.Numerical.test_pixel_area_half_cell_and_analytic_plane)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/dlva-greenland-surface-2c455baa/validation/greenland-surface-v1/test_greenland_surface.py", line 35, in test_pixel_area_half_cell_and_analytic_plane
+    z=g.bilinear(lon,lat,lambda x,y: x+10*y,float64=True)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: bilinear() got an unexpected keyword argument 'float64'
+
+----------------------------------------------------------------------
+Ran 17 tests in 48.357s
+
+FAILED (errors=2)

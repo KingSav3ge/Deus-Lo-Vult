@@ -1,0 +1,96 @@
+{
+  "schema": "dlva-greenland-surface-recipe/1",
+  "baseline_commit": "2c455baa0cf690614ab8d91005bbd7e52983fe13",
+  "bindings": {
+    "CURRENT-BUILD.json": {
+      "bytes": 76065,
+      "sha256": "360160bbdc9c48aa73097cfe93f8bc1fd3bacc6e1c433046ceba58de1dfd96a8"
+    },
+    "CURRENT-REGION-CROSSWALK.json": {
+      "bytes": 921976,
+      "sha256": "3ecc54d6367739494505a544fddb0c6a2629223f7efd2f849d4d81a55fa3a8fd"
+    },
+    "REGION-COUNT-CONTRACT.json": {
+      "bytes": 558626,
+      "sha256": "42861747505524d4056c7aba719bd2a397d443e3b7d6ea917a633ee1aa8c3001"
+    },
+    "PHYSICAL-ACCESS-CONTRACT.json": {
+      "bytes": 995,
+      "sha256": "b7db0eec3dee046563dd1c95f523edacbbdbf1cd37df9e95ed477bf481ea9ff8"
+    },
+    "map_regions.native.png": {
+      "bytes": 397816,
+      "sha256": "03847a1ad2f89fa358521c57a49a8ea46afb3a7170ba996b58152ce22ccf9005"
+    },
+    "validation/world-redraw-v3/physical-barrier-mask.png": {
+      "bytes": 15478,
+      "sha256": "45338a3a21772ac590a4ddbf3e6b1cd3a6ab14e539e00d958f96247f0f511197"
+    },
+    "regional-maps/world-redraw-review/projection.json": {
+      "bytes": 2774,
+      "sha256": "91930c4453ce83ce23076bd32f57bfebb841d5e42901aa78537d2570cb4a4a3a"
+    }
+  },
+  "source_archive": {
+    "path": "regional-maps/world-redraw-review/DLVA-world-redraw-method-and-audit-v3.zip",
+    "sha256": "514b92eb7e6a1968a1c9d3cc85d00af5bcd2606c6b544d73067a7b4149ad21e8",
+    "members": {
+      "generate_world_terrain.py": {
+        "archive_member": "terrain-audit/generate_world_terrain.py",
+        "sha256": "b374baa5f00e42a864df9a86806f08788016d0f4f8988da3db14192221ebe8fc"
+      },
+      "m2_physical_encoding.py": {
+        "archive_member": "terrain-audit/m2_physical_encoding.py",
+        "sha256": "5760990f95450455ccb9ee0d58cd8d7c095b38296aa7b6c914f10a7d71efd4ae"
+      },
+      "city-placement.json": {
+        "archive_member": "grid/city-placement.json",
+        "sha256": "69d2259865299ec9c6f336ff4d0ff818ec8ff08d6507b38fef96aaec3fb5bc59"
+      },
+      "projection.json": {
+        "archive_member": "projection.json",
+        "sha256": "91930c4453ce83ce23076bd32f57bfebb841d5e42901aa78537d2570cb4a4a3a"
+      }
+    }
+  },
+  "seed_lon_lat": [
+    -42,
+    72
+  ],
+  "region_bbox_half_open": [
+    1727,
+    30,
+    2419,
+    424
+  ],
+  "physical_bbox_half_open": [
+    3455,
+    61,
+    4839,
+    848
+  ],
+  "region_cells": 131917,
+  "positive_physical_nodes": 523818,
+  "collar_extra_land_cells": 157,
+  "towns": 31,
+  "platform_positive_nodes": 262,
+  "region_support_radius": 3,
+  "roughness_context_policy": "Same pre-new-platform supported centre field; existing5x5/40/bilinear2x rule, mainland outputs only.",
+  "ice_access_change": false,
+  "medieval_thickness_claim": false,
+  "gameplay_observed": false,
+  "withdrawn_context": "Four extrema from an earlier bad Sermilik HGT reader excluded; no mask recoloring inferred.",
+  "sampling_policy": {
+    "quadrature": [
+      8,
+      8
+    ],
+    "projection_area": "Equal native projected-cell area midpoint samples",
+    "positive_support_threshold": 32,
+    "threshold_denominator": 64,
+    "below_threshold": "Accepted HGT at existing odd/odd regional centre; no inferred sea or new terrain",
+    "mean_selection": "Strictly positive valid surface samples; negative values retained/countable, not NoData",
+    "physical_interpolation": "Land-normalized bilinear neighbouring regional centres; existing signed node mask",
+    "context_policy": "157 land-only centres supply roughness/interpolation; context height/roughness outputs forbidden"
+  }
+}

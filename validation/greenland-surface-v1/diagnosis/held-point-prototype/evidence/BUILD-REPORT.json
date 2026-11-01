@@ -1,0 +1,223 @@
+{
+  "status": "BOUNDED_MODERN_ICE_SURFACE_CANDIDATE",
+  "baseline_commit": "2c455baa0cf690614ab8d91005bbd7e52983fe13",
+  "region_bbox_half_open": [
+    1727,
+    30,
+    2419,
+    424
+  ],
+  "physical_bbox_half_open": [
+    3455,
+    61,
+    4839,
+    848
+  ],
+  "context_bbox_half_open": [
+    1723,
+    26,
+    2423,
+    428
+  ],
+  "region_cells": 131917,
+  "positive_physical_write_nodes": 523818,
+  "support_centres": 132074,
+  "context_only_land_cells": 157,
+  "roughness_write_subcells": 527668,
+  "changed_height_nodes": 495648,
+  "changed_hgt_values": 495648,
+  "changed_roughness_subcells": 468962,
+  "source_surface_metres": {
+    "count": 523818,
+    "minimum": -1529.5885009765625,
+    "median": 1921.8147583007812,
+    "maximum": 3332.447509765625,
+    "mean": 1746.3839774444525,
+    "rms": 1973.426555357535
+  },
+  "before_height_metres": {
+    "count": 523818,
+    "minimum": 37.29910659790039,
+    "median": 335.69195556640625,
+    "maximum": 3058.526611328125,
+    "mean": 458.49343743134625,
+    "rms": 655.3466685919889
+  },
+  "after_height_metres": {
+    "count": 523818,
+    "minimum": 37.29910659790039,
+    "median": 1939.553466796875,
+    "maximum": 3319.620361328125,
+    "mean": 1751.7456500169187,
+    "rms": 1972.901328849154
+  },
+  "height_delta_metres": {
+    "count": 523818,
+    "minimum": -1603.861572265625,
+    "median": 1342.767822265625,
+    "maximum": 3170.424072265625,
+    "mean": 1293.2522195098038,
+    "rms": 1656.4645512693237
+  },
+  "reference_residual_metres": {
+    "count": 523818,
+    "minimum": -854.3114013671875,
+    "median": 0.58367919921875,
+    "maximum": 1566.887607574463,
+    "mean": 5.361672572465811,
+    "rms": 50.623768303537645
+  },
+  "ordinary_unclamped_max_abs_quantization_error_metres": 18.6495361328125,
+  "land_input_nonpositive_nodes": 12531,
+  "land_input_below_one_quantum_nodes": 19103,
+  "land_input_above_encoding_limit_nodes": 0,
+  "towns": 31,
+  "platform_positive_nodes": 262,
+  "platform_groups": 31,
+  "anchor": {
+    "intended_lon_lat": [
+      -42,
+      72
+    ],
+    "physical_node_xy": [
+      4221,
+      408
+    ],
+    "actual_lon_lat": [
+      -42.000278362019564,
+      71.98801059949757
+    ],
+    "before_metres": 37.29910659790039,
+    "source_metres": 2969.139404296875,
+    "after_metres": 2983.928466796875
+  },
+  "tile_checks": [
+    {
+      "stem": "N60W045",
+      "finite_cells": 12960000,
+      "nodata_cells": 0,
+      "tag_contract_pass": true
+    },
+    {
+      "stem": "N75W030",
+      "finite_cells": 12960000,
+      "nodata_cells": 0,
+      "tag_contract_pass": true
+    },
+    {
+      "stem": "N75W045",
+      "finite_cells": 12960000,
+      "nodata_cells": 0,
+      "tag_contract_pass": true
+    },
+    {
+      "stem": "N75W060",
+      "finite_cells": 12960000,
+      "nodata_cells": 0,
+      "tag_contract_pass": true
+    },
+    {
+      "stem": "N90W015",
+      "finite_cells": 12960000,
+      "nodata_cells": 0,
+      "tag_contract_pass": true
+    },
+    {
+      "stem": "N90W030",
+      "finite_cells": 12960000,
+      "nodata_cells": 0,
+      "tag_contract_pass": true
+    },
+    {
+      "stem": "N90W045",
+      "finite_cells": 12960000,
+      "nodata_cells": 0,
+      "tag_contract_pass": true
+    },
+    {
+      "stem": "N90W060",
+      "finite_cells": 12960000,
+      "nodata_cells": 0,
+      "tag_contract_pass": true
+    },
+    {
+      "stem": "N90W075",
+      "finite_cells": 12960000,
+      "nodata_cells": 0,
+      "tag_contract_pass": true
+    }
+  ],
+  "outputs": {
+    "map_heights.tga": {
+      "bytes": 99915167,
+      "sha256": "c9917d51193c43d3f995da9505a46f63509a05b9c9b1884fa8f0c18ab7e8f7b9"
+    },
+    "map_heights.hgt": {
+      "bytes": 133220172,
+      "sha256": "5440b1ded2e912a4ba8f3de4c37ae054b67a32a7607c7bacbdaa50c709539d7f"
+    },
+    "map_roughness.tga": {
+      "bytes": 99878444,
+      "sha256": "615ea879b7934f3da6babc95970e28373ddfcdaee5c298bf69bbc1ae11f00b56"
+    }
+  },
+  "array_inventory": {
+    "centre-context-land.npy": {
+      "bytes": 281528,
+      "sha256": "a1d68d4a2a964df7ea5e05c669e5574c97dcdf089975b0a04f7933ba19b4f6ed"
+    },
+    "centre-source-metres.npy": {
+      "bytes": 528424,
+      "sha256": "d9770a36b38b3359127f365f15ad7a21850eb390e25baad382fcdafa16d0594d"
+    },
+    "centre-support-mask.npy": {
+      "bytes": 281528,
+      "sha256": "b8cb1b18909966e7b6dfb05a2c53064deb298a12194506593046be44d5065715"
+    },
+    "height-after-grey.npy": {
+      "bytes": 523946,
+      "sha256": "2c65e0208cc4f587f6d701b026e6a9bdc9c22a36afe1f81e071be51a3ecda612"
+    },
+    "height-before-f32bits.npy": {
+      "bytes": 2095400,
+      "sha256": "6c46fa4a62a9ae6fca3009d0db648b66bb0fe0a9cd92280f866e6ec8b65c4a81"
+    },
+    "height-before-grey.npy": {
+      "bytes": 523946,
+      "sha256": "8dfd84ec4bc02ba79dd73a84e0d23686d2d394c27858b426d38befb5e9290422"
+    },
+    "mainland-mask.npy": {
+      "bytes": 272776,
+      "sha256": "d7087019f366297ec15baf5959999caf2d4433986b19bdf50d6085a0d33ddd29"
+    },
+    "node-source-metres.npy": {
+      "bytes": 2095400,
+      "sha256": "4778a5a7d2c5250576f58ca77b6db9a7610bd5a76e8015e2cac3db9f48a0a78f"
+    },
+    "physical-write-mask.npy": {
+      "bytes": 1089336,
+      "sha256": "294cb6527937af739c663b283dc8d885d0ba33601d4310048638cb7a26fae4b6"
+    },
+    "roughness-after-grey.npy": {
+      "bytes": 527796,
+      "sha256": "ef2144de58821e4502f2807c635880d2a848a295883142d9d5366e4487a4b924"
+    },
+    "roughness-before-grey.npy": {
+      "bytes": 527796,
+      "sha256": "273211d1e622a5084beaab96af6f1fc7dcd04b00bc091eb7432099786f603b7e"
+    }
+  },
+  "platform_policy": "Same existing positive 3x3 stencil, positive raw-source median and global quantization; overlaps grouped, ports never flattened.",
+  "roughness_policy": "Raw land-only 5x5 centre relief /40 clipped0..47; same Pillow bilinear2x and nearest-even round. New context values support mainland outputs only.",
+  "height_precision": "HGT equals float32 TGA decode; original global limits and signed coast retained.",
+  "modern_surface_not_medieval_ice_reconstruction": true,
+  "access_mask_or_ground_changed": false,
+  "locations_or_ownership_changed": false,
+  "native_editor_or_game_observed": false,
+  "limitations": [
+    "Modern composite surface and provider datum; exact medieval thickness unknown.",
+    "Coarse coast alignment and negative source samples are clamped, never converted to water.",
+    "Town platforms are deliberate fixture exceptions to raw surface.",
+    "Roughness is a relief index, not slope degrees or engine access certification."
+  ]
+}

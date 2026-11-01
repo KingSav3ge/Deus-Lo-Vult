@@ -1,0 +1,51 @@
+{
+  "schema": "dlva-greenland-local-qualification/1",
+  "baseline_commit": "2c455baa0cf690614ab8d91005bbd7e52983fe13",
+  "selected_model": "64-midpoint majority-supported centre field and land-normalized physical nodes",
+  "consumer_checks": 86,
+  "cold_consumer_checks": 86,
+  "independent_platform_profile_checks": 3,
+  "regressions": {
+    "passed": 17,
+    "skipped": 0,
+    "errors": 0,
+    "log": "REGRESSIONS-LINUX.txt",
+    "scope": "Selected source, not the later unselected point-API-error run"
+  },
+  "numerical_source_sha256": {
+    "tools/greenland_surface.py": "ff1cc97dbb61389949b2e25aeef048f1d45d43982b49011b8e567d6c227744ac",
+    "tools/build_greenland_surface.py": "0511889880c0100118becfc725d91bd0964052bde0488e15ce4958001595a968",
+    "tools/verify_greenland_surface.py": "6550a4fd08e0978bed6fb18282c3bec57cbbbffaaa75c77c98db3d6c1c9614eb"
+  },
+  "native_output_identity": {
+    "map_heights.tga": {
+      "bytes": 99915167,
+      "sha256": "f821a448eb9e35de6d00334d0226d2d210e63e572efa678d1dcdba700918ae92"
+    },
+    "map_heights.hgt": {
+      "bytes": 133220172,
+      "sha256": "4f20d04466116dd137acba9884dcf7ba98bdd6571bcaf66922809f0b7ebcaad2"
+    },
+    "map_roughness.tga": {
+      "bytes": 99878444,
+      "sha256": "14d20a491820bef9019f4eda5d408a73330eb4c6af6e4dd29db855214b9b53e2"
+    }
+  },
+  "cold_native_byte_identity": true,
+  "actual_rollback_preimages": true,
+  "generic_audit_status": "FAIL_ONLY_OLD_PLATFORM_HEIGHT_PRESERVATION_CONTRACT",
+  "windows_replay": "UNRUN",
+  "combined_current_manifest_admission": "REQUIRED_INTEGRATION_OWNER",
+  "editor_native_gameplay_observed": false,
+  "environment": {
+    "python": "3.12.14",
+    "packages": {
+      "numpy": "2.3.5",
+      "PIL": "12.3.0",
+      "scipy": "1.17.0",
+      "pyproj": "3.8.0"
+    },
+    "platform": "linux"
+  },
+  "user_confirmation_or_software_install": false
+}
