@@ -1,0 +1,370 @@
+[
+  {
+    "field": "adaptive_behaviour",
+    "role": "descriptive_metadata",
+    "existing_consumers_or_xml_targets": [],
+    "present_in_profiles": 109,
+    "observed_types": [
+      "str"
+    ],
+    "direct_literal_read_lines": [],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  },
+  {
+    "field": "aliases",
+    "role": "build_routing",
+    "existing_consumers_or_xml_targets": [
+      "scenario faction identifier -> profile family"
+    ],
+    "present_in_profiles": 109,
+    "observed_types": [
+      "list"
+    ],
+    "direct_literal_read_lines": [
+      80
+    ],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  },
+  {
+    "field": "chronology",
+    "role": "descriptive_metadata",
+    "existing_consumers_or_xml_targets": [],
+    "present_in_profiles": 109,
+    "observed_types": [
+      "str"
+    ],
+    "direct_literal_read_lines": [],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  },
+  {
+    "field": "chronology_note",
+    "role": "descriptive_metadata",
+    "existing_consumers_or_xml_targets": [],
+    "present_in_profiles": 109,
+    "observed_types": [
+      "str"
+    ],
+    "direct_literal_read_lines": [],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  },
+  {
+    "field": "descriptor_status",
+    "role": "descriptive_metadata",
+    "existing_consumers_or_xml_targets": [],
+    "present_in_profiles": 109,
+    "observed_types": [
+      "str"
+    ],
+    "direct_literal_read_lines": [],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  },
+  {
+    "field": "design_name",
+    "role": "descriptive_metadata",
+    "existing_consumers_or_xml_targets": [],
+    "present_in_profiles": 85,
+    "observed_types": [
+      "str"
+    ],
+    "direct_literal_read_lines": [],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  },
+  {
+    "field": "diplomatic_temperament",
+    "role": "descriptive_metadata",
+    "existing_consumers_or_xml_targets": [],
+    "present_in_profiles": 109,
+    "observed_types": [
+      "str"
+    ],
+    "direct_literal_read_lines": [],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  },
+  {
+    "field": "era_from",
+    "role": "build_routing",
+    "existing_consumers_or_xml_targets": [
+      "source-scenario year selection; explicit mapping overrides bypass this selection"
+    ],
+    "present_in_profiles": 109,
+    "observed_types": [
+      "int"
+    ],
+    "direct_literal_read_lines": [
+      73,
+      222,
+      224
+    ],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  },
+  {
+    "field": "family",
+    "role": "build_routing",
+    "existing_consumers_or_xml_targets": [
+      "era selection",
+      "rival/partner target resolution"
+    ],
+    "present_in_profiles": 109,
+    "observed_types": [
+      "str"
+    ],
+    "direct_literal_read_lines": [
+      67,
+      223,
+      237
+    ],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  },
+  {
+    "field": "historical_note",
+    "role": "descriptive_metadata",
+    "existing_consumers_or_xml_targets": [],
+    "present_in_profiles": 31,
+    "observed_types": [
+      "str"
+    ],
+    "direct_literal_read_lines": [],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  },
+  {
+    "field": "internal_pressures",
+    "role": "descriptive_metadata",
+    "existing_consumers_or_xml_targets": [],
+    "present_in_profiles": 109,
+    "observed_types": [
+      "str"
+    ],
+    "direct_literal_read_lines": [],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  },
+  {
+    "field": "invasion_priority",
+    "role": "xml_integer_control",
+    "existing_consumers_or_xml_targets": [
+      "faction_attitude.invade_priority; rebel preference subtracts 40"
+    ],
+    "present_in_profiles": 109,
+    "observed_types": [
+      "int"
+    ],
+    "direct_literal_read_lines": [
+      175,
+      185
+    ],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  },
+  {
+    "field": "legitimacy",
+    "role": "descriptive_metadata",
+    "existing_consumers_or_xml_targets": [],
+    "present_in_profiles": 109,
+    "observed_types": [
+      "str"
+    ],
+    "direct_literal_read_lines": [],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  },
+  {
+    "field": "max_existing_enemies",
+    "role": "xml_integer_control",
+    "existing_consumers_or_xml_targets": [
+      "max_entry.num_enemies",
+      "min_entry.num_enemies after adding 1"
+    ],
+    "present_in_profiles": 109,
+    "observed_types": [
+      "int"
+    ],
+    "direct_literal_read_lines": [
+      174,
+      178,
+      184
+    ],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  },
+  {
+    "field": "military_disposition",
+    "role": "descriptive_metadata",
+    "existing_consumers_or_xml_targets": [],
+    "present_in_profiles": 109,
+    "observed_types": [
+      "str"
+    ],
+    "direct_literal_read_lines": [],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  },
+  {
+    "field": "name",
+    "role": "descriptive_metadata",
+    "existing_consumers_or_xml_targets": [],
+    "present_in_profiles": 109,
+    "observed_types": [
+      "str"
+    ],
+    "direct_literal_read_lines": [],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  },
+  {
+    "field": "opening_turns",
+    "role": "xml_integer_control",
+    "existing_consumers_or_xml_targets": [
+      "max_entry.turn_number"
+    ],
+    "present_in_profiles": 109,
+    "observed_types": [
+      "int"
+    ],
+    "direct_literal_read_lines": [
+      176
+    ],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  },
+  {
+    "field": "partners",
+    "role": "preference_generation",
+    "existing_consumers_or_xml_targets": [
+      "min_entry.target_faction",
+      "max_entry.target_faction",
+      "faction_attitude.want_ally",
+      "faction_attitude.pts_alliance",
+      "faction_attitude.invade"
+    ],
+    "present_in_profiles": 109,
+    "observed_types": [
+      "list"
+    ],
+    "direct_literal_read_lines": [
+      154
+    ],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  },
+  {
+    "field": "peace_below",
+    "role": "xml_numeric_control",
+    "existing_consumers_or_xml_targets": [
+      "max_entry.military_balance in defence and invasion rules"
+    ],
+    "present_in_profiles": 109,
+    "observed_types": [
+      "float"
+    ],
+    "direct_literal_read_lines": [
+      123,
+      160
+    ],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  },
+  {
+    "field": "policy",
+    "role": "descriptive_metadata",
+    "existing_consumers_or_xml_targets": [],
+    "present_in_profiles": 109,
+    "observed_types": [
+      "str"
+    ],
+    "direct_literal_read_lines": [],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  },
+  {
+    "field": "rivals",
+    "role": "preference_generation",
+    "existing_consumers_or_xml_targets": [
+      "min_entry.target_faction",
+      "max_entry.target_faction",
+      "faction_attitude.invade_priority",
+      "faction_attitude.continue"
+    ],
+    "present_in_profiles": 109,
+    "observed_types": [
+      "list"
+    ],
+    "direct_literal_read_lines": [
+      150
+    ],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  },
+  {
+    "field": "strategic_ambitions",
+    "role": "descriptive_metadata",
+    "existing_consumers_or_xml_targets": [],
+    "present_in_profiles": 109,
+    "observed_types": [
+      "str"
+    ],
+    "direct_literal_read_lines": [],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  },
+  {
+    "field": "strength_required",
+    "role": "xml_numeric_control",
+    "existing_consumers_or_xml_targets": [
+      "min_entry.frontline_balance"
+    ],
+    "present_in_profiles": 109,
+    "observed_types": [
+      "float"
+    ],
+    "direct_literal_read_lines": [
+      173,
+      182
+    ],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  },
+  {
+    "field": "style",
+    "role": "authoring_template_selector",
+    "existing_consumers_or_xml_targets": [
+      "default template for seven archetypes; papal_faction only for papal"
+    ],
+    "present_in_profiles": 109,
+    "observed_types": [
+      "str"
+    ],
+    "direct_literal_read_lines": [
+      24,
+      117,
+      144
+    ],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  },
+  {
+    "field": "truce_turns",
+    "role": "xml_integer_control",
+    "existing_consumers_or_xml_targets": [
+      "max_entry.num_turns_ceasfire"
+    ],
+    "present_in_profiles": 109,
+    "observed_types": [
+      "int"
+    ],
+    "direct_literal_read_lines": [
+      139
+    ],
+    "is_native_runtime_json_field": false,
+    "historical_validation_claimed": false
+  }
+]
