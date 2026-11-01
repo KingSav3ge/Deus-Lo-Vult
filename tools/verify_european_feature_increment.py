@@ -3,6 +3,7 @@ import argparse
 from fractions import Fraction
 import hashlib
 import importlib.util
+import io
 import json
 from pathlib import Path
 import struct
@@ -26,16 +27,16 @@ def load(p,name):
     spec=importlib.util.spec_from_file_location(name,p);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
 
 
-def verify(root,full_references=True):
+def verify(root,full_references=True,normalized_parent_bytes=None):
     folder=root/FOLDER;reference=folder/'european-feature-references';checks={}
     def check(name,value):
         if not value:raise ValueError(name)
         checks[name]=True
     path=root/'data/world/maps/base/map_features.tga';baseline=folder/'baseline/map_features.tga';receipt=read(folder/'EUROPEAN-FEATURE-CORRECTION.json')
-    oldraw=baseline.read_bytes();raw=path.read_bytes()
+    oldraw=baseline.read_bytes();raw=path.read_bytes() if normalized_parent_bytes is None else normalized_parent_bytes
     check('exact_b3_feature_baseline',sha(baseline)==receipt['before_sha256']==SOURCE_SHA and receipt['baseline_commit']==BASELINE)
-    check('actual_combined_feature_matches_receipt',sha(path)==receipt['after_sha256'])
-    before=np.asarray(Image.open(baseline).convert('RGB'));after=np.asarray(Image.open(path).convert('RGB'))
+    check('actual_combined_feature_matches_receipt',hashlib.sha256(raw).hexdigest()==receipt['after_sha256'])
+    before=np.asarray(Image.open(baseline).convert('RGB'));after=np.asarray(Image.open(io.BytesIO(raw)).convert('RGB'))
     check('native_feature_frame_header_trailer_exact',before.shape==after.shape==(2040,4080,3) and len(oldraw)==len(raw)==24969644 and oldraw[:18]==raw[:18] and oldraw[24969618:]==raw[24969618:])
     actual={(int(x),int(y)) for y,x in np.argwhere(np.any(before!=after,axis=2))}
     check('six_disjoint_pixels_exact_whole_frame_scope',actual==set(EXPECTED) and len(receipt['pixels'])==6 and set(tuple(p['image_xy']) for p in receipt['pixels'])==actual)
@@ -57,7 +58,7 @@ def verify(root,full_references=True):
         row=y if raw[17]&32 else 2039-y;col=4079-x if raw[17]&16 else x;offset=18+3*(row*4080+col)
         restored[offset:offset+3]=bytes([was,0,0])
     check('exact_combined_feature_raw_byte_reversal',bytes(restored)==oldraw)
-    result={'status':'PASS','checks':checks,'baseline_commit':BASELINE,'feature_sha256':sha(path),'changed_pixels':6,'changed_raw_bytes':6,'full_reference_replay':full_references,
+    result={'status':'PASS','checks':checks,'baseline_commit':BASELINE,'feature_sha256':hashlib.sha256(raw).hexdigest(),'changed_pixels':6,'changed_raw_bytes':6,'full_reference_replay':full_references,'verified_view':'actual_native' if normalized_parent_bytes is None else 'explicit_exact_normalized_European_parent_after_independent_Kizilirmak_reversal',
             'native_compilation_tested':False,'native_navigation_tested':False,'terrain_modified':False}
     if not full_references:return result
     inventory=read(reference/'FROZEN-INPUTS.json')['files']

@@ -17,6 +17,8 @@ import rebuild_region_body_increment as producer
 import build_coherent_map as coherent_producer
 import build_european_feature_increment as feature_producer
 import verify_european_feature_increment as feature_consumer
+import verify_kizilirmak_increment as kizil_consumer
+import build_kizilirmak_increment as kizil_producer
 import verify_coherent_map as consumer
 
 
@@ -38,6 +40,8 @@ class OldWorldMapGuards(unittest.TestCase):
         for name in (consumer.FOLDER+'/TAIF-FIRST-CORRECTION.json',
                      consumer.FOLDER+'/COHERENT-REGION-CORRECTIONS.json',
                      consumer.FOLDER+'/EUROPEAN-FEATURE-CORRECTION.json',
+                     consumer.FOLDER+'/kizilirmak/KIZILIRMAK-CORRECTION.json',
+                     consumer.FOLDER+'/kizilirmak/inputs/FROZEN-KIZILIRMAK-FEATURE.json',
                      'validation/world-redraw-v3/physical-barrier-mask.png'):
             target=dst/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/name,target)
         return dst
@@ -129,8 +133,35 @@ class OldWorldMapGuards(unittest.TestCase):
             root=self.fixture(temp);p=root/'data/world/maps/base/map_features.tga';image=np.array(Image.open(p).convert('RGB'));image[0,0]=[0,0,255]
             Image.fromarray(image).save(p,compression=None)
             receipt=root/consumer.FOLDER/'EUROPEAN-FEATURE-CORRECTION.json';v=json.loads(receipt.read_text(encoding='utf-8'));v['after_sha256']=hashlib.sha256(p.read_bytes()).hexdigest();receipt.write_text(json.dumps(v),encoding='utf-8')
-            with self.assertRaisesRegex(ValueError,'six_disjoint_pixels_exact_whole_frame_scope'):
-                feature_consumer.verify(root,full_references=False)
+            receipt=root/consumer.FOLDER/'kizilirmak/KIZILIRMAK-CORRECTION.json';v=json.loads(receipt.read_text(encoding='utf-8'));v['after_sha256']=hashlib.sha256(p.read_bytes()).hexdigest();receipt.write_text(json.dumps(v),encoding='utf-8')
+            with patch.object(kizil_consumer,'EXPECTED_FEATURE_SHA',v['after_sha256']),self.assertRaisesRegex(ValueError,'actual_union_delta_exactly_207_pixels'):
+                kizil_consumer.verify(root,full_sources=False)
+
+    def test_kizil_builder_rejects_already_applied_native_input(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/'features.tga';shutil.copy2(ROOT/'data/world/maps/base/map_features.tga',path);original=path.read_bytes()
+            with self.assertRaisesRegex(ValueError,'not a stacked Kizilirmak'):
+                kizil_producer.apply(ROOT,path,Path(temp)/'receipt.json')
+            self.assertEqual(path.read_bytes(),original)
+
+    def test_wrong_source_identity_rejected_without_native_write(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=self.fixture(temp);p=root/consumer.FOLDER/'kizilirmak/inputs/FROZEN-KIZILIRMAK-FEATURE.json';v=json.loads(p.read_text(encoding='utf-8'));v['properties']['name']='Tombigbee';v['properties']['rivernum']=710;p.write_text(json.dumps(v),encoding='utf-8')
+            with self.assertRaisesRegex(ValueError,'exact_frozen_NE10_feature_fragment'):
+                kizil_consumer.verify(root,full_sources=False)
+
+    def test_second_river_source_rejected_even_with_resealed_bytes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=self.fixture(temp);receipt=root/consumer.FOLDER/'kizilirmak/KIZILIRMAK-CORRECTION.json';v=json.loads(receipt.read_text(encoding='utf-8'));entry=next(p for p in v['pixels'] if p['after_RGB']==[0,0,255]);x,y=entry['image_xy'];entry['after_RGB']=[255,255,255]
+            path=root/'data/world/maps/base/map_features.tga';image=np.array(Image.open(path).convert('RGB'));image[y,x]=[255,255,255];Image.fromarray(image).save(path,compression=None);v['after_sha256']=hashlib.sha256(path.read_bytes()).hexdigest();receipt.write_text(json.dumps(v),encoding='utf-8')
+            with patch.object(kizil_consumer,'EXPECTED_FEATURE_SHA',v['after_sha256']),self.assertRaisesRegex(ValueError,'one_generic_source_180blue_20cyan_only'):
+                kizil_consumer.verify(root,full_sources=False)
+
+    def test_fabricated_crossing_receipt_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=self.fixture(temp);receipt=root/consumer.FOLDER/'kizilirmak/KIZILIRMAK-CORRECTION.json';v=json.loads(receipt.read_text(encoding='utf-8'));v['cyan_generic_opportunities'][0]['span_image_xy']=[v['cartographic_white_source']];receipt.write_text(json.dumps(v),encoding='utf-8')
+            with self.assertRaisesRegex(ValueError,'exact12_generic_crossing_sites_20cyan_cells'):
+                kizil_consumer.verify(root,full_sources=False)
 
 
 if __name__=='__main__':unittest.main(verbosity=2)

@@ -11,6 +11,7 @@ from scipy import ndimage as ndi
 
 import build_bolu_district as bolu
 import build_european_feature_increment as european
+import build_kizilirmak_increment as kizilirmak
 from verify_old_world_map import labels, edges, BASELINE, FOLDER, sha
 
 
@@ -97,6 +98,7 @@ def build(root,output):
            'fitted_radius_area_compactness_target':False,'provisional_fixture_locations_not_historical_anchors':True}
     (output/'BOLU-MODEL.json').write_text(json.dumps(model,indent=2)+'\n',encoding='utf-8')
     european.build(snapshot/'map_features.tga',output/'map_features.tga',output/'EUROPEAN-FEATURE-CORRECTION.json')
+    kizilirmak.apply(root,output/'map_features.tga',output/'KIZILIRMAK-CORRECTION.json')
     return {k:v for k,v in receipt.items() if k!='pixels'}
 
 
