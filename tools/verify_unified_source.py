@@ -174,7 +174,18 @@ def verify(root=ROOT):
         false_flags(m, ['native_runtime_tested'])
         false_flags(b, ['runtime_tested', 'runtime_verified_playable'])
         naming = b.get('faction_display_names')
-        if m.get('unchanged_native_baseline'):
+        region_amendment = None
+        if b.get('region_map_amendment'):
+            from verify_region_map_amendment import BASELINE_COMMIT, RECEIPT, REGIONS, reconstruct
+            region_amendment = reconstruct(root)
+            require('unchanged_native_baseline' not in m
+                    and m.get('region_map_amendment') == {
+                        'baseline': BASELINE_COMMIT, 'receipt': RECEIPT,
+                        'owner_commit': b['region_map_amendment_owner_commit'],
+                        'native_files': 391, 'changed_native_paths': [REGIONS],
+                        'historical_windows_edition': region_amendment.build['edition']},
+                    'Explicit amended-native profile differs')
+        elif m.get('unchanged_native_baseline'):
             reference = m['unchanged_native_baseline']
             require(reference == UNCHANGED_NATIVE_BASELINE, 'Unrecognized unchanged-native reference')
             match(reference['path'], {'bytes': reference['bytes'], 'sha256': reference['sha256']})
@@ -188,11 +199,18 @@ def verify(root=ROOT):
                 and m.get('accepted_dependency_pin') == m['selected_sources']['dependency_tooling']
                 == '0f1e52e748ecc43680b0afce5f2a24dd0b8d1354', 'dependency/qualification policy differs')
         native_choice = m['active_native_choice']
-        require(native_choice.get('kind') == ('canonical_geography_with_English_faction_display_names'
-                if naming else 'unchanged_canonical_baseline')
-                and native_choice.get('baseline') == BASELINE
+        choice_kind = ('b3_region_amendment_with_English_faction_display_names' if region_amendment
+                       else 'canonical_geography_with_English_faction_display_names'
+                       if naming else 'unchanged_canonical_baseline')
+        choice_baseline = BASELINE_COMMIT if region_amendment else BASELINE
+        require(native_choice.get('kind') == choice_kind
+                and native_choice.get('baseline') == choice_baseline
                 and type(native_choice.get('native_files')) is int and native_choice['native_files'] == 391,
                 'active native choice changed')
+        if region_amendment:
+            require(native_choice.get('region_map_amendment_applied') is True
+                    and native_choice.get('native_geography_changed') is True,
+                    'Region amendment incorrectly declared unchanged')
         false_flags(native_choice, ['map_packet_applied'])
         false_flags(m['held_merged_map_source'], ['canonical_native_applied'])
         require(m['held_merged_map_source'].get('qualification_not_inferred_from_merge') is True,
@@ -444,7 +462,8 @@ def verify(root=ROOT):
                     and windows['existing_run']['errors'] == 43
                     and windows['existing_run']['errors_by_class'] == {
                         'UnicodeEncodeError': 35, 'ValueError': 5, 'OSError': 3}
-                    and windows['current_edition'] == m['edition']
+                    and windows['current_edition'] == (region_amendment.build['edition']
+                        if region_amendment else m['edition'])
                     and windows['current_edition_Windows_validation'] == 'NOT_RUN',
                     'historical Windows failure or current unrun state differs')
             false_flags(windows, ['native_game_tested'])

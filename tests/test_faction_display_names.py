@@ -22,6 +22,11 @@ class FactionDisplayNames(unittest.TestCase):
             dest = self.root / name
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, dest)
+        # These isolated tests exercise the historical naming-only profile.
+        # Current geometry has its own exact rollback and actual-source tests.
+        if (ROOT / 'validation/region-map-amendment-b3/baseline/CURRENT-BUILD.json').exists():
+            shutil.copyfile(ROOT / 'validation/region-map-amendment-b3/baseline/CURRENT-BUILD.json',
+                            self.root / 'CURRENT-BUILD.json')
 
     def read(self, name):
         return json.loads((self.root / name).read_bytes())
@@ -66,6 +71,11 @@ class FactionDisplayNames(unittest.TestCase):
         self.assertEqual(report['details']['reviewed_formal_titles'], 28)
         self.assertEqual(report['details']['research_records_unchanged'], 366)
         self.assertFalse(report['historical_truth_certified'])
+
+    def test_current_source_preserves_names_under_verified_geometry_profile(self):
+        report = names.verify(ROOT)
+        self.assertEqual(report['status'], 'PASS', report)
+        self.assertFalse(report['native_runtime_tested'])
 
     def test_consumer_specific_England_Castile_Georgia_do_not_double_prefix(self):
         contract = self.read(names.CONTRACT)

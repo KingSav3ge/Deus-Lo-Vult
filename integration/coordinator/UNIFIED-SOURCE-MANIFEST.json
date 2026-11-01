@@ -1,8 +1,8 @@
 {
   "schema": "dlva-unified-source-inclusion/1",
-  "edition": "2026.10.31.7",
+  "edition": "2026.11.01.1",
   "authoritative_branch": "main",
-  "prior_canonical_main": "c8881a316448547b57436c8ca2e889a7af652ec4",
+  "prior_canonical_main": "b3b84e4b88bbbea56fdfe12614a154b691132b3d",
   "prior_integration": "08d4c263f4eb8806a79ce6b90cac67b5d4cc0fc6",
   "integration_anchor": "c4bac58e25a00ba450f8475e30cfc055353f334a",
   "prior_qualified_artifact": "2a1a29f399e667917f46456db9054938c9b698c5",
@@ -21,7 +21,8 @@
     "editor_diagnostics": "2da8dc524bc776ac9597148eee5fc1d7f5f18360",
     "faction_display_names": "c3c65620efc9f6dae44c2a634983bab413c43160",
     "dynamic_faction_pool": "d73d8b4a8ce5e741b4c255928d4d27085bb6806f",
-    "optional_anatolian_review": "a8e3ef4ef87ad10f4b2628ce04140f71f407c11f"
+    "optional_anatolian_review": "a8e3ef4ef87ad10f4b2628ce04140f71f407c11f",
+    "old_world_region_increment": "66fe2a9d821316aae0a88eb8efd3d1566e0a352e"
   },
   "campaign_research": [
     {
@@ -57,8 +58,8 @@
     "new_regressions": 3
   },
   "active_native_choice": {
-    "kind": "canonical_geography_with_English_faction_display_names",
-    "baseline": "61422607177de62a4ea4b076778196146d21be43",
+    "kind": "b3_region_amendment_with_English_faction_display_names",
+    "baseline": "b3b84e4b88bbbea56fdfe12614a154b691132b3d",
     "native_files": 391,
     "map_packet_applied": false,
     "display_baseline": "e39441e0552e20cfdfa2eb29151af509b75e2e60",
@@ -66,7 +67,9 @@
       "text/expanded.txt",
       "text/expanded_geo.txt"
     ],
-    "native_geography_changed": false
+    "native_geography_changed": true,
+    "region_map_amendment_applied": true,
+    "held_packet_flag_scope": "map_packet_applied=false refers to retained optional packets; the new exact Taif region amendment is explicitly active in this candidate."
   },
   "optional_J04": {
     "implementation": "017f585085ce465d80041c6aaa63f300790ee0c2",
@@ -342,12 +345,6 @@
     "source_library": "Separate owner and confidential payloads excluded",
     "native_map_promotion": false
   },
-  "unchanged_native_baseline": {
-    "commit": "c8881a316448547b57436c8ca2e889a7af652ec4",
-    "path": "reports/coordinator/history/2026.10.31.6/CURRENT-BUILD.json",
-    "bytes": 73137,
-    "sha256": "093bec5ef8447c3d376bfff2392796fd338b3e577846288ed2ba9ec6476441e5"
-  },
   "provenance_inventory_correction": {
     "owner_commit": "d73d8b4a8ce5e741b4c255928d4d27085bb6806f",
     "prior_held_source": "4fe59667004194c03f04617363f3df5001ed26f0",
@@ -373,5 +370,15 @@
     "owner_component_Windows_cleared": true,
     "Windows_component_receipt_sha256": "84d8685ed76835a76fc9001196700eb845ef01548385bc097f8be2c54e529e3a",
     "status_is_preparation_snapshot": true
+  },
+  "region_map_amendment": {
+    "baseline": "b3b84e4b88bbbea56fdfe12614a154b691132b3d",
+    "receipt": "validation/region-map-amendment-b3/changes.json",
+    "owner_commit": "66fe2a9d821316aae0a88eb8efd3d1566e0a352e",
+    "native_files": 391,
+    "changed_native_paths": [
+      "world/maps/base/map_regions.tga"
+    ],
+    "historical_windows_edition": "2026.10.31.7"
   }
 }

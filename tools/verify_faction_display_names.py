@@ -238,6 +238,9 @@ def verify(root=ROOT):
         build = strict_json((root / 'CURRENT-BUILD.json').read_bytes())
         prior = strict_json((root / PRIOR_BUILD).read_bytes())['native_data']
         current = build['native_data']
+        if build.get('region_map_amendment'):
+            from verify_region_map_amendment import predecessor_native_manifest
+            current = predecessor_native_manifest(root, current)
         require(set(current) == set(prior) and len(current) == 391
                 and {n for n in current if current[n] != prior[n]} == NATIVE_LABELS,
                 'Unexpected native file or geometry change')
@@ -262,7 +265,8 @@ def historical_native_manifest(root, native):
         return native
     result = verify(root)
     require(result['status'] == 'PASS', 'Naming-only delta failed: ' + str(result['details']))
-    restored = dict(native)
+    from verify_region_map_amendment import predecessor_native_manifest
+    restored = dict(predecessor_native_manifest(root, native))
     for name in NATIVE_LABELS:
         restored[name] = BASELINE_FILE_RECORDS['data/' + name]
     return restored

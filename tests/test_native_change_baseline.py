@@ -12,7 +12,8 @@ from verify_unified_source import UNCHANGED_NATIVE_BASELINE, unchanged_native_ba
 
 class NativeChangeBaseline(unittest.TestCase):
     def setUp(self):
-        self.current = json.loads((ROOT/'CURRENT-BUILD.json').read_bytes())
+        snapshot = ROOT/'validation/region-map-amendment-b3/baseline/CURRENT-BUILD.json'
+        self.current = json.loads((snapshot if snapshot.exists() else ROOT/'CURRENT-BUILD.json').read_bytes())
         self.previous = json.loads((ROOT/UNCHANGED_NATIVE_BASELINE['path']).read_bytes())
 
     def test_inherited_English_labels_accept_zero_native_delta(self):
@@ -36,4 +37,14 @@ class NativeChangeBaseline(unittest.TestCase):
             current = copy.deepcopy(self.current)
             current['native_data_changed_from_previous_edition'] = flag
             with self.assertRaisesRegex(ValueError, 'explicit false'):
+                unchanged_native_baseline(current, self.previous, UNCHANGED_NATIVE_BASELINE)
+
+    def test_actual_region_successor_cannot_claim_unchanged_native(self):
+        current = json.loads((ROOT/'CURRENT-BUILD.json').read_bytes())
+        if current.get('region_map_amendment'):
+            self.assertIs(current['native_data_changed_from_previous_edition'], True)
+            with self.assertRaisesRegex(ValueError, 'explicit false'):
+                unchanged_native_baseline(current, self.previous, UNCHANGED_NATIVE_BASELINE)
+            current['native_data_changed_from_previous_edition'] = False
+            with self.assertRaisesRegex(ValueError, 'differs from the qualified'):
                 unchanged_native_baseline(current, self.previous, UNCHANGED_NATIVE_BASELINE)

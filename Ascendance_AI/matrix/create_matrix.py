@@ -39,7 +39,7 @@ xml_path=src/'data/descr_campaign_ai_db_ex.xml'
 root=ET.parse(xml_path).getroot();labels={n.get('name'):n for n in root.findall('faction_ai_label')}
 assert len(labels)==len(root.findall('faction_ai_label')), 'Duplicate XML labels'
 if current:
- region_rows=json.loads((src/'CURRENT-REGION-CROSSWALK.json').read_text())
+ region_rows=json.loads((src/'CURRENT-REGION-CROSSWALK.json').read_text(encoding='utf-8-sig'))
  regions={r['region']:r for r in region_rows}
  assert len(regions)==len(region_rows), 'Duplicate crosswalk regions'
  assigned={}
@@ -51,7 +51,7 @@ if current:
    assert regions[region]['owner']==actor, ('Crosswalk owner mismatch',region,actor)
    assigned[region]=actor
  assert {r['region']:r['owner'] for r in region_rows if r.get('owner')}==assigned, 'Crosswalk holdings differ'
- mapping=json.loads((src/'Ascendance_AI/canonical_mapping.json').read_text())
+ mapping=json.loads((src/'Ascendance_AI/canonical_mapping.json').read_text(encoding='utf-8-sig'))
  assert set(mapping)==set(ids)-{'slave'}, 'Canonical mapping coverage differs'
  for actor,key in mapping.items():
   assert key in profiles and profiles[key]['family']==actor, ('Canonical identity mismatch',actor,key)
@@ -194,19 +194,19 @@ receipt=dict(source_kind=source_name,baseline_commit=baseline,files=fingerprints
  counts={name:len(rows) for name,rows in datasets.items()},runtime_verified=False)
 if current:
  receipt['worktree_status']=subprocess.check_output(['git','-C',str(src),'status','--porcelain'],text=True).splitlines()
-(out/'SOURCE_RECEIPT.json').write_text(json.dumps(receipt,indent=2)+'\n')
+(out/'SOURCE_RECEIPT.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8',newline='\n')
 if current:
  (out/'RECONCILIATION.json').write_text(json.dumps({
   'baseline_commit':baseline,
   'source_identity':'Input hashes bind this export to the actual combined source; HEAD is the collection context, not a runtime qualification.',
-  'registry_version':json.loads((src/'historical-registry/faction-registry.json').read_text())['registry_version'],
+  'registry_version':json.loads((src/'historical-registry/faction-registry.json').read_text(encoding='utf-8-sig'))['registry_version'],
   'counts':receipt['counts'],
   'current_registry_reconciled':True,
   'historical_owner_delivery':'Ascendance_AI/matrix/history/20261030-owner-6e8fdf2/',
   'scope':'Source/editor matrix only; numeric personality settings and native game files are not changed by this export.',
   'runtime_verified':False,
   'validation':'Run python3 -B tools/verify_current_matrix.py for independent input, CSV and workbook verification.'
- },indent=2)+'\n')
+ },indent=2)+'\n',encoding='utf-8',newline='\n')
 (out/'README.md').write_text(f'''# Ascendance personality matrix
 
 Open {workbook_name}. Ten sheets cover actors, profiles, directed preferences, editor holdings, historical phases, registry links, sources and validation. Equivalent CSV exports are included.
@@ -219,5 +219,5 @@ Reproduce from the repository root:
 `python Ascendance_AI/matrix/create_matrix.py --source . --output /path/to/separate/output`
 
 Requires Python 3.9+ and openpyxl. Edit personalities.json and rebuild to change game behavior; workbook edits are not imported.
-''')
+''',encoding='utf-8',newline='\n')
 print(json.dumps(receipt['counts'],indent=2))

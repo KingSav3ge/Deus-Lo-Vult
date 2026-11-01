@@ -18,6 +18,12 @@ def verify(root=ROOT):
     proof=read(root/'validation/runtime-map-compatibility/changes.json')
     oldroot=root/'reference-only/runtime-map-baseline'
     old=read(oldroot/'CURRENT-BUILD.json');current=read(root/'CURRENT-BUILD.json')
+    region_amendment=None
+    if current.get('region_map_amendment'):
+        from verify_region_map_amendment import reconstruct
+        region_amendment=reconstruct(root)
+        check('region_amendment_reconstructs_exact_b3',
+              region_amendment.report['status']=='PASS_EXACT_B3_REGION_ROLLBACK')
     base=root/'data/world/maps/base'
     successor=None
     if current.get('map_refinement'):
@@ -29,7 +35,10 @@ def verify(root=ROOT):
     for name,item in proof['maps'].items():
         image=np.asarray(Image.open(base/name).convert('RGB'));arrays[name]=image
         check(name+'_current_matches_native_manifest',digest(base/name)==current['native_data']['world/maps/base/'+name]['sha256'])
-        if successor and name=='map_features.tga':
+        if region_amendment and name=='map_regions.tga':
+            image=np.asarray(Image.open(io.BytesIO(region_amendment.regions)).convert('RGB'))
+            predecessor_sha=hashlib.sha256(region_amendment.regions).hexdigest()
+        elif successor and name=='map_features.tga':
             try:
                 image=restore_predecessor(image,successor_receipt)
             except ValueError:
@@ -58,7 +67,8 @@ def verify(root=ROOT):
     sourcecw=read(oldroot/'CURRENT-REGION-CROSSWALK.json');expected=copy.deepcopy(sourcecw)
     for p in proof['port_selections']:next(r for r in expected if r['region']==p['region'])['ports_game_xy']=[p['kept_port_game_xy']]
     town=proof['town_anchor'];next(r for r in expected if r['region']==town['region'])['city_game_xy']=town['runtime_city_game_xy']
-    actual=read(root/'CURRENT-REGION-CROSSWALK.json')
+    actual=(json.loads(region_amendment.crosswalk) if region_amendment
+            else read(root/'CURRENT-REGION-CROSSWALK.json'))
     check('crosswalk_has_only_approved_marker_edits',actual==expected)
     check('at_most_one_port_per_region',all(len(r['ports_game_xy'])<=1 for r in actual))
     original_contract=read(oldroot/'REGION-COUNT-CONTRACT.json');expected_contract=copy.deepcopy(original_contract)
@@ -72,7 +82,10 @@ def verify(root=ROOT):
     expected_contract['baseline_marker_pins']=pins
     expected_contract['runtime_marker_amendments']='validation/runtime-map-compatibility/changes.json'
     expected_contract['original_sealed_contract']='reference-only/runtime-map-baseline/REGION-COUNT-CONTRACT.json'
-    check('sealed_marker_contract_has_only_explicit_amendments',read(root/'REGION-COUNT-CONTRACT.json')==expected_contract)
+    actual_contract=(json.loads(region_amendment.region_contract)
+                     if region_amendment and region_amendment.region_contract is not None
+                     else read(root/'REGION-COUNT-CONTRACT.json'))
+    check('sealed_marker_contract_has_only_explicit_amendments',actual_contract==expected_contract)
     check('original_547_owner_editor_scenario_exact',digest(root/'data/world/maps/campaign/Ascendance_Editing/descr_strat.txt')==original_contract['scenario_sha256'])
     # Audit the same cardinal routing graph which caused the native recursion.
     code=features[:,:,0].astype(np.uint32)*65536+features[:,:,1].astype(np.uint32)*256+features[:,:,2]
@@ -90,7 +103,9 @@ def verify(root=ROOT):
     full=graph({0xff,0xffff,0xff00,0xffffff});transit=graph({0xff,0xffff})
     check('river_components_preserved_and_crossroads_absent',full[0]==660 and full[2]<=3)
     check('blue_cyan_transit_is_acyclic',transit[1]==0)
-    return {'status':'PASS' if all(checks.values()) else 'FAIL','checks':checks,'successor':successor,'runtime_playability_verified':False}
+    return {'status':'PASS' if all(checks.values()) else 'FAIL','checks':checks,'successor':successor,
+            'region_amendment':region_amendment.report if region_amendment else None,
+            'runtime_playability_verified':False}
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,default=ROOT);a=p.parse_args()
