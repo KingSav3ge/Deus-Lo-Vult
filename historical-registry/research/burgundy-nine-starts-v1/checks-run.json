@@ -1,0 +1,28 @@
+{
+  "recorded_at_utc": "2026-11-01T03:24:20.146089+00:00",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "baseline_commit": "4cac49448cf89e734ff06c945ae0b9a94c608cd2",
+  "environment": "Cloud Linux; no host/editor/game execution",
+  "commands": [
+    {
+      "command": "python -B verify.py",
+      "exit_code": 0,
+      "checks_passed": 18,
+      "checks_total": 18
+    },
+    {
+      "command": "python -B -m unittest discover -s . -p test_review.py -v",
+      "exit_code": 0,
+      "tests_passed": 8,
+      "tests_total": 8
+    }
+  ],
+  "new_scope": {
+    "identity_year_cells": 27,
+    "opening_row_references": 20,
+    "constituent_rows": 14,
+    "protected_source_files": 10
+  },
+  "canonical_corrections": [],
+  "prior_ea51362_and_e29fe0e_host_qa_repeated": false
+}
