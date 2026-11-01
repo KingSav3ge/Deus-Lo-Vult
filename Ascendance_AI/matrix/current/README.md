@@ -2,7 +2,7 @@
 
 Open Ascendance_Current_Personality_Matrix.xlsx. Ten sheets cover actors, profiles, directed preferences, editor holdings, historical phases, registry links, sources and validation. Equivalent CSV exports are included.
 
-Source: current checkout, baseline commit `11edb4984f90b5c88e55ae8e31cf33d3ed30880f`. SOURCE_RECEIPT.json records input hashes and worktree status; Validation records the checks actually run. No archive verification is implied. Numeric settings are existing design choices, not historical measurements. This export does not change game files.
+Source: current checkout, baseline commit `e8fb74399fdd3e974d51e234eacd3f0e629fdac8`. SOURCE_RECEIPT.json records input hashes and worktree status; Validation records the checks actually run. No archive verification is implied. Numeric settings are existing design choices, not historical measurements. This export does not change game files.
 
 Holdings describe the editing fixture, not a certified historical bookmark. Historical phases remain research, era alternatives are selected at build time, and runtime switching, ruler influences and named-region ambitions remain unimplemented. Predecessor runtime evidence reports map compilation and faction selection, followed by a campaign-start crash. The current map successor requires a rebuilt cache and native retest; this export performs no game runtime test.
 

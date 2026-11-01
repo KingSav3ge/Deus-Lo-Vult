@@ -34,9 +34,20 @@ class InstalledMapAuditTests(unittest.TestCase):
         self.assertEqual(self.audit()['status'], 'DIFFERENCES')
 
     def test_old_feature_is_predecessor_not_current(self):
+        # A runtime predecessor is the exact old raster PAIR, not today's
+        # changed region raster combined with its predecessor's feature file.
+        self.inventory[PREFIX + 'map_regions.tga']['sha256'] = self.runtime['maps']['map_regions.tga']['current_sha256']
         self.inventory[PREFIX + 'map_features.tga']['sha256'] = self.refinement['maps']['map_features.tga']['predecessor_sha256']
         result = self.audit()
         self.assertEqual(result['reported_raster_pair'], 'runtime_predecessor')
+        self.assertEqual(result['status'], 'DIFFERENCES')
+
+    def test_new_regions_with_old_features_are_not_a_qualified_predecessor(self):
+        self.assertNotEqual(self.build['native_data']['world/maps/base/map_regions.tga']['sha256'],
+                            self.runtime['maps']['map_regions.tga']['current_sha256'])
+        self.inventory[PREFIX + 'map_features.tga']['sha256'] = self.refinement['maps']['map_features.tga']['predecessor_sha256']
+        result = self.audit()
+        self.assertEqual(result['reported_raster_pair'], 'missing_mixed_or_unknown')
         self.assertEqual(result['status'], 'DIFFERENCES')
 
     def test_sealed_and_mixed_pair(self):

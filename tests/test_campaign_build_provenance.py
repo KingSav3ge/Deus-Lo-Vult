@@ -42,8 +42,21 @@ class BuildProvenanceTests(unittest.TestCase):
     def test_both_CRLF_inputs_keep_original_and_transformed_identities(self):
         import hashlib
         for key,original,transformed in [('CURRENT-REGION-CROSSWALK.json','45edac643488fe285635e8daad9bc2ff973ec703118eb74412883d9d5c8813fe','db1a233a688126bceeb5dd7eeb314e96682a1f9c96cff2710a9bc600d937428f'),(b.OVERLAY+'descr_events.txt','f81be0bc329bf19c5f8d892d347639f639ac80dc60e7edf11e9881758400c447','eca9698af4511f0a1fa29ed2d9f7d4115f36992376dcf6d25d5792e2bb255c0e')]:
-            raw=(self.root/key).read_bytes();self.assertIn(b'\r\n',raw)
+            # These fixed identities describe the preserved b3 control input.
+            frozen=base.ROOT/'validation/region-map-amendment-b3/baseline'/key
+            raw=(frozen if key=='CURRENT-REGION-CROSSWALK.json' and frozen.exists()
+                 else self.root/key).read_bytes();self.assertIn(b'\r\n',raw)
             self.assertEqual(hashlib.sha256(raw).hexdigest(),original);self.assertEqual(hashlib.sha256(raw.replace(b'\r\n',b'\n')).hexdigest(),transformed)
+    def test_current_crosswalk_keeps_its_new_raw_identity_not_a_normalized_hash(self):
+        import hashlib
+        raw=(self.root/'CURRENT-REGION-CROSSWALK.json').read_bytes()
+        out=self.build();record=b.read(out,'BUILD.json')
+        self.assertEqual(record['inputs']['CURRENT-REGION-CROSSWALK.json'],hashlib.sha256(raw).hexdigest())
+        normalized=hashlib.sha256(raw.replace(b'\r\n',b'\n')).hexdigest()
+        self.assertNotEqual(record['inputs']['CURRENT-REGION-CROSSWALK.json'],normalized)
+        record['inputs']['CURRENT-REGION-CROSSWALK.json']=normalized
+        (out/'BUILD.json').write_text(json.dumps(record),encoding='utf-8')
+        with self.assertRaisesRegex(ValueError,'inputs byte mismatch'):a.verify(self.root,out)
     def test_unsafe_receipt_path_rejects(self):
         out=self.build();record=b.read(out,'BUILD.json');record['inputs']={'../escape':'0'*64};(out/'BUILD.json').write_text(json.dumps(record))
         with self.assertRaisesRegex(ValueError,'escapes root'):a.verify(self.root,out)

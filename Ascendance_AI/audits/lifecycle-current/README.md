@@ -1,3 +1,5 @@
-# Current corrected-provenance pool/loader lifecycle evidence
+# Current source lifecycle evidence
 
-Collection context: preparation commit `11edb4984f90b5c88e55ae8e31cf33d3ed30880f`, Pool/loader and optional-map Source Edition 2026.10.31.7 candidate. Input fingerprints bind the current source bytes. This preparation identity precedes the separately sealed qualified source. Native/editor/AI output bytes are unchanged from c888; source loader rejects unresolved authoring references. Unknown dates and tenure, null starts and native blocking remain. Independent validation checks source structure and joins; no native execution or historical truth is certified.
+Regenerated for the Taif map integration from the exact current build and refreshed runtime-source input report. Preparation Git context: e8fb74399fdd3e974d51e234eacd3f0e629fdac8. Exact input/parser fingerprints in audit.json bind the consumed bytes; this commit is a collection label.
+
+Fresh read-only validation passed. The93actor source/leader states and provisional runtime model are retained. This reports source observations, not engine AI, a cause of the historical crash, campaign playability or native execution. Original owner audits and failed runtime evidence remain historical.

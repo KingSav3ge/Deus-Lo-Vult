@@ -1,3 +1,11 @@
+# Current changed-map candidate: combined Windows/editor gates pending
+
+Protected source/desktop/launcher control is b3b84e4b88bbbea56fdfe12614a154b691132b3d. The private2026.11.01.1 integration contains the actual Taif-only66fe native region increment: one changed map/390unchanged native files. Whole-payload equivalence to the oldc3 GUI is false; localization values remain equivalent.
+
+Exact owner66fe passed Windows23component checks and7copy-only regressions with explicitly scoped existingSciPy; cold/raw rollback and full protected-mask checks passed, receipt5c0358f303ebb77e69dc56b7f52c064be8355b8ddd31cc9b2647c25b55cea52c. Those results are not final combined source25/default-preflight/launcher or editor acceptance. Actual final-pin default Windows commands must run without the externalSciPy QA cache. No fullWindows suite or native navigation/gameplay is claimed.
+
+Current combined results are recorded in downloads/coherent-map-20261101/qualification.json. Main remains the workingb3control until a qualified successor is accepted; the later Bolu/Tios proposal is not installed in this Taif increment. The following accepted optional-source and older results describe the preceding control lineage, not a GUI observation or unchanged-map claim for this candidate. Historical JSON/failure evidence is untouched.
+
 # Accepted optional Bolu-source Windows scope
 
 Exact **af46e3f748ca38f3aa684c03a71cca5497ce03ff** passed the correct tools/verify_current.py with exactly25true gates and6preflight gates in clean detachedGit staging. Fresh packet75,deliveredcandidate28/area24,identity15API and integratedcodecold28/24 pass on the declared originalcd25profile. Map24/identity11 regressions,physical16/baseline18+8,raw28/fine10 were reused only after exact consumed-code/fixture/input equivalence. Full555Windows,GUI andnative tests remain unrun.
