@@ -1,0 +1,258 @@
+# External, root-reviewed one-shot AI-only smoke. Without -Launch, never starts M2EX.
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-fA-F]{64}$')][string]$ExpectedRuntimeStatusSha,
+    [Parameter(Mandatory=$true)][string]$EvidenceRoot,
+    [string]$GameRoot='C:\Program Files (x86)\Steam\steamapps\common\Medieval II Total War',
+    [ValidateRange(1,120)][int]$TimeoutSeconds=120,
+    [switch]$Launch
+)
+$ErrorActionPreference='Stop'
+$commit='49795c6ddf2acfb3221883b526f6633bbdfb30fe'
+$buildHash='34fdb7ce50e247c078eff4fa42f475a34b54ad13905d4a9aa74ac596dd027879'
+$configHash='a388b59340b85e8db717cdee2a85d82eae614e787898c25922940aa873bdc1b8'
+$declaredExeHash='4a4e204658a80067be9af737e4357a67b9109dc284f0c8df78acc12163cd408d'
+$argsNative=@('@mods\dlva_smoke_20261101\smoke-launch.cfg','--ai.debug=1','--misc.bypass_to_strategy=imperial_campaign')
+$owned=$null; $ownedStartTicks=$null; $stopReason=$null; $caught=$null; $watchdog=$null
+$record=[ordered]@{status='PREFLIGHT';source_commit=$commit;native_execution_performed=$false;human_campaign_start_verified=$false;AI_turn_verified=$false;agent_terminated=$false;commands=$argsNative;executable_hash_declared=$declaredExeHash;executable_hash_freshly_verified=$false;executable_identity_limit='Previous successful SHA verification reused; this harness reads only executable path/size/time, not its bytes.'}
+
+function Full([string]$p) { [IO.Path]::GetFullPath($p).TrimEnd('\') }
+function Within([string]$p,[string]$root) { $p.Equals($root,[StringComparison]::OrdinalIgnoreCase) -or $p.StartsWith($root+'\',[StringComparison]::OrdinalIgnoreCase) }
+function Plain([string]$p) {
+    $q=Full $p
+    while($q) {
+        if(Test-Path -LiteralPath $q) {
+            if((Get-Item -LiteralPath $q -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Reparse path refused: $q" }
+        }
+        $next=Split-Path -Parent $q
+        if($next -eq $q) { break }; $q=$next
+    }
+    Full $p
+}
+function Info([string]$p) {
+    if(-not(Test-Path -LiteralPath $p -PathType Leaf)) { return @{exists=$false;path=$p} }
+    $f=Get-Item -LiteralPath $p -Force
+    @{exists=$true;path=$p;bytes=$f.Length;last_write_utc=$f.LastWriteTimeUtc.ToString('o');sha256=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant()}
+}
+function RequireFile([string]$p,$meta) {
+    $i=Info (Plain $p)
+    if(-not $i.exists -or $i.bytes -ne $meta.bytes -or $i.sha256 -cne $meta.sha256) { throw "Identity mismatch: $p" }
+    $i
+}
+function StagePath([string]$rel) {
+    if($rel -match '(^/|\\|:|(^|/)\.\.?(/|$))') { throw "Unsafe stage relative path: $rel" }
+    $p=Plain (Join-Path $mod ($rel.Replace('/','\')))
+    if(-not(Within $p $mod) -or $p -eq $mod) { throw 'Stage path escaped target' }; $p
+}
+function SharedText([string]$p) {
+    if(-not(Test-Path -LiteralPath $p -PathType Leaf)) { return '' }
+    $s=[IO.File]::Open($p,[IO.FileMode]::Open,[IO.FileAccess]::Read,([IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete))
+    try {
+        # Snapshot-sized read: a growing live log cannot keep ReadToEnd running.
+        $n=[int][Math]::Min($s.Length,67108864); if($s.Length -gt $n) { $record.log_preview_truncated=$true }
+        $buf=[byte[]]::new($n); $read=0
+        while($read -lt $n) { $k=$s.Read($buf,$read,$n-$read); if($k -eq 0) { break }; $read+=$k }
+        [Text.Encoding]::UTF8.GetString($buf,0,$read)
+    } finally { $s.Dispose() }
+}
+function FreshText([string]$p,[string]$text) {
+    $old=$beforeText[$p]
+    if($text -ceq $old) { return '' }
+    if($old -and $text.StartsWith($old)) { return $text.Substring($old.Length) }
+    if($old -and $old.StartsWith($text)) { $record.truncated_old_prefix_observed=$true; return '' }
+    if($record.started_utc -and (Get-Item -LiteralPath $p).LastWriteTimeUtc -lt [DateTime]::Parse($record.started_utc).ToUniversalTime()) { return '' }
+    $text
+}
+function SaveJson([string]$name,$value) { [IO.File]::WriteAllText((Join-Path $evidence $name),($value | ConvertTo-Json -Depth 16),[Text.UTF8Encoding]::new($false)) }
+function OwnedProcess {
+    $p=Get-Process -Id $owned.Id -ErrorAction SilentlyContinue
+    if(-not $p) { return $null }
+    if($p.StartTime.ToUniversalTime().Ticks -ne $ownedStartTicks -or -not $p.Path.Equals($exe,[StringComparison]::OrdinalIgnoreCase)) { throw 'Owned PID identity changed; termination refused' }
+    $c=Get-CimInstance Win32_Process -Filter ("ProcessId = "+$p.Id) -OperationTimeoutSec 2
+    if(-not $c -or -not $c.ExecutablePath.Equals($exe,[StringComparison]::OrdinalIgnoreCase)) { throw 'Owned executable identity unavailable; termination refused' }
+    foreach($arg in $argsNative) { if(-not $c.CommandLine.Contains($arg)) { throw 'Owned command identity changed; termination refused' } }
+    $p
+}
+function StopOwned([string]$reason) {
+    if(-not $owned) { return }
+    $p=OwnedProcess
+    if($p) {
+        $record.agent_terminated=$true; $record.agent_termination_reason=$reason
+        $p.Kill(); [void]$p.WaitForExit(5000)
+        if(-not $p.HasExited) { throw 'Exact owned process did not exit after termination request' }
+    }
+}
+
+# All game/target guards run before creating evidence or starting a process.
+$game=Plain $GameRoot; $mod=Plain (Join-Path $game 'mods\dlva_smoke_20261101')
+$evidence=Plain $EvidenceRoot; $exe=Plain (Join-Path $game 'M2EX.exe')
+if(Within $evidence $game) { throw 'Evidence must be outside the game tree' }
+if(Test-Path -LiteralPath $evidence) { throw 'Evidence directory already exists; no overwrite' }
+if(-not(Test-Path -LiteralPath (Split-Path -Parent $evidence) -PathType Container)) { throw 'Evidence parent must already exist' }
+if(@(Get-CimInstance Win32_Process | Where-Object { $_.Name -in @('M2EX.exe','medieval2.exe','kingdoms.exe') }).Count) { throw 'A game process already exists; no concurrent native run' }
+if(-not(Get-Command Start-ThreadJob -ErrorAction SilentlyContinue)) { throw 'The existing PowerShell ThreadJob module is required; nothing is installed automatically' }
+$exeInfo=Get-Item -LiteralPath $exe
+if($exeInfo.Length -ne 43486720) { throw 'Existing M2EX size changed; fresh executable review required' }
+$receiptPath=Plain (Join-Path $mod 'RUNTIME-STATUS.json')
+$receiptInfo=RequireFile $receiptPath @{bytes=(Get-Item -LiteralPath $receiptPath).Length;sha256=$ExpectedRuntimeStatusSha.ToLowerInvariant()}
+$stage=Get-Content -LiteralPath $receiptPath -Raw -Encoding utf8 | ConvertFrom-Json
+if($stage.status -ne 'STAGED_NOT_PLAYABLE_VERIFIED' -or $stage.source_commit -cne $commit -or (Full $stage.stage) -ne $mod -or $stage.launch_config -cne 'smoke-launch.cfg' -or (Test-Path -LiteralPath (Join-Path $mod 'ASSEMBLY-INCOMPLETE.txt'))) { throw 'Not the reviewed complete isolated stage' }
+$buildBindings=@($stage.source_readset.PSObject.Properties | Where-Object { (Split-Path -Leaf $_.Name) -eq 'CURRENT-BUILD.json' })
+if($buildBindings.Count -ne 1 -or $buildBindings[0].Value.sha256 -cne $buildHash) { throw 'Staged source declaration is not sealed49795c6' }
+$sourcePath=Plain $stage.source_root
+if((Within $evidence $sourcePath) -or (Within $sourcePath $evidence)) { throw 'Evidence overlaps source tree' }
+$cfg=StagePath 'smoke-launch.cfg'
+$cfgInfo=RequireFile $cfg @{bytes=274;sha256=$configHash}
+if($stage.final_files.'smoke-launch.cfg'.sha256 -cne $configHash) { throw 'Stage/config receipt disagreement' }
+$nativeMaps=[ordered]@{}
+foreach($rel in $stage.canonical_world_rasters_retained) {
+    if($rel -notmatch '^data/world/maps/base/[^/]+\.(tga|hgt)$') { throw 'Unexpected canonical raster path' }
+    $nativeMaps[$rel]=RequireFile (StagePath $rel) $stage.final_files.$rel
+}
+if($nativeMaps.Count -lt 5) { throw 'Canonical map identity set incomplete' }
+$stratRel='data/world/maps/campaign/imperial_campaign/descr_strat.txt'
+$stratInfo=RequireFile (StagePath $stratRel) $stage.final_files.$stratRel
+$saveInventory=@()
+foreach($dir in @((Join-Path $game 'saves'),(Join-Path $mod 'saves'))) {
+    if(Test-Path -LiteralPath $dir -PathType Container) {
+        [void](Plain $dir)
+        $files=@(Get-ChildItem -LiteralPath $dir -File -Recurse -Force)
+        $saveInventory+=@($files | Select-Object FullName,Length,LastWriteTimeUtc)
+        if(@($files | Where-Object { $_.Name -match '(?i)auto|quick' }).Count) { throw 'Existing autosave/quicksave may be overwritten; smoke stopped before launch' }
+    }
+}
+$cachePaths=@((Join-Path $mod 'data\world\maps\base\map.rwm'),(Join-Path $mod 'data\world\maps\campaign\imperial_campaign\map.rwm'))
+foreach($p in $cachePaths) { if(Test-Path -LiteralPath $p) { throw 'Expected fresh isolated map compilation; existing map.rwm refused' } }
+[void](New-Item -ItemType Directory -Path $evidence)
+$before=Join-Path $evidence 'before'; $after=Join-Path $evidence 'after'
+[void](New-Item -ItemType Directory -Path $before); [void](New-Item -ItemType Directory -Path $after)
+$logPaths=@((Join-Path $game 'system.log.txt'),(Join-Path $game 'logs\system.log.txt'))
+$protected=@($logPaths)+(Join-Path $game 'medieval2.preference.cfg')
+$beforeText=@{}; $beforeFiles=[ordered]@{}
+foreach($p in $protected) {
+    $beforeFiles[$p]=Info $p
+    if($beforeFiles[$p].exists) {
+        if($beforeFiles[$p].bytes -gt 67108864) { throw 'Pre-existing log/preferences too large for bounded backup' }
+        Copy-Item -LiteralPath $p -Destination (Join-Path $before (($p.Substring($game.Length+1)).Replace('\','__')))
+    }
+}
+foreach($p in $logPaths) { $beforeText[$p]=SharedText $p }
+$reportsDir=Join-Path $game 'reports'; $reportsBefore=[ordered]@{}
+if(Test-Path -LiteralPath $reportsDir -PathType Container) {
+    $oldReports=@(Get-ChildItem -LiteralPath $reportsDir -File -Filter '*.txt')
+    if(($oldReports | Measure-Object Length -Sum).Sum -gt 67108864) { throw 'Existing crash text exceeds64MiB bounded backup; no launch' }
+    foreach($p in $oldReports) {
+        $reportsBefore[$p.FullName]=Info $p.FullName
+        Copy-Item -LiteralPath $p.FullName -Destination (Join-Path $before ('report__'+$p.Name))
+    }
+}
+$record.stage_receipt=$receiptInfo; $record.executable_stat=@{path=$exe;bytes=$exeInfo.Length;last_write_utc=$exeInfo.LastWriteTimeUtc.ToString('o')}
+$record.config=$cfgInfo; $record.scenario=$stratInfo; $record.maps_before=$nativeMaps; $record.saves_before=$saveInventory; $record.protected_before=$beforeFiles; $record.reports_before=$reportsBefore
+$record.runtime_verification_scope='Caller-authenticated completed assembly receipt plus fresh config/scenario/world-raster checks. Other donor/canonical assets and source_readset bytes are not rehashed by this launch harness; reuse the separate complete assembly identity.'
+SaveJson 'PRELAUNCH.json' $record
+if(-not $Launch) { $record.status='PASS_PREFLIGHT_NO_LAUNCH'; SaveJson 'RESULT.json' $record; Write-Output ($record | ConvertTo-Json -Depth 4 -Compress); return }
+
+try {
+    # Recheck conflicting game processes at the action boundary.
+    if(@(Get-CimInstance Win32_Process | Where-Object { $_.Name -in @('M2EX.exe','medieval2.exe','kingdoms.exe') }).Count) { throw 'Game process appeared after preflight; launch refused' }
+    $start=[DateTime]::UtcNow; $timer=[Diagnostics.Stopwatch]::StartNew(); $record.started_utc=$start.ToString('o')
+    $owned=Start-Process -FilePath $exe -ArgumentList $argsNative -WorkingDirectory $game -WindowStyle Hidden -PassThru
+    $record.native_execution_performed=$true; $record.owned_pid=$owned.Id
+    $ownedStartTicks=$owned.StartTime.ToUniversalTime().Ticks; $record.owned_start_utc=$owned.StartTime.ToUniversalTime().ToString('o')
+    $deadlineTick=[Diagnostics.Stopwatch]::GetTimestamp()+[int64]([Diagnostics.Stopwatch]::Frequency*($TimeoutSeconds-$timer.Elapsed.TotalSeconds))
+    # Built-in in-process ThreadJob: deadline enforcement does not depend on live-log reads.
+    # It is not a persistent service and cannot survive termination of this PowerShell host.
+    $watchdog=Start-ThreadJob -ArgumentList $owned.Id,$ownedStartTicks,$exe,$deadlineTick -ScriptBlock {
+        param($OwnedId,$StartTicks,$ExpectedExe,$DeadlineTick)
+        $r=[ordered]@{owned_pid=$OwnedId;agent_terminated=$false;status='STARTING'}
+        try {
+            $p=Get-Process -Id $OwnedId -ErrorAction SilentlyContinue
+            if(-not $p) { $r.status='ALREADY_EXITED' }
+            else {
+                if($p.StartTime.ToUniversalTime().Ticks -ne $StartTicks -or -not $p.Path.Equals($ExpectedExe,[StringComparison]::OrdinalIgnoreCase)) { throw 'Watchdog initial identity mismatch; no termination' }
+                $left=[Math]::Max(0,($DeadlineTick-[Diagnostics.Stopwatch]::GetTimestamp())/[Diagnostics.Stopwatch]::Frequency)
+                if($p.WaitForExit([int][Math]::Ceiling($left*1000))) { $r.status='NATIVE_EXIT' }
+                else {
+                    $q=Get-Process -Id $OwnedId -ErrorAction SilentlyContinue
+                    if(-not $q) { $r.status='EXITED_AT_DEADLINE' }
+                    else {
+                        if($q.StartTime.ToUniversalTime().Ticks -ne $StartTicks -or -not $q.Path.Equals($ExpectedExe,[StringComparison]::OrdinalIgnoreCase)) { throw 'Watchdog final identity mismatch; no termination' }
+                        $q.Kill(); $r.agent_terminated=$true; $r.stop_requested_utc=[DateTime]::UtcNow.ToString('o')
+                        $r.status=if($q.WaitForExit(5000)) {'DEADLINE_TERMINATED'} else {'TERMINATION_UNCONFIRMED'}
+                    }
+                }
+            }
+        } catch { $r.status='WATCHDOG_ERROR'; $r.error=$_.Exception.Message }
+        $r.finished_utc=[DateTime]::UtcNow.ToString('o'); [pscustomobject]$r
+    }
+    $record.watchdog_job_id=$watchdog.Id
+    $record.watchdog_limit='Built-in same-host threadjob; exact PID/starttime/path checks. Main capture stalls do not delay its deadline wait. OS scheduling/process-control failure or loss of this PowerShell host can prevent enforcement; no surviving-disconnect service is installed.'
+    $record.deadline_utc=$start.AddSeconds($TimeoutSeconds).ToString('o'); SaveJson 'PROCESS-STARTED.json' $record
+    $nextStatus=$start
+    while($true) {
+        $remaining=$TimeoutSeconds-$timer.Elapsed.TotalSeconds
+        if($remaining -le 0) { $stopReason='BOUNDED_TIMEOUT'; break }
+        if($owned.WaitForExit([int][Math]::Min(2000,[Math]::Ceiling($remaining*1000)))) { break }
+        $now=[DateTime]::UtcNow
+        if($now -ge $nextStatus) { Write-Output ("AI-only smoke PID {0}: {1:n0}s elapsed" -f $owned.Id,($now-$start).TotalSeconds); $nextStatus=$now.AddSeconds(10) }
+        foreach($p in $logPaths) {
+            $fresh=FreshText $p (SharedText $p)
+            if($fresh -match '(?im)\[(error|fatal|critical)\]|Unhandled exception') { $stopReason='FIRST_FRESH_ERROR'; break }
+        }
+        if($stopReason) { break }
+        if($timer.Elapsed.TotalSeconds -ge $TimeoutSeconds) { $stopReason='BOUNDED_TIMEOUT'; break }
+    }
+    if($stopReason) { StopOwned $stopReason }
+    $owned.Refresh()
+    if($owned.HasExited) { $record.exit_code=$owned.ExitCode; $record.exited_utc=[DateTime]::UtcNow.ToString('o') }
+    $record.stop_observation=$stopReason
+    $record.status=if($record.agent_terminated) {'AGENT_STOPPED_REVIEW_REQUIRED'} else {'NATIVE_EXIT_REVIEW_REQUIRED'}
+} catch { $caught=$_.Exception.Message; $record.status='HARNESS_ERROR'; $record.harness_error=$caught }
+finally {
+    if($owned) {
+        try { $owned.Refresh(); if(-not $owned.HasExited) { StopOwned 'HARNESS_FINALLY_CLEANUP' } }
+        catch { $record.cleanup_error=$_.Exception.Message; $record.status='OWNED_PROCESS_CLEANUP_UNCONFIRMED' }
+    }
+    if($watchdog) {
+        # Only this invocation's job is stopped/removed, after the exact test process exits.
+        $owned.Refresh()
+        if($owned.HasExited) {
+            [void](Wait-Job -Job $watchdog -Timeout 3)
+            if($watchdog.State -eq 'Running') { Stop-Job -Job $watchdog }
+        } else {
+            while($watchdog.State -eq 'Running' -and $timer.Elapsed.TotalSeconds -lt ($TimeoutSeconds+10)) { [void](Wait-Job -Job $watchdog -Timeout 2) }
+        }
+        $w=@(Receive-Job -Job $watchdog -ErrorAction Continue)
+        $record.watchdog_result=$w
+        if(@($w | Where-Object { $_.agent_terminated }).Count) { $record.agent_terminated=$true; $record.agent_termination_reason='WATCHDOG_DEADLINE'; $record.status='AGENT_STOPPED_REVIEW_REQUIRED' }
+        if(@($w | Where-Object { $_.status -in @('WATCHDOG_ERROR','TERMINATION_UNCONFIRMED') }).Count) { $record.status='WATCHDOG_ENFORCEMENT_UNCONFIRMED' }
+        if($watchdog.State -in @('Completed','Failed','Stopped')) { Remove-Job -Job $watchdog }
+        else { $record.watchdog_cleanup='Job still running; not stopped before owned-process completion' }
+    }
+    $record.finished_utc=[DateTime]::UtcNow.ToString('o'); $afterFiles=[ordered]@{}; $freshErrors=@()
+    foreach($p in $protected) {
+        try { $afterFiles[$p]=Info $p; if($afterFiles[$p].exists) { Copy-Item -LiteralPath $p -Destination (Join-Path $after (($p.Substring($game.Length+1)).Replace('\','__'))) } }
+        catch { $record['capture_error_'+[IO.Path]::GetFileName($p)]=$_.Exception.Message }
+    }
+    foreach($p in $logPaths) {
+        try {
+            $text=FreshText $p (SharedText $p)
+            $freshErrors+=@($text -split '\r?\n' | Where-Object { $_ -match '\[(error|fatal|critical)\]|Unhandled exception' } | Select-Object -First 20)
+        } catch { $record.fresh_error_scan_exception=$_.Exception.Message }
+    }
+    $record.protected_after=$afterFiles; $record.first_fresh_error_lines=$freshErrors
+    $prefs=Join-Path $game 'medieval2.preference.cfg'
+    $record.preferences_changed=($beforeFiles[$prefs].sha256 -ne $afterFiles[$prefs].sha256); $record.preferences_restored=$false
+    $reportsAfter=[ordered]@{}
+    if(Test-Path -LiteralPath $reportsDir -PathType Container) {
+        foreach($p in (Get-ChildItem -LiteralPath $reportsDir -File -Filter '*.txt')) {
+            $i=Info $p.FullName
+            if(-not $reportsBefore.Contains($p.FullName) -or $reportsBefore[$p.FullName].sha256 -ne $i.sha256) { $reportsAfter[$p.FullName]=$i; Copy-Item -LiteralPath $p.FullName -Destination (Join-Path $after ('report__'+$p.Name)) }
+        }
+    }
+    $record.new_or_changed_reports=$reportsAfter; $record.map_cache_after=@($cachePaths | ForEach-Object { Info $_ })
+    $record.observability='Fresh errors/phases/cache require review. No automatic PASS or human/AI-turn certification from exit code, CampaignStart transition, trigger counts or process survival.'
+    SaveJson 'RESULT.json' $record
+    Write-Output ("Smoke evidence: "+$evidence+" / "+$record.status)
+}
+if($caught) { throw $caught }

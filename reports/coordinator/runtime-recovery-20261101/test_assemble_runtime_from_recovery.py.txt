@@ -1,0 +1,362 @@
+"""Small synthetic fixtures only; no real source, backup or Steam writes."""
+from pathlib import Path
+import hashlib
+import json
+import os
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import assemble_runtime_from_recovery as a
+
+
+def meta(raw):
+    return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+class RecoveryAssemblerTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix='assembler-test-', dir=Path(__file__).parent)
+        self.root = Path(self.tmp.name)
+        self.assertEqual(self.root.resolve().parent, Path(__file__).resolve().parent)
+        self.source = self.root / 'source'
+        self.backup = self.root / 'backup'
+        self.stage = self.root / 'mods/test_smoke'
+        self.stage.parent.mkdir()
+        self.source.mkdir()
+        self.backup.mkdir()
+        self.resolvers = self.root / 'resolvers.ndjson'
+        self.native = {
+            'world/maps/base/map_regions.tga': b'synthetic world raster',
+            'settings.txt': b'canonical settings',
+            'same.txt': b'identical allowed collision',
+        }
+        self.assets = {
+            'data/asset.bin': {'donor': 'DLV', 'source_relative': 'asset.bin', **meta(b'exact original')},
+            'data/same.txt': {'donor': 'KU', 'source_relative': 'same.txt', **meta(self.native['same.txt'])},
+        }
+        self.overlay = {
+            'data/settings.txt': b'overlay settings',
+            'dlva.cfg': b'[features]\nmod = mods/dlv_ascendance\neditor = false\n',
+        }
+        for rel, raw in self.native.items():
+            self.write(self.source / 'data' / rel, raw)
+        for rel, raw in self.overlay.items():
+            self.write(self.source / 'runtime-overlay/files' / rel, raw)
+        self.write(self.source / 'CURRENT-REGION-CROSSWALK.json', b'{"fixture":true}\n')
+        self.write(self.source / 'map_regions.native.png', b'synthetic preview')
+        self.write(self.source / 'tools/prepare_runtime_overlay.py', b'# fixture contract\n')
+        self.json_write(self.source / 'CURRENT-BUILD.json', {'native_data': {k: meta(v) for k, v in self.native.items()}})
+        self.json_write(self.source / 'runtime-overlay/ASSET-DEPENDENCIES.json', {'files': self.assets})
+        self.json_write(self.source / 'runtime-overlay/OVERLAY.json', {
+            'status': 'SYNTHETIC_UNTESTED', 'known_failure': 'fixture',
+            'files': {k: meta(v) for k, v in self.overlay.items()}})
+        indexes, resolvers = [], []
+        for rel, row in self.assets.items():
+            origin = ('DLV' if row['donor'] == 'DLV' else 'Kingdoms Uncompromised') + '/' + row['source_relative']
+            raw = b'exact original' if rel == 'data/asset.bin' else self.native['same.txt']
+            blob = 'blobs/' + row['sha256'][:2] + '/' + row['sha256']
+            self.write(self.backup / blob, raw)
+            indexes.append({'relative': origin, 'blob': blob, **meta(raw)})
+            resolvers.append({'logical_path': rel, **row, 'backup_source_original': origin,
+                              'backup_blob': str(self.backup / blob)})
+        self.write(self.backup / 'FILES.ndjson', b''.join((json.dumps(x) + '\n').encode() for x in indexes))
+        self.write(self.resolvers, b''.join((json.dumps(x) + '\n').encode() for x in resolvers))
+        self.pins = {rel: meta((self.source / rel).read_bytes())['sha256'] for rel in a.PINNED}
+        self.patches = [patch.object(a, 'PINNED', self.pins), patch.object(a, 'EXPECTED_COUNTS', (3, 2, 2))]
+        self.patches.append(patch.object(a, 'ensure_quiescent', return_value=None))
+        for p in self.patches:
+            p.start()
+
+    def tearDown(self):
+        for p in reversed(self.patches):
+            p.stop()
+        self.assertEqual(self.root.resolve().parent, Path(__file__).resolve().parent)
+        self.tmp.cleanup()
+
+    def write(self, p, raw):
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(raw)
+
+    def json_write(self, p, value):
+        self.write(p, (json.dumps(value) + '\n').encode())
+
+    def repin(self, rel):
+        self.pins[rel] = meta((self.source / rel).read_bytes())['sha256']
+
+    def plan(self):
+        return a.prepare(self.source, self.backup, self.resolvers, self.stage,
+                         a.SEALED_COMMIT, 'mods/test_smoke')
+
+    def make_incomplete(self):
+        plan = self.plan()
+        for item in plan.inputs:
+            self.write(self.stage / item.relative, item.source.read_bytes())
+        for rel, raw in plan.generated.items():
+            self.write(self.stage / rel, raw)
+        self.write(self.stage / 'ASSEMBLY-INCOMPLETE.txt', a.MARKER_BYTES)
+        identity = {'absolute_root': str(self.stage), 'volume_id': self.stage.stat().st_dev,
+                    'file_id': self.stage.stat().st_ino, 'source_commit': a.SEALED_COMMIT,
+                    'marker': meta(a.MARKER_BYTES), 'source_readset': plan.readset,
+                    'expected_payload_files': len(plan.expected)}
+        self.identity_path = self.root / 'identity.json'
+        self.seal_path = self.root / 'seal.json'
+        self.json_write(self.identity_path, identity)
+        self.json_write(self.seal_path, {'source_commit': a.SEALED_COMMIT, 'source_readset': plan.readset})
+        patches = [patch.object(a, 'OWNED_FINALIZE_TARGET', self.stage),
+                   patch.object(a, 'FINALIZE_IDENTITY_PATH', self.identity_path),
+                   patch.object(a, 'FINALIZE_IDENTITY_SHA', meta(self.identity_path.read_bytes())['sha256']),
+                   patch.object(a, 'ORIGINAL_SEAL_PATH', self.seal_path),
+                   patch.object(a, 'ORIGINAL_SEAL_SHA', meta(self.seal_path.read_bytes())['sha256']),
+                   patch.object(a, 'verify_source_pin', return_value=None)]
+        for p in patches:
+            p.start()
+            self.patches.append(p)
+        return plan
+
+    def existing_plan(self):
+        return a.prepare(self.source, self.backup, self.resolvers, self.stage,
+                         a.SEALED_COMMIT, 'mods/test_smoke', finalize_existing=True)
+
+    def assert_target_absent(self):
+        self.assertFalse(self.stage.exists())
+
+    def test_full_small_assembly_layer_order_and_maps(self):
+        plan = self.plan()
+        result = a.assemble(plan)
+        self.assertEqual((self.stage / 'data/settings.txt').read_bytes(), b'overlay settings')
+        self.assertEqual((self.stage / 'data/asset.bin').read_bytes(), b'exact original')
+        self.assertEqual((self.stage / 'data/same.txt').read_bytes(), self.native['same.txt'])
+        self.assertEqual((self.stage / 'data/world/maps/base/map_regions.tga').read_bytes(), self.native['world/maps/base/map_regions.tga'])
+        self.assertEqual((self.stage / 'dlva.cfg').read_bytes(), self.overlay['dlva.cfg'])
+        self.assertIn(b'mod = mods/test_smoke', (self.stage / 'smoke-launch.cfg').read_bytes())
+        self.assertFalse((self.stage / 'ASSEMBLY-INCOMPLETE.txt').exists())
+        self.assertFalse(result['campaign_start_stable'])
+        self.assertFalse(result['deployment_and_executable_launch_performed'])
+
+    def test_preflight_does_not_create_target(self):
+        self.assertEqual(a.preflight(self.plan())['status'], 'PASS_PREFLIGHT_NO_TARGET_CREATED')
+        self.assert_target_absent()
+
+    def test_same_size_wrong_sha_rejected_before_target_write(self):
+        plan = self.plan()
+        donor = next(x for x in plan.inputs if x.layer == 'donor')
+        donor.source.write_bytes(b'X' * donor.expected['bytes'])
+        with self.assertRaisesRegex(ValueError, 'hash/size mismatch'):
+            a.assemble(plan)
+        self.assert_target_absent()
+
+    def test_wrong_size_rejected_before_target_write(self):
+        plan = self.plan()
+        donor = next(x for x in plan.inputs if x.layer == 'donor')
+        donor.source.write_bytes(b'wrong-size')
+        with self.assertRaisesRegex(ValueError, 'size mismatch'):
+            a.assemble(plan)
+        self.assert_target_absent()
+
+    def test_existing_target_and_sentinel_untouched(self):
+        self.stage.mkdir()
+        sentinel = self.stage / 'keep.txt'
+        sentinel.write_bytes(b'keep exact')
+        with self.assertRaisesRegex(ValueError, 'already exists'):
+            self.plan()
+        self.assertEqual(sentinel.read_bytes(), b'keep exact')
+        self.assertEqual(list(self.stage.iterdir()), [sentinel])
+
+    def test_duplicate_resolver_rejected(self):
+        raw = self.resolvers.read_bytes()
+        self.resolvers.write_bytes(raw + raw.splitlines(keepends=True)[0])
+        with self.assertRaisesRegex(ValueError, 'Duplicate donor resolver'):
+            self.plan()
+        self.assert_target_absent()
+
+    def test_duplicate_json_key_rejected(self):
+        p = self.source / 'CURRENT-BUILD.json'
+        p.write_bytes(b'{"native_data":{},"native_data":{}}')
+        self.repin('CURRENT-BUILD.json')
+        with self.assertRaisesRegex(ValueError, 'Duplicate JSON key'):
+            self.plan()
+        self.assert_target_absent()
+
+    def test_traversal_and_windows_alias_paths_rejected(self):
+        for path in ('../outside', '/absolute', 'data/../outside', 'a//b', 'a/./b',
+                     'a\\b', 'a:b', 'NUL.txt', 'COM1', 'a.', 'a ', 'a?b', '.', ''):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                a.relative(path)
+
+    def test_case_and_file_directory_collisions_rejected(self):
+        for paths in (['data/A', 'data/a'], ['data/a', 'data/a/b']):
+            with self.subTest(paths=paths), self.assertRaises(ValueError):
+                a.no_prefix_collisions(paths)
+
+    def test_conflicting_canonical_donor_rejected(self):
+        # Donor/index/resolver remain valid; only the canonical same-path source
+        # is different and correctly declared, reaching the collision check.
+        self.native['same.txt'] = b'different canonical source'
+        self.write(self.source / 'data/same.txt', self.native['same.txt'])
+        self.json_write(self.source / 'CURRENT-BUILD.json',
+                        {'native_data': {k: meta(v) for k, v in self.native.items()}})
+        self.repin('CURRENT-BUILD.json')
+        with self.assertRaisesRegex(ValueError, 'Conflicting canonical/donor bytes'):
+            self.plan()
+        self.assert_target_absent()
+
+    def test_wrong_backup_binding_rejected(self):
+        rows = [json.loads(x) for x in self.resolvers.read_text().splitlines()]
+        rows[0]['backup_blob'] = str(self.backup / 'blobs/not_the_indexed_blob')
+        self.resolvers.write_text(''.join(json.dumps(x) + '\n' for x in rows))
+        with self.assertRaisesRegex(ValueError, 'disagrees with original backup index'):
+            self.plan()
+        self.assert_target_absent()
+
+    def test_no_donor_map_even_with_a_matching_receipt(self):
+        self.assets['data/world/maps/base/donor.tga'] = self.assets.pop('data/asset.bin')
+        self.json_write(self.source / 'runtime-overlay/ASSET-DEPENDENCIES.json', {'files': self.assets})
+        self.repin('runtime-overlay/ASSET-DEPENDENCIES.json')
+        with self.assertRaisesRegex(ValueError, 'Donor map substitution'):
+            self.plan()
+        self.assert_target_absent()
+
+    def test_unlisted_source_file_rejected(self):
+        self.write(self.source / 'data/unlisted.txt', b'unlisted')
+        with self.assertRaisesRegex(ValueError, 'inventory differs'):
+            self.plan()
+        self.assert_target_absent()
+
+    def test_source_pin_or_commit_mismatch_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'reviewed sealed source'):
+            a.prepare(self.source, self.backup, self.resolvers, self.stage, '0' * 40, 'mods/test_smoke')
+        self.write(self.source / 'tools/prepare_runtime_overlay.py', b'changed contract')
+        with self.assertRaisesRegex(ValueError, 'contract mismatch'):
+            self.plan()
+        self.assert_target_absent()
+
+    def test_input_change_after_preflight_leaves_incomplete_marker(self):
+        plan = self.plan()
+        real = a.preflight
+        def modify_after_validation(p):
+            result = real(p)
+            item = next(x for x in p.inputs if x.layer == 'donor')
+            item.source.write_bytes(b'X' * item.expected['bytes'])
+            return result
+        with patch.object(a, 'preflight', modify_after_validation):
+            with self.assertRaisesRegex(ValueError, 'hash/size mismatch'):
+                a.assemble(plan)
+        self.assertTrue((self.stage / 'ASSEMBLY-INCOMPLETE.txt').is_file())
+        self.assertFalse((self.stage / 'RUNTIME-STATUS.json').exists())
+
+    @unittest.skipUnless(os.name == 'nt', 'Native Windows mixed-case parent regression')
+    def test_mixed_case_parent_directories_combine_layers(self):
+        self.native['ui/pips/one.tga'] = self.native.pop('same.txt')
+        old = self.source / 'data/same.txt'
+        old.unlink()  # This test's own fixture file only.
+        self.write(self.source / 'data/ui/pips/one.tga', self.native['ui/pips/one.tga'])
+        self.json_write(self.source / 'CURRENT-BUILD.json', {'native_data': {k: meta(v) for k, v in self.native.items()}})
+        self.repin('CURRENT-BUILD.json')
+        row = self.assets.pop('data/same.txt')
+        self.assets['data/UI/units/two.tga'] = row
+        self.json_write(self.source / 'runtime-overlay/ASSET-DEPENDENCIES.json', {'files': self.assets})
+        self.repin('runtime-overlay/ASSET-DEPENDENCIES.json')
+        rows = [json.loads(x) for x in self.resolvers.read_text().splitlines()]
+        rows[1]['logical_path'] = 'data/UI/units/two.tga'
+        self.resolvers.write_text(''.join(json.dumps(x) + '\n' for x in rows))
+        result = a.assemble(self.plan())
+        self.assertFalse(result['campaign_start_stable'])
+        self.assertEqual((self.stage / 'data/UI/units/two.tga').read_bytes(), self.native['ui/pips/one.tga'])
+
+    def test_windows_inventory_unique_count_extra_and_linux_case(self):
+        self.assertTrue(a.inventory_names_match(['data/ui/a'], ['data/UI/a'], windows=True))
+        self.assertFalse(a.inventory_names_match(['data/ui/a'], ['data/UI/a'], windows=False))
+        self.assertFalse(a.inventory_names_match(['data/ui/a', 'extra'], ['data/UI/a'], windows=True))
+        with self.assertRaisesRegex(ValueError, 'Duplicate native'):
+            a.inventory_names_match(['data/UI/a', 'data/ui/a'], ['data/UI/a'], windows=True)
+
+    def test_finalize_existing_verifies_without_payload_recopy(self):
+        original = self.make_incomplete()
+        before = {rel: (self.stage / rel).read_bytes() for rel in original.expected}
+        result = a.finalize_existing(self.existing_plan())
+        self.assertTrue(result['finalized_existing_target'])
+        self.assertFalse(result['target_created'])
+        self.assertFalse(result['payload_files_written_this_operation'])
+        self.assertEqual(before, {rel: (self.stage / rel).read_bytes() for rel in original.expected})
+        self.assertFalse((self.stage / 'ASSEMBLY-INCOMPLETE.txt').exists())
+
+    def test_finalize_wrong_root_identity_rejected(self):
+        self.make_incomplete()
+        r = json.loads(self.identity_path.read_text())
+        r['file_id'] += 1
+        self.json_write(self.identity_path, r)
+        a.FINALIZE_IDENTITY_SHA = meta(self.identity_path.read_bytes())['sha256']
+        with self.assertRaisesRegex(ValueError, 'volume/file identity'):
+            self.existing_plan()
+        self.assertFalse((self.stage / 'RUNTIME-STATUS.json').exists())
+
+    def test_finalize_missing_marker_rejected(self):
+        self.make_incomplete()
+        (self.stage / 'ASSEMBLY-INCOMPLETE.txt').unlink()
+        with self.assertRaises((ValueError, FileNotFoundError)):
+            self.existing_plan()
+        self.assertFalse((self.stage / 'RUNTIME-STATUS.json').exists())
+
+    def test_finalize_wrong_same_size_marker_rejected(self):
+        self.make_incomplete()
+        (self.stage / 'ASSEMBLY-INCOMPLETE.txt').write_bytes(b'X' * len(a.MARKER_BYTES))
+        with self.assertRaisesRegex(ValueError, 'hash/size mismatch'):
+            self.existing_plan()
+        self.assertFalse((self.stage / 'RUNTIME-STATUS.json').exists())
+
+    def test_finalize_changed_sealed_readset_rejected(self):
+        self.make_incomplete()
+        plan = self.existing_plan()
+        self.write(self.source / 'CURRENT-REGION-CROSSWALK.json', b'{"fixture":false}\n')
+        with self.assertRaisesRegex(ValueError, 'size mismatch'):
+            a.finalize_existing(plan)
+        self.assertFalse((self.stage / 'RUNTIME-STATUS.json').exists())
+        self.assertTrue((self.stage / 'ASSEMBLY-INCOMPLETE.txt').exists())
+
+    def test_finalize_already_complete_rejected_without_mutation(self):
+        self.make_incomplete()
+        status = self.stage / 'RUNTIME-STATUS.json'
+        status.write_bytes(b'existing status sentinel')
+        with self.assertRaisesRegex(ValueError, 'completion receipt'):
+            self.existing_plan()
+        self.assertEqual(status.read_bytes(), b'existing status sentinel')
+
+    def test_finalize_unexpected_file_rejected(self):
+        self.make_incomplete()
+        plan = self.existing_plan()
+        self.write(self.stage / 'unexpected.txt', b'extra')
+        with self.assertRaisesRegex(ValueError, 'inventory differs'):
+            a.finalize_existing(plan)
+        self.assertFalse((self.stage / 'RUNTIME-STATUS.json').exists())
+        self.assertTrue((self.stage / 'ASSEMBLY-INCOMPLETE.txt').exists())
+
+    def test_finalize_corrupt_payload_rejected(self):
+        self.make_incomplete()
+        plan = self.existing_plan()
+        (self.stage / 'data/asset.bin').write_bytes(b'X' * len(b'exact original'))
+        with self.assertRaisesRegex(ValueError, 'hash/size mismatch'):
+            a.finalize_existing(plan)
+        self.assertFalse((self.stage / 'RUNTIME-STATUS.json').exists())
+        self.assertTrue((self.stage / 'ASSEMBLY-INCOMPLETE.txt').exists())
+
+    def test_finalize_root_replaced_during_verification_rejected(self):
+        self.make_incomplete()
+        plan = self.existing_plan()
+        real = a.stream_verified
+        changed = False
+        def change_binding(path, *args, **kwargs):
+            nonlocal changed
+            result = real(path, *args, **kwargs)
+            if Path(path) == self.stage / 'data/asset.bin' and not changed:
+                plan.existing_binding['file_id'] += 1
+                changed = True
+            return result
+        with patch.object(a, 'stream_verified', change_binding):
+            with self.assertRaisesRegex(ValueError, 'volume/file identity'):
+                a.finalize_existing(plan)
+        self.assertFalse((self.stage / 'RUNTIME-STATUS.json').exists())
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,141 @@
+{
+  "schema": "dlva-inactive-runtime-recovery-evidence/1",
+  "status": "PRESERVED_SESSION_SNAPSHOTS_NOT_ACTIVE_TOOLING",
+  "source_material_commit": "49795c6ddf2acfb3221883b526f6633bbdfb30fe",
+  "snapshots": {
+    "assemble_runtime_from_recovery.py.txt": {
+      "original_filename": "assemble_runtime_from_recovery.py",
+      "bytes": 27950,
+      "sha256": "48719f08b547cbbb236ea5448dc96bd43f80672685adfc003cb8650000eb00dd",
+      "role": "Inactive session-specific exact-byte snapshot; not an active Main tool."
+    },
+    "test_assemble_runtime_from_recovery.py.txt": {
+      "original_filename": "test_assemble_runtime_from_recovery.py",
+      "bytes": 18746,
+      "sha256": "7088c5e5ea5ccc41044824459384d6b47b1db83a6693d5b8143d1ee185795408",
+      "role": "Inactive session-specific exact-byte snapshot; not an active Main tool."
+    },
+    "Invoke-DLVA-AiSmoke.ps1.txt": {
+      "original_filename": "Invoke-DLVA-AiSmoke.ps1",
+      "bytes": 18589,
+      "sha256": "e5854666205823a164e403fff4aa24dbb40075553f3fe9100388a6ea4e60b76d",
+      "role": "Inactive session-specific exact-byte snapshot; not an active Main tool."
+    }
+  },
+  "tests": {
+    "count": 26,
+    "outcome": "PASS",
+    "scope": "Existing synthetic finalizer fixtures reused by exact source identity; not rerun or expanded for preservation.",
+    "transcript": {
+      "bytes": 4256,
+      "sha256": "1c432f37fc144632013907e50b3acea1849a90abc6829c9c2a0fe4c7fe227b08"
+    },
+    "sealed_finalizer_receipt": {
+      "bytes": 5638,
+      "sha256": "6dc8a84f2a0c580a673a0e47e9db4efac08055f86b7f1e28d7a592b5bd99e777"
+    }
+  },
+  "successful_finalization": {
+    "completed_utc": "2026-11-01T18:52:38.941291+00:00",
+    "exit_code": 0,
+    "payloads_verified": 18693,
+    "readsets_verified": 10,
+    "canonical_rasters": 10,
+    "finalization_receipt": {
+      "bytes": 3088,
+      "sha256": "bb8863e59e621457fdcd0b294c8232462aec3bfb0bef0b5a71eb511087588ef6"
+    },
+    "large_stage_manifest": {
+      "bytes": 3419842,
+      "sha256": "64b74562d46037089f2eb45518321fcb54b77f8c444b03594aa06c5c4ddbf009",
+      "copied_here": false
+    }
+  },
+  "native_observation": {
+    "source_material_commit": "49795c6ddf2acfb3221883b526f6633bbdfb30fe",
+    "status": "INITIALIZATION_INCOMPLETE_UNVERIFIED_AFTER_AGENT_TIMEOUT",
+    "raw_result_status": "AGENT_STOPPED_REVIEW_REQUIRED",
+    "native_execution_performed": true,
+    "game_root": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Medieval II Total War",
+    "mod_root": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Medieval II Total War\\mods\\dlva_smoke_20261101",
+    "executable": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Medieval II Total War\\M2EX.exe",
+    "executable_sha256_declared": "4a4e204658a80067be9af737e4357a67b9109dc284f0c8df78acc12163cd408d",
+    "executable_hash_freshly_verified_by_launch_harness": false,
+    "executable_identity_scope": "Previously successful SHA verification reused; harness checked path/size/time only.",
+    "launch_arguments": [
+      "@mods\\dlva_smoke_20261101\\smoke-launch.cfg",
+      "--ai.debug=1",
+      "--misc.bypass_to_strategy=imperial_campaign"
+    ],
+    "configuration": {
+      "relative": "smoke-launch.cfg",
+      "bytes": 274,
+      "sha256": "a388b59340b85e8db717cdee2a85d82eae614e787898c25922940aa873bdc1b8"
+    },
+    "staging": {
+      "status": "VERIFIED_STAGED_NOT_PLAYABLE_CERTIFIED",
+      "completed_utc": "2026-11-01T18:52:38.941291+00:00",
+      "payloads_verified": 18693,
+      "readsets_verified": 10,
+      "canonical_world_rasters_verified": 10,
+      "receipt_bytes": 3419842,
+      "receipt_sha256": "64b74562d46037089f2eb45518321fcb54b77f8c444b03594aa06c5c4ddbf009",
+      "declared_creator_compatible_imperial_overlay": true,
+      "raster_substitution": false
+    },
+    "started_utc": "2026-11-01T18:54:16.6482372Z",
+    "finished_utc": "2026-11-01T18:56:16.7569742Z",
+    "owned_pid": 5792,
+    "watchdog_seconds": 120,
+    "agent_terminated": true,
+    "termination_reason": "Exact-PID watchdog deadline; not a native crash result.",
+    "positive_observations": [
+      "ProcessInit",
+      "DataBuild",
+      "world allocation",
+      "Calculating passable and defence points",
+      "INFO region-adjacency/defence reporting"
+    ],
+    "fresh_log_review": {
+      "attribution": "Root independent complete-log read",
+      "lines_reviewed": 55549,
+      "error_fatal_critical_ScriptError_assertion_exception_lines": 0,
+      "warnings": 602,
+      "trait_warning_lines": 266,
+      "unique_trait_warning_locations": 133,
+      "ends_during_INFO_report": true,
+      "bad_region_native_fault_or_hang_demonstrated": false
+    },
+    "new_crash_report": false,
+    "completed_map_cache_verified": false,
+    "campaign_start_verified": false,
+    "AI_turn_verified": false,
+    "human_Castile_control": "UNRUN",
+    "battle": "UNRUN",
+    "navigation": "UNRUN",
+    "end_turn": "UNRUN",
+    "save_reload": "UNRUN",
+    "preferences_unchanged": true,
+    "all10_world_rasters_rehashed_unchanged_after_run_by_root": true,
+    "result_receipt": {
+      "bytes": 10297,
+      "sha256": "9dc7bd8854ad9ed71642c54202918da8301713ca991a01135be88fd034981465"
+    },
+    "saved_log": {
+      "bytes": 2767239,
+      "sha256": "c867055a503333339006e9c8b1a95fc54f67ac61d14ee257932cb20e1b4236c1"
+    },
+    "playable_release_certified": false,
+    "no_current_failure_inferred_from_historical_e478": true
+  },
+  "preservation_limits": {
+    "no_donor_assets": true,
+    "no_resolver_or_backup_indices": true,
+    "no_large_stage_manifest_or_saved_log_copied": true,
+    "no_private_history_copied": true,
+    "no_new_archive": true,
+    "original_external_receipts_unchanged": true,
+    "snapshots_require_original_local_evidence_and_pins": true,
+    "active_Main_entrypoints_or_feature": false
+  }
+}

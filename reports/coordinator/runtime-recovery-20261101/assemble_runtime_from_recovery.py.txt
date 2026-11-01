@@ -1,0 +1,569 @@
+"""Assemble one new, unlaunched DLVA sandbox from sealed source and exact originals.
+
+The normal command checks every input without creating the target. --assemble
+explicitly creates a new target after the same preflight. --finalize-existing
+only verifies the pinned incomplete target, creates its status, and removes its
+owned marker. It checks Git read-only; no game executable is invoked.
+"""
+import argparse
+from dataclasses import dataclass
+from datetime import datetime, timezone
+import hashlib
+import json
+import ntpath
+import os
+from pathlib import Path, PurePosixPath
+import re
+import stat
+import tempfile
+import subprocess
+import sys
+
+
+SEALED_COMMIT = '49795c6ddf2acfb3221883b526f6633bbdfb30fe'
+PINNED = {
+    'CURRENT-BUILD.json': '34fdb7ce50e247c078eff4fa42f475a34b54ad13905d4a9aa74ac596dd027879',
+    'runtime-overlay/ASSET-DEPENDENCIES.json': '16c289a51ce79529a821edb57ecaec580a97deedeffa3b1b1a0a39ea225a5c39',
+    'runtime-overlay/OVERLAY.json': 'eac870213014f574743d275e1279eb8a3780e6c91de0ba3d2dfaa2bee9f938ca',
+    'tools/prepare_runtime_overlay.py': '76e6151f1c9aaedf795bbe811deae2c4ec34d29ca3cab5c9c8224b459d2d279b',
+}
+EXPECTED_COUNTS = (391, 18267, 41)
+MARKER_BYTES = b'Incomplete assembly. Do not launch.\r\n'
+OWNED_FINALIZE_TARGET = Path(r'C:\Program Files (x86)\Steam\steamapps\common\Medieval II Total War\mods\dlva_smoke_20261101')
+FINALIZE_IDENTITY_PATH = Path(__file__).with_name('FINALIZE-TARGET-IDENTITY.json')
+FINALIZE_IDENTITY_SHA = 'aec7e52ae791732bea09171fcfe173c95c504340de7763ddead5978c430bae1c'
+ORIGINAL_SEAL_PATH = Path(__file__).with_name('ASSEMBLER-SEALED.json')
+ORIGINAL_SEAL_SHA = '4ff29eb784e011c38fffad44379033ced215b1f10f1d381b04fb0ac2ab102f81'
+CHUNK = 1024 * 1024
+LFS = b'version https://git-lfs.github.com/spec/v1'
+RESERVED = {'con', 'prn', 'aux', 'nul', *(f'com{i}' for i in range(1, 10)),
+            *(f'lpt{i}' for i in range(1, 10))}
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError('Duplicate JSON key: ' + key)
+        result[key] = value
+    return result
+
+
+def decode_json(raw):
+    return json.loads(raw.decode('utf-8-sig'), object_pairs_hook=unique_object)
+
+
+def relative(value):
+    if (not isinstance(value, str) or not value or '\\' in value or ':' in value
+            or any(ord(c) < 32 for c in value)):
+        raise ValueError('Unsafe relative path: ' + str(value))
+    p = PurePosixPath(value)
+    if not p.parts or p.is_absolute() or p.as_posix() != value or '..' in p.parts:
+        raise ValueError('Noncanonical relative path: ' + value)
+    for part in p.parts:
+        if (part.endswith(('.', ' ')) or any(c in part for c in '<>"|?*')
+                or part.split('.')[0].casefold() in RESERVED):
+            raise ValueError('Windows path alias: ' + value)
+    return Path(*p.parts)
+
+
+def plain(value):
+    p = Path(value).absolute()
+    if '..' in p.parts:
+        raise ValueError('Parent traversal: ' + str(p))
+    for part in [*reversed(p.parents), p]:
+        if part.is_symlink() or getattr(part, 'is_junction', lambda: False)():
+            raise ValueError('Linked path: ' + str(part))
+        try:
+            attrs = part.lstat().st_file_attributes
+        except (FileNotFoundError, AttributeError):
+            continue
+        if attrs & getattr(stat, 'FILE_ATTRIBUTE_REPARSE_POINT', 1024):
+            raise ValueError('Reparse path: ' + str(part))
+    return p.resolve()
+
+
+def contained(root, rel):
+    p = plain(root / relative(rel))
+    if not p.is_relative_to(root):
+        raise ValueError('Path escapes selected root: ' + str(p))
+    return p
+
+
+def metadata(row):
+    if (not isinstance(row, dict) or type(row.get('bytes')) is not int
+            or row['bytes'] < 0 or not isinstance(row.get('sha256'), str)
+            or not re.fullmatch('[0-9a-f]{64}', row['sha256'])):
+        raise ValueError('Malformed size/hash receipt')
+    return {'bytes': row['bytes'], 'sha256': row['sha256']}
+
+
+def stable_state(s):
+    # Windows path stat and descriptor stat can disagree on ctime semantics.
+    return s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns
+
+
+def stream_verified(path, expected=None, sink=None, collect=False):
+    """Hash the actual opened bytes; check stable identities around every read."""
+    path = plain(path)
+    before = path.stat()
+    if not stat.S_ISREG(before.st_mode):
+        raise ValueError('Not a regular file: ' + str(path))
+    if expected is not None and before.st_size != metadata(expected)['bytes']:
+        raise ValueError('Input size mismatch: ' + str(path))
+    h, size, blocks = hashlib.sha256(), 0, []
+    with path.open('rb') as f:
+        opened = os.fstat(f.fileno())
+        first = True
+        while block := f.read(CHUNK):
+            if first and block.startswith(LFS):
+                raise ValueError('Unhydrated LFS pointer: ' + str(path))
+            first = False
+            h.update(block)
+            size += len(block)
+            if sink is not None:
+                sink.write(block)
+            if collect:
+                blocks.append(block)
+        after = os.fstat(f.fileno())
+    current = path.stat()
+    if any(stable_state(s) != stable_state(before) for s in (opened, after, current)):
+        raise ValueError('Input changed during read: ' + str(path))
+    if before.st_ctime_ns != current.st_ctime_ns or opened.st_ctime_ns != after.st_ctime_ns:
+        raise ValueError('Input change time moved: ' + str(path))
+    identity = {'bytes': size, 'sha256': h.hexdigest()}
+    if expected is not None and identity != metadata(expected):
+        raise ValueError('Input hash/size mismatch: ' + str(path))
+    return identity, b''.join(blocks) if collect else None
+
+
+def file_map(value, label):
+    if not isinstance(value, dict) or not value:
+        raise ValueError('Missing file map: ' + label)
+    folded = set()
+    result = {}
+    for rel, row in value.items():
+        relative(rel)
+        if rel.casefold() in folded:
+            raise ValueError('Case-colliding paths: ' + label)
+        folded.add(rel.casefold())
+        result[rel] = metadata(row)
+    return result
+
+
+def inventory_names_match(actual, expected, windows):
+    """Match native path identities, rejecting ambiguous aliases on Windows."""
+    actual, expected = list(actual), list(expected)
+    key = ntpath.normcase if windows else lambda value: value
+    actual_keys, expected_keys = [key(x) for x in actual], [key(x) for x in expected]
+    if len(set(actual_keys)) != len(actual) or len(set(expected_keys)) != len(expected):
+        raise ValueError('Duplicate native inventory path identity')
+    return len(actual) == len(expected) and set(actual_keys) == set(expected_keys)
+
+
+def exact_inventory(root, expected):
+    actual = []
+    for folder, dirs, files in os.walk(root, followlinks=False):
+        for name in [*dirs, *files]:
+            plain(Path(folder) / name)
+        for name in files:
+            rel = (Path(folder) / name).relative_to(root).as_posix()
+            relative(rel)
+            actual.append(rel)
+    if not inventory_names_match(actual, expected, windows=os.name == 'nt'):
+        raise ValueError('Source inventory differs from its declaration: ' + str(root))
+
+
+def no_prefix_collisions(paths):
+    folded = {}
+    for rel in paths:
+        key = rel.casefold()
+        if key in folded and folded[key] != rel:
+            raise ValueError('Cross-layer case collision: ' + rel)
+        folded[key] = rel
+    for key in folded:
+        parts = key.split('/')
+        if any('/'.join(parts[:i]) in folded for i in range(1, len(parts))):
+            raise ValueError('File/directory prefix collision: ' + folded[key])
+
+
+@dataclass(frozen=True)
+class Input:
+    layer: str
+    relative: str
+    source: Path
+    expected: dict
+
+
+@dataclass
+class Plan:
+    source: Path
+    backup: Path
+    stage: Path
+    commit: str
+    inputs: list
+    expected: dict
+    documents: dict
+    readset: dict
+    map_paths: list
+    generated: dict
+    existing_binding: dict | None = None
+
+
+def verify_source_pin(source, commit):
+    env = dict(os.environ, GIT_OPTIONAL_LOCKS='0')
+    base = ['git', '--no-optional-locks', '-c', 'core.fsmonitor=false', '-C', str(source)]
+    head = subprocess.run(base + ['rev-parse', 'HEAD'], check=True,
+                          capture_output=True, text=True, env=env).stdout.strip()
+    dirty = subprocess.run(base + ['status', '--porcelain=v1', '--untracked-files=normal'],
+                           check=True, capture_output=True, text=True, env=env).stdout
+    if head != commit or dirty:
+        raise ValueError('Source HEAD/clean state differs from sealed source')
+
+
+def ensure_quiescent(stage):
+    if os.name != 'nt':
+        return
+    powershell = Path(sys.executable).parent.parent / 'native/powershell/pwsh.exe'
+    command = ("Get-CimInstance Win32_Process | Where-Object {$_.Name -in "
+               "@('python.exe','pythonw.exe','M2EX.exe','medieval2.exe','kingdoms.exe',"
+               "'CampaignEditor.exe')} | Select-Object ProcessId,Name,CommandLine | ConvertTo-Json -Compress")
+    raw = subprocess.run([str(powershell), '-NoProfile', '-NonInteractive', '-Command', command],
+                         check=True, capture_output=True, text=True).stdout.strip()
+    rows = json.loads(raw) if raw else []
+    rows = rows if isinstance(rows, list) else [rows]
+    for row in rows:
+        if row['ProcessId'] == os.getpid():
+            continue
+        name = row['Name'].casefold()
+        cmd = ntpath.normcase(row.get('CommandLine') or '')
+        if (name in ('m2ex.exe', 'medieval2.exe', 'kingdoms.exe', 'campaigneditor.exe')
+                or ntpath.normcase(str(Path(__file__).resolve())) in cmd
+                or ntpath.normcase(str(stage)) in cmd):
+            raise ValueError('Active runtime/assembler or unknown target process: ' + str(row['ProcessId']))
+
+
+def validate_target_binding(stage, binding, known_only=False):
+    stage = plain(stage)
+    if known_only and stage != plain(OWNED_FINALIZE_TARGET):
+        raise ValueError('Existing target is not the one reviewed owned target')
+    if not stage.is_dir() or stage != plain(binding['absolute_root']):
+        raise ValueError('Target absolute-root identity mismatch')
+    current = stage.stat()
+    if (current.st_dev, current.st_ino) != (binding['volume_id'], binding['file_id']):
+        raise ValueError('Target volume/file identity mismatch')
+    if contained(stage, 'RUNTIME-STATUS.json').exists():
+        raise ValueError('Target already has a completion receipt')
+    marker = contained(stage, 'ASSEMBLY-INCOMPLETE.txt')
+    _, raw = stream_verified(marker, binding['marker'], collect=True)
+    if raw != MARKER_BYTES:
+        raise ValueError('Wrong owned incomplete marker')
+
+
+def bind_existing(plan):
+    tool_root = Path(__file__).resolve().parent
+    for path in (FINALIZE_IDENTITY_PATH, ORIGINAL_SEAL_PATH):
+        path = plain(path)
+        if not path.is_relative_to(tool_root) or path.is_relative_to(plan.stage):
+            raise ValueError('Identity/seal must be external owned audit records')
+    ident, raw = stream_verified(FINALIZE_IDENTITY_PATH, collect=True)
+    if ident['sha256'] != FINALIZE_IDENTITY_SHA:
+        raise ValueError('External target identity receipt changed')
+    binding = decode_json(raw)
+    seal_ident, raw = stream_verified(ORIGINAL_SEAL_PATH, collect=True)
+    if seal_ident['sha256'] != ORIGINAL_SEAL_SHA:
+        raise ValueError('Original source/readset seal changed')
+    seal = decode_json(raw)
+    if (binding['source_commit'] != plan.commit or seal['source_commit'] != plan.commit
+            or binding['source_readset'] != seal['source_readset']
+            or plan.readset != seal['source_readset']
+            or binding['expected_payload_files'] != len(plan.expected)):
+        raise ValueError('Existing target is not bound to this sealed source/readset')
+    validate_target_binding(plan.stage, binding, known_only=True)
+    verify_source_pin(plan.source, plan.commit)
+    ensure_quiescent(plan.stage)
+    for name, meta in plan.readset.items():
+        stream_verified(Path(name), meta)
+    plan.readset[str(plain(FINALIZE_IDENTITY_PATH))] = ident
+    plan.readset[str(plain(ORIGINAL_SEAL_PATH))] = seal_ident
+    plan.existing_binding = binding
+    return plan
+
+
+def prepare(source, backup, resolvers, stage, commit, mod_path, finalize_existing=False):
+    """Structural/receipt preflight only; never writes or creates the target."""
+    if commit != SEALED_COMMIT:
+        raise ValueError('The supplied commit is not this reviewed sealed source')
+    source, backup, resolvers, stage = map(plain, (source, backup, resolvers, stage))
+    if not source.is_dir() or not backup.is_dir() or not stage.parent.is_dir():
+        raise ValueError('Selected roots and target parent must already exist')
+    if stage.exists() and not finalize_existing:
+        raise ValueError('Target already exists; no overwrite is permitted')
+    if finalize_existing and not stage.is_dir():
+        raise ValueError('Known incomplete target is missing')
+    for protected in (source, backup):
+        if stage == protected or stage.is_relative_to(protected) or protected.is_relative_to(stage):
+            raise ValueError('Target overlaps a protected selected root')
+    tool_root = Path(__file__).resolve().parent
+    if stage == tool_root or tool_root.is_relative_to(stage):
+        raise ValueError('Target would contain the assembler itself')
+    if not re.fullmatch(r'mods/[A-Za-z0-9_-]+', mod_path):
+        raise ValueError('Smoke mod path must be mods/one_space_free_folder')
+    if stage.name != mod_path.split('/')[1] or stage.parent.name.casefold() != 'mods':
+        raise ValueError('Smoke mod path must name the selected target in mods')
+    readset, docs = {}, {}
+    for rel, sha in PINNED.items():
+        identity, raw = stream_verified(contained(source, rel), collect=True)
+        if identity['sha256'] != sha:
+            raise ValueError('Sealed source declaration/contract mismatch: ' + rel)
+        readset[str(source / relative(rel))] = identity
+        if rel.endswith('.json'):
+            docs[rel] = decode_json(raw)
+    build, donor, overlay = (docs[x] for x in (
+        'CURRENT-BUILD.json', 'runtime-overlay/ASSET-DEPENDENCIES.json',
+        'runtime-overlay/OVERLAY.json'))
+    native = file_map(build.get('native_data'), 'canonical')
+    assets = file_map(donor.get('files'), 'donor')
+    overrides = file_map(overlay.get('files'), 'overlay')
+    if (len(native), len(assets), len(overrides)) != EXPECTED_COUNTS:
+        raise ValueError('Unexpected canonical/donor/overlay counts')
+    exact_inventory(source / 'data', native)
+    exact_inventory(source / 'runtime-overlay/files', overrides)
+    if any(k.casefold().startswith('data/world/maps/') for k in assets):
+        raise ValueError('Donor map substitution is forbidden')
+    allowed_map_override = 'data/world/maps/base/descr_regions.txt'
+    if any(k.casefold().startswith('data/world/maps/base/') and k != allowed_map_override
+           for k in overrides):
+        raise ValueError('Overlay base-map substitution is forbidden')
+    if any(k.casefold().startswith('data/world/maps/campaign/')
+           and not k.startswith('data/world/maps/campaign/imperial_campaign/')
+           for k in overrides):
+        raise ValueError('Unexpected overlay campaign')
+    for rel, row in donor['files'].items():
+        if row.get('donor') not in ('DLV', 'KU'):
+            raise ValueError('Unknown donor: ' + rel)
+        relative(row.get('source_relative'))
+    # Read/hash the exact resolver snapshot, and refuse extra or duplicate entries.
+    ident, raw = stream_verified(resolvers, collect=True)
+    readset[str(resolvers)] = ident
+    resolved = {}
+    for line in raw.splitlines():
+        row = decode_json(line)
+        rel = row.get('logical_path')
+        relative(rel)
+        if rel in resolved:
+            raise ValueError('Duplicate donor resolver: ' + rel)
+        if rel not in assets:
+            raise ValueError('Unexpected donor resolver: ' + rel)
+        declaration = donor['files'][rel]
+        if (metadata(row) != assets[rel] or row.get('donor') != declaration['donor']
+                or row.get('source_relative') != declaration['source_relative']):
+            raise ValueError('Resolver does not match donor receipt: ' + rel)
+        origin = ('DLV' if row['donor'] == 'DLV' else 'Kingdoms Uncompromised')
+        origin += '/' + row['source_relative']
+        if row.get('backup_source_original', '').replace('\\', '/').casefold() != origin.casefold():
+            raise ValueError('Resolver has a different original donor path: ' + rel)
+        resolved[rel] = row
+    if set(resolved) != set(assets):
+        raise ValueError('Donor resolver inventory is incomplete')
+    # Bind every resolver to the independent original index, not its stale flags.
+    wanted_origins = {}
+    for rel, row in resolved.items():
+        key = row['backup_source_original'].replace('\\', '/').casefold()
+        wanted_origins.setdefault(key, []).append(rel)
+    index = contained(backup, 'FILES.ndjson')
+    ident, raw = stream_verified(index, collect=True)
+    readset[str(index)] = ident
+    index_matches = {}
+    for line in raw.splitlines():
+        row = decode_json(line)
+        origin = row.get('relative', '').replace('\\', '/').casefold()
+        if origin not in wanted_origins:
+            continue
+        for rel in wanted_origins[origin]:
+            if metadata(row) != assets[rel]:
+                continue
+            blob = row.get('blob', '').replace('\\', '/')
+            candidate = contained(backup, blob)
+            if not blob.startswith('blobs/'):
+                raise ValueError('Backup index is outside its blob namespace')
+            if plain(resolved[rel].get('backup_blob', '')) != candidate:
+                raise ValueError('Resolver disagrees with original backup index: ' + rel)
+            if rel in index_matches:
+                raise ValueError('Ambiguous exact original backup binding: ' + rel)
+            index_matches[rel] = candidate
+    if set(index_matches) != set(assets):
+        raise ValueError('A donor lacks an exact original backup-index binding')
+    inputs = [Input('canonical', 'data/' + rel, contained(source / 'data', rel), meta)
+              for rel, meta in native.items()]
+    canonical = {'data/' + k: v for k, v in native.items()}
+    for rel, meta in assets.items():
+        if rel in canonical and canonical[rel] != meta:
+            raise ValueError('Conflicting canonical/donor bytes: ' + rel)
+        inputs.append(Input('donor', rel, index_matches[rel], meta))
+    inputs += [Input('overlay', rel, contained(source / 'runtime-overlay/files', rel), meta)
+               for rel, meta in overrides.items()]
+    expected = {**canonical, **assets, **overrides}
+    # Original preparer's two additional native source aids remain byte-exact.
+    for source_rel, dest in [('CURRENT-REGION-CROSSWALK.json', 'RUNTIME-REGION-CROSSWALK.json'),
+                             ('map_regions.native.png', 'map_regions.native.png')]:
+        p = contained(source, source_rel)
+        ident, _ = stream_verified(p)
+        readset[str(p)] = ident
+        inputs.append(Input('source_aid', dest, p, ident))
+        expected[dest] = ident
+    # Keep recorded dlva.cfg exact; a separate config changes only its mod target.
+    config = contained(source / 'runtime-overlay/files', 'dlva.cfg')
+    _, config_raw = stream_verified(config, overrides.get('dlva.cfg'), collect=True)
+    old = b'mod = mods/dlv_ascendance'
+    if config_raw.count(old) != 1 or b'editor = false' not in config_raw:
+        raise ValueError('Unexpected recorded launch configuration')
+    launch = config_raw.replace(old, ('mod = ' + mod_path).encode('ascii'))
+    generated = {'smoke-launch.cfg': launch}
+    expected['smoke-launch.cfg'] = {'bytes': len(launch), 'sha256': hashlib.sha256(launch).hexdigest()}
+    no_prefix_collisions([x.relative for x in inputs] + ['smoke-launch.cfg',
+                         'RUNTIME-STATUS.json', 'ASSEMBLY-INCOMPLETE.txt'])
+    for reserved in ('smoke-launch.cfg', 'RUNTIME-STATUS.json', 'ASSEMBLY-INCOMPLETE.txt'):
+        if any(x.relative.casefold() == reserved.casefold() for x in inputs):
+            raise ValueError('Input collides with assembler output: ' + reserved)
+    # Every canonical world raster must survive the overlay unchanged.
+    maps = ['data/' + rel for rel in native
+            if rel.startswith('world/maps/base/') and Path(rel).suffix.lower() in ('.tga', '.hgt')]
+    if not maps or any(expected[rel] != canonical[rel] for rel in maps):
+        raise ValueError('Final world rasters do not match canonical source')
+    plan = Plan(source, backup, stage, commit, inputs, expected, docs, readset, maps, generated)
+    return bind_existing(plan) if finalize_existing else plan
+
+
+def preflight(plan):
+    if plain(plan.stage).exists():
+        raise ValueError('Target already exists')
+    for item in plan.inputs:
+        stream_verified(item.source, item.expected)
+    for name, meta in plan.readset.items():
+        stream_verified(Path(name), meta)
+    return {'status': 'PASS_PREFLIGHT_NO_TARGET_CREATED', 'input_reads': len(plan.inputs),
+            'target_created': False, 'native_execution_performed': False}
+
+
+def assemble(plan):
+    preflight(plan)
+    # The exclusive mkdir is the first target write. Leave failed builds marked;
+    # never remove an existing target, even when interrupted or partially written.
+    plain(plan.stage)
+    plan.stage.mkdir()
+    marker = plan.stage / 'ASSEMBLY-INCOMPLETE.txt'
+    marker.write_bytes(MARKER_BYTES)
+    root = plan.stage.stat()
+    binding = {'absolute_root': str(plan.stage), 'volume_id': root.st_dev,
+               'file_id': root.st_ino,
+               'marker': {'bytes': len(MARKER_BYTES), 'sha256': hashlib.sha256(MARKER_BYTES).hexdigest()}}
+    written = {}
+    for item in plan.inputs:
+        target = contained(plan.stage, item.relative)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if target.exists():
+            if item.relative not in written:
+                raise ValueError('Unexpected existing output: ' + item.relative)
+            stream_verified(target, written[item.relative])
+            if item.layer != 'overlay' and written[item.relative] != item.expected:
+                raise ValueError('Undeclared output replacement: ' + item.relative)
+            # Replace our prior output rather than truncating an existing inode.
+            with tempfile.NamedTemporaryFile(mode='wb', dir=target.parent,
+                    prefix='.assembly-', delete=False) as sink:
+                temporary = Path(sink.name)
+                stream_verified(item.source, item.expected, sink=sink)
+            plain(target.parent)
+            os.replace(temporary, target)
+        else:
+            if item.relative in written:
+                raise ValueError('Previously written output disappeared: ' + item.relative)
+            with target.open('xb') as sink:
+                stream_verified(item.source, item.expected, sink=sink)
+        written[item.relative] = item.expected
+    for rel, raw in plan.generated.items():
+        with contained(plan.stage, rel).open('xb') as f:
+            f.write(raw)
+    return finalize(plan, binding)
+
+
+def finalize(plan, binding, existing=False):
+    """Read every final payload; write only exclusive status and remove own marker."""
+    validate_target_binding(plan.stage, binding, known_only=existing)
+    ensure_quiescent(plan.stage)
+    # Check actual complete output bytes, including every retained world raster.
+    exact_inventory(plan.stage, {**plan.expected, 'ASSEMBLY-INCOMPLETE.txt': {}})
+    final_states = {}
+    for rel, meta in plan.expected.items():
+        target = contained(plan.stage, rel)
+        stream_verified(target, meta)
+        final_states[rel] = stable_state(target.stat())
+    for name, meta in plan.readset.items():
+        stream_verified(Path(name), meta)
+    if existing:
+        verify_source_pin(plan.source, plan.commit)
+    exact_inventory(plan.stage, {**plan.expected, 'ASSEMBLY-INCOMPLETE.txt': {}})
+    for rel, before in final_states.items():
+        if stable_state(contained(plan.stage, rel).stat()) != before:
+            raise ValueError('Destination changed after verification: ' + rel)
+    validate_target_binding(plan.stage, binding, known_only=existing)
+    ensure_quiescent(plan.stage)
+    overlay = plan.documents['runtime-overlay/OVERLAY.json']
+    receipt = {'schema_version': 1, 'status': 'STAGED_NOT_PLAYABLE_VERIFIED',
+               'utc': datetime.now(timezone.utc).isoformat(), 'stage': str(plan.stage),
+               'target_created': not existing, 'runtime_files_written': True,
+               'native_execution_performed': False,
+               'finalized_existing_target': existing,
+               'payload_files_written_this_operation': not existing,
+               'source_root': str(plan.source), 'source_commit': plan.commit,
+               'commit_binding': ('read-only clean Git pin plus pinned declarations and target identity'
+                                  if existing else 'caller-supplied sealed commit plus pinned source declarations; Git not queried'),
+               'source_readset': plan.readset, 'source_manifest': overlay,
+               'layers': ['canonical', 'donor', 'overlay', 'source_aid', 'derived_smoke_config'],
+               'layer_input_counts': {layer: sum(x.layer == layer for x in plan.inputs)
+                                      for layer in ('canonical', 'donor', 'overlay', 'source_aid')},
+               'final_files': plan.expected, 'canonical_world_rasters_retained': plan.map_paths,
+               'launch_config': 'smoke-launch.cfg',
+               'known_failure': overlay.get('known_failure'),
+               'campaign_start_stable': False, 'deployment_and_executable_launch_performed': False}
+    raw = (json.dumps(receipt, indent=2) + '\n').encode('utf-8')
+    with (plan.stage / 'RUNTIME-STATUS.json').open('xb') as f:
+        f.write(raw)
+    contained(plan.stage, 'ASSEMBLY-INCOMPLETE.txt').unlink()  # Verified owned marker only.
+    return receipt
+
+
+def finalize_existing(plan):
+    if plan.existing_binding is None:
+        raise ValueError('Existing target has no reviewed external identity binding')
+    return finalize(plan, plan.existing_binding, existing=True)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--source-root', type=Path, required=True)
+    p.add_argument('--source-commit', required=True)
+    p.add_argument('--backup-root', type=Path, required=True)
+    p.add_argument('--resolvers', type=Path, required=True)
+    p.add_argument('--stage', type=Path, required=True)
+    p.add_argument('--mod-path', required=True)
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument('--assemble', action='store_true', help='Create a new target after full preflight')
+    mode.add_argument('--finalize-existing', action='store_true',
+                      help='Verify only the pinned owned incomplete target; never copy payloads')
+    args = p.parse_args()
+    try:
+        plan = prepare(args.source_root, args.backup_root, args.resolvers,
+                       args.stage, args.source_commit, args.mod_path,
+                       finalize_existing=args.finalize_existing)
+        result = (finalize_existing(plan) if args.finalize_existing else
+                  assemble(plan) if args.assemble else preflight(plan))
+    except (ValueError, OSError, TypeError, KeyError, subprocess.CalledProcessError) as error:
+        p.exit(1, 'Assembly stopped: ' + str(error) + '\n')
+    print(json.dumps({k: result.get(k) for k in (
+        'status', 'stage', 'input_reads', 'target_created', 'campaign_start_stable',
+        'deployment_and_executable_launch_performed', 'native_execution_performed')}, indent=2))
+
+
+if __name__ == '__main__':
+    main()

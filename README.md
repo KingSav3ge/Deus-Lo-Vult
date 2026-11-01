@@ -1,13 +1,29 @@
-# Deus Lo Vult: Ascendance — combined source iteration
+# Deus Lo Vult: Ascendance - current source/editor checkpoint
 
-This candidate preserves accepted Old World source `2c455baa0cf690614ab8d91005bbd7e52983fe13` and admits the exact Greenland surface packet `7d0e65f97b8da88dc9c293823b8e06937c83bbeb`. Relative to that accepted source, only `map_heights.tga`, `map_heights.hgt` and `map_roughness.tga` change; all other 388 native files remain exact. Region/features, IDs, 1,844 town and 625 port coordinates, 547 owners, coast, ground and ice/access remain preserved.
+Main contains the qualified source/editor iteration: accepted Old World source `2c455baa0cf690614ab8d91005bbd7e52983fe13` plus admitted Greenland surface `7d0e65f97b8da88dc9c293823b8e06937c83bbeb`. Use the hydrated checkout's `data/` folder with campaign `Ascendance_Editing` in the existing native editor. [Opening instructions](OPEN-IN-EDITOR.txt) and the [current map/source status](docs/MAP-COMPLETION-CANDIDATE.md) describe this iteration.
 
-The selected surface uses 64 projected-cell midpoint samples, a 32-positive majority threshold, land-normalized physical-node interpolation, and explicit positive-median releveling of the 31 existing mainland town platforms (262 positive nodes). Roughness follows the original land-only 5×5 relief rule. Modern surface evidence supports coarse ice relief; medieval thickness and engine movement are unqualified.
+Ian confirmed **"Map and Factions load correctly."** on November 1, 2026 for sealed implementation `49795c6ddf2acfb3221883b526f6633bbdfb30fe`. This is user-observed editor verification; no automated screenshot or campaign-gameplay result is claimed. Twelve ordinary history-only merges retain that exact qualified tree. The [retained-history and status index](reports/coordinator/HELD-HISTORY-RETENTION.json) records every original branch tip, actual retention parent, receipt and hold.
 
-Default admission validates actual current bytes, the frozen packet and arrays, native land/support masks, every interpolated node, every platform median/quantized level, roughness and exact raw three-file reversal to accepted `2c`. Only then does it replay the existing Kizilirmak, region/Tios/European, b3 and original runtime proofs. The default path uses the existing NumPy/Pillow dependencies and does not require SciPy or pyproj.
+| Native comparison | Changed files | Files preserved exactly |
+|---|---:|---:|
+| Historical Main `b3b84e4` | 5 | 386 |
+| Accepted Old World `2c455baa` | 3 | 388 |
 
-Raw `7d` Windows qualification passed 86 consumer checks, three platform-profile checks, 17 regressions, a fresh cold 86-check replay and exact cold/rollback bytes. The independent oracle reproduced all 14 delivered arrays. These results concern the frozen map payload; combined source verification, clean-pin editor preflight, actual editor opening and gameplay are distinct gates. The historical generic elevation audit still records FAIL under its old no-relevel contract; the explicit selected-model platform profile is required and does not rewrite that failure.
+The five changed native files are regions, features, height TGA/HGT and roughness; Greenland adds only the latter three. All 1,844 town and 625 port coordinates, 547 owners, region IDs, coast, ground and ice/access remain preserved from accepted Old World source. The 31 existing Greenland mainland town platforms follow the explicit selected-model relevel profile (262 positive nodes). Modern surface evidence supports coarse ice relief; medieval thickness and engine behavior remain unqualified.
 
-Use the hydrated Git source and `data/` with campaign `Ascendance_Editing`. Run `python -B tools/verify_current.py --root .` for the combined source gate and `python -B tools/preflight_editor_source.py --root . --expected-commit <full-clean-source-SHA>` for exact source/editor assets. No new ZIP is required. See [current admission scope](docs/MAP-COMPLETION-CANDIDATE.md) and the unchanged [map-owner handoff](validation/greenland-surface-v1/HANDOFF.md).
+Qualification covers 119 affected tests (15 new admission regressions), 25 default source gates with SciPy blocked, six clean-pin editor-preflight checks and the nonlaunching editor diagnostic. The frozen Greenland payload passed 86 consumer checks, three platform-profile checks, 17 regressions and a cold 86-check replay; cold-build and rollback bytes are exact, and an independent oracle reproduced all 14 delivered arrays. The historical generic no-relevel elevation audit remains FAIL; the explicit selected-model platform proof is preserved separately. Checks retain their recorded source/readset scope; a full Windows/gameplay suite is unqualified.
 
-Main/desktop/launcher publication and final editor opening are coordinator-owned. Whole-map completion, final locations/faction holdings, cache compilation, campaign start, navigation, battle, end turn and save/reload remain unqualified for this successor. Prior reports and packet evidence are preserved.
+From a clean Main checkout, hydrate source assets and use the existing qualified Python environment:
+
+```powershell
+git lfs pull --exclude="downloads/**,**/*.zip"
+python -B tools/verify_current.py --root .
+$dlvaSourceCommit = git rev-parse HEAD
+python -B tools/preflight_editor_source.py --root . --expected-commit $dlvaSourceCommit
+```
+
+No new ZIP is required. Political-allegiance prototype code, the revised campaign builder with unresolved CD-QA-01, and unselected earlier map experiments remain inactive. Corrected authoring/research payloads already accepted into source stay preserved; history-retention merges activate no additional code or maps.
+
+The source-library owner reports physical consolidation complete: **145,083 files**, with parser checks completed. Whole runtime reference closure remains a separate validation scope. The [source-library provenance record](docs/SOURCE_LIBRARY_PROVENANCE.json) preserves an earlier metadata snapshot; its in-progress fields do not describe current physical completion. The live library stays under its existing owner's control, and selected runtime assemblies retain their own exact-byte and native-observation receipts.
+
+Runtime recovery finalized 18,693 payloads, 10 readsets and 10 canonical world rasters from source49795c6. One 120-second AI-only attempt reached ProcessInit, DataBuild, world allocation and passability/defence INFO reporting before its exact-PID watchdog stopped it. Initialization remains **incomplete/unverified**: no fresh native error/fatal/crash report, completed cache, campaign start or AI turn was established. The INFO log identifies no bad region, native fault or demonstrated hang. Preferences and all10 world rasters stayed unchanged. The [inactive recovery evidence](reports/coordinator/runtime-recovery-20261101/README.md) preserves the exact scripts,26-test result and receipt hashes. The old `e47832b` Castile failure stays historical. Human Castile/control, navigation, battle, end turn and save/reload remain unrun; whole-map completion and final locations/holdings remain open.
