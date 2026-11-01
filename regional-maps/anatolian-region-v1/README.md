@@ -46,6 +46,14 @@ Protections are independently reconstructed: every town/port and its 3×3 ring, 
 
 The exact source control separately passes **18 runtime-map reconstruction checks plus 8 successor checks**, and **16 physical-refinement checks**. The actual candidate also passes **all 16 physical-refinement checks** on a separate local review copy containing the real candidate TGA and unchanged other native files. Those checks cover coast/ground/signed-height agreement, physical barriers, rivers and crossings, and accessible marker carriers. The candidate independently reverses byte-for-byte to the source control. A cold rebuild reproduces all five payloads and the manifest byte-for-byte and passes a fresh independent consumer. These are source checks, not native compilation, editor rendering, movement or gameplay.
 
+### Independent native-definition and terrain-route follow-up
+
+`audit_region_routes.py` imports neither builder nor the first consumer. It derives its palette from **native `descr_regions.txt`**, joins all 1,874 rows, verifies an explicit bijection of all 1,844 black town and 625 white port pixels, and checks local region affiliation. It then tests cardinal routes through same-region land with **positive finite HGT centre heights, non-water/non-grey ground, and no audited physical barrier**. This closes the blindspot where local marker votes or a color-only component could pass without a terrain-mask route.
+
+All 625 town–port pairs are screened on both source and candidate. **599 connect on dry land**. A conservative additional profile permits documented wet-green crossing components touching only that region's banks and connects **619**. The explicit source-crossing profile permits the baseline's green **water** crossing cells (negative finite height and water ground) without traversing any other region's colored land or assigning bridge ownership; it connects **625**. All three profiles are unchanged by R01; none is engine navigation or observed habitability. Six synthetic route guards separately reject blocked endpoints, terrain blockage hidden by continuous colors, diagonal bank attribution, multi-region bank assumptions, and crossing another region's colored land, while allowing an explicit wet crossing.
+
+A separate deque BFS traces an actual **151-edge dry cardinal route** between Ereğli's preserved town and port on each raster. The minimum sampled centre height is **37.2991066 m**, and every cell passes the stated dry mask. The full path coordinates and per-port results are in `delivery/MARKER-TERRAIN-CONSUMER.json`. Route length is a raster metric, not gameplay travel time. Slope limits, army clearance, sea navigation, AI access and native engine interpretation remain untested. The 26 pairs requiring wet crossings must not be mislabeled as broken merely because the stricter dry-only screen cannot connect them.
+
 ## Reproduce without overwriting source or results
 
 Dependencies: Python 3, NumPy, Pillow, SciPy and pyproj. Hydrate native source files first; leave archives alone. Commands from the repository root:
@@ -56,6 +64,9 @@ python -B regional-maps/anatolian-region-v1/build_candidate.py \
 python -B regional-maps/anatolian-region-v1/verify_candidate.py \
   --baseline-root . --delivery /path/to/NEW-review-directory
 python -B -m unittest discover -s regional-maps/anatolian-region-v1 -p 'test_candidate.py' -v
+python -B regional-maps/anatolian-region-v1/audit_region_routes.py \
+  --baseline-root . --delivery regional-maps/anatolian-region-v1/delivery
+python -B -m unittest discover -s regional-maps/anatolian-region-v1 -p 'test_route_screen.py' -v
 ```
 
 The builder rejects a wrong/modified/previously applied input and any existing output directory. It only creates new files, never edits the baseline. The consumer runs on actual native payloads independently of the builder. Delivered evidence pins all input and output byte identities. No ZIP or cumulative terrain packet is required.
@@ -63,6 +74,8 @@ The builder rejects a wrong/modified/previously applied input and any existing o
 ## Integration and remaining gates
 
 DLVA Development `01a18d26-cb17-740a-b727-20d89fc130fb` remains the sole integration writer; this map owner supplies an isolated branch for review. A newer naming successor must be explicitly reconciled and requalified: do not weaken source hashes or silently apply this `.5`-bound packet on an unknown source. The unchanged region raster hash alone does not establish complete source compatibility.
+
+Current-main readback during the follow-up is **`c8881a316448547b57436c8ca2e889a7af652ec4`**, Source Edition **2026.10.31.6**. Its map raster, crosswalk, region/physical contracts, projection and barrier mask match the R01 source exactly. The 391-file native inventory differs in the two accepted naming files only: `text/expanded.txt` and `text/expanded_geo.txt`; build metadata also differs. `delivery/CURRENT-MAIN-COMPATIBILITY.json` records the full comparison. **R01 remains bound to `.5`; no automatic rebinding, main integration or full `.6` candidate qualification is claimed.**
 
 Before any canonical acceptance, the coordinator needs to review the provisional core buffer and remaining shape/identity holds, integrate a new explicit map amendment and metadata identities into a separate successor, run its source and reversal proofs, and hand a safely isolated editor copy to the Windows owner. This packet supplies candidate assets and a reversible receipt, **not a changed canonical `CURRENT-BUILD.json` or a complete editor-ready source edition**.
 
