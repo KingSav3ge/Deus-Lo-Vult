@@ -3,8 +3,8 @@
   "edition": "2026.10.31.7",
   "authoritative_branch": "main",
   "prior_canonical_main": "c8881a316448547b57436c8ca2e889a7af652ec4",
-  "prior_integration": "d8d6abba13316a50025ae73358b7324065d79f86",
-  "integration_anchor": "d8d6abba13316a50025ae73358b7324065d79f86",
+  "prior_integration": "08d4c263f4eb8806a79ce6b90cac67b5d4cc0fc6",
+  "integration_anchor": "c4bac58e25a00ba450f8475e30cfc055353f334a",
   "prior_qualified_artifact": "2a1a29f399e667917f46456db9054938c9b698c5",
   "prior_qualified_payload": "4a2bf60b92e1cec1fbc1bb2b9fa06606d7109aca",
   "selected_sources": {
@@ -20,7 +20,7 @@
     "native_trait_tooling": "f374158fe083e8411c37e6669fe68c18baf3abb2",
     "editor_diagnostics": "2da8dc524bc776ac9597148eee5fc1d7f5f18360",
     "faction_display_names": "c3c65620efc9f6dae44c2a634983bab413c43160",
-    "dynamic_faction_pool": "4fe59667004194c03f04617363f3df5001ed26f0",
+    "dynamic_faction_pool": "d73d8b4a8ce5e741b4c255928d4d27085bb6806f",
     "optional_anatolian_review": "a8e3ef4ef87ad10f4b2628ce04140f71f407c11f"
   },
   "campaign_research": [
@@ -292,14 +292,14 @@
     "current_candidate_GUI_observed": false
   },
   "faction_pool_research": {
-    "source_commit": "4fe59667004194c03f04617363f3df5001ed26f0",
+    "source_commit": "d73d8b4a8ce5e741b4c255928d4d27085bb6806f",
     "folder": "historical-registry/research/dynamic-faction-pool-v1",
     "canonical_registry_records_unchanged": 366,
     "design_identities": 526,
     "native_slots_unchanged": 93,
     "starting_state_assignments_added": 0,
     "historical_truth_certified": false,
-    "pipeline_scope": "Linux cold14-input build ->33 checks +17tests; Windows same scoped results attested, receipt4dd6dc719c0c52bb4c83d410a3919f96c78ca58ae77f7b1efafc0f7ac47dd55c"
+    "pipeline_scope": "d73: independent cold14-input build ->33/33,23tests; two valid receipt contexts and12full-verifier negatives+33typed-shape probes per frozen/cold context; original4fe false-success hold retained. Combined new Windows pin pending."
   },
   "optional_anatolian_review": {
     "implementation": "430d333b3fb3af06d015b07af8b3142efedcc13d",
@@ -347,5 +347,28 @@
     "path": "reports/coordinator/history/2026.10.31.6/CURRENT-BUILD.json",
     "bytes": 73137,
     "sha256": "093bec5ef8447c3d376bfff2392796fd338b3e577846288ed2ba9ec6476441e5"
+  },
+  "provenance_inventory_correction": {
+    "owner_commit": "d73d8b4a8ce5e741b4c255928d4d27085bb6806f",
+    "prior_held_source": "4fe59667004194c03f04617363f3df5001ed26f0",
+    "prior_held_candidate": "08d4c263f4eb8806a79ce6b90cac67b5d4cc0fc6",
+    "required_Git_paths": [
+      "repository-manifest.json",
+      "config/campaign-bookmarks.json",
+      "historical-registry/faction-registry.json",
+      "historical-registry/tables/sources.csv"
+    ],
+    "required_row_fields": [
+      "path",
+      "bytes",
+      "sha256",
+      "git_blob_sha"
+    ],
+    "verifier_sha256": "b06c3c19472cbc9c66e683bcec08c71ae7ab3faf73d61527539546da4f0ebc1a",
+    "independent_Linux_correction_cleared": true,
+    "new_combined_Windows_and_negative_gates_passed": false,
+    "overall_candidate_qualification": false,
+    "Main_promotion": "HOLD pending new combined pin Windows qualification",
+    "scope": "Fixed independently declared inventory and typed payload consistency in trusted repository; no claim of resisting arbitrary hostile repository edits or independent remote attestation"
   }
 }

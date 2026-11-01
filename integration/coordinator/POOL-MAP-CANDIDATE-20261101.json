@@ -5,14 +5,14 @@
   "target_branch": "main",
   "Main_moved": false,
   "baseline_main": "c8881a316448547b57436c8ca2e889a7af652ec4",
-  "merge_anchor": "d8d6abba13316a50025ae73358b7324065d79f86",
+  "merge_anchor": "c4bac58e25a00ba450f8475e30cfc055353f334a",
   "included": [
     {
       "workstream": "dynamic_faction_pool",
-      "commit": "4fe59667004194c03f04617363f3df5001ed26f0",
-      "branch": "dlva/registry/faction-pool-builder-utf8-v1",
+      "commit": "d73d8b4a8ce5e741b4c255928d4d27085bb6806f",
+      "branch": "dlva/registry/faction-pool-provenance-inventory-v1",
       "owner_thread": "01a18eec-24f6-747c-9014-8368387860da",
-      "scope": "Attributed research/design and qualified cold source pipeline; includes tested484 loader, cd201 verifier and4fe builder correction; no native assignments"
+      "scope": "Same-owner correction includes prior UTF-8/loader work plus exact4-source inventory and typed row/payload validation"
     },
     {
       "workstream": "optional_anatolian_review",
@@ -51,5 +51,14 @@
   "reproducibility_limits": [
     "Research JSON values, CSV bytes and workbook cells reproduce; XLSX container timestamps/bytes not claimed",
     "Map nativeTGA/crosswalk/delta bytes reproduce; PNG decoded pixels reproduce, encodedbytes not claimed"
-  ]
+  ],
+  "prior_held_candidate": "08d4c263f4eb8806a79ce6b90cac67b5d4cc0fc6",
+  "provenance_correction": {
+    "prior": "4fe59667004194c03f04617363f3df5001ed26f0",
+    "corrected": "d73d8b4a8ce5e741b4c255928d4d27085bb6806f",
+    "Linux_full_verifier_negative_gates_passed": true,
+    "new_combined_Windows_gates_passed": false,
+    "Main_promotion": "HOLD",
+    "overall_qualified": false
+  }
 }
