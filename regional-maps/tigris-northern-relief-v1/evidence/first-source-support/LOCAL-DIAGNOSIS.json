@@ -1,0 +1,169 @@
+{
+  "baseline": "cd25dcbf4a99e652f0adf759a3afed986041047a",
+  "checks": {
+    "all441_native_nodes_are_quantized_original_z5": true,
+    "all441_nodes_native_land": true,
+    "native_pair_still_exact": true,
+    "original_z5_exact_hash": true,
+    "original_z5_native_registration_from_100_odd_node_controls": true,
+    "point_DSM_matches_Windows": true,
+    "target_is_even_physical_node_not_regional_centre": true,
+    "target_native_is_quantized_original_z5": true
+  },
+  "datum": "CopernicusEGM2008. OriginalTerrarium combines providers/verticalreferences; local original-source identity/datum not established. No fitted offset.",
+  "engine_or_location_readiness": false,
+  "geographic_correction_certified": false,
+  "local_statistics": {
+    "DSM_point_metres": {
+      "count": 441,
+      "maximum": 3670.77392274037,
+      "mean": 2194.7437315526904,
+      "median": 2157.4999960044192,
+      "minimum": 969.0930921305189,
+      "p05": 1443.8745118098689,
+      "p95": 3177.7506520999455,
+      "rms": 2251.3926203703927
+    },
+    "DSM_source_support_mean_metres": {
+      "count": 441,
+      "maximum": 3247.6513671875,
+      "mean": 2194.034710042871,
+      "median": 2154.648193359375,
+      "minimum": 1260.890869140625,
+      "p05": 1545.660400390625,
+      "p95": 2900.548095703125,
+      "rms": 2231.9165174225277
+    },
+    "native_minus_DSM_point": {
+      "count": 441,
+      "maximum": 865.4732933608957,
+      "mean": 30.34670483345256,
+      "median": 40.1972651288238,
+      "minimum": -910.6401336778699,
+      "p05": -491.04678638242694,
+      "p95": 555.8267946534038,
+      "rms": 312.75410864044113
+    },
+    "native_minus_DSM_source_support_mean": {
+      "count": 441,
+      "maximum": 516.32080078125,
+      "mean": 31.055726343271683,
+      "median": 28.9691162109375,
+      "minimum": -409.656982421875,
+      "p05": -231.851806640625,
+      "p95": 290.3779296875,
+      "rms": 169.12601244298665
+    },
+    "native_minus_original_quantized_mismatches": 0,
+    "native_signed_metres": {
+      "count": 441,
+      "maximum": 3133.125,
+      "mean": 2225.090436386143,
+      "median": 2200.647216796875,
+      "minimum": 1230.8704833984375,
+      "p05": 1603.861572265625,
+      "p95": 2909.330322265625,
+      "rms": 2259.462599208
+    },
+    "original_z5_metres": {
+      "count": 441,
+      "maximum": 3136.26904296875,
+      "mean": 2225.15387474977,
+      "median": 2195.700927734375,
+      "minimum": 1229.6893310546875,
+      "p05": 1587.7039794921875,
+      "p95": 2913.8837890625,
+      "rms": 2259.5061402635365
+    }
+  },
+  "native_candidate": false,
+  "native_files_modified": 0,
+  "nodes": 441,
+  "original_source_pixels_with_full_fixed_support": 250,
+  "scope_half_open": [
+    7308,
+    1734,
+    7329,
+    1755
+  ],
+  "status": "PASS",
+  "support_policy": "33x33 equal midpoints per original EPSG3857 source pixel; same four bilinear weights. Uniform source-pixel mean andcos\u00b2lat ground-area mean both reported. Not the unknown original reduction kernel.",
+  "target": {
+    "DSM_source_support_33x33_uniform_mean_metres": 2971.624267578125,
+    "DSM_source_support_ground_area_mean_metres": 2971.599365234375,
+    "continuous_regional_xy": [
+      3658.5,
+      871.5
+    ],
+    "four_original_source_pixels_and_weights": [
+      {
+        "DSM_area_support_mean_metres": 3063.268359728188,
+        "DSM_ground_area_weighted_mean_metres": 3063.2403107337227,
+        "global_source_pixel": [
+          5098,
+          3174
+        ],
+        "original_pixel_metres": 2863.0,
+        "pixel_centre_lonlat": [
+          44.05517578125,
+          37.49229399862877
+        ],
+        "weight": 0.714476413575242
+      },
+      {
+        "DSM_area_support_mean_metres": 2931.0209415259937,
+        "DSM_ground_area_weighted_mean_metres": 2931.0244710984066,
+        "global_source_pixel": [
+          5099,
+          3174
+        ],
+        "original_pixel_metres": 2520.0,
+        "pixel_centre_lonlat": [
+          44.09912109375,
+          37.49229399862877
+        ],
+        "weight": 0.19156452670297494
+      },
+      {
+        "DSM_area_support_mean_metres": 2341.4997454250297,
+        "DSM_ground_area_weighted_mean_metres": 2341.445815573865,
+        "global_source_pixel": [
+          5098,
+          3175
+        ],
+        "original_pixel_metres": 2679.0,
+        "pixel_centre_lonlat": [
+          44.05517578125,
+          37.457418102629376
+        ],
+        "weight": 0.07409326557838267
+      },
+      {
+        "DSM_area_support_mean_metres": 2417.333988768093,
+        "DSM_ground_area_weighted_mean_metres": 2417.2628744889917,
+        "global_source_pixel": [
+          5099,
+          3175
+        ],
+        "original_pixel_metres": 2355.0,
+        "pixel_centre_lonlat": [
+          44.09912109375,
+          37.457418102629376
+        ],
+        "weight": 0.019865794143400308
+      }
+    ],
+    "latitude": 37.489017785004656,
+    "longitude": 44.06446715277157,
+    "modern_DSM_point_metres": 3670.77392274037,
+    "native_metres": 2760.1337890625,
+    "native_minus_point_metres": -910.6401336778699,
+    "native_minus_source_support_mean_metres": -211.490478515625,
+    "original_z5_bilinear_metres": 2773.568359375,
+    "original_z5_quantized_metres": 2760.1337890625,
+    "physical_xy": [
+      7318,
+      1744
+    ]
+  }
+}

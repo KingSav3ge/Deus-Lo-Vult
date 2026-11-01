@@ -1,0 +1,40 @@
+{
+  "source_baseline": "cd25dcbf4a99e652f0adf759a3afed986041047a",
+  "numerical_support_pin": "ec34ad9b3fb642af942965d00ec6202481c9da5d",
+  "target_physical_node": [
+    7318,
+    1744
+  ],
+  "target_continuous_regional_xy": [
+    3658.5,
+    871.5
+  ],
+  "physical_node_bounds_half_open": [
+    7308,
+    1734,
+    7329,
+    1755
+  ],
+  "nodes": 441,
+  "geographic_corner_envelope": [
+    43.659905006532746,
+    37.2474774463901,
+    44.471047946740455,
+    37.73062367851353
+  ],
+  "sampling": "Same pinned Robinson projection and actual physical-node support as original; local coherent21x21 patch extends north of original benchmark, explicitly not the old25,043-node domain.",
+  "questions": [
+    "Is the native signed height pair the expected quantized original zoom5 sample, or a later local alteration/registration defect?",
+    "How much of the discrepancy persists when the modern DSM is compared at the actual coarse source pixel footprint and original bilinear weights, rather than fitting the target?",
+    "Do an independently acquired contour/height source and local quality/edit/fill/water information support a coherent change?"
+  ],
+  "support_comparison": "Fixed original XYZzoom5 pixel centres and four bilinear weights. Also compare per-source-pixel DSM area means using fixed33x33 midpoints in the original EPSG3857 pixel footprint, and the same fixed weights. This is an explicit diagnostic approximation, not proof of the original provider resampling kernel or a fitted metric.",
+  "scope_policy": "No offset/shift/bias fit, no point elevation edit, no broad inventory. Preserve water/managed dates and all marker/access/features. No native candidate unless reference and quality evidence support a coherent reversible experiment. Modern DSM is not terrain below snow/ice/vegetation and vertical datums remain explicit.",
+  "original_Windows_confirmed_facts": {
+    "native_HGT_metres": 2760.1337890625,
+    "GLO90_DSM_metres": 3670.77392274058,
+    "native_minus_DSM_metres": -910.64013367808,
+    "target_flags": "LAND+DRY, independently not platform/lake/shore/barrier",
+    "whole_source_native_engine_qualification": false
+  }
+}

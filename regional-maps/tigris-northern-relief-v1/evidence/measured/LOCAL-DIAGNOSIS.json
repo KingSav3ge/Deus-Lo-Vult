@@ -1,0 +1,314 @@
+{
+  "baseline": "cd25dcbf4a99e652f0adf759a3afed986041047a",
+  "causal_disposition": "Native pair faithfully quantizes original independently sampled coarsez5surface. Fixed support reduces point discrepancy but does not establish original resampling kernel. Target comparison surface is ASTERinfill with no HEMerror estimate, not independently qualified TanDEM-Xgroundtruth. A coherent native correction is NOT justified from these references.",
+  "checks": {
+    "all441_native_nodes_are_quantized_original_z5": true,
+    "all441_nodes_native_land": true,
+    "independent_Windows_25node_grid_reproduced": true,
+    "native_pair_still_exact": true,
+    "original_z5_exact_hash": true,
+    "original_z5_native_registration_from_100_odd_node_controls": true,
+    "point_DSM_matches_Windows": true,
+    "quality_target_external_ASTER_fill_no_error_bound": true,
+    "target_is_even_physical_node_not_regional_centre": true,
+    "target_native_is_quantized_original_z5": true
+  },
+  "datum": "CopernicusEGM2008. OriginalTerrarium combines providers/verticalreferences; local original-source identity/datum not established. No fitted offset.",
+  "engine_or_location_readiness": false,
+  "geographic_correction_certified": false,
+  "independent_Windows_25node_control": {
+    "native_minus_DSM_mean": 67.61296270650294,
+    "negative": 8,
+    "positive": 17,
+    "raw_grid_max_absolute_replay_difference": 4.52957465313375e-07
+  },
+  "local_statistics": {
+    "DSM_point_metres": {
+      "count": 441,
+      "maximum": 3670.77392274037,
+      "mean": 2194.7437315526904,
+      "median": 2157.4999960044192,
+      "minimum": 969.0930921305189,
+      "p05": 1443.8745118098689,
+      "p95": 3177.7506520999455,
+      "rms": 2251.3926203703927
+    },
+    "DSM_source_support_mean_metres": {
+      "count": 441,
+      "maximum": 3247.6513671875,
+      "mean": 2194.034710042871,
+      "median": 2154.648193359375,
+      "minimum": 1260.890869140625,
+      "p05": 1545.660400390625,
+      "p95": 2900.548095703125,
+      "rms": 2231.9165174225277
+    },
+    "native_minus_DSM_point": {
+      "count": 441,
+      "maximum": 865.4732933608957,
+      "mean": 30.34670483345256,
+      "median": 40.1972651288238,
+      "minimum": -910.6401336778699,
+      "p05": -491.04678638242694,
+      "p95": 555.8267946534038,
+      "rms": 312.75410864044113
+    },
+    "native_minus_DSM_source_support_mean": {
+      "count": 441,
+      "maximum": 516.32080078125,
+      "mean": 31.055726343271683,
+      "median": 28.9691162109375,
+      "minimum": -409.656982421875,
+      "p05": -231.851806640625,
+      "p95": 290.3779296875,
+      "rms": 169.12601244298665
+    },
+    "native_minus_original_quantized_mismatches": 0,
+    "native_signed_metres": {
+      "count": 441,
+      "maximum": 3133.125,
+      "mean": 2225.090436386143,
+      "median": 2200.647216796875,
+      "minimum": 1230.8704833984375,
+      "p05": 1603.861572265625,
+      "p95": 2909.330322265625,
+      "rms": 2259.462599208
+    },
+    "original_z5_metres": {
+      "count": 441,
+      "maximum": 3136.26904296875,
+      "mean": 2225.15387474977,
+      "median": 2195.700927734375,
+      "minimum": 1229.6893310546875,
+      "p05": 1587.7039794921875,
+      "p95": 2913.8837890625,
+      "rms": 2259.5061402635365
+    }
+  },
+  "native_candidate": false,
+  "native_files_modified": 0,
+  "nodes": 441,
+  "original_source_pixels_with_full_fixed_support": 250,
+  "precise_remaining_evidence": "Independent registered local survey/contours or demonstrably independent elevation with local error/quality, original-source datum and supported common spatial footprint. Official Cilo4135m context does not validate this node or convert it to the summit.",
+  "quality_evidence": {
+    "HEM_corner_NoData_count": 551,
+    "HEM_usable_corner_statistics": {
+      "count": 1213,
+      "maximum": 2.654263973236084,
+      "mean": 0.9733341371138432,
+      "median": 0.7136046290397644,
+      "minimum": 0.21460308134555817,
+      "p05": 0.32670103311538695,
+      "p95": 2.2438484191894523,
+      "rms": 1.1582428172612682
+    },
+    "all441_nodes_four_corner_counts": {
+      "EDM": {
+        "1.0": 1213,
+        "2.0": 542,
+        "4.0": 9
+      },
+      "FLM": {
+        "1.0": 9,
+        "2.0": 1213,
+        "3.0": 471,
+        "5.0": 71
+      },
+      "WBM": {
+        "0.0": 1764
+      }
+    },
+    "interpretation": "Target reference is ASTER-filled, not direct TanDEM-X; HEMsentinel is unavailable error, not zero. Product-wide accuracy/independence cannot be assigned to the target.",
+    "legend": "inputs/QUALITY-LEGEND.json",
+    "metadata": {
+      "Copernicus_DSM_COG_30_N37_00_E043_00_EDM.tif": {
+        "mode": "L",
+        "nodata": null,
+        "sha256": "ec9f85146fd6121c1683d6024f1d6b8dcb7e7101286f70bf8129d94a19d78c06",
+        "size": [
+          1200,
+          1200
+        ]
+      },
+      "Copernicus_DSM_COG_30_N37_00_E043_00_FLM.tif": {
+        "mode": "L",
+        "nodata": null,
+        "sha256": "7f264d5e888025f77abc1a3a5d06977ec3932f71eddfa88c14a8c69b4f31ddef",
+        "size": [
+          1200,
+          1200
+        ]
+      },
+      "Copernicus_DSM_COG_30_N37_00_E043_00_HEM.tif": {
+        "mode": "F",
+        "nodata": "-32767",
+        "sha256": "36a10bf0805b8cc8be1313cfa8930f24004c791b253e6665e132b23c3e014cc5",
+        "size": [
+          1200,
+          1200
+        ]
+      },
+      "Copernicus_DSM_COG_30_N37_00_E043_00_WBM.tif": {
+        "mode": "L",
+        "nodata": null,
+        "sha256": "3874dc32ba60b93892d2687fc64ce6476857223baff15c842e2833e9195d6a1b",
+        "size": [
+          1200,
+          1200
+        ]
+      },
+      "Copernicus_DSM_COG_30_N37_00_E044_00_EDM.tif": {
+        "mode": "L",
+        "nodata": null,
+        "sha256": "79635d560729cc030d17d265cfbc92a17ccd8afb07512ec2c7755dd4d6d6747e",
+        "size": [
+          1200,
+          1200
+        ]
+      },
+      "Copernicus_DSM_COG_30_N37_00_E044_00_FLM.tif": {
+        "mode": "L",
+        "nodata": null,
+        "sha256": "3456fe53b81f826037ca9520c983538c96b0ae680af348bac972800e8927776c",
+        "size": [
+          1200,
+          1200
+        ]
+      },
+      "Copernicus_DSM_COG_30_N37_00_E044_00_HEM.tif": {
+        "mode": "F",
+        "nodata": "-32767",
+        "sha256": "3263b3f63e808b9ef03f4979bf7a55acd7edc161c2f24b94870c0c724d52e50a",
+        "size": [
+          1200,
+          1200
+        ]
+      },
+      "Copernicus_DSM_COG_30_N37_00_E044_00_WBM.tif": {
+        "mode": "L",
+        "nodata": null,
+        "sha256": "ad5b97b215b9e8f1057b2881a4acf99534bb9ac64ee5c29f1d8503ba6234decd",
+        "size": [
+          1200,
+          1200
+        ]
+      }
+    },
+    "nodes_all_four_ASTER_infill": 107,
+    "nodes_all_four_HEM_NoData": 116,
+    "nodes_any_ASTER_infill": 128,
+    "nodes_any_HEM_NoData": 165,
+    "target_four_corners": {
+      "EDM": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "FLM": [
+        3.0,
+        3.0,
+        3.0,
+        3.0
+      ],
+      "HEM": [
+        -32767.0,
+        -32767.0,
+        -32767.0,
+        -32767.0
+      ],
+      "WBM": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "scope_half_open": [
+    7308,
+    1734,
+    7329,
+    1755
+  ],
+  "status": "PASS",
+  "support_policy": "33x33 equal midpoints per original EPSG3857 source pixel; same four bilinear weights. Uniform source-pixel mean andcos\u00b2lat ground-area mean both reported. Not the unknown original reduction kernel.",
+  "target": {
+    "DSM_source_support_33x33_uniform_mean_metres": 2971.624267578125,
+    "DSM_source_support_ground_area_mean_metres": 2971.599365234375,
+    "continuous_regional_xy": [
+      3658.5,
+      871.5
+    ],
+    "four_original_source_pixels_and_weights": [
+      {
+        "DSM_area_support_mean_metres": 3063.268359728188,
+        "DSM_ground_area_weighted_mean_metres": 3063.2403107337227,
+        "global_source_pixel": [
+          5098,
+          3174
+        ],
+        "original_pixel_metres": 2863.0,
+        "pixel_centre_lonlat": [
+          44.05517578125,
+          37.49229399862877
+        ],
+        "weight": 0.714476413575242
+      },
+      {
+        "DSM_area_support_mean_metres": 2931.0209415259937,
+        "DSM_ground_area_weighted_mean_metres": 2931.0244710984066,
+        "global_source_pixel": [
+          5099,
+          3174
+        ],
+        "original_pixel_metres": 2520.0,
+        "pixel_centre_lonlat": [
+          44.09912109375,
+          37.49229399862877
+        ],
+        "weight": 0.19156452670297494
+      },
+      {
+        "DSM_area_support_mean_metres": 2341.4997454250297,
+        "DSM_ground_area_weighted_mean_metres": 2341.445815573865,
+        "global_source_pixel": [
+          5098,
+          3175
+        ],
+        "original_pixel_metres": 2679.0,
+        "pixel_centre_lonlat": [
+          44.05517578125,
+          37.457418102629376
+        ],
+        "weight": 0.07409326557838267
+      },
+      {
+        "DSM_area_support_mean_metres": 2417.333988768093,
+        "DSM_ground_area_weighted_mean_metres": 2417.2628744889917,
+        "global_source_pixel": [
+          5099,
+          3175
+        ],
+        "original_pixel_metres": 2355.0,
+        "pixel_centre_lonlat": [
+          44.09912109375,
+          37.457418102629376
+        ],
+        "weight": 0.019865794143400308
+      }
+    ],
+    "latitude": 37.489017785004656,
+    "longitude": 44.06446715277157,
+    "modern_DSM_point_metres": 3670.77392274037,
+    "native_metres": 2760.1337890625,
+    "native_minus_point_metres": -910.6401336778699,
+    "native_minus_source_support_mean_metres": -211.490478515625,
+    "original_z5_bilinear_metres": 2773.568359375,
+    "original_z5_quantized_metres": 2760.1337890625,
+    "physical_xy": [
+      7318,
+      1744
+    ]
+  }
+}
