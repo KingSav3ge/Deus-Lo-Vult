@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bounded political-allegiance admission snapshot",
+  "description": "Wrapper shape only. Validate domain.core separately with STATE-SCHEMA.json and the entire snapshot with admission.validate_stream; JSON Schema alone does not enforce strict numeric representation, contiguous sequence history or semantic bindings. Offline JSON is not native or durable persistence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "campaign_id", "current_turn", "sealed_through_turn", "last_seq", "event_digests", "domain"],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"},
+    "integer": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}
+  },
+  "properties": {
+    "schema": {"const": "dlva-admission-projection/1"},
+    "campaign_id": {"$ref": "#/$defs/id"},
+    "current_turn": {"$ref": "#/$defs/integer"},
+    "sealed_through_turn": {"$ref": "#/$defs/integer"},
+    "last_seq": {"type": "integer", "minimum": 0, "maximum": 9007199254740991},
+    "event_digests": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sha256", "seq"],
+        "properties": {
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "seq": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}
+        }
+      }
+    },
+    "domain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["core", "subjects"],
+      "properties": {
+        "core": {"type": "object", "description": "Validate separately with STATE-SCHEMA.json and model.validate_state."},
+        "subjects": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/id"},
+          "additionalProperties": {"$ref": "#/$defs/id"}
+        }
+      }
+    }
+  }
+}

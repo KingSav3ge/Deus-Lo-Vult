@@ -1,6 +1,29 @@
 # Political allegiance: isolated offline prototype
 
-This is a deterministic synthetic model, derived from qualified Source Edition 2026.10.31.6 at `c8881a316448547b57436c8ca2e889a7af652ec4`. Its branch is `dlva/systems/political-allegiance-prototype-20261101`. The source coordinator is the sole implementation writer. Main, native editor files, the Windows launcher and the currently qualified source remain unchanged.
+## Current admission/replay increment
+
+Branch `dlva/systems/political-allegiance-admission-20261101` reconciles the frozen prototype `0dec693c5013e06b28495e629f856d423b0b4849` with qualified Main `4cac49448cf89e734ff06c945ae0b9a94c608cd2` (.7). The source coordinator remains the sole implementation writer. Main, all391 native files, maps, Windows checkout and launcher remain unchanged by this isolated work.
+
+`admission.py` accepts an exact six-field authored envelope: campaign, event ID, sequence, turn, kind and payload. It hashes the complete envelope using deterministic UTF-8 JSON, rejects invalid numeric representations and duplicate JSON keys, and keeps transport metadata outside that envelope. Identical replay returns a complete unchanged snapshot even after sealing or JSON restoration. A changed envelope under an accepted ID rejects. Fresh events require the expected campaign, next sequence and a permitted turn. Rejected events consume no sequence, digest, domain mutation or staged clock advance.
+
+This layer supports only ISSUE_DEMAND, ACCEPT and SEAL_TURN domain transitions. Acceptance remains a promise, not observed peace. Seals require confirmed completeness, an exact horizon and the pre-event accepted-sequence watermark. Clock, domain, seal, sequence and digest changes are staged on one clone and returned together. This proves an in-memory transaction plus strict JSON roundtrip, not durable filesystem recovery or M2EX save/load.
+
+Run the current batch from the repository root:
+
+```sh
+python -B -m prototypes.political_allegiance.compare_admission_oracles
+python -B -m unittest discover -s tests -p 'test_political_allegiance*.py' -v
+```
+
+The new comparator executes13 exact authored admission/replay cases and all15 of their final assertions, with explicit error-code and no-mutation checks. Its deep-copied seed uses authored JSON Pointer patches. PREVIOUS_ACCEPTED_SEQ placeholders are frozen once during materialization of these selected fixtures, never reevaluated during replay. That resolver is deliberately limited to the selected fixture shape, not a general protocol harness. The original14 subject-finding projections remain independently executable. Together they touch27 distinct authored case IDs; zero complete owner-protocol cases and zero of12 recovery scenarios are claimed. The remaining40 case IDs are outside both demonstrated subsets.
+
+`ADMISSION-STATE-SCHEMA.json` describes the wrapper. Validate its core separately with `STATE-SCHEMA.json`, then use `admission.validate_stream` for numeric, contiguous-ledger, clock and binding invariants. Envelope integers support2^53-1; the inherited domain clock/epoch limit remains2^31-1 and rejects unsupported large domain times atomically. General incarnation/terms transitions, independent multi-demand fanout, membership/authority recovery, escalation and durable effect queues remain unimplemented here. The native adapter still unconditionally raises.
+
+The four historical source6 receipt regression tests now use an isolated byte-exact source6 fixture/helper. The active source verifier retains Main .7 behavior; an older receipt test does not roll back current validation or rewrite failed history.
+
+## Preserved core subset
+
+The following core model originated on `dlva/systems/political-allegiance-prototype-20261101`, derived from qualified Source Edition 2026.10.31.6 at `c8881a316448547b57436c8ca2e889a7af652ec4`. Its frozen published milestone is `0dec693c5013e06b28495e629f856d423b0b4849`. The admission layer above is a separate bounded successor, not blanket completion of the core's remaining contract gaps.
 
 Run from the repository root with Python 3.12 or newer:
 

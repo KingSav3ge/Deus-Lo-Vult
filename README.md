@@ -1,5 +1,7 @@
 # Deus Lo Vult: Ascendance — Source Edition 2026.10.31.7
 
+**Isolated development branch:** `dlva/systems/political-allegiance-admission-20261101` adds a bounded offline envelope/replay prototype on top of qualified Main `4cac49448cf89e734ff06c945ae0b9a94c608cd2`. See [prototype scope](prototypes/political_allegiance/README.md). It changes no native assets or active campaign behavior. The qualification below describes the inherited Main source, not Windows or native qualification of this new prototype.
+
 **Qualified SOURCE checkpoint. Exact source `8a231251abb3ec8b3807946619638c4af2371a27` passed25 Windows source checks,6 editor preflight checks and57 focused tests; all391 native files and the entire overlay match the user-confirmed English-label source. This publication changes documentation/receipts only. Full Windows545 suite, exact .7 GUI and native gameplay remain unrun.**
 
 Start with this hydrated Git source; no new ZIP is supplied:
