@@ -1,0 +1,65 @@
+{
+  "schema": "dlva-qualified-source-status/1",
+  "edition": "2026.10.31.7",
+  "qualification": "source_editor_checkpoint",
+  "qualified_source_commit": "8a231251abb3ec8b3807946619638c4af2371a27",
+  "tested_behavior_source_commit": "715d74579c1e0c1816dcd84219029a2bc34fbcd0",
+  "prior_Main": "c8881a316448547b57436c8ca2e889a7af652ec4",
+  "primary_branch": "main",
+  "primary_entrypoint": "README.md",
+  "source_status": "QUALIFIED_WITH_SCOPED_WINDOWS_EVIDENCE",
+  "Windows": {
+    "source_checks": 25,
+    "editor_preflight_checks": 6,
+    "native_files": 391,
+    "native_LFS_pointers": 0,
+    "focused_tests": 57,
+    "test_breakdown": {
+      "naming": 19,
+      "AI_profile_references": 11,
+      "previous_native_baseline": 4,
+      "pool_UTF8_cold_provenance": 23
+    },
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "valid_pool_checks": 33,
+    "four_provenance_negatives": "Each correctly FAIL32/33 solely provenance",
+    "full_545_Windows_suite_run": false,
+    "exact_7_GUI_observed": false,
+    "native_gameplay_tested": false,
+    "native_and_entire_overlay_equal_user_confirmed_c3": true,
+    "evidence_sha256": "37c4751173be18060fc7ac40d8028a073926064ee0be4c144360fffc56263863",
+    "evidence_path": "C:\\Users\\ian_c\\Documents\\Codex\\2026-10-30\\task-2\\integration-windows-final-8a23125\\COMBINED-WINDOWS-QUALIFICATION.json",
+    "attribution": "Actual Windows execution/readback relayed by sole Windows owner; cloud did not read that filesystem"
+  },
+  "Linux": {
+    "actual_tests": 545,
+    "passed": 545,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source_checks": 25,
+    "editor_preflight_checks": 6,
+    "pool_tests": 23,
+    "integrated_provenance_negatives_rejected": 4
+  },
+  "publication_scope": "Documentation, qualification receipts and inventory only; every behavior/native/owner-packet byte must equal qualified8a",
+  "publication_identity": "Actual final Main/cloud/desktop pins are recorded externally after publication, avoiding a self-reference/parity-commit loop. Check Git HEAD.",
+  "source_preparation_snapshots": [
+    "CURRENT-BUILD.json",
+    "config/dlva-coordination.json",
+    "integration/coordinator/POOL-MAP-CANDIDATE-20261101.json",
+    "docs/WINDOWS-VALIDATION-STATUS.json"
+  ],
+  "preparation_snapshot_note": "Earlier NOT_RUN/pending flags describe preparation; this qualified-source receipt records the superseding actual results without altering qualified code/data inputs.",
+  "limits": [
+    "No full Windows suite or new GUI result",
+    "WinError1314 symlink-fixture privilege gate remains unsupported",
+    "Native campaign/gameplay and full dependency closure unqualified",
+    "Optional Anatolian/J04 packets inactive, promotable=false and exact-baseline-only",
+    "Geography then locations then territorial assignment; null starting fields preserved"
+  ],
+  "no_new_ZIP": true,
+  "no_native_activation": true
+}

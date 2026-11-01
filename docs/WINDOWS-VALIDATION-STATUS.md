@@ -1,3 +1,13 @@
+# Qualified Source Edition .7 Windows scope
+
+Exact source **`8a231251abb3ec8b3807946619638c4af2371a27`** independently PASSED on Windows:25source checks,6editor preflight checks,391native files/0pointers and57focused tests (19naming,11AIreferences,4previous-native-baseline,23pool). Zero failures/errors/skips. Full validpool33/33; all4missing/empty/duplicate/unexpected receipts correctly FAIL32/33 solelyprovenance. All391native files and the entire overlay are byte-equal to user-confirmedc3.
+
+Receipt SHA256 **37c4751173be18060fc7ac40d8028a073926064ee0be4c144360fffc56263863**, relayed from the existing sole Windows task. This cloud process did not read the Windows filesystem. Full545Windows suite NOTRUN; exact.7GUI unrun; nativegameplayfalse. These remain real limits, along with the inherited WinError1314 symlink-fixture setup gate. No new UI prompt, game launch or native activation.
+
+Final publication is documentation/receipt/inventory-only and requires exact behavior/native/owner-packet equivalence to8a. Main is authoritative after the regular publication. The Windows writer safely records final source/launcher parity outside Main; no source-pin/parity receipt loop is required. [Machine-readable scope](QUALIFIED-SOURCE-20261031-7.json).
+
+The following notes are dated preparation/failure history, retained rather than rewritten as successful runs. Their pending flags are superseded only by the exact8a scoped result above; older8e18 is not qualified by association.
+
 > Older8e18 candidate partial Windows evidence:51focused tests (19naming+11AIreferences+4native-change+17pool),25source and6editor checks passed with391native matches. Overall qualification remained FALSE because4fe receipt completeness failed. Newd73 correction is independently Linux-tested (33valid checks/23tests and frozen+cold negatives) but its new combined source Windows pin remains pending. Main/desktop/launcher stayc888; no inference from older valid-input results.
 
 # Current Windows scope — candidate2026.10.31.7

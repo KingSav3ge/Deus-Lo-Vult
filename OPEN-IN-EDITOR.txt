@@ -1,8 +1,8 @@
-DLVA SOURCE EDITION 2026.10.31.7 — SEPARATE SOURCE CANDIDATE
+DLVA SOURCE EDITION 2026.10.31.7 — QUALIFIED SOURCE CHECKPOINT
 
-At source preparation, stable canonical Windows source/launcher is c8881a316448547b57436c8ca2e889a7af652ec4 (.6). Its25source/6editor/5naming checks and19 naming tests passed, with391native hashes and no pointers; source/launcher parity completed2026-11-01T01:30:09Z. Ian's map/English-label confirmation was at byte-equivalent c3, not a new .7 GUI run.
+Exact source 8a231251abb3ec8b3807946619638c4af2371a27 passed Windows25source+6editor checks and57focused tests, zero errors/failures/skips. All391native files and the entire overlay are byte-equal to user-confirmedc3. Full545Windows suite, exact.7GUI and nativegameplay are unrun. See docs/QUALIFIED-SOURCE-20261031-7.json and the qualification receipt for exact scope.
 
-This .7 candidate preserves all391native files and the overlay but changes source tooling/research. At preparation it awaits exact-pin Windows qualification by the sole Windows writer; the exact-pin qualification receipt records later validation/publication status. Do not overwrite loaded files or assume this branch is installed.
+Clone/update MAIN with actual GitLFS payloads; no ZIP is required. Final publication changes only docs/receipts/inventory relative to qualified8a. The sole Windows writer safely synchronizes the existing canonical source and launcher to the final published Main pin with fresh process/dirty/hash guards. This text does not claim that desktop update already occurred or authorize overwriting loaded work.
 
 Read README.md, docs/WINDOWS-VALIDATION-STATUS.md and integration/coordinator/POOL-MAP-CANDIDATE-20261101.json. Hydrate actual Git LFS assets, excluding historical archives. No ZIP is required. Do not use GitHub pointer-only exports as editor assets.
 

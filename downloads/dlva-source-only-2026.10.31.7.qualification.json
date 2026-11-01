@@ -1,6 +1,6 @@
 {
   "schema": "dlva-pool-map-qualified-source-candidate/1",
-  "status": "PASS_CORRECTED_SOURCE_PENDING_COMBINED_WINDOWS",
+  "status": "QUALIFIED_SOURCE_CHECKPOINT_WITH_SCOPED_WINDOWS",
   "edition": "2026.10.31.7",
   "branch": "dlva/integration/pool-optional-map-20261101",
   "tested_source_commit": "715d74579c1e0c1816dcd84219029a2bc34fbcd0",
@@ -62,14 +62,14 @@
     },
     "integrated_original_four_probes": "Each FAIL32/33 solely provenance; workbook pin remainsTrue; source unchanged",
     "Windows_owner_component_receipt_sha256": "84d8685ed76835a76fc9001196700eb845ef01548385bc097f8be2c54e529e3a",
-    "new_combined_candidate_Windows_passed": false,
-    "Main_promotion": "HOLD pending new combined pin Windows/negative gates",
+    "new_combined_candidate_Windows_passed": true,
+    "Main_promotion": "AUTHORIZED after exact combined Windows gates passed",
     "scope": "Bounded expected-inventory and payload-consistency validation; not general hostile-repository/remote-attestation/historical/native certification"
   },
   "owner_component_Windows_passed": true,
-  "actual_new_combined_candidate_Windows_passed": false,
-  "overall_candidate_qualified": false,
-  "Main_promotion": "HOLD pending actual new combined Windows checks+fournegativeprobes",
+  "actual_new_combined_candidate_Windows_passed": true,
+  "overall_candidate_qualified": true,
+  "Main_promotion": "AUTHORIZED regular FF/merge; actual final remote/cloud/desktop pins recorded externally",
   "prior_8e18_partial_Windows": {
     "pin": "8e18fb6042a9d8582c4ad4d5c43bb81008224f42",
     "source_checks": 25,
@@ -142,5 +142,33 @@
       "bytes": 4794,
       "sha256": "ed79dfcca7f44c7732051f6b94898143556fe7f19fde5868413fefe1f20041c2"
     }
-  }
+  },
+  "qualified_source_commit": "8a231251abb3ec8b3807946619638c4af2371a27",
+  "Windows_qualification": {
+    "source_checks": 25,
+    "editor_preflight_checks": 6,
+    "native_files": 391,
+    "native_LFS_pointers": 0,
+    "focused_tests": 57,
+    "test_breakdown": {
+      "naming": 19,
+      "AI_profile_references": 11,
+      "previous_native_baseline": 4,
+      "pool_UTF8_cold_provenance": 23
+    },
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "valid_pool_checks": 33,
+    "four_provenance_negatives": "Each correctly FAIL32/33 solely provenance",
+    "full_545_Windows_suite_run": false,
+    "exact_7_GUI_observed": false,
+    "native_gameplay_tested": false,
+    "native_and_entire_overlay_equal_user_confirmed_c3": true,
+    "evidence_sha256": "37c4751173be18060fc7ac40d8028a073926064ee0be4c144360fffc56263863",
+    "evidence_path": "C:\\Users\\ian_c\\Documents\\Codex\\2026-10-30\\task-2\\integration-windows-final-8a23125\\COMBINED-WINDOWS-QUALIFICATION.json",
+    "attribution": "Actual Windows execution/readback relayed by sole Windows owner; cloud did not read that filesystem"
+  },
+  "publication_scope": "Documentation/receipts/inventory-only, exact behavior/native/data/owner-packet bytes equal qualified8a; explicit final equivalence proof recorded externally",
+  "Windows_tested_receipt_sha256": "70b1c7159d225091aa0593290a29cd1e270505c9b5d5c9137a7ae2d7d4b4cbe2"
 }

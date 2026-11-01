@@ -1,3 +1,11 @@
+# Qualified source publication — .7
+
+**Exact qualified source `8a231251abb3ec8b3807946619638c4af2371a27`** passed Windows25source/6editor and57focused tests plus all4provenance negatives, receipt37c4751173be18060fc7ac40d8028a073926064ee0be4c144360fffc56263863. Its underlying Linux-tested source is `715d74579c1e0c1816dcd84219029a2bc34fbcd0` (545tests). Full Windows545 suite, exact.7GUI and nativegameplay remain unrun. All391native and overlay bytes equal user-confirmedc3.
+
+Main is the authoritative source entrypoint. This final publication changes only README/editor/status documentation, qualified receipts and inventory; code/data/owner packets remain byte-exact8a. Final remote/cloud/desktop pins are recorded externally after publication, not self-referentially in this commit. Desktop/launcher synchronization stays with the sole Windows writer and fresh guards. No extra user/UI prompt is required for inherited391bytes.
+
+Earlier held/failure evidence is archived, including the exact70b1c715... receipt read by Windows: history/2026.10.31.7-qualified-8a23125/qualification.json. Current scope: ../docs/QUALIFIED-SOURCE-20261031-7.json. The following source-preparation handoff remains historical; its Main holds/pendingWindows flags are superseded by the exactqualified8a result above, not silently relabeled.
+
 # Corrected Source Edition .7 — new combined Windows staging pin
 
 Branch `dlva/integration/pool-optional-map-20261101`. **Tested source `715d74579c1e0c1816dcd84219029a2bc34fbcd0`**, including same faction owner's exact inventory correction **`d73d8b4a8ce5e741b4c255928d4d27085bb6806f`**. The final branch tip adds evidence only; read its exact remote HEAD and use that full pin for staging/preflight. Main/cloud/desktop/launcher remain **`c8881a316448547b57436c8ca2e889a7af652ec4`** until the new combined Windows/negative gates pass. This handoff does not authorize promotion by association with earlier8e18 results.

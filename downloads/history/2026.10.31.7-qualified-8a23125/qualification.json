@@ -1,0 +1,146 @@
+{
+  "schema": "dlva-pool-map-qualified-source-candidate/1",
+  "status": "PASS_CORRECTED_SOURCE_PENDING_COMBINED_WINDOWS",
+  "edition": "2026.10.31.7",
+  "branch": "dlva/integration/pool-optional-map-20261101",
+  "tested_source_commit": "715d74579c1e0c1816dcd84219029a2bc34fbcd0",
+  "baseline_main": "c8881a316448547b57436c8ca2e889a7af652ec4",
+  "prior_held_candidate": "08d4c263f4eb8806a79ce6b90cac67b5d4cc0fc6",
+  "canonical_cloud_root": "/workspace/Deus-Lo-Vult",
+  "actual_candidate_worktree": "/workspace/dlva-faction-naming-20261101",
+  "source_files_bound": 2172,
+  "source_Git_LFS_binding": {
+    "blob_bytes": 2072,
+    "materialized_lfs": 100
+  },
+  "included_sources": [
+    {
+      "workstream": "dynamic_faction_pool",
+      "commit": "d73d8b4a8ce5e741b4c255928d4d27085bb6806f",
+      "branch": "dlva/registry/faction-pool-provenance-inventory-v1",
+      "owner_thread": "01a18eec-24f6-747c-9014-8368387860da",
+      "scope": "Same-owner correction includes prior UTF-8/loader work plus exact4-source inventory and typed row/payload validation"
+    },
+    {
+      "workstream": "optional_anatolian_review",
+      "commit": "a8e3ef4ef87ad10f4b2628ce04140f71f407c11f",
+      "implementation_commit": "430d333b3fb3af06d015b07af8b3142efedcc13d",
+      "branch": "dlva/map/anatolian-region-pilot",
+      "owner_thread": "01a18ee9-1470-77e6-b8de-0b3663bd00dd",
+      "scope": "OPTIONAL REVIEW ONLY, .5 e394 baseline only; not applied to .7; promotable=false"
+    }
+  ],
+  "unit_tests": {
+    "executed": 545,
+    "passed": 545,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "source_unchanged": true
+  },
+  "source_checks": 25,
+  "editor_preflight_checks": 6,
+  "pool_tests_passed": 23,
+  "pool_valid_full_verifier_checks": 33,
+  "provenance_correction": {
+    "status": "OBSERVED_PROVENANCE_COMPLETENESS_DEFECT_CLOSED_AT_OWNER_PIN",
+    "owner_pin": "d73d8b4a8ce5e741b4c255928d4d27085bb6806f",
+    "verifier_sha256": "b06c3c19472cbc9c66e683bcec08c71ae7ab3faf73d61527539546da4f0ebc1a",
+    "exact_downloaded_Git_paths": [
+      "repository-manifest.json",
+      "config/campaign-bookmarks.json",
+      "historical-registry/faction-registry.json",
+      "historical-registry/tables/sources.csv"
+    ],
+    "uploaded_workbook_separately_pinned": true,
+    "valid_full_checks": 33,
+    "pool_encoding_cold_provenance_tests": 23,
+    "frozen_and_cold_contexts_each": {
+      "valid_original_and_reordered": 2,
+      "invalid_full_verifier_cases_rejected": 12,
+      "typed_shape_probes_rejected_before_receipt_directed_reads": 33
+    },
+    "integrated_original_four_probes": "Each FAIL32/33 solely provenance; workbook pin remainsTrue; source unchanged",
+    "Windows_owner_component_receipt_sha256": "84d8685ed76835a76fc9001196700eb845ef01548385bc097f8be2c54e529e3a",
+    "new_combined_candidate_Windows_passed": false,
+    "Main_promotion": "HOLD pending new combined pin Windows/negative gates",
+    "scope": "Bounded expected-inventory and payload-consistency validation; not general hostile-repository/remote-attestation/historical/native certification"
+  },
+  "owner_component_Windows_passed": true,
+  "actual_new_combined_candidate_Windows_passed": false,
+  "overall_candidate_qualified": false,
+  "Main_promotion": "HOLD pending actual new combined Windows checks+fournegativeprobes",
+  "prior_8e18_partial_Windows": {
+    "pin": "8e18fb6042a9d8582c4ad4d5c43bb81008224f42",
+    "source_checks": 25,
+    "editor_checks": 6,
+    "focused_tests": 51,
+    "overall_qualified": false,
+    "not_qualified_by_association": true
+  },
+  "unchanged_evidence_reused": {
+    "AI_93_actor_output_equivalence": "Exact loader and all inputs unchanged; prior d7 baseline/candidate scenario,XML,report byteidentity retained",
+    "optional_map": "All33packetfiles exacta8/code430d and baselineinputs unchanged; prior26consumer+13regressions+18scope/reversal checks and Windows430d receipt reused, not called a new rerun"
+  },
+  "native_files": 391,
+  "native_files_changed": 0,
+  "native_scenarios_maps_ownership_slots_profiles_registry_overlay_unchanged": true,
+  "canonical_registry_records": 366,
+  "native_slots": 93,
+  "research_design_nodes": 526,
+  "map_packet_applied": false,
+  "map_packet_promotable": false,
+  "prototype_F03_and_held_campaign_publication_included": false,
+  "new_archives_created": false,
+  "prior_archive_Git_objects_preserved": true,
+  "native_runtime_tested": false,
+  "exact_new_GUI_observed": false,
+  "history": {
+    "original_4fe_false_success_outcomes_retained": true,
+    "old_held_qualification_archive": "downloads/history/2026.10.31.7-held-08d4c263/qualification.json",
+    "old_held_qualification_sha256": "69ada1dde493dfbec9cd8939342a94ff20edd6d20ad6faabf9a7594c614617d2",
+    "older_UTF8_failures_and_true_valid_cold_passes_not_relabelled": true
+  },
+  "artifacts": {
+    "downloads/dlva-source-only-2026.10.31.7.unit-tests.json": {
+      "bytes": 1960,
+      "sha256": "d729b4b17e6556d8910141ed9a4b72e5a67174a95ee8c8ad6ac4351b4c474ef6"
+    },
+    "downloads/dlva-source-only-2026.10.31.7.unit-tests.log": {
+      "bytes": 85858,
+      "sha256": "c87cef3311fcb5fec9213d73b5776629f7a0156b52e810ce2f59b36aa7ceab46"
+    },
+    "downloads/dlva-source-only-2026.10.31.7.source-verifier.json": {
+      "bytes": 270897,
+      "sha256": "fd48cb4fe1632881fe76b8ad61fb0f541a805e00f6a55580bc01ec5f80d66810"
+    },
+    "downloads/dlva-source-only-2026.10.31.7.source-allowlist.json": {
+      "bytes": 674957,
+      "sha256": "6883c873c2a8750616ea0a5fc52a490349c0b445b897ef5583ac3a536d3febca"
+    },
+    "downloads/dlva-source-only-2026.10.31.7.editor-preflight.json": {
+      "bytes": 9708,
+      "sha256": "da2262d720ed84f52cd3a3377c49d259c5db30d32042d91de69b6e8de003eab6"
+    },
+    "downloads/dlva-source-only-2026.10.31.7.pool-regressions.log": {
+      "bytes": 4795,
+      "sha256": "b0933e003b1ddb7509975b9f478e7172c81f3c6b03d418d941489fa289f93544"
+    },
+    "downloads/dlva-source-only-2026.10.31.7.provenance-integrated-negatives.json": {
+      "bytes": 1949,
+      "sha256": "e6ed0ddc5894cdbd256012a462f092a8de89f96ea2831923a605f85fea7ce5b0"
+    },
+    "downloads/dlva-source-only-2026.10.31.7.provenance-frozen-matrix.json": {
+      "bytes": 4023,
+      "sha256": "931884da79bdb18d29010cae745a4a59b6613db3544c5b855a1333a5f94f7f0a"
+    },
+    "downloads/dlva-source-only-2026.10.31.7.provenance-cold-matrix.json": {
+      "bytes": 4021,
+      "sha256": "1bf0ddb845e1be85b2bc246f38d2f632b7b720370648afa2dd475dcbabe9d1ae"
+    },
+    "downloads/dlva-source-only-2026.10.31.7.provenance-independent-tests.log": {
+      "bytes": 4794,
+      "sha256": "ed79dfcca7f44c7732051f6b94898143556fe7f19fde5868413fefe1f20041c2"
+    }
+  }
+}
