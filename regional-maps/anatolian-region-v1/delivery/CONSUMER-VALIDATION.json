@@ -1,0 +1,109 @@
+{
+  "status": "PASS",
+  "qualification": "offline_source_candidate_only",
+  "checks": {
+    "pinned_391_native_inputs_and_metadata_exact": true,
+    "receipt_is_held_review_on_exact_baseline": true,
+    "receipt_native_and_metadata_scope_explicit": true,
+    "candidate_receipt_inventory_complete": true,
+    "all_delivered_payload_hashes_match": true,
+    "captured_input_bindings_match": true,
+    "native_uncompressed_type2_24bit_exact_frame": true,
+    "native_png_exact": true,
+    "all_1874_definition_names_settlements_colors_complete": true,
+    "full_native_diff_equals_64_unique_ledger_pixels": true,
+    "all_changes_only_source_to_existing_target_color": true,
+    "only_two_crosswalk_area_values_changed_all_contract_fields_retained": true,
+    "every_region_area_agrees_including_inactive_and_wasteland": true,
+    "ids_active_regions_and_1844_town_625_port_marker_arrays_unchanged": true,
+    "protected_mask_artifact_reconstructed": true,
+    "all_marker_rings_features_river_rings_coast_rings_and_barriers_exact": true,
+    "core_projects_from_captured_scholarly_coordinates": true,
+    "independent_buffer_policy_exactly_matches_native_diff": true,
+    "documented_core_gains_its_existing_region_without_moving_town": true,
+    "full_captured_site_extent_samples_in_bithynium": true,
+    "both_changed_regions_remain_single_town_connected_components": true,
+    "protected_eregli_town_port_same_region_route_retained": true,
+    "no_region_adjacency_added_or_lost": true,
+    "all_547_assignments_retained_existing_ids_only": true,
+    "exact_native_reverse_to_qualified_baseline_bytes": true,
+    "crosswalk_reversal_exact_and_390_other_native_files_bound": true
+  },
+  "baseline_commit": "e39441e0552e20cfdfa2eb29151af509b75e2e60",
+  "candidate_native_sha256": "3852c7d2e70c39e2340f7afe086235b3bb647ed0dc9bd6715f65c04ed1ce1d53",
+  "changed_pixels": 64,
+  "before": {
+    "Eregli_Province": {
+      "tiles": 2061,
+      "components_4connected": 1,
+      "town_component_tiles": 2061,
+      "bbox_image_xy": [
+        3406,
+        783,
+        3502,
+        885
+      ],
+      "axis_ratio": 4.933641815294208,
+      "perimeter_grid_edges": 490,
+      "maximum_inscribed_diameter_tiles": 20.0
+    },
+    "Bithynium_Province": {
+      "tiles": 77,
+      "components_4connected": 1,
+      "town_component_tiles": 77,
+      "bbox_image_xy": [
+        3428,
+        797,
+        3438,
+        805
+      ],
+      "axis_ratio": 1.3964458060917386,
+      "perimeter_grid_edges": 40,
+      "maximum_inscribed_diameter_tiles": 8.0
+    }
+  },
+  "after": {
+    "Eregli_Province": {
+      "tiles": 1997,
+      "components_4connected": 1,
+      "town_component_tiles": 1997,
+      "bbox_image_xy": [
+        3406,
+        783,
+        3502,
+        885
+      ],
+      "axis_ratio": 4.83461708761576,
+      "perimeter_grid_edges": 514,
+      "maximum_inscribed_diameter_tiles": 20.0
+    },
+    "Bithynium_Province": {
+      "tiles": 141,
+      "components_4connected": 1,
+      "town_component_tiles": 141,
+      "bbox_image_xy": [
+        3418,
+        797,
+        3438,
+        807
+      ],
+      "axis_ratio": 2.736000850254236,
+      "perimeter_grid_edges": 64,
+      "maximum_inscribed_diameter_tiles": 8.246211251235321
+    }
+  },
+  "adjacency_added": [],
+  "adjacency_removed": [],
+  "physical_and_ownership_data_unchanged": true,
+  "native_compilation_tested": false,
+  "editor_render_tested": false,
+  "native_gameplay_tested": false,
+  "inherited_core_marker_offset_tiles": 8.670098363034368,
+  "source_site_extent_checked_samples": 27,
+  "holds": [
+    "Eregli inland town vs Black Sea port identity/placement unresolved",
+    "Serres/Thasos identity and placement unresolved; all pixels retained",
+    "Pleiades supplies core geography, not a historical frontier",
+    "Bithynium inherited town offset retained; no marker relocation"
+  ]
+}
