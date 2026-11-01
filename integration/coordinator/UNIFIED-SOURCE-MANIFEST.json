@@ -23,7 +23,8 @@
     "dynamic_faction_pool": "d73d8b4a8ce5e741b4c255928d4d27085bb6806f",
     "optional_anatolian_review": "a8e3ef4ef87ad10f4b2628ce04140f71f407c11f",
     "old_world_region_increment": "84c87b9cbfe206e95dd3ffd777f56fb6fdd7b347",
-    "old_world_feature_coverage": "a856a6279b71890f10970788756f1956aaa2517a"
+    "old_world_feature_coverage": "a856a6279b71890f10970788756f1956aaa2517a",
+    "Greenland_surface": "7d0e65f97b8da88dc9c293823b8e06937c83bbeb"
   },
   "campaign_research": [
     {
@@ -71,7 +72,8 @@
     "native_geography_changed": true,
     "region_map_amendment_applied": true,
     "held_packet_flag_scope": "map_packet_applied=false refers to immutable optional packets; the new exact84c region/feature amendment is active in this candidate.",
-    "kizilirmak_map_amendment_applied": true
+    "kizilirmak_map_amendment_applied": true,
+    "greenland_surface_amendment_applied": true
   },
   "optional_J04": {
     "implementation": "017f585085ce465d80041c6aaa63f300790ee0c2",
@@ -398,5 +400,17 @@
       "world/maps/base/map_features.tga"
     ],
     "parent_region_receipt": "validation/region-map-amendment-b3/changes.json"
+  },
+  "greenland_surface_amendment": {
+    "baseline": "2c455baa0cf690614ab8d91005bbd7e52983fe13",
+    "receipt": "validation/greenland-surface-v1/RECIPE.json",
+    "owner_commit": "7d0e65f97b8da88dc9c293823b8e06937c83bbeb",
+    "profile": "supported-centres-land-only-platforms-v1",
+    "packet_inventory_sha256": "e7e1ed26be4ef3801344bd41a709f284159c741172cd10a513a9ab0d1a2835a9",
+    "changed_native_paths": [
+      "world/maps/base/map_heights.tga",
+      "world/maps/base/map_heights.hgt",
+      "world/maps/base/map_roughness.tga"
+    ]
   }
 }

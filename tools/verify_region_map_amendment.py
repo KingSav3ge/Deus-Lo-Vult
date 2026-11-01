@@ -425,6 +425,10 @@ def reconstruct(root=ROOT):
     root = Path(root)
     current = strict_json(read_file(root, 'CURRENT-BUILD.json'))
     require(type(current) is dict, 'Current build must be a JSON object')
+    greenland_report = None
+    if current.get('greenland_surface_amendment'):
+        from verify_greenland_map_amendment import unwind
+        current, greenland_report = unwind(root, current)
     current, prefix_features, prefix_report = unwind_kizilirmak(root, current)
     require(current.get('region_map_amendment') == RECEIPT,
             'The b3 region amendment profile is not selected')
@@ -510,6 +514,8 @@ def reconstruct(root=ROOT):
     if prefix_report is not None:
         report['upstream_Kizilirmak_amendment'] = prefix_report
         report['total_changed_feature_pixels_from_b3'] = 207
+    if greenland_report is not None:
+        report['upstream_Greenland_surface_amendment'] = greenland_report
     return Predecessor(baseline, restored, restored_cw, report, region_contract, restored_features)
 
 

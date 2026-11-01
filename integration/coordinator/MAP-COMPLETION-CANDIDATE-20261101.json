@@ -1,193 +1,222 @@
 {
-  "status": "PASS_KIZILIRMAK_COMBINED_LINUX_PENDING_WINDOWS",
+  "status": "GREENLAND_COMBINED_SOURCE_WINDOWS_PASS_CLEAN_PIN_PENDING",
   "baseline_Main": "b3b84e4b88bbbea56fdfe12614a154b691132b3d",
-  "owner_commit": "a856a6279b71890f10970788756f1956aaa2517a",
-  "edition": "2026.11.01.1",
-  "region_amendment": "validation/region-map-amendment-b3/changes.json",
+  "accepted_Old_World_commit": "2c455baa0cf690614ab8d91005bbd7e52983fe13",
+  "owner_commit": "7d0e65f97b8da88dc9c293823b8e06937c83bbeb",
   "native_files": 391,
-  "changed_native_files": 2,
-  "unchanged_native_files": 389,
-  "changed_region_pixels": 3134,
-  "changed_region_RGB_bytes": 9402,
-  "changed_feature_pixels": 207,
-  "changed_feature_channel_bytes": 229,
-  "area_changes": [
-    {
-      "index": 347,
-      "region": "Eregli_Province",
-      "before_tiles": 2061,
-      "after_tiles": 1553
-    },
-    {
-      "index": 418,
-      "region": "Nusaybin_Province",
-      "before_tiles": 196,
-      "after_tiles": 157
-    },
-    {
-      "index": 430,
-      "region": "Taif_Province",
-      "before_tiles": 5782,
-      "after_tiles": 3880
-    },
-    {
-      "index": 756,
-      "region": "Bithynium_Province",
-      "before_tiles": 77,
-      "after_tiles": 431
-    },
-    {
-      "index": 799,
-      "region": "Antiochia_Arabis_Province",
-      "before_tiles": 345,
-      "after_tiles": 384
-    },
-    {
-      "index": 822,
-      "region": "Tios_Province",
-      "before_tiles": 120,
-      "after_tiles": 274
-    },
-    {
-      "index": 921,
-      "region": "Inapha_Province",
-      "before_tiles": 6097,
-      "after_tiles": 7999
-    },
-    {
-      "index": 1662,
-      "region": "DLVA8_EA_Northern_Russia_10_Region",
-      "before_tiles": 2846,
-      "after_tiles": 2160
-    },
-    {
-      "index": 1674,
-      "region": "DLVA8_EA_Northern_Russia_22_Region",
-      "before_tiles": 3013,
-      "after_tiles": 3699
-    }
-  ],
-  "Bolu_Tios_native_applied": true,
-  "Bolu_Tios_user_choice": {
-    "from_index": 347,
-    "from_region": "Eregli_Province",
-    "to_index": 822,
-    "to_region": "Tios_Province",
-    "image_xy": [
-      3417,
-      790
-    ],
-    "game_xy": [
-      3417,
-      1249
-    ],
-    "user_message": "01a19728-afed-76c7-b38c-10a3e7dc5d6a"
-  },
-  "full_combined_source25": "PASS_25_WITH_SCIPY_IMPORTS_BLOCKED",
-  "combined_Windows": "PENDING_EXACT_PUBLISHED_SUCCESSOR",
-  "exact_editor_open": "PENDING_AFTER_DEFERRED_GREENLAND",
-  "Kizilirmak_feature_coverage": "201_CELL_SOURCE_EXPERIMENT_AND_GLOBAL_BANK_GATE_PASS",
-  "whole_OldWorld_complete": false,
+  "Greenland_changed_native_files": 3,
+  "Greenland_unchanged_native_files": 388,
+  "total_changed_native_files_from_b3": 5,
+  "unchanged_native_files_from_b3": 386,
+  "default_prefix": "tools/verify_greenland_map_amendment.py",
+  "explicit_platform_profile": "supported-centres-land-only-platforms-v1",
+  "native_Windows_receipt_sha256": "bb6baf80c33e5c480ca11e7eab71990927d74f9dfd0ae475ae8ed71e5c67660b",
+  "current_exact_editor_open": false,
   "native_navigation_gameplay": false,
   "frozen_owner_and_historical_evidence_modified": false,
-  "source_library_actions": 0,
   "new_archives": 0,
-  "combined_Linux_root_tests": {
-    "tests": 616,
-    "failures": 0,
-    "errors": 0,
-    "skips": 0,
-    "runtime": "Python3.13.5 Linux",
-    "test_scope": "Current root tests; distinct from optional source/prototype and full Windows suites"
-  },
-  "qualification_record": "downloads/kizilirmak-integration-20261101/qualification.json",
-  "prior_84c_component_Windows": {
-    "status": "PASS_SCOPED_COMPONENT_ONLY",
-    "native_checks": 40,
-    "full_reference_checks": 34,
-    "physical_checks": 16,
-    "regressions": 12,
-    "receipt_sha256": "4f4b69123ad04896d2d42772ec49fe317ffee30bfa9371d1eab8f1f81b434901",
-    "cold_both_TGA_and_CW_byte_exact": true,
-    "PNG_decoded_RGB_exact_encoded_identity_not_claimed": true,
-    "all_other_389_native_freshly_hashed": true,
-    "SciPy": "Explicit existing component-QA cache; not a default source/preflight/launcher dependency.",
-    "raw_scope_sha256": "7e5cb496727d3c1dfc0236b3f9864b6aff456f7ae21b473b566dae2509d60f38",
-    "static_review_sha256": "6f9c585d473bf8384be44d51c94b4d786a895479de42c76c9b774235b46249a5"
-  },
-  "region_owner_commit": "84c87b9cbfe206e95dd3ffd777f56fb6fdd7b347",
-  "feature_coverage_owner_commit": "a856a6279b71890f10970788756f1956aaa2517a",
-  "accepted_integration_predecessor": "b2bc11f4b32ddcc8e771ec8c8ffe50a3b9dd406d",
-  "Kizilirmak_new_pixels": 201,
-  "Kizilirmak_new_channel_bytes": 223,
-  "component_Windows": {
-    "native_checks": 40,
-    "actual_Kizilirmak_checks": 39,
-    "explicit_normalized_European_parent_reference_checks": 34,
-    "physical_checks": 16,
-    "regressions": 16,
-    "errors": 0,
-    "skips": 0,
-    "cold_both_TGA_and_CW_byte_exact": true,
-    "receipt": {
-      "bytes": 7042,
-      "sha256": "2bd89136863de36c4aa58b7d9752e294040f733793768d98956570dc16e322a7"
-    },
-    "raw_scope_sha256": "bd95939d5cedc22d1cb9ec9684ce680a49058c8652754bcfbefb3f116cd76cfa",
-    "source": "SoleWindowsowner attestation, not cloud reading of local files"
-  },
-  "independent_access_Windows": {
-    "checks": 65,
-    "site_holds": 0,
-    "failures": 0,
-    "receipt": {
-      "bytes": 32423,
-      "sha256": "9b41b49fa7d359fde53cd74a238af76422f8b8984e5e941440be8eaf36b60aa7"
-    },
-    "all12_generic_opportunities_join_local_banks_escaping_global_land": true,
-    "global_physical_components_before_blue_cyan": [
-      743,
-      743,
-      743
+  "historical_accepted_Old_World_admission": {
+    "status": "PASS_KIZILIRMAK_COMBINED_LINUX_PENDING_WINDOWS",
+    "baseline_Main": "b3b84e4b88bbbea56fdfe12614a154b691132b3d",
+    "owner_commit": "a856a6279b71890f10970788756f1956aaa2517a",
+    "edition": "2026.11.01.1",
+    "region_amendment": "validation/region-map-amendment-b3/changes.json",
+    "native_files": 391,
+    "changed_native_files": 2,
+    "unchanged_native_files": 389,
+    "changed_region_pixels": 3134,
+    "changed_region_RGB_bytes": 9402,
+    "changed_feature_pixels": 207,
+    "changed_feature_channel_bytes": 229,
+    "area_changes": [
+      {
+        "index": 347,
+        "region": "Eregli_Province",
+        "before_tiles": 2061,
+        "after_tiles": 1553
+      },
+      {
+        "index": 418,
+        "region": "Nusaybin_Province",
+        "before_tiles": 196,
+        "after_tiles": 157
+      },
+      {
+        "index": 430,
+        "region": "Taif_Province",
+        "before_tiles": 5782,
+        "after_tiles": 3880
+      },
+      {
+        "index": 756,
+        "region": "Bithynium_Province",
+        "before_tiles": 77,
+        "after_tiles": 431
+      },
+      {
+        "index": 799,
+        "region": "Antiochia_Arabis_Province",
+        "before_tiles": 345,
+        "after_tiles": 384
+      },
+      {
+        "index": 822,
+        "region": "Tios_Province",
+        "before_tiles": 120,
+        "after_tiles": 274
+      },
+      {
+        "index": 921,
+        "region": "Inapha_Province",
+        "before_tiles": 6097,
+        "after_tiles": 7999
+      },
+      {
+        "index": 1662,
+        "region": "DLVA8_EA_Northern_Russia_10_Region",
+        "before_tiles": 2846,
+        "after_tiles": 2160
+      },
+      {
+        "index": 1674,
+        "region": "DLVA8_EA_Northern_Russia_22_Region",
+        "before_tiles": 3013,
+        "after_tiles": 3699
+      }
     ],
-    "same_color_only_splits": [
-      329,
-      757,
-      859
+    "Bolu_Tios_native_applied": true,
+    "Bolu_Tios_user_choice": {
+      "from_index": 347,
+      "from_region": "Eregli_Province",
+      "to_index": 822,
+      "to_region": "Tios_Province",
+      "image_xy": [
+        3417,
+        790
+      ],
+      "game_xy": [
+        3417,
+        1249
+      ],
+      "user_message": "01a19728-afed-76c7-b38c-10a3e7dc5d6a"
+    },
+    "full_combined_source25": "PASS_25_WITH_SCIPY_IMPORTS_BLOCKED",
+    "combined_Windows": "PENDING_EXACT_PUBLISHED_SUCCESSOR",
+    "exact_editor_open": "PENDING_AFTER_DEFERRED_GREENLAND",
+    "Kizilirmak_feature_coverage": "201_CELL_SOURCE_EXPERIMENT_AND_GLOBAL_BANK_GATE_PASS",
+    "whole_OldWorld_complete": false,
+    "native_navigation_gameplay": false,
+    "frozen_owner_and_historical_evidence_modified": false,
+    "source_library_actions": 0,
+    "new_archives": 0,
+    "combined_Linux_root_tests": {
+      "tests": 616,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "runtime": "Python3.13.5 Linux",
+      "test_scope": "Current root tests; distinct from optional source/prototype and full Windows suites"
+    },
+    "qualification_record": "downloads/kizilirmak-integration-20261101/qualification.json",
+    "prior_84c_component_Windows": {
+      "status": "PASS_SCOPED_COMPONENT_ONLY",
+      "native_checks": 40,
+      "full_reference_checks": 34,
+      "physical_checks": 16,
+      "regressions": 12,
+      "receipt_sha256": "4f4b69123ad04896d2d42772ec49fe317ffee30bfa9371d1eab8f1f81b434901",
+      "cold_both_TGA_and_CW_byte_exact": true,
+      "PNG_decoded_RGB_exact_encoded_identity_not_claimed": true,
+      "all_other_389_native_freshly_hashed": true,
+      "SciPy": "Explicit existing component-QA cache; not a default source/preflight/launcher dependency.",
+      "raw_scope_sha256": "7e5cb496727d3c1dfc0236b3f9864b6aff456f7ae21b473b566dae2509d60f38",
+      "static_review_sha256": "6f9c585d473bf8384be44d51c94b4d786a895479de42c76c9b774235b46249a5"
+    },
+    "region_owner_commit": "84c87b9cbfe206e95dd3ffd777f56fb6fdd7b347",
+    "feature_coverage_owner_commit": "a856a6279b71890f10970788756f1956aaa2517a",
+    "accepted_integration_predecessor": "b2bc11f4b32ddcc8e771ec8c8ffe50a3b9dd406d",
+    "Kizilirmak_new_pixels": 201,
+    "Kizilirmak_new_channel_bytes": 223,
+    "component_Windows": {
+      "native_checks": 40,
+      "actual_Kizilirmak_checks": 39,
+      "explicit_normalized_European_parent_reference_checks": 34,
+      "physical_checks": 16,
+      "regressions": 16,
+      "errors": 0,
+      "skips": 0,
+      "cold_both_TGA_and_CW_byte_exact": true,
+      "receipt": {
+        "bytes": 7042,
+        "sha256": "2bd89136863de36c4aa58b7d9752e294040f733793768d98956570dc16e322a7"
+      },
+      "raw_scope_sha256": "bd95939d5cedc22d1cb9ec9684ce680a49058c8652754bcfbefb3f116cd76cfa",
+      "source": "SoleWindowsowner attestation, not cloud reading of local files"
+    },
+    "independent_access_Windows": {
+      "checks": 65,
+      "site_holds": 0,
+      "failures": 0,
+      "receipt": {
+        "bytes": 32423,
+        "sha256": "9b41b49fa7d359fde53cd74a238af76422f8b8984e5e941440be8eaf36b60aa7"
+      },
+      "all12_generic_opportunities_join_local_banks_escaping_global_land": true,
+      "global_physical_components_before_blue_cyan": [
+        743,
+        743,
+        743
+      ],
+      "same_color_only_splits": [
+        329,
+        757,
+        859
+      ],
+      "all_split_pieces_and_own_town_global_component": 47,
+      "Sinop_town_port_retains_same_region_global_cyan_connectivity": true,
+      "additional_crossings_justified": false,
+      "producer_imports_or_native_writes": false,
+      "engine_movement_or_flow_claimed": false
+    },
+    "coarse_centre_height_limits": {
+      "maximum_positive_step_m": 447.589294,
+      "accumulated_positive_rise_m": 6863.035461,
+      "physical_flow_certified": false,
+      "height_edit_justified": false
+    },
+    "remaining_gates": [
+      "Exact combined source/default Windows admission",
+      "Same-owner deferred Greenland ice-surface correction after acceptedOldWorld source gates",
+      "Final combined editor opening; gameplay/navigation separate"
     ],
-    "all_split_pieces_and_own_town_global_component": 47,
-    "Sinop_town_port_retains_same_region_global_cyan_connectivity": true,
-    "additional_crossings_justified": false,
-    "producer_imports_or_native_writes": false,
-    "engine_movement_or_flow_claimed": false
+    "major_mainstem_screen": {
+      "status": "NO_FURTHER_DEMONSTRATED_KIZILIRMAK_SCALE_OMISSION_IN_SAMPLED_SCOPE",
+      "sampled_in_frame_groups": 17,
+      "out_of_frame_groups": 8,
+      "out_of_frame_are_passes": false,
+      "all_selected_NE50_samples_within2_native_cells": true,
+      "NE10_Niger_feature843_part6": "Additional parallel inland-delta side-channel; common mainstem, all15otherNE10parts andall12NE50parts represented. No correction justified by source-scale difference alone.",
+      "receipt_sha256": "620ddced2060236f94e040bd41309ec2e5e573fefff2e8cf5766041633253adb",
+      "whole_map_or_gameplay_certified": false,
+      "source": "Attributed sole Windows review; no cloud read of local file."
+    },
+    "combined_Linux_integration_tests": {
+      "tests": 104,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "full616not_repeated": true
+    }
   },
-  "coarse_centre_height_limits": {
-    "maximum_positive_step_m": 447.589294,
-    "accumulated_positive_rise_m": 6863.035461,
-    "physical_flow_certified": false,
-    "height_edit_justified": false
-  },
-  "remaining_gates": [
-    "Exact combined source/default Windows admission",
-    "Same-owner deferred Greenland ice-surface correction after acceptedOldWorld source gates",
-    "Final combined editor opening; gameplay/navigation separate"
-  ],
-  "major_mainstem_screen": {
-    "status": "NO_FURTHER_DEMONSTRATED_KIZILIRMAK_SCALE_OMISSION_IN_SAMPLED_SCOPE",
-    "sampled_in_frame_groups": 17,
-    "out_of_frame_groups": 8,
-    "out_of_frame_are_passes": false,
-    "all_selected_NE50_samples_within2_native_cells": true,
-    "NE10_Niger_feature843_part6": "Additional parallel inland-delta side-channel; common mainstem, all15otherNE10parts andall12NE50parts represented. No correction justified by source-scale difference alone.",
-    "receipt_sha256": "620ddced2060236f94e040bd41309ec2e5e573fefff2e8cf5766041633253adb",
-    "whole_map_or_gameplay_certified": false,
-    "source": "Attributed sole Windows review; no cloud read of local file."
-  },
-  "combined_Linux_integration_tests": {
-    "tests": 104,
+  "combined_source_qualification": {
+    "affected_tests": 119,
     "failures": 0,
     "errors": 0,
     "skips": 0,
-    "full616not_repeated": true
+    "default_source_checks": 25,
+    "SciPy_explicitly_blocked": true,
+    "unsealed_asset_preflight_checks": 5,
+    "clean_pin_preflight": "REQUIRED_AFTER_GIT_OWNER_SEAL",
+    "receipt": "reports/coordinator/greenland-source-admission.json"
   }
 }

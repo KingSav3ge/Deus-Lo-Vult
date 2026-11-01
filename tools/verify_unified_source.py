@@ -226,6 +226,20 @@ def verify(root=ROOT):
             require(not m.get('kizilirmak_map_amendment')
                     and not native_choice.get('kizilirmak_map_amendment_applied'),
                     'Unselected Kizilirmak profile declared active')
+        if b.get('greenland_surface_amendment'):
+            from verify_greenland_map_amendment import BASELINE as GR_BASE, OWNER as GR_OWNER, RECEIPT as GR_RECEIPT, PROFILE as GR_PROFILE, PACKET_SHA, NAMES, NATIVE
+            require(region_amendment is not None and region_amendment.report.get(
+                    'upstream_Greenland_surface_amendment', {}).get('status') == 'PASS_EXACT_2C_GREENLAND_ROLLBACK'
+                    and m.get('greenland_surface_amendment') == {
+                        'baseline': GR_BASE, 'receipt': GR_RECEIPT, 'owner_commit': GR_OWNER,
+                        'profile': GR_PROFILE, 'packet_inventory_sha256': PACKET_SHA,
+                        'changed_native_paths': [NATIVE+n for n in NAMES]}
+                    and native_choice.get('greenland_surface_amendment_applied') is True,
+                    'Explicit Greenland predecessor/model/platform profile differs')
+        else:
+            require(not m.get('greenland_surface_amendment')
+                    and not native_choice.get('greenland_surface_amendment_applied'),
+                    'Unselected Greenland profile declared active')
         false_flags(native_choice, ['map_packet_applied'])
         false_flags(m['held_merged_map_source'], ['canonical_native_applied'])
         require(m['held_merged_map_source'].get('qualification_not_inferred_from_merge') is True,
@@ -382,7 +396,7 @@ def verify(root=ROOT):
                     require(stream_record(stream) == record and record['sha256'] == J04_PACKET,
                             'retained archive bytes differ')
             require(set(candidate['maps']) == {'map_heights.tga', 'map_heights.hgt', 'map_roughness.tga'}
-                    and all(row['before_sha256'] == native['world/maps/base/'+name]['sha256']
+                    and all(row['before_sha256'] == historical_native['world/maps/base/'+name]['sha256']
                             for name, row in candidate['maps'].items()), 'held packet baseline differs')
             finish(stage, {'attachment_files': len(inventory['files']),
                            'historical_packet_sha256': J04_PACKET, 'archive_hydration_required': False,
@@ -397,7 +411,7 @@ def verify(root=ROOT):
                 require(archive.read('CANDIDATE.json') == path(folder+'/CANDIDATE.json').read_bytes(), 'J04 ZIP manifest differs')
                 for name, row in candidate['maps'].items():
                     member = 'data/world/maps/base/'+name
-                    require(row['before_sha256'] == native['world/maps/base/'+name]['sha256'], 'J04 requires different active baseline bytes')
+                    require(row['before_sha256'] == historical_native['world/maps/base/'+name]['sha256'], 'J04 requires different historical baseline bytes')
                     with archive.open(member) as stream:
                         actual = stream_record(stream)
                     require(actual == hash_record({'bytes': row['bytes'], 'sha256': row['after_sha256']}), 'J04 ZIP terrain bytes differ')
