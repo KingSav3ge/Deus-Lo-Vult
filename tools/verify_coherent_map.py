@@ -16,6 +16,7 @@ from PIL import Image
 from scipy import ndimage as ndi
 
 from verify_old_world_map import BASELINE, FOLDER, labels, edges, sha, read
+import verify_european_feature_increment as european
 
 EXPECTED_AREAS={430:(5782,3880),921:(6097,7999),347:(2061,1553),756:(77,431),822:(120,274),
                 1662:(2846,2160),1674:(3013,3699),418:(196,157),799:(345,384)}
@@ -36,8 +37,9 @@ def verify(root):
           hashlib.sha256(original).hexdigest()==receipt['before_sha256']=='ec1166297a0bfce02a06cc3ee2e87040a3c9e6274e8d7a2685f025664d23ec9c')
     check('candidate_matches_exact_reviewed_bytes_and_own_receipt',sha(path)==receipt['after_sha256']==EXPECTED_MAP_SHA)
     check('exact_391_native_inventory',set(p.relative_to(root/'data').as_posix() for p in (root/'data').rglob('*') if p.is_file())==set(source_build['native_data']) and len(source_build['native_data'])==391)
-    check('all_390_other_native_files_exact_b3',all(p=='world/maps/base/map_regions.tga' or
+    check('all_389_other_native_files_exact_b3',all(p in {'world/maps/base/map_regions.tga','world/maps/base/map_features.tga'} or
           ((root/'data'/p).stat().st_size==v['bytes'] and sha(root/'data'/p)==v['sha256']) for p,v in source_build['native_data'].items()))
+    check('combined_six_pixel_feature_increment_scope_and_reversal',european.verify(root,full_references=False)['status']=='PASS')
     before=np.asarray(Image.open(base/'map_regions.tga').convert('RGB'));after=np.asarray(Image.open(path).convert('RGB'))
     check('exact_native_frame_header_trailer',before.shape==after.shape==(2040,4080,3) and len(original)==len(raw)==24969644 and original[:18]==raw[:18] and original[24969618:]==raw[24969618:])
     check('derived_PNG_decoded_pixels_match',np.array_equal(after,np.asarray(Image.open(root/'map_regions.native.png').convert('RGB'))))

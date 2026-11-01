@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "baseline_commit": "b3b84e4b88bbbea56fdfe12614a154b691132b3d",
+  "checks": {
+    "exact_b3_build_snapshot_metadata": true,
+    "exact_b3_crosswalk_snapshot_metadata": true,
+    "exact_current_b3_source_and_original_region_bytes": true,
+    "candidate_matches_exact_reviewed_bytes_and_own_receipt": true,
+    "exact_391_native_inventory": true,
+    "all_389_other_native_files_exact_b3": true,
+    "combined_six_pixel_feature_increment_scope_and_reversal": true,
+    "exact_native_frame_header_trailer": true,
+    "derived_PNG_decoded_pixels_match": true,
+    "exact_3134_pixels_and_five_ID_pairs": true,
+    "exact_9402_raw_channel_bytes": true,
+    "unique_ledger_exact_actual_delta": true,
+    "every_ledger_before_after_RGB_independently_matches": true,
+    "Taif_exact_whole_satellite_not_connector": true,
+    "exact_reviewed_inland_satellite_1662": true,
+    "exact_reviewed_inland_satellite_418": true,
+    "noncoastal_changes_have_zero_marker_feature_coast_barrier_hits": true,
+    "coastal_carrier_amendment_has_zero_marker_pixel_feature_barrier_hits": true,
+    "approved_amendment_is_exact_154_cell_coastal_component": true,
+    "all_marker_pixels_and_water_geometry_exact": true,
+    "baseline_area_430": true,
+    "baseline_area_921": true,
+    "baseline_area_347": true,
+    "baseline_area_756": true,
+    "baseline_area_822": true,
+    "baseline_area_1662": true,
+    "baseline_area_1674": true,
+    "baseline_area_418": true,
+    "baseline_area_799": true,
+    "only_nine_areas_and_one_approved_port_association_change": true,
+    "exact_declared_unchanged_port_association": true,
+    "all_1874_native_definitions_IDs_RGBs_complete": true,
+    "legal_palette_every_active_inactive_area_exact": true,
+    "1844_town_625_port_pixel_bijection_and_affiliation": true,
+    "nine_changed_regions_single_town_components": true,
+    "Bolu_identity_core_inside_correct_town_connected_district": true,
+    "exact_declared_whole_map_adjacency_delta": true,
+    "all_547_fixture_assignments_and_positions_preserved": true,
+    "exact_raw_TGA_reversal_including_header_trailer": true,
+    "exact_CRLF_crosswalk_reversal": true
+  },
+  "changed_pixels": 3134,
+  "changed_raw_TGA_bytes": 9402,
+  "pairs": {
+    "347->756": 354,
+    "347->822": 153,
+    "418->799": 39,
+    "430->921": 1902,
+    "1662->1674": 686
+  },
+  "protected_cells": 5532323,
+  "amended_region_carrier_cells": 154,
+  "unchanged_port_image_xy": [
+    3417,
+    790
+  ],
+  "adjacency_added": [
+    [
+      330,
+      756
+    ],
+    [
+      330,
+      822
+    ],
+    [
+      346,
+      756
+    ],
+    [
+      753,
+      756
+    ]
+  ],
+  "adjacency_removed": [
+    [
+      330,
+      347
+    ],
+    [
+      346,
+      347
+    ],
+    [
+      347,
+      822
+    ],
+    [
+      430,
+      919
+    ],
+    [
+      1662,
+      1664
+    ]
+  ],
+  "candidate_map_sha256": "6c490c73f9c91825a142a27f801f6f8efeb794d8c631a15d4c1e5269e8c50419",
+  "source25_integration": "REQUIRED_NOT_WAIVED",
+  "editor_opened": false,
+  "native_gameplay_tested": false
+}

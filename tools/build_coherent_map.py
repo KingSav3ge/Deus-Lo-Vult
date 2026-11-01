@@ -10,6 +10,7 @@ from PIL import Image
 from scipy import ndimage as ndi
 
 import build_bolu_district as bolu
+import build_european_feature_increment as european
 from verify_old_world_map import labels, edges, BASELINE, FOLDER, sha
 
 
@@ -37,7 +38,7 @@ def build(root,output):
     if sha(snapshot/'CURRENT-BUILD.json')!='b8875279a25830ad074cbc473159124587c6ab9b59ed28f388520e3b784bba4c' or sha(snapshot/'CURRENT-REGION-CROSSWALK.json')!='45edac643488fe285635e8daad9bc2ff973ec703118eb74412883d9d5c8813fe':
         raise ValueError('Exact b3 metadata snapshots required')
     build=json.loads((snapshot/'CURRENT-BUILD.json').read_text(encoding='utf-8'))
-    for name in ['map_heights.hgt','map_heights.tga','map_ground_types.tga','map_roughness.tga','map_features.tga']:
+    for name in ['map_heights.hgt','map_heights.tga','map_ground_types.tga','map_roughness.tga']:
         path=root/'data/world/maps/base'/name;expected=build['native_data']['world/maps/base/'+name]
         if path.stat().st_size!=expected['bytes'] or sha(path)!=expected['sha256']:
             raise ValueError('Exact b3 physical input required: '+name)
@@ -45,7 +46,8 @@ def build(root,output):
     before=np.array(Image.open(source).convert('RGB'));after=before.copy();old_labels=labels(before,rows)
     marker=np.all(before==0,axis=2)|np.all(before==255,axis=2)
     water=np.all(before==[41,140,233],axis=2)
-    feature=np.asarray(Image.open(root/'data/world/maps/base/map_features.tga').convert('RGB'))
+    if sha(snapshot/'map_features.tga')!=european.SOURCE_SHA:raise ValueError('Exact b3 feature snapshot required')
+    feature=np.asarray(Image.open(snapshot/'map_features.tga').convert('RGB'))
     barrier=np.asarray(Image.open(root/'validation/world-redraw-v3/physical-barrier-mask.png').convert('L'))!=0
     protection=ndi.maximum_filter(marker,size=3)|ndi.maximum_filter(np.any(feature!=0,axis=2),size=3)|ndi.maximum_filter(water,size=5)|barrier
     comp,n=ndi.label(old_labels==430);sat=(comp>0)&(comp!=comp[1239,3738])
@@ -94,6 +96,7 @@ def build(root,output):
            'coastal_body_including_port':int(coastal.sum()),'edge_weight':'geodesic km*(1+(absolute height step/400m)^2+mean native roughness/47)',
            'fitted_radius_area_compactness_target':False,'provisional_fixture_locations_not_historical_anchors':True}
     (output/'BOLU-MODEL.json').write_text(json.dumps(model,indent=2)+'\n',encoding='utf-8')
+    european.build(snapshot/'map_features.tga',output/'map_features.tga',output/'EUROPEAN-FEATURE-CORRECTION.json')
     return {k:v for k,v in receipt.items() if k!='pixels'}
 
 

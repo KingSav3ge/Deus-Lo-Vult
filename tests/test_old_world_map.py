@@ -15,6 +15,8 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
 import rebuild_region_body_increment as producer
 import build_coherent_map as coherent_producer
+import build_european_feature_increment as feature_producer
+import verify_european_feature_increment as feature_consumer
 import verify_coherent_map as consumer
 
 
@@ -30,11 +32,12 @@ class OldWorldMapGuards(unittest.TestCase):
             if not p.is_file():continue
             target=dst/p.relative_to(ROOT);target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copy2(p,target)
-        for name in ('CURRENT-BUILD.json','CURRENT-REGION-CROSSWALK.json','map_regions.tga'):
+        for name in ('CURRENT-BUILD.json','CURRENT-REGION-CROSSWALK.json','map_regions.tga','map_features.tga'):
             target=dst/consumer.FOLDER/'baseline'/name;target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copy2(ROOT/consumer.FOLDER/'baseline'/name,target)
         for name in (consumer.FOLDER+'/TAIF-FIRST-CORRECTION.json',
                      consumer.FOLDER+'/COHERENT-REGION-CORRECTIONS.json',
+                     consumer.FOLDER+'/EUROPEAN-FEATURE-CORRECTION.json',
                      'validation/world-redraw-v3/physical-barrier-mask.png'):
             target=dst/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/name,target)
         return dst
@@ -50,6 +53,7 @@ class OldWorldMapGuards(unittest.TestCase):
             self.assertEqual(hashlib.sha256((output/'map_regions.tga').read_bytes()).hexdigest(),
                              '6c490c73f9c91825a142a27f801f6f8efeb794d8c631a15d4c1e5269e8c50419')
             self.assertEqual((output/'CURRENT-REGION-CROSSWALK.json').read_bytes(),(ROOT/'CURRENT-REGION-CROSSWALK.json').read_bytes())
+            self.assertEqual((output/'map_features.tga').read_bytes(),(ROOT/'data/world/maps/base/map_features.tga').read_bytes())
             self.assertTrue(np.array_equal(np.asarray(Image.open(output/'map_regions.native.png')),
                                            np.asarray(Image.open(ROOT/'map_regions.native.png'))))
 
@@ -108,11 +112,25 @@ class OldWorldMapGuards(unittest.TestCase):
 
     def test_coherent_cold_builder_rejects_changed_physical_input(self):
         with tempfile.TemporaryDirectory() as temp:
-            root=self.fixture(temp);p=root/'data/world/maps/base/map_features.tga'
+            root=self.fixture(temp);p=root/'data/world/maps/base/map_ground_types.tga'
             with p.open('r+b') as f:f.seek(30);f.write(b'BAD')
             with self.assertRaisesRegex(ValueError,'Exact b3 physical input required'):
                 coherent_producer.build(root,Path(temp)/'new')
             self.assertFalse((Path(temp)/'new').exists())
+
+    def test_feature_builder_rejects_cumulative_native_input(self):
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaisesRegex(ValueError,'no sequential/cumulative'):
+                feature_producer.build(ROOT/'data/world/maps/base/map_features.tga',Path(temp)/'new.tga',Path(temp)/'receipt.json')
+            self.assertFalse((Path(temp)/'new.tga').exists())
+
+    def test_resealed_extra_feature_pixel_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=self.fixture(temp);p=root/'data/world/maps/base/map_features.tga';image=np.array(Image.open(p).convert('RGB'));image[0,0]=[0,0,255]
+            Image.fromarray(image).save(p,compression=None)
+            receipt=root/consumer.FOLDER/'EUROPEAN-FEATURE-CORRECTION.json';v=json.loads(receipt.read_text(encoding='utf-8'));v['after_sha256']=hashlib.sha256(p.read_bytes()).hexdigest();receipt.write_text(json.dumps(v),encoding='utf-8')
+            with self.assertRaisesRegex(ValueError,'six_disjoint_pixels_exact_whole_frame_scope'):
+                feature_consumer.verify(root,full_references=False)
 
 
 if __name__=='__main__':unittest.main(verbosity=2)
