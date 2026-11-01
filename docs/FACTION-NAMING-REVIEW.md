@@ -1,3 +1,5 @@
+> Selected for Source Edition 2026.10.31.6: c3 Windows file/source gates and Ian’s user-observed map/English-label check passed. The final bookkeeping successor preserves the exact native/editor payload; exact final-source Windows run and canonical sync remain separately scoped. The original owner-branch review below is preserved as provenance.
+
 # Plain-English faction display names: isolated candidate
 
 Baseline: confirmed Source Edition 2026.10.31.5 commit `e39441e0552e20cfdfa2eb29151af509b75e2e60`. Branch: `dlva/factions/display-names-20261101`. This owner-branch candidate does not assign a new combined main edition. The opened Windows testing source remains untouched. A later main publication requires its own edition and successor qualification.

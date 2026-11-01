@@ -1,3 +1,5 @@
+> Current successor scope: the c3 naming candidate passed Windows source/file checks and Ian’s “Map and English labels load correctly” review. Benni safely synchronizes the final published main and existing launcher after a fresh process guard. The prior candidate recipe below is provenance; do not assume a moving branch or a loaded Windows source is already updated. The canonical target remains Documents\DLVA\Deus-Lo-Vult\data; campaign Ascendance_Editing.
+
 # Stable source and existing Campaign Editor
 
 The sole Windows owner reuses the hydrated staging clone. Preserve the legacy donor checkout and its untracked originals until the guarded cutover is verified. The editor source is the selected clone's **data** subfolder and campaign **Ascendance_Editing**. The global faction definitions remain at **data/descr_sm_factions.txt**.

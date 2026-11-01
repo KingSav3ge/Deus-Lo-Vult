@@ -1,4 +1,6 @@
-# Unified source readiness — 2026.10.31.5
+> Current Source Edition 2026.10.31.6: qualified c3 English naming payload and user-observed map/labels; .5 fallback completed desktop cutover/parity and map/faction-load confirmation. See WINDOWS-VALIDATION-STATUS.md for exact scope. Earlier dated readiness notes below are preserved history and do not override the newer qualified facts. Native gameplay remains unqualified.
+
+# Unified source readiness — 2026.10.31.6
 
 Use the [root README](../README.md) for the hydrated source workflow and actual qualification/publication record. Main becomes authoritative for this edition after publication. Merged PR history and inherited `.30.3` metadata do not themselves qualify the merged tree. This delivery is source-only; playability remains unverified.
 

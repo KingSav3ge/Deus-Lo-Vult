@@ -1,3 +1,5 @@
+> Current milestone: .5 parity/cutover and c3 naming consumer confirmation are complete. The qualified English naming successor changes exactly2native text files, preserves other389native files, and excludes the isolated allegiance prototype/held terrain. Current status is README.md and WINDOWS-VALIDATION-STATUS.md; dated consolidation notes below remain provenance.
+
 # Unified DLVA source coordination
 
 Main is the single authoritative branch. This unification preserves Ian's canonical merge history at `8e4ba57525628fe1b90dde069320ab0758678154` and the prior integration `17cbbca3514a994a5b7ceae774050034c6e61159`, accepteddependency0f and featurebranchmergeef51. Current included/excluded scope is integration/coordinator/UNIFIED-SOURCE-MANIFEST.json; root README is the entrypoint.

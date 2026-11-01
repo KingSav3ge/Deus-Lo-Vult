@@ -1,6 +1,6 @@
 {
-  "checkpoint": "dlva-source-edition-20261031.5",
-  "status": "isolated_English_faction_naming_candidate_editor_successor_NOT_RUN",
+  "checkpoint": "dlva-source-edition-20261031.6",
+  "status": "source_editor_checkpoint_English_names_user_observed_at_c3_native_payload_equivalent",
   "counts": {
     "region_definitions": 1874,
     "retained_source_region_IDs": 1803,
@@ -1614,7 +1614,7 @@
   "runtime_verified_playable": false,
   "runtime_map_compatibility": "validation/runtime-map-compatibility/changes.json",
   "map_refinement": "validation/map-refinement-v1/changes.json",
-  "edition": "2026.10.31.5",
+  "edition": "2026.10.31.6",
   "qualification": "source_editor_checkpoint",
   "components": {
     "map": "river-source-refinement-v1",
@@ -1631,15 +1631,16 @@
     "maps": "Canonical391 native files unchanged to614; merged terrain work held; J04 OPTIONAL REVIEW not applied",
     "source_library": "Public metadata/provenance only; no restricted donor code or new Library materialization",
     "editor_diagnostics": "PR16 read-only capture labeling correction; original PR15 host execution reported; current-source editor rendering not observed",
-    "portable_source_corrections": "Explicit UTF-8 JSON and POSIX receipt paths; simulated regressions only, Windows identity/symlink holds remain"
+    "portable_source_corrections": "Explicit UTF-8 JSON and POSIX receipt paths; simulated regressions only, Windows identity/symlink holds remain",
+    "faction_display_names": "Qualified naming candidate c3:28 reviewed titles/65 documented exceptions; native formal-only, ST basic, roster/registry composed"
   },
   "native_data_changed_from_previous_edition": true,
   "distribution_origin": {
     "actual_branch": "main",
-    "preparation_branch": "dlva/integration/source-sync-20261031-5",
-    "canonical_main_before_unification": "200029477beb0729b9524b1fd76ed9d76c35b48a",
-    "integration_anchor": "2da8dc524bc776ac9597148eee5fc1d7f5f18360",
-    "state": "hydrated_source_only_no_new_archives",
+    "preparation_branch": "dlva/integration/english-naming-20261101",
+    "canonical_main_before_unification": "e39441e0552e20cfdfa2eb29151af509b75e2e60",
+    "integration_anchor": "c3c65620efc9f6dae44c2a634983bab413c43160",
+    "state": "qualified_English_naming_hydrated_source_successor",
     "publication_identity": "Final source/artifact/main identities recorded externally after sealing; no self-reference",
     "prior_qualified_source_artifact": "2a1a29f399e667917f46456db9054938c9b698c5"
   },
@@ -1664,6 +1665,36 @@
     "tested_editor_baseline": "e39441e0552e20cfdfa2eb29151af509b75e2e60",
     "candidate_scope": "Two native localization files plus presentation mirrors/exports; geography and scenarios unchanged",
     "successor_editor_render_observed": false,
-    "native_runtime_tested": false
+    "native_runtime_tested": false,
+    "qualified_naming_source": "c3c65620efc9f6dae44c2a634983bab413c43160",
+    "candidate_editor_render_user_observed": true,
+    "final_edition_exact_source_render_observed": false,
+    "native_payload_equivalent_to_qualified_source": true
+  },
+  "editor_qualification": {
+    "qualified_source": "c3c65620efc9f6dae44c2a634983bab413c43160",
+    "user_observation": {
+      "text": "Map and English labels load correctly",
+      "observer": "Ian",
+      "scope": "Isolated naming-review-c3c6562 data, Ascendance_Editing; prompted specifically for no duplicate England prefix",
+      "tool_observed": false,
+      "receipt_sha256": "a19414a581803d7da7ceb9b0d05576b493b4a09a8730c498e1008e60ea2500ab"
+    },
+    "Windows_checks": {
+      "naming_tests": 19,
+      "source_checks": 25,
+      "naming_checks": 5,
+      "editor_asset_checks": 6,
+      "map_refinement_checks": 8,
+      "runtime_map_reconstruction_checks": 18
+    },
+    "Windows_source": "Existing sole Windows owner relay; local Windows reports not independently read in cloud",
+    "post_render_preflight_sha256": "ec3efddb524e02b7df05e9f06325b57442470b7fd3177d548a74876e39f433af",
+    "independent_value_only_audit_sha256": "018f1e272d60a352194ad826a7826226b4340f8f4a609c1c66b2c1479cecb577",
+    "native_payload_equivalence_to_qualified_source": true,
+    "final_edition_exact_source_Windows_run": false,
+    "final_edition_exact_source_GUI_observed": false,
+    "full_Windows_suite_claimed": false,
+    "native_gameplay_certified": false
   }
 }

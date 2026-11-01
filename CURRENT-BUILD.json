@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "checkpoint": "dlva-source-edition-20261031.5",
-  "status": "isolated_English_faction_naming_candidate_editor_successor_NOT_RUN",
+  "checkpoint": "dlva-source-edition-20261031.6",
+  "status": "source_editor_checkpoint_English_names_user_observed_at_c3_native_payload_equivalent",
   "source_branch": "map-regions/world-redraw-review",
   "source_commit": "ede21662659ffbc1c99af6525df7245969a09404",
   "source_archive_sha256": "9ffcf2958735b0e8d73190a39910baf60864963a6f782a269a7b2dfdb9eda5e5",
@@ -1652,7 +1652,7 @@
       "failure": "0xC00000FD in WORLD::determine_faction_status at world.cpp:6076/6101; user reports Castile start crash."
     }
   },
-  "edition": "2026.10.31.5",
+  "edition": "2026.10.31.6",
   "qualification": "source_editor_checkpoint",
   "components": {
     "map": "river-source-refinement-v1",
@@ -1669,11 +1669,12 @@
     "maps": "Canonical391 native files unchanged to614; merged terrain work held; J04 OPTIONAL REVIEW not applied",
     "source_library": "Public metadata/provenance only; no restricted donor code or new Library materialization",
     "editor_diagnostics": "PR16 read-only capture labeling correction; original PR15 host execution reported; current-source editor rendering not observed",
-    "portable_source_corrections": "Explicit UTF-8 JSON and POSIX receipt paths; simulated regressions only, Windows identity/symlink holds remain"
+    "portable_source_corrections": "Explicit UTF-8 JSON and POSIX receipt paths; simulated regressions only, Windows identity/symlink holds remain",
+    "faction_display_names": "Qualified naming candidate c3:28 reviewed titles/65 documented exceptions; native formal-only, ST basic, roster/registry composed"
   },
   "combined_source": {
-    "previous_primary_commit": "200029477beb0729b9524b1fd76ed9d76c35b48a",
-    "owner_integration_commit": "2da8dc524bc776ac9597148eee5fc1d7f5f18360",
+    "previous_primary_commit": "e39441e0552e20cfdfa2eb29151af509b75e2e60",
+    "owner_integration_commit": "c3c65620efc9f6dae44c2a634983bab413c43160",
     "reviewed_owner_commits": {
       "map_regions": "44f92c752120861f9bbd288d551dd012f3271d72",
       "ai_personalities": "6e8fdf2c19b95cc04fa11e03b5b51ffd356e601d",
@@ -1685,12 +1686,13 @@
       "campaign_input_completeness": "f73a52063f83a2481a30c95968c77d6e8f96ce44",
       "union_research": "e28d4506c047423ffeaaf95c1a29ee4634999199",
       "native_trait_tooling": "f374158fe083e8411c37e6669fe68c18baf3abb2",
-      "editor_diagnostics": "2da8dc524bc776ac9597148eee5fc1d7f5f18360"
+      "editor_diagnostics": "2da8dc524bc776ac9597148eee5fc1d7f5f18360",
+      "faction_display_names": "c3c65620efc9f6dae44c2a634983bab413c43160"
     },
     "coordination_record": "config/dlva-coordination.json",
-    "input_anchor_commit": "200029477beb0729b9524b1fd76ed9d76c35b48a",
+    "input_anchor_commit": "c3c65620efc9f6dae44c2a634983bab413c43160",
     "candidate_manifest": "integration/coordinator/SOURCE-CANDIDATE-20261031.json",
-    "previous_qualified_candidate_commit": "2a1a29f399e667917f46456db9054938c9b698c5"
+    "previous_qualified_candidate_commit": "e39441e0552e20cfdfa2eb29151af509b75e2e60"
   },
   "runtime_source_preflight": "reports/coordinator/runtime-source-preflight.json",
   "runtime_identity_capture": "tools/capture_runtime_identity.py",
@@ -1702,10 +1704,10 @@
   ],
   "distribution_origin": {
     "actual_branch": "main",
-    "preparation_branch": "dlva/integration/source-sync-20261031-5",
-    "canonical_main_before_unification": "200029477beb0729b9524b1fd76ed9d76c35b48a",
-    "integration_anchor": "2da8dc524bc776ac9597148eee5fc1d7f5f18360",
-    "state": "hydrated_source_only_no_new_archives",
+    "preparation_branch": "dlva/integration/english-naming-20261101",
+    "canonical_main_before_unification": "e39441e0552e20cfdfa2eb29151af509b75e2e60",
+    "integration_anchor": "c3c65620efc9f6dae44c2a634983bab413c43160",
+    "state": "qualified_English_naming_hydrated_source_successor",
     "publication_identity": "Final source/artifact/main identities recorded externally after sealing; no self-reference",
     "prior_qualified_source_artifact": "2a1a29f399e667917f46456db9054938c9b698c5"
   },
@@ -1731,6 +1733,36 @@
     "tested_editor_baseline": "e39441e0552e20cfdfa2eb29151af509b75e2e60",
     "candidate_scope": "Two native localization files plus presentation mirrors/exports; geography and scenarios unchanged",
     "successor_editor_render_observed": false,
-    "native_runtime_tested": false
+    "native_runtime_tested": false,
+    "qualified_naming_source": "c3c65620efc9f6dae44c2a634983bab413c43160",
+    "candidate_editor_render_user_observed": true,
+    "final_edition_exact_source_render_observed": false,
+    "native_payload_equivalent_to_qualified_source": true
+  },
+  "editor_qualification": {
+    "qualified_source": "c3c65620efc9f6dae44c2a634983bab413c43160",
+    "user_observation": {
+      "text": "Map and English labels load correctly",
+      "observer": "Ian",
+      "scope": "Isolated naming-review-c3c6562 data, Ascendance_Editing; prompted specifically for no duplicate England prefix",
+      "tool_observed": false,
+      "receipt_sha256": "a19414a581803d7da7ceb9b0d05576b493b4a09a8730c498e1008e60ea2500ab"
+    },
+    "Windows_checks": {
+      "naming_tests": 19,
+      "source_checks": 25,
+      "naming_checks": 5,
+      "editor_asset_checks": 6,
+      "map_refinement_checks": 8,
+      "runtime_map_reconstruction_checks": 18
+    },
+    "Windows_source": "Existing sole Windows owner relay; local Windows reports not independently read in cloud",
+    "post_render_preflight_sha256": "ec3efddb524e02b7df05e9f06325b57442470b7fd3177d548a74876e39f433af",
+    "independent_value_only_audit_sha256": "018f1e272d60a352194ad826a7826226b4340f8f4a609c1c66b2c1479cecb577",
+    "native_payload_equivalence_to_qualified_source": true,
+    "final_edition_exact_source_Windows_run": false,
+    "final_edition_exact_source_GUI_observed": false,
+    "full_Windows_suite_claimed": false,
+    "native_gameplay_certified": false
   }
 }

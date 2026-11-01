@@ -423,7 +423,26 @@ def verify(root=ROOT):
                     and windows['current_edition'] == m['edition']
                     and windows['current_edition_Windows_validation'] == 'NOT_RUN',
                     'historical Windows failure or current unrun state differs')
-            false_flags(windows, ['desktop_backup_performed', 'desktop_cutover_performed', 'native_game_tested'])
+            false_flags(windows, ['native_game_tested'])
+            if windows.get('qualified_naming_source'):
+                qualified = windows['qualified_naming_source']
+                require(qualified['commit'] == 'c3c65620efc9f6dae44c2a634983bab413c43160'
+                        and qualified['Windows_checks'] == {
+                            'naming_tests': 19, 'source_checks': 25, 'naming_checks': 5,
+                            'editor_asset_checks': 6, 'map_refinement_checks': 8,
+                            'runtime_map_reconstruction_checks': 18}
+                        and qualified['full_Windows_suite_claimed'] is False
+                        and qualified['user_observation']['text'] == 'Map and English labels load correctly'
+                        and qualified['user_observation']['tool_observed'] is False
+                        and qualified['user_observation']['receipt_sha256'] ==
+                            'a19414a581803d7da7ceb9b0d05576b493b4a09a8730c498e1008e60ea2500ab'
+                        and windows['desktop_backup_performed'] is True
+                        and windows['desktop_cutover_performed'] is True
+                        and windows['desktop_cutover_source_commit'] ==
+                            'e39441e0552e20cfdfa2eb29151af509b75e2e60',
+                        'Scoped naming qualification or completed stable cutover evidence differs')
+            else:
+                false_flags(windows, ['desktop_backup_performed', 'desktop_cutover_performed'])
             finish(stage)
     except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError, struct.error, zipfile.BadZipFile, RuntimeError) as error:
         checks[stage] = False
