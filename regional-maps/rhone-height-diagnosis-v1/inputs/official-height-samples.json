@@ -1,0 +1,86 @@
+{
+  "source": "Swiss federal geo.admin.ch point-height service",
+  "documentation_url": "https://docs.geo.admin.ch/access-data/get-point-height.html",
+  "captured_utc": "2026-11-01T02:48:14.026251+00:00",
+  "attribution": "\u00a9swisstopo",
+  "method": "Documented GET height endpoint, explicit EPSG:2056 LV95; geographic transform; modern terrain observations only.",
+  "vertical_datum": "Not supplied in point responses; no sub-metre cross-datum accuracy inferred",
+  "source_ancestry_caution": "Independent service/retrieval, not proof of statistically independent underlying surveys versus Terrarium EU-DEM sources.",
+  "measurements": [
+    {
+      "name": "lower_native_centre",
+      "native_image_xy": [
+        2975.0,
+        693.0
+      ],
+      "wgs84_lon_lat": [
+        7.194865138161233,
+        46.17693275308413
+      ],
+      "lv95_easting_northing": [
+        2581174.3897079383,
+        1113969.877406416
+      ],
+      "url": "https://api3.geo.admin.ch/rest/services/height?easting=2581174.390&northing=1113969.877&sr=2056",
+      "request_coordinate_rounding_m": 0.001,
+      "status": 200,
+      "height_m": 476.1,
+      "raw_body_utf8": "{\"height\":\"476.1\"}\n",
+      "body_sha256": "8dba3073e3aec3dd141f61779c9e6d135874f7da3c9db1116e070da8964675d8",
+      "headers": {
+        "content-type": "application/json",
+        "date": "Sun, 01 Nov 2026 02:48:13 GMT"
+      }
+    },
+    {
+      "name": "higher_native_centre",
+      "native_image_xy": [
+        2974.0,
+        693.0
+      ],
+      "wgs84_lon_lat": [
+        7.133583911405039,
+        46.17693275308413
+      ],
+      "lv95_easting_northing": [
+        2576442.0579297543,
+        1113986.4986952813
+      ],
+      "url": "https://api3.geo.admin.ch/rest/services/height?easting=2576442.058&northing=1113986.499&sr=2056",
+      "request_coordinate_rounding_m": 0.001,
+      "status": 200,
+      "height_m": 1811.2,
+      "raw_body_utf8": "{\"height\":\"1811.2\"}\n",
+      "body_sha256": "63cc390c99ac0519aeea5afa61c1b1951f53506296a60471838f622ca91a3b3f",
+      "headers": {
+        "content-type": "application/json",
+        "date": "Sun, 01 Nov 2026 02:48:13 GMT"
+      }
+    },
+    {
+      "name": "nearest_frozen_Swiss_curve_to_higher_centre",
+      "native_image_xy": [
+        2974.432410305351,
+        693.5993601210627
+      ],
+      "wgs84_lon_lat": [
+        7.1479469086370395,
+        46.14747600956177
+      ],
+      "lv95_easting_northing": [
+        2577539.032044365,
+        1110707.7087131208
+      ],
+      "url": "https://api3.geo.admin.ch/rest/services/height?easting=2577539.032&northing=1110707.709&sr=2056",
+      "request_coordinate_rounding_m": 0.001,
+      "status": 200,
+      "height_m": 460.0,
+      "raw_body_utf8": "{\"height\":\"460.0\"}\n",
+      "body_sha256": "9bc859067e26703dc349fb4b125650b6a7e39b560e05e1a748799da4e5bc4792",
+      "headers": {
+        "content-type": "application/json",
+        "date": "Sun, 01 Nov 2026 02:48:13 GMT"
+      }
+    }
+  ]
+}
