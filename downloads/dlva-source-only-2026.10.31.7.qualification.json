@@ -141,6 +141,22 @@
     "downloads/dlva-source-only-2026.10.31.7.provenance-independent-tests.log": {
       "bytes": 4794,
       "sha256": "ed79dfcca7f44c7732051f6b94898143556fe7f19fde5868413fefe1f20041c2"
+    },
+    "downloads/dlva-source-only-2026.10.31.7.PUBLICATION-EQUIVALENCE.json": {
+      "bytes": 3031,
+      "sha256": "f3638a729c95d172a70c19e06bcf6b83634e70192e28713e26dab90d2c51b2b8"
+    },
+    "downloads/dlva-source-only-2026.10.31.7.publication-source-verifier.json": {
+      "bytes": 270897,
+      "sha256": "fd48cb4fe1632881fe76b8ad61fb0f541a805e00f6a55580bc01ec5f80d66810"
+    },
+    "downloads/dlva-source-only-2026.10.31.7.publication-editor-preflight.json": {
+      "bytes": 9708,
+      "sha256": "06df4a49a8883d6d55acc67a385bc8d74f5de55916846b10e7412734daf3966d"
+    },
+    "downloads/dlva-source-only-2026.10.31.7.WINDOWS-QUALIFICATION.json": {
+      "bytes": 2898,
+      "sha256": "57b11b561843b9ac97e2bcb63a77683dfa846444d56cba890b1f39b6f44f720e"
     }
   },
   "qualified_source_commit": "8a231251abb3ec8b3807946619638c4af2371a27",
@@ -170,5 +186,14 @@
     "attribution": "Actual Windows execution/readback relayed by sole Windows owner; cloud did not read that filesystem"
   },
   "publication_scope": "Documentation/receipts/inventory-only, exact behavior/native/data/owner-packet bytes equal qualified8a; explicit final equivalence proof recorded externally",
-  "Windows_tested_receipt_sha256": "70b1c7159d225091aa0593290a29cd1e270505c9b5d5c9137a7ae2d7d4b4cbe2"
+  "Windows_tested_receipt_sha256": "70b1c7159d225091aa0593290a29cd1e270505c9b5d5c9137a7ae2d7d4b4cbe2",
+  "publication": {
+    "source_commit": "8a344df7a562ab8755c4c4887b14204d59846633",
+    "qualified_behavior_source": "8a231251abb3ec8b3807946619638c4af2371a27",
+    "scope": "Exact docs/receipts/inventory-only diff; no behavior/native/owner-packet changes",
+    "source_checks_passed": 25,
+    "clean_git_editor_preflight_checks_passed": 6,
+    "equivalence_receipt": "dlva-source-only-2026.10.31.7.PUBLICATION-EQUIVALENCE.json",
+    "final_remote_Main_cloud_desktop_pins": "Recorded externally after publication; no self-reference or parity receipt commit loop"
+  }
 }
