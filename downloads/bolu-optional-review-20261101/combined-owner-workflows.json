@@ -1,0 +1,209 @@
+{
+  "status": "PASS_COMBINED_OWNER_WORKFLOWS",
+  "tested_source_commit": "be06ce1f673c741da2017ecb4c9cbcfa9565c23e",
+  "explicit_source_control": "/workspace/Deus-Lo-Vult",
+  "source_control_commit": "cd25dcbf4a99e652f0adf759a3afed986041047a",
+  "strict_packet_members": 75,
+  "candidate_checks": 28,
+  "area_checks": 24,
+  "cold_candidate_checks": 28,
+  "cold_area_checks": 24,
+  "physical_and_baseline_reconstruction": {
+    "status": "PASS",
+    "full_receipt": "candidate-physical-and-baseline-reconstruction.json"
+  },
+  "test_suites": [
+    {
+      "suite": "map",
+      "executed": 24,
+      "passed": 24
+    },
+    {
+      "suite": "annex",
+      "executed": 11,
+      "passed": 11
+    }
+  ],
+  "semantic_checks": 15,
+  "cold_exact_payloads": {
+    "candidate/map_regions.tga": {
+      "bytes": 24969644,
+      "sha256": "3852c7d2e70c39e2340f7afe086235b3bb647ed0dc9bd6715f65c04ed1ce1d53",
+      "byte_exact": true
+    },
+    "candidate/CURRENT-REGION-CROSSWALK.json": {
+      "bytes": 921976,
+      "sha256": "c552b971c0a854d12c4b259e48de7e8756b3490aaf73bddacf3e7a53d8394198",
+      "byte_exact": true
+    },
+    "changes.json": {
+      "bytes": 13401,
+      "sha256": "3a15bbd439f95e6a31affccc15f1565ea74f1b2f91269a9cb3befbdbb20fcc97",
+      "byte_exact": true
+    }
+  },
+  "cold_area_arrays_byte_exact": 8,
+  "PNG_decoded_pixels_exact": true,
+  "PNG_encoded_byte_identity_claimed": false,
+  "owner_packets_unchanged_after_all_commands": true,
+  "active_native_writes": false,
+  "native_activation_or_access_location_certified": false,
+  "commands": [
+    {
+      "name": "packet-before",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/workspace/dlva-faction-naming-20261101/regional-maps/bolu-core-cd25-v1/verify_packet.py",
+        "--packet",
+        "/workspace/dlva-faction-naming-20261101/regional-maps/bolu-core-cd25-v1"
+      ],
+      "exit_code": 0,
+      "log_sha256": "551c3c0956e019e6d3570d870c85d8b03fe23a6e19b7b8b5252c9a2242501184"
+    },
+    {
+      "name": "delivered-candidate",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/workspace/dlva-faction-naming-20261101/regional-maps/bolu-core-cd25-v1/verify_candidate.py",
+        "--baseline-root",
+        "/workspace/Deus-Lo-Vult",
+        "--delivery",
+        "/workspace/dlva-faction-naming-20261101/regional-maps/bolu-core-cd25-v1/delivery"
+      ],
+      "exit_code": 0,
+      "log_sha256": "a032054bb6d3d4fda36bc98ab4c38af5776eac5f0445e5c89542852266b5b783"
+    },
+    {
+      "name": "delivered-area",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/workspace/dlva-faction-naming-20261101/regional-maps/bolu-core-cd25-v1/verify_area.py",
+        "--baseline-root",
+        "/workspace/Deus-Lo-Vult",
+        "--evidence",
+        "/workspace/dlva-faction-naming-20261101/regional-maps/bolu-core-cd25-v1/area-measured"
+      ],
+      "exit_code": 0,
+      "log_sha256": "f0f41182849b03add4c3321a8f530e69fadc45e8ab988c383d2ef849629565a9"
+    },
+    {
+      "name": "candidate-physical-and-baseline-reconstruction",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/workspace/dlva-faction-naming-20261101/regional-maps/bolu-core-cd25-v1/check_reconstruction.py",
+        "--baseline-root",
+        "/workspace/Deus-Lo-Vult",
+        "--delivery",
+        "/workspace/dlva-faction-naming-20261101/regional-maps/bolu-core-cd25-v1/delivery"
+      ],
+      "exit_code": 0,
+      "log_sha256": "92907f5abcac5f923b2ec74ae9f6f68e7b55fcb2a41eddc4864891afb77e7899"
+    },
+    {
+      "name": "map-regressions",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/workspace/dlva-faction-naming-20261101/regional-maps/bolu-core-cd25-v1",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log_sha256": "95e6168fb121bb5edfdd2601e6f180884d35c6a708ef9e9e51621eeed3cf900b"
+    },
+    {
+      "name": "annex-regressions",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/workspace/dlva-faction-naming-20261101/historical-registry/research/anatolian-place-identities-v1",
+        "-p",
+        "test_annex.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e7bef1dcf0bd0effa141e98b5d333dc3eaf3cfba4abd532986eb515fd62e2d0e"
+    },
+    {
+      "name": "cold-build",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/workspace/dlva-faction-naming-20261101/regional-maps/bolu-core-cd25-v1/build_candidate.py",
+        "--baseline-root",
+        "/workspace/Deus-Lo-Vult",
+        "--output",
+        "/workspace/dlva-bolu-optional-integration-evidence-20261101/cold-candidate"
+      ],
+      "exit_code": 0,
+      "log_sha256": "583d48f135151f15371ad7e15acc3a3281d9e358e1a842e4d12c0eb2938d8580"
+    },
+    {
+      "name": "cold-candidate-consumer",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/workspace/dlva-faction-naming-20261101/regional-maps/bolu-core-cd25-v1/verify_candidate.py",
+        "--baseline-root",
+        "/workspace/Deus-Lo-Vult",
+        "--delivery",
+        "/workspace/dlva-bolu-optional-integration-evidence-20261101/cold-candidate"
+      ],
+      "exit_code": 0,
+      "log_sha256": "a032054bb6d3d4fda36bc98ab4c38af5776eac5f0445e5c89542852266b5b783"
+    },
+    {
+      "name": "cold-area-build",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/workspace/dlva-faction-naming-20261101/regional-maps/bolu-core-cd25-v1/audit_area.py",
+        "--baseline-root",
+        "/workspace/Deus-Lo-Vult",
+        "--output",
+        "/workspace/dlva-bolu-optional-integration-evidence-20261101/cold-area"
+      ],
+      "exit_code": 0,
+      "log_sha256": "bf841c1dc8c60bc1c8daeea5679182333a2ad84bff796fa4a371c684fccf0c8c"
+    },
+    {
+      "name": "cold-area-consumer",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/workspace/dlva-faction-naming-20261101/regional-maps/bolu-core-cd25-v1/verify_area.py",
+        "--baseline-root",
+        "/workspace/Deus-Lo-Vult",
+        "--evidence",
+        "/workspace/dlva-bolu-optional-integration-evidence-20261101/cold-area"
+      ],
+      "exit_code": 0,
+      "log_sha256": "f0f41182849b03add4c3321a8f530e69fadc45e8ab988c383d2ef849629565a9"
+    },
+    {
+      "name": "packet-after",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/workspace/dlva-faction-naming-20261101/regional-maps/bolu-core-cd25-v1/verify_packet.py",
+        "--packet",
+        "/workspace/dlva-faction-naming-20261101/regional-maps/bolu-core-cd25-v1"
+      ],
+      "exit_code": 0,
+      "log_sha256": "551c3c0956e019e6d3570d870c85d8b03fe23a6e19b7b8b5252c9a2242501184"
+    }
+  ]
+}

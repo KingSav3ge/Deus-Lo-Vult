@@ -1,0 +1,15 @@
+# Optional Bolu source integration — native activation held
+
+Branch `dlva/integration/bolu-review-20261101`; tested source `be06ce1f673c741da2017ecb4c9cbcfa9565c23e` on protected Main `cd25dcbf4a99e652f0adf759a3afed986041047a`. Exact map component `9bcc94e2e8485f5b56d116a1a14c5652d467d2ab` and semantic annex `0ecaa4914b05b7d2b574847f873e69e53595ddbb` remain immutable:76mapfiles (75sealedmembers+manifest),9annexfiles,8existingprotectedinputs.
+
+**Source integration judgment: accept optional review source only; hold native activation.** All391 active native files, rootcrosswalk, IDs, coordinates, ownership, AI/registry/overlay/config and existing code/tests remain exactMain. The candidate TGA/crosswalk stay under delivery/candidate. Old430/J04/F03 and other packets are not applied or stacked.
+
+Actual combined Linux:555root tests,24map+11identity regressions,25source+6editorpreflight pass. Strict75packet,28candidate,24area,16physical,18+8exactbaseline-chain and15semantic checks pass. Cold producer→28candidate and area→24consumer pass; nativeTGA/crosswalk/ledger and8area arrays are byte-exact. PNGpixels match; encodedPNGidentity is not asserted. Owner workflows use the exact originalcd25source profile, not silently changed baseline hashes.
+
+Component Windows receipts qualify exact9bcc and0ecaa only: map74817b286f30ff9d2595a55706c869c8c6d93ea65bd9d7e61028ba0f9aa71cdc; identity108464ad3609e8119d75154f96d87c2100ce0d2c4a7f624f7910e9b0ebecfd17. New combined-source Windows qualification remains PENDING; no component result is relabeled as that run. Final publication adds this evidence directory only after the tested source.
+
+The64pixels/192RGBbytes qualify locality-core inclusion, not the entire corridor or a medieval frontier. The inherited marker is8.670098tiles east, elongation worsens1.396→2.736,8Heracleashorecells remain provisional, and the151-edge dry-mask path crosses the unrepresented modern-reference Kizilirmak twice. No site/port binding, access, height/coast/river/crossing change or final faction placement is accepted. A suitable attributable pre-impoundment reach source over33.30–33.55E,39.45–39.70N, registered with uncertainty, is still missing; adjacentAnkaraD7 was rejected.
+
+The current offset is independently correct. Altered/resealed informational scalar reports are not qualified: exact source pin and immutable75-file manifest govern acceptance. This nonblocking standalone-report limitation does not justify a receipt-only owner revision or native promotion. Alias helpers remain research-only: ambiguousEregli returns a set, with unknown validity dates; no automatic ID reassignment or production resolver.
+
+The updated work order applies local geography/layers/region gates before towns/ports, then holdings. Distant refinements do not globally freeze supportedlocaltowns, but no new local area/position is accepted here. Maincd25/Windows/launcher stay unchanged; sameownersretainregion/identity/riverwork. No ZIP, newnativeGUI/gameplay, source-library transaction, sleeping-user prompt or PRapproval.
