@@ -1,0 +1,79 @@
+{
+  "source": "cd25dcbf4a99e652f0adf759a3afed986041047a",
+  "root_bindings": {
+    "CURRENT-BUILD.json": {
+      "bytes": 74253,
+      "sha256": "b8875279a25830ad074cbc473159124587c6ab9b59ed28f388520e3b784bba4c"
+    },
+    "repository-manifest.json": {
+      "bytes": 7663,
+      "sha256": "45deb37d38abc09d495a804cf8e40606be1fd73acc3358c891c28c2a3efc58be"
+    },
+    "regional-maps/world-redraw-review/projection.json": {
+      "bytes": 2774,
+      "sha256": "91930c4453ce83ce23076bd32f57bfebb841d5e42901aa78537d2570cb4a4a3a"
+    },
+    "validation/map-refinement-v1/strategic-crossings.png": {
+      "bytes": 9819,
+      "sha256": "0eb952abe94d858e7158820c6c26e01bafeff6ada561fdde2f79249c0fbaa993"
+    },
+    "validation/map-refinement-v1/gameplay-channel-water.png": {
+      "bytes": 8577,
+      "sha256": "36dd5d7b65257958667d0df164d385a9aa962757368b3fff69d68bf06ef5fd45"
+    },
+    "regional-maps/world-redraw-review/DLVA-world-redraw-method-and-audit-v3.zip": {
+      "bytes": 68049997,
+      "sha256": "514b92eb7e6a1968a1c9d3cc85d00af5bcd2606c6b544d73067a7b4149ad21e8"
+    }
+  },
+  "method_archive": {
+    "path": "regional-maps/world-redraw-review/DLVA-world-redraw-method-and-audit-v3.zip",
+    "bytes": 68049997,
+    "sha256": "514b92eb7e6a1968a1c9d3cc85d00af5bcd2606c6b544d73067a7b4149ad21e8",
+    "members": {
+      "grid/reference-land-with-lakes.npy": {
+        "bytes": 8323328,
+        "sha256": "ccf8f04054f4e5653e1aefa442dbba4624e62dd1db0a56216e8c54f2f93196c7"
+      },
+      "grid/land.npy": {
+        "bytes": 8323328,
+        "sha256": "42eaa93966ce37454806cfcf8a5ad0cb3f9b4e2216656719f27d692aa17ac8b7"
+      },
+      "grid/elevation-metres.npy": {
+        "bytes": 33292928,
+        "sha256": "d4e2ad0273def6e2dffce986cbb2e9764ceea22b7cc8a0294a590610c924872b"
+      },
+      "sources/ne_10m_land.geojson": {
+        "bytes": 9354274,
+        "sha256": "c04e5456de8a91705efa6fd7e78c75887d62284dc7fc9b4a067417d332ef479f"
+      },
+      "sources/ne_10m_rivers_lake_centerlines.geojson": {
+        "bytes": 7307743,
+        "sha256": "bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a"
+      },
+      "engine-audit/topology/gameplay-corridor-routes.json": {
+        "bytes": 31572,
+        "sha256": "950f80caa1368cc1a539a1ed07e08c242b38a65a3439263248eb1f0cd0505bfa"
+      },
+      "terrain-audit/generate_world_terrain.py": {
+        "bytes": 43508,
+        "sha256": "b374baa5f00e42a864df9a86806f08788016d0f4f8988da3db14192221ebe8fc"
+      },
+      "projection.json": {
+        "bytes": 2774,
+        "sha256": "91930c4453ce83ce23076bd32f57bfebb841d5e42901aa78537d2570cb4a4a3a"
+      }
+    }
+  },
+  "date_scope": {
+    "NaturalEarth": "Frozen generalized modern geography; NE10 and NE50 are same-family context, not independent medieval surveys. Original selectors and raw archive bytes retained.",
+    "elevation": "Existing archived modern composite coarse-centre DEM and uniform relief rule; no new independent local elevation accuracy claim. HGT nodes were independently sampled, not necessarily upscaled from this centre grid.",
+    "Pleiades": "Attributed scholarly ancient locality identity/extent. No medieval frontier, territorial possession or exact harbour-site claim. Captured contributor/license fields retained."
+  },
+  "comparison_policy": {
+    "numeric_absolute_tolerance": 1e-05,
+    "native_bits_labels_masks_and_integer_scope": "exact",
+    "supplied_images": "strict delivered bytes/hash; cold PNGs own hashes and decoded pixels, not cross-Pillow encoded byte equality",
+    "geometry": "Native image centres; height physical indices2x+1,2y+1; regional corner boundaries inverse at physical2x,2y. image_y=2039-game_y."
+  }
+}

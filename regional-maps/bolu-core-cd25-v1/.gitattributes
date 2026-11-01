@@ -1,0 +1,11 @@
+# Only the isolated candidate uses LFS. Existing native/source policies stay exact.
+delivery/candidate/*.tga filter=lfs diff=lfs merge=lfs -text
+# Keep new source/evidence reviewable without converting source line endings.
+*.py diff -text
+*.json diff -text
+*.md diff -text
+*.stdout diff -text
+*.stderr diff -text
+.gitattributes diff -text
+# This candidate preserves current source CRLF byte-for-byte.
+delivery/candidate/CURRENT-REGION-CROSSWALK.json whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

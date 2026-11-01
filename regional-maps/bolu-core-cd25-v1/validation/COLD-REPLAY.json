@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "baseline": "cd25dcbf4a99e652f0adf759a3afed986041047a",
+  "actual_platform": "linux",
+  "candidate_comparisons": {
+    "candidate/map_regions.tga": true,
+    "candidate/CURRENT-REGION-CROSSWALK.json": true,
+    "changes.json": true,
+    "CANDIDATE.json": true,
+    "candidate/map_regions.native.png_decoded_pixels": true,
+    "protected-mask.png_decoded_pixels": true
+  },
+  "area_arrays_exact": {
+    "land-fine-land.npy": true,
+    "sea-fine-land.npy": true,
+    "land-labels.npy": true,
+    "land-dry.npy": true,
+    "sea-dry.npy": true,
+    "sea-water.npy": true,
+    "sea-labels.npy": true,
+    "land-water.npy": true
+  },
+  "area_reports_with_unchanged_absolute_tolerance_1e_5": {
+    "AREA-REPORT.json": true,
+    "ROUGHNESS-LOCAL-RULE.json": true,
+    "RIVER-COVERAGE.json": true,
+    "MATERIAL-RIVER-CROSSING.json": true
+  },
+  "cross_platform_png_encoded_byte_identity_claimed": false,
+  "active_native_writes": false,
+  "Windows_qualification": "UNRUN_ON_THIS_SUCCESSOR"
+}
