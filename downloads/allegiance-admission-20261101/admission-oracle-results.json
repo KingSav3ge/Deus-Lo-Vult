@@ -1,0 +1,547 @@
+{
+  "status": "PASS_BOUNDED_ADMISSION_BATCH",
+  "admission_cases_passed": 13,
+  "outside_this_batch": 54,
+  "prior_projection_cases": 14,
+  "distinct_cases_across_two_bounded_batches": 27,
+  "full_owner_protocol_cases_claimed": 0,
+  "recovery_scenarios_executed": 0,
+  "results": [
+    {
+      "id": "accept_not_peace",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "peace_is_observing_until_seal",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "inclusive_deadline_compliance",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "boundary_accept_no_peace_expires",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "silence_expires",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "human_can_refuse",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "no_auto_ban",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "explicit_escalation",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "ban_is_separate",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "same_sanction_new_event_no_repeat",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "ban_without_escalation_rejected",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "uncommitted_penalty_rejected",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "peace_then_subject_rewar",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "peace_then_target_attack_no_presumed_guilt",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "continued_siege_requires_evidence",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "wrong_conflict_peace_rejected",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "old_peace_not_compliance",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "notice_unconfirmed",
+      "status": "PASS_ADMISSION_WITH_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demand_count": 0
+      },
+      "actual_error_codes": [
+        "notice_unconfirmed"
+      ],
+      "rejected_events": [
+        {
+          "event_id": "notice_unconfirmed_e1",
+          "error": "notice_unconfirmed",
+          "domain_clock_sequence_seal_digests_unchanged": true
+        }
+      ],
+      "exact_replays": 0,
+      "accepted_sequence": 0,
+      "native_adapter_calls": 0,
+      "native_commands": 0
+    },
+    {
+      "id": "deadline_not_future",
+      "status": "PASS_ADMISSION_WITH_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demand_count": 0
+      },
+      "actual_error_codes": [
+        "deadline_not_future"
+      ],
+      "rejected_events": [
+        {
+          "event_id": "deadline_not_future_e1",
+          "error": "deadline_not_future",
+          "domain_clock_sequence_seal_digests_unchanged": true
+        }
+      ],
+      "exact_replays": 0,
+      "accepted_sequence": 0,
+      "native_adapter_calls": 0,
+      "native_commands": 0
+    },
+    {
+      "id": "deadline_unsealed_stays_pending",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "incomplete_seal_rejected",
+      "status": "PASS_ADMISSION_WITH_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demands/d1/status": "pending"
+      },
+      "actual_error_codes": [
+        "unconfirmed_completeness"
+      ],
+      "rejected_events": [
+        {
+          "event_id": "incomplete_seal_rejected_e2",
+          "error": "unconfirmed_completeness",
+          "domain_clock_sequence_seal_digests_unchanged": true
+        }
+      ],
+      "exact_replays": 0,
+      "accepted_sequence": 1,
+      "native_adapter_calls": 0,
+      "native_commands": 0
+    },
+    {
+      "id": "new_late_action_rejected",
+      "status": "PASS_ADMISSION_WITH_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demands/d1/status": "expired"
+      },
+      "actual_error_codes": [
+        "late_event_for_sealed_turn"
+      ],
+      "rejected_events": [
+        {
+          "event_id": "new_late_action_rejected_e3",
+          "error": "late_event_for_sealed_turn",
+          "domain_clock_sequence_seal_digests_unchanged": true
+        }
+      ],
+      "exact_replays": 0,
+      "accepted_sequence": 2,
+      "native_adapter_calls": 0,
+      "native_commands": 0
+    },
+    {
+      "id": "sibling_war_allowed",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "directional_hint_preserves_rivalries",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "human_warning_not_veto",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "authority_not_loyalty",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "loyalty_not_authority",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "unknown_loyalty_requires_review",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "crown_terms_not_inherited",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "religion_not_membership",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "papal_event_independent",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "foreign_policy_null",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "foreign_demand_rejected",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "cross_office_demand_rejected",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "leave_invalidates",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "rejoin_fresh_epoch",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "member_successor_stale_loyalty",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "holder_changes_cancel_old_intents",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "dispute_no_elapsed_penalty",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "no_self_target",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "eliminated_actor",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "reincarnation_not_old_actor",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "null_jurisdiction_rejected",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "human_rebellion_explicit",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "adapter_absent_zero_effects",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "profile_change_invalidates_only_matching_office",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "stale_epoch_rejected",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "overlapping_same_subject_demand",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "opposite_subject_demand_distinct",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "sequence_gap",
+      "status": "PASS_ADMISSION_WITH_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demand_count": 0
+      },
+      "actual_error_codes": [
+        "sequence_gap"
+      ],
+      "rejected_events": [
+        {
+          "event_id": "sequence_gap_e1",
+          "error": "sequence_gap",
+          "domain_clock_sequence_seal_digests_unchanged": true
+        }
+      ],
+      "exact_replays": 0,
+      "accepted_sequence": 0,
+      "native_adapter_calls": 0,
+      "native_commands": 0
+    },
+    {
+      "id": "boolean_deadline",
+      "status": "PASS_ADMISSION_WITH_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demand_count": 0
+      },
+      "actual_error_codes": [
+        "invalid_integer"
+      ],
+      "rejected_events": [
+        {
+          "event_id": "boolean_deadline_e1",
+          "error": "invalid_integer",
+          "domain_clock_sequence_seal_digests_unchanged": true
+        }
+      ],
+      "exact_replays": 0,
+      "accepted_sequence": 0,
+      "native_adapter_calls": 0,
+      "native_commands": 0
+    },
+    {
+      "id": "negative_turn",
+      "status": "PASS_ADMISSION_WITH_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demand_count": 0
+      },
+      "actual_error_codes": [
+        "invalid_integer"
+      ],
+      "rejected_events": [
+        {
+          "event_id": "negative_turn_e1",
+          "error": "invalid_integer",
+          "domain_clock_sequence_seal_digests_unchanged": true
+        }
+      ],
+      "exact_replays": 0,
+      "accepted_sequence": 0,
+      "native_adapter_calls": 0,
+      "native_commands": 0
+    },
+    {
+      "id": "wrong_campaign",
+      "status": "PASS_ADMISSION_WITH_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demand_count": 0
+      },
+      "actual_error_codes": [
+        "campaign_mismatch"
+      ],
+      "rejected_events": [
+        {
+          "event_id": "wrong_campaign_e1",
+          "error": "campaign_mismatch",
+          "domain_clock_sequence_seal_digests_unchanged": true
+        }
+      ],
+      "exact_replays": 0,
+      "accepted_sequence": 0,
+      "native_adapter_calls": 0,
+      "native_commands": 0
+    },
+    {
+      "id": "unknown_kind",
+      "status": "PASS_ADMISSION_WITH_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demand_count": 0
+      },
+      "actual_error_codes": [
+        "unknown_event"
+      ],
+      "rejected_events": [
+        {
+          "event_id": "unknown_kind_e1",
+          "error": "unknown_event",
+          "domain_clock_sequence_seal_digests_unchanged": true
+        }
+      ],
+      "exact_replays": 0,
+      "accepted_sequence": 0,
+      "native_adapter_calls": 0,
+      "native_commands": 0
+    },
+    {
+      "id": "replay_after_seal",
+      "status": "PASS_ADMISSION_WITH_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demands/d1/status": "expired"
+      },
+      "actual_error_codes": [],
+      "rejected_events": [],
+      "exact_replays": 1,
+      "accepted_sequence": 2,
+      "native_adapter_calls": 0,
+      "native_commands": 0
+    },
+    {
+      "id": "same_id_changed_payload",
+      "status": "PASS_ADMISSION_WITH_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demands/d1/status": "pending",
+        "/demand_count": 1
+      },
+      "actual_error_codes": [
+        "event_id_payload_conflict"
+      ],
+      "rejected_events": [
+        {
+          "event_id": "same_id_changed_payload_e1",
+          "error": "event_id_payload_conflict",
+          "domain_clock_sequence_seal_digests_unchanged": true
+        }
+      ],
+      "exact_replays": 0,
+      "accepted_sequence": 1,
+      "native_adapter_calls": 0,
+      "native_commands": 0
+    },
+    {
+      "id": "property_order_replay",
+      "status": "PASS_ADMISSION_WITH_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demands/d1/status": "pending",
+        "/demand_count": 1
+      },
+      "actual_error_codes": [],
+      "rejected_events": [],
+      "exact_replays": 1,
+      "accepted_sequence": 1,
+      "native_adapter_calls": 0,
+      "native_commands": 0
+    },
+    {
+      "id": "late_peace_cannot_comply",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "future_seal_horizon_rejected",
+      "status": "PASS_ADMISSION_WITH_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demands/d1/status": "pending"
+      },
+      "actual_error_codes": [
+        "invalid_seal_horizon"
+      ],
+      "rejected_events": [
+        {
+          "event_id": "future_seal_horizon_rejected_e2",
+          "error": "invalid_seal_horizon",
+          "domain_clock_sequence_seal_digests_unchanged": true
+        }
+      ],
+      "exact_replays": 0,
+      "accepted_sequence": 1,
+      "native_adapter_calls": 0,
+      "native_commands": 0
+    },
+    {
+      "id": "shared_conflict_fanout",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "same_sanction_changed_provision_rejected",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "atomic_fresh_reissue",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "failed_reissue_keeps_old_suspended",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "important_subordinates_enter_pool_not_slots",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "shared_ruler_does_not_merge_burgundies",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "unknown_dates_not_auto_placed",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    },
+    {
+      "id": "delayed_seal_uses_deadline_state",
+      "status": "NOT_IMPLEMENTED_IN_ADMISSION_BATCH",
+      "reason": "Outside explicit13case admission/replay batch; prior14projections remain separate."
+    }
+  ],
+  "limits": [
+    "Single bilateral domain envelope projected to its subject finding",
+    "Only ISSUE/ACCEPT/SEAL domain transitions supported by this layer",
+    "No escalation, recovery, general incarnation/terms transition or native persistence",
+    "Envelope integer range2^53-1; existing core clock/epoch range2^31-1 remains narrower",
+    "In-memory transactions/JSON serialization, not durable crash recovery or M2EX save/load"
+  ]
+}

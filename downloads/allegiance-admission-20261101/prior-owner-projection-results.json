@@ -1,0 +1,427 @@
+{
+  "status": "PROJECTED_SUBSET_PASS",
+  "projected_cases_passed": 14,
+  "not_implemented_cases": 53,
+  "full_owner_protocol_cases_passed": 0,
+  "recovery_scenarios_executed": 0,
+  "declared_recovery_scenarios": 12,
+  "results": [
+    {
+      "id": "accept_not_peace",
+      "status": "PASS_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demands/d1/status": "accepted",
+        "/conflicts/c1/state": "war",
+        "/sanction_count": 0
+      },
+      "owner_error_codes": [],
+      "native_calls": 0
+    },
+    {
+      "id": "peace_is_observing_until_seal",
+      "status": "PASS_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demands/d1/status": "observing"
+      },
+      "owner_error_codes": [],
+      "native_calls": 0
+    },
+    {
+      "id": "inclusive_deadline_compliance",
+      "status": "PASS_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demands/d1/status": "complied"
+      },
+      "owner_error_codes": [],
+      "native_calls": 0
+    },
+    {
+      "id": "boundary_accept_no_peace_expires",
+      "status": "PASS_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demands/d1/status": "expired"
+      },
+      "owner_error_codes": [],
+      "native_calls": 0
+    },
+    {
+      "id": "silence_expires",
+      "status": "PASS_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demands/d1/status": "expired"
+      },
+      "owner_error_codes": [],
+      "native_calls": 0
+    },
+    {
+      "id": "human_can_refuse",
+      "status": "PASS_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demands/d1/status": "refused",
+        "/sanction_count": 0
+      },
+      "owner_error_codes": [],
+      "native_calls": 0
+    },
+    {
+      "id": "no_auto_ban",
+      "status": "PASS_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demands/d1/status": "refused",
+        "/sanction_count": 0
+      },
+      "owner_error_codes": [],
+      "native_calls": 0
+    },
+    {
+      "id": "explicit_escalation",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "ban_is_separate",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "same_sanction_new_event_no_repeat",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "ban_without_escalation_rejected",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "uncommitted_penalty_rejected",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "peace_then_subject_rewar",
+      "status": "PASS_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demands/d1/status": "violated"
+      },
+      "owner_error_codes": [],
+      "native_calls": 0
+    },
+    {
+      "id": "peace_then_target_attack_no_presumed_guilt",
+      "status": "PASS_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demands/d1/status": "suspended",
+        "/sanction_count": 0
+      },
+      "owner_error_codes": [],
+      "native_calls": 0
+    },
+    {
+      "id": "continued_siege_requires_evidence",
+      "status": "PASS_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demands/d1/status": "violated"
+      },
+      "owner_error_codes": [],
+      "native_calls": 0
+    },
+    {
+      "id": "wrong_conflict_peace_rejected",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "old_peace_not_compliance",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "notice_unconfirmed",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "deadline_not_future",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "deadline_unsealed_stays_pending",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "incomplete_seal_rejected",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "new_late_action_rejected",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "sibling_war_allowed",
+      "status": "PASS_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/conflicts/c1/state": "war",
+        "/demand_count": 0,
+        "/native_alliance_count": 0
+      },
+      "owner_error_codes": [],
+      "native_calls": 0
+    },
+    {
+      "id": "directional_hint_preserves_rivalries",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "human_warning_not_veto",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "authority_not_loyalty",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "loyalty_not_authority",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "unknown_loyalty_requires_review",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "crown_terms_not_inherited",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "religion_not_membership",
+      "status": "PASS_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demands/d1/status": "pending"
+      },
+      "owner_error_codes": [],
+      "native_calls": 0
+    },
+    {
+      "id": "papal_event_independent",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "foreign_policy_null",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "foreign_demand_rejected",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "cross_office_demand_rejected",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "leave_invalidates",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "rejoin_fresh_epoch",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "member_successor_stale_loyalty",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "holder_changes_cancel_old_intents",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "dispute_no_elapsed_penalty",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "no_self_target",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "eliminated_actor",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "reincarnation_not_old_actor",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "null_jurisdiction_rejected",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "human_rebellion_explicit",
+      "status": "PASS_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demands/d1/status": "refused",
+        "/relations/r_a/political_status": "rebelling",
+        "/native_war_count": 0
+      },
+      "owner_error_codes": [],
+      "native_calls": 0
+    },
+    {
+      "id": "adapter_absent_zero_effects",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "profile_change_invalidates_only_matching_office",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "stale_epoch_rejected",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "overlapping_same_subject_demand",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "opposite_subject_demand_distinct",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "sequence_gap",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "boolean_deadline",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "negative_turn",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "wrong_campaign",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "unknown_kind",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "replay_after_seal",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "same_id_changed_payload",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "property_order_replay",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "late_peace_cannot_comply",
+      "status": "PASS_SUBJECT_FINDING_PROJECTION",
+      "assertions": {
+        "/demands/d1/status": "expired",
+        "/sanction_count": 0
+      },
+      "owner_error_codes": [],
+      "native_calls": 0
+    },
+    {
+      "id": "future_seal_horizon_rejected",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "shared_conflict_fanout",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "same_sanction_changed_provision_rejected",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "atomic_fresh_reissue",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "failed_reissue_keeps_old_suspended",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "important_subordinates_enter_pool_not_slots",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "shared_ruler_does_not_merge_burgundies",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "unknown_dates_not_auto_placed",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    },
+    {
+      "id": "delayed_seal_uses_deadline_state",
+      "status": "NOT_IMPLEMENTED",
+      "reason": "Outside explicit projection allowlist: owner envelope/admission, separate subjects, escalation, recovery or unmodeled context."
+    }
+  ],
+  "limits": [
+    "Subject-finding projection only, not owner-demand-state conformance",
+    "Owner seq/campaign admission, failed-event sequence consumption and actor incarnations are not certified",
+    "Explicit neutral zero reward/penalty policy; no sanction/economic equivalence certified",
+    "No native adapter, commands, game save/load or AI behavior"
+  ],
+  "inputs": {
+    "CONTRACT.json": {
+      "bytes": 22249,
+      "sha256": "e83bf538a9a2d212da4fa5510e4662230190c1288d7425a4d5e70653a505e140"
+    },
+    "FIXTURES.json": {
+      "bytes": 155215,
+      "sha256": "0a7de430f0bfa3a706db1ba1120ae5b39804a971fb5194f14b206a4253db8a76"
+    }
+  }
+}

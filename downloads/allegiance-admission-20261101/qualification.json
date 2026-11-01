@@ -1,0 +1,132 @@
+{
+  "schema": "dlva-bounded-admission-qualification/1",
+  "status": "PASS_BOUNDED_OFFLINE_SUBSET",
+  "tested_source_commit": "0fe4599020c389365b67f1fa941f4755ad7de865",
+  "branch": "dlva/systems/political-allegiance-admission-20261101",
+  "baseline_Main": "4cac49448cf89e734ff06c945ae0b9a94c608cd2",
+  "previous_prototype": "0dec693c5013e06b28495e629f856d423b0b4849",
+  "combined_Linux_tests": {
+    "executed": 652,
+    "passed": 652,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "source_payload_unchanged": true,
+    "runtime": {
+      "observed_UTC": "2026-11-01T00:29:09.550852+00:00",
+      "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+      "numpy": "2.2.4",
+      "Pillow": "11.1.0",
+      "scipy": "1.15.3",
+      "pyproj": "3.7.1",
+      "openpyxl": "3.1.5",
+      "et_xmlfile": "2.0.0",
+      "zlib": "1.3.1",
+      "bytecode_disabled": true,
+      "new_software_installed": false
+    }
+  },
+  "source_checks": 25,
+  "editor_preflight_checks": 6,
+  "native_files": 391,
+  "native_files_changed": 0,
+  "all_active_map_ownership_scenario_AI_registry_overlay_bytes_equal_Main": true,
+  "active_source_verifier_equal_Main": true,
+  "full_six_field_envelope_digest": true,
+  "rejected_events_leave_clock_domain_seq_seal_digests_unchanged": true,
+  "exact_replay_unchanged_after_seal_restore": true,
+  "new_admission_cases": 13,
+  "new_authored_final_assertions": 15,
+  "prior_partial_subject_cases": 14,
+  "distinct_partial_case_ids": 27,
+  "full_owner_protocol_cases_passed": 0,
+  "owner_recovery_scenarios_executed": 0,
+  "supported_domain_transitions": [
+    "ISSUE_DEMAND",
+    "ACCEPT",
+    "SEAL_TURN"
+  ],
+  "envelope_integer_max": 9007199254740991,
+  "inherited_domain_clock_epoch_max": 2147483647,
+  "snapshot_schema_validation": {
+    "status": "PASS_ATTRIBUTED_INDEPENDENT_AGENT_REVIEW",
+    "tested_source_commit": "0fe4599020c389365b67f1fa941f4755ad7de865",
+    "reviewer": "/root/allegiance_contract_review",
+    "runtime": "Python3.12.14 Clang22.1.3, jsonschema4.26.0 Draft2020-12",
+    "both_schema_definitions_valid": true,
+    "wrapper_and_core_snapshot_pairs": 33,
+    "initial_snapshots": 13,
+    "accepted_event_snapshots": 10,
+    "roundtrip_snapshots": 10,
+    "rejections_preserve_input": 11,
+    "exact_replays": 2,
+    "invalid_wrapper_controls_rejected": 18,
+    "shape_only_gaps_rejected_by_runtime_semantics": 4,
+    "wrapper_sha256": "f35c9267a8e47340785273f495285d67bcdb0162697c982ce455fe324f12e4e1",
+    "core_schema_sha256": "5eb130d6bed3ee554765dbdde571b6e8d994783b838c1ee75d832aed2019c976",
+    "evidence_limit": "Independent reviewer tool-call transcript; no standalone original receipt/script was saved. This record attributes that review, not a root rerun.",
+    "native_tests": 0
+  },
+  "atomicity_scope": "Cloned in-memory transaction and JSON serialization only",
+  "Windows_prototype_tests_run": false,
+  "full_Windows_suite_run": false,
+  "native_adapter": "unconditionally blocked",
+  "native_adapter_calls": 0,
+  "native_commands": 0,
+  "native_save_load_or_AI_behavior_qualified": false,
+  "native_gameplay": false,
+  "durable_storage_recovery_qualified": false,
+  "Main_moved": false,
+  "new_ZIP_created": false,
+  "historical_failed_evidence_retained": true,
+  "artifacts": {
+    "admission-oracle-results.json": {
+      "bytes": 19119,
+      "sha256": "c91c9fcba52a813441f38e93df29706d9b72d8cd9e2b34e0910766e57bad5832"
+    },
+    "completed-103-prototype-tests.log": {
+      "bytes": 19191,
+      "sha256": "6216e522770b83b84abf52b081deca637e3786d173224bddd13a154d15b77887"
+    },
+    "controlled-ID-tests.log": {
+      "bytes": 5625,
+      "sha256": "da0b4bf54ecb6f92744570c5c8621aa233324095a8007957fc7eae900f210ac7"
+    },
+    "editor-preflight.json": {
+      "bytes": 9716,
+      "sha256": "5f5744ee3157cf9d4f5331a457a726102fef6528f8b1746d104dfe4918db8064"
+    },
+    "independent-schema-review.json": {
+      "bytes": 948,
+      "sha256": "533beca48f8e577bafdb0773782a7aad29d86feb843c973315675a508f34f938"
+    },
+    "initial-admission-tests.log": {
+      "bytes": 5253,
+      "sha256": "588ddff32dcd5ac059bca76ef490503bf7ef7f3aebb9b8ff2f023becd5fa198a"
+    },
+    "prior-owner-projection-results.json": {
+      "bytes": 16857,
+      "sha256": "9b80c84edd739c0cf4b63abf8945d1978b6279e528a3f4f17d4dc1043f8b3c07"
+    },
+    "source-binding-summary.json": {
+      "bytes": 797,
+      "sha256": "4e54b6544ef56f06929995c57477fc8afac23020ea48af6c63940b8acf90836b"
+    },
+    "source-unit-tests.json": {
+      "bytes": 1972,
+      "sha256": "f31ff041984ee3cfdbda6977b3de106e4aa963c846a75a51e49b1361c20b6df8"
+    },
+    "source-unit-tests.log": {
+      "bytes": 105684,
+      "sha256": "fd9061fef5af402a44e6e25b2fdf9831d3c4770918a6d547390d97640f212f82"
+    },
+    "source-verifier.json": {
+      "bytes": 270897,
+      "sha256": "fd48cb4fe1632881fe76b8ad61fb0f541a805e00f6a55580bc01ec5f80d66810"
+    },
+    "superseded-missing-schema-tests.log": {
+      "bytes": 20430,
+      "sha256": "095f32b7d279db44765ee62ecf4380d12fa449ca2ffd63ad277bf2aecdbe88f8"
+    }
+  }
+}
