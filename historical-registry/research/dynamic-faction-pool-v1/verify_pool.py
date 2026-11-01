@@ -152,7 +152,7 @@ def verify(root=ROOT):
     checks['uploaded_workbook_sha256_preserved'] = hashlib.sha256(
         (root / 'source_inputs/DLVA_Nine_Campaign_Faction_Rosters_v1.xlsx').read_bytes()).hexdigest() == 'fafcae392c92b855a677dee13f9d6178537913ae6c19696c7706a905d3cfcbd2'
     checks['source_excerpt_consistency'] = all(
-        c['excerpt'] in (root / 'evidence_excerpts' / (c['source_id'] + '.txt')).read_text()
+        c['excerpt'] in (root / 'evidence_excerpts' / (c['source_id'] + '.txt')).read_text(encoding='utf-8')
         for c in model['new_claims'])
     exports_ok = True
     for name in ['faction_research_pool', 'starting_roster_evidence', 'nine_start_presence', 'new_claims',
