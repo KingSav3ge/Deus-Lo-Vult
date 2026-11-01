@@ -1,5 +1,5 @@
 {
-  "status": "PASS_ON_CLOUD_WITH_WINDOWS_PATH_SEMANTICS",
+  "status": "PASS_CLOUD_AND_REPORTED_ACTUAL_WINDOWS",
   "prior_windows_failure": "candidate_receipt_inventory_complete after a real64tile cold rebuild: str(relative_path) emitted Windows backslashes in files and source_inputs",
   "fix": "as_posix() at both actual producer manifest key sites; strict consumer unchanged",
   "actual_integration_regression": "Real cold producer with Path.relative_to returning PureWindowsPath; exact files and source_inputs key sets; unmodified strict consumer; exact TGA/crosswalk/delta bytes and decoded-pixel equality for both PNGs",
@@ -7,7 +7,30 @@
   "cold_candidate_consumer_checks_passed": 26,
   "candidate_native_sha256": "3852c7d2e70c39e2340f7afe086235b3bb647ed0dc9bd6715f65c04ed1ce1d53",
   "unchanged_manifest_sha256": "59fa13a559f20e146ad8dc87f1ba2f3385e3f75d2e1abfc989038f05816917d8",
-  "actual_windows_corrected_source_rebuild": "pending_existing_windows_owner",
+  "actual_windows_corrected_source_rebuild": {
+    "status": "PASS_REPORTED_BY_INDEPENDENT_WINDOWS_OWNER",
+    "source_commit": "430d333b3fb3af06d015b07af8b3142efedcc13d",
+    "fresh_build_to_unmodified_strict_consumer_checks": 26,
+    "candidate_guard_regressions": 7,
+    "route_guard_regressions": 6,
+    "receipt_sha256": "1485871e99151348c0b3fa178f5d0db66bf1b9101639ef803d4680c72dc26631",
+    "receipt_path": "C:\\Users\\ian_c\\Documents\\Codex\\2026-10-30\\task-2\\map-candidate-review-430d333\\INDEPENDENT-SUCCESSOR-REVIEW.json",
+    "windows_file_directly_read_by_cloud": false,
+    "scope_reversal_checks": {
+      "passed": 16,
+      "basis": "REUSED from independent0ebreview after8criticalcommittedpayload/inputfiles matched; not rerun"
+    },
+    "route_screens": {
+      "dry": 599,
+      "conservative_wet": 619,
+      "source_wet_green": 625,
+      "regressions": 0,
+      "Eregli_cardinal_edges": 151,
+      "engine_navigation": false
+    },
+    "png_policy": "Decoded pixels equal; encoded-byte identity across versions not claimed",
+    "original_failure_preserved": true
+  },
   "geography_editor_navigation_and_placement_holds": "unchanged; no acceptance/integration or runtime pass",
   "cross_platform_png_policy": "Encoded PNG bytes and resulting manifest hashes may differ across Pillow/zlib versions. The cold output must retain exact schema, verify its own payload hashes, and have native/PNG pixel equality; no separator normalization or hash weakening.",
   "reported_windows_initial_review": {
