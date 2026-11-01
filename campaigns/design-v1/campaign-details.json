@@ -1,0 +1,1123 @@
+{
+  "schema_version": 1,
+  "source_baseline": "e39441e0552e20cfdfa2eb29151af509b75e2e60",
+  "selection_status": "accepted_years_opening_phases_proposed_exact_dates_unselected",
+  "native_adapter_blocked": true,
+  "legacy_inventory_note": "The earlier1415 production review inventory and tests are preserved for replay. This isolated accepted design selection uses1428; migration of the older builder/config requires a separately qualified change.",
+  "campaigns": [
+    {
+      "id": "campaign_1066",
+      "year": 1066,
+      "era": "early_medieval",
+      "title": "Crowns and River Cities",
+      "exact_start_date": null,
+      "engine_start_season": null,
+      "preferred_opening_option_id": "pre-invasion",
+      "opening_options": [
+        {
+          "id": "pre-invasion",
+          "phase": "After Harold's coronation, before the main invasions",
+          "rationale": "Preferred design opening; allows preparation instead of beginning after a predetermined victory.",
+          "status": "design_recommendation_not_selected_date"
+        },
+        {
+          "id": "invasion-imminent",
+          "phase": "Later summer, invasions approaching",
+          "rationale": "Requires researched mustering, shipping and force locations; no invented expedition strength.",
+          "status": "design_recommendation_not_selected_date"
+        },
+        {
+          "id": "post-hastings",
+          "phase": "After Hastings, before Christmas coronation",
+          "rationale": "Different claimants and political authority; not interchangeable with pre-invasion England.",
+          "status": "design_recommendation_not_selected_date"
+        }
+      ],
+      "spotlight_actor_ids": [
+        "england",
+        "normandy",
+        "norway",
+        "scotland",
+        "cahokia",
+        "spiro",
+        "angel",
+        "chaco"
+      ],
+      "theatres": [
+        {
+          "id": "north-sea",
+          "name": "North Sea and Channel",
+          "actor_ids": [
+            "england",
+            "normandy",
+            "norway",
+            "denmark"
+          ],
+          "strategic_pressure": "Competing claims, transport and preparation; no guaranteed successful landing.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        },
+        {
+          "id": "north-atlantic",
+          "name": "North Atlantic communities",
+          "actor_ids": [
+            "norway",
+            "iceland",
+            "greenland"
+          ],
+          "strategic_pressure": "Local survival, maritime links and regional government; no scripted transatlantic conquest.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        },
+        {
+          "id": "mississippi",
+          "name": "Mississippi and Arkansas regional centres",
+          "actor_ids": [
+            "cahokia",
+            "spiro",
+            "angel",
+            "etowah"
+          ],
+          "strategic_pressure": "Trade, local rivalries and political reach; no continent-wide tribal empire.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        }
+      ],
+      "setup_decisions": [
+        "England and Normandy cannot be merged before the chosen conquest phase.",
+        "Norwegian royal tenure, a claim to England and an actual expedition are different facts.",
+        "North American centres need local political reach rather than modern ethnic borders."
+      ],
+      "starting_state_research": {
+        "rulers": "Reuse the succession/Norman–Norwegian packets; query the chosen phase for crowned ruler, claimant and commander separately.",
+        "holdings": "Reconstruct English earldoms, Norman authority and dated local North American catchments; do not apply current1180 owners.",
+        "diplomacy": "Separate succession claims from active war; research Scandinavian, Scottish and Welsh relationships.",
+        "armies": "Research actual mustering and fleet readiness by phase; leave strengths, unit lists and start positions null.",
+        "institutions": "Witan, earldoms, ducal vassals and distinct Indigenous governing arrangements need dated scope.",
+        "religion": "Keep Latin Christian institutions and local Indigenous traditions distinct; no uniform culture/religion conversion from conquest."
+      },
+      "victory_design_goals": [
+        "Secure a durable crown and viable regional settlement without requiring a historical winner.",
+        "Build North American regional influence through local routes and neighbours, not assumed contact with Europe."
+      ],
+      "source_ids": [
+        "N01",
+        "N21",
+        "N22",
+        "N23",
+        "N27"
+      ],
+      "legacy_research_paths": [
+        "campaigns/research/1066-succession.json",
+        "campaigns/research/1066-norman-norwegian.json"
+      ],
+      "place_review_ids": [
+        "london",
+        "winchester",
+        "cahokia-unmapped"
+      ],
+      "event_policy": {
+        "summary": "Succession notices and contingent invasion preparations; battle outcomes remain player-driven.",
+        "allowed_current_output": "inert_context_and_review_only",
+        "native_adapter": null,
+        "effects": [],
+        "persistent_state": "unverified_save_reload_contract",
+        "calendar_contract": "unverified_M2EX_turn_calendar",
+        "date_only_historical_outcomes": false
+      },
+      "native_starting_state": {
+        "rulers": null,
+        "holdings": null,
+        "diplomacy": null,
+        "armies": null,
+        "institutions": null,
+        "religion": null
+      }
+    },
+    {
+      "id": "campaign_1096",
+      "year": 1096,
+      "era": "early_medieval",
+      "title": "Roads to Jerusalem",
+      "exact_start_date": null,
+      "engine_start_season": null,
+      "preferred_opening_option_id": "mobilisation",
+      "opening_options": [
+        {
+          "id": "mobilisation",
+          "phase": "Before principal expedition departures",
+          "rationale": "Preferred; distinguish intended departure instructions from actual routes and departure dates.",
+          "status": "design_recommendation_not_selected_date"
+        },
+        {
+          "id": "expeditions-moving",
+          "phase": "Later1096 with expeditions already travelling",
+          "rationale": "Requires separate contingent locations, supplies and relations with Byzantium.",
+          "status": "design_recommendation_not_selected_date"
+        }
+      ],
+      "spotlight_actor_ids": [
+        "byzantium",
+        "rum",
+        "danishmend",
+        "fatimids",
+        "great-seljuk",
+        "seljuk-aleppo",
+        "seljuk-damascus",
+        "cilicia-principality"
+      ],
+      "theatres": [
+        {
+          "id": "anatolia",
+          "name": "Anatolia and Byzantine approaches",
+          "actor_ids": [
+            "byzantium",
+            "rum",
+            "danishmend",
+            "cilicia-principality"
+          ],
+          "strategic_pressure": "Competing regional powers and negotiated passage.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        },
+        {
+          "id": "levant",
+          "name": "Levant and Syrian political centres",
+          "actor_ids": [
+            "fatimids",
+            "seljuk-aleppo",
+            "seljuk-damascus"
+          ],
+          "strategic_pressure": "Fragmented authority; no established Crusader kingdoms yet.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        },
+        {
+          "id": "iberia",
+          "name": "Iberian frontier",
+          "actor_ids": [
+            "leon-castile-1096",
+            "aragon-navarre",
+            "almoravids",
+            "zaragoza",
+            "valencia-cid"
+          ],
+          "strategic_pressure": "Independent war and dynastic politics rather than a single unified Christian/Muslim bloc.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        }
+      ],
+      "setup_decisions": [
+        "Crusading contingents are expeditions, not territorial Jerusalem/Antioch/Edessa/Tripoli factions.",
+        "Shared León–Castile and Aragon–Navarre crowns retain constituent identities.",
+        "Normandy's crusading pledge and Portugal's county grant need chosen-phase treatment."
+      ],
+      "starting_state_research": {
+        "rulers": "Distinguish home rulers, papal legates and contingent commanders; establish actual1096 tenures before assignment.",
+        "holdings": "Reconstruct Byzantine/Rum and Syrian boundaries; later Crusader possessions cannot be backdated.",
+        "diplomacy": "Research Byzantine passage agreements and regional rivalries; common religion is not automatic alliance.",
+        "armies": "Represent several historically dated contingents; avoid one instantly assembled crusader army or invented troop numbers.",
+        "institutions": "Papal instruction and legatine authority are different from direct papal government of every expedition.",
+        "religion": "Research local Christian/Muslim institutions and communities; do not assign territorial sovereignty by confession."
+      },
+      "victory_design_goals": [
+        "Establish or defend a viable eastern foothold through campaign choices.",
+        "Keep Iberian and local Middle Eastern powers viable outside the crusading storyline."
+      ],
+      "source_ids": [
+        "N10",
+        "N11",
+        "N04"
+      ],
+      "legacy_research_paths": [
+        "campaigns/research/1096-papal-institutions.json"
+      ],
+      "place_review_ids": [
+        "constantinople",
+        "antioch",
+        "jerusalem"
+      ],
+      "event_policy": {
+        "summary": "Dated instructions/departures as notices; future state formation only with verified political and territorial prerequisites.",
+        "allowed_current_output": "inert_context_and_review_only",
+        "native_adapter": null,
+        "effects": [],
+        "persistent_state": "unverified_save_reload_contract",
+        "calendar_contract": "unverified_M2EX_turn_calendar",
+        "date_only_historical_outcomes": false
+      },
+      "native_starting_state": {
+        "rulers": null,
+        "holdings": null,
+        "diplomacy": null,
+        "armies": null,
+        "institutions": null,
+        "religion": null
+      }
+    },
+    {
+      "id": "campaign_1185",
+      "year": 1185,
+      "era": "early_medieval",
+      "title": "Black Sea Crossroads",
+      "exact_start_date": null,
+      "engine_start_season": null,
+      "preferred_opening_option_id": "before-major-crises",
+      "opening_options": [
+        {
+          "id": "before-major-crises",
+          "phase": "Before the Norman campaign and principal succession crises unfold",
+          "rationale": "Preferred; preserve uncertainty in Jerusalem's regency and Byzantine authority.",
+          "status": "design_recommendation_not_selected_date"
+        },
+        {
+          "id": "after-thessalonica-crisis",
+          "phase": "After the Thessalonica crisis and Byzantine succession",
+          "rationale": "Different Byzantine ruler/control; Bulgarian emergence still needs a separate boundary.",
+          "status": "design_recommendation_not_selected_date"
+        }
+      ],
+      "spotlight_actor_ids": [
+        "byzantium",
+        "georgia",
+        "rum",
+        "cilicia-principality",
+        "ayyubids",
+        "jerusalem",
+        "antioch",
+        "tripoli",
+        "serbia-principality"
+      ],
+      "theatres": [
+        {
+          "id": "black-sea",
+          "name": "Black Sea, Balkans and Caucasus",
+          "actor_ids": [
+            "byzantium",
+            "georgia",
+            "serbia-principality",
+            "bosnia-banate",
+            "shirvan"
+          ],
+          "strategic_pressure": "Regional powers and disputed imperial frontiers.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        },
+        {
+          "id": "levant",
+          "name": "Levantine succession and truce politics",
+          "actor_ids": [
+            "jerusalem",
+            "ayyubids",
+            "antioch",
+            "tripoli"
+          ],
+          "strategic_pressure": "Succession and negotiated relations; no mandatory Hattin or surrender.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        },
+        {
+          "id": "anatolia",
+          "name": "Anatolia and Cilicia",
+          "actor_ids": [
+            "rum",
+            "cilicia-principality",
+            "artuqids"
+          ],
+          "strategic_pressure": "Different local powers and institutions, not a generic eastern frontier.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        }
+      ],
+      "setup_decisions": [
+        "Bulgaria is conditional on the rebellion phase, not a full-year pre-existing state.",
+        "Cyprus under Isaac is distinct from the later Lusignan kingdom.",
+        "Acre charters and regency attestations do not themselves certify universal continuous government."
+      ],
+      "starting_state_research": {
+        "rulers": "Query Baldwin IV/Baldwin V, regency and Byzantine succession against the chosen phase; research Georgia/Cilicia separately.",
+        "holdings": "Separate Norman operational gains from durable sovereignty; resolve Cyprus and Bulgarian emergence geographically.",
+        "diplomacy": "Research truce clauses and local dependencies rather than calendar-triggered Ayyubid/Frankish war.",
+        "armies": "Identify documented expedition and garrison locations; no automatic sack, victory or ruler death.",
+        "institutions": "Royal minority/regency, charters, imperial offices and Georgian/Cilician institutions require separate evidence.",
+        "religion": "Preserve Latin, Greek, Armenian and Muslim institutions without equating religious identity to control."
+      },
+      "victory_design_goals": [
+        "Maintain or expand a Black Sea/Caucasian regional power through local alliances and defence.",
+        "Navigate succession and truce politics without a compulsory historical collapse."
+      ],
+      "source_ids": [
+        "N09",
+        "N10",
+        "N11"
+      ],
+      "legacy_research_paths": [
+        "campaigns/research/1185-jerusalem-succession.json",
+        "campaigns/research/1185-regency-attestation.json",
+        "campaigns/research/1185-acre-charter.json"
+      ],
+      "place_review_ids": [
+        "thessalonica",
+        "tbilisi",
+        "antioch",
+        "jerusalem"
+      ],
+      "event_policy": {
+        "summary": "Succession and documentary notices; rebellion and territorial change remain conditional and adapter-blocked.",
+        "allowed_current_output": "inert_context_and_review_only",
+        "native_adapter": null,
+        "effects": [],
+        "persistent_state": "unverified_save_reload_contract",
+        "calendar_contract": "unverified_M2EX_turn_calendar",
+        "date_only_historical_outcomes": false
+      },
+      "native_starting_state": {
+        "rulers": null,
+        "holdings": null,
+        "diplomacy": null,
+        "armies": null,
+        "institutions": null,
+        "religion": null
+      }
+    },
+    {
+      "id": "campaign_1220",
+      "year": 1220,
+      "era": "middle_medieval",
+      "title": "The Eastern Storm",
+      "exact_start_date": null,
+      "engine_start_season": null,
+      "preferred_opening_option_id": "before-oasis-captures",
+      "opening_options": [
+        {
+          "id": "before-oasis-captures",
+          "phase": "Before the Bukhara/Samarkand captures within1220",
+          "rationale": "Preferred eastern opening; exact chronicle correlations remain unresolved.",
+          "status": "design_recommendation_not_selected_date"
+        },
+        {
+          "id": "after-oasis-captures",
+          "phase": "After one or both oasis captures",
+          "rationale": "Requires a separately reconstructed occupation map and surviving field forces.",
+          "status": "design_recommendation_not_selected_date"
+        }
+      ],
+      "spotlight_actor_ids": [
+        "mongols",
+        "khwarazm",
+        "georgia",
+        "eldiguzids",
+        "abbasids",
+        "rum",
+        "nicaea",
+        "latin-empire"
+      ],
+      "theatres": [
+        {
+          "id": "transoxiana",
+          "name": "Transoxianan oases and steppe approaches",
+          "actor_ids": [
+            "mongols",
+            "khwarazm"
+          ],
+          "strategic_pressure": "Operational choices among routes, fortifications and surviving political centres.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        },
+        {
+          "id": "caucasus",
+          "name": "Caucasian and Iranian approaches",
+          "actor_ids": [
+            "georgia",
+            "eldiguzids",
+            "abbasids",
+            "rum"
+          ],
+          "strategic_pressure": "Independent local responses; no automatic westward conquest chain.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        },
+        {
+          "id": "mediterranean",
+          "name": "Byzantine successor states and Ayyubid branches",
+          "actor_ids": [
+            "nicaea",
+            "latin-empire",
+            "epirus",
+            "trebizond",
+            "ayyubid-egypt",
+            "ayyubid-damascus"
+          ],
+          "strategic_pressure": "Several rival states, not intact pre1204 Byzantium or one unified Saladin-era realm.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        }
+      ],
+      "setup_decisions": [
+        "Distinguish a city's siege/capture from full durable control of a region.",
+        "Mongol western expedition does not require off-map Chinese/Mongolian heartlands.",
+        "Earlier khutba or office reports do not certify1220 allegiance or blanket religious change."
+      ],
+      "starting_state_research": {
+        "rulers": "Separate commanders, dynastic sovereigns and local governors; resolve Muhammad/Jalal al-Din transition before assignment.",
+        "holdings": "Compare critical chronicle editions for Bukhara/Samarkand and surrounding towns; selected boundary changes ownership candidates.",
+        "diplomacy": "Research local negotiations, surrender terms and dependencies individually; no forced universal resistance or submission.",
+        "armies": "Reconstruct surviving columns/garrisons by phase; no inferred strengths from later battle narratives.",
+        "institutions": "Urban religious offices, provincial government and Ayyubid branch institutions need distinct evidence.",
+        "religion": "Institutional intervention and khutba allegiance are not population-wide conversion."
+      },
+      "victory_design_goals": [
+        "Defend, evade or exploit the invasion through actual routes and surviving centres.",
+        "Let regional powers survive or form alternative coalitions without scripted Mongol victories."
+      ],
+      "source_ids": [
+        "N16",
+        "N11"
+      ],
+      "legacy_research_paths": [
+        "campaigns/research/1220-transoxiana.json"
+      ],
+      "place_review_ids": [
+        "bukhara",
+        "samarkand",
+        "tbilisi"
+      ],
+      "event_policy": {
+        "summary": "Historical capture chronology informs review only; no date-only razing, forced defeat or automatic ownership.",
+        "allowed_current_output": "inert_context_and_review_only",
+        "native_adapter": null,
+        "effects": [],
+        "persistent_state": "unverified_save_reload_contract",
+        "calendar_contract": "unverified_M2EX_turn_calendar",
+        "date_only_historical_outcomes": false
+      },
+      "native_starting_state": {
+        "rulers": null,
+        "holdings": null,
+        "diplomacy": null,
+        "armies": null,
+        "institutions": null,
+        "religion": null
+      }
+    },
+    {
+      "id": "campaign_1280",
+      "year": 1280,
+      "era": "middle_medieval",
+      "title": "Gold and the Western Sea",
+      "exact_start_date": null,
+      "engine_start_season": null,
+      "preferred_opening_option_id": "before-frontier-campaign",
+      "opening_options": [
+        {
+          "id": "before-frontier-campaign",
+          "phase": "Before the principal Castile–Granada frontier campaign",
+          "rationale": "Preferred; supplies a western Mediterranean opening without substituting1282.",
+          "status": "design_recommendation_not_selected_date"
+        },
+        {
+          "id": "after-frontier-campaign",
+          "phase": "After the Moclín campaign",
+          "rationale": "Requires independently researched survivors and order institutions; do not infer complete faction destruction.",
+          "status": "design_recommendation_not_selected_date"
+        }
+      ],
+      "spotlight_actor_ids": [
+        "mali",
+        "gao",
+        "kanem",
+        "marinids",
+        "hafsids",
+        "zayyanids",
+        "granada",
+        "castile-crown",
+        "aragon-crown",
+        "majorca",
+        "sicily-united"
+      ],
+      "theatres": [
+        {
+          "id": "sahel",
+          "name": "Represented Sahel and Saharan links",
+          "actor_ids": [
+            "mali",
+            "gao",
+            "kanem"
+          ],
+          "strategic_pressure": "Local political reach and exchange routes; no ownership of off-map heartlands.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        },
+        {
+          "id": "maghreb",
+          "name": "Maghrebi and Iberian frontiers",
+          "actor_ids": [
+            "marinids",
+            "hafsids",
+            "zayyanids",
+            "granada",
+            "castile-crown",
+            "portugal"
+          ],
+          "strategic_pressure": "Competing dynasties and frontier institutions.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        },
+        {
+          "id": "western-med",
+          "name": "Western Mediterranean crowns",
+          "actor_ids": [
+            "aragon-crown",
+            "majorca",
+            "sicily-united"
+          ],
+          "strategic_pressure": "Island/mainland power and access; united Angevin Sicily remains intact at setup.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        }
+      ],
+      "setup_decisions": [
+        "1280 is retained; do not pre-split Naples and island Sicily from the1282 revolt.",
+        "Mali's presence does not establish one precise ruler or its later maximum borders.",
+        "A defeat involving an order does not automatically dissolve the order or erase every local holder."
+      ],
+      "starting_state_research": {
+        "rulers": "Prioritise critical Mali regnal chronology and individual Maghrebi dynasties; do not adopt a speculative exact Mansa.",
+        "holdings": "Establish represented Sahelian towns and Maghrebi/Iberian frontiers; current labels/owners are not historical proof.",
+        "diplomacy": "Research tribute, cross-strait intervention and shared-crown relations by date.",
+        "armies": "Reconstruct frontier forces and order assets independently; no troop totals inferred from casualty traditions.",
+        "institutions": "Separate Santiago/other order offices, fiscal directives and reported later appointments.",
+        "religion": "Different Islamic dynastic institutions and local Christian/North African communities require regional detail."
+      },
+      "victory_design_goals": [
+        "Build a viable Sahel–Maghreb or western Mediterranean power through regional connections.",
+        "Make frontier recovery and political survival possible without preordained battle results."
+      ],
+      "source_ids": [
+        "N20",
+        "N04",
+        "N08"
+      ],
+      "legacy_research_paths": [
+        "campaigns/research/1280-moclin.json",
+        "campaigns/research/1280-order-institutions.json"
+      ],
+      "place_review_ids": [
+        "tunis"
+      ],
+      "event_policy": {
+        "summary": "Disputed battle dates and institutional notices remain qualified; Sicilian revolt is future conditional context.",
+        "allowed_current_output": "inert_context_and_review_only",
+        "native_adapter": null,
+        "effects": [],
+        "persistent_state": "unverified_save_reload_contract",
+        "calendar_contract": "unverified_M2EX_turn_calendar",
+        "date_only_historical_outcomes": false
+      },
+      "native_starting_state": {
+        "rulers": null,
+        "holdings": null,
+        "diplomacy": null,
+        "armies": null,
+        "institutions": null,
+        "religion": null
+      }
+    },
+    {
+      "id": "campaign_1337",
+      "year": 1337,
+      "era": "middle_medieval",
+      "title": "Northern Frontiers",
+      "exact_start_date": null,
+      "engine_start_season": null,
+      "preferred_opening_option_id": "before-confiscation",
+      "opening_options": [
+        {
+          "id": "before-confiscation",
+          "phase": "Before the Aquitaine confiscation phase",
+          "rationale": "Preferred; lets diplomatic escalation develop alongside Baltic competition.",
+          "status": "design_recommendation_not_selected_date"
+        },
+        {
+          "id": "after-confiscation",
+          "phase": "After the confiscation claim but before assuming territorial conquest",
+          "rationale": "Legal title, notice and actual occupation must remain separate.",
+          "status": "design_recommendation_not_selected_date"
+        }
+      ],
+      "spotlight_actor_ids": [
+        "lithuania",
+        "poland",
+        "mazovia",
+        "teutonic-prussia",
+        "livonian-order",
+        "novgorod",
+        "sweden-norway",
+        "england",
+        "france"
+      ],
+      "theatres": [
+        {
+          "id": "baltic",
+          "name": "Baltic and Polish–Lithuanian frontier",
+          "actor_ids": [
+            "lithuania",
+            "poland",
+            "mazovia",
+            "teutonic-prussia",
+            "livonian-order"
+          ],
+          "strategic_pressure": "Fortified frontiers, local alliances and maritime access.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        },
+        {
+          "id": "northern-rus",
+          "name": "Northern Rus' and Scandinavian connections",
+          "actor_ids": [
+            "novgorod",
+            "tver",
+            "moscow",
+            "sweden-norway"
+          ],
+          "strategic_pressure": "Distinct polities and overlapping claims; not a unified Russia.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        },
+        {
+          "id": "anglo-french",
+          "name": "Anglo-French continental dispute",
+          "actor_ids": [
+            "england",
+            "france",
+            "aquitaine"
+          ],
+          "strategic_pressure": "Diplomacy, feudal rights and possession can diverge.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        }
+      ],
+      "setup_decisions": [
+        "Sweden and Norway share a monarch but retain separate kingdoms.",
+        "Aquitaine confiscation is not automatic French occupation of every English-held town.",
+        "No Serbian Empire, Duchy of Milan or intact Ilkhanate is backdated into1337."
+      ],
+      "starting_state_research": {
+        "rulers": "Verify grand-princely/royal tenure and order leadership; Novgorod is not a monarchy with an invented king.",
+        "holdings": "Research Baltic fortresses, Mazovian divisions and Gascon occupation separately from nominal claims.",
+        "diplomacy": "Prioritise Gascon Rolls and local instruments; formal acts and actual war/occupation require separate fields.",
+        "armies": "Research local levies, order contingents and garrisons; no standing full-strength armies by assumption.",
+        "institutions": "Military orders, town governments, feudal jurisdiction and royal councils are distinct systems.",
+        "religion": "Separate pagan Lithuanian political authority, Christian subjects and order institutions; no confession-based automatic war."
+      },
+      "victory_design_goals": [
+        "Build durable Baltic influence or defend a contested regional position.",
+        "Resolve Anglo-French claims through play without mandatory historical war duration or conquest."
+      ],
+      "source_ids": [
+        "N06",
+        "N17"
+      ],
+      "legacy_research_paths": [
+        "campaigns/research/1337-aquitaine.json",
+        "campaigns/research/1337-confiscation-dossier.json",
+        "campaigns/research/1337-local-diplomacy.json"
+      ],
+      "place_review_ids": [
+        "krakow",
+        "vilnius",
+        "novgorod"
+      ],
+      "event_policy": {
+        "summary": "Diplomatic acts/notices can be contextual; war, confiscation enforcement and town transfers require verified state and gameplay prerequisites.",
+        "allowed_current_output": "inert_context_and_review_only",
+        "native_adapter": null,
+        "effects": [],
+        "persistent_state": "unverified_save_reload_contract",
+        "calendar_contract": "unverified_M2EX_turn_calendar",
+        "date_only_historical_outcomes": false
+      },
+      "native_starting_state": {
+        "rulers": null,
+        "holdings": null,
+        "diplomacy": null,
+        "armies": null,
+        "institutions": null,
+        "religion": null
+      }
+    },
+    {
+      "id": "campaign_1378",
+      "year": 1378,
+      "era": "late_medieval",
+      "title": "Lords of the Steppe",
+      "exact_start_date": null,
+      "engine_start_season": null,
+      "preferred_opening_option_id": "rival-authorities",
+      "opening_options": [
+        {
+          "id": "rival-authorities",
+          "phase": "Earlier1378 with competing Jochid authorities and an unfolding papal crisis",
+          "rationale": "Preferred; neither stable Horde reunification nor completed Western Schism assumed.",
+          "status": "design_recommendation_not_selected_date"
+        },
+        {
+          "id": "after-rival-election",
+          "phase": "After the rival papal election",
+          "rationale": "Requires dated obedience and curial authority; no automatic transfer of Catholic populations.",
+          "status": "design_recommendation_not_selected_date"
+        }
+      ],
+      "spotlight_actor_ids": [
+        "golden-horde",
+        "mamai",
+        "tokhtamysh",
+        "moscow",
+        "tver",
+        "ryazan",
+        "lithuania",
+        "timurids",
+        "georgia"
+      ],
+      "theatres": [
+        {
+          "id": "volga-black-sea",
+          "name": "Volga–Black Sea and Rus'",
+          "actor_ids": [
+            "golden-horde",
+            "mamai",
+            "tokhtamysh",
+            "moscow",
+            "tver",
+            "ryazan",
+            "lithuania"
+          ],
+          "strategic_pressure": "Tributary politics, competing khans and military power; no one unified Horde owner.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        },
+        {
+          "id": "western-asia",
+          "name": "Western Asian plains and Caucasian approaches",
+          "actor_ids": [
+            "timurids",
+            "jalayirids",
+            "muzaffarids",
+            "georgia",
+            "shirvan"
+          ],
+          "strategic_pressure": "Timur's developing realm, not his later maximum empire.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        },
+        {
+          "id": "western-church",
+          "name": "Western ecclesiastical politics",
+          "actor_ids": [
+            "papacy",
+            "france",
+            "england",
+            "aragon-crown"
+          ],
+          "strategic_pressure": "Obedience, petitions and jurisdiction; papal claim does not automatically change ruler allegiance.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        }
+      ],
+      "setup_decisions": [
+        "Mamai's military authority is not a khan's title or possession of the entire Jochid realm.",
+        "Kalmar and the later Burgundian Low Countries bloc are not already established.",
+        "Serbian/Bulgarian successor states must remain distinct instead of a single medieval national state."
+      ],
+      "starting_state_research": {
+        "rulers": "Separate Jochid claimants, effective commanders and regional princes; resolve chronology before assigning one Horde ruler.",
+        "holdings": "Research rival regional centres and tribute catchments; do not infer a single fixed frontier for mobile confederations.",
+        "diplomacy": "Distinguish tribute, dynastic relations, alliance and direct administration; record papal obedience separately.",
+        "armies": "Reconstruct specific military followings and logistics; no forced Kulikovo or later unification outcome.",
+        "institutions": "Papal petitions, issue dates and curial acts do not prove reception, enforcement or local compliance.",
+        "religion": "Rival papal obediences remain within overlapping Latin Christian communities, not two automatic territorial religions."
+      },
+      "victory_design_goals": [
+        "Consolidate a sustainable regional authority amid competing claimants.",
+        "Allow Muscovite, Lithuanian, Tverian, Jochid and Caucasian alternatives without fixed historical winners."
+      ],
+      "source_ids": [
+        "N18",
+        "N19"
+      ],
+      "legacy_research_paths": [
+        "campaigns/research/1378-papal-claims.json",
+        "campaigns/research/1378-curial-justice.json"
+      ],
+      "place_review_ids": [
+        "novgorod",
+        "tbilisi"
+      ],
+      "event_policy": {
+        "summary": "Claims and mandate production as context; reception/obedience and political consolidation require evidence and conditional implementation.",
+        "allowed_current_output": "inert_context_and_review_only",
+        "native_adapter": null,
+        "effects": [],
+        "persistent_state": "unverified_save_reload_contract",
+        "calendar_contract": "unverified_M2EX_turn_calendar",
+        "date_only_historical_outcomes": false
+      },
+      "native_starting_state": {
+        "rulers": null,
+        "holdings": null,
+        "diplomacy": null,
+        "armies": null,
+        "institutions": null,
+        "religion": null
+      }
+    },
+    {
+      "id": "campaign_1428",
+      "year": 1428,
+      "era": "late_medieval",
+      "title": "War for the Valley",
+      "exact_start_date": null,
+      "engine_start_season": null,
+      "preferred_opening_option_id": "tepanec-war-opening",
+      "opening_options": [
+        {
+          "id": "tepanec-war-opening",
+          "phase": "Before Azcapotzalco's defeat and before assuming a completed Triple Alliance",
+          "rationale": "Preferred Mesoamerican opening; exact day and sequence remain unresolved.",
+          "status": "design_recommendation_not_selected_date"
+        },
+        {
+          "id": "early-alliance",
+          "phase": "After the initial Tepanec defeat with alliance institutions still forming",
+          "rationale": "Different local rulers, resistance centres and tribute arrangements; not one instant empire.",
+          "status": "design_recommendation_not_selected_date"
+        }
+      ],
+      "spotlight_actor_ids": [
+        "azcapotzalco",
+        "tenochtitlan",
+        "texcoco",
+        "tlacopan",
+        "tlatelolco",
+        "coyoacan",
+        "xochimilco",
+        "chalco-polities",
+        "purepecha",
+        "kiche"
+      ],
+      "theatres": [
+        {
+          "id": "mexico-basin",
+          "name": "Basin of Mexico",
+          "actor_ids": [
+            "azcapotzalco",
+            "tenochtitlan",
+            "texcoco",
+            "tlacopan",
+            "tlatelolco",
+            "coyoacan",
+            "xochimilco",
+            "chalco-polities"
+          ],
+          "strategic_pressure": "Coalition-building and local resistance; political identities, claims and tribute differ.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        },
+        {
+          "id": "mesoamerican-neighbours",
+          "name": "Neighbouring Mesoamerican powers",
+          "actor_ids": [
+            "purepecha",
+            "tlaxcala",
+            "huexotzinco",
+            "cholula",
+            "tilantongo",
+            "tututepec",
+            "kiche",
+            "tzutujil"
+          ],
+          "strategic_pressure": "Independent regional campaigns beyond the Mexica struggle.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        },
+        {
+          "id": "caribbean",
+          "name": "Caribbean communities",
+          "actor_ids": [
+            "hispaniola-local",
+            "boriken-local",
+            "cuba-local",
+            "jamaica-local"
+          ],
+          "strategic_pressure": "Separate island polities still require local subdivision; no unified Taíno state.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        }
+      ],
+      "setup_decisions": [
+        "A coalition, a formal alliance and control of former Tepanec dependencies are separate steps.",
+        "Coyoacan resistance and disputed Xochimilco chronology prevent a single date-only annexation sweep.",
+        "Chalco's later conflicts cannot be backdated into complete1428 annexation.",
+        "Hussite coalitions in Europe remain active regional candidates;1428 is not a relabelled1415 setup."
+      ],
+      "starting_state_research": {
+        "rulers": "Compare Itzcoatl's accession traditions, Texcoco restoration/claim and Maxtla's authority without inventing day-specific tenure.",
+        "holdings": "Audit Basin of Mexico coordinates and semantic crosswalk identities before assigning any native town.",
+        "diplomacy": "Separate tributary relations, military coalitions, alliance membership and independent local government.",
+        "armies": "Research separate altepetl forces and lake/land routes; no invented regiment lists, strengths or ceremonial-war API.",
+        "institutions": "Research member governments and tribute distribution; union/federation mechanics remain an unimplemented design.",
+        "religion": "Represent distinct local ritual institutions without reducing political identities to a single 'Aztec religion' ownership rule."
+      },
+      "victory_design_goals": [
+        "Overthrow, preserve or replace regional hegemony through chosen coalitions.",
+        "Keep Purépecha, Maya and other Mesoamerican states viable without a compulsory Triple Alliance victory."
+      ],
+      "source_ids": [
+        "CDS-1428-01",
+        "CDS-1428-02",
+        "CDS-1428-03",
+        "CDS-1428-04",
+        "CDS-1428-05",
+        "CDS-1428-06",
+        "CDS-1428-07"
+      ],
+      "legacy_research_paths": [],
+      "place_review_ids": [
+        "meso-chalco-label",
+        "meso-xochi-label",
+        "meso-mexica-label",
+        "meso-coyoacan-unmapped"
+      ],
+      "event_policy": {
+        "summary": "Context/chronology review only in this increment; no automatic alliance, victory, sacrifice system or ownership script.",
+        "allowed_current_output": "inert_context_and_review_only",
+        "native_adapter": null,
+        "effects": [],
+        "persistent_state": "unverified_save_reload_contract",
+        "calendar_contract": "unverified_M2EX_turn_calendar",
+        "date_only_historical_outcomes": false
+      },
+      "native_starting_state": {
+        "rulers": null,
+        "holdings": null,
+        "diplomacy": null,
+        "armies": null,
+        "institutions": null,
+        "religion": null
+      }
+    },
+    {
+      "id": "campaign_1444",
+      "year": 1444,
+      "era": "late_medieval",
+      "title": "Contested Empires",
+      "exact_start_date": null,
+      "engine_start_season": null,
+      "preferred_opening_option_id": "before-main-campaign",
+      "opening_options": [
+        {
+          "id": "before-main-campaign",
+          "phase": "Before the main ratification/campaign and Ottoman abdication phases",
+          "rationale": "Preferred; diplomacy and campaigning remain open decisions.",
+          "status": "design_recommendation_not_selected_date"
+        },
+        {
+          "id": "restoration-to-varna",
+          "phase": "After Serbian restoration but before Varna",
+          "rationale": "Requires exact restoration/ratification review and distinction between Ottoman sovereign and returning commander.",
+          "status": "design_recommendation_not_selected_date"
+        },
+        {
+          "id": "after-varna",
+          "phase": "After Varna",
+          "rationale": "Different Polish/Hungarian succession and surviving forces; not interchangeable with the preferred opening.",
+          "status": "design_recommendation_not_selected_date"
+        }
+      ],
+      "spotlight_actor_ids": [
+        "ottomans",
+        "byzantium",
+        "hungary",
+        "poland",
+        "lithuania",
+        "serbia-despotate",
+        "bosnia-kingdom",
+        "wallachia",
+        "moldavia",
+        "crimea",
+        "kazan",
+        "triple-alliance"
+      ],
+      "theatres": [
+        {
+          "id": "balkans",
+          "name": "Balkan–Danubian theatre",
+          "actor_ids": [
+            "ottomans",
+            "hungary",
+            "poland",
+            "serbia-despotate",
+            "wallachia",
+            "bosnia-kingdom"
+          ],
+          "strategic_pressure": "Diplomacy, restoration and campaigning with alternative outcomes.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        },
+        {
+          "id": "black-sea",
+          "name": "Black Sea and eastern Mediterranean",
+          "actor_ids": [
+            "byzantium",
+            "trebizond",
+            "venice",
+            "genoa",
+            "crimea"
+          ],
+          "strategic_pressure": "Maritime positions and regional survival, not a guaranteed1453 outcome.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        },
+        {
+          "id": "post-tepanec",
+          "name": "Mesoamerica after the Tepanec struggle",
+          "actor_ids": [
+            "triple-alliance",
+            "tlatelolco",
+            "purepecha",
+            "chalco-polities",
+            "mayapan"
+          ],
+          "strategic_pressure": "Member governments, independent rivals and ongoing local wars; Mayapan's date remains conditional.",
+          "interpretation": "design_goal_not_engine_mechanic"
+        }
+      ],
+      "setup_decisions": [
+        "Poland/Hungary's shared crown is date-dependent; Lithuania has a separate government.",
+        "Murad's command at Varna and Mehmed's sovereign title are not automatically the same role.",
+        "Serbian restoration and League of Lezhe formation require chosen-phase treatment.",
+        "Neither later Chalco subjugation nor Mayapan's disputed end is a fixedJanuary ownership change."
+      ],
+      "starting_state_research": {
+        "rulers": "Separate Ottoman sovereign, military commander and diplomatic issuer; verify Wladyslaw's tenure and Casimir's Lithuanian government.",
+        "holdings": "Reconstruct Serbian restoration and disputed fortresses city by city; avoid nominal treaty claims becoming actual possession.",
+        "diplomacy": "Compare Murad's document, reciprocal ratification, oath and reception evidence; no universal peace date inferred.",
+        "armies": "Research crusading/Ottoman contingents and surviving garrisons for selected phase; no forced Varna defeat.",
+        "institutions": "Royal minorities, rival claims, military leagues and restored governments need separate records.",
+        "religion": "Religious leadership and crusading claims do not automatically align every polity or transfer its subjects."
+      },
+      "victory_design_goals": [
+        "Build a durable Balkan or Black Sea position through diplomacy and campaigning.",
+        "Allow regional survival and alternative coalitions without forced Varna or Constantinople outcomes."
+      ],
+      "source_ids": [
+        "N13",
+        "N15",
+        "CDS-1428-05",
+        "N35",
+        "N36"
+      ],
+      "legacy_research_paths": [
+        "campaigns/research/1444-varna-diplomacy.json",
+        "campaigns/research/1444-ratification-review.json"
+      ],
+      "place_review_ids": [
+        "buda",
+        "varna",
+        "constantinople"
+      ],
+      "event_policy": {
+        "summary": "Documentary notices and conditional diplomatic implementation; no treaty/victory/union/ownership outcome forced by year.",
+        "allowed_current_output": "inert_context_and_review_only",
+        "native_adapter": null,
+        "effects": [],
+        "persistent_state": "unverified_save_reload_contract",
+        "calendar_contract": "unverified_M2EX_turn_calendar",
+        "date_only_historical_outcomes": false
+      },
+      "native_starting_state": {
+        "rulers": null,
+        "holdings": null,
+        "diplomacy": null,
+        "armies": null,
+        "institutions": null,
+        "religion": null
+      }
+    }
+  ]
+}
+

@@ -1,3 +1,9 @@
+# Current design amendment — 31 October 2026
+
+Ian accepted **1066,1096,1185 /1220,1280,1337 /1378,1428,1444**, replacing1415 with1428. The detailed source candidate is [campaigns/design-v1](../campaigns/design-v1/README.md). Its preferred opening phases remain recommendations; exact dates and native state remain unselected. The earlier1415 review inventory below and in the production Python builder is preserved for receipt replay pending a separately tested migration. It is not the revised native setup.
+
+---
+
 # Campaign files and events workstream
 
 ## Accepted campaign selection
@@ -70,3 +76,4 @@ Every run should produce one substantive, reviewable source or research incremen
 The existing campaign-start crash remains a separate runtime issue. Do not change executable files, lifecycle flags or default manifests to make a speculative candidate appear valid. Campaign start, battle, movement/end-turn and save/reload require fresh evidence on the exact intended installation.
 
 The initial selection-only change validates nine unique years, three groups of three, null exact start dates and preservation of the 1180 fixture. Native files have not been changed by that step.
+
