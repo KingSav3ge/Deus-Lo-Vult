@@ -23,6 +23,20 @@ def tga(image):
     return header+b''.join(bytes(c[::-1]) for row in reversed(image) for c in row)+b'\0'*8+b'TRUEVISION-XFILE.\0'
 
 
+class ActualKizilirmakAdmission(unittest.TestCase):
+    def test_actual_prefix_precedes_frozen_b3_and_older_feature_proofs(self):
+        before = (ROOT/'CURRENT-BUILD.json').read_bytes()
+        current = guard.strict_json(before)
+        self.assertEqual(current['native_data'][guard.FEATURES], guard.KIZ_FEATURE_OUTPUT)
+        proof = guard.reconstruct(ROOT)
+        self.assertEqual(proof.report['upstream_Kizilirmak_amendment']['owner_commit'], guard.KIZ_OWNER_COMMIT)
+        self.assertEqual(proof.report['total_changed_feature_pixels_from_b3'], 207)
+        self.assertEqual(proof.report['changed_feature_pixels'], 6)
+        self.assertEqual(guard.fingerprint(proof.features), proof.build['native_data'][guard.FEATURES])
+        self.assertEqual(guard.fingerprint((ROOT/guard.RECEIPT).read_bytes()), guard.KIZ_PARENT_RECEIPT)
+        self.assertEqual((ROOT/'CURRENT-BUILD.json').read_bytes(), before)
+
+
 class KizilirmakPrefix(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)

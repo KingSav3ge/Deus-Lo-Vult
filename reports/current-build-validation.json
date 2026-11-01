@@ -142,7 +142,7 @@
         "town_and_port_carriers_passable": true,
         "town_features_clear": true
       },
-      "feature_sha256": "d07f1e804df940a851cb83e1a7a7c613022b1432a958ddeedeb1ae857b2dc99e",
+      "feature_sha256": "a52b6f0d2e41c6ba885bac2690e580365270004eca6ce7b4ffb09cb2ca3ecd0e",
       "physical_input_sha256": {
         "map_regions.tga": "6c490c73f9c91825a142a27f801f6f8efeb794d8c631a15d4c1e5269e8c50419",
         "map_ground_types.tga": "db758c9fd23ce0bcb3920b7dbe3cd13bf9d219f70c89db9574d271d2631a7433",
@@ -150,8 +150,8 @@
       },
       "evidence_inputs_sha256": "2a2c614b33a8fc5288049ac6ee4b50b75839ba2b59dda9e8c3058615effc19cc",
       "counts": {
-        "river_components": 519,
-        "white_sources": 519,
+        "river_components": 520,
+        "white_sources": 520,
         "green_crossings": 677,
         "wet_crossings": 233,
         "channel_cells": 600,
@@ -638,7 +638,19 @@
         ],
         "other_declared_native_records_unchanged": true,
         "actual_all_native_hashes_checked_here": false,
-        "geographic_or_editor_native_runtime_qualification": false
+        "geographic_or_editor_native_runtime_qualification": false,
+        "upstream_Kizilirmak_amendment": {
+          "status": "PASS_EXACT_B2_FEATURE_ROLLBACK",
+          "baseline_commit": "b2bc11f4b32ddcc8e771ec8c8ffe50a3b9dd406d",
+          "owner_commit": "a856a6279b71890f10970788756f1956aaa2517a",
+          "changed_pixels": 201,
+          "changed_channel_bytes": 223,
+          "generic_crossing_opportunities": 12,
+          "cyan_cells": 20,
+          "actual_all_native_hashes_checked_here": false,
+          "physical_banks_or_navigation_qualified_here": false
+        },
+        "total_changed_feature_pixels_from_b3": 207
       },
       "runtime_playability_verified": false
     },
@@ -4903,8 +4915,8 @@
           "sha256": "90e68fbd03f0b05740b961a9f3e468e177813e81f0544f0fbfadf74e47559e82"
         },
         "CURRENT-BUILD.json": {
-          "bytes": 75466,
-          "sha256": "3d7c6095b7bd36dea73b6ce03b0f149eab6f1cbe9524c221a2ed85ca967dbdff"
+          "bytes": 76065,
+          "sha256": "360160bbdc9c48aa73097cfe93f8bc1fd3bacc6e1c433046ceba58de1dfd96a8"
         },
         "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt": {
           "bytes": 81722,
@@ -5192,12 +5204,12 @@
       },
       "inputs": {
         "integration/coordinator/UNIFIED-SOURCE-MANIFEST.json": {
-          "bytes": 18947,
-          "sha256": "3e3b9e5121fbe81751ec6b52acb640d14ef78dc185fa7991449aa442a5a96028"
+          "bytes": 19459,
+          "sha256": "3057ada39f72f2557c6d2436525d5c17b78cb897d47d7f9ed104f29e48240e9a"
         },
         "CURRENT-BUILD.json": {
-          "bytes": 75466,
-          "sha256": "3d7c6095b7bd36dea73b6ce03b0f149eab6f1cbe9524c221a2ed85ca967dbdff"
+          "bytes": 76065,
+          "sha256": "360160bbdc9c48aa73097cfe93f8bc1fd3bacc6e1c433046ceba58de1dfd96a8"
         },
         "reports/coordinator/history/2026.10.31.2/qualified-source/CURRENT-BUILD.json": {
           "bytes": 69297,
@@ -6717,7 +6729,7 @@
         },
         "data/world/maps/base/map_features.tga": {
           "bytes": 24969644,
-          "sha256": "d07f1e804df940a851cb83e1a7a7c613022b1432a958ddeedeb1ae857b2dc99e"
+          "sha256": "a52b6f0d2e41c6ba885bac2690e580365270004eca6ce7b4ffb09cb2ca3ecd0e"
         },
         "data/world/maps/base/map_fog.tga": {
           "bytes": 133220208,

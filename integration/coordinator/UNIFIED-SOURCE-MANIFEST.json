@@ -22,7 +22,8 @@
     "faction_display_names": "c3c65620efc9f6dae44c2a634983bab413c43160",
     "dynamic_faction_pool": "d73d8b4a8ce5e741b4c255928d4d27085bb6806f",
     "optional_anatolian_review": "a8e3ef4ef87ad10f4b2628ce04140f71f407c11f",
-    "old_world_region_increment": "84c87b9cbfe206e95dd3ffd777f56fb6fdd7b347"
+    "old_world_region_increment": "84c87b9cbfe206e95dd3ffd777f56fb6fdd7b347",
+    "old_world_feature_coverage": "a856a6279b71890f10970788756f1956aaa2517a"
   },
   "campaign_research": [
     {
@@ -69,7 +70,8 @@
     ],
     "native_geography_changed": true,
     "region_map_amendment_applied": true,
-    "held_packet_flag_scope": "map_packet_applied=false refers to immutable optional packets; the new exact84c region/feature amendment is active in this candidate."
+    "held_packet_flag_scope": "map_packet_applied=false refers to immutable optional packets; the new exact84c region/feature amendment is active in this candidate.",
+    "kizilirmak_map_amendment_applied": true
   },
   "optional_J04": {
     "implementation": "017f585085ce465d80041c6aaa63f300790ee0c2",
@@ -387,5 +389,14 @@
     "historical_windows_edition": "2026.10.31.7"
   },
   "native_data_changed_from_previous_edition": true,
-  "current_map_qualification": "docs/MAP-COMPLETION-CANDIDATE.md"
+  "current_map_qualification": "docs/MAP-COMPLETION-CANDIDATE.md",
+  "kizilirmak_map_amendment": {
+    "baseline": "b2bc11f4b32ddcc8e771ec8c8ffe50a3b9dd406d",
+    "receipt": "validation/kizilirmak-map-amendment-b2/changes.json",
+    "owner_commit": "a856a6279b71890f10970788756f1956aaa2517a",
+    "changed_native_paths": [
+      "world/maps/base/map_features.tga"
+    ],
+    "parent_region_receipt": "validation/region-map-amendment-b3/changes.json"
+  }
 }

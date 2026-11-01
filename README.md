@@ -1,21 +1,19 @@
-# Deus Lo Vult: Ascendance — coherent map source candidate 2026.11.01.1
+# Deus Lo Vult: Ascendance — Kızılırmak integration candidate
 
-This review branch contains actual map corrections from exact owner `84c87b9cbfe206e95dd3ffd777f56fb6fdd7b347`, based on protected Main `b3b84e4b88bbbea56fdfe12614a154b691132b3d`. It changes 3,134 region-color cells across Taif, Bolu/Tios, northern Russia and Nusaybin, plus six European river-route cells recomputed together from b3. The 389 other native files remain exact b3. Heights, coast, ground, climate, marker pixels and coordinates, native IDs and faction assignments stay fixed.
+This isolated branch retains the qualified b2 default workflow and exact84c region/Tios repairs, and admits ownera856a6279b71890f10970788756f1956aaa2517a. Kızılırmak now has one201-cell schematic course:180blue river cells,20cyan cells at12generic crossing opportunities and one cartographic white source. Regions, heights, coast, markers, IDs, coordinates and faction assignments are unchanged from84c. Relative to protected Mainb3, exactly two native TGAs change:3,134region cells and207feature cells/229channel bytes;389other native files remain exact.
 
-Ian's answered provisional Tios association is included: the unchanged coastal port at image `[3417,790]` / game `[3417,1249]` associates with Tios822. This is a testing fixture association; its historical harbor identity and final location remain provisional. Nayin's passable pocket is retained. No old full-raster packet is stacked.
+The a856 Windows component/cold gates and independent65-check bank/source oracle pass. No new global physical isolation or town–port regression is established; Ankara/Karana/Garsaura splits remain confined to the same-color model. The coarse centre profile still has447.589294m maximum positive step and6863.035461m accumulated rise. This is neither gravitational-flow certification nor a historical bridge or engine-navigation claim.
 
-The d5 Linux baseline passed616root tests and25source gates with SciPy imports blocked. Its Windows run passed25source/6preflight and110of111focused tests; the sole hold was cold matrix receipt-key formatting. This successor fixes the two keys and passes the extended cold-export regression plus16strict matrix checks. [Narrow successor scope](downloads/coherent-map-20261101/matrix-posix-successor.json). Exact successor Windows requalification and changed-map editor opening remain pending. Main/desktop/launcher remain b3 until a separately qualified successor is accepted. [Current scope](docs/MAP-COMPLETION-CANDIDATE.md) and [owner recipe](validation/old-world-map-v1/README.md). This is a bounded correction, not completion of the Old World map or certification of native navigation/gameplay.
+Combined Linux admission passes104affected integration tests and25source gates with SciPy imports blocked. Exact successor Windows/default-workflow qualification remains pending. Main/cloud/desktop/launcher remain b3b84e4b88bbbea56fdfe12614a154b691132b3d until qualified acceptance. [Current scope](docs/MAP-COMPLETION-CANDIDATE.md), [owner handoff](validation/old-world-map-v1/kizilirmak/HANDOFF.md), [integration qualification](downloads/kizilirmak-integration-20261101/qualification.json).
 
-Review the pinned candidate independently and preserve unsaved or dirty work:
+Review independently and preserve loaded or dirty work:
 
 ```sh
-git clone --branch dlva/integration/map-completion-20261101 https://github.com/KingSav3ge/Deus-Lo-Vult.git
+git clone --branch dlva/integration/kizilirmak-20261101 https://github.com/KingSav3ge/Deus-Lo-Vult.git
 cd Deus-Lo-Vult
 git lfs pull --exclude="downloads/**,**/*.zip"
 ```
 
-The strict b3 rollback restores exact predecessor region/feature TGA bytes, the CRLF crosswalk and the prior port fixture before replaying historical naming, river and Suez proofs. Current manifests describe the changed native bytes. Frozen9bcc/0ecaa, original map proofs and failed historical reports remain unchanged.
+The new prefix restores exact b2 features before the unchanged b3 region/Tios/six-cell receipt and original one-pixel/runtime proofs. b2's matrix POSIX-key fix and strict verifier remain intact. Frozen owner/historical evidence and prior failed Windows receipts remain unchanged. No old full-raster packet is stacked.
 
-Kızılırmak's unrepresented mainstem reach remains a material feature gate. A schematic feature-only experiment belongs to the existing map owner; it must preserve qualified heights/coast/markers and avoid invented crossings or reservoir geometry. Geography and coherent regions precede qualified local towns/ports, then faction territories. Current testing markers do not establish historical sites. Engine tests and the existing runtime pause remain separate.
-
-The preceding accepted entrypoints are preserved under `reports/coordinator/history/b3-map-control/`. No new ZIP, installation, source-library transaction, executable/cache/Steam action, force push or PR approval is part of this candidate.
+The bounded17-group major-mainstem screen found no further demonstrated comparable omission;8out-of-frame groups remain outside scope. This is a sampled source-resolution result. After accepted Old World geography, the same map owner handles the deferred Greenland surface correction, then the final combined editor opening. Whole-map completion, final locations/faction holdings, native gameplay and engine movement are not certified. No new ZIP, game/UI/cache/Steam action or source-library transaction is part of this branch. Earlier b2 entrypoints are archived under reports/coordinator/history/b2-map-control/.

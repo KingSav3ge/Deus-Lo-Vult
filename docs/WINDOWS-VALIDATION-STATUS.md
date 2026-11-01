@@ -1,10 +1,10 @@
-# Current coherent-map candidate Windows boundary
+# Current Kızılırmak integrated-source boundary
 
-Protected Main/desktop/launcher remain b3b84e4b88bbbea56fdfe12614a154b691132b3d. The private2026.11.01.1 candidate admits exact84c coherent regions and six European feature cells: two changed native files/389unchanged. Whole-payload c3 GUI equivalence is false; localization values remain identical.
+Main/desktop/launcher remain b3. Exactb2 default admission passed25source/6preflight, matrix cold16, strengthened regression1,3malformed-key controls and nonlaunching pwsh exit0, with110prior guards reused by exact bindings. Its d5 matrix failure remains preserved. This scope does not automatically qualify the new integrated a856 source.
 
-Exact84c passed actual Windows40native/34reference/16physical/12regressions, cold both TGAs and CRLFcrosswalk byte-exact, decodedPNG equality and independent raw scope. Receipt4f4b69123ad04896d2d42772ec49fe317ffee30bfa9371d1eab8f1f81b434901. Only the answered fixed-coordinate port association changes. Optional component QA used explicitly scoped existingSciPy. These are owner-component results, not final combined source/default-preflight/launcher or editor acceptance.
+Exacta856 component/source experiment passes Windows40native/39actual river/34normalized-parent reference/16physical/16regressions and cold exact bothTGAs/crosswalk. Independent65-check bank/source oracle passes with no site hold. All12generic opportunities connect suitable global physical banks; three color-only splits do not imply physical isolation. Receipts are recorded in the current candidate manifest. No actual editor, faction movement, gravitational flow or gameplay is certified.
 
-The integration's exact final pin still needs default Windows source25/preflight6 and existing-launcher checks without the SciPy QA cache, followed by the controlled editor-open gate. No full Windows suite, native navigation or gameplay is claimed. The old18/25 owner report and all historical failed evidence remain preserved. The following dated records describe preceding source controls; their unchanged-map/GUI claims do not transfer to the newly changed native rasters.
+The integrated successor needs its exact clean-pin default source25/preflight6 and appropriate affected regressions/nonlaunching diagnostic. Component/cold/reference results are reused only with exact owner code/input/feature equality. The new default prefix consumer is stdlib-only; optional SciPy/pyproj remain component-QA dependencies. A final combined editor gate follows accepted Old World geography and the deferred same-owner Greenland correction. The following records describe preceding controls and retain their original failed/unrun scope.
 
 # Accepted optional Bolu-source Windows scope
 

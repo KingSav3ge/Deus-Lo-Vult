@@ -1,5 +1,5 @@
 # Current source lifecycle evidence
 
-Regenerated for the exact84c coherent map integration from the current build and refreshed runtime-source input report. Preparation Git context:2cf301663d7ed61121e90efa8d5d5e1339715986. Exact input/parser fingerprints in audit.json bind consumed bytes; this commit is a collection label.
+Regenerated for exacta856 Kizilirmak integration from current build and refreshed runtime-source inputs. Preparation Git context:4c03dccb738b5ec89ff2e677b5216b641304fa30. Exact fingerprints bind consumed bytes; this commit is a collection label.
 
-Fresh read-only validation passed. The93actor source/leader states and provisional runtime model are retained. This reports source observations, not engine AI, historical crash cause, campaign playability or native execution. Original audits and failed runtime evidence remain historical.
+The93actor observations and provisional runtime model remain source evidence, not engine AI, crash cause, campaign playability or native execution. Original audits/failures remain historical.
