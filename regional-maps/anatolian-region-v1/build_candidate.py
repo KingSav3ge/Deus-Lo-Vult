@@ -123,7 +123,7 @@ def build(root, output):
                    geographic_core_marker_offset_tiles=float(np.linalg.norm(np.array(core) - [3429, 804])),
                    changed_pixels=n, pixels=pixels)
     (output / 'changes.json').write_text(json.dumps(changes, indent=2) + '\n', encoding='utf-8', newline='\n')
-    files = {str(p.relative_to(output)): dict(bytes=p.stat().st_size, sha256=sha(p.read_bytes()))
+    files = {p.relative_to(output).as_posix(): dict(bytes=p.stat().st_size, sha256=sha(p.read_bytes()))
              for p in sorted(output.rglob('*')) if p.is_file()}
     manifest = dict(schema='dlva-region-candidate/1', baseline_commit=baseline['commit'],
                     baseline_checkpoint=baseline['checkpoint'], kind='optional_review_only',
@@ -136,7 +136,7 @@ def build(root, output):
                                   'Serres/Thasos identity and placement unresolved; all pixels retained',
                                   'Pleiades supplies core geography, not a historical frontier',
                                   'Bithynium inherited town offset retained; no marker relocation'],
-                    source_inputs={str(p.relative_to(HERE)): sha(p.read_bytes())
+                    source_inputs={p.relative_to(HERE).as_posix(): sha(p.read_bytes())
                                    for p in sorted((HERE / 'inputs').glob('*.json'))})
     (output / 'CANDIDATE.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8', newline='\n')
     return dict(status='BUILT_REVIEW_ONLY', changed_pixels=n, output=str(output), geographic_core_image_xy=core)

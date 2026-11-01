@@ -1,10 +1,11 @@
 """Guard regressions using real candidate payloads, separate from native evidence."""
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import shutil
 import tempfile
 import unittest
+from unittest import mock
 
 import numpy as np
 from PIL import Image
@@ -37,6 +38,29 @@ class CandidateGuardTests(unittest.TestCase):
         self.assertEqual(result['changed_pixels'],64)
         self.assertFalse(result['native_compilation_tested'])
         self.assertFalse(result['editor_render_tested'])
+
+    def test_windows_relative_paths_emit_posix_keys_in_both_inventories(self):
+        # Exercise the REAL producer, not a parallel reimplementation of its keys.
+        # This reproduces Windows Path.relative_to semantics on any host. str()
+        # on the returned object contains backslashes; as_posix() is portable.
+        native_relative_to = Path.relative_to
+        def windows_relative_to(path, *args, **kwargs):
+            relative = native_relative_to(path, *args, **kwargs)
+            return PureWindowsPath(*relative.parts)
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)/'cold'
+            with mock.patch.object(Path, 'relative_to', windows_relative_to):
+                producer.build(ROOT, output)
+            receipt = json.loads((output/'CANDIDATE.json').read_text(encoding='utf-8'))
+            self.assertEqual(set(receipt['files']), {
+                'candidate/map_regions.tga', 'candidate/map_regions.native.png',
+                'candidate/CURRENT-REGION-CROSSWALK.json', 'changes.json', 'protected-mask.png'})
+            self.assertEqual(set(receipt['source_inputs']), {
+                'inputs/baseline.json', 'inputs/pleiades-anchors.json'})
+            self.assertFalse(any('\\' in key for key in [*receipt['files'], *receipt['source_inputs']]))
+            # Keep the consumer strict; the cold output must pass without repair.
+            self.assertEqual(consumer.verify(ROOT, output)['status'], 'PASS')
+            self.assertEqual((output/'CANDIDATE.json').read_bytes(), (DELIVERY/'CANDIDATE.json').read_bytes())
 
     def test_lfs_pointer_is_rejected_before_output_created(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -2,6 +2,8 @@
 
 Integration owner: existing DLVA Development `01a18d26-cb17-740a-b727-20d89fc130fb`. Windows/editor writer remains the existing host task. No callable direct chat-send tool is available here; this branch and Forge record provide the handoff without a claimed direct delivery.
 
+**Hold old producer pending Windows cold rebuild:** QA reproduced backslash keys in `0eb23a6`'s real Windows cold output. The successor changes both relative manifest-key sites to `.as_posix()` without weakening the consumer. Seven candidate guards now pass, including a real cold rebuild under simulated Windows relative-path semantics and the strict 26-check consumer. Native payloads/manifest are unchanged. `delivery/PORTABLE-SUCCESSOR.json` distinguishes this cloud/platform-neutral proof from the still-pending actual corrected-source Windows cold-build result. Do not integrate the old producer or infer geography/native acceptance from this repair.
+
 - Source branch: `dlva/map/anatolian-region-pilot`.
 - R01 implementation commit: `0eb23a6c5492925f58d47b2015e7d000d20e1d17`.
 - Exact source baseline: stable `.5` `e39441e0552e20cfdfa2eb29151af509b75e2e60`.

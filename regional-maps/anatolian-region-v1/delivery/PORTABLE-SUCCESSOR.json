@@ -1,0 +1,12 @@
+{
+  "status": "PASS_ON_CLOUD_WITH_WINDOWS_PATH_SEMANTICS",
+  "prior_windows_failure": "candidate_receipt_inventory_complete after a real64tile cold rebuild: str(relative_path) emitted Windows backslashes in files and source_inputs",
+  "fix": "as_posix() at both actual producer manifest key sites; strict consumer unchanged",
+  "actual_integration_regression": "Real cold producer with Path.relative_to returning PureWindowsPath; assert exact files and source_inputs key sets, then run unmodified independent consumer and byte-compare manifest to delivery",
+  "regressions_passed": 7,
+  "cold_candidate_consumer_checks_passed": 26,
+  "candidate_native_sha256": "3852c7d2e70c39e2340f7afe086235b3bb647ed0dc9bd6715f65c04ed1ce1d53",
+  "unchanged_manifest_sha256": "59fa13a559f20e146ad8dc87f1ba2f3385e3f75d2e1abfc989038f05816917d8",
+  "actual_windows_corrected_source_rebuild": "pending_existing_windows_owner",
+  "geography_editor_navigation_and_placement_holds": "unchanged; no acceptance/integration or runtime pass"
+}
