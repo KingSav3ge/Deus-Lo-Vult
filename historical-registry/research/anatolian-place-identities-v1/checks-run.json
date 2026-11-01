@@ -1,0 +1,24 @@
+{
+  "recorded_at_utc": "2026-11-01T08:05:02.208953+00:00",
+  "baseline_commit": "cd25dcbf4a99e652f0adf759a3afed986041047a",
+  "environment": "Cloud Linux Python; no Windows/native execution",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "commands": [
+    {
+      "command": "python -B verify.py",
+      "exit_code": 0,
+      "checks_passed": 14,
+      "checks_total": 14
+    },
+    {
+      "command": "python -B -m unittest discover -s . -p test_annex.py -v",
+      "exit_code": 0,
+      "tests_passed": 10,
+      "tests_total": 10
+    }
+  ],
+  "coordinate_calculation": "Existing libproj.so.25 via ctypes; no dependencies installed. Three inverse coordinates agree with the separately supplied Windows technical subset.",
+  "raster_limit": "Local map_regions.tga is a Git LFS pointer; no native raster read/verification/hydration performed.",
+  "native_or_active_binding_changes": false,
+  "new_gameplay_qualification": false
+}
