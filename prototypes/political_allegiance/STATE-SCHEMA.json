@@ -1,0 +1,703 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "scope",
+    "native_adapter",
+    "context",
+    "turn",
+    "polities",
+    "offices",
+    "bonds",
+    "wars",
+    "demands",
+    "bans",
+    "enforcements",
+    "processed_events",
+    "war_observations",
+    "sanctions"
+  ],
+  "properties": {
+    "version": {
+      "const": 1,
+      "type": "integer"
+    },
+    "scope": {
+      "const": "synthetic_offline_prototype"
+    },
+    "native_adapter": {
+      "const": "blocked"
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "campaign_year",
+        "exact_start_date",
+        "foreign_war_policy"
+      ],
+      "properties": {
+        "campaign_year": {
+          "enum": [
+            null,
+            1066,
+            1096,
+            1185,
+            1220,
+            1280,
+            1337,
+            1378,
+            1428,
+            1444
+          ]
+        },
+        "exact_start_date": {
+          "type": "null"
+        },
+        "foreign_war_policy": {
+          "type": "null"
+        }
+      }
+    },
+    "turn": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "polities": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,63}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/polity"
+      }
+    },
+    "offices": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/office"
+      }
+    },
+    "bonds": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/bond"
+      }
+    },
+    "wars": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/war"
+      }
+    },
+    "demands": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/demand"
+      }
+    },
+    "bans": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/ban"
+      }
+    },
+    "enforcements": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/enforcement"
+      }
+    },
+    "processed_events": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "war_observations": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "$ref": "#/$defs/observation"
+        }
+      }
+    },
+    "sanctions": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/sanction"
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dlva:political-allegiance-state:1",
+  "$comment": "Synthetic offline state. JSON shape validation must be followed by model.validate_state for cross-references, uniqueness, dates/statuses and stale-sovereign checks. JSON roundtrip is not M2EX persistence qualification.",
+  "title": "DLVA secular political allegiance offline prototype state",
+  "$defs": {
+    "polity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "controller",
+        "religion"
+      ],
+      "properties": {
+        "controller": {
+          "type": "string",
+          "enum": [
+            "ai",
+            "human"
+          ]
+        },
+        "religion": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+        }
+      }
+    },
+    "office": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "holder",
+        "reign",
+        "epoch",
+        "authority"
+      ],
+      "properties": {
+        "holder": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,63}$"
+        },
+        "reign": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "authority": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "peace_demands",
+        "deterrence",
+        "refusal_penalty",
+        "authority_cost",
+        "compliance_reward",
+        "authority_reward",
+        "rebellion_ceiling",
+        "payments",
+        "military_service"
+      ],
+      "properties": {
+        "peace_demands": {
+          "type": "boolean"
+        },
+        "deterrence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "refusal_penalty": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "authority_cost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "compliance_reward": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "authority_reward": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "rebellion_ceiling": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "payments": {
+          "type": "null"
+        },
+        "military_service": {
+          "type": "null"
+        }
+      }
+    },
+    "bond": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "member",
+        "office",
+        "kind",
+        "constituent_rank",
+        "status",
+        "standing",
+        "refused",
+        "obligations",
+        "membership_epoch",
+        "ruler_epoch",
+        "refusal_context"
+      ],
+      "properties": {
+        "member": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,63}$"
+        },
+        "office": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "imperial_membership",
+            "crown_allegiance"
+          ]
+        },
+        "constituent_rank": {
+          "type": "string",
+          "enum": [
+            "duchy",
+            "county",
+            "unspecified"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "rebelling"
+          ]
+        },
+        "standing": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "refused": {
+          "type": "boolean"
+        },
+        "obligations": {
+          "$ref": "#/$defs/policy"
+        },
+        "membership_epoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "ruler_epoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "refusal_context": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "office_epoch",
+                "membership_epoch",
+                "ruler_epoch",
+                "demand_id"
+              ],
+              "properties": {
+                "office_epoch": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2147483647
+                },
+                "membership_epoch": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2147483647
+                },
+                "ruler_epoch": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2147483647
+                },
+                "demand_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "war": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attacker",
+        "defender",
+        "status",
+        "started_turn"
+      ],
+      "properties": {
+        "attacker": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,63}$"
+        },
+        "defender": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,63}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "ended"
+          ]
+        },
+        "started_turn": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      }
+    },
+    "demand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "office",
+        "reign",
+        "epoch",
+        "war_id",
+        "deadline",
+        "status",
+        "responses",
+        "issued_turn",
+        "sealed",
+        "contexts",
+        "findings"
+      ],
+      "properties": {
+        "office": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+        },
+        "reign": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "war_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+        },
+        "deadline": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "accepted",
+            "observing",
+            "complied",
+            "refused",
+            "expired",
+            "suspended",
+            "invalidated"
+          ]
+        },
+        "responses": {
+          "type": "object",
+          "minProperties": 2,
+          "maxProperties": 2,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "accept",
+              "refuse",
+              "missed"
+            ]
+          }
+        },
+        "issued_turn": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "sealed": {
+          "type": "boolean"
+        },
+        "contexts": {
+          "type": "object",
+          "minProperties": 2,
+          "maxProperties": 2,
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "bond",
+              "membership_epoch",
+              "ruler_epoch"
+            ],
+            "properties": {
+              "bond": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+              },
+              "membership_epoch": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "ruler_epoch": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              }
+            }
+          }
+        },
+        "findings": {
+          "type": "object",
+          "minProperties": 2,
+          "maxProperties": 2,
+          "additionalProperties": {
+            "enum": [
+              "pending",
+              "accepted",
+              "observing",
+              "complied",
+              "refused",
+              "expired",
+              "violated",
+              "suspended",
+              "invalidated"
+            ]
+          }
+        }
+      }
+    },
+    "ban": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "office",
+        "reign",
+        "epoch",
+        "status",
+        "membership_epoch",
+        "ruler_epoch"
+      ],
+      "properties": {
+        "office": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+        },
+        "reign": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "needs_review"
+          ]
+        },
+        "membership_epoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "ruler_epoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      }
+    },
+    "enforcement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "office",
+        "reign",
+        "epoch",
+        "bond",
+        "status"
+      ],
+      "properties": {
+        "office": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+        },
+        "reign": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "bond": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "authorized",
+            "superseded"
+          ]
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "turn",
+        "actor",
+        "observation_id"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "war",
+            "peace"
+          ]
+        },
+        "turn": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "actor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "observation_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+        }
+      }
+    },
+    "sanction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "digest",
+        "demand_id",
+        "actor",
+        "office",
+        "epoch"
+      ],
+      "properties": {
+        "digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "demand_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+        },
+        "actor": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+        },
+        "office": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      }
+    }
+  }
+}

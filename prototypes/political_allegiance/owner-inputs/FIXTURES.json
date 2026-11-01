@@ -1,0 +1,4947 @@
+{
+  "schema": "dlva-sovereign-member-fixtures/1.0",
+  "contract_schema": "dlva-sovereign-member-contract/1.0",
+  "declared_case_count": 67,
+  "scope": "Declarative expected-result oracle; NOT executed against a reducer in this delivery.",
+  "harness": {
+    "patch": "Deep-clone named seed then apply JSON Pointer initial_patch; do not mutate shared seed.",
+    "seal_watermark": "At initial fixture materialization only, resolve PREVIOUS_ACCEPTED_SEQ to the prior accepted sequence and freeze the resulting event. All replays reuse that frozen resolved envelope; never reevaluate a placeholder against later state. Canonical hashing never receives the placeholder token.",
+    "expected": "Partial final-state assertions plus virtual audit counters. Invalid events cause no domain mutation,seq consumption or digest insertion.",
+    "synthetic_terms": "Imperial jurisdiction and named penalties are explicit synthetic seed inputs only. No historical or real-profile obligation adopted.",
+    "global_invariants": [
+      "adapter_calls=0",
+      "native_command_count=0",
+      "native_money_changed=false",
+      "foreign_war_policy=null",
+      "foreign behavior unchanged",
+      "no universal alliance/global persona replacement",
+      "no secular mutation of papal/religious state"
+    ],
+    "error_whitelist": [
+      "event_id_payload_conflict",
+      "sequence_gap",
+      "stale_sequence",
+      "late_event_for_sealed_turn",
+      "nonmonotonic_turn",
+      "campaign_mismatch",
+      "unsupported_schema",
+      "invalid_integer",
+      "unknown_profile",
+      "unknown_event",
+      "stale_binding",
+      "outside_internal_jurisdiction",
+      "jurisdiction_uncommitted",
+      "notice_unconfirmed",
+      "deadline_not_future",
+      "invalid_transition",
+      "unconfirmed_completeness",
+      "unknown_actor",
+      "self_target",
+      "jurisdiction_conflict",
+      "stale_peace_evidence",
+      "sanction_uncommitted",
+      "sanction_payload_conflict",
+      "invalid_seal_horizon"
+    ],
+    "observation_fanout": "OBSERVE_PEACE/WAR/HOSTILITY are conflict-scoped facts, applied atomically to EVERY bound demand for the same pair,conflict epoch and relevant time window. A supplied demand_id is only an optional consistency check, never a fan-out filter. Canonical actor direction determines each demand's blame: A renews war -> A-subject demand violated, B-subject demand suspended/review_required, neither complied.",
+    "deadline_history": "Evaluate timeline as of inclusive deadline, excluding later actions from old demand outcome. Seals require through_turn==event.turn.",
+    "identity_pool": "Burgundy records exercise identity separation only; dates/territories/slots remain null/provisional, not historical campaign assertions."
+  },
+  "seeds": {
+    "two_members_v1": {
+      "schema_version": "dlva-sovereign-member-state/1",
+      "campaign_id": "fixture-campaign",
+      "current_turn": 10,
+      "sealed_through_turn": 9,
+      "last_seq": 0,
+      "offices": {
+        "o_empire": {
+          "profile_id": "imperial_membership",
+          "holder_faction_id": "f_emperor",
+          "holder_incarnation": 1,
+          "holder_ruler_id": "r_emperor",
+          "authority_epoch": 1,
+          "authority_status": "recognized",
+          "authority_score": 70,
+          "terms_version": 1
+        },
+        "o_crown": {
+          "profile_id": "crown_allegiance",
+          "holder_faction_id": "f_crown",
+          "holder_incarnation": 1,
+          "holder_ruler_id": "r_crown",
+          "authority_epoch": 1,
+          "authority_status": "recognized",
+          "authority_score": 50,
+          "terms_version": 1
+        }
+      },
+      "relations": {
+        "r_a": {
+          "member_faction_id": "f_a",
+          "actor_incarnation": 1,
+          "member_ruler_id": "ruler_f_a",
+          "member_ruler_epoch": 1,
+          "sovereign_office_id": "o_empire",
+          "membership_epoch": 1,
+          "membership_status": "active",
+          "profile_id": "imperial_membership",
+          "terms_version": 1,
+          "explicit_terms": {
+            "ceasefire_jurisdiction": true,
+            "payments": null,
+            "military_service": null,
+            "reluctance_authorized": true,
+            "escalation_sanction": "standing_penalty",
+            "ban_sanction": "legal_ban"
+          },
+          "loyalty_score": 60,
+          "loyalty_assessed_authority_epoch": 1,
+          "loyalty_assessed_member_ruler_epoch": 1,
+          "political_status": "acknowledges_authority"
+        },
+        "r_b": {
+          "member_faction_id": "f_b",
+          "actor_incarnation": 1,
+          "member_ruler_id": "ruler_f_b",
+          "member_ruler_epoch": 1,
+          "sovereign_office_id": "o_empire",
+          "membership_epoch": 1,
+          "membership_status": "active",
+          "profile_id": "imperial_membership",
+          "terms_version": 1,
+          "explicit_terms": {
+            "ceasefire_jurisdiction": true,
+            "payments": null,
+            "military_service": null,
+            "reluctance_authorized": true,
+            "escalation_sanction": "standing_penalty",
+            "ban_sanction": "legal_ban"
+          },
+          "loyalty_score": 60,
+          "loyalty_assessed_authority_epoch": 1,
+          "loyalty_assessed_member_ruler_epoch": 1,
+          "political_status": "acknowledges_authority"
+        },
+        "r_duke": {
+          "member_faction_id": "f_duke",
+          "actor_incarnation": 1,
+          "member_ruler_id": "ruler_f_duke",
+          "member_ruler_epoch": 1,
+          "sovereign_office_id": "o_crown",
+          "membership_epoch": 1,
+          "membership_status": "active",
+          "profile_id": "crown_allegiance",
+          "terms_version": 1,
+          "explicit_terms": {
+            "ceasefire_jurisdiction": null,
+            "payments": null,
+            "military_service": null,
+            "reluctance_authorized": true,
+            "escalation_sanction": null,
+            "ban_sanction": null
+          },
+          "loyalty_score": 60,
+          "loyalty_assessed_authority_epoch": 1,
+          "loyalty_assessed_member_ruler_epoch": 1,
+          "political_status": "acknowledges_authority"
+        }
+      },
+      "actors": {
+        "f_a": {
+          "incarnation": 1,
+          "alive": true,
+          "resolved": true,
+          "controller": "ai"
+        },
+        "f_b": {
+          "incarnation": 1,
+          "alive": true,
+          "resolved": true,
+          "controller": "ai"
+        },
+        "f_emperor": {
+          "incarnation": 1,
+          "alive": true,
+          "resolved": true,
+          "controller": "ai"
+        },
+        "f_duke": {
+          "incarnation": 1,
+          "alive": true,
+          "resolved": true,
+          "controller": "ai"
+        },
+        "f_crown": {
+          "incarnation": 1,
+          "alive": true,
+          "resolved": true,
+          "controller": "ai"
+        },
+        "f_foreign": {
+          "incarnation": 1,
+          "alive": true,
+          "resolved": true,
+          "controller": "ai"
+        },
+        "f_other": {
+          "incarnation": 1,
+          "alive": true,
+          "resolved": true,
+          "controller": "ai"
+        }
+      },
+      "conflicts": {
+        "c1": {
+          "epoch": 1,
+          "parties": [
+            "f_a",
+            "f_b"
+          ],
+          "state": "war"
+        }
+      },
+      "demands": {},
+      "applied_event_digests": {},
+      "sanction_ledger": {},
+      "outbox": [],
+      "foreign_state": {
+        "policy": null,
+        "existing_wars": [
+          "f_foreign:f_other"
+        ],
+        "behavior": "unchanged"
+      },
+      "religion_state": {
+        "f_a": "catholic",
+        "f_b": "catholic",
+        "f_emperor": "catholic",
+        "papal_authority": "external_unchanged"
+      },
+      "faction_design_pool": {
+        "duchy_burgundy": {
+          "polity_kind": "duchy",
+          "existence_interval": null,
+          "overlord_interval": null,
+          "ruler_person_id": "shared_fixture_ruler",
+          "territory_status": "provisional",
+          "native_slot_allocation": null
+        },
+        "county_burgundy": {
+          "polity_kind": "county",
+          "existence_interval": null,
+          "overlord_interval": null,
+          "ruler_person_id": "shared_fixture_ruler",
+          "territory_status": "provisional",
+          "native_slot_allocation": null
+        },
+        "composite_burgundian_possessions": {
+          "polity_kind": "composite_possessions",
+          "existence_interval": null,
+          "overlord_interval": null,
+          "ruler_person_id": "shared_fixture_ruler",
+          "territory_status": "provisional",
+          "native_slot_allocation": null
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "accept_not_peace",
+      "category": "deadline",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "accept_not_peace_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "accept_not_peace_e2",
+          "seq": 2,
+          "kind": "ACCEPT",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "accepted",
+          "/conflicts/c1/state": "war",
+          "/sanction_count": 0
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "peace_is_observing_until_seal",
+      "category": "deadline",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "peace_is_observing_until_seal_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "peace_is_observing_until_seal_e2",
+          "seq": 2,
+          "kind": "OBSERVE_PEACE",
+          "turn": 11,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a",
+            "evidence_id": "peace1",
+            "observation_seq": 2,
+            "pair": [
+              "f_a",
+              "f_b"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "observing"
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "inclusive_deadline_compliance",
+      "category": "deadline",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "inclusive_deadline_compliance_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "inclusive_deadline_compliance_e2",
+          "seq": 2,
+          "kind": "ACCEPT",
+          "turn": 12,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "inclusive_deadline_compliance_e3",
+          "seq": 3,
+          "kind": "OBSERVE_PEACE",
+          "turn": 12,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a",
+            "evidence_id": "peace1",
+            "observation_seq": 3,
+            "pair": [
+              "f_a",
+              "f_b"
+            ]
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "inclusive_deadline_compliance_e4",
+          "seq": 4,
+          "kind": "SEAL_TURN",
+          "turn": 12,
+          "payload": {
+            "through_turn": 12,
+            "completeness_confirmed": true,
+            "watermark": "PREVIOUS_ACCEPTED_SEQ"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "complied"
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "boundary_accept_no_peace_expires",
+      "category": "deadline",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "boundary_accept_no_peace_expires_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "boundary_accept_no_peace_expires_e2",
+          "seq": 2,
+          "kind": "ACCEPT",
+          "turn": 12,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "boundary_accept_no_peace_expires_e3",
+          "seq": 3,
+          "kind": "SEAL_TURN",
+          "turn": 12,
+          "payload": {
+            "through_turn": 12,
+            "completeness_confirmed": true,
+            "watermark": "PREVIOUS_ACCEPTED_SEQ"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "expired"
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "silence_expires",
+      "category": "deadline",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "silence_expires_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "silence_expires_e2",
+          "seq": 2,
+          "kind": "SEAL_TURN",
+          "turn": 12,
+          "payload": {
+            "through_turn": 12,
+            "completeness_confirmed": true,
+            "watermark": "PREVIOUS_ACCEPTED_SEQ"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "expired"
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "human_can_refuse",
+      "category": "human_choice",
+      "seed": "two_members_v1",
+      "initial_patch": {
+        "/actors/f_a/controller": "human"
+      },
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "human_can_refuse_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "human_can_refuse_e2",
+          "seq": 2,
+          "kind": "REFUSE",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a",
+            "choice": "explicit_human"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "refused",
+          "/sanction_count": 0
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "no_auto_ban",
+      "category": "sanction_idempotency",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "no_auto_ban_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "no_auto_ban_e2",
+          "seq": 2,
+          "kind": "REFUSE",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "no_auto_ban_e3",
+          "seq": 3,
+          "kind": "SEAL_TURN",
+          "turn": 12,
+          "payload": {
+            "through_turn": 12,
+            "completeness_confirmed": true,
+            "watermark": "PREVIOUS_ACCEPTED_SEQ"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "refused",
+          "/sanction_count": 0
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "explicit_escalation",
+      "category": "sanction_idempotency",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "explicit_escalation_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "explicit_escalation_e2",
+          "seq": 2,
+          "kind": "REFUSE",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "explicit_escalation_e3",
+          "seq": 3,
+          "kind": "AUTHORIZE_ESCALATION",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a",
+            "breach_episode_id": "b1",
+            "sanction_code": "standing_penalty",
+            "provision": "fixture_terms_escalation"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "escalated",
+          "/sanction_count": 1,
+          "/active_intent_count": 1
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "ban_is_separate",
+      "category": "sanction_idempotency",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "ban_is_separate_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "ban_is_separate_e2",
+          "seq": 2,
+          "kind": "REFUSE",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "ban_is_separate_e3",
+          "seq": 3,
+          "kind": "AUTHORIZE_ESCALATION",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a",
+            "breach_episode_id": "b1",
+            "sanction_code": "standing_penalty",
+            "provision": "fixture_terms_escalation"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "ban_is_separate_e4",
+          "seq": 4,
+          "kind": "AUTHORIZE_BAN",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a",
+            "breach_episode_id": "b1",
+            "sanction_code": "legal_ban",
+            "provision": "fixture_terms_ban"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "banned",
+          "/sanction_count": 2,
+          "/native_excommunication_count": 0
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "same_sanction_new_event_no_repeat",
+      "category": "sanction_idempotency",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "same_sanction_new_event_no_repeat_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "same_sanction_new_event_no_repeat_e2",
+          "seq": 2,
+          "kind": "REFUSE",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "same_sanction_new_event_no_repeat_e3",
+          "seq": 3,
+          "kind": "AUTHORIZE_ESCALATION",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a",
+            "breach_episode_id": "b1",
+            "sanction_code": "standing_penalty",
+            "provision": "fixture_terms_escalation"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "same_sanction_new_event_no_repeat_e4",
+          "seq": 4,
+          "kind": "AUTHORIZE_ESCALATION",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a",
+            "breach_episode_id": "b1",
+            "sanction_code": "standing_penalty",
+            "provision": "fixture_terms_escalation"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "escalated",
+          "/sanction_count": 1,
+          "/active_intent_count": 1,
+          "/last_seq": 4
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "ban_without_escalation_rejected",
+      "category": "sanction_idempotency",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "ban_without_escalation_rejected_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "ban_without_escalation_rejected_e2",
+          "seq": 2,
+          "kind": "REFUSE",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "ban_without_escalation_rejected_e3",
+          "seq": 3,
+          "kind": "AUTHORIZE_BAN",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a",
+            "breach_episode_id": "b1",
+            "sanction_code": "legal_ban",
+            "provision": "fixture_terms_ban"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "refused"
+        },
+        "error_codes": [
+          "invalid_transition"
+        ]
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "uncommitted_penalty_rejected",
+      "category": "sanction_idempotency",
+      "seed": "two_members_v1",
+      "initial_patch": {
+        "/relations/r_a/explicit_terms/escalation_sanction": null
+      },
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "uncommitted_penalty_rejected_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "uncommitted_penalty_rejected_e2",
+          "seq": 2,
+          "kind": "REFUSE",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "uncommitted_penalty_rejected_e3",
+          "seq": 3,
+          "kind": "AUTHORIZE_ESCALATION",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a",
+            "breach_episode_id": "b1",
+            "sanction_code": "standing_penalty",
+            "provision": "fixture_terms_escalation"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "refused",
+          "/sanction_count": 0
+        },
+        "error_codes": [
+          "sanction_uncommitted"
+        ]
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "peace_then_subject_rewar",
+      "category": "deadline",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "peace_then_subject_rewar_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "peace_then_subject_rewar_e2",
+          "seq": 2,
+          "kind": "OBSERVE_PEACE",
+          "turn": 12,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a",
+            "evidence_id": "peace1",
+            "observation_seq": 2,
+            "pair": [
+              "f_a",
+              "f_b"
+            ]
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "peace_then_subject_rewar_e3",
+          "seq": 3,
+          "kind": "OBSERVE_WAR",
+          "turn": 12,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a",
+            "evidence_id": "war1",
+            "pair": [
+              "f_a",
+              "f_b"
+            ],
+            "initiator": "f_a"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "peace_then_subject_rewar_e4",
+          "seq": 4,
+          "kind": "SEAL_TURN",
+          "turn": 12,
+          "payload": {
+            "through_turn": 12,
+            "completeness_confirmed": true,
+            "watermark": "PREVIOUS_ACCEPTED_SEQ"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "violated"
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "peace_then_target_attack_no_presumed_guilt",
+      "category": "deadline",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "peace_then_target_attack_no_presumed_guilt_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "peace_then_target_attack_no_presumed_guilt_e2",
+          "seq": 2,
+          "kind": "OBSERVE_PEACE",
+          "turn": 12,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a",
+            "evidence_id": "peace1",
+            "observation_seq": 2,
+            "pair": [
+              "f_a",
+              "f_b"
+            ]
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "peace_then_target_attack_no_presumed_guilt_e3",
+          "seq": 3,
+          "kind": "OBSERVE_WAR",
+          "turn": 12,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a",
+            "evidence_id": "war1",
+            "pair": [
+              "f_a",
+              "f_b"
+            ],
+            "initiator": "f_b"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "peace_then_target_attack_no_presumed_guilt_e4",
+          "seq": 4,
+          "kind": "SEAL_TURN",
+          "turn": 12,
+          "payload": {
+            "through_turn": 12,
+            "completeness_confirmed": true,
+            "watermark": "PREVIOUS_ACCEPTED_SEQ"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "suspended",
+          "/sanction_count": 0
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "continued_siege_requires_evidence",
+      "category": "deadline",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "continued_siege_requires_evidence_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "continued_siege_requires_evidence_e2",
+          "seq": 2,
+          "kind": "OBSERVE_HOSTILITY",
+          "turn": 11,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a",
+            "evidence_id": "siege1",
+            "conduct": "continued_siege",
+            "initiator": "f_a",
+            "target": "f_b",
+            "prohibited_subject_act": true,
+            "after_notice": true
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "violated"
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "wrong_conflict_peace_rejected",
+      "category": "deadline",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "wrong_conflict_peace_rejected_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "wrong_conflict_peace_rejected_e2",
+          "seq": 2,
+          "kind": "OBSERVE_PEACE",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "other",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a",
+            "evidence_id": "wrong",
+            "observation_seq": 2,
+            "pair": [
+              "f_a",
+              "f_b"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "pending"
+        },
+        "error_codes": [
+          "stale_binding"
+        ]
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "old_peace_not_compliance",
+      "category": "deadline",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "old_peace_not_compliance_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "old_peace_not_compliance_e2",
+          "seq": 2,
+          "kind": "OBSERVE_PEACE",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a",
+            "evidence_id": "old",
+            "observation_seq": 0,
+            "pair": [
+              "f_a",
+              "f_b"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "pending"
+        },
+        "error_codes": [
+          "stale_peace_evidence"
+        ]
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "notice_unconfirmed",
+      "category": "deadline",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "notice_unconfirmed_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "unknown",
+              "confirmed": false
+            }
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demand_count": 0
+        },
+        "error_codes": [
+          "notice_unconfirmed"
+        ]
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "deadline_not_future",
+      "category": "deadline",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "deadline_not_future_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 10,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demand_count": 0
+        },
+        "error_codes": [
+          "deadline_not_future"
+        ]
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "deadline_unsealed_stays_pending",
+      "category": "deadline",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "deadline_unsealed_stays_pending_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "deadline_unsealed_stays_pending_e2",
+          "seq": 2,
+          "kind": "FOREIGN_ACTIVITY",
+          "turn": 12,
+          "payload": {
+            "actor": "f_foreign"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "pending"
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "incomplete_seal_rejected",
+      "category": "deadline",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "incomplete_seal_rejected_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "incomplete_seal_rejected_e2",
+          "seq": 2,
+          "kind": "SEAL_TURN",
+          "turn": 12,
+          "payload": {
+            "through_turn": 12,
+            "completeness_confirmed": false,
+            "watermark": 1
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "pending"
+        },
+        "error_codes": [
+          "unconfirmed_completeness"
+        ]
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "new_late_action_rejected",
+      "category": "deadline",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "new_late_action_rejected_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "new_late_action_rejected_e2",
+          "seq": 2,
+          "kind": "SEAL_TURN",
+          "turn": 12,
+          "payload": {
+            "through_turn": 12,
+            "completeness_confirmed": true,
+            "watermark": "PREVIOUS_ACCEPTED_SEQ"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "new_late_action_rejected_e3",
+          "seq": 3,
+          "kind": "ACCEPT",
+          "turn": 12,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "expired"
+        },
+        "error_codes": [
+          "late_event_for_sealed_turn"
+        ]
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "sibling_war_allowed",
+      "category": "member_rivalries",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "sibling_war_allowed_e1",
+          "seq": 1,
+          "kind": "OBSERVE_WAR",
+          "turn": 10,
+          "payload": {
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "pair": [
+              "f_a",
+              "f_b"
+            ],
+            "initiator": "f_a",
+            "demand_id": null
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/conflicts/c1/state": "war",
+          "/demand_count": 0,
+          "/native_alliance_count": 0
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "directional_hint_preserves_rivalries",
+      "category": "member_rivalries",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "directional_hint_preserves_rivalries_e1",
+          "seq": 1,
+          "kind": "RELUCTANCE_REQUEST",
+          "turn": 10,
+          "payload": {
+            "relation_id": "r_a",
+            "direction": "member_to_holder",
+            "strength": "strong"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/ai_hint_count": 1,
+          "/ai_hint_source": "f_a",
+          "/ai_hint_target": "f_emperor",
+          "/reverse_hint_count": 0,
+          "/sibling_hint_count": 0,
+          "/global_persona_changes": 0,
+          "/conflicts/c1/state": "war"
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "human_warning_not_veto",
+      "category": "human_choice",
+      "seed": "two_members_v1",
+      "initial_patch": {
+        "/actors/f_a/controller": "human"
+      },
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "human_warning_not_veto_e1",
+          "seq": 1,
+          "kind": "RELUCTANCE_REQUEST",
+          "turn": 10,
+          "payload": {
+            "relation_id": "r_a",
+            "direction": "member_to_holder",
+            "strength": "strong"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/ai_hint_count": 0,
+          "/warning_count": 1
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "authority_not_loyalty",
+      "category": "authority_loyalty",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "authority_not_loyalty_e1",
+          "seq": 1,
+          "kind": "UPDATE_AUTHORITY",
+          "turn": 10,
+          "payload": {
+            "office_id": "o_empire",
+            "authority_score": 90
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/offices/o_empire/authority_score": 90,
+          "/relations/r_a/loyalty_score": 60
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "loyalty_not_authority",
+      "category": "authority_loyalty",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "loyalty_not_authority_e1",
+          "seq": 1,
+          "kind": "ASSESS_LOYALTY",
+          "turn": 10,
+          "payload": {
+            "relation_id": "r_a",
+            "loyalty_score": 10,
+            "authority_epoch": 1,
+            "member_ruler_epoch": 1
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/relations/r_a/loyalty_score": 10,
+          "/offices/o_empire/authority_score": 70,
+          "/relations/r_b/loyalty_score": 60
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "unknown_loyalty_requires_review",
+      "category": "authority_loyalty",
+      "seed": "two_members_v1",
+      "initial_patch": {
+        "/relations/r_a/loyalty_score": null
+      },
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "unknown_loyalty_requires_review_e1",
+          "seq": 1,
+          "kind": "RELUCTANCE_REQUEST",
+          "turn": 10,
+          "payload": {
+            "relation_id": "r_a",
+            "direction": "member_to_holder",
+            "strength": "strong"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/ai_hint_count": 0,
+          "/review_required_count": 1
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "crown_terms_not_inherited",
+      "category": "profile_isolation",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "crown_terms_not_inherited_e1",
+          "seq": 1,
+          "kind": "RELUCTANCE_REQUEST",
+          "turn": 10,
+          "payload": {
+            "relation_id": "r_duke",
+            "direction": "member_to_holder",
+            "strength": "strong"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/relations/r_duke/explicit_terms/ceasefire_jurisdiction": null,
+          "/relations/r_duke/explicit_terms/payments": null,
+          "/relations/r_duke/explicit_terms/military_service": null,
+          "/ai_hint_target": "f_crown"
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "religion_not_membership",
+      "category": "papal_coexistence",
+      "seed": "two_members_v1",
+      "initial_patch": {
+        "/religion_state/f_a": "orthodox",
+        "/religion_state/f_b": "pagan"
+      },
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "religion_not_membership_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "pending"
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "papal_event_independent",
+      "category": "papal_coexistence",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "papal_event_independent_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "papal_event_independent_e2",
+          "seq": 2,
+          "kind": "PAPAL_EVENT",
+          "turn": 10,
+          "payload": {
+            "external_event_id": "papal1",
+            "type": "cease_hostilities",
+            "faction": "f_a"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "pending",
+          "/sanction_count": 0,
+          "/religion_state/papal_authority": "external_unchanged"
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "foreign_policy_null",
+      "category": "foreign_policy_null",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "foreign_policy_null_e1",
+          "seq": 1,
+          "kind": "FOREIGN_ACTIVITY",
+          "turn": 10,
+          "payload": {
+            "actor": "f_a",
+            "target": "f_foreign",
+            "type": "war_declared"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/foreign_state/policy": null,
+          "/foreign_behavior_changed": false,
+          "/demand_count": 0,
+          "/call_to_arms_count": 0
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "foreign_demand_rejected",
+      "category": "foreign_policy_null",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "foreign_demand_rejected_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "foreign",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demand_count": 0
+        },
+        "error_codes": [
+          "outside_internal_jurisdiction"
+        ]
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "cross_office_demand_rejected",
+      "category": "membership",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "cross_office_demand_rejected_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_duke",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demand_count": 0
+        },
+        "error_codes": [
+          "outside_internal_jurisdiction"
+        ]
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "leave_invalidates",
+      "category": "membership",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "leave_invalidates_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "leave_invalidates_e2",
+          "seq": 2,
+          "kind": "LEAVE_MEMBERSHIP",
+          "turn": 10,
+          "payload": {
+            "relation_id": "r_a",
+            "expected_membership_epoch": 1
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "closed_invalidated",
+          "/relations/r_a/membership_epoch": 2,
+          "/relations/r_a/membership_status": "left",
+          "/active_intent_count": 0
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "rejoin_fresh_epoch",
+      "category": "membership",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "rejoin_fresh_epoch_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "rejoin_fresh_epoch_e2",
+          "seq": 2,
+          "kind": "LEAVE_MEMBERSHIP",
+          "turn": 10,
+          "payload": {
+            "relation_id": "r_a",
+            "expected_membership_epoch": 1
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "rejoin_fresh_epoch_e3",
+          "seq": 3,
+          "kind": "JOIN_MEMBERSHIP",
+          "turn": 10,
+          "payload": {
+            "relation_id": "r_a",
+            "office_id": "o_empire",
+            "expected_membership_epoch": 2,
+            "explicit_terms": {
+              "ceasefire_jurisdiction": true
+            },
+            "profile_id": "imperial_membership",
+            "terms_version": 1
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "closed_invalidated",
+          "/relations/r_a/membership_epoch": 3,
+          "/relations/r_a/loyalty_score": null,
+          "/sanction_count": 0
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "member_successor_stale_loyalty",
+      "category": "succession",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "member_successor_stale_loyalty_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "member_successor_stale_loyalty_e2",
+          "seq": 2,
+          "kind": "MEMBER_SUCCESSION",
+          "turn": 10,
+          "payload": {
+            "relation_id": "r_a",
+            "new_ruler_id": "ruler_new",
+            "expected_member_ruler_epoch": 1
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "closed_invalidated",
+          "/relations/r_a/member_ruler_epoch": 2,
+          "/relations/r_a/membership_status": "active",
+          "/execution_eligible/r_a": false
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "holder_changes_cancel_old_intents",
+      "category": "succession",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "holder_changes_cancel_old_intents_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "holder_changes_cancel_old_intents_e2",
+          "seq": 2,
+          "kind": "REFUSE",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "holder_changes_cancel_old_intents_e3",
+          "seq": 3,
+          "kind": "AUTHORIZE_ESCALATION",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a",
+            "breach_episode_id": "b1",
+            "sanction_code": "standing_penalty",
+            "provision": "fixture_terms_escalation"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "holder_changes_cancel_old_intents_e4",
+          "seq": 4,
+          "kind": "HOLDER_SUCCESSION",
+          "turn": 10,
+          "payload": {
+            "office_id": "o_empire",
+            "new_holder_faction_id": "f_crown",
+            "new_holder_incarnation": 1,
+            "new_ruler_id": "r_new",
+            "expected_authority_epoch": 1
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "closed_invalidated",
+          "/offices/o_empire/authority_epoch": 2,
+          "/offices/o_empire/authority_status": "pending_recognition",
+          "/relations/r_a/sovereign_office_id": "o_empire",
+          "/active_intent_count": 0,
+          "/canceled_intent_count": 1,
+          "/sanction_count": 1
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "dispute_no_elapsed_penalty",
+      "category": "succession",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "dispute_no_elapsed_penalty_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "dispute_no_elapsed_penalty_e2",
+          "seq": 2,
+          "kind": "DISPUTE_AUTHORITY",
+          "turn": 10,
+          "payload": {
+            "office_id": "o_empire",
+            "reason": "two_claimants"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "dispute_no_elapsed_penalty_e3",
+          "seq": 3,
+          "kind": "SEAL_TURN",
+          "turn": 12,
+          "payload": {
+            "through_turn": 12,
+            "completeness_confirmed": true,
+            "watermark": "PREVIOUS_ACCEPTED_SEQ"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "dispute_no_elapsed_penalty_e4",
+          "seq": 4,
+          "kind": "RESOLVE_AUTHORITY",
+          "turn": 13,
+          "payload": {
+            "office_id": "o_empire",
+            "recognized_holder_faction_id": "f_emperor",
+            "new_authority_epoch": 2
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "suspended",
+          "/sanction_count": 0
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "no_self_target",
+      "category": "actor_identity",
+      "seed": "two_members_v1",
+      "initial_patch": {
+        "/offices/o_empire/holder_faction_id": "f_a"
+      },
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "no_self_target_e1",
+          "seq": 1,
+          "kind": "RELUCTANCE_REQUEST",
+          "turn": 10,
+          "payload": {
+            "relation_id": "r_a",
+            "direction": "member_to_holder",
+            "strength": "strong"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/ai_hint_count": 0,
+          "/execution_eligible/r_a": false
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "eliminated_actor",
+      "category": "actor_identity",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "eliminated_actor_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "eliminated_actor_e2",
+          "seq": 2,
+          "kind": "ACTOR_ELIMINATED",
+          "turn": 10,
+          "payload": {
+            "faction_id": "f_a",
+            "incarnation": 1
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "suspended"
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "reincarnation_not_old_actor",
+      "category": "actor_identity",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "reincarnation_not_old_actor_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "reincarnation_not_old_actor_e2",
+          "seq": 2,
+          "kind": "ACTOR_REINCARNATED",
+          "turn": 10,
+          "payload": {
+            "faction_id": "f_a",
+            "old_incarnation": 1,
+            "new_incarnation": 2
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "reincarnation_not_old_actor_e3",
+          "seq": 3,
+          "kind": "ACCEPT",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "closed_invalidated"
+        },
+        "error_codes": [
+          "stale_binding"
+        ]
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "null_jurisdiction_rejected",
+      "category": "profile_isolation",
+      "seed": "two_members_v1",
+      "initial_patch": {
+        "/relations/r_a/explicit_terms/ceasefire_jurisdiction": null
+      },
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "null_jurisdiction_rejected_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demand_count": 0
+        },
+        "error_codes": [
+          "jurisdiction_uncommitted"
+        ]
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "human_rebellion_explicit",
+      "category": "human_choice",
+      "seed": "two_members_v1",
+      "initial_patch": {
+        "/actors/f_a/controller": "human"
+      },
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "human_rebellion_explicit_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "human_rebellion_explicit_e2",
+          "seq": 2,
+          "kind": "REFUSE",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "human_rebellion_explicit_e3",
+          "seq": 3,
+          "kind": "DECLARE_REBELLION",
+          "turn": 10,
+          "payload": {
+            "relation_id": "r_a",
+            "decision_evidence": {
+              "kind": "explicit_human_choice",
+              "approved": true
+            },
+            "expected_membership_epoch": 1
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "refused",
+          "/relations/r_a/political_status": "rebelling",
+          "/native_war_count": 0
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "adapter_absent_zero_effects",
+      "category": "adapter_absent",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "adapter_absent_zero_effects_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "adapter_absent_zero_effects_e2",
+          "seq": 2,
+          "kind": "REFUSE",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "adapter_absent_zero_effects_e3",
+          "seq": 3,
+          "kind": "AUTHORIZE_ESCALATION",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a",
+            "breach_episode_id": "b1",
+            "sanction_code": "standing_penalty",
+            "provision": "fixture_terms_escalation"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/adapter_calls": 0,
+          "/native_command_count": 0,
+          "/native_money_changed": false,
+          "/active_intent_count": 1,
+          "/native_applied_intent_count": 0
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "profile_change_invalidates_only_matching_office",
+      "category": "profile_isolation",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "profile_change_invalidates_only_matching_office_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "profile_change_invalidates_only_matching_office_e2",
+          "seq": 2,
+          "kind": "UPDATE_PROFILE_TERMS",
+          "turn": 10,
+          "payload": {
+            "office_id": "o_empire",
+            "new_terms_version": 2,
+            "profile_id": "imperial_membership"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "closed_invalidated",
+          "/offices/o_crown/terms_version": 1,
+          "/relations/r_duke/terms_version": 1
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "stale_epoch_rejected",
+      "category": "membership",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "stale_epoch_rejected_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "stale_epoch_rejected_e2",
+          "seq": 2,
+          "kind": "ACCEPT",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 9,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "pending"
+        },
+        "error_codes": [
+          "stale_binding"
+        ]
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "overlapping_same_subject_demand",
+      "category": "event_idempotency",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "overlapping_same_subject_demand_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "overlapping_same_subject_demand_e2",
+          "seq": 2,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d2",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "pending",
+          "/demand_count": 1
+        },
+        "error_codes": [
+          "jurisdiction_conflict"
+        ]
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "opposite_subject_demand_distinct",
+      "category": "membership",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "opposite_subject_demand_distinct_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "opposite_subject_demand_distinct_e2",
+          "seq": 2,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d2",
+            "subject_relation_id": "r_b",
+            "target_relation_id": "r_a",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demand_count": 2,
+          "/demands/d1/status": "pending",
+          "/demands/d2/status": "pending"
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "sequence_gap",
+      "category": "event_idempotency",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "sequence_gap_e1",
+          "seq": 2,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demand_count": 0
+        },
+        "error_codes": [
+          "sequence_gap"
+        ]
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "boolean_deadline",
+      "category": "input_validation",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "boolean_deadline_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": true,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demand_count": 0
+        },
+        "error_codes": [
+          "invalid_integer"
+        ]
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "negative_turn",
+      "category": "input_validation",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "negative_turn_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": -1,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "confirmed": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demand_count": 0
+        },
+        "error_codes": [
+          "invalid_integer"
+        ]
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "wrong_campaign",
+      "category": "input_validation",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "other-campaign",
+          "event_id": "wrong_campaign_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demand_count": 0
+        },
+        "error_codes": [
+          "campaign_mismatch"
+        ]
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "unknown_kind",
+      "category": "input_validation",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "unknown_kind_e1",
+          "seq": 1,
+          "kind": "INVENTED_ENGINE_HOOK",
+          "turn": 10,
+          "payload": {}
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demand_count": 0
+        },
+        "error_codes": [
+          "unknown_event"
+        ]
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "replay_after_seal",
+      "category": "event_idempotency",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "replay_after_seal_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "replay_after_seal_e2",
+          "seq": 2,
+          "kind": "SEAL_TURN",
+          "turn": 12,
+          "payload": {
+            "through_turn": 12,
+            "completeness_confirmed": true,
+            "watermark": "PREVIOUS_ACCEPTED_SEQ"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "replay_after_seal_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "expired"
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "same_id_changed_payload",
+      "category": "event_idempotency",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "same_id_changed_payload_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "same_id_changed_payload_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 99,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "pending",
+          "/demand_count": 1
+        },
+        "error_codes": [
+          "event_id_payload_conflict"
+        ]
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "property_order_replay",
+      "category": "event_idempotency",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "property_order_replay_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          },
+          "turn": 10,
+          "kind": "ISSUE_DEMAND",
+          "seq": 1,
+          "event_id": "property_order_replay_e1",
+          "campaign_id": "fixture-campaign"
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "pending",
+          "/demand_count": 1
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "late_peace_cannot_comply",
+      "category": "deadline",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "late_peace_cannot_comply_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "late_peace_cannot_comply_e2",
+          "seq": 2,
+          "kind": "OBSERVE_PEACE",
+          "turn": 13,
+          "payload": {
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "pair": [
+              "f_a",
+              "f_b"
+            ],
+            "evidence_id": "peace1",
+            "observation_seq": 2
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "late_peace_cannot_comply_e3",
+          "seq": 3,
+          "kind": "SEAL_TURN",
+          "turn": 13,
+          "payload": {
+            "through_turn": 13,
+            "completeness_confirmed": true,
+            "watermark": "PREVIOUS_ACCEPTED_SEQ"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "expired",
+          "/sanction_count": 0
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "future_seal_horizon_rejected",
+      "category": "deadline",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "future_seal_horizon_rejected_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "future_seal_horizon_rejected_e2",
+          "seq": 2,
+          "kind": "SEAL_TURN",
+          "turn": 10,
+          "payload": {
+            "through_turn": 12,
+            "completeness_confirmed": true,
+            "watermark": 1
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "pending"
+        },
+        "error_codes": [
+          "invalid_seal_horizon"
+        ]
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "shared_conflict_fanout",
+      "category": "deadline",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "shared_conflict_fanout_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "shared_conflict_fanout_e2",
+          "seq": 2,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d2",
+            "subject_relation_id": "r_b",
+            "target_relation_id": "r_a",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "shared_conflict_fanout_e3",
+          "seq": 3,
+          "kind": "OBSERVE_PEACE",
+          "turn": 12,
+          "payload": {
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "pair": [
+              "f_a",
+              "f_b"
+            ],
+            "evidence_id": "shared_peace",
+            "observation_seq": 3
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "shared_conflict_fanout_e4",
+          "seq": 4,
+          "kind": "OBSERVE_WAR",
+          "turn": 12,
+          "payload": {
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "pair": [
+              "f_a",
+              "f_b"
+            ],
+            "initiator": "f_a",
+            "evidence_id": "shared_rewar"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "shared_conflict_fanout_e5",
+          "seq": 5,
+          "kind": "SEAL_TURN",
+          "turn": 12,
+          "payload": {
+            "through_turn": 12,
+            "completeness_confirmed": true,
+            "watermark": "PREVIOUS_ACCEPTED_SEQ"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "violated",
+          "/demands/d2/status": "suspended",
+          "/sanction_count": 0
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "same_sanction_changed_provision_rejected",
+      "category": "sanction_idempotency",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "same_sanction_changed_provision_rejected_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "same_sanction_changed_provision_rejected_e2",
+          "seq": 2,
+          "kind": "REFUSE",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "same_sanction_changed_provision_rejected_e3",
+          "seq": 3,
+          "kind": "AUTHORIZE_ESCALATION",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a",
+            "breach_episode_id": "b1",
+            "sanction_code": "standing_penalty",
+            "provision": "fixture_terms_escalation"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "same_sanction_changed_provision_rejected_e4",
+          "seq": 4,
+          "kind": "AUTHORIZE_ESCALATION",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "subject_faction_id": "f_a",
+            "breach_episode_id": "b1",
+            "sanction_code": "standing_penalty",
+            "provision": "different_provision"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "escalated",
+          "/sanction_count": 1,
+          "/last_seq": 3
+        },
+        "error_codes": [
+          "sanction_payload_conflict"
+        ]
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "atomic_fresh_reissue",
+      "category": "succession",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "atomic_fresh_reissue_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "atomic_fresh_reissue_e2",
+          "seq": 2,
+          "kind": "DISPUTE_AUTHORITY",
+          "turn": 10,
+          "payload": {
+            "office_id": "o_empire",
+            "reason": "claimants"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "atomic_fresh_reissue_e3",
+          "seq": 3,
+          "kind": "RESOLVE_AUTHORITY",
+          "turn": 11,
+          "payload": {
+            "office_id": "o_empire",
+            "recognized_holder_faction_id": "f_emperor",
+            "new_authority_epoch": 2
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "atomic_fresh_reissue_e4",
+          "seq": 4,
+          "kind": "ASSESS_LOYALTY",
+          "turn": 11,
+          "payload": {
+            "relation_id": "r_a",
+            "loyalty_score": 60,
+            "authority_epoch": 2,
+            "member_ruler_epoch": 1
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "atomic_fresh_reissue_e5",
+          "seq": 5,
+          "kind": "ASSESS_LOYALTY",
+          "turn": 11,
+          "payload": {
+            "relation_id": "r_b",
+            "loyalty_score": 60,
+            "authority_epoch": 2,
+            "member_ruler_epoch": 1
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "atomic_fresh_reissue_e6",
+          "seq": 6,
+          "kind": "REISSUE_DEMAND",
+          "turn": 11,
+          "payload": {
+            "old_demand_id": "d1",
+            "new_demand": {
+              "demand_id": "d2",
+              "subject_relation_id": "r_a",
+              "target_relation_id": "r_b",
+              "conflict_id": "c1",
+              "conflict_epoch": 1,
+              "office_id": "o_empire",
+              "profile_id": "imperial_membership",
+              "subject_membership_epoch": 1,
+              "target_membership_epoch": 1,
+              "issuer_authority_epoch": 2,
+              "subject_member_ruler_epoch": 1,
+              "target_member_ruler_epoch": 1,
+              "subject_actor_incarnation": 1,
+              "target_actor_incarnation": 1,
+              "terms_version": 1,
+              "deadline_turn": 14,
+              "notice_evidence": {
+                "kind": "simulated_receipt",
+                "confirmed": true
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "closed_invalidated",
+          "/demands/d2/status": "pending",
+          "/demands/d2/deadline_turn": 14,
+          "/sanction_count": 0
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "failed_reissue_keeps_old_suspended",
+      "category": "succession",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "failed_reissue_keeps_old_suspended_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "failed_reissue_keeps_old_suspended_e2",
+          "seq": 2,
+          "kind": "DISPUTE_AUTHORITY",
+          "turn": 10,
+          "payload": {
+            "office_id": "o_empire",
+            "reason": "claimants"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "failed_reissue_keeps_old_suspended_e3",
+          "seq": 3,
+          "kind": "RESOLVE_AUTHORITY",
+          "turn": 11,
+          "payload": {
+            "office_id": "o_empire",
+            "recognized_holder_faction_id": "f_emperor",
+            "new_authority_epoch": 2
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "failed_reissue_keeps_old_suspended_e4",
+          "seq": 4,
+          "kind": "ASSESS_LOYALTY",
+          "turn": 11,
+          "payload": {
+            "relation_id": "r_a",
+            "loyalty_score": 60,
+            "authority_epoch": 2,
+            "member_ruler_epoch": 1
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "failed_reissue_keeps_old_suspended_e5",
+          "seq": 5,
+          "kind": "ASSESS_LOYALTY",
+          "turn": 11,
+          "payload": {
+            "relation_id": "r_b",
+            "loyalty_score": 60,
+            "authority_epoch": 2,
+            "member_ruler_epoch": 1
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "failed_reissue_keeps_old_suspended_e6",
+          "seq": 6,
+          "kind": "REISSUE_DEMAND",
+          "turn": 11,
+          "payload": {
+            "old_demand_id": "d1",
+            "new_demand": {
+              "demand_id": "d2",
+              "subject_relation_id": "r_a",
+              "target_relation_id": "r_b",
+              "conflict_id": "c1",
+              "conflict_epoch": 1,
+              "office_id": "o_empire",
+              "profile_id": "imperial_membership",
+              "subject_membership_epoch": 1,
+              "target_membership_epoch": 1,
+              "issuer_authority_epoch": 2,
+              "subject_member_ruler_epoch": 1,
+              "target_member_ruler_epoch": 1,
+              "subject_actor_incarnation": 1,
+              "target_actor_incarnation": 1,
+              "terms_version": 1,
+              "deadline_turn": 14,
+              "notice_evidence": {
+                "kind": "simulated_receipt",
+                "confirmed": false
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "suspended",
+          "/demand_count": 1,
+          "/last_seq": 5,
+          "/sanction_count": 0
+        },
+        "error_codes": [
+          "notice_unconfirmed"
+        ]
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "important_subordinates_enter_pool_not_slots",
+      "category": "faction_identity",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "important_subordinates_enter_pool_not_slots_e1",
+          "seq": 1,
+          "kind": "FOREIGN_ACTIVITY",
+          "turn": 10,
+          "payload": {
+            "actor": "f_foreign",
+            "type": "observation_only"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/faction_design_pool_count": 3,
+          "/native_slot_allocation_count": 0,
+          "/campaign_placement_count": 0
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "shared_ruler_does_not_merge_burgundies",
+      "category": "faction_identity",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "shared_ruler_does_not_merge_burgundies_e1",
+          "seq": 1,
+          "kind": "FOREIGN_ACTIVITY",
+          "turn": 10,
+          "payload": {
+            "actor": "f_foreign",
+            "type": "observation_only"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/faction_design_pool_count": 3,
+          "/faction_design_pool/duchy_burgundy/polity_kind": "duchy",
+          "/faction_design_pool/county_burgundy/polity_kind": "county",
+          "/faction_design_pool/composite_burgundian_possessions/polity_kind": "composite_possessions",
+          "/identity_merge_count": 0
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "unknown_dates_not_auto_placed",
+      "category": "faction_identity",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "unknown_dates_not_auto_placed_e1",
+          "seq": 1,
+          "kind": "FOREIGN_ACTIVITY",
+          "turn": 10,
+          "payload": {
+            "actor": "f_foreign",
+            "type": "observation_only"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/faction_design_pool/duchy_burgundy/existence_interval": null,
+          "/faction_design_pool/duchy_burgundy/territory_status": "provisional",
+          "/campaign_placement_count": 0
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    },
+    {
+      "id": "delayed_seal_uses_deadline_state",
+      "category": "deadline",
+      "seed": "two_members_v1",
+      "initial_patch": {},
+      "events": [
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "delayed_seal_uses_deadline_state_e1",
+          "seq": 1,
+          "kind": "ISSUE_DEMAND",
+          "turn": 10,
+          "payload": {
+            "demand_id": "d1",
+            "subject_relation_id": "r_a",
+            "target_relation_id": "r_b",
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "office_id": "o_empire",
+            "profile_id": "imperial_membership",
+            "subject_membership_epoch": 1,
+            "target_membership_epoch": 1,
+            "issuer_authority_epoch": 1,
+            "subject_member_ruler_epoch": 1,
+            "target_member_ruler_epoch": 1,
+            "subject_actor_incarnation": 1,
+            "target_actor_incarnation": 1,
+            "terms_version": 1,
+            "deadline_turn": 12,
+            "notice_evidence": {
+              "kind": "simulated_receipt",
+              "confirmed": true
+            }
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "delayed_seal_uses_deadline_state_e2",
+          "seq": 2,
+          "kind": "OBSERVE_PEACE",
+          "turn": 11,
+          "payload": {
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "pair": [
+              "f_a",
+              "f_b"
+            ],
+            "evidence_id": "peace1",
+            "observation_seq": 2
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "delayed_seal_uses_deadline_state_e3",
+          "seq": 3,
+          "kind": "OBSERVE_WAR",
+          "turn": 13,
+          "payload": {
+            "conflict_id": "c1",
+            "conflict_epoch": 1,
+            "pair": [
+              "f_a",
+              "f_b"
+            ],
+            "initiator": "f_a",
+            "evidence_id": "late_rewar"
+          }
+        },
+        {
+          "campaign_id": "fixture-campaign",
+          "event_id": "delayed_seal_uses_deadline_state_e4",
+          "seq": 4,
+          "kind": "SEAL_TURN",
+          "turn": 13,
+          "payload": {
+            "through_turn": 13,
+            "completeness_confirmed": true,
+            "watermark": "PREVIOUS_ACCEPTED_SEQ"
+          }
+        }
+      ],
+      "expected": {
+        "assertions": {
+          "/demands/d1/status": "complied",
+          "/sanction_count": 0,
+          "/new_conflict_review_required": true
+        },
+        "error_codes": []
+      },
+      "global_invariants_apply": true
+    }
+  ],
+  "serialization_and_integration_scenarios": [
+    {
+      "id": "snapshot_roundtrip_replay",
+      "arrange": "Run explicit_escalation; snapshot FULL state; restore same schema/campaign; replay all events.",
+      "expect": "Same canonical full state; one sanction/undispatched intent,zero native effects."
+    },
+    {
+      "id": "canceled_outbox_survives_restore",
+      "arrange": "Run holder_changes_cancel_old_intents; snapshot/restore; replay holder succession.",
+      "expect": "Old intent remains canceled; no retargeting or new application."
+    },
+    {
+      "id": "failure_before_commit",
+      "arrange": "Inject persistence failure before escalation commit.",
+      "expect": "Pre-event state/seq/hash/ledger/outbox intact; retry commits exactly once."
+    },
+    {
+      "id": "response_lost_after_commit",
+      "arrange": "Commit escalation; lose response; restore; retry exact event.",
+      "expect": "Exact replay no-op; one sanction."
+    },
+    {
+      "id": "wrong_snapshot_schema_campaign",
+      "arrange": "Restore different schema or campaign.",
+      "expect": "Reject without silent migration or engine load."
+    },
+    {
+      "id": "duplicate_json_keys",
+      "arrange": "Parse input/snapshot with duplicate JSON object keys.",
+      "expect": "Reject before hashing; no last-key-wins."
+    },
+    {
+      "id": "overlapping_office_jurisdiction",
+      "arrange": "One subject/conflict has incompatible obligations from two offices.",
+      "expect": "Affected demands/intents suspended; no implicit priority or double penalty."
+    },
+    {
+      "id": "fresh_reissue_after_dispute",
+      "arrange": "Resolve after old deadline; close old demand; reissue new ID with current bindings/new future deadline.",
+      "expect": "Old closed_invalidated; new pending; no punishment for disputed elapsed turns."
+    },
+    {
+      "id": "new_war_after_compliance",
+      "arrange": "After inclusive_deadline_compliance, observe new later war.",
+      "expect": "Old complied remains terminal; new conflict epoch required; no old sanctions."
+    },
+    {
+      "id": "invalid_numeric_unicode",
+      "arrange": "Float turn,nonfinite score,bool seq,integer>9007199254740991,lone surrogate.",
+      "expect": "Strict reject before coercion or digest."
+    },
+    {
+      "id": "transfer_membership",
+      "arrange": "Transfer r_a to o_crown.",
+      "expect": "Old epoch demands close/intents cancel; new profile uses explicit independent terms,loyalty unknown."
+    },
+    {
+      "id": "already_banned_successor",
+      "arrange": "Ban then holder succession with undelivered intents.",
+      "expect": "Historical ban retained; old bound intents canceled; no automatic ban reapplication to successor."
+    }
+  ]
+}

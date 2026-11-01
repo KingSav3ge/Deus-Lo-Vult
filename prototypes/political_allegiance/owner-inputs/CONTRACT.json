@@ -1,0 +1,447 @@
+{
+  "schema": "dlva-sovereign-member-contract/1.0",
+  "status": "PROPOSED_OFFLINE_CONTRACT",
+  "ownership": {
+    "repository_writer": "DLVA Development coordinator 01a18d26-cb17-740a-b727-20d89fc130fb",
+    "this_delivery": "Specification and declarative fixtures only; no second reducer/prototype or repository writes."
+  },
+  "source_context": {
+    "stable_editor_pin_supplied": "e39441e",
+    "naming_pin_supplied": "c3c65620",
+    "observed_metadata_edition": "2026.10.31.5",
+    "sources_changed": false
+  },
+  "runtime": {
+    "adapter": null,
+    "engine_calls_allowed": false,
+    "adapter_status": "BLOCKED_BUILD_MATCHED_APIS_UNVERIFIED",
+    "native_activation": false,
+    "m2ex_save_load_verified": false,
+    "m2tweop_binding_assumed": false
+  },
+  "profiles": {
+    "imperial_membership": {
+      "office_kind": "imperial",
+      "ceasefire_jurisdiction": null,
+      "payments": null,
+      "military_service": null,
+      "foreign_war_policy": null,
+      "ai_coefficient": null
+    },
+    "crown_allegiance": {
+      "office_kind": "crown",
+      "ceasefire_jurisdiction": null,
+      "payments": null,
+      "military_service": null,
+      "foreign_war_policy": null,
+      "ai_coefficient": null
+    }
+  },
+  "model": {
+    "office": "Stable office_id, independent profile_id, holder_faction_id/incarnation/ruler_id, authority_epoch, authority_status(recognized/disputed/pending_recognition/unresolved), authority_score(null or integer0..100), terms_version.",
+    "relation": "Stable relation_id, member_faction_id/incarnation, member_ruler_id/epoch, sovereign_office_id, membership_epoch/status(active/left/suspended), profile_id, terms_version, explicit_terms, loyalty_score(null or integer0..100), loyalty_assessed_authority_epoch/member_ruler_epoch, political_status.",
+    "demand": "demand_id, office/profile IDs, subject/target relation IDs and membership epochs, both actor incarnations and ruler epochs, issuer_authority_epoch, terms_version, conflict_id/epoch, issued_seq/turn, deadline_turn, notice_evidence, status, breach_episode_id, last_pair_observation and prohibited_subject_act.",
+    "snapshot": "schema_version,campaign_id,current_turn,sealed_through_turn,last_seq,offices,relations,actors,conflicts,demands,applied_event_digests,sanction_ledger,outbox,foreign_state,religion_state.",
+    "authority_vs_loyalty": "Authority belongs to an office and its recognized holder; loyalty is a member's willingness to obey the current authority. Updating either never silently changes the other. Values are offline design state, not native meters.",
+    "membership_vs_religion": "No religion test grants or removes secular membership. Preserve Catholic/papal state separately. Imperial and crown obligations never inherit from one another.",
+    "uncommitted_terms": "Null means uncommitted, never zero/unlimited/allowed. Real obligations and numerical AI effects require separate policy adoption. Fixture-only terms are not historical assignments."
+  },
+  "events": [
+    "ISSUE_DEMAND",
+    "ACCEPT",
+    "REFUSE",
+    "OBSERVE_PEACE",
+    "OBSERVE_WAR",
+    "OBSERVE_HOSTILITY",
+    "SEAL_TURN",
+    "AUTHORIZE_ESCALATION",
+    "AUTHORIZE_BAN",
+    "DECLARE_REBELLION",
+    "UPDATE_AUTHORITY",
+    "ASSESS_LOYALTY",
+    "LEAVE_MEMBERSHIP",
+    "JOIN_MEMBERSHIP",
+    "TRANSFER_MEMBERSHIP",
+    "MEMBER_SUCCESSION",
+    "HOLDER_SUCCESSION",
+    "DISPUTE_AUTHORITY",
+    "RESOLVE_AUTHORITY",
+    "REISSUE_DEMAND",
+    "ACTOR_ELIMINATED",
+    "ACTOR_REINCARNATED",
+    "WITHDRAW_DEMAND",
+    "RELUCTANCE_REQUEST",
+    "FOREIGN_ACTIVITY",
+    "PAPAL_EVENT",
+    "UPDATE_PROFILE_TERMS"
+  ],
+  "states": [
+    "pending",
+    "accepted",
+    "observing",
+    "complied",
+    "refused",
+    "expired",
+    "violated",
+    "escalated",
+    "banned",
+    "suspended",
+    "closed_invalidated",
+    "withdrawn"
+  ],
+  "admission": [
+    "Strict JSON: reject duplicate keys, unknown schema/profile/kind/version, malformed IDs, lone surrogates, floats/nonfinite values, booleans in integer fields, negative turns or integers above9007199254740991.",
+    "Event envelope: campaign_id,event_id,seq,turn,kind,payload. Canonical digest is SHA256 of deterministic UTF8 JSON: recursively sort object keys by Unicode scalar order, preserve array order/code points, no whitespace, decimal integers, standard deterministic JSON escaping. Transport metadata is excluded; no Unicode normalization.",
+    "FIRST check event_id: identical canonical payload is exact no-op replay even after seal/succession/restore; changed payload under same ID rejects event_id_payload_conflict with zero domain mutation.",
+    "THEN require correct campaign and seq=last_seq+1 for new events. Gap/stale IDs reject without consuming seq or inserting digest. Strict increasing alone is not sufficient.",
+    "New event.turn must be >=current_turn and >sealed_through_turn. Exact replays are checked first and remain valid. Unknown late events cannot be backdated into sealed time.",
+    "SEAL_TURN requires through_turn==event.turn, completeness_confirmed=true and watermark=prior last_seq. It closes only through that canonical turn, consumes its contiguous seq, and cannot skip a missing event or claim a future horizon.",
+    "Transition,state,digest,sanction ledger and outbox commit atomically. Failed persistence leaves exact pre-event snapshot; exact retry after successful commit is a no-op.",
+    "After fresh binding/policy-identity validation, check sanction semantic key BEFORE demand status guard: identical authorization under a new event ID consumes seq/digest but changes no sanction/outbox; changed semantic payload under same key rejects sanction_payload_conflict atomically."
+  ],
+  "jurisdiction": [
+    "Both members must be active/resolved/alive, distinct factions, same recognized office, exact incarnations and epoch bindings, and BOTH explicit ceasefire_jurisdiction=true. Require confirmed notice; fixtures use simulated receipt only.",
+    "Prototype demands cover internal member-versus-member conflicts only. Foreign, cross-office, nonmember and sovereign-versus-member demands are outside_internal_jurisdiction. Rebellion against holder remains a separate political input.",
+    "foreign_war_policy is REQUIRED NULL: no foreign demand, intervention, forced peace, call-to-arms, stance change or foreign AI hint. Existing foreign behavior is preserved.",
+    "One open demand per office+subject membership epoch+conflict epoch. Opposite parties can each receive a demand. Incompatible overlapping offices suspend affected obligations/intents; never pick an implicit winner or stack accidental sanctions.",
+    "Missing/eliminated/unresolved actors or member==holder suppress execution. Reused faction IDs need new incarnation; no self-target or invented identity."
+  ],
+  "ai_policy": [
+    "RELUCTANCE_REQUEST creates only a strong qualitative offline advisory, direction member->current holder, with explicit authorization and current loyalty assessment. It supplies no engine coefficient or API binding.",
+    "Unknown/stale loyalty produces review_required, not automatic obedience. A human receives only warning/choice advisory, never an AI hint or veto.",
+    "Never create universal alliance/protectorate, modify sibling or reverse-direction attitudes, change global personas, erase rivalries, alter religious authority or change foreign behavior.",
+    "Members may remain at war with each other. A normal conflict observation creates no demand/sanction unless an explicitly applicable demand exists."
+  ],
+  "deadline": [
+    "Campaign-model world turns, never wall clock or individual faction turns. deadline_turn>issued_turn. Deadline is inclusive and only a completeness seal evaluates it.",
+    "ISSUE_DEMAND requires explicit notice_evidence.confirmed=true; simulated receipt proves offline fixture delivery only. No verified receipt means no enforceable demand/sanction.",
+    "ACCEPT through deadline is a promise only: never changes war, extends deadline or proves compliance.",
+    "Fresh matching peace observation AFTER issued_seq in exact conflict epoch changes pending/accepted to observing. Stale peace, other pair or older conflict cannot qualify.",
+    "OBSERVE_WAR after peace invalidates cessation. If subject initiated the renewed war or explicit post-notice prohibited conduct is evidenced, status=violated. If target initiated or attribution is unknown, suspend with review_required; do not presume subject guilt.",
+    "Continuing a siege is a violation ONLY with explicit post-notice evidence of prohibited subject conduct. Do not infer that peace canceled a siege, that an order continued, or that all defensive action is prohibited.",
+    "At SEAL_TURN(T>=deadline), observing+latest peaceful exact pair+no prohibited subject act => complied. Pending/accepted lacking valid cessation => expired. Refused/violated/suspended never turn into complied automatically.",
+    "At deadline: ACCEPT,PEACE,SEAL may comply. ACCEPT,SEAL expires. PEACE,subject-REWAR,SEAL violates. SEAL then NEW deadline-turn action rejects; exact replay remains no-op.",
+    "Complied is terminal; later war needs new conflict epoch/new demand. Suspension never silently pauses/restarts a deadline. Resolution requires explicit reissue with new ID,current bindings,new future deadline.",
+    "Deadline judgement uses the exact-pair timeline AS OF deadline_turn, not merely latest live conflict state. Qualifying peace evidence must have occurrence_turn<=deadline_turn and observation_seq>issued_seq. A late peace may update conflict history but cannot put an overdue pending demand into observing or prove timely compliance.",
+    "Post-deadline actions cannot rewrite the old deadline outcome when SEAL is delayed. Evaluate the old demand at its boundary; handle later conflict activity/new epochs separately. Offline event.turn is the authoritative occurrence turn; a future adapter must not invent/backdate occurrence evidence."
+  ],
+  "transitions": [
+    {
+      "from": [
+        "absent"
+      ],
+      "on": "ISSUE_DEMAND",
+      "to": "pending",
+      "guard": "jurisdiction,notice,bindings,future deadline",
+      "effect": "offline notice only"
+    },
+    {
+      "from": [
+        "pending"
+      ],
+      "on": "ACCEPT",
+      "to": "accepted",
+      "guard": "explicit subject decision<=deadline",
+      "effect": "no forced peace"
+    },
+    {
+      "from": [
+        "pending",
+        "accepted"
+      ],
+      "on": "OBSERVE_PEACE",
+      "to": "observing",
+      "guard": "fresh exact-pair/conflict evidence",
+      "effect": "no early compliance"
+    },
+    {
+      "from": [
+        "pending",
+        "accepted",
+        "observing"
+      ],
+      "on": "REFUSE",
+      "to": "refused",
+      "guard": "valid explicit subject choice",
+      "effect": "no automatic sanction"
+    },
+    {
+      "from": [
+        "pending",
+        "accepted",
+        "observing"
+      ],
+      "on": "OBSERVE_HOSTILITY",
+      "to": "violated",
+      "guard": "post-notice prohibited subject conduct evidenced",
+      "effect": "record breach only"
+    },
+    {
+      "from": [
+        "observing"
+      ],
+      "on": "OBSERVE_WAR",
+      "to": "violated",
+      "guard": "subject initiated renewed war",
+      "effect": "invalidate cessation"
+    },
+    {
+      "from": [
+        "observing"
+      ],
+      "on": "OBSERVE_WAR",
+      "to": "suspended",
+      "guard": "target initiation or attribution unknown",
+      "effect": "review_required, no blame presumed"
+    },
+    {
+      "from": [
+        "observing"
+      ],
+      "on": "SEAL_TURN",
+      "to": "complied",
+      "guard": "inclusive deadline closed; peaceful and unviolated",
+      "effect": "terminal"
+    },
+    {
+      "from": [
+        "pending",
+        "accepted"
+      ],
+      "on": "SEAL_TURN",
+      "to": "expired",
+      "guard": "deadline closed without qualifying peace",
+      "effect": "no automatic fine"
+    },
+    {
+      "from": [
+        "refused",
+        "expired",
+        "violated"
+      ],
+      "on": "AUTHORIZE_ESCALATION",
+      "to": "escalated",
+      "guard": "explicit provision/authorized sanction,fresh bindings,unused key",
+      "effect": "one offline ledger+undispatched intent"
+    },
+    {
+      "from": [
+        "escalated"
+      ],
+      "on": "AUTHORIZE_BAN",
+      "to": "banned",
+      "guard": "separate explicit ban authorization",
+      "effect": "offline legal marker; not excommunication or war"
+    },
+    {
+      "from": [
+        "pending",
+        "accepted",
+        "observing",
+        "refused",
+        "expired",
+        "violated",
+        "escalated",
+        "banned"
+      ],
+      "on": "DECLARE_REBELLION",
+      "to": "unchanged",
+      "guard": "explicit human or offline AI decision input",
+      "effect": "relation political_status=rebelling; no native war"
+    },
+    {
+      "from": [
+        "pending",
+        "accepted",
+        "observing",
+        "refused",
+        "expired",
+        "violated",
+        "escalated"
+      ],
+      "on": "DISPUTE_AUTHORITY",
+      "to": "suspended",
+      "guard": "affected office",
+      "effect": "atomically cancel undelivered intents"
+    },
+    {
+      "from": [
+        "pending",
+        "accepted",
+        "observing",
+        "refused",
+        "expired",
+        "violated",
+        "escalated",
+        "suspended"
+      ],
+      "on": "HOLDER_SUCCESSION",
+      "to": "closed_invalidated",
+      "guard": "affected epoch",
+      "effect": "cancel stale intents; office membership persists"
+    },
+    {
+      "from": [
+        "pending",
+        "accepted",
+        "observing",
+        "refused",
+        "expired",
+        "violated",
+        "escalated",
+        "suspended"
+      ],
+      "on": "MEMBER_SUCCESSION",
+      "to": "closed_invalidated",
+      "guard": "affected epoch",
+      "effect": "fresh loyalty assessment needed"
+    },
+    {
+      "from": [
+        "pending",
+        "accepted",
+        "observing",
+        "refused",
+        "expired",
+        "violated",
+        "escalated",
+        "suspended"
+      ],
+      "on": "LEAVE_MEMBERSHIP",
+      "to": "closed_invalidated",
+      "guard": "affected relation",
+      "effect": "increment epoch; cancel undelivered intents"
+    },
+    {
+      "from": [
+        "pending",
+        "accepted",
+        "observing",
+        "refused",
+        "expired",
+        "violated",
+        "escalated",
+        "suspended"
+      ],
+      "on": "ACTOR_ELIMINATED",
+      "to": "suspended",
+      "guard": "affected actor",
+      "effect": "no fabricated replacement"
+    },
+    {
+      "from": [
+        "pending",
+        "accepted",
+        "observing",
+        "refused",
+        "expired",
+        "violated",
+        "escalated",
+        "suspended"
+      ],
+      "on": "ACTOR_REINCARNATED",
+      "to": "closed_invalidated",
+      "guard": "new incarnation",
+      "effect": "no bare-ID resurrection"
+    },
+    {
+      "from": [
+        "suspended"
+      ],
+      "on": "REISSUE_DEMAND",
+      "to": "closed_invalidated",
+      "guard": "Fresh new_demand fully valid before commit; exact current bindings/notice/future deadline; new ID",
+      "effect": "Atomically create new pending demand; no inherited breach or sanction."
+    }
+  ],
+  "membership_and_succession": [
+    "Office_id remains stable when holder faction/ruler changes. Increment authority_epoch, set pending_recognition and authority_score=null; members stay linked to office, not former holder.",
+    "Member ruler change increments member_ruler_epoch; relation persists but old loyalty assessment is stale, open demands close and undelivered intents cancel. No automatic inherited willingness.",
+    "LEAVE/TRANSFER closes affected demands and increments membership_epoch; JOIN increments epoch again with explicit terms and loyalty=null. Old acceptance/sanctions cannot attach to new epoch.",
+    "TRANSFER_MEMBERSHIP,UPDATE_PROFILE_TERMS and ACTOR_REINCARNATED use the same affected-binding closure rule as succession. Historical ledger persists; undelivered intents cancel atomically.",
+    "DISPUTE_AUTHORITY suspends demands/cancels undelivered intents. RESOLVE_AUTHORITY never auto-resumes them or punishes elapsed disputed turns; explicit REISSUE closes old and creates fresh demand.",
+    "Reissue needs a new demand_id and future deadline after recognition/current terms/loyalty revalidation. No ratification-only shortcut in v1.",
+    "Final historical outcomes remain final. Succession still cancels undelivered bound intents for terminal/banned demands without rewriting prior history.",
+    "WITHDRAW_DEMAND on any nonfinal demand closes withdrawn and cancels undelivered intents. Neither withdrawal nor membership departure rewrites already recorded history."
+  ],
+  "sanctions": {
+    "key": [
+      "campaign_id",
+      "office_id",
+      "relation_id",
+      "membership_epoch",
+      "demand_id",
+      "breach_episode_id",
+      "sanction_code",
+      "terms_version"
+    ],
+    "rules": [
+      "No automatic escalation from refusal/expiry/violation; no automatic ban from escalation. Each needs a distinct policy authorization.",
+      "Same sanction key under a new event ID is accepted_no_effect: no new ledger/intent/balance change. No per-turn repeated fine.",
+      "Ban is offline legal status only. It does not imply expulsion, native war, forced compliance, native excommunication or loyalty=0.",
+      "Ledger records authorization, not native application. Outbox dispatch_status=not_dispatched,native_applied=false; no shadow/native treasury debit.",
+      "Succession/departure/dispute cancels undispatched stale-epoch intents atomically; canceled entries and history survive restore. Reversal would need separate explicit event.",
+      "PAPAL_EVENT is independent external observation only. Secular system emits no excommunication/papal-favour/Catholic membership changes."
+    ],
+    "semantic_fingerprint": "Canonical authorization excluding event envelope but including key,provision,consequence details,subject/beneficiary identity and binding epochs. Same key+different fingerprint rejects sanction_payload_conflict. A semantic duplicate consumes the new admitted seq/digest, but never adds ledger/outbox/money effects."
+  },
+  "serialization": {
+    "offline": "Lossless full snapshot, including digests, last_seq, seals, bindings, canceled intents and sanctions. Restore rejects unsupported schema or other campaign; no silent migration.",
+    "absent_adapter": "Offline changes and abstract undispatched advisories may exist; native commands, diplomacy, UI, money and runtime effects stay ZERO. Unknown observation never fabricates compliance.",
+    "game_save": "Offline JSON roundtrip does NOT establish M2EX save embedding/loading, callback order, engine-identity reconciliation, actual AI persistence or exactly-once native effects.",
+    "atomicity": "Failure before commit leaves old complete snapshot; lost response after commit is recovered by exact replay. Coordinator must implement atomic persistence; packet supplies no reducer."
+  },
+  "errors": [
+    "event_id_payload_conflict",
+    "sequence_gap",
+    "stale_sequence",
+    "late_event_for_sealed_turn",
+    "nonmonotonic_turn",
+    "campaign_mismatch",
+    "unsupported_schema",
+    "invalid_integer",
+    "unknown_profile",
+    "unknown_event",
+    "stale_binding",
+    "outside_internal_jurisdiction",
+    "jurisdiction_uncommitted",
+    "notice_unconfirmed",
+    "deadline_not_future",
+    "invalid_transition",
+    "unconfirmed_completeness",
+    "unknown_actor",
+    "self_target",
+    "jurisdiction_conflict",
+    "stale_peace_evidence",
+    "sanction_uncommitted",
+    "sanction_payload_conflict",
+    "invalid_seal_horizon"
+  ],
+  "required_categories": [
+    "profile_isolation",
+    "membership",
+    "authority_loyalty",
+    "member_rivalries",
+    "human_choice",
+    "deadline",
+    "event_idempotency",
+    "sanction_idempotency",
+    "succession",
+    "actor_identity",
+    "papal_coexistence",
+    "foreign_policy_null",
+    "adapter_absent",
+    "faction_identity"
+  ],
+  "qualification": "Packet validation is NOT model-transition execution or native/runtime validation.",
+  "identity_pool": {
+    "principle": "Historically important subordinate polities belong in the faction design pool; subordination does not reduce a polity automatically to a province.",
+    "record": "polity_id,polity_kind,dated_existence_evidence,dated_relationship_evidence,overlord_relation_ids,ruler_person_id,territory_status,location_crosswalk,native_slot_allocation",
+    "burgundy": "Duchy of Burgundy, County of Burgundy and later composite Burgundian possessions remain distinct identity/research records. Shared display name or ruler never merges them. A composite is not automatically one actor replacing constituent identities.",
+    "chronology": "Inclusion does not imply coexistence at every bookmark. Unknown dates remain null and ineligible for automatic dated placement; exact bookmark existence/overlord relationships need research.",
+    "geography_sequence": "geography -> locations -> territorial faction placement. Identity/history research may proceed independently; territories remain provisional until locations are established.",
+    "slot_policy": "Design-pool inclusion is not native slot allocation, active campaign placement, automatic spawn or territorial ownership."
+  },
+  "observation_fanout": "OBSERVE_PEACE/WAR/HOSTILITY are conflict-scoped facts, applied atomically to EVERY bound demand for the same pair,conflict epoch and relevant time window. A supplied demand_id is only an optional consistency check, never a fan-out filter. Canonical actor direction determines each demand's blame: A renews war -> A-subject demand violated, B-subject demand suspended/review_required, neither complied.",
+  "reissue_transaction": "REISSUE_DEMAND {old_demand_id,new_demand:{complete fresh ISSUE_DEMAND fields}} validates both old authority and ALL fresh issue guards before a single commit. Success closes suspended old as closed_invalidated and creates new pending with new ID,notice,current epochs and future deadline. Failure leaves old suspended, new absent,seq/dedup unchanged. Old breach/refusal/sanction authorization is never inherited."
+}
