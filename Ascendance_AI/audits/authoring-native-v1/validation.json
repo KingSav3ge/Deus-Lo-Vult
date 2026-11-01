@@ -1,0 +1,73 @@
+{
+  "baseline": "cd2011ff67c46c40a830a18b8b2270590b65c8a0",
+  "profiles": 109,
+  "families": 92,
+  "aliases": 92,
+  "era_variants": 17,
+  "variant_aliases": [],
+  "styles": {
+    "pragmatic": 20,
+    "imperial": 15,
+    "frontier": 10,
+    "commercial": 16,
+    "maritime": 6,
+    "defensive": 26,
+    "papal": 1,
+    "regional": 15
+  },
+  "current_actor_assignments": 93,
+  "unmapped_current_actors": [],
+  "staged_output_comparison": {
+    "data/descr_campaign_ai_db_ex.xml": {
+      "byte_identical": true,
+      "sha256": "97d4aa69e2c59d3251b4f22fc44f258a7edab59c0391efdf93301144bb9055e4"
+    },
+    "descr_strat.txt": {
+      "byte_identical": true,
+      "sha256": "1f2ffbe942bae3ddfd6f33d92ff0d1a4eff730bac18a61cc318123bbe8fd4bd3"
+    },
+    "build_report.json": {
+      "byte_identical": true,
+      "sha256": "6de7f0b829900b448c83490a7bd17b130c9e58e460254ae8c76e96592919d289"
+    }
+  },
+  "malformed_authoring_probes": [
+    {
+      "field": "strength_required",
+      "temporary_value": "nan",
+      "baseline_accepted": true,
+      "corrected_error": "Personality strength_required must be a finite number: england",
+      "corrected_output_created": false
+    },
+    {
+      "field": "peace_below",
+      "temporary_value": "inf",
+      "baseline_accepted": true,
+      "corrected_error": "Personality peace_below must be a finite number: england",
+      "corrected_output_created": false
+    },
+    {
+      "field": "opening_turns",
+      "temporary_value": "True",
+      "baseline_accepted": true,
+      "corrected_error": "Personality opening_turns must be an integer: england",
+      "corrected_output_created": false
+    },
+    {
+      "field": "style",
+      "temporary_value": "'papla'",
+      "baseline_accepted": true,
+      "corrected_error": "Unknown authoring style: england / papla",
+      "corrected_output_created": false
+    }
+  ],
+  "executed_checks": {
+    "ai_test_methods": 43,
+    "new_authoring_test_methods": 10,
+    "profiles_in_existing_behavior_suite": 109,
+    "decision_cases": 872
+  },
+  "native_tested": false,
+  "runtime_verified": false,
+  "new_output_promoted": false
+}

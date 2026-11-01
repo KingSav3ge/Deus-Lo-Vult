@@ -4,11 +4,36 @@ import argparse
 import copy
 import hashlib
 import json
+import math
 import re
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
+
+# These are this pack's authoring archetypes, not native XML enum values.
+# Only papal selects a different native template; the other styles share default.
+STYLE_TEMPLATES = {style: 'default' for style in (
+    'pragmatic', 'imperial', 'frontier', 'commercial', 'maritime', 'defensive', 'regional')}
+STYLE_TEMPLATES['papal'] = 'papal_faction'
+INTEGER_FIELDS = ('invasion_priority', 'max_existing_enemies', 'opening_turns', 'truce_turns')
+RATIO_FIELDS = ('strength_required', 'peace_below')
+
+
+def validate_authoring_fields(key, profile):
+    style = profile.get('style')
+    if not isinstance(style, str) or style not in STYLE_TEMPLATES:
+        raise ValueError('Unknown authoring style: ' + str(key) + ' / ' + str(style))
+    for field in INTEGER_FIELDS:
+        value = profile.get(field)
+        if not isinstance(value, int) or isinstance(value, bool):
+            raise ValueError('Personality ' + field + ' must be an integer: ' + str(key))
+    for field in RATIO_FIELDS:
+        value = profile.get(field)
+        if (not isinstance(value, (int, float)) or isinstance(value, bool)
+                or (isinstance(value, float) and not math.isfinite(value))):
+            raise ValueError('Personality ' + field + ' must be a finite number: ' + str(key))
+
 
 def unique_json_object(pairs):
     result = {}
@@ -38,6 +63,7 @@ def validate_profile_references(profiles):
     for key, profile in profiles.items():
         if not isinstance(profile, dict):
             raise ValueError('Invalid personality object: ' + str(key))
+        validate_authoring_fields(key, profile)
         family = profile.get('family')
         if not isinstance(family, str) or family not in profiles:
             raise ValueError('Unknown personality family: ' + str(key) + ' / ' + str(family))
@@ -88,7 +114,7 @@ def exact(**kwargs):
 
 def personality(root, key, p, assignments, profiles):
     # Labels do not inherit: clone a complete native label, retain its defensive rules.
-    template = 'papal_faction' if p['style'] == 'papal' else 'default'
+    template = STYLE_TEMPLATES[p['style']]
     label = copy.deepcopy(root.find(f"faction_ai_label[@name='{template}']"))
     label.set('name', 'asc_' + key)
     defence = label.find('defend_decisions')
