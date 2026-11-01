@@ -1,0 +1,11 @@
+# Old World coverage and source-readiness checkpoint
+
+Branch `dlva/map/old-world-readiness-inventory`, active native baseline `4cac49448cf89e734ff06c945ae0b9a94c608cd2` (.7), parent study `ac5c38db08656c9626ce232c00af9a2a4b6360bb`. Use the exact new published pin accompanying this handoff. [README.md](README.md) contains scope, source/date limits, ranked gaps and exact commands. [Concise inventory](evidence/COVERAGE-INVENTORY.md).
+
+Fresh13 base-map identities/header frames match the active manifest and the old614 terrain control. Full391/encoding/static-topology qualification is explicitly reused. Six European DEM source boxes are bounded, old614-based and inactive; J04 is not current geography. Local35-node river studies and the64-cell `.5` region pilot do not cover whole rivers/continents. Visible Africa/West Asia lacks broad fine geographic qualification. The approved crop excludes much of southern Africa and eastern Asia; no silent expansion or coverage claim.
+
+Selected Suez source-fault hypothesis is **cleared**: its212-cell water passage and six-cell/two-dry/four-wet crossing are explicit user-approved gameplay geography. The six-cell link alone joins two distinct source land banks; actual engine behavior is still unobserved. A162-cell Boolean reference restoration joins the raw land masks but removes the55-edge local water path and violates the existing water contract. It is an exactly reversible diagnostic, not a native candidate or medieval coastline.
+
+Fresh212-centre and648 cut-node HGT/ground checks pass, as do7 regressions. New native files changed:0. Two source-derived figures were inspected. Current towns/ports/owners and all earlier candidates remain exact and provisional; source-before-locations-before-territory order persists.
+
+The practical blocker is observed engine behavior on the exact source/cache/fixture; source masks do not certify movement or geography as a whole. Retaining the prior Suez approval needs no new user prompt. Exact bank/wet source cells and future evidence requirements are supplied in `native_evidence_case`; no launch/install action is authorized here. Integration remains01a18d26, Windows operation01a18f92. New study Windows reproduction is unrun. Previous ac5 Windows milestone was recorded in Forge without altering its source pin.
