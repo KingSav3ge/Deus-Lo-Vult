@@ -1,3 +1,5 @@
+> Current candidate2026.10.31.7: qualified pool/loader source and OPTIONAL .5-bound Anatolian packet, all391active native files unchanged from c888. Stable Main/Windows remain c888; .7 exact Windows qualification pending. Prototype and held campaign publication excluded. README and POOL-MAP-CANDIDATE-20261101.json define current scope; dated notes below remain history.
+
 > Current Source Edition 2026.10.31.6: qualified c3 English naming payload and user-observed map/labels; .5 fallback completed desktop cutover/parity and map/faction-load confirmation. See WINDOWS-VALIDATION-STATUS.md for exact scope. Earlier dated readiness notes below are preserved history and do not override the newer qualified facts. Native gameplay remains unqualified.
 
 # Unified source readiness — 2026.10.31.6

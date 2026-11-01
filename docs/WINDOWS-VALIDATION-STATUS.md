@@ -1,3 +1,13 @@
+# Current Windows scope — candidate2026.10.31.7
+
+The new .7 integration source has NOT RUN on Windows. Stable canonical desktop and launcher remain `c8881a316448547b57436c8ca2e889a7af652ec4` on clean main, completed2026-11-01T01:30:09Z. The Windows owner attests25source/6editor/5naming checks and19 naming tests passed, all391native hashes/0pointers and overlay equal user-confirmedc3. Exact final c888-folder GUI was not rerun. Completion SHA8681d5b4fa1fc1971abfa925019cc1091d31293623fdadd427b85865115c0290; source SHA9551420c2f1e8818afcee3edc40075d783dba01c03ace9456845d2128c631cb9; preflight SHA04dc05f7b66a9ad102e0919fbc7b999e6bd33310b5e93388ad6df94033bd1b97. These are attributed relays, not cloud reads of Windows files.
+
+Owner4fe actual Windows cold generation from only declared inputs passes33verifier checks and17tests, receipt4dd6dc719c0c52bb4c83d410a3919f96c78ca58ae77f7b1efafc0f7ac47dd55c. Map430d Windows cold producer→unchanged26-check consumer and13regressions pass, receipt1485871e99151348c0b3fa178f5d0db66bf1b9101639ef803d4680c72dc26631. These qualify those component source contracts, not the final .7 combined source. Earlier484/cd201/0eb failures remain recorded.
+
+Full Windows suite, WinError1314 symlink-fixture setup and native gameplay remain open. Baseline Linux530 authoritative final source is9cb6c6d7324727b50d8519fb08c3dd980b5e9094; this candidate records its own measured Linux run after seal. No prototype, GUI binding, map activation or runtime change is included.
+
+The following dated prepublication .6 notes are preserved history; their pending sync statements are superseded by the exact c888 receipt above.
+
 # Scoped Windows and editor evidence
 
 | Source | Actual evidence | Limits |

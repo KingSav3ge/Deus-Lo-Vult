@@ -1,25 +1,17 @@
-DLVA SOURCE EDITION 2026.10.31.6 — HYDRATED SOURCE / QUALIFIED NAMING PAYLOAD
+DLVA SOURCE EDITION 2026.10.31.7 — SEPARATE SOURCE CANDIDATE
 
-Read docs/EDITOR-SOURCE-WORKFLOW.md and docs/WINDOWS-VALIDATION-STATUS.md.
-Use the final reviewed main commit and the source root containing data. Required GitLFS image/height assets must be hydrated; no ZIP is required.
+Stable canonical Windows source/launcher remains c8881a316448547b57436c8ca2e889a7af652ec4 (.6). Its25source/6editor/5naming checks and19 naming tests passed, with391native hashes and no pointers; source/launcher parity completed2026-11-01T01:30:09Z. Ian's map/English-label confirmation was at byte-equivalent c3, not a new .7 GUI run.
 
-Canonical desktop target:
-C:\Users\ian_c\Documents\DLVA\Deus-Lo-Vult\data
-Campaign: Ascendance_Editing
+This .7 candidate preserves all391native files and the overlay but changes source tooling/research. It awaits exact-pin Windows qualification by the sole Windows writer. Do not overwrite loaded files or assume this branch is installed.
 
-The existing canonical desktop/launcher is verified at fallback e39441e0552e20cfdfa2eb29151af509b75e2e60. Benni owns synchronization to the new published pin and must recheck editor processes immediately before writes. Preserve unsaved/loaded work and all backups. Cloud publication does not prove the Windows checkout or launcher is already updated.
+Read README.md, docs/WINDOWS-VALIDATION-STATUS.md and integration/coordinator/POOL-MAP-CANDIDATE-20261101.json. Hydrate actual Git LFS assets, excluding historical archives. No ZIP is required. Do not use GitHub pointer-only exports as editor assets.
 
-Confirmed naming review source:
-C:\Users\ian_c\Documents\Codex\2026-10-30\task-2\naming-review-c3c6562\data
-Commit c3c65620efc9f6dae44c2a634983bab413c43160; Ascendance_Editing.
-Ian explicitly confirmed “Map and English labels load correctly”; post-render source and all391native hashes/preflight remained clean. This is USER-OBSERVED editor success, not tool-observed GUI or gameplay certification. This edition preserves its native/editor payload; exact final bookkeeping-source Windows checks remain scoped separately.
+Read-only source preflight:
+  python -B tools/preflight_editor_source.py --root <source-root> --expected-commit <full-tested-source-SHA>
+The existing PowerShell launcher takes -SourceRoot -PythonExe -EditorExe -ExpectedCommit and optional -Launch; no invented editor arguments. Existing Documents\DLVA\Editor-Testing wrapper stays separately pinned by the Windows owner.
 
-Names: roster/registry England - Kingdom of England; native Kingdom of England; shortST England. Technical IDs may remain visible in the editor prefix. Do not rename keys or copy the composed roster string into native values.
+When safely qualified/selected, use <source-root>\data, campaign Ascendance_Editing, then Load. data/descr_sm_factions.txt belongs at data root,83063bytes/SHA90c7e3ed2b1c8c927b55818e5294477a2c9e8707d6ca729117d51c5587b5fa91; do not duplicate it into the campaign. Native regions4080x2040/type2/24bpp; heights8161x4081; HGT signedfloat32 retained.
 
-The global data/descr_sm_factions.txt is present at its original83063-byte hash. It belongs beside world under data, not inside campaign folders. The earlier lookup error was superseded by confirmed canonical .5 map/faction loading and the naming candidate confirmation; no campaign duplicate is required.
+OPTIONAL REVIEW ONLY: regional-maps/anatolian-region-v1 applies/reconstructs ONLY against e39441e0552e20cfdfa2eb29151af509b75e2e60 (.5), once only. NEVER apply it to this .7 or the .6 source, nor stack with another candidate. promotable=false. J04 is separately restricted to61422607177de62a4ea4b076778196146d21be43 once only. Neither packet is active here.
 
-Commands from the chosen source root:
-  python -B tools/preflight_editor_source.py --root <source-root> --expected-commit <full-published-main-SHA>
-The existing-editor PowerShell launcher takes explicit -SourceRoot -PythonExe -EditorExe -ExpectedCommit and optional -Launch; it passes no editor arguments and leaves an existing editor alone. The Windows wrapper at Documents\DLVA\Editor-Testing\Open-DLVA-Editor.cmd is separately pinned by BUILD.json and must be safely rebound by its owner, not assumed current from this source update.
-
-Select <source-root>\data and Ascendance_Editing, then Load. Actual map_regions.tga is4080x2040/type2/24bpp; heights are8161x4081 and HGT remains original signedfloat32. Keep physical layers together. Do not apply/stack J04. The unsupported WinError1314 symlink-fixture gate and native gameplay gates remain. No UI-binding retry, game launch or install/config/cache mutation is implied.
+Unsupported WinError1314 symlink-fixture setup and native gameplay gates remain. Editor loading is not campaign start, movement, end-turn or save/load certification. No UI binding, launch, installation/cache change or source-library import is requested by these instructions.

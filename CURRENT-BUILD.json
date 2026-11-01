@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "checkpoint": "dlva-source-edition-20261031.6",
-  "status": "source_editor_checkpoint_English_names_user_observed_at_c3_native_payload_equivalent",
+  "checkpoint": "dlva-source-edition-20261031.7",
+  "status": "source_candidate_registry_pool_loader_optional_map_native_unchanged",
   "source_branch": "map-regions/world-redraw-review",
   "source_commit": "ede21662659ffbc1c99af6525df7245969a09404",
   "source_archive_sha256": "9ffcf2958735b0e8d73190a39910baf60864963a6f782a269a7b2dfdb9eda5e5",
@@ -1636,7 +1636,7 @@
   },
   "map_refinement": "validation/map-refinement-v1/changes.json",
   "implementation_base_commit": "e47832befd58fa5f21b938829d6bb6ac248d935d",
-  "integration_branch": "main",
+  "integration_branch": "dlva/integration/pool-optional-map-20261101",
   "previous_runtime_validation": {
     "baseline_commit": "e47832befd58fa5f21b938829d6bb6ac248d935d",
     "map_regions_sha256": "ec1166297a0bfce02a06cc3ee2e87040a3c9e6274e8d7a2685f025664d23ec9c",
@@ -1652,7 +1652,7 @@
       "failure": "0xC00000FD in WORLD::determine_faction_status at world.cpp:6076/6101; user reports Castile start crash."
     }
   },
-  "edition": "2026.10.31.6",
+  "edition": "2026.10.31.7",
   "qualification": "source_editor_checkpoint",
   "components": {
     "map": "river-source-refinement-v1",
@@ -1666,15 +1666,18 @@
     "union_research": "Five-faction16-phase attributed research comparison; not canonical profile/ownership assignments",
     "native_trait_tooling": "Literal closure audit with coordinator AntiTraits whitespace correction; native/engine closure unproven",
     "receipt_guard": "HELD: public owner837/f49 preserved as reference only; skipped-subtest clearance absent",
-    "maps": "Canonical391 native files unchanged to614; merged terrain work held; J04 OPTIONAL REVIEW not applied",
+    "maps": "All391 native files unchanged from qualified .6 c888; canonical geography retained; J04 and Anatolian packets OPTIONAL REVIEW, never stacked",
     "source_library": "Public metadata/provenance only; no restricted donor code or new Library materialization",
-    "editor_diagnostics": "PR16 read-only capture labeling correction; original PR15 host execution reported; current-source editor rendering not observed",
-    "portable_source_corrections": "Explicit UTF-8 JSON and POSIX receipt paths; simulated regressions only, Windows identity/symlink holds remain",
-    "faction_display_names": "Qualified naming candidate c3:28 reviewed titles/65 documented exceptions; native formal-only, ST basic, roster/registry composed"
+    "editor_diagnostics": "c888 Windows source/launcher parity completed; c3 user-observed map/English labels; current .7 source not Windows/GUI-tested",
+    "portable_source_corrections": "Existing UTF-8/POSIX/ctime correction preserved; research verifier and cold-builder UTF-8 successors independently source-qualified; WinError1314/full native holds retained",
+    "faction_display_names": "Qualified naming candidate c3:28 reviewed titles/65 documented exceptions; native formal-only, ST basic, roster/registry composed",
+    "faction_pool_research": "526 research identities,221 constituent snapshots and45 Italian entries/7 routes; dates/placement provisional, not526 native factions",
+    "profile_reference_loader": "Duplicate-key/alias/family/era/reference rejection; current93-actor native outputs unchanged",
+    "optional_anatolian_review": "Qualified430d source payload plus a8 docs;64 pixel review only, exact .5 baseline e394, promotable=false, not applied"
   },
   "combined_source": {
-    "previous_primary_commit": "e39441e0552e20cfdfa2eb29151af509b75e2e60",
-    "owner_integration_commit": "c3c65620efc9f6dae44c2a634983bab413c43160",
+    "previous_primary_commit": "c8881a316448547b57436c8ca2e889a7af652ec4",
+    "owner_integration_commit": "d8d6abba13316a50025ae73358b7324065d79f86",
     "reviewed_owner_commits": {
       "map_regions": "44f92c752120861f9bbd288d551dd012f3271d72",
       "ai_personalities": "6e8fdf2c19b95cc04fa11e03b5b51ffd356e601d",
@@ -1687,27 +1690,29 @@
       "union_research": "e28d4506c047423ffeaaf95c1a29ee4634999199",
       "native_trait_tooling": "f374158fe083e8411c37e6669fe68c18baf3abb2",
       "editor_diagnostics": "2da8dc524bc776ac9597148eee5fc1d7f5f18360",
-      "faction_display_names": "c3c65620efc9f6dae44c2a634983bab413c43160"
+      "faction_display_names": "c3c65620efc9f6dae44c2a634983bab413c43160",
+      "dynamic_faction_pool": "4fe59667004194c03f04617363f3df5001ed26f0",
+      "optional_anatolian_review": "a8e3ef4ef87ad10f4b2628ce04140f71f407c11f"
     },
     "coordination_record": "config/dlva-coordination.json",
-    "input_anchor_commit": "c3c65620efc9f6dae44c2a634983bab413c43160",
-    "candidate_manifest": "integration/coordinator/SOURCE-CANDIDATE-20261031.json",
-    "previous_qualified_candidate_commit": "e39441e0552e20cfdfa2eb29151af509b75e2e60"
+    "input_anchor_commit": "d8d6abba13316a50025ae73358b7324065d79f86",
+    "candidate_manifest": "integration/coordinator/POOL-MAP-CANDIDATE-20261101.json",
+    "previous_qualified_candidate_commit": "c8881a316448547b57436c8ca2e889a7af652ec4"
   },
   "runtime_source_preflight": "reports/coordinator/runtime-source-preflight.json",
   "runtime_identity_capture": "tools/capture_runtime_identity.py",
-  "native_data_changed_from_previous_edition": true,
+  "native_data_changed_from_previous_edition": false,
   "ai_lifecycle_audit": "Ascendance_AI/audits/lifecycle-current/audit.json",
   "research_evidence_packets": [
     "historical-registry/research/empty-actor-review",
     "historical-registry/research/dated-identity-review"
   ],
   "distribution_origin": {
-    "actual_branch": "main",
-    "preparation_branch": "dlva/integration/english-naming-20261101",
-    "canonical_main_before_unification": "e39441e0552e20cfdfa2eb29151af509b75e2e60",
-    "integration_anchor": "c3c65620efc9f6dae44c2a634983bab413c43160",
-    "state": "qualified_English_naming_hydrated_source_successor",
+    "actual_branch": "dlva/integration/pool-optional-map-20261101",
+    "preparation_branch": "dlva/integration/pool-optional-map-20261101",
+    "canonical_main_before_unification": "c8881a316448547b57436c8ca2e889a7af652ec4",
+    "integration_anchor": "d8d6abba13316a50025ae73358b7324065d79f86",
+    "state": "separate_source_candidate_pending_exact_Windows_qualification",
     "publication_identity": "Final source/artifact/main identities recorded externally after sealing; no self-reference",
     "prior_qualified_source_artifact": "2a1a29f399e667917f46456db9054938c9b698c5"
   },
@@ -1763,6 +1768,15 @@
     "final_edition_exact_source_Windows_run": false,
     "final_edition_exact_source_GUI_observed": false,
     "full_Windows_suite_claimed": false,
-    "native_gameplay_certified": false
+    "native_gameplay_certified": false,
+    "last_qualified_combined_source": "c8881a316448547b57436c8ca2e889a7af652ec4",
+    "last_qualified_combined_Windows_checks": {
+      "source": 25,
+      "editor": 6,
+      "naming": 5,
+      "naming_tests": 19
+    },
+    "current_candidate_Windows_run": false,
+    "current_candidate_GUI_observed": false
   }
 }
