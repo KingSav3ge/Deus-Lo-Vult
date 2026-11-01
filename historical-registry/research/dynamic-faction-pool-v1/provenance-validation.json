@@ -1,0 +1,111 @@
+{
+  "baseline_commit": "4fe59667004194c03f04617363f3df5001ed26f0",
+  "expected_downloaded_git_paths": [
+    "config/campaign-bookmarks.json",
+    "historical-registry/faction-registry.json",
+    "historical-registry/tables/sources.csv",
+    "repository-manifest.json"
+  ],
+  "required_row_fields": [
+    "bytes",
+    "git_blob_sha",
+    "path",
+    "sha256"
+  ],
+  "corrected_verifier_sha256": "b06c3c19472cbc9c66e683bcec08c71ae7ab3faf73d61527539546da4f0ebc1a",
+  "baseline_false_success_reproduction": {
+    "baseline": "4fe59667004194c03f04617363f3df5001ed26f0",
+    "scope": "Full verifier with in-memory receipt substitutions and unchanged physical inputs",
+    "results": [
+      {
+        "mutation": "missing",
+        "rows": 3,
+        "baseline_result": "PASS",
+        "baseline_checks_passed": 33,
+        "baseline_wrongly_passed_provenance": true
+      },
+      {
+        "mutation": "empty",
+        "rows": 0,
+        "baseline_result": "PASS",
+        "baseline_checks_passed": 33,
+        "baseline_wrongly_passed_provenance": true
+      },
+      {
+        "mutation": "duplicate",
+        "rows": 5,
+        "baseline_result": "PASS",
+        "baseline_checks_passed": 33,
+        "baseline_wrongly_passed_provenance": true
+      },
+      {
+        "mutation": "unexpected_workbook",
+        "rows": 5,
+        "baseline_result": "PASS",
+        "baseline_checks_passed": 33,
+        "baseline_wrongly_passed_provenance": true
+      }
+    ]
+  },
+  "corrected_valid_input_report": {
+    "status": "PASS",
+    "checks_passed": 33,
+    "checks_total": 33,
+    "checks": {
+      "pool_keys_unique": true,
+      "all_366_registry_records_preserved": true,
+      "registry_names_dates_scopes_and_citations_preserved": true,
+      "all_1584_opening_rows_preserved": true,
+      "all_361_roster_actor_ids_preserved": true,
+      "exactly_nine_supplied_start_years": true,
+      "no_duplicate_actor_within_start": true,
+      "all_actor_pool_links_resolve": true,
+      "no_unasserted_registry_join": true,
+      "165_registry_entries_outside_starts_retained": true,
+      "unallocated_pool_has_no_native_activation": true,
+      "history_not_a_birth_death_gate": true,
+      "early_formation_restoration_and_member_identity_supported_as_design": true,
+      "implementation_flags_all_false": true,
+      "seven_routes_have_valid_targets_and_claims": true,
+      "routes_have_conditions_not_hardcoded_activation_dates": true,
+      "claims_join_only_consulted_sources": true,
+      "all_constituent_rows_available_for_separation_review": true,
+      "constituent_grouping_and_qualifications_preserved": true,
+      "presence_covers_entire_pool_including_unlisted_records": true,
+      "not_listed_does_not_mean_historically_absent": true,
+      "italy_priority_preserves_all_known_italian_nodes": true,
+      "no_invented_canonical_ids": true,
+      "important_subordinate_polities_are_not_excluded_for_lack_of_sovereignty": true,
+      "duchy_county_and_composite_burgundy_remain_distinct_design_factions": true,
+      "geography_locations_then_territorial_assignment_gate_preserved": true,
+      "baseline_is_pinned_main_e39441e": true,
+      "downloaded_source_matches_git_blob_and_sha256_receipts": true,
+      "uploaded_workbook_sha256_preserved": true,
+      "source_excerpt_consistency": true,
+      "all_seven_csv_exports_match_json": true,
+      "all_workbook_data_cells_match_json": true,
+      "generated_workbook_has_no_formulas": true
+    },
+    "limits": "Offline evidence and design checks only. Source excerpts were checked during research; this checker does not independently certify historical truth or engine support.",
+    "native_tested": false
+  },
+  "regression_tests": {
+    "command": "python -B -m unittest discover -s . -p 'test_pool*.py' -v",
+    "tests_run": 23,
+    "result": "PASS",
+    "new_methods": 6,
+    "full_verifier_receipt_cases": "missing/empty/duplicate/unexpected, same-count replacements, size/digest mismatches, and cold-generated output",
+    "shape_cases_validate_before_payload_reads": true,
+    "log": "test_burgundian_duchy_and_county_are_distinct (test_pool.PoolDesignTests.test_burgundian_duchy_and_county_are_distinct) ... ok\ntest_complete_model_passes (test_pool.PoolDesignTests.test_complete_model_passes) ... ok\ntest_constituent_is_not_silently_moved_to_another_crown (test_pool.PoolDesignTests.test_constituent_is_not_silently_moved_to_another_crown) ... ok\ntest_faction_territory_cannot_be_finalized_before_map_and_locations (test_pool.PoolDesignTests.test_faction_territory_cannot_be_finalized_before_map_and_locations) ... ok\ntest_framework_is_not_silently_promoted_to_state (test_pool.PoolDesignTests.test_framework_is_not_silently_promoted_to_state) ... ok\ntest_historical_date_cannot_become_a_trigger (test_pool.PoolDesignTests.test_historical_date_cannot_become_a_trigger) ... ok\ntest_no_false_historical_absence_from_omitted_roster (test_pool.PoolDesignTests.test_no_false_historical_absence_from_omitted_roster) ... ok\ntest_registry_alias_is_not_guessed_from_roster_id (test_pool.PoolDesignTests.test_registry_alias_is_not_guessed_from_roster_id) ... ok\ntest_research_pool_does_not_activate_native_factions (test_pool.PoolDesignTests.test_research_pool_does_not_activate_native_factions) ... ok\ntest_restoration_target_must_resolve (test_pool.PoolDesignTests.test_restoration_target_must_resolve) ... ok\ntest_subordinate_polity_is_not_disqualified (test_pool.PoolDesignTests.test_subordinate_polity_is_not_disqualified) ... ok\ntest_unlisted_later_polity_cannot_be_dropped (test_pool.PoolDesignTests.test_unlisted_later_polity_cannot_be_dropped) ... ok\ntest_cold_build_does_not_bypass_hash_or_completeness_checks (test_pool_cold_build.ColdBuildTests.test_cold_build_does_not_bypass_hash_or_completeness_checks) ... /tmp/tmprec0tmna/build_pool.py:364: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmprec0tmna/source_inputs/historical-registry/tables/sources.csv' mode='r' encoding='utf-8-sig'>\n  for row in csv.DictReader((INPUT / 'historical-registry/tables/sources.csv').open(encoding='utf-8-sig')):\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\ntest_cold_builder_rejects_altered_source_excerpt (test_pool_cold_build.ColdBuildTests.test_cold_builder_rejects_altered_source_excerpt) ... ok\ntest_cold_cp1252_build_then_full_verify_preserves_generated_data (test_pool_cold_build.ColdBuildTests.test_cold_cp1252_build_then_full_verify_preserves_generated_data) ... /tmp/tmpfzdftp22/build_pool.py:364: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpfzdftp22/source_inputs/historical-registry/tables/sources.csv' mode='r' encoding='utf-8-sig'>\n  for row in csv.DictReader((INPUT / 'historical-registry/tables/sources.csv').open(encoding='utf-8-sig')):\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\ntest_bad_row_shapes_and_types_fail_before_payload_reads (test_pool_provenance_inventory.ProvenanceInventoryTests.test_bad_row_shapes_and_types_fail_before_payload_reads) ... ok\ntest_cold_generated_output_retains_all_four_receipt_negative_controls (test_pool_provenance_inventory.ProvenanceInventoryTests.test_cold_generated_output_retains_all_four_receipt_negative_controls) ... /tmp/tmp0rap15i9/build_pool.py:364: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp0rap15i9/source_inputs/historical-registry/tables/sources.csv' mode='r' encoding='utf-8-sig'>\n  for row in csv.DictReader((INPUT / 'historical-registry/tables/sources.csv').open(encoding='utf-8-sig')):\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\ntest_complete_reordered_inventory_passes_full_verifier (test_pool_provenance_inventory.ProvenanceInventoryTests.test_complete_reordered_inventory_passes_full_verifier) ... ok\ntest_four_rows_still_require_unique_exact_paths (test_pool_provenance_inventory.ProvenanceInventoryTests.test_four_rows_still_require_unique_exact_paths) ... ok\ntest_reported_missing_empty_duplicate_unexpected_receipts_fail_full_verifier (test_pool_provenance_inventory.ProvenanceInventoryTests.test_reported_missing_empty_duplicate_unexpected_receipts_fail_full_verifier) ... ok\ntest_size_and_digest_claim_mismatches_fail_full_verifier (test_pool_provenance_inventory.ProvenanceInventoryTests.test_size_and_digest_claim_mismatches_fail_full_verifier) ... ok\ntest_full_verifier_preserves_non_ascii_excerpt_with_cp1252_default (test_pool_verifier_encoding.PoolVerifierEncodingTests.test_full_verifier_preserves_non_ascii_excerpt_with_cp1252_default) ... ok\ntest_full_verifier_still_rejects_mutated_excerpt_with_cp1252_default (test_pool_verifier_encoding.PoolVerifierEncodingTests.test_full_verifier_still_rejects_mutated_excerpt_with_cp1252_default) ... ok\n\n----------------------------------------------------------------------\nRan 23 tests in 36.607s\n\nOK\n"
+  },
+  "previous_packet_files_preserved_except_verifier": 47,
+  "other_previous_packet_files_changed": [],
+  "relayed_windows_failure": {
+    "path": "C:\\Users\\ian_c\\Documents\\Codex\\2026-10-30\\task-2\\registry-pool-cold-qa-4fe5966\\PROVENANCE-INVENTORY-DEFECT.json",
+    "reported_sha256": "2d3056c7a95611113ba4b9317984f1fc0f7f1f6d9891c972c4a4a53e77dc9601",
+    "independently_read_in_cloud": false
+  },
+  "earlier_windows_valid_input_cold_pass_preserved": true,
+  "new_corrected_pin_windows_tested_here": false,
+  "native_tested": false
+}

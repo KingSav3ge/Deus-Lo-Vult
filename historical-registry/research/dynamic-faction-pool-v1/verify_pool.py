@@ -4,16 +4,57 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parent
 YEARS = [1066, 1096, 1185, 1220, 1280, 1337, 1378, 1428, 1444]
+EXPECTED_GIT_SOURCE_PATHS = frozenset({
+    'repository-manifest.json',
+    'config/campaign-bookmarks.json',
+    'historical-registry/faction-registry.json',
+    'historical-registry/tables/sources.csv',
+})
+GIT_SOURCE_ROW_FIELDS = frozenset({'path', 'git_blob_sha', 'sha256', 'bytes'})
 
 
 def read(path):
     return json.loads(path.read_text(encoding='utf-8-sig'))
+
+
+def downloaded_sources_match_receipt(root, receipt):
+    """Check the fixed downloaded-source inventory before hashing any payload.
+
+    The uploaded workbook has its own pin and is not a downloaded Git source.
+    Expected paths come from the packet contract, never from the receipt itself.
+    """
+    rows = receipt.get('files') if isinstance(receipt, dict) else None
+    if not isinstance(rows, list) or len(rows) != len(EXPECTED_GIT_SOURCE_PATHS):
+        return False
+    paths = []
+    for row in rows:
+        if not isinstance(row, dict) or set(row) != GIT_SOURCE_ROW_FIELDS:
+            return False
+        path = row['path']
+        if not isinstance(path, str) or path not in EXPECTED_GIT_SOURCE_PATHS:
+            return False
+        if type(row['bytes']) is not int or row['bytes'] < 0:
+            return False
+        if not isinstance(row['sha256'], str) or not re.fullmatch(r'[0-9a-f]{64}', row['sha256']):
+            return False
+        if not isinstance(row['git_blob_sha'], str) or not re.fullmatch(r'[0-9a-f]{40}', row['git_blob_sha']):
+            return False
+        paths.append(path)
+    if len(set(paths)) != len(paths) or set(paths) != EXPECTED_GIT_SOURCE_PATHS:
+        return False
+    for row in rows:
+        raw = (root / 'source_inputs' / row['path']).read_bytes()
+        if (len(raw) != row['bytes'] or hashlib.sha256(raw).hexdigest() != row['sha256']
+                or hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest() != row['git_blob_sha']):
+            return False
+    return True
 
 
 def load_model(root=ROOT):
@@ -144,11 +185,10 @@ def verify(root=ROOT):
     model = load_model(root)
     checks = check_model(model)
     receipt = read(root / 'source_inputs/source-receipt.json')
-    checks['baseline_is_pinned_main_e39441e'] = receipt['baseline_sha'] == model['summary']['baseline_sha'] == 'e39441e0552e20cfdfa2eb29151af509b75e2e60'
-    checks['downloaded_source_matches_git_blob_and_sha256_receipts'] = all(
-        (lambda raw: hashlib.sha256(raw).hexdigest() == row['sha256']
-         and hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest() == row['git_blob_sha'])(
-             (root / 'source_inputs' / row['path']).read_bytes()) for row in receipt['files'])
+    checks['baseline_is_pinned_main_e39441e'] = (
+        isinstance(receipt, dict) and receipt.get('baseline_sha') == model['summary']['baseline_sha']
+        == 'e39441e0552e20cfdfa2eb29151af509b75e2e60')
+    checks['downloaded_source_matches_git_blob_and_sha256_receipts'] = downloaded_sources_match_receipt(root, receipt)
     checks['uploaded_workbook_sha256_preserved'] = hashlib.sha256(
         (root / 'source_inputs/DLVA_Nine_Campaign_Faction_Rosters_v1.xlsx').read_bytes()).hexdigest() == 'fafcae392c92b855a677dee13f9d6178537913ae6c19696c7706a905d3cfcbd2'
     checks['source_excerpt_consistency'] = all(
