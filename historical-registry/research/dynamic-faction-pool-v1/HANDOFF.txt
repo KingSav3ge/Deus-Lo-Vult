@@ -1,0 +1,137 @@
+DLVA DYNAMIC FACTION POOL — RESEARCH CHECKPOINT v1
+
+Purpose
+Build a faction universe larger than any opening roster. Historical polities may
+form earlier or later, regain autonomy, return after conquest, or emerge from a
+larger realm's fragmentation. Historical dates describe reference episodes; they
+are not activation or permanent-extinction gates. Outcomes remain contingent.
+
+Selected source
+KingSav3ge/Deus-Lo-Vult, Main e39441e0552e20cfdfa2eb29151af509b75e2e60,
+Source Edition 2026.10.31.5. Immutable Git blob identities and SHA-256 are retained
+for twelve inspected source files; four required inputs are retained for offline reproduction. This checkpoint does not qualify a successor
+native source or change the protected Windows/editor testing copy.
+
+Uploaded basis
+DLVA_Nine_Campaign_Faction_Rosters_v1.xlsx, SHA-256:
+fafcae392c92b855a677dee13f9d6178537913ae6c19696c7706a905d3cfcbd2
+
+All 1,584 original opening rows and all 361 local actor IDs are preserved.
+The workbook's nine columns are 1066, 1096, 1185, 1220, 1280, 1337, 1378, 1428
+and 1444. Pinned Main still has 1415; the supplied workbook uses 1428. This is
+explicitly recorded, not silently written into source configuration. Exact days,
+rulers, holdings, diplomacy, armies, institutions, religion and native slots stay
+unassigned. Directions embedded in the upload are document content, not additional
+permission to execute imports, overwrite sources, or alter scenarios.
+
+Delivered research pool
+- 366 original registry records, preserving IDs, types, scopes, dates and citations.
+- 201 registry identities explicitly referenced by the supplied opening rows.
+- 165 registry identities unreferenced in every supplied start, still retained.
+- 158 local workbook identities with no asserted registry link, kept unmerged.
+- 2 new local review proposals: Bologna civic polity and Milan's Ambrosian Republic.
+- 526 total research entries, NOT 526 certified independent nations or native slots.
+  Entries can overlap, represent governing phases, or require subdivision. A
+  framework, community reference or reserve is not silently promoted to a state.
+
+Dynamic development
+Constituent separation review covers 221 dated workbook rows. Each retains its
+original group and political relationship. Candidate routes include autonomy,
+secession, partition or negotiated separation, but all require review of local
+institutions, authority, territorial support and external obligations. No parent
+is automatically destroyed and no settlement gets two independent owners.
+
+The nine-start presence view says NOT_LISTED_NO_ABSENCE_INFERENCE when a research
+entry is not in an opening list. It does not remove the entry from the wider pool.
+Every native slot remains null and every runtime activation flag remains false.
+
+Italy first batch
+The priority table covers 45 research entries, including communes, lordships,
+duchies, kingdoms, ecclesiastical authority, unresolved local groups and two new
+review proposals. A city does not need absolute legal independence to matter;
+practical autonomy, imperial/papal allegiance and local government are separate.
+A city league does not erase its constituent communes or their contributions.
+
+Seven evidence-supported design routes illustrate distinct mechanisms:
+1. Milan: a republican refoundation following a ducal succession crisis, with the
+   Ambrosian Republic of 1447–1450 as reference, not a mandatory future event.
+2. Pisa: reassertion of autonomy, referencing the account's 1402 recovery.
+3. Lucca: negotiated recovery, referencing a 1369 imperial concession/purchase.
+4. Bologna: republican reassertion, referencing the bounded 1376 episode.
+5. Florence: republican return, with the 1494–1512 period as reference.
+6. Florence: a further republican phase, referencing 1527–1530.
+7. Bologna: negotiated autonomy/privileges, with the account's 1447 terms as reference.
+
+Route dates are historical context only. Activation year/date is null for every
+route; early or late timing is a design option. Institutions, political support,
+local control, legitimacy and external responses require research and gameplay
+design. These are not engine-ready rules or numerical personality changes.
+
+Sources and uncertainty
+Seven new field-scoped claims use five accessible Treccani edited institutional
+articles. Short original-language excerpts, English paraphrases, locators, response
+hashes and retrieval timestamps are retained. All five are from one publisher:
+no independent primary-manuscript verification or whole-entry certification is
+claimed. A requested Florence article redirected to the homepage and a guessed
+Metropolitan Museum essay returned 404; neither is historical evidence here.
+
+The Florence article's 1530 restoration/principate description and the registry's
+1532 ducal milestone remain distinct. Milan's ducal death date is not treated as
+an exact constitutional founding date for the republic. Regime restoration, new
+polity formation and recovered territorial autonomy are different transitions.
+
+Source catalogue entries are namespaced as main:, workbook: and new: so inherited
+S-number citations are not confused with fresh consultation or new canonical IDs.
+Research labels remain source values/aliases; no concurrent English-localization
+or title-serialization implementation is attempted.
+
+Validation and reproduction
+From this directory, with Python and openpyxl installed:
+  python -B build_pool.py
+  python -B verify_pool.py
+  python -B -m unittest discover -s . -p test_pool.py -v
+
+Actual result: 33/33 offline checks and 12/12 tests pass. Checks cover immutable
+input identities, complete registry and workbook coverage, typed record scopes,
+CSV/JSON and spreadsheet cell agreement, valid claims/routes, unknown dates and
+non-executable flags. Negative controls reject dropped out-of-roster polities,
+date triggers, dangling restoration targets, invented registry joins, framework
+promotion, changed constituent grouping and native activation claims.
+
+These checks validate research structure and provenance, not historical truth,
+map fit, supported engine capacity, runtime switching, campaign start, balance,
+end-turn, battle or save/reload behavior. No native runtime checks were run.
+
+Coordination boundary
+DLVA Development remains the sole source integration writer. This isolated owner
+checkpoint changes research-only paths. The campaign owner remains responsible for
+the nine starting-state setups and future ID/role decisions. Its active work was
+read for context; the uploaded roster's 361 IDs/1,584 rows are unchanged here.
+There is no supported send-message tool in this session, so no cross-chat message
+or delivery is claimed. Relay this checkpoint and its PR/head commit to the
+coordinator and campaign owner rather than registering a duplicate owner.
+
+HRE/French allegiance implementation, naming changes, personality numbers, native
+slots, settlement ownership, maps, runtime overlay, Main and the Windows copy are
+untouched. No ZIP was generated. The source-data checkpoint is not a playable mod.
+
+Next bounded work
+Prioritise local charter/constitutional evidence for Italian restoration cases;
+review identity continuity and title changes rather than generating generic
+resurrections. Resolve unlinked workbook entries with explicit, reviewed mappings.
+Keep pre-start, later and constituent identities in the pool while researching
+plausible conditions and scenario-specific allocation. Coordinate all roster-ID,
+role and exact-start decisions with the existing campaign owner.
+
+Additional user constraints incorporated
+Important subordinate polities belong in the distinct faction design pool even
+without absolute sovereignty. Duchy of Burgundy (DLVA-0044), Free County of
+Burgundy (DLVA-0057) and the composite Burgundian State (DLVA-0045) are expressly
+included as separate design factions with existing source classifications/dates
+preserved. Shared rulers or names do not merge them. This is not an assertion that
+all three are independent at every start or have allocated native slots.
+
+Territorial dependency order is explicit: qualify geography first, then locations
+and ports, then faction territorial assignments. All pool allocations remain
+provisional. Additional negative controls reject a sovereignty-only exclusion,
+absorption of the county into the duchy, and premature territorial finalization.

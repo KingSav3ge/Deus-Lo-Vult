@@ -1,0 +1,37 @@
+{
+  "baseline_pr20_head": "484ee7e4a421f5c1cdcfc9b4ec180c91706c6bf2",
+  "baseline_source_simulated_cp1252": {
+    "status": "FAIL",
+    "checks_passed": 32,
+    "checks_total": 33,
+    "failed_checks": [
+      "source_excerpt_consistency"
+    ],
+    "scope": "Linux simulation of unspecified Path.read_text decoding only; not a Windows run"
+  },
+  "corrected_verifier_sha256": "e21818e9a8ac3710b35dd7498918c23df43889fe67b613a545f840cc8ae0a1ad",
+  "corrected_source_results": [
+    {
+      "command": "python -B verify_pool.py",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"checks_passed\": 33,\n  \"checks_total\": 33,\n  \"limits\": \"Offline evidence and design checks only. Source excerpts were checked during research; this checker does not independently certify historical truth or engine support.\",\n  \"native_tested\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": "python -B -m unittest discover -s . -p test_pool*.py -v",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_burgundian_duchy_and_county_are_distinct (test_pool.PoolDesignTests.test_burgundian_duchy_and_county_are_distinct) ... ok\ntest_complete_model_passes (test_pool.PoolDesignTests.test_complete_model_passes) ... ok\ntest_constituent_is_not_silently_moved_to_another_crown (test_pool.PoolDesignTests.test_constituent_is_not_silently_moved_to_another_crown) ... ok\ntest_faction_territory_cannot_be_finalized_before_map_and_locations (test_pool.PoolDesignTests.test_faction_territory_cannot_be_finalized_before_map_and_locations) ... ok\ntest_framework_is_not_silently_promoted_to_state (test_pool.PoolDesignTests.test_framework_is_not_silently_promoted_to_state) ... ok\ntest_historical_date_cannot_become_a_trigger (test_pool.PoolDesignTests.test_historical_date_cannot_become_a_trigger) ... ok\ntest_no_false_historical_absence_from_omitted_roster (test_pool.PoolDesignTests.test_no_false_historical_absence_from_omitted_roster) ... ok\ntest_registry_alias_is_not_guessed_from_roster_id (test_pool.PoolDesignTests.test_registry_alias_is_not_guessed_from_roster_id) ... ok\ntest_research_pool_does_not_activate_native_factions (test_pool.PoolDesignTests.test_research_pool_does_not_activate_native_factions) ... ok\ntest_restoration_target_must_resolve (test_pool.PoolDesignTests.test_restoration_target_must_resolve) ... ok\ntest_subordinate_polity_is_not_disqualified (test_pool.PoolDesignTests.test_subordinate_polity_is_not_disqualified) ... ok\ntest_unlisted_later_polity_cannot_be_dropped (test_pool.PoolDesignTests.test_unlisted_later_polity_cannot_be_dropped) ... ok\ntest_full_verifier_preserves_non_ascii_excerpt_with_cp1252_default (test_pool_verifier_encoding.PoolVerifierEncodingTests.test_full_verifier_preserves_non_ascii_excerpt_with_cp1252_default) ... ok\ntest_full_verifier_still_rejects_mutated_excerpt_with_cp1252_default (test_pool_verifier_encoding.PoolVerifierEncodingTests.test_full_verifier_still_rejects_mutated_excerpt_with_cp1252_default) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 6.721s\n\nOK\n"
+    }
+  ],
+  "total_regression_methods": 14,
+  "preserved_prior_packet_files_except_verifier": 41,
+  "other_prior_packet_files_changed": [],
+  "relayed_windows_evidence": {
+    "path": "C:\\Users\\ian_c\\Documents\\Codex\\2026-10-30\\task-2\\registry-loader-qa-484ee7e\\WINDOWS-UTF8-EXCERPT-DEFECT.json",
+    "reported_sha256": "6a89a22ff971accb31bce5b916c5c4563c8c3f24b1fac75f46367f6607f8b159",
+    "independently_read_in_cloud": false
+  },
+  "windows_tested_here": false,
+  "native_tested": false
+}
