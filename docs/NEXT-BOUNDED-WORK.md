@@ -1,6 +1,6 @@
 # Work after the source/editor checkpoint
 
-Stable Main/cloud/desktop baseline: `c8881a316448547b57436c8ca2e889a7af652ec4` (.6). Current source candidate: `dlva/integration/pool-optional-map-20261101`, Edition2026.10.31.7, awaiting exact-pin Windows qualification and safe owner synchronization. No Main advancement is part of preparing this candidate.
+Source-preparation Main/cloud/desktop baseline: `c8881a316448547b57436c8ca2e889a7af652ec4` (.6). Current source candidate: `dlva/integration/pool-optional-map-20261101`, Edition2026.10.31.7, awaiting exact-pin Windows qualification and safe owner synchronization. No Main advancement is part of preparing this candidate.
 
 Required order: **geography/topography/map-layer consistency → towns/ports/locations → faction territorial assignment**. Editor-open does not mean geographically proper. Later audits may identify faults but must not finalize/move markers or holdings before earlier stages qualify.
 
@@ -11,3 +11,5 @@ Required order: **geography/topography/map-layer consistency → towns/ports/loc
 - Sole Windows writer qualifies the published candidate source, guards editor process/dirty state and synchronizes only after accepted evidence. Do not modify currently loaded source or request duplicate UI authorization.
 
 No ZIP, permanent deletion, force push, PR approval, Steam/executable/config/cache changes, game launch, SourceLibrary writes or Forge changes. Preserve existing owners, exact pins, prior archives and failed/superseded receipts.
+
+After the new combined source passes the sole Windows owner's exact-pin checks and four provenance negatives, authorized regular Main publication and cloud/desktop parity may proceed through the single writers without another user prompt unless a genuine new blocker appears. No game/installation action or PR approval is added. A preparation snapshot does not itself establish that these gates passed; consult the exact qualification receipt.
