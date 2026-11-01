@@ -206,6 +206,22 @@
     "source-verifier.json": {
       "bytes": 270897,
       "sha256": "fd48cb4fe1632881fe76b8ad61fb0f541a805e00f6a55580bc01ec5f80d66810"
+    },
+    "publication-source-verifier.json": {
+      "bytes": 270897,
+      "sha256": "fd48cb4fe1632881fe76b8ad61fb0f541a805e00f6a55580bc01ec5f80d66810"
+    },
+    "publication-editor-preflight.json": {
+      "bytes": 9714,
+      "sha256": "700f0fed95f1e228c5799d82cf3ef7b46bc198c32f6d5abe1f9140f6bf8a13ca"
+    },
+    "PUBLICATION-EQUIVALENCE.json": {
+      "bytes": 1757,
+      "sha256": "bd70e5e191399d4e91f7f4c4c6b29a42482477f61f4739f512a6218b79e33848"
+    },
+    "WINDOWS-RECEIPT-ARTIFACTS.json": {
+      "bytes": 1590,
+      "sha256": "6f954bbe5cfb6a00ed59f028fa5d2ffc56eafb855a6ead66a3b564e01a8624a1"
     }
   },
   "qualified_Windows_source": "af46e3f748ca38f3aa684c03a71cca5497ce03ff",
@@ -247,5 +263,14 @@
   },
   "Main_acceptance": "AUTHORIZED optional review source only; no visible/native map change",
   "current_qualified_scope": "docs/QUALIFIED-SOURCE-20261101-BOLU-OPTIONAL.json",
-  "pending_snapshot_archive": "downloads/history/bolu-optional-qualified-af46e3f/qualification.json"
+  "pending_snapshot_archive": "downloads/history/bolu-optional-qualified-af46e3f/qualification.json",
+  "publication_source_checks": {
+    "tested_clean_Git_commit": "470635d7ecdfb439f38d0a4772db6a3ffde4d13c",
+    "source_true_Boolean_gates": 25,
+    "editor_true_Boolean_gates": 6,
+    "full_suite_rerun": false,
+    "publication_equivalence": "PUBLICATION-EQUIVALENCE.json",
+    "source_report_note": "The verifier source_commit is the preserved declared native-source identity. The clean-Git preflight binds the publication source to this exact Git commit.",
+    "final_seal": "Only downloads evidence is added after this tested commit; final Main identity is recorded externally."
+  }
 }
