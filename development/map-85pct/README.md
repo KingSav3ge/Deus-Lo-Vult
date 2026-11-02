@@ -1,3 +1,5 @@
+Latest dated placement review: **R9**, [1180 capital amendment](placements-1180/README.md), with actual editor load and corrected Palermo/Constantinople capital fields. Open the isolated `Placement-Review-R9/Deus_Lo_Vult_Ascendance/data` folder on MSI; the R8 geography parent and active Main/Steam data stay preserved. This is a source/editor review checkpoint; native runtime remains unrun.
+
 # 85% map development checkpoint - R8
 
 Revision `85pct-r8-density105-geo10` is a qualified offline source/editor trial. Main's active `data/` and the Steam deployment remain unchanged; this trial is not a complete playable runtime.

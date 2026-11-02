@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-11-02T15:07:12.476927+00:00",
+  "status": "PASS_CONDITIONAL_CAPITAL_ORDER_PROPOSAL_STATIC_ONLY",
+  "proposal_receipt_sha256": "d61940a47b8df8360c9667266bcd77f84ff35260d29b066f80a9e818141292dd",
+  "helper_sha256": "b83bb9eeb8d94624d4196bb61785b9d206e5bcf256dad961ecbd1a59a1ece7cc",
+  "synthetic_test_source_sha256": "f07ed049a15c95f457097cff3837211fb14cf4eb7c2dbec4ad5e1f5da52a774b",
+  "independent_actual_readback_method": "Separate line-balanced parser; no producer/helper import. Delivered full blocks and gaps, ownership/faction scope, line multisets and exact inverse verified.",
+  "checks": {
+    "editing_parent_and_output_hashes": true,
+    "editing_other91_factions_exact": true,
+    "editing_byzantium_whole_blocks_and_gaps_exact": true,
+    "editing_byzantium_only_stable_move_to_front": true,
+    "editing_byzantium_independent_inverse": true,
+    "editing_sicily_whole_blocks_and_gaps_exact": true,
+    "editing_sicily_only_stable_move_to_front": true,
+    "editing_sicily_independent_inverse": true,
+    "editing_all_complete_line_multisets_exact": true,
+    "raw_parent_and_output_hashes": true,
+    "raw_other91_factions_exact": true,
+    "raw_byzantium_whole_blocks_and_gaps_exact": true,
+    "raw_byzantium_only_stable_move_to_front": true,
+    "raw_byzantium_independent_inverse": true,
+    "raw_sicily_whole_blocks_and_gaps_exact": true,
+    "raw_sicily_only_stable_move_to_front": true,
+    "raw_sicily_independent_inverse": true,
+    "raw_all_complete_line_multisets_exact": true,
+    "corrected_parent_and_output_hashes": true,
+    "corrected_other91_factions_exact": true,
+    "corrected_byzantium_whole_blocks_and_gaps_exact": true,
+    "corrected_byzantium_only_stable_move_to_front": true,
+    "corrected_byzantium_independent_inverse": true,
+    "corrected_sicily_whole_blocks_and_gaps_exact": true,
+    "corrected_sicily_only_stable_move_to_front": true,
+    "corrected_sicily_independent_inverse": true,
+    "corrected_all_complete_line_multisets_exact": true,
+    "corrected27_flags_difference_exact": true,
+    "parent_R8_manifest_still_d17": true
+  },
+  "pass_count": 29,
+  "check_count": 29,
+  "scene_evidence": {
+    "editing": {
+      "byzantium": {
+        "settlement_blocks": 73,
+        "old_first": "Skopje_Province",
+        "new_first": "Constantinople_Province",
+        "block_multiset_sha256": "434d09d9f5a8338d760a0747d49d5dfa46bbb9a4fb6e7a886d4aa2f2c5469a2f",
+        "unchanged_nonsettlement_gaps": 74
+      },
+      "sicily": {
+        "settlement_blocks": 23,
+        "old_first": "Reggio_Province",
+        "new_first": "Palermo_Province",
+        "block_multiset_sha256": "27a16a9bfa91d2cb050473dbf12e1bfdce1c7d41c46354fadd7d1a9875461841",
+        "unchanged_nonsettlement_gaps": 24
+      }
+    },
+    "raw": {
+      "byzantium": {
+        "settlement_blocks": 73,
+        "old_first": "Skopje_Province",
+        "new_first": "Constantinople_Province",
+        "block_multiset_sha256": "ea1b81d8adb03f6c49ee3fedb0d16a7f1933b6eab9f63bc084267ecb7d64a2d7",
+        "unchanged_nonsettlement_gaps": 74
+      },
+      "sicily": {
+        "settlement_blocks": 23,
+        "old_first": "Reggio_Province",
+        "new_first": "Palermo_Province",
+        "block_multiset_sha256": "dc166200f1387d0ca92530146420d71fba2ad87c733ae053de13a0da63304aac",
+        "unchanged_nonsettlement_gaps": 24
+      }
+    },
+    "corrected": {
+      "byzantium": {
+        "settlement_blocks": 73,
+        "old_first": "Skopje_Province",
+        "new_first": "Constantinople_Province",
+        "block_multiset_sha256": "ea1b81d8adb03f6c49ee3fedb0d16a7f1933b6eab9f63bc084267ecb7d64a2d7",
+        "unchanged_nonsettlement_gaps": 74
+      },
+      "sicily": {
+        "settlement_blocks": 23,
+        "old_first": "Reggio_Province",
+        "new_first": "Palermo_Province",
+        "block_multiset_sha256": "dc166200f1387d0ca92530146420d71fba2ad87c733ae053de13a0da63304aac",
+        "unchanged_nonsettlement_gaps": 24
+      }
+    }
+  },
+  "executed_commands": [
+    {
+      "command": "python -B -m unittest -v test_capital_order_patch",
+      "exit_code": 0,
+      "tests_run": 9,
+      "result": "OK"
+    },
+    {
+      "command": "python -B capital_order_patch.py --generate",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B capital_order_patch.py --cold-verify",
+      "exit_code": 0,
+      "result": {
+        "cold_replay": "PASS",
+        "exact_receipt_and_three_derived_files": true,
+        "exact_inverse": true
+      }
+    }
+  ],
+  "historical_admission": "CONDITIONAL: final cited history packet and parent admission still required.",
+  "native_editor_or_runtime": "UNRUN for derived proposal; parent R8 preserved."
+}

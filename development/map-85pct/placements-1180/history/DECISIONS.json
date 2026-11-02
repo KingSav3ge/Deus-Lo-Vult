@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "status": "HISTORICAL_CAPITAL_ORDER_RECOMMENDATIONS_ONLY_NO_NATIVE_IMPLEMENTATION",
+  "utc": "2026-11-02T15:03:58.747344+00:00",
+  "candidate": {
+    "path": "C:\\Users\\ian_c\\Documents\\DLVA\\Map-Review-R8\\Deus_Lo_Vult_Ascendance",
+    "revision": "85pct-r8-density105-geo10",
+    "manifest_sha256": "d17fa8c016da9c4f0616c450527d99cf52f4ad20e6d1d0f132b48e41e8d28fcd",
+    "source_template_seed": "df4dc14ae6ed8f5c5d776c469e0fb3e9d609ce40"
+  },
+  "date": {
+    "year": 1180,
+    "season": "summer",
+    "exact_date": null,
+    "role": "EDITOR_PLACEMENT_FIXTURE_AND_LOCAL_RUNTIME_SANDBOX",
+    "applies_to_nine_bookmarks": false,
+    "intended_official1185_not_assumed": true
+  },
+  "recommendations": [
+    {
+      "faction_id": "byzantium",
+      "decision": "ADMIT_CAPITAL_ORDER_CORRECTION",
+      "current_fixture_city": "Skopje",
+      "current_fixture_region_id": 286,
+      "proposed_city": "Constantinople",
+      "proposed_region_id": null,
+      "evidence": [
+        "MET-BALKANS-1000-1400",
+        "DOAKS-CONSTANTINOPLE"
+      ],
+      "confidence": "HIGH_CAPITAL_IDENTITY",
+      "implementation_preconditions": [
+        "Resolve the exact retained R8 Constantinople region key/ID from current crosswalk",
+        "Require that city to be active and already owned by byzantium in each nominated scenario",
+        "Change only the engine-supported capital selection/order; preserve full settlement payloads and ownership"
+      ],
+      "character_or_army_move_admitted": false,
+      "native_coordinates_admitted": false
+    },
+    {
+      "faction_id": "sicily",
+      "decision": "ADMIT_CAPITAL_ORDER_CORRECTION",
+      "current_fixture_city": "Reggio_Calabria",
+      "current_fixture_region_id": 140,
+      "proposed_city": "Palermo",
+      "proposed_region_id": null,
+      "evidence": [
+        "UNESCO-1487",
+        "TRECCANI-WILLIAM-II"
+      ],
+      "confidence": "HIGH_CAPITAL_IDENTITY",
+      "implementation_preconditions": [
+        "Resolve the exact retained R8 Palermo region key/ID from current crosswalk",
+        "Require that city to be active and already owned by sicily in each nominated scenario",
+        "Preserve Reggio as a settlement; this is not a territorial transfer or a province merge"
+      ],
+      "character_or_army_move_admitted": false,
+      "native_coordinates_admitted": false
+    },
+    {
+      "faction_id": "egypt",
+      "decision": "HOLD_AUTOMATIC_CAPITAL_REPLACEMENT",
+      "current_fixture_city": "Damascus",
+      "current_fixture_region_id": 397,
+      "proposed_city": null,
+      "proposed_region_id": null,
+      "evidence": [
+        "LEV-SALADIN-EGYPT",
+        "HAMILTON-REYNALD",
+        "SIS-CITADEL"
+      ],
+      "confidence": "INSUFFICIENT_FOR_SINGLE1180CAPITAL_RULE",
+      "reason": "The localized faction represents a composite Ayyubid realm. Cairo administrative importance, Damascus regional government and Saladin campaign residence must not be conflated.",
+      "current_Damascus_historically_certified": false,
+      "next_step": "Select and document a game administrative-capital convention, supported by dated1180government evidence; do not choose solely from native slot name egypt.",
+      "character_or_army_move_admitted": false
+    },
+    {
+      "faction_id": "hre",
+      "decision": "HOLD_AUTOMATIC_FIXED_CAPITAL_REPLACEMENT",
+      "current_fixture_city": "Hamburg",
+      "current_fixture_region_id": 198,
+      "proposed_city": null,
+      "proposed_region_id": null,
+      "evidence": [
+        "MPG-REISEKOENIGTUM",
+        "AACHEN-HISTORY",
+        "GELNHAUSEN-HISTORY"
+      ],
+      "confidence": "HIGH_ITINERANCY_LOW_FIXED_CAPITAL",
+      "reason": "Imperial itinerant government does not force Aachen or Rome as one fixed governing capital in1180.",
+      "current_Hamburg_historically_certified": false,
+      "next_step": "If the engine requires one seat, label the selected city as an explicit gameplay administrative/ceremonial convention, not a uniquely proven permanent historical capital.",
+      "character_or_army_move_admitted": false
+    }
+  ],
+  "chronology_cautions": [
+    {
+      "subject": "Manuel I Komnenos",
+      "dated_event": "1180-09-24 death",
+      "evidence": [
+        "OXFORD-MANUEL-I",
+        "CAMBRIDGE-MANUEL-1180"
+      ],
+      "implementation": "Do not derive whether the fixture is before or after this event from the word summer alone. Capital identity remainsConstantinople across the transition; do not populate or rename a leader from this packet."
+    },
+    {
+      "subject": "William II of Sicily",
+      "interval": "1166–1189; personal government fromDecember1171",
+      "evidence": [
+        "TRECCANI-WILLIAM-II"
+      ],
+      "implementation": "No succession change within1180 is established; no native identity edits are admitted."
+    },
+    {
+      "subject": "Saladin",
+      "evidence": [
+        "LEV-SALADIN-EGYPT",
+        "HAMILTON-REYNALD"
+      ],
+      "implementation": "Personal itinerary is not the same field as realm administrative capital; exactSummer1180location remains unassigned here."
+    }
+  ],
+  "scope_limits": [
+    "No change of faction-region ownership, boundaries, IDs, settlement coordinates or native actor records is proposed by this packet",
+    "No retired region may be revived; target IDs must be resolved by the sole integrator",
+    "No native/gameplay or nine-start historical certification is made",
+    "Search-only and blocked sources are marked and do not replace full-page admission evidence"
+  ],
+  "source_candidate_canonical_Steam_or_library_changed": false
+}

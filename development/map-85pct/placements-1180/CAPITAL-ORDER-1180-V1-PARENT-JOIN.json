@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "role": "PROPOSED_CURRENT_PROFILE_AMENDMENT_WITH_PARENT_EVIDENCE_NOT_HISTORY_REWRITE",
+  "status": "CONDITIONAL_NOT_ADMITTED",
+  "parent_revision": "85pct-r8-density105-geo10",
+  "parent_references": {
+    "CANDIDATE-MANIFEST.json": "d17fa8c016da9c4f0616c450527d99cf52f4ad20e6d1d0f132b48e41e8d28fcd",
+    "CURRENT-REGION-CROSSWALK.json": "366bf20396fed0643f03192cb18989f609b8e22e0d119e273d8ee4fe11091cf2",
+    "authoring/coordinate-evidence/PREPARED-COORDINATES.json": "d45557c690f0e0a9acce6b2935bc25ddf06b074eaf733e9cb5793268d8cbb9fb",
+    "authoring/coordinate-evidence/COORDINATE-DELIVERY-INDEX.json": "dd94168bc2f24dc692e9667e3a63e7e5aafbfedb2d2c730622fcd14c8c0997a0"
+  },
+  "proposal_receipt": {
+    "relative_path": "CAPITAL-ORDER-1180-V1.json",
+    "sha256": "d61940a47b8df8360c9667266bcd77f84ff35260d29b066f80a9e818141292dd"
+  },
+  "independent_readback": {
+    "relative_path": "CAPITAL-ORDER-1180-V1-INDEPENDENT-QA.json",
+    "sha256": "170beb85d5f6f917cce7e8e5a5249cc375566c46b0e6817727bdb58197b799b8"
+  },
+  "replacement_profiles": {
+    "editing": {
+      "parent_relative_path": "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt",
+      "new_file_relative_path": "files/data/world/maps/campaign/Ascendance_Editing/descr_strat.txt",
+      "parent_sha256": "34791b3722e6427e6171eeac93c04844907c8dbeabbd7b21193e208b9c127b64",
+      "new_sha256": "4e1ff6560a0f273bdc1f47d7eaa2881ddd7c42116d8bbb549e58122753d41597",
+      "bytes": 69257
+    },
+    "raw": {
+      "parent_relative_path": "raw-source-overlay-reference/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+      "new_file_relative_path": "files/raw-source-overlay-reference/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+      "parent_sha256": "f495fde50896bb18e4ba67e5af5e2e3bcd02bb79c02b7c110f7b121e6a2b8ccf",
+      "new_sha256": "b6cfcdb5196198e04a1962e4128e49d24b0588aac0ff057ff4fbe3da2409c54b",
+      "bytes": 357636
+    },
+    "corrected": {
+      "parent_relative_path": "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+      "new_file_relative_path": "files/runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+      "parent_sha256": "f900dfaa047378ea917af48c95eb3c5dad58cb623e7fb1c6e0c812eaee233d90",
+      "new_sha256": "3a6f3fc9ed4eeae31f68828333c9d288cc463bf7f7f561c50f1b850c1b3f6a50",
+      "bytes": 358257
+    }
+  },
+  "capital_order_crosswalk": [
+    {
+      "faction_id": "byzantium",
+      "prior_first_id": 286,
+      "new_first_id": 284,
+      "prior_region_key": "Skopje_Province",
+      "new_region_key": "Constantinople_Province",
+      "new_city_game_xy": [
+        2874,
+        1053
+      ],
+      "new_city_image_xy": [
+        2874,
+        680
+      ],
+      "owner_unchanged": "byzantium"
+    },
+    {
+      "faction_id": "sicily",
+      "prior_first_id": 140,
+      "new_first_id": 133,
+      "prior_region_key": "Reggio_Province",
+      "new_region_key": "Palermo_Province",
+      "new_city_game_xy": [
+        2660,
+        1004
+      ],
+      "new_city_image_xy": [
+        2660,
+        729
+      ],
+      "owner_unchanged": "sicily"
+    }
+  ],
+  "counts_unchanged": {
+    "native_data_files": 391,
+    "editing_settlements": 455,
+    "raw_and_corrected_settlements": 1739,
+    "runtime_actors": 65,
+    "runtime_units": 71,
+    "raw_reserve_flags": 0,
+    "corrected_reserve_flags": 27,
+    "regions": 1743,
+    "towns": 1739,
+    "ports": 576
+  },
+  "parent_evidence_handling": [
+    "Keep source105 original/scaled scenario proofs,302 recovery payloads, source95/100/102 ancestry and all historical native source pins byte-exact as PARENT evidence.",
+    "Current derived profiles need a new explicit amendment/delivery index joining these three before/after hashes; parent PREPARED-COORDINATES/delivery hashes no longer describe current derived scenario bytes and must not be claimed to do so.",
+    "New candidate manifest must nominate editing4e1ff656... as its one changed nativeData file; all other390 nativeData identities remain parent-exact. Raw and corrected overlays are two separate outsideData replacements.",
+    "Update only a new revision manifest/status/control and current amendment pointers. Preserve original R8 metadata/receipts or embed them as labelled immutable parent evidence.",
+    "Bind the final cited historical admission packet before promoting this conditional proposal. No leader/owner/physical map changes are included."
+  ],
+  "native_or_active_changes_performed": false,
+  "scope_exclusions": [
+    "No HRE/Egypt change.",
+    "No date change:1180 remains the fixture/sandbox.",
+    "No army/leader coordinate, name or age change.",
+    "No region geometry, map rasters, city/port marker, ownership or population change.",
+    "Capital order only; no claim that all faction placements are historical."
+  ]
+}
