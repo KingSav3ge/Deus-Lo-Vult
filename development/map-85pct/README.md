@@ -1,64 +1,72 @@
 # One development map checkpoint
 
-This directory records the **single** `85pct-r2-geo1` development candidate.
-It is an isolated planning/validation checkpoint, not a second active map or an
-installable runtime. The working native map under `data/` is unchanged.
+This directory records the single `85pct-r3-density14-geo5` trial. It contains
+its current identity crosswalk and an exact RGB export of the generated region
+raster. Native TGA/HGT outputs are not duplicated here. The working `data/` map
+in Main remains unchanged; this is not a playable release or automatic overlay.
 
-The candidate keeps the original geographic coverage and uses a 3468 x 1734
-tile grid, 6937 x 3469 physical nodes and 6936 x 3468 roughness cells. Each linear
-dimension is 85% of the baseline; this reduces grid cells by 27.75%, not province
-count. Native raster outputs are deliberately not duplicated here.
+The trial preserves geographic coverage at 85% width and height: 3468 x 1734
+cells, 6937 x 3469 physical nodes and 6936 x 3468 roughness cells. That removes
+27.75% of grid cells, independently of province consolidation.
 
-The implemented original-grid consolidation is the first three-pair batch:
+The fourteen original-grid retirements are applied before rescaling:
 
-| Retired native province | Retained province | Principal/port disposition |
+| Retired IDs | Carrier | Geographic district |
 |---|---|---|
-|23 Berkshire|19 Gloucestershire|Gloucester and its port retained|
-|27 Essex|25 London|London retained; existing Essex port reassociated without moving|
-|961 Durovigutum|26 Norfolk|Norwich and its port retained|
+|23,21|19|Wessex and Upper Thames|
+|27,22|25|Lower Thames and Sussex|
+|961|26|Norfolk and the Fens|
+|4|5|Eastern Scotland|
+|6|8|Argyll and Clyde|
+|13|14|Yorkshire|
+|56,65|55|Normandy|
+|67,68|66|Brittany|
+|70|69|Anjou and Maine|
+|2|709|Orkney|
 
-The global visible count changes 1848 -> 1845, town count1844 -> 1841, while all
-1874 definitions and625 ports remain. Britain's mainland30 -> 27 is a first
-batch only. It does **not** fulfill the requested intermediate density: more
-detail than vanilla, meaningfully less fragmented than the prior DLVA layout.
-Further connected duchy-scale districts and justified smaller exceptions remain
-under review. Reading, Colchester and Durovigutum retain full secondary-site
-provenance;1200 placeholder population was archived rather than silently summed.
+These district labels describe geographic testing units, not legal duchies at
+all nine dates. All 1874 definitions and stable native keys remain. The result
+has 1834 visible regions, 1830 towns and 615 ports; Britain's mainland changes
+from 30 to 22 regions. Fourteen retirements are only 0.76% globally and do not
+finish the requested intermediate density. Further supported consolidations
+remain under review; significant polity and strategic exceptions stay distinct.
 
-The generated candidate preserves520 river components and218 crossing sites.
-Source-covered coast corrections restore the118 inhabited landmass partitions,
-separate the affected islands, reconnect mainland fragments and restore the
-affected water bodies. The record distinguishes minor quantization losses from
-named/protected and port/river dependencies.
+All fourteen retired settlements are recoverable in three scenario variants
+(42 complete payloads). Ten retired harbors and six port rebindings retain
+provenance. The 5600 placeholder population per variant was archived, not summed
+into retained towns. Actor and unit bytes are preserved. Orkney's western area
+uses an explicit provisional Norwegian 1180 fixture assignment; this does not
+assign later bookmarks or change actor nationality.
 
-Post-scale geographic corrections move Lancaster's marker within region960 to
-its referenced Castle site and move Uppland's port within region35 to its coast.
-Four additive localization mappings display Northallerton and Lancaster while
-preserving legacy internal keys. In particular, the key `Lancaster` in13 is
-still an internal alias; its display is `Northallerton`. Height files are not
-edited by these geographic corrections. City960 has an explicit new-site level
-exception; old scale-stage source-level checks are not misrepresented as checks
-of its relocated site.
+After scaling, four town markers are relocated to Dumbarton, Winchester,
+Kirkwall and Lancaster, and Uppland's harbor moves to its coast. All five have
+featureless static land-path proxies to their current harbor or town. Kirkwall
+now shares its harbor's island; its former northern island remains physical
+land and loses only its misplaced marker. Native navigation remains untested.
 
-`STATUS.json` binds the exact candidate, current crosswalk and preview. The
-crosswalk is a development map input, **not** certified ownership for nine
-historical starts. Existing owners and unresolved blanks remain provisional.
-The preview is exported from the actual 3468 x 1734 region raster; it is not the
-separate pre-scale4080 x2040 review illustration.
+All 24,064,453 physical nodes decode exactly. The 1830 land-only town platforms
+retain their declared source or qualified geographic-site levels, including
+Lancaster's 37.299 m level rather than old Galacum's 298.393 m level. Every
+14,739,766 water node is unchanged. The new sites preserve legitimate water
+stencil nodes; no channel, bridge or mountain flattening was invented.
 
-Completed scale-stage checks include19 topology,13 physical and9 independent
-manifest/height-recipe checks; all391 native files and89 decoded TGAs pass the
-local integrity preflight. Fresh-process hash-only reconstruction reproduces the
-height pair, climate, fog and roughness on the same Windows executor.
+Bounded checks pass: 12 geographic, 11 physical, 11 final assembly/localization
+and 19 launcher/profile/placeholder checks. Integrity preflight verifies all
+391 real files, 89 decoded TGAs and zero LFS pointers. The preview is a file
+export, not evidence of actual editor rendering.
 
-This remains **unadmitted**. The179 directional slope reviews, further regional
-consolidation, Orkney and unmarked region-fragment questions remain explicit.
+All 179 prior directional-budget exceptions remain documented: 178 retained
+cities and one retired case. The budget is an experimental comparison, not an
+established engine movement limit. Priority visual/topographic reviews remain;
+no failed comparison was relabeled a pass or repaired by arbitrary lowering.
+
 The global consumer-inventory action was rejected by automatic approval review
-with `blocked by policy`; it was not retried through another route. Current
-post-scale output review and editor/native cache, navigation, campaign, save,
-turn-cycle and battle checks are separate gates. No100% or gameplay claim is made.
+with `blocked by policy`; it remains stopped. Actual editor opening and native
+cache, navigation, campaign, turn, save and battle checks are separate unrun
+gates. This trial is unadmitted and is not described as a finished whole map.
 
-The requested four-turn year is a calendar target, not an activated setting.
-Campaign/event/calendar owners must reconcile one producer and persistence before
-changing it. Intended1066/1096/1185/1220/1280/1337/1378/1415/1444 starts must not be
-confused with the1180 development fixture or old1428 research.
+Quarterly authoring policy is separate from native activation. Existing native
+fixtures remain 1180 summer / 0.50. Intended starts are 1066, 1096, 1185, 1220,
+1280, 1337, 1378, 1415 and 1444; all 54 official unknown starting fields remain
+null. The local test folder uses technical name `Deus_Lo_Vult_Ascendance` and
+display name Deus Lo Vult Ascendance. The established working build is preserved.

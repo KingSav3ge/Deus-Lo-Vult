@@ -1,9 +1,11 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "role": "ISOLATED_DEVELOPMENT_CHECKPOINT_NOT_ACTIVE_NATIVE_MAP",
-  "revision": "85pct-r2-geo1",
-  "source_parent": "8dc1c13dfac785e01655b0983553aa0408410081",
-  "candidate_manifest_sha256": "e106eae940aff701fcb224b3c00765d12cf4437aab96c80224859759f328db50",
+  "revision": "85pct-r3-density14-geo5",
+  "publishing_source_parent": "07a9e6b377e3e9926ef5c218ed2d0ffa2c64d352",
+  "generated_from_source_commit": "c344a6f101437585016ea3100301df92183a856f",
+  "native_geometry_parent": "8dc1c13dfac785e01655b0983553aa0408410081",
+  "candidate_manifest_sha256": "f9d04dbcc25f83ff18c2eedeb1960ea3d13d28f1d68616d14406a72722af394d",
   "tile_frame": [
     3468,
     1734
@@ -16,65 +18,87 @@
   "grid_cell_ratio": 0.7225,
   "definitions": 1874,
   "regions_before": 1848,
-  "regions_after_first_batch": 1845,
+  "regions_after_current_batch": 1834,
   "towns_before": 1844,
-  "towns_after_first_batch": 1841,
-  "ports": 625,
+  "towns_after_current_batch": 1830,
+  "ports_before": 625,
+  "ports_after_current_batch": 615,
+  "britain_mainland_before": 30,
+  "britain_mainland_after": 22,
+  "global_region_reduction_fraction": 0.007575757575757576,
   "original_grid_region_merges": {
     "23": 19,
     "27": 25,
-    "961": 26
+    "961": 26,
+    "4": 5,
+    "6": 8,
+    "13": 14,
+    "21": 19,
+    "22": 25,
+    "56": 55,
+    "65": 55,
+    "67": 66,
+    "68": 66,
+    "70": 69,
+    "2": 709
   },
-  "town_population_archived_not_summed": 1200,
-  "retired_native_towns": [
-    "Reading",
-    "Colchester",
-    "Durovigutum"
-  ],
-  "scale_stage_checks": {
-    "topology": 19,
-    "physical": 13,
-    "manifest_and_independent_height_recipe": 9,
-    "pond_contact_checks": 14,
-    "fully_decoded_TGAs": 89,
-    "native_files": 391,
-    "cold_hash_reconstruction": "PASS_SAME_WINDOWS_EXECUTOR"
+  "retired_native_ports_archived": 10,
+  "archived_settlement_payloads_across_three_scenarios": 42,
+  "town_population_archived_not_summed_per_scenario": 5600,
+  "markers": 2445,
+  "site_corrections": {
+    "8": "Dumbarton",
+    "19": "Winchester",
+    "709": "Kirkwall",
+    "960": "Lancaster",
+    "35": "Uppland harbor"
   },
-  "post_scale_geography": {
-    "display_names": {
-      "Lancashire_Province": "Northern Yorkshire",
-      "Lancaster": "Northallerton",
-      "Galacum_Province": "Lancaster and Lune",
-      "Galacum": "Lancaster"
-    },
-    "city960_new_image_xy": [
-      2347,
-      455
-    ],
-    "port35_new_image_xy": [
-      2563,
-      348
-    ],
-    "height_files_changed": false,
-    "city960_level_override_metres": 37.29910659790039,
-    "independent_current_output_QA": "PENDING"
-  },
-  "current_crosswalk_sha256": "554a6b663a6af4c59d419bd9e8a1985cae6fc35a9ccfc89c5206cf9b4b37c795",
-  "preview_sha256": "f09d5d3e59d398b7d0df682a730691ddbbd72d1d1dee480b2a982933878eaf5c",
+  "current_crosswalk_sha256": "607f95b9ca5b2dac212e6ae8737f6fbd700de4183d05f2ff70919a834a337aa5",
+  "preview_sha256": "5cdca55f330e78e6ca46933b0275249144e2f3ce45c5dd13be6736eed30f1ace",
   "actual_generated_map_hashes": {
-    "regions": "dae53a9a7994cf345895bc2b941570e5af2cb75e366c3816dcaae6036cf1f9c9",
-    "heights_HGT": "06b9ce691bdc282cd93b7083f4a69001ef66a0186c570718918ef259cc580a91",
-    "heights_TGA": "19386001d1dfdb7f7a1ceeae03d15e23108189c89c5bb2ec8b1ba9b64c45266e"
+    "HGT": "23eacfaa82db1e97de67a7ec708e9666938201f66d770be0cdbd7c21ff6e90a3",
+    "TGA": "35006be480ed996080f15aed23346366b9165690d35906cd5b0ea2a39c5e2e2d"
+  },
+  "actual_regions_sha256": "9d496758671f0e52d4390277df8fb84c69d60a4f64b735796671388bfe19af22",
+  "bounded_checks": {
+    "postscale_geography": 12,
+    "physical_pair_platforms_and_mask": 11,
+    "moved_assembly_and_localization": 11,
+    "launcher_placeholders_profiles": 19,
+    "native_files": 391,
+    "fully_decoded_TGAs": 89,
+    "LFS_pointers": 0
+  },
+  "prior_slope_reviews": {
+    "preserved": 179,
+    "active": 178,
+    "retired": 1,
+    "experimental_budget_not_engine_limit": true
   },
   "native_map_files_included_here": false,
   "canonical_native_map_changed": false,
+  "current_candidate_editor_render": "UNRUN",
+  "native_gameplay_certified": false,
   "density_goal_complete": false,
+  "candidate_admitted": false,
   "pending": [
-    "Further duchy-scale consolidation: first3merges do not meet the overall intermediate-density goal",
-    "179 preserved prior-scale directional slope reviews",
-    "Global cross-file consumer audit rejected by policy; not retried",
-    "Orkney/region-fragment review",
-    "Actual editor rendering, cache/navigation, campaign, turn/save/battle tests"
+    "Further Old World duchy-scale consolidation: current14retirements is only0.76percent globally",
+    "Global consumer-inventory action rejected by policy; no retry or alternate inventory",
+    "Actual editor rendering after user changes are saved/closed",
+    "Native cache/navigation/campaign/turn/save/battle tests",
+    "Priority visual topography and source-region fragment reviews"
   ],
-  "candidate_admitted": false
+  "calendar": "Quarterly authoring only; native1180summer/0.50fixtures unchanged",
+  "intended_starts": [
+    1066,
+    1096,
+    1185,
+    1220,
+    1280,
+    1337,
+    1378,
+    1415,
+    1444
+  ],
+  "official_unknown_starting_fields": 54
 }
