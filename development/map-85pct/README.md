@@ -1,60 +1,70 @@
 # Current 85% development map checkpoint
 
-This directory records **85pct-r4-density94-geo6**, the validated isolated
-source/editor trial. **Main's active `data/` map remains the preserved 4080x2040
-version.** Downloading Main does not install this scaled trial. Native TGA/HGT
-snapshots are not duplicated here, and this is not a playable release.
+This directory records **85pct-r5-density95-geo7**, the isolated source/editor
+trial. **Main's active `data/` map remains the preserved 4080 x 2040 map.**
+Downloading Main does not install the scaled trial. This checkpoint contains
+small recipes, current crosswalks and file-export previews, not another full
+native raster copy or a playable release.
 
-The current local review folder is:
-`C:\Users\ian_c\Documents\DLVA\Map-Review\Deus_Lo_Vult_Ascendance`.
-Its own `Open-DLVA-Editor.cmd` verifies pinned real assets before opening the
-existing editor. Save and close other editor work before selecting its `data`
-folder and `Ascendance_Editing`. Actual rendering is still unrun.
+The current local trial is
+`C:\Users\ian_c\Documents\DLVA\Map-Review-R5\Deus_Lo_Vult_Ascendance`.
+Use its own `Open-DLVA-Editor.cmd`; it checks the pinned manifest and actual
+hydrated assets before opening the existing editor. Save current editor work
+before selecting this trial's `data` and `Ascendance_Editing`. The previous R4
+folder remains a recovery fallback. Actual R5 editor rendering is still unrun.
 
-| Measure | Original | Review trial |
+| Measure | Original | Current trial |
 |---|---:|---:|
 | Tile frame | 4080 x 2040 | 3468 x 1734 |
-| Active regions | 1848 | 1754 |
-| Towns | 1844 | 1750 |
-| Ports | 625 | 580 |
+| Active regions | 1848 | 1753 |
+| Towns | 1844 | 1749 |
+| Ports | 625 | 579 |
 | Britain mainland regions | 30 | 22 |
 
-Geographic extent is unchanged. The 85% linear transformation removes 27.75%
-of grid cells; this does not promise the same change in travel time. Regions
-use duchy-scale districts with significant smaller-polity exceptions. The 94
-original-grid mergers precede rescaling; they are not a blanket political
-assignment or completion of all global density work.
+The geographic extent is unchanged. Reducing both dimensions to 85% removes
+27.75% of grid cells; travel time still depends on terrain and movement rules.
+The 95 identity retirements are distinct from geographic body substitutions.
+These counts record completed work, not completion of the global density goal.
+Duchy-scale districts remain the default, with significant smaller exceptions.
 
-The successor restores five authored water networks fragmented by sampling.
-Its 221 source-supported water cells reconnect required channels without
-splitting any inhabited land partition. Fourteen source-supported port moves
-remove feature/corridor conflicts. A 159-pixel feature correction preserves all
-520 labelled river graphs, 2168 CYAN spans and 218 crossing contracts. Unaffected
-components remain exact. Hanover moves to its documented old-town position,
-using the 74.598 m source-site level; its misplaced 335.692 m platform is removed.
-These are model heights and coarse representatives, not surveyed medieval sites.
+R5 corrects Serres from Thasos to its mainland district and Gallipoli from the
+Asian bank to its European district. Thasos and Canakkale receive the displaced
+bodies. Serres and Gallipoli remain active identities; these substitutions
+must not be applied as recursive identity aliases. Heraclea Sintike becomes a
+retained secondary record. The previously retired Kypsela record now belongs
+to Gallipoli; its earlier Adrianople assignment remains in the history.
 
-The original 1874 native definitions and stable keys remain. All 270 retired
-settlement payloads are recoverable; populations and buildings were not summed.
-All 65 actors and 71 unit records remain. Corrected 27 reserve flags remain
-separate from the raw reference's zero. Nine intended-start placeholders stay
-outside `data`; all 54 unknown official starting fields remain null.
+Serres uses a source-cell-supported platform level of 223.795 m. Gallipoli's
+town and port share one 14-land-node profile at 74.598 m. Their water node and
+all other water depths remain exact. Only 25 height nodes change from R4,
+within 44 declared land exceptions; the other 1747 town profiles remain exact.
+These are coarse model representatives, not surveyed medieval site heights.
 
-Checks pass: 391 native assets, 89 decoded TGAs, zero LFS pointers; 60 independent
-assembly checks; 19 profile/launcher checks; independent height and feature
-checks; and a complete 580-port comparison with zero new access regressions.
-The 179 prior slope reviews remain 167 active plus 12 archived. Their comparison
-budget is not a proven engine limit. Actual editor rendering, compilation,
-movement, campaign turns, save/reload and battle remain separate unrun gates.
+The earlier five channel repairs, 221 source-supported water cells, 14 harbor
+rebindings and graph-preserving 159-pixel feature correction remain exact.
+The 520 labelled river graphs, 2168 CYAN spans and 218 crossing contracts are
+inherited from their qualified R4 inputs. R5's affected town/port paths and
+separate local European/Asian banks pass independent static checks.
 
-The regional and terrain PNGs are technical file exports, not editor screenshots.
-`STATUS.json` pins actual assets and evidence. The merger recipe and postscale
-deltas require their exact prerequisite hashes: **never apply them directly to
-Main's 4080x2040 rasters or stack them over another cumulative candidate.**
+All 1874 definitions and stable native keys remain. All 273 retired settlement
+payloads are included in the local trial with a portable recovery index;
+population and buildings were not summed. The 65 actors, 71 unit records and
+27 corrected reserve flags remain, with the raw zero-flag reference separate.
+The historical slope archive remains complete: 166 active and 13 retired
+cases. Its comparison budget is not a proven engine limit.
 
-Remaining geography includes the supported Serres/Gallipoli district corrections
-and further OldWorld density work. Inherited source-route limitations are
-retained explicitly. The global consumer-inventory action was blocked by policy
-and remains stopped; no blanket reference-closure claim is made. Native fixtures
-remain 1180 summer / 0.50; quarterly authoring support is not native activation.
-The preserved working source, deployment, saves and shared library are unchanged.
+`STATUS.json` pins assets and evidence. The source95 recipe requires immutable
+original masks and explicit source/target hashes. Legacy merge-only readers
+must reject it. **Never apply the cumulative R4 comparison delta directly to
+Main or stack it onto another cumulative candidate.** The previews are exports
+of actual files, not editor screenshots.
+
+Further geographically justified density work remains. The inherited
+Opitergium static route gap and conservative own-region limitations remain
+documented. The global consumer-inventory action was blocked by policy and
+remains stopped; no blanket reference-closure claim is made. Editor rendering,
+native compilation/navigation, campaign turns, save/reload and battle are
+separate unrun gates. Native fixtures remain 1180 summer / 0.50; quarterly
+authoring support has not activated a native calendar. Nine intended-start
+placeholders remain outside `data`, with 54 unknown official starting fields
+still null. The working deployment, saves and shared source library are intact.
