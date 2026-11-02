@@ -1,0 +1,11 @@
+# Captured-source naming catalogue: current qualification
+
+This additive catalogue contains93 editor naming records,526 pool records and364 campaign-actor references. It is a reviewed presentation/source catalogue, **not the current campaign's dated faction truth and not an active localization update**. The26 originally admitted postimages remain byte-exact, including their older calendar and research qualifications. Their README and source metadata describe their captured source context.
+
+The user's newer requested starts are **1060,1100,1180,1225,1280,1330,1380,1428,1444**. The map currently under development is the **1180 campaign**. These instructions supersede the older intended starts for ongoing development. They do not authorize silently converting an old1066 record into1060,1096 into1100,1185 into1180,1220 into1225,1337 into1330,1378 into1380 or1415 into1428. Exact dates and dated ownership require separate review. Although1428 is now a requested start, that does not automatically activate any older1428 research proposal or remove its qualifications.
+
+Read`INTEGRATION-STATUS.json` for the current authority and`ADMISSION-EVIDENCE.json` for exact source/reproduction identities. The catalogue retains34 explicit identity/date research holds, including its conditional and formed-polity labels. Shared labels are not identity mergers; no faction inclusion, native-slot allocation, territory, personality or ruler assignment is approved here. All17 dated Italian alternatives retain non-automatic selection and null native bindings.
+
+The seven proposed native/roster replacements remain beneath`staged-files/`. A coordinated successor naming contract/build receipt and appropriate consumer/editor qualification are required before activation. The active v1 exact-title guard is unchanged. No new map, campaign runtime, localization activation or gameplay success is claimed by this publication.
+
+`reproduction-tools/` preserves the original builder, verifier, tests and overrides and adds a separate path adapter. Its README gives the invocation. It remains **not standalone**:32 captured inputs plus their receipt and the exact26 delivered postimages are external readsets. No live Git capture, bulk source-input copy, download or implicit cross-executor transfer is performed.
