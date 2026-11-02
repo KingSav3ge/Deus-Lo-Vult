@@ -1,0 +1,76 @@
+{
+  "scope": "Independent selected-byte offline loader admission; no canonical writes or native activation",
+  "python": {
+    "executable": "C:\\Users\\ian_c\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "version": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "isolated": 1,
+    "no_site": 1,
+    "dont_write_bytecode": true
+  },
+  "source": {
+    "root": "C:\\Users\\ian_c\\Documents\\DLVA\\Deus-Lo-Vult",
+    "head_before": "eba67535b0902ef7a206ed0fe983ecbbe05d8675",
+    "head_after": "eba67535b0902ef7a206ed0fe983ecbbe05d8675",
+    "selected_readset_unchanged": true
+  },
+  "canonical_readset_sha256": {
+    "tools/dlv_quarter_projection.py": "c394181401bc61833c92d8a37d4aaf669daf6e3272032689952577f513275c19",
+    "tests/test_dlv_quarter_projection.py": "27cf489f189d9d6c1c9ee6c383c999802c78611d2fbff5e37767b4c8cfac5e4f",
+    "tools/campaign_calendar.py": "ad08f51cf1cfa265e74e7e5b1dcdd9c5fb443ff14fd959afe0d1615a426ac8fb",
+    "config/campaign-calendar.json": "60a12ed721907c38bec72c5fc51287eb4ff419ea8fce0091509b27e56b13c088",
+    "config/campaign-calendar-features-contract.json": "dd77d16f605f2d9c806446b61337c644d915408e07b151f330591a6a781e341a"
+  },
+  "patch_sha256": "d58db0f041b0b1ba6c6409bdf5464b24cbf9f136515e08f0149e8747b803a76a",
+  "changed_files": {
+    "tools/dlv_quarter_projection.py": {
+      "bytes": 6670,
+      "sha256": "827c4981355f3e12f4d4cc95b9123149b71a8705c26e7a12f340e63d73bc5f42"
+    },
+    "tests/test_calendar_verified_bytes.py": {
+      "bytes": 2940,
+      "sha256": "a25483d57cfed4bfb0c37db0067e4f902bffc18d6278f1efffe741523d6fec9e"
+    }
+  },
+  "patch_exact_memory_application": true,
+  "git_apply_check": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "successor_matches_owner_bytes": true,
+  "unchanged_project_function_ast": true,
+  "baseline_three_regressions": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 2,
+    "skipped": 0,
+    "passed": false,
+    "error_ids": [
+      "independent_test_0.CalendarVerifiedBytesTests.test_change_after_hash_does_not_change_executed_module",
+      "independent_test_0.CalendarVerifiedBytesTests.test_valid_timestamp_cache_cannot_override_verified_source"
+    ],
+    "log_sha256": "4228692c57805fa78e2b055f9a61c65be5bdfa17fc3f0125f85a43c84475703b"
+  },
+  "successor_existing_26_plus_new_3": {
+    "tests": 29,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": true,
+    "error_ids": [],
+    "log_sha256": "a8b82709f968d3540bcd9d97f843111c771a8df42d855d35953306fe951b5b54"
+  },
+  "recommendation": "ADMIT as offline source-integrity correction only",
+  "limits": [
+    "Not a hostile-code sandbox or signature/authentication system",
+    "Module metadata differs from importlib: __spec__/__loader__ remain None and __cached__ absent; pinned calendar uses none",
+    "Native calendar/loader/state/save/reload/consumer ordering remain unqualified",
+    "No source-copy tree, donor execution, native data inventory, game launch, or canonical edit"
+  ],
+  "canonical_working_tree_test": {
+    "count": 29,
+    "skips": 0,
+    "exit": 0,
+    "log_sha256": "73c09a0fac36593e80d1a3d7258160b43b30b28a1292074fa6eab45c0ba39c50"
+  }
+}

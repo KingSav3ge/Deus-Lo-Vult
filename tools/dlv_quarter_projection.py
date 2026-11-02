@@ -5,9 +5,9 @@ effect ledger commit or save compatibility is implemented by this module.
 """
 import copy
 import hashlib
-import importlib.util
 import json
 from pathlib import Path
+import types
 
 PINS = {
     'tools/campaign_calendar.py': 'ad08f51cf1cfa265e74e7e5b1dcdd9c5fb443ff14fd959afe0d1615a426ac8fb',
@@ -29,9 +29,11 @@ def load_calendar(source_root):
             raise ValueError('Calendar dependency changed: '+relative)
         data[relative] = raw
     path = root/'tools/campaign_calendar.py'
-    spec = importlib.util.spec_from_file_location('dlva_pinned_campaign_calendar', path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    # Execute the bytes just verified, avoiding a second source read or an
+    # importlib bytecode-cache substitution after the SHA gate.
+    module = types.ModuleType('dlva_pinned_campaign_calendar')
+    module.__file__ = str(path)
+    exec(compile(data['tools/campaign_calendar.py'], str(path), 'exec'), module.__dict__)
     policy = module.validate_policy(json.loads(data['config/campaign-calendar.json']))
     contract = json.loads(data['config/campaign-calendar-features-contract.json'])
     if (policy['selected_mode'] != 'quarterly_4tpy' or
