@@ -1,7 +1,7 @@
 {
-  "schema_version": 3,
-  "role": "PORTABLE_SOURCE95_ORIGINAL_GRID_CONSTRUCTION_NOT_NATIVE_ACTIVATION",
-  "legacy_merge_only_consumers": "FAIL_CLOSED: no top-level merges array. This is not a simple95union recipe;291/285 remain active after their original bodies transfer.",
+  "schema_version": 4,
+  "role": "PORTABLE_SOURCE100_FRESH_ORIGINAL_GRID_CONSTRUCTION_NOT_NATIVE_ACTIVATION",
+  "legacy_merge_only_consumers": "FAIL_CLOSED: no top-level merges array. Require schema4 identity/body/site stages; active291/285 have simultaneous original-body replacements, not recursive retirement aliases.",
   "source_geometry_seed_commit": "8dc1c13dfac785e01655b0983553aa0408410081",
   "fresh_input_guards": {
     "frame": [
@@ -393,9 +393,29 @@
     {
       "donor": 765,
       "carrier": 291
+    },
+    {
+      "donor": 783,
+      "carrier": 71
+    },
+    {
+      "donor": 720,
+      "carrier": 250
+    },
+    {
+      "donor": 882,
+      "carrier": 250
+    },
+    {
+      "donor": 966,
+      "carrier": 242
+    },
+    {
+      "donor": 967,
+      "carrier": 247
     }
   ],
-  "identity_retirement_count": 95,
+  "identity_retirement_count": 100,
   "simultaneous_immutable_original_body_rules": [
     {
       "immutable_original_id": 765,
@@ -652,6 +672,10 @@
       "recipient_id": 361
     },
     {
+      "original_id": 720,
+      "recipient_id": 250
+    },
+    {
       "original_id": 723,
       "recipient_id": 389
     },
@@ -690,6 +714,10 @@
     {
       "original_id": 781,
       "recipient_id": 107
+    },
+    {
+      "original_id": 783,
+      "recipient_id": 71
     },
     {
       "original_id": 801,
@@ -780,6 +808,10 @@
       "recipient_id": 108
     },
     {
+      "original_id": 882,
+      "recipient_id": 250
+    },
+    {
       "original_id": 914,
       "recipient_id": 84
     },
@@ -802,6 +834,14 @@
     {
       "original_id": 962,
       "recipient_id": 258
+    },
+    {
+      "original_id": 966,
+      "recipient_id": 242
+    },
+    {
+      "original_id": 967,
+      "recipient_id": 247
     }
   ],
   "active_identity_body_replacements_not_aliases": [
@@ -809,11 +849,11 @@
     285
   ],
   "fresh_algorithm": [
-    "Require EXACT original6c490 regions and3ecc crosswalk; resolve BLACK/WHITE marker owners from that immutable original crosswalk.",
-    "Apply effective_original_body_label_map ONCE to immutable original label IDs. Do not recursively rewrite recipients.",
-    "Render unchanged native palette/water; place functional markers ONCE from the complete source table below. Old city/port pixels are first restored to their new body colour.",
-    "Preserve all1874 crosswalk records/IDs/owners; recompute active/candidate_tiles and city/ports from final labels/table. No population aggregation or inferred ownership.",
-    "Require exact source95 output14e2ad/e29d39. If exactsource95alreadyexists, skip this original-grid stage; never apply it again to a scaled/cumulative candidate."
+    "Require exact immutable original6c490/3ecc4080x2040 and resolve all BLACK/WHITE marker owners from that immutable original crosswalk.",
+    "Apply the102-entry effective_original_body_label_map ONCE to immutable original labels, never recursively to recipient output. The100 retirement identities are distinct from active291/285 original-body replacements.",
+    "Restore every old marker pixel to its mapped body RGB and place the complete2322 functional source markers ONCE; preserve original water/features/ground/heights. Source-site replacements for291/285 are declared geographic corrections.",
+    "Retain all1874 definition identities/owners; derive current active flags, areas, city and harbor keys from the final labels/table. Preserve full secondary rows and payload history; do not sum population or infer nine-date ownership.",
+    "Require exact source1005cb535/e6f9501748regions1744towns578ports. If exact source100 exists, skip original construction; do not apply this map to source95 or any scaled/cumulative raster."
   ],
   "functional_source_markers": {
     "columns": [
@@ -1404,6 +1444,12 @@
         "CITY",
         2861,
         685
+      ],
+      [
+        71,
+        "PORT",
+        2824,
+        683
       ],
       [
         72,
@@ -6866,12 +6912,6 @@
         867
       ],
       [
-        720,
-        "CITY",
-        3244,
-        717
-      ],
-      [
         721,
         "CITY",
         3572,
@@ -7320,18 +7360,6 @@
         "PORT",
         2848,
         746
-      ],
-      [
-        783,
-        "CITY",
-        2846,
-        694
-      ],
-      [
-        783,
-        "PORT",
-        2824,
-        683
       ],
       [
         784,
@@ -8012,12 +8040,6 @@
         731
       ],
       [
-        882,
-        "CITY",
-        3234,
-        686
-      ],
-      [
         883,
         "CITY",
         3185,
@@ -8622,24 +8644,6 @@
         "CITY",
         3092,
         642
-      ],
-      [
-        966,
-        "CITY",
-        3185,
-        686
-      ],
-      [
-        966,
-        "PORT",
-        3165,
-        686
-      ],
-      [
-        967,
-        "CITY",
-        3206,
-        706
       ],
       [
         968,
@@ -14792,7 +14796,7 @@
         1611
       ]
     ],
-    "note": "Complete active original-grid marker selection; PORT285 is a declared new European representative, not a falsely preserved Asian harbor.291has no functional port."
+    "note": "Complete original-grid source100 markers.783harbor keeps originalXY and rebinds71;966harbor retires.285European source-site replacement is not a falsely preserved Asian harbor."
   },
   "geographic_source_marker_replacements": [
     {
@@ -15609,18 +15613,6 @@
       }
     }
   ],
-  "expected_source95": {
-    "regions_sha256": "14e2ad5b02700c6ff76eb1cf9385ed9b28c7458d8fe0bacd21008d75fc1b709b",
-    "crosswalk_sha256": "e29d39b4c93f9c1ee4a0e487da71c76c452e6b4e33607dbe5f11750c691e8b69",
-    "counts": {
-      "regions": 1753,
-      "cities": 1749,
-      "ports": 579,
-      "markers": 2328
-    },
-    "semantic_geographic_delta_from94_cells": 743,
-    "water_coast_feature_ground_height_changed": false
-  },
   "attributed_prerequisite_history": {
     "recorded_repository_path": "development/map-85pct/ORIGINAL-GRID-REGION-MERGES.json",
     "predecessor_file_sha256": "7b241b410568e56871b09de998d6bd002d2ee2d07e693e0ac8ca3b48b03636af",
@@ -17798,5 +17790,3056 @@
   },
   "current_owners_and_dates": "Fixture owners unchanged; no nine-bookmark frontier/ownership certification.",
   "consumer_closure": "POLICY_BLOCKED_NOT_RETRIED",
-  "native_admitted": false
+  "native_admitted": false,
+  "source100_selected_and_held_contract": {
+    "sha256": "dd270ab781c59015b104c6c1e742a32c971582bf454d65e6fde92d63a83cc94f",
+    "record": {
+      "utc": "2026-11-02T10:23:13.307065+00:00",
+      "source": "Existing DLVA Map Development completed French and Pannonian review responses, plus Cahors primary-source assessment",
+      "owner_thread": "01a18ee9-1470-77e6-b8de-0b3663bd00dd",
+      "selected_unions": [
+        {
+          "donor": 783,
+          "retained": 71
+        },
+        {
+          "donor": 720,
+          "retained": 250
+        },
+        {
+          "donor": 882,
+          "retained": 250
+        },
+        {
+          "donor": 966,
+          "retained": 242
+        },
+        {
+          "donor": 967,
+          "retained": 247
+        }
+      ],
+      "held_proposals": [
+        {
+          "donor": 143,
+          "proposed_retained": 144,
+          "reason": "Brindisi/Taranto dated political and port contract not admitted"
+        },
+        {
+          "donor": 734,
+          "proposed_retained": 76,
+          "reason": "Vienne distinct ecclesiastical/Imperial history unresolved"
+        },
+        {
+          "donor": 749,
+          "proposed_retained": 243,
+          "reason": "Pannonian review: port occupies separate source body; no bridge or relocation authorized"
+        },
+        {
+          "donor": 833,
+          "proposed_retained": 241,
+          "reason": "Pannonian review: port occupies separate source body; no bridge or relocation authorized"
+        },
+        {
+          "donor": 835,
+          "proposed_retained": 74,
+          "reason": "Velay episcopal rights are not an automatic Auvergne political union"
+        },
+        {
+          "donor": 836,
+          "proposed_retained": 81,
+          "reason": "Cahors temporal county/city and Toulouse rights dispute attested in1211 primary act; keep separate pending representation review"
+        },
+        {
+          "donor": 837,
+          "proposed_retained": 61,
+          "reason": "Argenton/Bourges dated frontier compatibility unresolved; current same-owner fixture is insufficient"
+        }
+      ],
+      "historical_nine_start_ownership_certified": false,
+      "geographic_scope": "Source100 isolated development qualification; held IDs remain active and untouched"
+    }
+  },
+  "selected_source95_to100_unions": [
+    {
+      "key": "poitou783-to71",
+      "donor": 783,
+      "carrier": 71,
+      "port": "RETAIN_DONOR",
+      "donor_port_game": [
+        2824,
+        1356
+      ],
+      "admission": "ROOT_SELECTED_REVIEW_SCOPE_STILL_REQUIRES_CONSTRUCTION_GATES"
+    },
+    {
+      "key": "sarmizegetusa720-to250",
+      "donor": 720,
+      "carrier": 250,
+      "port": "NO_DONOR_PORT",
+      "admission": "ROOT_SELECTED_REVIEW_SCOPE_STILL_REQUIRES_CONSTRUCTION_GATES"
+    },
+    {
+      "key": "porolissum882-to250",
+      "donor": 882,
+      "carrier": 250,
+      "port": "NO_DONOR_PORT",
+      "admission": "ROOT_SELECTED_REVIEW_SCOPE_STILL_REQUIRES_CONSTRUCTION_GATES"
+    },
+    {
+      "key": "candanum966-to242",
+      "donor": 966,
+      "carrier": 242,
+      "port": "RETAIN_CARRIER_RETIRE_DONOR",
+      "donor_port_game": [
+        3165,
+        1353
+      ],
+      "carrier_port_game": [
+        3161,
+        1364
+      ],
+      "admission": "ROOT_SELECTED_REVIEW_SCOPE_STILL_REQUIRES_CONSTRUCTION_GATES"
+    },
+    {
+      "key": "ziridava967-to247",
+      "donor": 967,
+      "carrier": 247,
+      "port": "NO_DONOR_PORT",
+      "admission": "ROOT_SELECTED_REVIEW_SCOPE_STILL_REQUIRES_CONSTRUCTION_GATES"
+    }
+  ],
+  "source95_to100_full_secondary_town_archives": [
+    {
+      "key": "poitou783-to71",
+      "source_id": 783,
+      "recipient_id": 71,
+      "full_source95_row": {
+        "region": "Maroventum_Province",
+        "settlement": "Maroventum",
+        "index": 783,
+        "rgb": [
+          36,
+          58,
+          183
+        ],
+        "source_region": "Maroventum_Province",
+        "active": true,
+        "candidate_tiles": 480,
+        "city_game_xy": [
+          2846,
+          1345
+        ],
+        "ports_game_xy": [
+          [
+            2824,
+            1356
+          ]
+        ],
+        "owner": "england",
+        "wasteland": false,
+        "geographic_frontiers_certified": false,
+        "origin": "published_v1"
+      },
+      "distinct_secondary_name_retained": "Maroventum",
+      "population_or_building_aggregation": false,
+      "payload_scope": "Complete three-profile payloads owned by existing coordinate reviewer; no text/actors read by this geometry model."
+    },
+    {
+      "key": "sarmizegetusa720-to250",
+      "source_id": 720,
+      "recipient_id": 250,
+      "full_source95_row": {
+        "region": "Sarmizegetusa_Province",
+        "settlement": "Sarmizegetusa",
+        "index": 720,
+        "rgb": [
+          208,
+          216,
+          134
+        ],
+        "source_region": "Sarmizegetusa_Province",
+        "active": true,
+        "candidate_tiles": 406,
+        "city_game_xy": [
+          3244,
+          1322
+        ],
+        "ports_game_xy": [],
+        "owner": "hungary",
+        "wasteland": false,
+        "geographic_frontiers_certified": false,
+        "origin": "published_v1"
+      },
+      "distinct_secondary_name_retained": "Sarmizegetusa",
+      "population_or_building_aggregation": false,
+      "payload_scope": "Complete three-profile payloads owned by existing coordinate reviewer; no text/actors read by this geometry model."
+    },
+    {
+      "key": "porolissum882-to250",
+      "source_id": 882,
+      "recipient_id": 250,
+      "full_source95_row": {
+        "region": "Porolissum_Alt_Province",
+        "settlement": "Porolissum_Alt",
+        "index": 882,
+        "rgb": [
+          178,
+          161,
+          66
+        ],
+        "source_region": "Porolissum_Alt_Province",
+        "active": true,
+        "candidate_tiles": 224,
+        "city_game_xy": [
+          3234,
+          1353
+        ],
+        "ports_game_xy": [],
+        "owner": "hungary",
+        "wasteland": false,
+        "geographic_frontiers_certified": false,
+        "origin": "published_v1"
+      },
+      "distinct_secondary_name_retained": "Porolissum_Alt",
+      "population_or_building_aggregation": false,
+      "payload_scope": "Complete three-profile payloads owned by existing coordinate reviewer; no text/actors read by this geometry model."
+    },
+    {
+      "key": "candanum966-to242",
+      "source_id": 966,
+      "recipient_id": 242,
+      "full_source95_row": {
+        "region": "Candanum_Province",
+        "settlement": "Candanum",
+        "index": 966,
+        "rgb": [
+          236,
+          149,
+          51
+        ],
+        "source_region": "Candanum_Province",
+        "active": true,
+        "candidate_tiles": 399,
+        "city_game_xy": [
+          3185,
+          1353
+        ],
+        "ports_game_xy": [
+          [
+            3165,
+            1353
+          ]
+        ],
+        "owner": "hungary",
+        "wasteland": false,
+        "geographic_frontiers_certified": false,
+        "origin": "published_v1"
+      },
+      "distinct_secondary_name_retained": "Candanum",
+      "population_or_building_aggregation": false,
+      "payload_scope": "Complete three-profile payloads owned by existing coordinate reviewer; no text/actors read by this geometry model."
+    },
+    {
+      "key": "ziridava967-to247",
+      "source_id": 967,
+      "recipient_id": 247,
+      "full_source95_row": {
+        "region": "Ziridava_Province",
+        "settlement": "Ziridava",
+        "index": 967,
+        "rgb": [
+          221,
+          221,
+          19
+        ],
+        "source_region": "Ziridava_Province",
+        "active": true,
+        "candidate_tiles": 117,
+        "city_game_xy": [
+          3206,
+          1333
+        ],
+        "ports_game_xy": [],
+        "owner": "hungary",
+        "wasteland": false,
+        "geographic_frontiers_certified": false,
+        "origin": "published_v1"
+      },
+      "distinct_secondary_name_retained": "Ziridava",
+      "population_or_building_aggregation": false,
+      "payload_scope": "Complete three-profile payloads owned by existing coordinate reviewer; no text/actors read by this geometry model."
+    }
+  ],
+  "source95_to100_port_dispositions": [
+    {
+      "kind": "REBOUND_WITHOUT_MOVE_OR_RETIREMENT",
+      "original_source_id": 783,
+      "active_id": 71,
+      "source_game_xy": [
+        2824,
+        1356
+      ]
+    },
+    {
+      "kind": "RETIRED_SECONDARY_HARBOR",
+      "original_source_id": 966,
+      "secondary_recipient_id": 242,
+      "source_game_xy": [
+        3165,
+        1353
+      ],
+      "retained_carrier_source_game_xy": [
+        3161,
+        1364
+      ]
+    }
+  ],
+  "crosswalk_delta_from_source95": [
+    {
+      "id": 71,
+      "before": {
+        "region": "Poitou_Province",
+        "settlement": "Poitiers",
+        "index": 71,
+        "rgb": [
+          68,
+          232,
+          41
+        ],
+        "source_region": "Poitou_Province",
+        "active": true,
+        "candidate_tiles": 477,
+        "city_game_xy": [
+          2861,
+          1354
+        ],
+        "ports_game_xy": [],
+        "owner": "england",
+        "wasteland": false,
+        "geographic_frontiers_certified": false,
+        "origin": "published_v1"
+      },
+      "after": {
+        "region": "Poitou_Province",
+        "settlement": "Poitiers",
+        "index": 71,
+        "rgb": [
+          68,
+          232,
+          41
+        ],
+        "source_region": "Poitou_Province",
+        "active": true,
+        "candidate_tiles": 957,
+        "city_game_xy": [
+          2861,
+          1354
+        ],
+        "ports_game_xy": [
+          [
+            2824,
+            1356
+          ]
+        ],
+        "owner": "england",
+        "wasteland": false,
+        "geographic_frontiers_certified": false,
+        "origin": "published_v1"
+      }
+    },
+    {
+      "id": 242,
+      "before": {
+        "region": "Buda_Province",
+        "settlement": "Buda",
+        "index": 242,
+        "rgb": [
+          131,
+          61,
+          33
+        ],
+        "source_region": "Buda_Province",
+        "active": true,
+        "candidate_tiles": 86,
+        "city_game_xy": [
+          3163,
+          1362
+        ],
+        "ports_game_xy": [
+          [
+            3161,
+            1364
+          ]
+        ],
+        "owner": "hungary",
+        "wasteland": false,
+        "geographic_frontiers_certified": false,
+        "origin": "published_v1"
+      },
+      "after": {
+        "region": "Buda_Province",
+        "settlement": "Buda",
+        "index": 242,
+        "rgb": [
+          131,
+          61,
+          33
+        ],
+        "source_region": "Buda_Province",
+        "active": true,
+        "candidate_tiles": 485,
+        "city_game_xy": [
+          3163,
+          1362
+        ],
+        "ports_game_xy": [
+          [
+            3161,
+            1364
+          ]
+        ],
+        "owner": "hungary",
+        "wasteland": false,
+        "geographic_frontiers_certified": false,
+        "origin": "published_v1"
+      }
+    },
+    {
+      "id": 247,
+      "before": {
+        "region": "Timisoara_Province",
+        "settlement": "Timisoara",
+        "index": 247,
+        "rgb": [
+          133,
+          113,
+          157
+        ],
+        "source_region": "Timisoara_Province",
+        "active": true,
+        "candidate_tiles": 85,
+        "city_game_xy": [
+          3207,
+          1337
+        ],
+        "ports_game_xy": [],
+        "owner": "hungary",
+        "wasteland": false,
+        "geographic_frontiers_certified": false,
+        "origin": "published_v1"
+      },
+      "after": {
+        "region": "Timisoara_Province",
+        "settlement": "Timisoara",
+        "index": 247,
+        "rgb": [
+          133,
+          113,
+          157
+        ],
+        "source_region": "Timisoara_Province",
+        "active": true,
+        "candidate_tiles": 202,
+        "city_game_xy": [
+          3207,
+          1337
+        ],
+        "ports_game_xy": [],
+        "owner": "hungary",
+        "wasteland": false,
+        "geographic_frontiers_certified": false,
+        "origin": "published_v1"
+      }
+    },
+    {
+      "id": 250,
+      "before": {
+        "region": "Alba_Iulia_Province",
+        "settlement": "Alba_Iulia",
+        "index": 250,
+        "rgb": [
+          19,
+          119,
+          58
+        ],
+        "source_region": "Alba_Iulia_Province",
+        "active": true,
+        "candidate_tiles": 784,
+        "city_game_xy": [
+          3244,
+          1345
+        ],
+        "ports_game_xy": [],
+        "owner": "hungary",
+        "wasteland": false,
+        "geographic_frontiers_certified": false,
+        "origin": "published_v1"
+      },
+      "after": {
+        "region": "Alba_Iulia_Province",
+        "settlement": "Alba_Iulia",
+        "index": 250,
+        "rgb": [
+          19,
+          119,
+          58
+        ],
+        "source_region": "Alba_Iulia_Province",
+        "active": true,
+        "candidate_tiles": 1414,
+        "city_game_xy": [
+          3244,
+          1345
+        ],
+        "ports_game_xy": [],
+        "owner": "hungary",
+        "wasteland": false,
+        "geographic_frontiers_certified": false,
+        "origin": "published_v1"
+      }
+    },
+    {
+      "id": 720,
+      "before": {
+        "region": "Sarmizegetusa_Province",
+        "settlement": "Sarmizegetusa",
+        "index": 720,
+        "rgb": [
+          208,
+          216,
+          134
+        ],
+        "source_region": "Sarmizegetusa_Province",
+        "active": true,
+        "candidate_tiles": 406,
+        "city_game_xy": [
+          3244,
+          1322
+        ],
+        "ports_game_xy": [],
+        "owner": "hungary",
+        "wasteland": false,
+        "geographic_frontiers_certified": false,
+        "origin": "published_v1"
+      },
+      "after": {
+        "region": "Sarmizegetusa_Province",
+        "settlement": "Sarmizegetusa",
+        "index": 720,
+        "rgb": [
+          208,
+          216,
+          134
+        ],
+        "source_region": "Sarmizegetusa_Province",
+        "active": false,
+        "candidate_tiles": 0,
+        "city_game_xy": null,
+        "ports_game_xy": [],
+        "owner": "hungary",
+        "wasteland": false,
+        "geographic_frontiers_certified": false,
+        "origin": "published_v1"
+      }
+    },
+    {
+      "id": 783,
+      "before": {
+        "region": "Maroventum_Province",
+        "settlement": "Maroventum",
+        "index": 783,
+        "rgb": [
+          36,
+          58,
+          183
+        ],
+        "source_region": "Maroventum_Province",
+        "active": true,
+        "candidate_tiles": 480,
+        "city_game_xy": [
+          2846,
+          1345
+        ],
+        "ports_game_xy": [
+          [
+            2824,
+            1356
+          ]
+        ],
+        "owner": "england",
+        "wasteland": false,
+        "geographic_frontiers_certified": false,
+        "origin": "published_v1"
+      },
+      "after": {
+        "region": "Maroventum_Province",
+        "settlement": "Maroventum",
+        "index": 783,
+        "rgb": [
+          36,
+          58,
+          183
+        ],
+        "source_region": "Maroventum_Province",
+        "active": false,
+        "candidate_tiles": 0,
+        "city_game_xy": null,
+        "ports_game_xy": [],
+        "owner": "england",
+        "wasteland": false,
+        "geographic_frontiers_certified": false,
+        "origin": "published_v1"
+      }
+    },
+    {
+      "id": 882,
+      "before": {
+        "region": "Porolissum_Alt_Province",
+        "settlement": "Porolissum_Alt",
+        "index": 882,
+        "rgb": [
+          178,
+          161,
+          66
+        ],
+        "source_region": "Porolissum_Alt_Province",
+        "active": true,
+        "candidate_tiles": 224,
+        "city_game_xy": [
+          3234,
+          1353
+        ],
+        "ports_game_xy": [],
+        "owner": "hungary",
+        "wasteland": false,
+        "geographic_frontiers_certified": false,
+        "origin": "published_v1"
+      },
+      "after": {
+        "region": "Porolissum_Alt_Province",
+        "settlement": "Porolissum_Alt",
+        "index": 882,
+        "rgb": [
+          178,
+          161,
+          66
+        ],
+        "source_region": "Porolissum_Alt_Province",
+        "active": false,
+        "candidate_tiles": 0,
+        "city_game_xy": null,
+        "ports_game_xy": [],
+        "owner": "hungary",
+        "wasteland": false,
+        "geographic_frontiers_certified": false,
+        "origin": "published_v1"
+      }
+    },
+    {
+      "id": 966,
+      "before": {
+        "region": "Candanum_Province",
+        "settlement": "Candanum",
+        "index": 966,
+        "rgb": [
+          236,
+          149,
+          51
+        ],
+        "source_region": "Candanum_Province",
+        "active": true,
+        "candidate_tiles": 399,
+        "city_game_xy": [
+          3185,
+          1353
+        ],
+        "ports_game_xy": [
+          [
+            3165,
+            1353
+          ]
+        ],
+        "owner": "hungary",
+        "wasteland": false,
+        "geographic_frontiers_certified": false,
+        "origin": "published_v1"
+      },
+      "after": {
+        "region": "Candanum_Province",
+        "settlement": "Candanum",
+        "index": 966,
+        "rgb": [
+          236,
+          149,
+          51
+        ],
+        "source_region": "Candanum_Province",
+        "active": false,
+        "candidate_tiles": 0,
+        "city_game_xy": null,
+        "ports_game_xy": [],
+        "owner": "hungary",
+        "wasteland": false,
+        "geographic_frontiers_certified": false,
+        "origin": "published_v1"
+      }
+    },
+    {
+      "id": 967,
+      "before": {
+        "region": "Ziridava_Province",
+        "settlement": "Ziridava",
+        "index": 967,
+        "rgb": [
+          221,
+          221,
+          19
+        ],
+        "source_region": "Ziridava_Province",
+        "active": true,
+        "candidate_tiles": 117,
+        "city_game_xy": [
+          3206,
+          1333
+        ],
+        "ports_game_xy": [],
+        "owner": "hungary",
+        "wasteland": false,
+        "geographic_frontiers_certified": false,
+        "origin": "published_v1"
+      },
+      "after": {
+        "region": "Ziridava_Province",
+        "settlement": "Ziridava",
+        "index": 967,
+        "rgb": [
+          221,
+          221,
+          19
+        ],
+        "source_region": "Ziridava_Province",
+        "active": false,
+        "candidate_tiles": 0,
+        "city_game_xy": null,
+        "ports_game_xy": [],
+        "owner": "hungary",
+        "wasteland": false,
+        "geographic_frontiers_certified": false,
+        "origin": "published_v1"
+      }
+    }
+  ],
+  "source_harbor_lineage": {
+    "original_port_count": 625,
+    "functional_source100_port_count": 578,
+    "functional_port_retirement_count": 47,
+    "union_port_identity_rebinding_count": 15,
+    "union_port_identity_rebindings": [
+      {
+        "original_ID": 6,
+        "carrier_ID": 8,
+        "source_game_xy": [
+          2718,
+          1542
+        ],
+        "source_image_xy": [
+          2718,
+          497
+        ],
+        "white_pixel_unchanged": true,
+        "original_crosswalk_row": {
+          "region": "Lincoln_Province",
+          "settlement": "Clyde_District_Review",
+          "index": 6,
+          "rgb": [
+            120,
+            227,
+            147
+          ],
+          "source_region": "Lincoln_Province",
+          "active": true,
+          "candidate_tiles": 73,
+          "city_game_xy": [
+            2729,
+            1547
+          ],
+          "ports_game_xy": [
+            [
+              2718,
+              1542
+            ]
+          ],
+          "owner": "scotland",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_ID": 13,
+        "carrier_ID": 14,
+        "source_game_xy": [
+          2785,
+          1515
+        ],
+        "source_image_xy": [
+          2785,
+          524
+        ],
+        "white_pixel_unchanged": true,
+        "original_crosswalk_row": {
+          "region": "Lancashire_Province",
+          "settlement": "Lancaster",
+          "index": 13,
+          "rgb": [
+            221,
+            137,
+            23
+          ],
+          "source_region": "Lancashire_Province",
+          "active": true,
+          "candidate_tiles": 222,
+          "city_game_xy": [
+            2780,
+            1510
+          ],
+          "ports_game_xy": [
+            [
+              2785,
+              1515
+            ]
+          ],
+          "owner": "england",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_ID": 21,
+        "carrier_ID": 19,
+        "source_game_xy": [
+          2797,
+          1436
+        ],
+        "source_image_xy": [
+          2797,
+          603
+        ],
+        "white_pixel_unchanged": true,
+        "original_crosswalk_row": {
+          "region": "Dorset_Province",
+          "settlement": "Dorchester",
+          "index": 21,
+          "rgb": [
+            119,
+            53,
+            162
+          ],
+          "source_region": "Dorset_Province",
+          "active": true,
+          "candidate_tiles": 180,
+          "city_game_xy": [
+            2795,
+            1436
+          ],
+          "ports_game_xy": [
+            [
+              2797,
+              1436
+            ]
+          ],
+          "owner": "england",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_ID": 27,
+        "carrier_ID": 25,
+        "source_game_xy": [
+          2841,
+          1451
+        ],
+        "source_image_xy": [
+          2841,
+          588
+        ],
+        "white_pixel_unchanged": true,
+        "original_crosswalk_row": {
+          "region": "Essex_Province",
+          "settlement": "Colchester",
+          "index": 27,
+          "rgb": [
+            32,
+            110,
+            124
+          ],
+          "source_region": "Essex_Province",
+          "active": true,
+          "candidate_tiles": 166,
+          "city_game_xy": [
+            2839,
+            1451
+          ],
+          "ports_game_xy": [
+            [
+              2841,
+              1451
+            ]
+          ],
+          "owner": "england",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_ID": 68,
+        "carrier_ID": 66,
+        "source_game_xy": [
+          2771,
+          1390
+        ],
+        "source_image_xy": [
+          2771,
+          649
+        ],
+        "white_pixel_unchanged": true,
+        "original_crosswalk_row": {
+          "region": "Finistere_Province",
+          "settlement": "Brest",
+          "index": 68,
+          "rgb": [
+            23,
+            81,
+            30
+          ],
+          "source_region": "Finistere_Province",
+          "active": true,
+          "candidate_tiles": 81,
+          "city_game_xy": [
+            2772,
+            1391
+          ],
+          "ports_game_xy": [
+            [
+              2771,
+              1390
+            ]
+          ],
+          "owner": "brittany",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_ID": 85,
+        "carrier_ID": 107,
+        "source_game_xy": [
+          2736,
+          1252
+        ],
+        "source_image_xy": [
+          2736,
+          787
+        ],
+        "white_pixel_unchanged": true,
+        "original_crosswalk_row": {
+          "region": "Braga_Province",
+          "settlement": "Braga",
+          "index": 85,
+          "rgb": [
+            97,
+            216,
+            96
+          ],
+          "source_region": "Braga_Province",
+          "active": true,
+          "candidate_tiles": 275,
+          "city_game_xy": [
+            2743,
+            1251
+          ],
+          "ports_game_xy": [
+            [
+              2736,
+              1252
+            ]
+          ],
+          "owner": "portugal",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_ID": 122,
+        "carrier_ID": 119,
+        "source_game_xy": [
+          2800,
+          1150
+        ],
+        "source_image_xy": [
+          2800,
+          889
+        ],
+        "white_pixel_unchanged": true,
+        "original_crosswalk_row": {
+          "region": "Cadiz_Province",
+          "settlement": "Cadiz",
+          "index": 122,
+          "rgb": [
+            38,
+            126,
+            62
+          ],
+          "source_region": "Cadiz_Province",
+          "active": true,
+          "candidate_tiles": 128,
+          "city_game_xy": [
+            2802,
+            1148
+          ],
+          "ports_game_xy": [
+            [
+              2800,
+              1150
+            ]
+          ],
+          "owner": "moors",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_ID": 264,
+        "carrier_ID": 246,
+        "source_game_xy": [
+          3212,
+          1315
+        ],
+        "source_image_xy": [
+          3212,
+          724
+        ],
+        "white_pixel_unchanged": true,
+        "original_crosswalk_row": {
+          "region": "Smederevo_Province",
+          "settlement": "Smederevo",
+          "index": 264,
+          "rgb": [
+            185,
+            117,
+            47
+          ],
+          "source_region": "Smederevo_Province",
+          "active": true,
+          "candidate_tiles": 449,
+          "city_game_xy": [
+            3212,
+            1304
+          ],
+          "ports_game_xy": [
+            [
+              3212,
+              1315
+            ]
+          ],
+          "owner": "",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_ID": 824,
+        "carrier_ID": 277,
+        "source_game_xy": [
+          3341,
+          1317
+        ],
+        "source_image_xy": [
+          3341,
+          722
+        ],
+        "white_pixel_unchanged": true,
+        "original_crosswalk_row": {
+          "region": "Arubium_Province",
+          "settlement": "Arubium",
+          "index": 824,
+          "rgb": [
+            200,
+            187,
+            95
+          ],
+          "source_region": "Arubium_Province",
+          "active": true,
+          "candidate_tiles": 151,
+          "city_game_xy": [
+            3335,
+            1319
+          ],
+          "ports_game_xy": [
+            [
+              3341,
+              1317
+            ]
+          ],
+          "owner": "",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_ID": 295,
+        "carrier_ID": 294,
+        "source_game_xy": [
+          3289,
+          1203
+        ],
+        "source_image_xy": [
+          3289,
+          836
+        ],
+        "white_pixel_unchanged": true,
+        "original_crosswalk_row": {
+          "region": "Volos_Province",
+          "settlement": "Volos",
+          "index": 295,
+          "rgb": [
+            186,
+            179,
+            88
+          ],
+          "source_region": "Volos_Province",
+          "active": true,
+          "candidate_tiles": 89,
+          "city_game_xy": [
+            3285,
+            1207
+          ],
+          "ports_game_xy": [
+            [
+              3289,
+              1203
+            ]
+          ],
+          "owner": "byzantium",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_ID": 673,
+        "carrier_ID": 328,
+        "source_game_xy": [
+          3350,
+          1210
+        ],
+        "source_image_xy": [
+          3350,
+          829
+        ],
+        "white_pixel_unchanged": true,
+        "original_crosswalk_row": {
+          "region": "Adramyttium_Province",
+          "settlement": "Adramyttium",
+          "index": 673,
+          "rgb": [
+            90,
+            50,
+            165
+          ],
+          "source_region": "Adramyttium_Province",
+          "active": true,
+          "candidate_tiles": 273,
+          "city_game_xy": [
+            3359,
+            1209
+          ],
+          "ports_game_xy": [
+            [
+              3350,
+              1210
+            ]
+          ],
+          "owner": "byzantium",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_ID": 723,
+        "carrier_ID": 389,
+        "source_game_xy": [
+          3530,
+          1137
+        ],
+        "source_image_xy": [
+          3530,
+          902
+        ],
+        "white_pixel_unchanged": true,
+        "original_crosswalk_row": {
+          "region": "Seleucia_Pieria_Province",
+          "settlement": "Seleucia_Pieria",
+          "index": 723,
+          "rgb": [
+            133,
+            26,
+            37
+          ],
+          "source_region": "Seleucia_Pieria_Province",
+          "active": true,
+          "candidate_tiles": 90,
+          "city_game_xy": [
+            3532,
+            1138
+          ],
+          "ports_game_xy": [
+            [
+              3530,
+              1137
+            ]
+          ],
+          "owner": "antioch",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_ID": 2,
+        "carrier_ID": 709,
+        "source_game_xy": [
+          2724,
+          1600
+        ],
+        "source_image_xy": [
+          2724,
+          439
+        ],
+        "white_pixel_unchanged": true,
+        "original_crosswalk_row": {
+          "region": "Caithness_Province",
+          "settlement": "Thurso",
+          "index": 2,
+          "rgb": [
+            208,
+            170,
+            37
+          ],
+          "source_region": "Caithness_Province",
+          "active": true,
+          "candidate_tiles": 56,
+          "city_game_xy": [
+            2719,
+            1603
+          ],
+          "ports_game_xy": [
+            [
+              2724,
+              1600
+            ]
+          ],
+          "owner": "scotland",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_ID": 334,
+        "carrier_ID": 759,
+        "source_game_xy": [
+          3527,
+          1155
+        ],
+        "source_image_xy": [
+          3527,
+          884
+        ],
+        "white_pixel_unchanged": true,
+        "original_crosswalk_row": {
+          "region": "Adana_Province",
+          "settlement": "Adana",
+          "index": 334,
+          "rgb": [
+            100,
+            20,
+            121
+          ],
+          "source_region": "Adana_Province",
+          "active": true,
+          "candidate_tiles": 419,
+          "city_game_xy": [
+            3512,
+            1157
+          ],
+          "ports_game_xy": [
+            [
+              3527,
+              1155
+            ]
+          ],
+          "owner": "",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_ID": 783,
+        "carrier_ID": 71,
+        "source_game_xy": [
+          2824,
+          1356
+        ],
+        "source_image_xy": [
+          2824,
+          683
+        ],
+        "target_image_xy": [
+          2400,
+          580
+        ],
+        "source_and_target_coordinates_unchanged": true,
+        "functional_harbor_retired": false,
+        "modern_La_Rochelle_identity_certified": false
+      }
+    ],
+    "functional_port_retirement_archives": [
+      {
+        "original_id": 4,
+        "original_source_image_xy": [
+          2749,
+          472
+        ],
+        "secondary_recipient_id": 5,
+        "full_original_row": {
+          "region": "Aberdeen_Province",
+          "settlement": "Aberdeen",
+          "index": 4,
+          "rgb": [
+            157,
+            70,
+            156
+          ],
+          "source_region": "Aberdeen_Province",
+          "active": true,
+          "candidate_tiles": 297,
+          "city_game_xy": [
+            2749,
+            1565
+          ],
+          "ports_game_xy": [
+            [
+              2749,
+              1567
+            ]
+          ],
+          "owner": "scotland",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 8,
+        "original_source_image_xy": [
+          2717,
+          502
+        ],
+        "secondary_recipient_id": 8,
+        "full_original_row": {
+          "region": "Argyll_Province",
+          "settlement": "Dunadd",
+          "index": 8,
+          "rgb": [
+            198,
+            151,
+            30
+          ],
+          "source_region": "Argyll_Province",
+          "active": true,
+          "candidate_tiles": 986,
+          "city_game_xy": [
+            2715,
+            1533
+          ],
+          "ports_game_xy": [
+            [
+              2717,
+              1537
+            ]
+          ],
+          "owner": "scotland",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 14,
+        "original_source_image_xy": [
+          2805,
+          544
+        ],
+        "secondary_recipient_id": 14,
+        "full_original_row": {
+          "region": "Yorkshire_Province",
+          "settlement": "York",
+          "index": 14,
+          "rgb": [
+            232,
+            41,
+            198
+          ],
+          "source_region": "Yorkshire_Province",
+          "active": true,
+          "candidate_tiles": 553,
+          "city_game_xy": [
+            2788,
+            1502
+          ],
+          "ports_game_xy": [
+            [
+              2805,
+              1495
+            ]
+          ],
+          "owner": "england",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 19,
+        "original_source_image_xy": [
+          2782,
+          582
+        ],
+        "secondary_recipient_id": 19,
+        "full_original_row": {
+          "region": "Gloucestershire_Province",
+          "settlement": "Gloucester",
+          "index": 19,
+          "rgb": [
+            189,
+            215,
+            101
+          ],
+          "source_region": "Gloucestershire_Province",
+          "active": true,
+          "candidate_tiles": 406,
+          "city_game_xy": [
+            2795,
+            1453
+          ],
+          "ports_game_xy": [
+            [
+              2782,
+              1457
+            ]
+          ],
+          "owner": "england",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 22,
+        "original_source_image_xy": [
+          2822,
+          599
+        ],
+        "secondary_recipient_id": 25,
+        "full_original_row": {
+          "region": "Hampshire_Province",
+          "settlement": "Winchester",
+          "index": 22,
+          "rgb": [
+            214,
+            113,
+            60
+          ],
+          "source_region": "Hampshire_Province",
+          "active": true,
+          "candidate_tiles": 177,
+          "city_game_xy": [
+            2820,
+            1440
+          ],
+          "ports_game_xy": [
+            [
+              2822,
+              1440
+            ]
+          ],
+          "owner": "england",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 56,
+        "original_source_image_xy": [
+          2832,
+          629
+        ],
+        "secondary_recipient_id": 55,
+        "full_original_row": {
+          "region": "Lower_Normandy_Province",
+          "settlement": "Caen",
+          "index": 56,
+          "rgb": [
+            148,
+            66,
+            54
+          ],
+          "source_region": "Lower_Normandy_Province",
+          "active": true,
+          "candidate_tiles": 248,
+          "city_game_xy": [
+            2833,
+            1407
+          ],
+          "ports_game_xy": [
+            [
+              2832,
+              1410
+            ]
+          ],
+          "owner": "england",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 65,
+        "original_source_image_xy": [
+          2805,
+          622
+        ],
+        "secondary_recipient_id": 55,
+        "full_original_row": {
+          "region": "Cotentin_Province",
+          "settlement": "Cherbourg",
+          "index": 65,
+          "rgb": [
+            63,
+            139,
+            71
+          ],
+          "source_region": "Cotentin_Province",
+          "active": true,
+          "candidate_tiles": 118,
+          "city_game_xy": [
+            2809,
+            1416
+          ],
+          "ports_game_xy": [
+            [
+              2805,
+              1417
+            ]
+          ],
+          "owner": "england",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 66,
+        "original_source_image_xy": [
+          2775,
+          653
+        ],
+        "secondary_recipient_id": 66,
+        "full_original_row": {
+          "region": "Brittany_Province",
+          "settlement": "Rennes",
+          "index": 66,
+          "rgb": [
+            166,
+            163,
+            15
+          ],
+          "source_region": "Brittany_Province",
+          "active": true,
+          "candidate_tiles": 796,
+          "city_game_xy": [
+            2819,
+            1385
+          ],
+          "ports_game_xy": [
+            [
+              2775,
+              1386
+            ]
+          ],
+          "owner": "brittany",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 67,
+        "original_source_image_xy": [
+          2809,
+          643
+        ],
+        "secondary_recipient_id": 66,
+        "full_original_row": {
+          "region": "Lower_Brittany_Province",
+          "settlement": "Vannes",
+          "index": 67,
+          "rgb": [
+            232,
+            41,
+            135
+          ],
+          "source_region": "Lower_Brittany_Province",
+          "active": true,
+          "candidate_tiles": 607,
+          "city_game_xy": [
+            2823,
+            1379
+          ],
+          "ports_game_xy": [
+            [
+              2809,
+              1396
+            ]
+          ],
+          "owner": "brittany",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 94,
+        "original_source_image_xy": [
+          2913,
+          794
+        ],
+        "secondary_recipient_id": 97,
+        "full_original_row": {
+          "region": "Tarragona_Province",
+          "settlement": "Tarragona",
+          "index": 94,
+          "rgb": [
+            151,
+            108,
+            106
+          ],
+          "source_region": "Tarragona_Province",
+          "active": true,
+          "candidate_tiles": 149,
+          "city_game_xy": [
+            2907,
+            1243
+          ],
+          "ports_game_xy": [
+            [
+              2913,
+              1245
+            ]
+          ],
+          "owner": "aragon",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 114,
+        "original_source_image_xy": [
+          2894,
+          850
+        ],
+        "secondary_recipient_id": 99,
+        "full_original_row": {
+          "region": "Alicante_Province",
+          "settlement": "Alicante",
+          "index": 114,
+          "rgb": [
+            113,
+            225,
+            144
+          ],
+          "source_region": "Alicante_Province",
+          "active": true,
+          "candidate_tiles": 268,
+          "city_game_xy": [
+            2892,
+            1185
+          ],
+          "ports_game_xy": [
+            [
+              2894,
+              1189
+            ]
+          ],
+          "owner": "moors",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 115,
+        "original_source_image_xy": [
+          2885,
+          869
+        ],
+        "secondary_recipient_id": 116,
+        "full_original_row": {
+          "region": "Lorca_Province",
+          "settlement": "Lorca",
+          "index": 115,
+          "rgb": [
+            196,
+            105,
+            57
+          ],
+          "source_region": "Lorca_Province",
+          "active": true,
+          "candidate_tiles": 27,
+          "city_game_xy": [
+            2875,
+            1172
+          ],
+          "ports_game_xy": [
+            [
+              2885,
+              1170
+            ]
+          ],
+          "owner": "moors",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 119,
+        "original_source_image_xy": [
+          2805,
+          870
+        ],
+        "secondary_recipient_id": 119,
+        "full_original_row": {
+          "region": "Seville_Province",
+          "settlement": "Seville",
+          "index": 119,
+          "rgb": [
+            217,
+            214,
+            117
+          ],
+          "source_region": "Seville_Province",
+          "active": true,
+          "candidate_tiles": 371,
+          "city_game_xy": [
+            2803,
+            1166
+          ],
+          "ports_game_xy": [
+            [
+              2805,
+              1169
+            ]
+          ],
+          "owner": "moors",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 246,
+        "original_source_image_xy": [
+          3202,
+          719
+        ],
+        "secondary_recipient_id": 246,
+        "full_original_row": {
+          "region": "Belgrade_Province",
+          "settlement": "Belgrade",
+          "index": 246,
+          "rgb": [
+            168,
+            57,
+            163
+          ],
+          "source_region": "Belgrade_Province",
+          "active": true,
+          "candidate_tiles": 211,
+          "city_game_xy": [
+            3202,
+            1318
+          ],
+          "ports_game_xy": [
+            [
+              3202,
+              1320
+            ]
+          ],
+          "owner": "",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 259,
+        "original_source_image_xy": [
+          3153,
+          758
+        ],
+        "secondary_recipient_id": 256,
+        "full_original_row": {
+          "region": "Vis_Province",
+          "settlement": "Vis",
+          "index": 259,
+          "rgb": [
+            18,
+            125,
+            28
+          ],
+          "source_region": "Vis_Province",
+          "active": true,
+          "candidate_tiles": 6,
+          "city_game_xy": [
+            3154,
+            1280
+          ],
+          "ports_game_xy": [
+            [
+              3153,
+              1281
+            ]
+          ],
+          "owner": "venice",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 277,
+        "original_source_image_xy": [
+          3334,
+          711
+        ],
+        "secondary_recipient_id": 277,
+        "full_original_row": {
+          "region": "Tulcea_Province",
+          "settlement": "Tulcea",
+          "index": 277,
+          "rgb": [
+            37,
+            136,
+            33
+          ],
+          "source_region": "Tulcea_Province",
+          "active": true,
+          "candidate_tiles": 346,
+          "city_game_xy": [
+            3336,
+            1325
+          ],
+          "ports_game_xy": [
+            [
+              3334,
+              1328
+            ]
+          ],
+          "owner": "",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 289,
+        "original_source_image_xy": [
+          3278,
+          812
+        ],
+        "secondary_recipient_id": 290,
+        "full_original_row": {
+          "region": "Edessa_Province",
+          "settlement": "Edessa",
+          "index": 289,
+          "rgb": [
+            185,
+            117,
+            1
+          ],
+          "source_region": "Edessa_Province",
+          "active": true,
+          "candidate_tiles": 257,
+          "city_game_xy": [
+            3273,
+            1231
+          ],
+          "ports_game_xy": [
+            [
+              3278,
+              1227
+            ]
+          ],
+          "owner": "byzantium",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 291,
+        "original_source_image_xy": [
+          3302,
+          806
+        ],
+        "secondary_recipient_id": 728,
+        "full_original_row": {
+          "region": "Serres_Province",
+          "settlement": "Serres",
+          "index": 291,
+          "rgb": [
+            22,
+            115,
+            26
+          ],
+          "source_region": "Serres_Province",
+          "active": true,
+          "candidate_tiles": 8,
+          "city_game_xy": [
+            3302,
+            1234
+          ],
+          "ports_game_xy": [
+            [
+              3302,
+              1233
+            ]
+          ],
+          "owner": "byzantium",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 293,
+        "original_source_image_xy": [
+          3296,
+          818
+        ],
+        "secondary_recipient_id": 290,
+        "full_original_row": {
+          "region": "Kassandreia_Province",
+          "settlement": "Kassandreia",
+          "index": 293,
+          "rgb": [
+            25,
+            33,
+            112
+          ],
+          "source_region": "Kassandreia_Province",
+          "active": true,
+          "candidate_tiles": 92,
+          "city_game_xy": [
+            3291,
+            1219
+          ],
+          "ports_game_xy": [
+            [
+              3296,
+              1221
+            ]
+          ],
+          "owner": "byzantium",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 298,
+        "original_source_image_xy": [
+          3329,
+          888
+        ],
+        "secondary_recipient_id": 317,
+        "full_original_row": {
+          "region": "Melos_Province",
+          "settlement": "Melos",
+          "index": 298,
+          "rgb": [
+            138,
+            215,
+            215
+          ],
+          "source_region": "Melos_Province",
+          "active": true,
+          "candidate_tiles": 17,
+          "city_game_xy": [
+            3327,
+            1151
+          ],
+          "ports_game_xy": [
+            [
+              3329,
+              1151
+            ]
+          ],
+          "owner": "byzantium",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 310,
+        "original_source_image_xy": [
+          3299,
+          861
+        ],
+        "secondary_recipient_id": 306,
+        "full_original_row": {
+          "region": "Thebes_Province",
+          "settlement": "Thebes",
+          "index": 310,
+          "rgb": [
+            175,
+            48,
+            48
+          ],
+          "source_region": "Thebes_Province",
+          "active": true,
+          "candidate_tiles": 202,
+          "city_game_xy": [
+            3295,
+            1188
+          ],
+          "ports_game_xy": [
+            [
+              3299,
+              1178
+            ]
+          ],
+          "owner": "byzantium",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 314,
+        "original_source_image_xy": [
+          3270,
+          868
+        ],
+        "secondary_recipient_id": 313,
+        "full_original_row": {
+          "region": "Gastouni_Province",
+          "settlement": "Gastouni",
+          "index": 314,
+          "rgb": [
+            17,
+            69,
+            11
+          ],
+          "source_region": "Gastouni_Province",
+          "active": true,
+          "candidate_tiles": 90,
+          "city_game_xy": [
+            3269,
+            1172
+          ],
+          "ports_game_xy": [
+            [
+              3270,
+              1171
+            ]
+          ],
+          "owner": "byzantium",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 320,
+        "original_source_image_xy": [
+          3364,
+          922
+        ],
+        "secondary_recipient_id": 319,
+        "full_original_row": {
+          "region": "Sitia_Province",
+          "settlement": "Sitia",
+          "index": 320,
+          "rgb": [
+            147,
+            148,
+            232
+          ],
+          "source_region": "Sitia_Province",
+          "active": true,
+          "candidate_tiles": 61,
+          "city_game_xy": [
+            3366,
+            1120
+          ],
+          "ports_game_xy": [
+            [
+              3364,
+              1117
+            ]
+          ],
+          "owner": "byzantium",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 325,
+        "original_source_image_xy": [
+          3383,
+          888
+        ],
+        "secondary_recipient_id": 324,
+        "full_original_row": {
+          "region": "Marmaris_Province",
+          "settlement": "Marmaris",
+          "index": 325,
+          "rgb": [
+            83,
+            195,
+            106
+          ],
+          "source_region": "Marmaris_Province",
+          "active": true,
+          "candidate_tiles": 40,
+          "city_game_xy": [
+            3379,
+            1152
+          ],
+          "ports_game_xy": [
+            [
+              3383,
+              1151
+            ]
+          ],
+          "owner": "byzantium",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 328,
+        "original_source_image_xy": [
+          3357,
+          842
+        ],
+        "secondary_recipient_id": 328,
+        "full_original_row": {
+          "region": "Bergama_Province",
+          "settlement": "Bergama",
+          "index": 328,
+          "rgb": [
+            33,
+            59,
+            131
+          ],
+          "source_region": "Bergama_Province",
+          "active": true,
+          "candidate_tiles": 276,
+          "city_game_xy": [
+            3363,
+            1202
+          ],
+          "ports_game_xy": [
+            [
+              3357,
+              1197
+            ]
+          ],
+          "owner": "byzantium",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 341,
+        "original_source_image_xy": [
+          3451,
+          887
+        ],
+        "secondary_recipient_id": 758,
+        "full_original_row": {
+          "region": "Alanya_Province",
+          "settlement": "Alanya",
+          "index": 341,
+          "rgb": [
+            30,
+            120,
+            129
+          ],
+          "source_region": "Alanya_Province",
+          "active": true,
+          "candidate_tiles": 166,
+          "city_game_xy": [
+            3449,
+            1154
+          ],
+          "ports_game_xy": [
+            [
+              3451,
+              1152
+            ]
+          ],
+          "owner": "",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 343,
+        "original_source_image_xy": [
+          3367,
+          811
+        ],
+        "secondary_recipient_id": 349,
+        "full_original_row": {
+          "region": "Aydincik_Province",
+          "settlement": "Aydincik",
+          "index": 343,
+          "rgb": [
+            40,
+            162,
+            40
+          ],
+          "source_region": "Aydincik_Province",
+          "active": true,
+          "candidate_tiles": 112,
+          "city_game_xy": [
+            3368,
+            1226
+          ],
+          "ports_game_xy": [
+            [
+              3367,
+              1228
+            ]
+          ],
+          "owner": "byzantium",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 395,
+        "original_source_image_xy": [
+          3535,
+          922
+        ],
+        "secondary_recipient_id": 730,
+        "full_original_row": {
+          "region": "Tartus_Province",
+          "settlement": "Tartus",
+          "index": 395,
+          "rgb": [
+            160,
+            80,
+            91
+          ],
+          "source_region": "Tartus_Province",
+          "active": true,
+          "candidate_tiles": 63,
+          "city_game_xy": [
+            3537,
+            1114
+          ],
+          "ports_game_xy": [
+            [
+              3535,
+              1117
+            ]
+          ],
+          "owner": "tripoli",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 396,
+        "original_source_image_xy": [
+          3537,
+          944
+        ],
+        "secondary_recipient_id": 730,
+        "full_original_row": {
+          "region": "Jubail_Province",
+          "settlement": "Jubail",
+          "index": 396,
+          "rgb": [
+            162,
+            31,
+            180
+          ],
+          "source_region": "Jubail_Province",
+          "active": true,
+          "candidate_tiles": 103,
+          "city_game_xy": [
+            3540,
+            1094
+          ],
+          "ports_game_xy": [
+            [
+              3537,
+              1095
+            ]
+          ],
+          "owner": "tripoli",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 676,
+        "original_source_image_xy": [
+          3698,
+          959
+        ],
+        "secondary_recipient_id": 413,
+        "full_original_row": {
+          "region": "Artemita_Province",
+          "settlement": "Artemita",
+          "index": 676,
+          "rgb": [
+            162,
+            19,
+            74
+          ],
+          "source_region": "Artemita_Province",
+          "active": true,
+          "candidate_tiles": 43,
+          "city_game_xy": [
+            3703,
+            1081
+          ],
+          "ports_game_xy": [
+            [
+              3698,
+              1080
+            ]
+          ],
+          "owner": "",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 681,
+        "original_source_image_xy": [
+          3400,
+          886
+        ],
+        "secondary_recipient_id": 324,
+        "full_original_row": {
+          "region": "Kaunos_Province",
+          "settlement": "Kaunos",
+          "index": 681,
+          "rgb": [
+            217,
+            210,
+            91
+          ],
+          "source_region": "Kaunos_Province",
+          "active": true,
+          "candidate_tiles": 156,
+          "city_game_xy": [
+            3398,
+            1155
+          ],
+          "ports_game_xy": [
+            [
+              3400,
+              1153
+            ]
+          ],
+          "owner": "byzantium",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 682,
+        "original_source_image_xy": [
+          3388,
+          804
+        ],
+        "secondary_recipient_id": 330,
+        "full_original_row": {
+          "region": "Chalcedon_Province",
+          "settlement": "Chalcedon",
+          "index": 682,
+          "rgb": [
+            23,
+            73,
+            27
+          ],
+          "source_region": "Chalcedon_Province",
+          "active": true,
+          "candidate_tiles": 64,
+          "city_game_xy": [
+            3385,
+            1238
+          ],
+          "ports_game_xy": [
+            [
+              3388,
+              1235
+            ]
+          ],
+          "owner": "byzantium",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 703,
+        "original_source_image_xy": [
+          3372,
+          874
+        ],
+        "secondary_recipient_id": 327,
+        "full_original_row": {
+          "region": "Miletus_Province",
+          "settlement": "Miletus",
+          "index": 703,
+          "rgb": [
+            121,
+            49,
+            170
+          ],
+          "source_region": "Miletus_Province",
+          "active": true,
+          "candidate_tiles": 75,
+          "city_game_xy": [
+            3374,
+            1166
+          ],
+          "ports_game_xy": [
+            [
+              3372,
+              1165
+            ]
+          ],
+          "owner": "byzantium",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 709,
+        "original_source_image_xy": [
+          2724,
+          433
+        ],
+        "secondary_recipient_id": 709,
+        "full_original_row": {
+          "region": "Orcades_Province",
+          "settlement": "Orcades",
+          "index": 709,
+          "rgb": [
+            188,
+            94,
+            201
+          ],
+          "source_region": "Orcades_Province",
+          "active": true,
+          "candidate_tiles": 12,
+          "city_game_xy": [
+            2725,
+            1606
+          ],
+          "ports_game_xy": [
+            [
+              2724,
+              1606
+            ]
+          ],
+          "owner": "norway",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 713,
+        "original_source_image_xy": [
+          3357,
+          798
+        ],
+        "secondary_recipient_id": 695,
+        "full_original_row": {
+          "region": "Perinthus_Province",
+          "settlement": "Perinthus",
+          "index": 713,
+          "rgb": [
+            140,
+            63,
+            182
+          ],
+          "source_region": "Perinthus_Province",
+          "active": true,
+          "candidate_tiles": 106,
+          "city_game_xy": [
+            3366,
+            1241
+          ],
+          "ports_game_xy": [
+            [
+              3357,
+              1241
+            ]
+          ],
+          "owner": "byzantium",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 754,
+        "original_source_image_xy": [
+          3380,
+          810
+        ],
+        "secondary_recipient_id": 349,
+        "full_original_row": {
+          "region": "Cius_Province",
+          "settlement": "Cius",
+          "index": 754,
+          "rgb": [
+            204,
+            209,
+            78
+          ],
+          "source_region": "Cius_Province",
+          "active": true,
+          "candidate_tiles": 224,
+          "city_game_xy": [
+            3390,
+            1228
+          ],
+          "ports_game_xy": [
+            [
+              3380,
+              1229
+            ]
+          ],
+          "owner": "byzantium",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 755,
+        "original_source_image_xy": [
+          3354,
+          853
+        ],
+        "secondary_recipient_id": 345,
+        "full_original_row": {
+          "region": "Erythrae_Province",
+          "settlement": "Erythrae",
+          "index": 755,
+          "rgb": [
+            72,
+            160,
+            91
+          ],
+          "source_region": "Erythrae_Province",
+          "active": true,
+          "candidate_tiles": 81,
+          "city_game_xy": [
+            3355,
+            1184
+          ],
+          "ports_game_xy": [
+            [
+              3354,
+              1186
+            ]
+          ],
+          "owner": "byzantium",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 813,
+        "original_source_image_xy": [
+          3158,
+          759
+        ],
+        "secondary_recipient_id": 256,
+        "full_original_row": {
+          "region": "Pharos_Province",
+          "settlement": "Pharos",
+          "index": 813,
+          "rgb": [
+            197,
+            186,
+            77
+          ],
+          "source_region": "Pharos_Province",
+          "active": true,
+          "candidate_tiles": 17,
+          "city_game_xy": [
+            3157,
+            1280
+          ],
+          "ports_game_xy": [
+            [
+              3158,
+              1280
+            ]
+          ],
+          "owner": "venice",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 821,
+        "original_source_image_xy": [
+          3460,
+          779
+        ],
+        "secondary_recipient_id": 336,
+        "full_original_row": {
+          "region": "Koloussa_Province",
+          "settlement": "Koloussa",
+          "index": 821,
+          "rgb": [
+            216,
+            87,
+            87
+          ],
+          "source_region": "Koloussa_Province",
+          "active": true,
+          "candidate_tiles": 229,
+          "city_game_xy": [
+            3464,
+            1260
+          ],
+          "ports_game_xy": [
+            [
+              3460,
+              1260
+            ]
+          ],
+          "owner": "",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 827,
+        "original_source_image_xy": [
+          3347,
+          828
+        ],
+        "secondary_recipient_id": 348,
+        "full_original_row": {
+          "region": "Troas_Province",
+          "settlement": "Alexandria_Troas",
+          "index": 827,
+          "rgb": [
+            58,
+            148,
+            85
+          ],
+          "source_region": "Troas_Province",
+          "active": true,
+          "candidate_tiles": 105,
+          "city_game_xy": [
+            3343,
+            1212
+          ],
+          "ports_game_xy": [
+            [
+              3347,
+              1211
+            ]
+          ],
+          "owner": "byzantium",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 846,
+        "original_source_image_xy": [
+          3265,
+          853
+        ],
+        "secondary_recipient_id": 303,
+        "full_original_row": {
+          "region": "Agrinio_Province",
+          "settlement": "Agrinio",
+          "index": 846,
+          "rgb": [
+            100,
+            103,
+            44
+          ],
+          "source_region": "Agrinio_Province",
+          "active": true,
+          "candidate_tiles": 120,
+          "city_game_xy": [
+            3264,
+            1191
+          ],
+          "ports_game_xy": [
+            [
+              3265,
+              1186
+            ]
+          ],
+          "owner": "byzantium",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 847,
+        "original_source_image_xy": [
+          2922,
+          790
+        ],
+        "secondary_recipient_id": 97,
+        "full_original_row": {
+          "region": "Barcelona_Alt_Province",
+          "settlement": "Barcelona_Alt",
+          "index": 847,
+          "rgb": [
+            100,
+            207,
+            103
+          ],
+          "source_region": "Barcelona_Alt_Province",
+          "active": true,
+          "candidate_tiles": 116,
+          "city_game_xy": [
+            2922,
+            1248
+          ],
+          "ports_game_xy": [
+            [
+              2922,
+              1249
+            ]
+          ],
+          "owner": "aragon",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 852,
+        "original_source_image_xy": [
+          2785,
+          877
+        ],
+        "secondary_recipient_id": 119,
+        "full_original_row": {
+          "region": "Huelva_Province",
+          "settlement": "Huelva",
+          "index": 852,
+          "rgb": [
+            187,
+            24,
+            174
+          ],
+          "source_region": "Huelva_Province",
+          "active": true,
+          "candidate_tiles": 423,
+          "city_game_xy": [
+            2787,
+            1163
+          ],
+          "ports_game_xy": [
+            [
+              2785,
+              1162
+            ]
+          ],
+          "owner": "moors",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 855,
+        "original_source_image_xy": [
+          3343,
+          924
+        ],
+        "secondary_recipient_id": 319,
+        "full_original_row": {
+          "region": "Gortyna_Province",
+          "settlement": "Gortyna",
+          "index": 855,
+          "rgb": [
+            27,
+            175,
+            70
+          ],
+          "source_region": "Gortyna_Province",
+          "active": true,
+          "candidate_tiles": 22,
+          "city_game_xy": [
+            3344,
+            1115
+          ],
+          "ports_game_xy": [
+            [
+              3343,
+              1115
+            ]
+          ],
+          "owner": "byzantium",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 914,
+        "original_source_image_xy": [
+          2733,
+          769
+        ],
+        "secondary_recipient_id": 84,
+        "full_original_row": {
+          "region": "Hellenibriga_Province",
+          "settlement": "Hellenibriga",
+          "index": 914,
+          "rgb": [
+            196,
+            196,
+            82
+          ],
+          "source_region": "Hellenibriga_Province",
+          "active": true,
+          "candidate_tiles": 265,
+          "city_game_xy": [
+            2733,
+            1268
+          ],
+          "ports_game_xy": [
+            [
+              2733,
+              1270
+            ]
+          ],
+          "owner": "kingdom_of_leon",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 962,
+        "original_source_image_xy": [
+          3111,
+          725
+        ],
+        "secondary_recipient_id": 258,
+        "full_original_row": {
+          "region": "Apsarus_Province",
+          "settlement": "Apsarus",
+          "index": 962,
+          "rgb": [
+            72,
+            170,
+            66
+          ],
+          "source_region": "Apsarus_Province",
+          "active": true,
+          "candidate_tiles": 96,
+          "city_game_xy": [
+            3113,
+            1312
+          ],
+          "ports_game_xy": [
+            [
+              3111,
+              1314
+            ]
+          ],
+          "owner": "venice",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      },
+      {
+        "original_id": 966,
+        "original_source_image_xy": [
+          3165,
+          686
+        ],
+        "secondary_recipient_id": 242,
+        "full_original_row": {
+          "region": "Candanum_Province",
+          "settlement": "Candanum",
+          "index": 966,
+          "rgb": [
+            236,
+            149,
+            51
+          ],
+          "source_region": "Candanum_Province",
+          "active": true,
+          "candidate_tiles": 399,
+          "city_game_xy": [
+            3185,
+            1353
+          ],
+          "ports_game_xy": [
+            [
+              3165,
+              1353
+            ]
+          ],
+          "owner": "hungary",
+          "wasteland": false,
+          "geographic_frontiers_certified": false,
+          "origin": "published_v1"
+        }
+      }
+    ],
+    "geographic_source_key_replacement_not_functional_retirement": {
+      "active_id": 285,
+      "displaced_old_source_image_xy": [
+        3349,
+        810
+      ],
+      "displaced_original_row": {
+        "region": "Gallipoli_Province",
+        "settlement": "Gallipoli",
+        "index": 285,
+        "rgb": [
+          46,
+          63,
+          131
+        ],
+        "source_region": "Gallipoli_Province",
+        "active": true,
+        "candidate_tiles": 130,
+        "city_game_xy": [
+          3348,
+          1227
+        ],
+        "ports_game_xy": [
+          [
+            3349,
+            1229
+          ]
+        ],
+        "owner": "byzantium",
+        "wasteland": false,
+        "geographic_frontiers_certified": false,
+        "origin": "published_v1"
+      },
+      "new_source_image_xy": [
+        3340,
+        810
+      ]
+    },
+    "counting_rule": "48 unmatched original source keys include47 retired functional harbors plus one displaced285source key; the active285harbor identity remains at its declared European site."
+  },
+  "attributed_source95_predecessor": {
+    "repository_path": "development/map-85pct/ORIGINAL-GRID-REGION-MERGES.json",
+    "sha256": "d78fdcfaaa950e00faa64609c9c034fbd835093e7c9aeb145c26189979ba5b2d",
+    "expected_source95": {
+      "regions_sha256": "14e2ad5b02700c6ff76eb1cf9385ed9b28c7458d8fe0bacd21008d75fc1b709b",
+      "crosswalk_sha256": "e29d39b4c93f9c1ee4a0e487da71c76c452e6b4e33607dbe5f11750c691e8b69",
+      "counts": {
+        "regions": 1753,
+        "cities": 1749,
+        "ports": 579,
+        "markers": 2328
+      },
+      "semantic_geographic_delta_from94_cells": 743,
+      "water_coast_feature_ground_height_changed": false
+    },
+    "source95_to_source100_proposal_sha256": "4b56d02ca801803cdffa1e1ab6aab20d86951e98ece285f14e3c6c2c3198bcc1",
+    "role": "History/prerequisite only; fresh construction uses the complete100 identity map and source marker table above."
+  },
+  "expected_source100": {
+    "regions_sha256": "5cb535611df726382b6acb3067bf3299c6872aaeee4f63a324ac29d2af4cc861",
+    "crosswalk_sha256": "e6f9504dc03d2f683d8e24ca1c0ed6f4e3c1f074c47f9e983fddfff09c93e7d7",
+    "counts": {
+      "regions": 1748,
+      "cities": 1744,
+      "ports": 578,
+      "markers": 2322
+    },
+    "definitions": 1874,
+    "source95_to100_RGB_pixel_changes": 1625,
+    "source95_to100_semantic_label_changes": 1626,
+    "water_coast_feature_ground_height_changed": false
+  },
+  "source100_original_grid_diagnostic_ONLY": {
+    "before_regions_sha256": "14e2ad5b02700c6ff76eb1cf9385ed9b28c7458d8fe0bacd21008d75fc1b709b",
+    "after_regions_sha256": "5cb535611df726382b6acb3067bf3299c6872aaeee4f63a324ac29d2af4cc861",
+    "source95_before_crosswalk_sha256": "e29d39b4c93f9c1ee4a0e487da71c76c452e6b4e33607dbe5f11750c691e8b69",
+    "proposal_sha256": "4b56d02ca801803cdffa1e1ab6aab20d86951e98ece285f14e3c6c2c3198bcc1",
+    "role": "Five-union source95 delta evidence only; not the fresh original100 recipe."
+  }
 }
