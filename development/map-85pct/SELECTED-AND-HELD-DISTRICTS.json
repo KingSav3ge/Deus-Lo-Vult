@@ -1,113 +1,315 @@
 {
-  "schema_version": 2,
-  "scope": "Current source102 geographical consolidation review, preserving source100 decisions",
-  "source102_contract": {
-    "schema_version": 1,
-    "source_code_checkpoint": "4a7bd8395cf4bdbdc547467ad08d55d78c82fe73",
-    "scope": "Isolated source102 Greater Poland geographic review; no canonical or deployed native changes",
-    "geographic_reviewer_thread": "01a18ee9-1470-77e6-b8de-0b3663bd00dd",
-    "sole_integrator_thread": "01a18f92-6e0e-73a3-8bc6-d536537320fd",
-    "frozen_parent_revision": "85pct-r6-density100-geo8",
-    "frozen_parent_manifest_sha256": "fe97149d6333f288dd9fd106c2f4cd7e1880ea00d10ed43f1ca05f8694285629",
-    "selected_unions": [
+  "schema_version": 3,
+  "scope": "Cumulative isolated R8 Nile consolidation with complete retained-site lineage",
+  "source105_contract": {
+    "schema_version": 2,
+    "status": "ADMITTED_FOR_ISOLATED_SOURCE105_CONSTRUCTION_NOT_CANONICAL_PROMOTION",
+    "source_code_checkpoint": "df4dc14ae6ed8f5c5d776c469e0fb3e9d609ce40",
+    "parent_trial_revision": "85pct-r7-density102-geo9",
+    "parent_trial_manifest_sha256": "c9aae7a70c4219d2e825228398f5dd8d58ba4acbbb71cceb22ca0eb462a7eb1b",
+    "parent_original_source_regions_sha256": "5bab2a3d8192201ab179a592e18d90739481122eb1bf79616fd1b0dc8eece344",
+    "parent_original_source_crosswalk_sha256": "de50aa2ad98bbdedd3c248813459b6bbfe48d22be4d9d7db5f62fa7e69b0920e",
+    "scenario_risk_receipt_sha256": "b8cc09657ecc3ab4dde27413928f5fe567e6615a1b3c10310b327cb9aa57e7fd",
+    "geographic_review_owner": "01a18ee9-1470-77e6-b8de-0b3663bd00dd",
+    "sole_constructor_owner": "01a18f92-6e0e-73a3-8bc6-d536537320fd",
+    "admitted_for_RAM_proposal": true,
+    "admitted_for_native_construction": true,
+    "selected_candidate_unions": [
       {
-        "donor": 956,
-        "retained": 212,
-        "donor_identity": "Limisdunum inherited site label; retain as a distinct secondary record",
-        "retained_identity": "Poznan",
-        "reviewed_union_source_cells": 1012,
-        "reviewed_shared_cardinal_edges": 43,
-        "donor_port": false,
-        "retained_R6_game_town_xy": [
-          2619,
-          1250
-        ]
+        "donor": 684,
+        "retained": 573,
+        "retained_identity": "Fayyum",
+        "secondary_identity": "Crocodilopolis; preserve the inherited record and qualify its locality reference",
+        "mode": "RETAIN_573_CANONICAL_PAYLOAD_REASSOCIATE_EXISTING_684_TOWN_AND_PORT",
+        "original_grid_new_town_game_xy": [
+          3478,
+          1000
+        ],
+        "original_grid_new_port_game_xy": [
+          3486,
+          999
+        ],
+        "target_new_town_game_xy": [
+          2956,
+          850
+        ],
+        "target_new_port_game_xy": [
+          2963,
+          849
+        ],
+        "original_grid_displaced_573_town_game_xy": [
+          3483,
+          983
+        ],
+        "original_grid_displaced_573_port_game_xy": [
+          3484,
+          987
+        ],
+        "target_displaced_573_town_game_xy": [
+          2960,
+          835
+        ],
+        "target_displaced_573_port_game_xy": [
+          2961,
+          839
+        ],
+        "old_573_sites": "Full displaced-fixture records; 573 remains active and its settlement payload is unchanged",
+        "donor_684_active_marker_fields": "CLEAR after reassociation; preserve all original coordinates as secondary provenance",
+        "locality_reference_join": "CLOSED by70447b addendum: Getty7001197 and Oxford1137; locality precision only, no medieval footprint/frontier certainty"
       },
       {
-        "donor": 748,
-        "retained": 214,
-        "donor_identity": "Calisia inherited ancient-site label; identification with modern Kalisz is not asserted",
-        "retained_identity": "Kalisz",
-        "reviewed_union_source_cells": 1142,
-        "reviewed_shared_cardinal_edges": 25,
-        "donor_port": false,
-        "retained_R6_game_town_xy": [
-          2658,
-          1234
-        ]
-      }
-    ],
-    "new_held_proposals": [
+        "donor": 700,
+        "retained": 568,
+        "retained_identity": "Asyut",
+        "secondary_identity": "Lycopolis",
+        "mode": "RETAIN_568_TOWN_AND_PORT_ARCHIVE_700_TOWN_AND_PORT",
+        "target_retained_town_game_xy": [
+          2973,
+          811
+        ],
+        "target_retained_port_game_xy": [
+          2983,
+          801
+        ],
+        "original_grid_retained_port_game_xy": [
+          3509,
+          943
+        ],
+        "original_grid_retired_port_game_xy": [
+          3502,
+          950
+        ],
+        "target_retired_port_game_xy": [
+          2976,
+          808
+        ],
+        "fixture_ownership": "Both absent from editing; both slave in raw and corrected runtime profiles; original crosswalk owner fields remain empty"
+      },
       {
-        "donor": 746,
-        "proposed_retained": 210,
-        "reason": "Rugium's intended locality and distinct coastal-seat identity are unresolved. It must not silently become Rugen or Rugenwalde."
+        "donor": 860,
+        "retained": 566,
+        "retained_identity": "Cairo",
+        "secondary_identity": "Athribis",
+        "mode": "RETAIN_566_TOWN_AND_PORT_ARCHIVE_860_TOWN",
+        "target_retained_town_game_xy": [
+          2961,
+          860
+        ],
+        "target_retained_port_game_xy": [
+          2963,
+          856
+        ],
+        "fixture_ownership": "Both Egypt in each inspected profile; no nine-bookmark ownership certification"
       }
     ],
-    "preserve_separate_ids": [
-      210,
-      211,
-      213,
-      216,
-      955,
-      958
-    ],
-    "prior_seven_held_donors_unchanged": [
-      143,
-      734,
-      749,
-      833,
-      835,
-      836,
-      837
-    ],
-    "preservation": {
-      "Stettin_210_port_R6_game_xy": [
-        2585,
-        1280
-      ],
-      "all_retained_town_port_positions": "EXACT_PARENT",
-      "source_height_ground_features_water": "EXACT_PARENT",
-      "existing_river_separated_pieces": "RETAINED_NO_ARTIFICIAL_BRIDGE",
-      "all_donor_scenario_payloads": "FULL_SECONDARY_RECORDS_NO_POPULATION_OR_BUILDING_SUM",
-      "all_100_prior_retirement_records": "UNCHANGED",
-      "actors_and_units": "EXACT_PARENT_WITHIN_THREE_NOMINATED_SCENES"
+    "separable_candidates": true,
+    "new_held_proposal": {
+      "donor": 776,
+      "proposed_retained": 572,
+      "reason": "Tanis and Mansura need a dated principal-site disposition; no automatic alias or timeless merger"
     },
-    "historical_nine_start_ownership_certified": false,
-    "current_poland_fixture_is_historical_evidence": false,
-    "requires_independent_source_target_physical_and_reference_checks": true,
-    "editor_render": "UNRUN_USER_SAVE_CLOSE_PENDING",
-    "native_acceptance": false,
-    "global_consumer_inventory": "POLICY_BLOCKED_NOT_RETRIED",
-    "whole_map_density_complete": false
-  },
-  "source100_contract": {
-    "utc": "2026-11-02T10:23:13.307065+00:00",
-    "source": "Existing DLVA Map Development completed French and Pannonian review responses, plus Cahors primary-source assessment",
-    "owner_thread": "01a18ee9-1470-77e6-b8de-0b3663bd00dd",
-    "selected_unions": [
-      {
-        "donor": 783,
-        "retained": 71
-      },
-      {
-        "donor": 720,
-        "retained": 250
-      },
-      {
-        "donor": 882,
-        "retained": 250
-      },
-      {
-        "donor": 966,
-        "retained": 242
-      },
-      {
-        "donor": 967,
-        "retained": 247
-      }
+    "preserve_separate_centres": [
+      "Alexandria",
+      "Rosetta",
+      "Damietta",
+      "Suez",
+      "Raithu",
+      "coarse desert and Nubian districts"
     ],
-    "held_proposals": [
+    "terrain_policy": {
+      "all_HGT_TGA_height_nodes": "BYTE_EXACT_PARENT",
+      "all_existing_town_platforms_including_displaced_or_retired": "BYTE_EXACT_PARENT_NO_UNPLANTING",
+      "ground_mask_water_features_river_sources_crossings_climate_fog_roughness": "BYTE_EXACT_PARENT",
+      "new_retained_573_profile": "Associate exact existing 684 profile; archive old 573 profile as displaced provenance",
+      "new_bridges_coast_edits_or_artificial_routes": false
+    },
+    "scenario_preservation": {
+      "canonical_573_payload": "BYTE_EXACT_PARENT in every profile",
+      "new_complete_secondary_payloads_if_all_selected": 8,
+      "new_editor_payloads": [
+        684,
+        860
+      ],
+      "new_runtime_payloads_per_profile": [
+        684,
+        700,
+        860
+      ],
+      "cumulative_complete_payloads_if_all_selected": 302,
+      "editor_settlements_if_all_selected": 455,
+      "runtime_settlements_if_all_selected": 1739,
+      "actors": 65,
+      "unit_records": 71,
+      "raw_reserve_flags": 0,
+      "corrected_reserve_flags": 27,
+      "actor_moves_or_population_building_sums": false
+    },
+    "scope": "Three nominated scenes and explicit source/categorical map inputs only; no global consumer closure",
+    "global_consumer_inventory": "POLICY_BLOCKED_NOT_RETRIED",
+    "editor_native_acceptance": false,
+    "whole_map_finished": false,
+    "utc": "2026-11-02T13:02:41.138699+00:00",
+    "prior_frozen_inputs": {
+      "SOURCE105-NILE-CONDITIONAL-CONTRACT.v1.json": "e7a7ccdbb037ddf2850cc6110f91d9d8d371ab2c2b457131f0dfc41d740cf9f5",
+      "SOURCE105-LOCALITY-REFERENCE-CLOSURE.v1.json": "70447b4921acbacdaf68ffb16ff6f39fb423acb532b3d36e33baadfed913478b",
+      "qa/source105-conditional/CONDITIONAL-NILE-RAM-INDEPENDENT-QA-V1.json": "eed02ed26874a0d7c53ba11ada209506555b56f2f641dadcad4f3c92277bb653"
+    },
+    "user_continuation": "User explicitly requested continue at2026-11-02T12:58UTC; existing editor save/close question remains unresolved",
+    "construction_scope": "New isolated constructor and review candidate only; R7/Main native/Steam unchanged",
+    "admitted_for_native_promotion": false,
+    "editor_or_game_launch_authorized_by_this_contract": false,
+    "preserved_original_hypothesis": "The earlier conditional RAM receipt remains immutable; exact locality evidence is supplied by the separate closure addendum"
+  },
+  "prior_source102_selection": {
+    "schema_version": 2,
+    "scope": "Current source102 geographical consolidation review, preserving source100 decisions",
+    "source102_contract": {
+      "schema_version": 1,
+      "source_code_checkpoint": "4a7bd8395cf4bdbdc547467ad08d55d78c82fe73",
+      "scope": "Isolated source102 Greater Poland geographic review; no canonical or deployed native changes",
+      "geographic_reviewer_thread": "01a18ee9-1470-77e6-b8de-0b3663bd00dd",
+      "sole_integrator_thread": "01a18f92-6e0e-73a3-8bc6-d536537320fd",
+      "frozen_parent_revision": "85pct-r6-density100-geo8",
+      "frozen_parent_manifest_sha256": "fe97149d6333f288dd9fd106c2f4cd7e1880ea00d10ed43f1ca05f8694285629",
+      "selected_unions": [
+        {
+          "donor": 956,
+          "retained": 212,
+          "donor_identity": "Limisdunum inherited site label; retain as a distinct secondary record",
+          "retained_identity": "Poznan",
+          "reviewed_union_source_cells": 1012,
+          "reviewed_shared_cardinal_edges": 43,
+          "donor_port": false,
+          "retained_R6_game_town_xy": [
+            2619,
+            1250
+          ]
+        },
+        {
+          "donor": 748,
+          "retained": 214,
+          "donor_identity": "Calisia inherited ancient-site label; identification with modern Kalisz is not asserted",
+          "retained_identity": "Kalisz",
+          "reviewed_union_source_cells": 1142,
+          "reviewed_shared_cardinal_edges": 25,
+          "donor_port": false,
+          "retained_R6_game_town_xy": [
+            2658,
+            1234
+          ]
+        }
+      ],
+      "new_held_proposals": [
+        {
+          "donor": 746,
+          "proposed_retained": 210,
+          "reason": "Rugium's intended locality and distinct coastal-seat identity are unresolved. It must not silently become Rugen or Rugenwalde."
+        }
+      ],
+      "preserve_separate_ids": [
+        210,
+        211,
+        213,
+        216,
+        955,
+        958
+      ],
+      "prior_seven_held_donors_unchanged": [
+        143,
+        734,
+        749,
+        833,
+        835,
+        836,
+        837
+      ],
+      "preservation": {
+        "Stettin_210_port_R6_game_xy": [
+          2585,
+          1280
+        ],
+        "all_retained_town_port_positions": "EXACT_PARENT",
+        "source_height_ground_features_water": "EXACT_PARENT",
+        "existing_river_separated_pieces": "RETAINED_NO_ARTIFICIAL_BRIDGE",
+        "all_donor_scenario_payloads": "FULL_SECONDARY_RECORDS_NO_POPULATION_OR_BUILDING_SUM",
+        "all_100_prior_retirement_records": "UNCHANGED",
+        "actors_and_units": "EXACT_PARENT_WITHIN_THREE_NOMINATED_SCENES"
+      },
+      "historical_nine_start_ownership_certified": false,
+      "current_poland_fixture_is_historical_evidence": false,
+      "requires_independent_source_target_physical_and_reference_checks": true,
+      "editor_render": "UNRUN_USER_SAVE_CLOSE_PENDING",
+      "native_acceptance": false,
+      "global_consumer_inventory": "POLICY_BLOCKED_NOT_RETRIED",
+      "whole_map_density_complete": false
+    },
+    "source100_contract": {
+      "utc": "2026-11-02T10:23:13.307065+00:00",
+      "source": "Existing DLVA Map Development completed French and Pannonian review responses, plus Cahors primary-source assessment",
+      "owner_thread": "01a18ee9-1470-77e6-b8de-0b3663bd00dd",
+      "selected_unions": [
+        {
+          "donor": 783,
+          "retained": 71
+        },
+        {
+          "donor": 720,
+          "retained": 250
+        },
+        {
+          "donor": 882,
+          "retained": 250
+        },
+        {
+          "donor": 966,
+          "retained": 242
+        },
+        {
+          "donor": 967,
+          "retained": 247
+        }
+      ],
+      "held_proposals": [
+        {
+          "donor": 143,
+          "proposed_retained": 144,
+          "reason": "Brindisi/Taranto dated political and port contract not admitted"
+        },
+        {
+          "donor": 734,
+          "proposed_retained": 76,
+          "reason": "Vienne distinct ecclesiastical/Imperial history unresolved"
+        },
+        {
+          "donor": 749,
+          "proposed_retained": 243,
+          "reason": "Pannonian review: port occupies separate source body; no bridge or relocation authorized"
+        },
+        {
+          "donor": 833,
+          "proposed_retained": 241,
+          "reason": "Pannonian review: port occupies separate source body; no bridge or relocation authorized"
+        },
+        {
+          "donor": 835,
+          "proposed_retained": 74,
+          "reason": "Velay episcopal rights are not an automatic Auvergne political union"
+        },
+        {
+          "donor": 836,
+          "proposed_retained": 81,
+          "reason": "Cahors temporal county/city and Toulouse rights dispute attested in1211 primary act; keep separate pending representation review"
+        },
+        {
+          "donor": 837,
+          "proposed_retained": 61,
+          "reason": "Argenton/Bourges dated frontier compatibility unresolved; current same-owner fixture is insufficient"
+        }
+      ],
+      "historical_nine_start_ownership_certified": false,
+      "geographic_scope": "Source100 isolated development qualification; held IDs remain active and untouched"
+    },
+    "current_held_proposals": [
       {
         "donor": 143,
         "proposed_retained": 144,
@@ -142,10 +344,15 @@
         "donor": 837,
         "proposed_retained": 61,
         "reason": "Argenton/Bourges dated frontier compatibility unresolved; current same-owner fixture is insufficient"
+      },
+      {
+        "donor": 746,
+        "proposed_retained": 210,
+        "reason": "Rugium's intended locality and distinct coastal-seat identity are unresolved. It must not silently become Rugen or Rugenwalde."
       }
     ],
     "historical_nine_start_ownership_certified": false,
-    "geographic_scope": "Source100 isolated development qualification; held IDs remain active and untouched"
+    "native_admitted": false
   },
   "current_held_proposals": [
     {
@@ -187,6 +394,11 @@
       "donor": 746,
       "proposed_retained": 210,
       "reason": "Rugium's intended locality and distinct coastal-seat identity are unresolved. It must not silently become Rugen or Rugenwalde."
+    },
+    {
+      "donor": 776,
+      "proposed_retained": 572,
+      "reason": "Tanis and Mansura need a dated principal-site disposition; no automatic alias or timeless merger"
     }
   ],
   "historical_nine_start_ownership_certified": false,

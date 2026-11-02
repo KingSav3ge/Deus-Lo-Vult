@@ -1,11 +1,11 @@
 {
-  "schema_version": 5,
-  "utc": "2026-11-02T11:22:32.896489+00:00",
-  "revision": "85pct-r7-density102-geo9",
-  "source_code_base_commit": "4a7bd8395cf4bdbdc547467ad08d55d78c82fe73",
+  "schema_version": 6,
+  "utc": "2026-11-02T14:03:05.618376+00:00",
+  "revision": "85pct-r8-density105-geo10",
+  "source_code_base_commit": "df4dc14ae6ed8f5c5d776c469e0fb3e9d609ce40",
   "native_geometry_parent": "8dc1c13dfac785e01655b0983553aa0408410081",
-  "candidate_manifest_sha256": "c9aae7a70c4219d2e825228398f5dd8d58ba4acbbb71cceb22ca0eb462a7eb1b",
-  "local_review_folder": "C:\\Users\\ian_c\\Documents\\DLVA\\Map-Review-R7\\Deus_Lo_Vult_Ascendance",
+  "candidate_manifest_sha256": "d17fa8c016da9c4f0616c450527d99cf52f4ad20e6d1d0f132b48e41e8d28fcd",
+  "local_review_folder": "C:\\Users\\ian_c\\Documents\\DLVA\\Map-Review-R8\\Deus_Lo_Vult_Ascendance",
   "canonical_Main_data_changed": false,
   "candidate_admitted": false,
   "whole_map_finished": false,
@@ -28,19 +28,19 @@
   "counts": {
     "definitions": 1874,
     "original_active_regions": 1848,
-    "current_active_regions": 1746,
+    "current_active_regions": 1743,
     "original_towns": 1844,
-    "current_towns": 1742,
+    "current_towns": 1739,
     "original_ports": 625,
-    "current_ports": 578,
-    "region_retirements": 102,
-    "harbor_retirements": 47,
-    "source_port_rebindings": 15,
+    "current_ports": 576,
+    "region_retirements": 105,
+    "harbor_retirements": 49,
+    "source_port_rebindings": 16,
     "Britain_mainland_before": 30,
     "Britain_mainland_after": 22
   },
   "recovery": {
-    "retired_settlement_payloads": 294,
+    "retired_settlement_payloads": 302,
     "archived_population_not_aggregated": true,
     "actors": 65,
     "unit_records": 71,
@@ -52,17 +52,18 @@
     "fully_decoded_TGAs": 89,
     "LFS_pointers": 0,
     "checks": {
-      "source_RAM": 9,
-      "nominated_scenario_inverse": 7,
-      "target_guards_physical_plan": 9,
+      "construction_contract": 8,
+      "nominated_scenario_inverse": 8,
+      "sidecars": 8,
+      "actual_source_and_recovery": 8,
       "actual_categorical": 7,
-      "physical": 9,
-      "metadata": 61,
-      "assembled_package": 12,
+      "physical_copy_and_profiles": 8,
+      "metadata": 78,
+      "assembled_package": 13,
       "entrypoint_profile": 19
     },
     "current_coordinate_delivery_files": 31,
-    "migration_delivery_entries": 320,
+    "migration_delivery_entries": 342,
     "source_identical_native_files": 375,
     "expected_changed_native_files": 16,
     "prior_slope_reviews": 179,
@@ -71,43 +72,45 @@
     "automatic_source_secondary_ledgers": 3
   },
   "evidence_sha256": {
-    "source_RAM": "8f6a8c38feb0a25e49a291c734dbc4bbfd9d37efffff65aece1d40b156680039",
-    "nominated_scenario_inverse": "3da099941b0e0c23dfd913b9bd46641d2a3bdf0fb5346559e77dbe16f7793dc4",
-    "target_guards_physical_plan": "ce73fd1d89253a359d52095c88ac39fb8a9299b1b1d1a960791a95adba1a789d",
-    "actual_categorical": "ac98b704c93593271b65ed2edfb492de16cacf98c79fa0b7a967a134cc284f8a",
-    "physical": "fe3134ba6fbd85fdc73e6c2fda5e4ee82ee72f0e656fdb9db3e83af648253373",
-    "physical_count_clarification": "f289af1256c817c8f1f8bd07128809fa7fbde5a468cf2ef56b25bcae667887bd",
-    "metadata": "1750ca312bffaf997f4bc07d56bd5371f8b9243fa87d898cee998026021b4e14",
-    "assembled_package": "0e49959aaa71258699ac66bcd89629ff0d66425b1ba54ca7851a98533e27bfe8",
-    "entrypoint_profile": "3e7e8f227146b302569e7dec8d914d2898576ddd1a6dcf81f8e99d52828356b4",
-    "final_native_preflight": "e43a68ac4169e8bcd2f0c5c60fd0385878b4772f75b24f6f0c94d43dd783ae3e",
-    "publication_support": "920837ead5270e1a90b90b06da5b95bbf7828b4cd281073fea643a6efba20270",
-    "coordinate_delivery": "1e5c02a5ed64f98c64473ecb542db72155a3f5debf8ebd6779c29f63c3ed6f33"
+    "construction_contract": "f2296f15be11e96ad4f74c7097d98eb6332f0c3aea5a297efddeeb0e9e6300e6",
+    "nominated_scenario_inverse": "73631a2a43a4e9596edba2507f7fa0c2f366d51b26c93230d258576c369c31ae",
+    "sidecars": "c7b07c1d44aed1a0c9f929b88f587a2d8e293c21782f829a18b141960016ceef",
+    "actual_source_and_recovery": "16392ec82c9ec1c4d1fbdb95544435e9d14c1049d9536cdfaee15afc97ec9fca",
+    "actual_categorical": "ae16407ae03880fa363ad6a5a4bd26391e7535830445e16ebce6f7568a806d87",
+    "physical_copy_and_profiles": "7efa50e89858062114a04e306479cd9abcec82122e2c85cbebb30b0ef5576221",
+    "metadata": "fc8aa7770cb9e7408c4a03ab17019588484b2dbda8c3d8d49a2327a300daa90c",
+    "assembled_package": "152fbda5cab58c49ee6aa2228cd8cef7d44139f87bc48ddfa56537b2fe20a171",
+    "entrypoint_profile": "c51d04c87ec2f4450500f6c1d4b11d86ddbb3e9c7582673110fe59dc72ef6b40",
+    "final_native_preflight": "660c6cddb1a0f179e4fec47ad3e0cf1a0d618564c8f72195176ce2b260c6362d",
+    "publication_support": "a68ff6d396b718323dbbf1007078a7fed21baf342f8fbab0ef70b0bb73dc473f",
+    "coordinate_delivery": "d45557c690f0e0a9acce6b2935bc25ddf06b074eaf733e9cb5793268d8cbb9fb",
+    "entrypoint_provisional": "fed81e1c339efe65b445fffb8bd1b8465ebedfa7ae1e9e8534975eb6e4cbffde"
   },
   "native_hashes": {
-    "regions": "c54af4b579a86940e67e26cc2155cbfece33070c194e2743faa0fb0046942148",
+    "regions": "718179ad3c43c01b563c3a2f79a1235fc67090efb2e4d38d099363f8724769cb",
     "features": "0c9977a74bf90504b45ab35bb41b6c77d3b6cde9cf8035b7086ea8fa612a0434",
     "HGT": "e06679bbc6eeeb0b0cb32433bf3fd203232eb75221b442c7d943c7910e4e7f2a",
     "height_TGA": "892db56dcc0a1778b138f8528e7c520d48fb552640caa5176acf5da25a9058f0",
     "ground": "8c11d77c9616061f5bd10d824b45a38aafd00a359766e40c6aa636f7ce296eff"
   },
   "published_artifacts": {
-    "CURRENT-REGION-CROSSWALK.json": "4ac02a366b0a1e03e7a336781c34a5b080260a5a1be3696ce9b0ffce7321f122",
-    "ORIGINAL-GRID-REGION-MERGES.json": "f14e41e8dabbe48a33469ad840badef26a59fea2ddd135bc638e900b632ae5a9",
-    "POSTSCALE-GEOMETRY-DELTAS.json": "92544bd9e1d14485e6e9e57413dfcad99dddc1aba96a1ce8a07b3d4e6048c1a9",
-    "regions-review.png": "0c06d69ddd35e097edb11763b3c08e8f8671b46676ecc78cda23b84404ada75b",
-    "terrain-review.png": "ba1cd70fb322683574c3f274ae3c8ca6129a6e54d9a8c591ef50f188db758622",
+    "CURRENT-REGION-CROSSWALK.json": "366bf20396fed0643f03192cb18989f609b8e22e0d119e273d8ee4fe11091cf2",
+    "ORIGINAL-GRID-REGION-MERGES.json": "bd187f355233e5df11faa890910100bcad0d5383b253c01258a1a95445d2eb3c",
+    "POSTSCALE-GEOMETRY-DELTAS.json": "5f2f1f359f05e8be5f0272aadbc509be0a4e0da98533ce35e7dcc457ba400691",
+    "regions-review.png": "1a25fad168503ee98cd7cf1233987aebfb6a02eb6f4fef5cadf7e0dd52ba6464",
+    "terrain-review.png": "90adea40ec29a1985cbfe122493a8a393d27b1613691f017ca13fe8bcc59deab",
     "POSTSCALE-FEATURE-DELTA.json": "824477951d81fbc14c383da891e32a3214f7c5a01ae98acbe239f5965e6b3fc7",
-    "SELECTED-AND-HELD-DISTRICTS.json": "00dfa9195d63c1973d1cdc687585383ee7445f0bb1fba2ec3af74cfd48795399",
+    "SELECTED-AND-HELD-DISTRICTS.json": "8f3cb6fd91e04d5f63bc26260fcb20fa69516839938181dfcb4e57c0d56ba150",
     "serres-gallipoli-review.png": "a9150c7e47a2394750b2b0139e281495df82fdefda685cd2008f9f634347a2bd"
   },
   "remaining": [
-    "Actual R7 editor load after the pending user save/close answer",
-    "Further justified Old World regional review and substantial density refinement;102 retirements are not whole-map completion",
-    "Eight held district proposals,16 inherited own-region gaps and the Opitergium767 static-route limitation remain explicit",
-    "Global text-consumer inventory rejected as blocked by policy; not repeated or recreated",
-    "Native cache compilation, navigation, campaign start, end-turn, save/reload and battle checks are unrun",
-    "Quarterly authoring is not native activation;1180 summer/0.50 fixtures and 54 unknown official starting fields are unchanged"
+    "Actual R8 editor load awaits the existing unanswered save/close question; do not close user editors on silence",
+    "Further reviewed Old World region consolidation is needed; 105 retirements are not global density completion",
+    "Tanis776/Mansura572, Taranto143/144 and the full Calabrian union remain held; western Sicily is a separate proposal",
+    "Inherited own-region and route limitations remain documented; static masks do not prove native navigation",
+    "Global text-consumer inventory was rejected as blocked by policy and is not repeated",
+    "Native cache/campaign, movement, end-turn, save/reload and battle checks remain unrun for R8",
+    "Quarterly authoring/projection is disabled tooling; native 1180 summer/0.50 and 54 unknown official starting fields remain unchanged"
   ],
   "metadata_revision": 1,
   "R5_geographic_correction": {
@@ -129,16 +132,11 @@
     "unchanged_other_city_profiles": 1747
   },
   "metadata_correction": {
-    "source": "Fresh source102 current-index derivation with all R6 snapshots and original pins preserved",
-    "current_coordinate_receipt": "1e5c02a5ed64f98c64473ecb542db72155a3f5debf8ebd6779c29f63c3ed6f33",
-    "changed_sealed_annotations": [
-      1137,
-      1428
-    ],
-    "all_original_pin_objects_preserved": true,
+    "source": "Fresh current-index derivation; original lineage and all 302 payloads retained",
+    "coordinate_delivery": "d45557c690f0e0a9acce6b2935bc25ddf06b074eaf733e9cb5793268d8cbb9fb",
     "native_actor_headers_or_unit_bytes_changed": false
   },
-  "inherited_R4_access_scope": "Prior R4 full 580-port and R6 all 578-port records remain evidence; current port records, features and water are byte-exact. Native movement remains unrun.",
+  "inherited_R4_access_scope": "Historical R4/R6 port evidence retained; R8 has 576 current ports with nominated Nile changes independently checked. Native navigation remains unrun.",
   "frozen_R5_manifest": "f157ace28fd7b4d7e9658d43c924425b9a9032b2f72ee78441523510730680f1",
   "R6_selected_unions": {
     "783": 71,
@@ -202,5 +200,19 @@
     "all_water_exact": true,
     "port_moves": 0,
     "new_crossings": 0
+  },
+  "publication_parent_commit": "2c7d5ea82321fcb7c7fc2d300f5cd0794e0bbf7b",
+  "frozen_R7_manifest": "c9aae7a70c4219d2e825228398f5dd8d58ba4acbbb71cceb22ca0eb462a7eb1b",
+  "R8_selected_unions": {
+    "684": 573,
+    "700": 568,
+    "860": 566
+  },
+  "R8_physical_delta": {
+    "changed_nodes": 0,
+    "all_old_platforms_retained": true,
+    "site573_adopts_existing684_town_and_port": true,
+    "old573_full_profile_archived": true,
+    "coasts_features_water_unchanged": true
   }
 }
