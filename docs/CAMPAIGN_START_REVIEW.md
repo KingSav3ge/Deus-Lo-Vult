@@ -1,3 +1,5 @@
+> Current schedule (Ian, 2026-11-02 17:47 UTC): **1060,1100,1180 / 1225,1280,1330 / 1380,1428,1444**. Summer 1180 is the campaign under development. Prior bookmark discussions below are historical; their dated evidence is not retimed. See [the migration contract](../docs/CAMPAIGN_SELECTION_1747.md).
+
 # Dated campaign starting-state review
 
 Current entrypoint: `campaigns/start-plans/1066-english-pilot-02.json`, the

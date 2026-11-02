@@ -24,7 +24,7 @@ class BuildProvenanceTests(unittest.TestCase):
         out=self.build();record=b.read(out,'BUILD.json');record['inputs'][b.OVERLAY+'descr_strat.txt']='0'*64
         with self.assertRaisesRegex(ValueError,'owner receipt differs'):a.verify(self.root,out,record)
     def test_output_tamper_and_missing_source_reject(self):
-        out=self.build();p=out/'campaign_1066/scenario-inputs.json';p.write_bytes(p.read_bytes()+b' ')
+        out=self.build();p=out/'campaign_1060/scenario-inputs.json';p.write_bytes(p.read_bytes()+b' ')
         with self.assertRaisesRegex(ValueError,'outputs byte mismatch'):a.verify(self.root,out)
         (self.root/(b.OVERLAY+'descr_events.txt')).unlink()
         with self.assertRaisesRegex(ValueError,'missing inputs'):a.verify(self.root,out)

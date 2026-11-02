@@ -1,3 +1,5 @@
+> Current schedule (Ian, 2026-11-02 17:47 UTC): **1060,1100,1180 / 1225,1280,1330 / 1380,1428,1444**. Summer 1180 is the campaign under development. Prior bookmark discussions below are historical; their dated evidence is not retimed. See [the migration contract](../docs/CAMPAIGN_SELECTION_1747.md).
+
 # Campaign files and events workstream
 
 ## Accepted campaign selection
@@ -6,9 +8,9 @@ Ian selected these nine campaign years and DLVA era labels:
 
 | Era | Years |
 | --- | --- |
-| Early Medieval | 1066, 1096, 1185 |
-| Middle Medieval | 1220, 1280, 1337 |
-| Late Medieval | 1378, 1415, 1444 |
+| Early Medieval | 1060, 1100, 1180 |
+| Middle Medieval | 1225, 1280, 1330 |
+| Late Medieval | 1380, 1428, 1444 |
 
 The selected year is a design decision, not a qualified native scenario. Exact months/days remain open. The assistant's proposed 1282 replacement was not accepted; retain 1280. The Ming-focused 1368 alternative was withdrawn after the map correction.
 
@@ -29,7 +31,7 @@ Ian authorized campaign file and event development. Implement candidate scenario
 
 ## Current inspection
 
-The canonical native campaign is data/world/maps/campaign/Ascendance_Editing. It remains the summer-1180 editing fixture. Relabelling its year does not establish a researched bookmark.
+The canonical native campaign is data/world/maps/campaign/Ascendance_Editing. Ian now selects the existing summer-1180 map as the 1180 campaign under development. Its placeholders require dated evidence or explicit holds; the selection does not certify them or native gameplay.
 
 The inspected default overlay has runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_events.txt containing only a comment that no unported donor events are installed. Existing event title/string/history resources and historical-registry/formation-event-designs.json are inputs to inspect, not evidence of connected runtime event execution.
 
@@ -40,12 +42,12 @@ No campaign script was found in the inspected recursive main file list. Determin
 1. Audit the current campaign format, calendar/turn mapping, faction lifecycle requirements, event resources, formation-event designs and runtime adapter entry points. Record supported syntax and genuine gaps.
 2. Build a reusable candidate scenario layout and a sourced event catalogue for all nine selected years. Use stable event/bookmark IDs, date precision, evidence links, uncertainty and represented actor/region references.
 3. Implement portable validation for duplicate IDs, invalid dates, missing source/actor/region joins, starting-state contradictions, dependency gates and event reuse. Add meaningful regression cases for identified failure modes.
-4. Develop substantive scenario batches, starting with 1066, 1096 and 1185, followed by 1220/1280/1337 and 1378/1415/1444. Research actual rulers, holdings, diplomacy, armies, religions and institutions. Keep unsupported or unresearched values explicit.
+4. Develop substantive scenario batches, starting with the summer 1180 development campaign, then 1060/1100/1225/1280/1330/1380/1428/1444. Research actual rulers, holdings, diplomacy, armies, religions and institutions. Keep unsupported or unresearched values explicit.
 5. Implement event logic only against verified engine support. Separate historical context, deterministic calendar notices and conditional gameplay events. Define applicability, prerequisites, one-time/persistent state, ordering and missing-actor behavior. Test pre-start, boundary, post-event and restart/reload semantics portably where meaningful. Do not force historical battles, victories, political unions or territorial transfers solely because their historical date arrives.
 6. Connect the highest-confidence candidate to a reproducible builder/validator, then expand coverage. Keep prospective native outputs separate from the canonical fixture and default overlay.
 7. Update this branch's ledger, one draft PR and the Forge item with exact commits, changed paths, completed checks, blockers and concrete next steps. Avoid repeating completed research or checks without a reason.
 
-## Historical research leads
+## Preserved historical research leads from the superseded selection
 
 These are proposed anchors from the planning conversation, not fixed campaign dates or verified event implementations:
 

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "REQUEST-1180-STARTING-CONDITIONS-1747",
+  "bookmark_id": "campaign_1180",
+  "development_season": "summer",
+  "exact_start_date": null,
+  "status": "dated_evidence_required_placeholders_not_certified",
+  "authority": "Ian, 2026-11-02 17:47 UTC; current map is the 1180 campaign under development",
+  "campaign_config_owner": "Campaigns",
+  "canonical_native_writer": "01a18f92-6e0e-73a3-8bc6-d536537320fd",
+  "evidence_owners": {
+    "factions_personalities": "F&P task prefix 01a19ce7; stable dated political identities and native actor proposals",
+    "history": "01a19a2a-e9a8-7376-935c-115c6495d0f0; sources, chronology, confidence and limits"
+  },
+  "requirements": [
+    {"field": "holdings", "status": "unresolved", "need": "Summer-1180 crown and local-government evidence tied to stable place IDs; claims, port access and shared crown do not certify a whole region."},
+    {"field": "rulers", "status": "unresolved", "need": "Dated ruler role, entity ID, co-rule, title and succession bounds. Separate crown, appanage and native faction slot."},
+    {"field": "capitals", "status": "coordinated_integrator_review", "need": "Link the integrator's 1180 capital corrections and accepted citations; distinguish governmental capital, itinerant court, character position and settlement order."},
+    {"field": "armies", "status": "unresolved", "need": "Dated strength, composition and deployment only where supported; unknown is null, never zero or a copied sandbox stack."},
+    {"field": "diplomacy", "status": "unresolved", "need": "Dated diplomatic relations with source scope; no automatic later alliance or historical outcome."},
+    {"field": "institutions_and_religion", "status": "unresolved", "need": "Field-scoped summer-1180 evidence; native mechanics require a separately verified adapter."}
+  ],
+  "required_evidence_fields": ["stable_entity_or_place_id", "date_or_interval", "political_layer", "source_url_or_record", "locator", "access", "confidence", "limits", "unresolved_questions"],
+  "map_binding": {"accepted_successor_hash": null, "instruction": "Bind to the integrator's explicitly accepted successor. R11 Brittany/Navarra is private construction, not an assumed accepted campaign crosswalk."},
+  "automatic_ownership_assignment": false,
+  "retime_prior_research": false,
+  "native_activation": false,
+  "competing_config_or_native_writes": false
+}

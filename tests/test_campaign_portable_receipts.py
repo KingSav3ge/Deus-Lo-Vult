@@ -31,7 +31,7 @@ class PortableCampaignReceipts(unittest.TestCase):
         output = Path(self.tmp.name)/'cp1252'
         with mock.patch.object(Path, 'open', cp1252_open):
             self.assertEqual(b.build(self.root, output), (9, 22))
-            self.assertEqual(a.verify(self.root, output), {'inputs': 36, 'outputs': 9})
+            self.assertEqual(a.verify(self.root, output), {'inputs': 43, 'outputs': 9})
         data = (output/'campaign_1444/scenario-inputs.json').read_bytes()
         self.assertIn('\u0142'.encode('utf-8'), data)
         json.loads(data.decode('utf-8'))
@@ -43,13 +43,13 @@ class PortableCampaignReceipts(unittest.TestCase):
         b.build(self.root, posix)
         with mock.patch.object(Path, 'relative_to', windows_relative), mock.patch.object(Path, 'open', cp1252_open):
             self.assertEqual(b.build(self.root, windows), (9, 22))
-            self.assertEqual(a.verify(self.root, windows), {'inputs': 36, 'outputs': 9})
+            self.assertEqual(a.verify(self.root, windows), {'inputs': 43, 'outputs': 9})
         def files(root):
             return {p.relative_to(root).as_posix(): p.read_bytes() for p in root.rglob('*.json')}
         self.assertEqual(len(files(posix)), 10)
         self.assertEqual(files(posix), files(windows))
         receipt = json.loads((windows/'BUILD.json').read_bytes())
-        self.assertEqual(len(receipt['inputs']), 36)
+        self.assertEqual(len(receipt['inputs']), 43)
         self.assertTrue(all('\\' not in path for path in receipt['inputs'] | receipt['outputs']))
 
 

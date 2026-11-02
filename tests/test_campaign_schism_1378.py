@@ -21,6 +21,6 @@ class SchismTests(unittest.TestCase):
         s={x['id']:x for x in b.read(self.root,'campaigns/events/sources.json')}
         self.assertEqual(s['CES-036']['kind'],'primary_transcription');self.assertEqual(s['CES-037']['kind'],'translated_primary_excerpt');self.assertEqual(s['CES-038']['kind'],'critical_editorial_chronology')
     def test_bundle_preserves_null_start_and_no_native_state(self):
-        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,22));d=b.read(out,'campaign_1378/scenario-inputs.json')
+        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,22));d=b.reference_review(self.root,'campaign_1378')
         self.assertEqual(d['historical_research'][0]['packet']['id'],self.packet()['id']);self.assertIsNone(d['scenario']['exact_start_date']);self.assertTrue(all(x is None for x in d['scenario']['starting_state'].values()))
 if __name__=='__main__':unittest.main()

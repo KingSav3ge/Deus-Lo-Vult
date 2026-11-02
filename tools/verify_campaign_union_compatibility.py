@@ -19,7 +19,7 @@ from verify_research_packets import (
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = '61422607177de62a4ea4b076778196146d21be43'
-YEARS = (1066, 1096, 1185, 1220, 1280, 1337, 1378, 1415, 1444)
+YEARS = (1060, 1100, 1180, 1225, 1280, 1330, 1380, 1428, 1444)
 ERAS = ('early_medieval',) * 3 + ('middle_medieval',) * 3 + ('late_medieval',) * 3
 UNION = 'historical-registry/research/union-faction-design/'
 ENTITY_IDS = {'DLVA-0052', 'DLVA-0365', 'DLVA-0105', 'DLVA-0130', 'DLVA-0271', 'DLVA-0277', 'DLVA-0278'}

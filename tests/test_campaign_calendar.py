@@ -194,7 +194,7 @@ class CalendarBuilderTests(unittest.TestCase):
     def test_annual_and_legacy_modes_are_explicit(self):
         self.change_policy(selected_mode="annual_1tpy", fixture_mode="annual_1tpy")
         self.change_scale("1.00")
-        preview = base.b.calendar_preview(self.root, "campaign_1066", "1066-01-07")
+        preview = base.b.calendar_preview(self.root, "campaign_1060", "1060-01-07")
         self.assertEqual(len(preview["calendar"]["first_year_windows"]), 1)
 
     def test_absent_policy_preserves_old_workflow_and36inputs(self):
@@ -202,13 +202,13 @@ class CalendarBuilderTests(unittest.TestCase):
         (self.root / "tools/campaign_calendar.py").unlink()
         output = Path(self.tmp.name) / "legacy"
         base.b.build(self.root, output)
-        self.assertEqual(a.verify(self.root, output), {"inputs": 36, "outputs": 9})
+        self.assertEqual(a.verify(self.root, output), {"inputs": 43, "outputs": 9})
         self.assertNotIn("calendar_contract", base.b.read(output, "BUILD.json"))
 
     def test_quarter_build_and_independent38input_receipt(self):
         output = Path(self.tmp.name) / "quarter"
         self.assertEqual(base.b.build(self.root, output), (9, 22))
-        self.assertEqual(a.verify(self.root, output), {"inputs": 38, "outputs": 9})
+        self.assertEqual(a.verify(self.root, output), {"inputs": 45, "outputs": 9})
         for path in output.glob("campaign_*/scenario-inputs.json"):
             row = json.loads(path.read_text(encoding="utf-8"))
             self.assertEqual(row["review_calendar"]["turns_per_year"], 4)
@@ -219,29 +219,29 @@ class CalendarBuilderTests(unittest.TestCase):
     def test_exact_review_proposal_does_not_select_bookmark_date(self):
         path = self.root / "config/campaign-bookmarks.json"
         before = path.read_bytes()
-        preview = base.b.calendar_preview(self.root, "campaign_1066", "1066-01-07")
+        preview = base.b.calendar_preview(self.root, "campaign_1060", "1060-01-07")
         self.assertIsNone(preview["official_start_date"])
-        self.assertEqual(preview["calendar"]["event_windows"][0]["possible_first_turn"], 3)
+        self.assertEqual(preview["calendar"]["event_windows"], [])
         self.assertEqual(path.read_bytes(), before)
 
-    def test_wrong_year_and_superseded1428_rejected(self):
-        for bookmark, date in [("campaign_1066", "1096-01-07"), ("campaign_1415", "1428-01-07"), ("campaign_1428", "1428-01-07")]:
+    def test_wrong_year_and_superseded_bookmarks_rejected(self):
+        for bookmark, date in [("campaign_1060", "1096-01-07"), ("campaign_1415", "1428-01-07"), ("campaign_1066", "1066-01-07")]:
             with self.assertRaises(ValueError):
                 base.b.calendar_preview(self.root, bookmark, date)
 
     def test_invalid_bookmark_day_rejected(self):
         with self.assertRaises(ValueError):
-            base.b.calendar_preview(self.root, "campaign_1066", "1066-02-29")
+            base.b.calendar_preview(self.root, "campaign_1060", "1060-02-30")
 
     def test_configured_bookmark_date_used_without_proposal(self):
-        for relative in ["config/campaign-bookmarks.json", "campaigns/scenarios/campaign_1066.json"]:
+        for relative in ["config/campaign-bookmarks.json", "campaigns/scenarios/campaign_1060.json"]:
             path = self.root / relative
             data = json.loads(path.read_text(encoding="utf-8"))
-            (data["selected_bookmarks"][0] if "selected_bookmarks" in data else data)["exact_start_date"] = "1066-01-07"
+            (data["selected_bookmarks"][0] if "selected_bookmarks" in data else data)["exact_start_date"] = "1060-01-07"
             path.write_text(json.dumps(data), encoding="utf-8")
-        preview = base.b.calendar_preview(self.root, "campaign_1066")
+        preview = base.b.calendar_preview(self.root, "campaign_1060")
         self.assertEqual(preview["calendar"]["date_origin"], "official_start")
-        self.assertEqual(preview["calendar"]["historical_start"], "1066-01-07")
+        self.assertEqual(preview["calendar"]["historical_start"], "1060-01-07")
 
     def test_missing_calendar_module_is_not_silent_fallback(self):
         (self.root / "tools/campaign_calendar.py").unlink()
@@ -268,12 +268,12 @@ class CalendarBuilderTests(unittest.TestCase):
 
     def test_cli_preview_keeps_calendar_inert(self):
         result = subprocess.run([sys.executable, "-B", str(self.root / "tools/build_campaign_candidates.py"),
-            "--root", str(self.root), "--review-bookmark", "campaign_1066", "--review-date", "1066-01-07"],
+            "--root", str(self.root), "--review-bookmark", "campaign_1060", "--review-date", "1060-01-07"],
             capture_output=True, text=True, encoding="utf-8", timeout=20)
         self.assertEqual(result.returncode, 0, result.stderr)
         row = json.loads(result.stdout)
         self.assertIsNone(row["calendar"]["native_adapter"])
-        self.assertFalse(row["calendar"]["event_windows"][0]["execute"])
+        self.assertEqual(row["calendar"]["event_windows"], [])
 
     def test_integrated_reporting_all_quarter_fixtures_compatible(self):
         if not (ROOT / "tools/review_campaign_quarters.py").is_file():
@@ -283,7 +283,7 @@ class CalendarBuilderTests(unittest.TestCase):
         self.change_scale("0.25")
         plan = Path(self.tmp.name) / "plan.json"
         plan.write_text(json.dumps({"calendar_design": {"turns_per_year": 4, "months_per_turn": 3},
-            "bookmark_date_proposal": {"date": "1066-01-07"}, "proposed_review_date": "1066-01-07",
+            "bookmark_date_proposal": {"date": "1060-01-07"}, "proposed_review_date": "1060-01-07",
             "source_baseline": "8dc1c13dfac785e01655b0983553aa0408410081"}), encoding="utf-8")
         result = q.review(ROOT / "tools/review_campaign_start.py", self.root, plan, self.root / (base.b.OVERLAY + "descr_strat.txt"))
         self.assertEqual(result["compatibility"], "no_conflicts_observed")

@@ -92,7 +92,7 @@ class CampaignTests(unittest.TestCase):
         self.assertEqual([b.research_status(c,d) for d in ['1066-10-14','1066-10-15','1066-11-01','1066-12-24','1066-12-25']],['before_possible_window','uncertain_occurrence_within_window','uncertain_occurrence_within_window','uncertain_occurrence_within_window','after_possible_window'])
     def test_research_bundle_preserves_unknown_ruler(self):
         out=Path(self.tmp.name)/'out';b.build(self.root,out)
-        d=b.read(out,'campaign_1066/scenario-inputs.json')
+        d=b.reference_review(self.root,'campaign_1066')
         self.assertIsNone(d['scenario']['starting_state']['rulers'])
         self.assertEqual(len(d['historical_research'][0]['packet']['claims']),7)
         self.assertTrue(all(c['status']=='start_unresolved' for c in d['historical_research'][0]['date_review']))
@@ -123,7 +123,7 @@ class CampaignTests(unittest.TestCase):
         self.research_mutate(lambda d:d['claims'][0]['date'].update(earliest='1035-01-05',latest='1035-01-05'));self.rejected()
     def test_b3_bundle_is_evidence_not_native_state(self):
         out=Path(self.tmp.name)/'out';b.build(self.root,out)
-        d=b.read(out,'campaign_1066/scenario-inputs.json')
+        d=b.reference_review(self.root,'campaign_1066')
         self.assertEqual(sum(len(x['packet']['claims']) for x in d['historical_research']),13)
         self.assertTrue(d['engine_audit']['native_adapter_blocked'])
         self.assertTrue(all(v is None for v in d['scenario']['starting_state'].values()))
@@ -148,7 +148,7 @@ class CampaignTests(unittest.TestCase):
         self.mutate(lambda d:next(x for x in d if x['id']=='CE-1096-BOLOGNA-LETTER').update(region_ids=['Bologna_Invented_Province']));self.rejected()
     def test_b4_packet_applies_only_to1096(self):
         out=Path(self.tmp.name)/'out';b.build(self.root,out)
-        a=b.read(out,'campaign_1066/scenario-inputs.json');c=b.read(out,'campaign_1096/scenario-inputs.json')
+        a=b.reference_review(self.root,'campaign_1066');c=b.reference_review(self.root,'campaign_1096')
         self.assertEqual(len(a['historical_research']),2)
         self.assertEqual([x['packet']['id'] for x in c['historical_research']],['CR-1096-PAPAL-INSTITUTIONS'])
         self.assertTrue(all(v is None for v in c['scenario']['starting_state'].values()))

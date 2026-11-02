@@ -41,7 +41,7 @@ class CalendarReadsetTests(unittest.TestCase):
 
     def test_selected_calendar_inputs_are_recorded_without_native_promotion(self):
         report = self.review()
-        self.assertEqual(len(report["input_sha256"]), 38)
+        self.assertEqual(len(report["input_sha256"]), 45)
         for relative in CALENDAR_INPUTS:
             self.assertEqual(report["input_sha256"][relative], b.sha(self.root / relative))
         self.assertEqual(report["calendar_audit"]["selected_calendar"]["turns_per_year"], 4)
@@ -54,7 +54,7 @@ class CalendarReadsetTests(unittest.TestCase):
     def test_absent_policy_keeps_legacy_readset_even_if_unused_module_remains(self):
         (self.root / "config/campaign-calendar.json").unlink()
         report = self.review()
-        self.assertEqual(len(report["input_sha256"]), 36)
+        self.assertEqual(len(report["input_sha256"]), 43)
         self.assertTrue(CALENDAR_INPUTS.isdisjoint(report["input_sha256"]))
         self.assertNotIn("calendar_contract", report["calendar_audit"])
         self.assertEqual(report["calendar_audit"]["observed_timescale"], "0.50")
@@ -78,7 +78,7 @@ class CalendarReadsetTests(unittest.TestCase):
                             model_changed["input_sha256"]["tools/campaign_calendar.py"])
         self.assertEqual(model_changed["input_sha256"]["tools/campaign_calendar.py"],
                          b.sha(model_path))
-        self.assertEqual(len(model_changed["input_sha256"]), 38)
+        self.assertEqual(len(model_changed["input_sha256"]), 45)
 
 
 if __name__ == "__main__":

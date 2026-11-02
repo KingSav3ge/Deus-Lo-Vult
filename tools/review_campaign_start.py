@@ -284,6 +284,9 @@ def review(root, plan_path, review_date=None, target_path=None, migration_path=N
     scenarios, events, calendar = builder.load_validate(root)
     bookmarks = read(root / "config/campaign-bookmarks.json")["selected_bookmarks"]
     selected = unique(bookmarks, "id")
+    references=builder.reference_scenarios(root)
+    is_reference=plan["bookmark_id"] in references
+    selected.update(references)
     registry = unique(read(root / "historical-registry/faction-registry.json")["records"], "id")
     source_path = root / "CURRENT-REGION-CROSSWALK.json"
     target_path = Path(target_path).resolve() if target_path else source_path
@@ -343,7 +346,8 @@ def review(root, plan_path, review_date=None, target_path=None, migration_path=N
         fixed += ["config/campaign-calendar.json", "tools/campaign_calendar.py"]
     inputs = fixed + [p.relative_to(root).as_posix() for folder in ["campaigns/scenarios", "campaigns/events", "campaigns/research"]
                       for p in sorted((root / folder).glob("*.json"))]
-    report = {"schema_version": 1, "status": "offline_starting_state_review_only",
+    report = {"schema_version": 1, "status": "superseded_bookmark_review_only" if is_reference else "offline_starting_state_review_only",
+              "candidate_scope": "superseded_bookmark_only" if is_reference else "selected_bookmark",
               "source_baseline": plan["source_baseline"], "source_identity_note": "supplied plan identity; input hashes are fresh, no remote-HEAD attestation",
               "plan_id": plan["id"], "plan_sha256": sha(plan_path), "tool_sha256": sha(Path(__file__)),
               "input_sha256": {p: sha(root / p) for p in sorted(inputs)},

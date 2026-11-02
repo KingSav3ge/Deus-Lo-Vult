@@ -20,7 +20,7 @@ class CurialJustice1378Tests(unittest.TestCase):
         path='campaigns/events/sources.json';(self.root/path).write_text(json.dumps([x for x in b.read(self.root,path) if x['id']!='CES-060']))
         with self.assertRaises(ValueError):b.load_validate(self.root)
     def test_bundle_has_packet_without_extra_execution_or_state(self):
-        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,22));d=b.read(out,'campaign_1378/scenario-inputs.json');self.assertEqual(len(d['timeline']),2);self.assertEqual(len(d['historical_research']),2)
+        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,22));d=b.reference_review(self.root,'campaign_1378');self.assertEqual(len(d['timeline']),2);self.assertEqual(len(d['historical_research']),2)
         self.assertEqual(d['historical_research'][1]['packet']['id'],self.packet()['id']);self.assertTrue(d['engine_audit']['native_adapter_blocked']);self.assertIsNone(d['scenario']['exact_start_date']);self.assertTrue(all(x is None for x in d['scenario']['starting_state'].values()))
         self.assertTrue(all(c['native_actor_id'] is None and not c['automatic_assignment'] for c in self.packet()['claims']))
 if __name__=='__main__':unittest.main()

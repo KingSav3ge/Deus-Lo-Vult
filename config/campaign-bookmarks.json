@@ -1,12 +1,14 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "selection_status": "nine_campaign_years_selected_exact_dates_and_native_scenarios_pending",
-  "user_direction": "Use nine campaigns, grouped under the user's DLVA era labels: Early Medieval 1066,1096,1185; Middle Medieval 1220,1280,1337; Late Medieval 1378,1415,1444. Research significant historical events and starting conditions for each year. Exact dates and historical outcomes remain unselected.",
+  "user_direction": "Ian, 2026-11-02 17:47 UTC: Early 1060,1100,1180; Middle 1225,1280,1330; Late 1380,1428,1444. The currently worked-on map is the 1180 campaign under development, retaining summer 1180. Existing placeholders are not certified historical starting conditions.",
   "installed_editor_baseline": {
     "campaign": "Ascendance_Editing",
     "start_date": "1180 summer",
-    "purpose": "Existing 1180 editing fixture retained in the current V3 source",
-    "approved_as_final_playable_bookmark": false
+    "purpose": "Current map is the selected summer 1180 campaign under development; source placeholders require dated evidence or explicit holds.",
+    "approved_as_final_playable_bookmark": false,
+    "campaign_role": "selected_1180_campaign_under_development",
+    "historical_placeholders_certified": false
   },
   "registry_research_snapshots": [
     "1000-01-01",
@@ -23,9 +25,8 @@
         1066
       ],
       "exact_start_date": null,
-      "status": "year_selected_exact_date_pending",
-      "world_state_decision": "Choose the pre-invasion, invasion or post-conquest situation; each requires a different starting political and military state.",
-      "selected_year": 1066
+      "status": "not_selected_reference_only",
+      "world_state_decision": "Choose the pre-invasion, invasion or post-conquest situation; each requires a different starting political and military state."
     },
     {
       "id": "first_crusade",
@@ -35,9 +36,8 @@
         1096
       ],
       "exact_start_date": null,
-      "status": "year_selected_exact_date_pending",
-      "world_state_decision": "Distinguish the call for crusade from expedition departure; the reference does not select an exact date or force an outcome.",
-      "selected_year": 1096
+      "status": "not_selected_reference_only",
+      "world_state_decision": "Distinguish the call for crusade from expedition departure; the reference does not select an exact date or force an outcome."
     },
     {
       "id": "western_schism",
@@ -46,9 +46,8 @@
         1378
       ],
       "exact_start_date": null,
-      "status": "year_selected_exact_date_pending",
-      "world_state_decision": "Choose the position before or after competing papal claims arise and research the corresponding religious and diplomatic state.",
-      "selected_year": 1378
+      "status": "not_selected_reference_only",
+      "world_state_decision": "Choose the position before or after competing papal claims arise and research the corresponding religious and diplomatic state."
     },
     {
       "id": "fall_constantinople",
@@ -74,34 +73,34 @@
       "id": "early_medieval",
       "label": "Early Medieval",
       "years": [
-        1066,
-        1096,
-        1185
+        1060,
+        1100,
+        1180
       ]
     },
     {
       "id": "middle_medieval",
       "label": "Middle Medieval",
       "years": [
-        1220,
+        1225,
         1280,
-        1337
+        1330
       ]
     },
     {
       "id": "late_medieval",
       "label": "Late Medieval",
       "years": [
-        1378,
-        1415,
+        1380,
+        1428,
         1444
       ]
     }
   ],
   "selected_bookmarks": [
     {
-      "id": "campaign_1066",
-      "year": 1066,
+      "id": "campaign_1060",
+      "year": 1060,
       "era": "early_medieval",
       "exact_start_date": null,
       "status": "year_selected_research_and_native_scenario_pending",
@@ -109,8 +108,8 @@
       "runtime_verified_playable": false
     },
     {
-      "id": "campaign_1096",
-      "year": 1096,
+      "id": "campaign_1100",
+      "year": 1100,
       "era": "early_medieval",
       "exact_start_date": null,
       "status": "year_selected_research_and_native_scenario_pending",
@@ -118,17 +117,18 @@
       "runtime_verified_playable": false
     },
     {
-      "id": "campaign_1185",
-      "year": 1185,
+      "id": "campaign_1180",
+      "year": 1180,
       "era": "early_medieval",
       "exact_start_date": null,
       "status": "year_selected_research_and_native_scenario_pending",
       "historical_anchor_status": "research_candidate_not_locked",
-      "runtime_verified_playable": false
+      "runtime_verified_playable": false,
+      "development_season": "summer"
     },
     {
-      "id": "campaign_1220",
-      "year": 1220,
+      "id": "campaign_1225",
+      "year": 1225,
       "era": "middle_medieval",
       "exact_start_date": null,
       "status": "year_selected_research_and_native_scenario_pending",
@@ -145,8 +145,8 @@
       "runtime_verified_playable": false
     },
     {
-      "id": "campaign_1337",
-      "year": 1337,
+      "id": "campaign_1330",
+      "year": 1330,
       "era": "middle_medieval",
       "exact_start_date": null,
       "status": "year_selected_research_and_native_scenario_pending",
@@ -154,8 +154,8 @@
       "runtime_verified_playable": false
     },
     {
-      "id": "campaign_1378",
-      "year": 1378,
+      "id": "campaign_1380",
+      "year": 1380,
       "era": "late_medieval",
       "exact_start_date": null,
       "status": "year_selected_research_and_native_scenario_pending",
@@ -163,8 +163,8 @@
       "runtime_verified_playable": false
     },
     {
-      "id": "campaign_1415",
-      "year": 1415,
+      "id": "campaign_1428",
+      "year": 1428,
       "era": "late_medieval",
       "exact_start_date": null,
       "status": "year_selected_research_and_native_scenario_pending",
@@ -195,6 +195,78 @@
       "year": 1368,
       "status": "withdrawn",
       "context": "Ming-focused alternative withdrawn after the user's map-extent correction."
+    }
+  ],
+  "selection_authority": {
+    "date": "2026-11-02",
+    "time_utc": "17:47",
+    "quote": "1060, 1100, 1180 / 1225, 1280, 1330 / 1380, 1428, 1444; we'll consider the currently worked on map as the 1180 campaign and develop it as such.",
+    "supersedes": "earlier 17:43 schedule and prior 1415 selection",
+    "retime_previous_evidence": false
+  },
+  "superseded_bookmarks": [
+    {
+      "id": "campaign_1066",
+      "year": 1066,
+      "era": "early_medieval",
+      "scenario_file": "campaigns/scenarios/campaign_1066.json",
+      "scenario_sha256": "f61f87ec66749bd7fd98f48c13904a919d7a47cf9ee7d0a1747edd782d57dbd3",
+      "replacement_id": "campaign_1060",
+      "status": "superseded_research_reference_only"
+    },
+    {
+      "id": "campaign_1096",
+      "year": 1096,
+      "era": "early_medieval",
+      "scenario_file": "campaigns/scenarios/campaign_1096.json",
+      "scenario_sha256": "48a58eb151b6a424a44bd9bf9f94097246728baa3b4b3b452b8ad3b9d7dea461",
+      "replacement_id": "campaign_1100",
+      "status": "superseded_research_reference_only"
+    },
+    {
+      "id": "campaign_1185",
+      "year": 1185,
+      "era": "early_medieval",
+      "scenario_file": "campaigns/scenarios/campaign_1185.json",
+      "scenario_sha256": "fea421d9d83c1a09b5657fd242ba747ec73bb61bc85366aac5a3890af621c4eb",
+      "replacement_id": "campaign_1180",
+      "status": "superseded_research_reference_only"
+    },
+    {
+      "id": "campaign_1220",
+      "year": 1220,
+      "era": "middle_medieval",
+      "scenario_file": "campaigns/scenarios/campaign_1220.json",
+      "scenario_sha256": "3fbbf29ce130d311ec161243160a4dad21a60953c9b4da7da275619c9d901496",
+      "replacement_id": "campaign_1225",
+      "status": "superseded_research_reference_only"
+    },
+    {
+      "id": "campaign_1337",
+      "year": 1337,
+      "era": "middle_medieval",
+      "scenario_file": "campaigns/scenarios/campaign_1337.json",
+      "scenario_sha256": "d581495603944b195885e655307c7e3a7369029f183e33e570c529eb789b126c",
+      "replacement_id": "campaign_1330",
+      "status": "superseded_research_reference_only"
+    },
+    {
+      "id": "campaign_1378",
+      "year": 1378,
+      "era": "late_medieval",
+      "scenario_file": "campaigns/scenarios/campaign_1378.json",
+      "scenario_sha256": "8b5635eb669c4674be61207c5ab22f9331bbf92c7b596c55cb2997faea0ddcb6",
+      "replacement_id": "campaign_1380",
+      "status": "superseded_research_reference_only"
+    },
+    {
+      "id": "campaign_1415",
+      "year": 1415,
+      "era": "late_medieval",
+      "scenario_file": "campaigns/scenarios/campaign_1415.json",
+      "scenario_sha256": "9e31866c26492b1a79c361c321eaa282f4f705c7a9cbf4ef81e6acdd088e3db6",
+      "replacement_id": "campaign_1428",
+      "status": "superseded_research_reference_only"
     }
   ]
 }

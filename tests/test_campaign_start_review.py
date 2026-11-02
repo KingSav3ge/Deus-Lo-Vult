@@ -84,6 +84,8 @@ class SourcePlanTests(unittest.TestCase):
         self.registry = b.unique(b.read(ROOT / "historical-registry/faction-registry.json")["records"], "id")
         self.bookmarks = b.read(ROOT / "config/campaign-bookmarks.json")["selected_bookmarks"]
         self.selected = b.unique(self.bookmarks, "id")
+        # This preserved pilot is a historical reference, not a selected start.
+        self.selected.update(b.load_builder(ROOT).reference_scenarios(ROOT))
         self.source_hash = b.sha(ROOT / "CURRENT-REGION-CROSSWALK.json")
 
     def validate(self, date="1066-07-01"):
@@ -153,7 +155,7 @@ class SourcePlanTests(unittest.TestCase):
         rows = b.actor_year_rows(self.registry, self.bookmarks)
         self.assertEqual(len(rows), 366 * 9)
         self.assertTrue(all(row["exact_date_validity"] == "unverified" and row["selected_native_actor"] is None for row in rows))
-        jerusalem = next(row for row in rows if row["entity_id"] == "DLVA-0165" and row["year"] == 1096)
+        jerusalem = next(row for row in rows if row["entity_id"] == "DLVA-0165" and row["year"] == 1060)
         self.assertEqual(jerusalem["research_screen"], "outside_approximate_bounds")
         self.assertFalse(jerusalem["automatic_assignment"])
 
@@ -165,7 +167,8 @@ class SourcePlanTests(unittest.TestCase):
         self.assertFalse(report["native_ready"])
         self.assertEqual(report["native_files_generated"], 0)
         self.assertEqual(report["fixtures"]["runtime_overlay"]["editor_unassigned_places_filled_by_rebels"], 1297)
-        self.assertEqual(sum(row["candidate_owner_entity_id"] is not None for row in territory), 4)
+        self.assertEqual(report["candidate_scope"], "superseded_bookmark_only")
+        self.assertEqual(sum(row["candidate_owner_entity_id"] is not None for row in territory), 0)
         self.assertTrue(all(row["candidate_owner_entity_id"] is None for row in territory if row["year"] != 1066))
 
     def test_ruler_transition_and_death_not_auto_selected(self):

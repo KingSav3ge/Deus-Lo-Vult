@@ -1,3 +1,5 @@
+> Current schedule (Ian, 2026-11-02 17:47 UTC): **1060,1100,1180 / 1225,1280,1330 / 1380,1428,1444**. Summer 1180 is the campaign under development. Prior bookmark discussions below are historical; their dated evidence is not retimed. See [the migration contract](../docs/CAMPAIGN_SELECTION_1747.md).
+
 # Historical campaign research in the unified source
 
 Nine review bundles carry18 research packets and22 inert event contexts. All54 starting-state fields,9 actual dates and9 engine seasons remain null; these are NOT playable bookmarks. Source records preserve edition/OCR, date, outcome and tenure uncertainty.025 is source-scope reviewed;026/027 also have bounded independent citation reviews. No automatic rulers, holdings, armies, allegiance, religion or executable events are added.

@@ -17,10 +17,10 @@ class AcceptanceTests(unittest.TestCase):
     b4_mutate=base.CampaignTests.b4_mutate
     def paired_start(self, value):
         self.mutate(lambda d:d['selected_bookmarks'][3].update(exact_start_date=value),'config/campaign-bookmarks.json')
-        self.mutate(lambda d:d.update(exact_start_date=value),'campaigns/scenarios/campaign_1220.json')
+        self.mutate(lambda d:d.update(exact_start_date=value),'campaigns/scenarios/campaign_1225.json')
     def paired_id(self, value):
         self.mutate(lambda d:d['selected_bookmarks'][3].update(id=value),'config/campaign-bookmarks.json')
-        self.mutate(lambda d:d.update(id=value),'campaigns/scenarios/campaign_1220.json')
+        self.mutate(lambda d:d.update(id=value),'campaigns/scenarios/campaign_1225.json')
     def test_duplicate_conflicting_calendar_start(self):
         p=self.root/b.NATIVE;p.write_text(p.read_text()+'\nstart_date 1066 winter\n');self.rejected()
     def test_duplicate_conflicting_calendar_scale(self):
@@ -30,13 +30,13 @@ class AcceptanceTests(unittest.TestCase):
     def test_commented_calendar_is_inert(self):
         p=self.root/b.NATIVE;p.write_text(p.read_text()+'\n; start_date 1066 winter\n');b.load_validate(self.root)
     def test_eventless_invalid_julian_day(self):
-        self.paired_start('1220-02-30');self.rejected()
+        self.paired_start('1225-02-30');self.rejected()
     def test_eventless_wrong_year(self):
-        self.paired_start('1221-01-01');self.rejected()
+        self.paired_start('1226-01-01');self.rejected()
     def test_eventless_wrong_date_type(self):
-        self.paired_start(1220);self.rejected()
+        self.paired_start(1225);self.rejected()
     def test_eventless_valid_configured_date(self):
-        self.paired_start('1220-02-29');b.load_validate(self.root)
+        self.paired_start('1225-02-28');b.load_validate(self.root)
     def test_absolute_id_cannot_escape_or_report_nine_for_eight(self):
         escaped=Path(self.tmp.name)/'escaped';out=Path(self.tmp.name)/'out';self.paired_id(str(escaped))
         with self.assertRaises(ValueError):b.build(self.root,out)
@@ -44,7 +44,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_relative_id_is_rejected_before_staging(self):
         self.paired_id('../escaped');self.rejected()
     def test_wrong_canonical_id_for_year(self):
-        self.paired_id('campaign_1220_alias');self.rejected()
+        self.paired_id('campaign_1225_alias');self.rejected()
     def test_builder_path_guard_survives_validation_bypass(self):
         scenarios,events,audit=b.load_validate(self.root);scenarios[3]['id']=str(Path(self.tmp.name)/'escaped')
         with mock.patch.object(b,'load_validate',return_value=(scenarios,events,audit)):
@@ -80,10 +80,10 @@ class AcceptanceTests(unittest.TestCase):
     def test_event_ordering_not_float(self):
         self.mutate(lambda d:d[0].update(ordering=1.5));self.rejected()
     def test_scenario_native_ready_not_zero(self):
-        self.mutate(lambda d:d.update(native_ready=0),'campaigns/scenarios/campaign_1220.json');self.rejected()
+        self.mutate(lambda d:d.update(native_ready=0),'campaigns/scenarios/campaign_1225.json');self.rejected()
     def test_year_not_float(self):
-        self.mutate(lambda d:d['selected_bookmarks'][3].update(year=1220.0),'config/campaign-bookmarks.json')
-        self.mutate(lambda d:d.update(year=1220.0),'campaigns/scenarios/campaign_1220.json');self.rejected()
+        self.mutate(lambda d:d['selected_bookmarks'][3].update(year=1225.0),'config/campaign-bookmarks.json')
+        self.mutate(lambda d:d.update(year=1225.0),'campaigns/scenarios/campaign_1225.json');self.rejected()
     def test_nonfinite_in_unused_field_is_rejected_globally(self):
         p=self.root/'campaigns/scenarios/campaign_1280.json'
         p.write_text(p.read_text().replace('"schema_version": 1','"ignored": Infinity, "schema_version": 1'))
@@ -106,7 +106,7 @@ class AcceptanceTests(unittest.TestCase):
         with mock.patch.object(b,'load_validate',return_value=(scenarios,events,audit)):
             with self.assertRaises(ValueError):b.build(self.root,Path(self.tmp.name)/'out')
     def test_group_years_match_accepted_selection(self):
-        self.mutate(lambda d:d['selected_campaign_groups'][1].update(years=[1220,1282,1337]),'config/campaign-bookmarks.json');self.rejected()
+        self.mutate(lambda d:d['selected_campaign_groups'][1].update(years=[1225,1282,1337]),'config/campaign-bookmarks.json');self.rejected()
 
 
 # Exact coordinator cases, each with a fresh setUp copy and both API/CLI checks.

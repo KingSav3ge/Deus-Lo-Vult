@@ -29,6 +29,7 @@ def required_inputs(root):
            'tools/build_campaign_candidates.py',
            'campaigns/events/catalogue.json','campaigns/events/sources.json'}
     fixed|={f'campaigns/scenarios/campaign_{year}.json' for year in candidates.YEARS}
+    fixed|={f'campaigns/scenarios/campaign_{year}.json' for year in candidates.SUPERSEDED}
     if (root/'config/campaign-calendar.json').exists():
         fixed|={'config/campaign-calendar.json','tools/campaign_calendar.py'}
     for relative in fixed:

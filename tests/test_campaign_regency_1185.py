@@ -24,7 +24,7 @@ class RegencyAttestationTests(unittest.TestCase):
         for c in b.read(self.root,'campaigns/research/1185-acre-charter.json')['claims']:self.assertEqual(c['date']['earliest'],'1185-06-01')
     def test_research_join_and_all_bundle_states_stay_blocked(self):
         out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,22))
-        d=b.read(out,'campaign_1185/scenario-inputs.json')
+        d=b.reference_review(self.root,'campaign_1185')
         self.assertEqual(d['historical_research'][-1]['packet']['id'],self.packet()['id'])
         for f in out.glob('*/scenario-inputs.json'):
             v=b.read(out,str(f.relative_to(out)))

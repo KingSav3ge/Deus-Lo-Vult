@@ -9,7 +9,8 @@ import re
 import tempfile
 import importlib.util
 
-YEARS = [1066, 1096, 1185, 1220, 1280, 1337, 1378, 1415, 1444]
+YEARS = [1060, 1100, 1180, 1225, 1280, 1330, 1380, 1428, 1444]
+SUPERSEDED = {1066: 1060, 1096: 1100, 1185: 1180, 1220: 1225, 1337: 1330, 1378: 1380, 1415: 1428}
 FIELDS = {'rulers', 'holdings', 'diplomacy', 'armies', 'institutions', 'religion'}
 NATIVE = 'data/world/maps/campaign/Ascendance_Editing/descr_strat.txt'
 OVERLAY = 'runtime-overlay/files/data/world/maps/campaign/imperial_campaign/'
@@ -52,10 +53,48 @@ def start_date(value, year):
     if value is not None and date_label(value)[:4] != str(year):
         raise ValueError('bookmark start date outside selected year')
 
+def reference_scenarios(root):
+    """Explicit immutable research references are not additional selected starts."""
+    config=read(root,'config/campaign-bookmarks.json')
+    if type(config.get('schema_version')) is not int or config['schema_version']!=2:
+        raise ValueError('campaign bookmark schema version2 required')
+    refs=config.get('superseded_bookmarks')
+    if type(refs) is not list or len(refs)!=len(SUPERSEDED):
+        raise ValueError('superseded bookmark inventory changed')
+    result={}
+    for ref,(year,replacement) in zip(refs,SUPERSEDED.items()):
+        expected={'id':f'campaign_{year}','year':year,'era':ERAS[[1066,1096,1185,1220,1280,1337,1378,1415,1444].index(year)],
+                  'scenario_file':f'campaigns/scenarios/campaign_{year}.json',
+                  'replacement_id':f'campaign_{replacement}','status':'superseded_research_reference_only'}
+        if type(ref) is not dict or set(ref)!=set(expected)|{'scenario_sha256'} or any(type(ref[k]) is not type(v) or ref[k]!=v for k,v in expected.items()):
+            raise ValueError('superseded bookmark identity or role changed')
+        raw=(root/ref['scenario_file']).read_bytes()
+        if type(ref['scenario_sha256']) is not str or hashlib.sha256(raw).hexdigest()!=ref['scenario_sha256']:
+            raise ValueError('superseded scenario bytes changed')
+        scenario=read(root,ref['scenario_file'])
+        if (scenario.get('id'),scenario.get('year'),scenario.get('era'))!=(ref['id'],year,ref['era']):
+            raise ValueError('superseded scenario identity changed')
+        result[ref['id']]=scenario
+    return result
+
+def scenario_shape(s):
+    fields(s,{'schema_version':int,'id':str,'year':int,'era':str,'native_ready':bool,'calendar_policy':str,'starting_state':dict,'unresearched_fields':list,'event_ids':list,'research_packet_ids':list},'scenario')
+    if s['schema_version']!=1 or 'exact_start_date' not in s or 'engine_start_season' not in s:
+        raise ValueError('missing scenario schema/calendar fields')
+    start_date(s['exact_start_date'],s['year'])
+    for key in ['unresearched_fields','event_ids','research_packet_ids']:
+        text_list(s[key],'scenario.'+key,ids=key!='unresearched_fields')
+
 def validate_input_shapes(root):
     """Reject malformed JSON before joins, truthiness checks or path generation."""
     config=read(root,'config/campaign-bookmarks.json')
     fields(config,{'selected_bookmarks':list,'selected_campaign_groups':list},'bookmarks')
+    development=config.get('installed_editor_baseline',{})
+    if (development.get('campaign_role')!='selected_1180_campaign_under_development'
+            or development.get('historical_placeholders_certified') is not False
+            or development.get('start_date')!='1180 summer'
+            or development.get('approved_as_final_playable_bookmark') is not False):
+        raise ValueError('1180 development contract altered')
     if len(config['selected_bookmarks']) != len(YEARS):
         raise ValueError('expected nine bookmarks')
     groups=config['selected_campaign_groups']
@@ -79,6 +118,7 @@ def validate_input_shapes(root):
         start_date(s['exact_start_date'],s['year'])
         for key in ['unresearched_fields','event_ids','research_packet_ids']:
             text_list(s[key],'scenario.'+key,ids=key!='unresearched_fields')
+    for scenario in reference_scenarios(root).values():scenario_shape(scenario)
     sources=read(root,'campaigns/events/sources.json')
     unique(sources)
     for s in sources:
@@ -333,9 +373,10 @@ def load_validate(root):
         raise ValueError('accepted nine years changed')
     unique(selected)
     scenarios = [read(root, f'campaigns/scenarios/campaign_{y}.json') for y in YEARS]
-    if {p.name for p in (root/'campaigns/scenarios').glob('*.json')} != {f'campaign_{y}.json' for y in YEARS}:
+    references=reference_scenarios(root)
+    if {p.name for p in (root/'campaigns/scenarios').glob('*.json')} != {f'campaign_{y}.json' for y in YEARS}|{key+'.json' for key in references}:
         raise ValueError('unexpected scenario file')
-    scenario_map = unique(scenarios)
+    scenario_map = unique(scenarios+list(references.values()))
     sources = unique(read(root, 'campaigns/events/sources.json'))
     events = unique(read(root, 'campaigns/events/catalogue.json'))
     registry = unique(read(root, 'historical-registry/faction-registry.json')['records'])
@@ -344,7 +385,13 @@ def load_validate(root):
     for s in sources.values():
         if not s['url'].startswith('https://') or not s['access'] or not s['limits'] or not s['locator']:
             raise ValueError('source provenance incomplete')
-    for b, s in zip(selected, scenarios):
+    for b,s in zip(selected,scenarios):
+        expected_season='summer' if b['year']==1180 else None
+        if b.get('development_season')!=expected_season or s.get('development_season')!=expected_season:
+            raise ValueError('selected development season changed')
+    for s in references.values():
+        if s.get('development_season') is not None:raise ValueError('historical reference gained development season')
+    for b, s in [(b,s) for b,s in zip(selected,scenarios)]+[(s,s) for s in references.values()]:
         if (s['id'],s['year'],s['era'],s['exact_start_date']) != (b['id'],b['year'],b['era'],b['exact_start_date']):
             raise ValueError('bookmark contradiction')
         if s['native_ready'] or s['engine_start_season'] is not None or s['calendar_policy'] != 'unresolved':
@@ -412,6 +459,29 @@ def calendar_preview(root, bookmark_id, proposed_date=None):
             'calendar':calendar.plan(bookmark_id,when,[events[eid] for eid in scenario['event_ids']],policy,
                 'explicit_review_proposal' if proposed_date is not None else 'official_start' if when else 'official_unresolved')}
 
+def review_bundle(root,s,events,engine):
+    bundle={'scenario':s,'status':'review_inputs_not_native_scenario','engine_audit':engine,
+            'timeline':[dict(event=events[eid],temporal_class=temporal_class(events[eid],s['exact_start_date'])) for eid in sorted(s['event_ids'], key=lambda eid:(events[eid]['date']['earliest'],events[eid]['ordering'],eid))]}
+    packets = {p['id']:p for p in [read(root, p.relative_to(root).as_posix()) for p in sorted((root/'campaigns/research').glob('*.json'))]}
+    bundle['historical_research'] = [dict(packet=packets[pid], date_review=[dict(claim_id=c['id'], status=research_status(c,s['exact_start_date'])) for c in packets[pid]['claims']]) for pid in s['research_packet_ids']]
+    if 'calendar_contract' in engine:
+        calendar,_=load_calendar(root)
+        bundle['review_calendar']=calendar.plan(s['id'],s['exact_start_date'],
+            [row['event'] for row in bundle['timeline']],engine['calendar_contract'],
+            'official_start' if s['exact_start_date'] else 'official_unresolved')
+    return bundle
+
+def reference_review(root,bookmark_id):
+    """Read retained dated evidence; never emit an extra campaign folder."""
+    root=Path(root).resolve()
+    _,events,engine=load_validate(root)
+    refs=reference_scenarios(root)
+    if bookmark_id not in refs:raise ValueError('unknown superseded reference')
+    result=review_bundle(root,refs[bookmark_id],events,engine)
+    result['status']='superseded_research_reference_not_selected_start'
+    result['replacement_id']=next(r['replacement_id'] for r in read(root,'config/campaign-bookmarks.json')['superseded_bookmarks'] if r['id']==bookmark_id)
+    return result
+
 def build(root, output):
     root=Path(root).resolve()
     scenarios, events, engine = load_validate(root)
@@ -434,15 +504,7 @@ def build(root, output):
             folder=stage/s['id']
             if folder.resolve().parent != stage.resolve(): raise ValueError('bundle path escapes stage')
             folder.mkdir()
-            bundle={'scenario':s,'status':'review_inputs_not_native_scenario','engine_audit':engine,
-                    'timeline':[dict(event=events[eid],temporal_class=temporal_class(events[eid],s['exact_start_date'])) for eid in sorted(s['event_ids'], key=lambda eid:(events[eid]['date']['earliest'],events[eid]['ordering'],eid))]}
-            packets = {p['id']:p for p in [read(root, p.relative_to(root).as_posix()) for p in sorted((root/'campaigns/research').glob('*.json'))]}
-            bundle['historical_research'] = [dict(packet=packets[pid], date_review=[dict(claim_id=c['id'], status=research_status(c,s['exact_start_date'])) for c in packets[pid]['claims']]) for pid in s['research_packet_ids']]
-            if 'calendar_contract' in engine:
-                calendar,_=load_calendar(root)
-                bundle['review_calendar']=calendar.plan(s['id'],s['exact_start_date'],
-                    [row['event'] for row in bundle['timeline']],engine['calendar_contract'],
-                    'official_start' if s['exact_start_date'] else 'official_unresolved')
+            bundle=review_bundle(root,s,events,engine)
             (folder/'scenario-inputs.json').write_text(json.dumps(bundle,indent=2,ensure_ascii=False,allow_nan=False)+'\n', encoding='utf-8', newline='\n')
         hashes={p.relative_to(stage).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(stage.rglob('*.json'))}
         expected={f'campaign_{year}/scenario-inputs.json' for year in YEARS}

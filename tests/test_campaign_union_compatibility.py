@@ -102,8 +102,8 @@ class CampaignUnionCompatibilityTests(unittest.TestCase):
             'selected_bookmarks': [{'id': f'campaign_{year}', 'year': year, 'era': era, 'exact_start_date': None,
                                     'runtime_verified_playable': False, 'status': 'year_selected_research_and_native_scenario_pending',
                                     'historical_anchor_status': 'research_candidate_not_locked'} for year, era in zip(YEARS, ERAS)],
-            'candidates': [{'id': 'norman_invasion_england', 'historical_year_options': [1066], 'selected_year': 1066,
-                            'exact_start_date': None, 'status': 'year_selected_exact_date_pending'},
+            'candidates': [{'id': 'norman_invasion_england', 'historical_year_options': [1066],
+                            'exact_start_date': None, 'status': 'not_selected_reference_only'},
                            {'id': 'fall_constantinople', 'historical_year_options': [1453],
                             'exact_start_date': None, 'status': 'not_selected_reference_only'}]})
         self.write(self.campaign, 'config/campaign-bookmarks.json', selected)
