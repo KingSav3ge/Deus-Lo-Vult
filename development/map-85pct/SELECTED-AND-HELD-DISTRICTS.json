@@ -1,30 +1,153 @@
 {
-  "utc": "2026-11-02T10:23:13.307065+00:00",
-  "source": "Existing DLVA Map Development completed French and Pannonian review responses, plus Cahors primary-source assessment",
-  "owner_thread": "01a18ee9-1470-77e6-b8de-0b3663bd00dd",
-  "selected_unions": [
-    {
-      "donor": 783,
-      "retained": 71
+  "schema_version": 2,
+  "scope": "Current source102 geographical consolidation review, preserving source100 decisions",
+  "source102_contract": {
+    "schema_version": 1,
+    "source_code_checkpoint": "4a7bd8395cf4bdbdc547467ad08d55d78c82fe73",
+    "scope": "Isolated source102 Greater Poland geographic review; no canonical or deployed native changes",
+    "geographic_reviewer_thread": "01a18ee9-1470-77e6-b8de-0b3663bd00dd",
+    "sole_integrator_thread": "01a18f92-6e0e-73a3-8bc6-d536537320fd",
+    "frozen_parent_revision": "85pct-r6-density100-geo8",
+    "frozen_parent_manifest_sha256": "fe97149d6333f288dd9fd106c2f4cd7e1880ea00d10ed43f1ca05f8694285629",
+    "selected_unions": [
+      {
+        "donor": 956,
+        "retained": 212,
+        "donor_identity": "Limisdunum inherited site label; retain as a distinct secondary record",
+        "retained_identity": "Poznan",
+        "reviewed_union_source_cells": 1012,
+        "reviewed_shared_cardinal_edges": 43,
+        "donor_port": false,
+        "retained_R6_game_town_xy": [
+          2619,
+          1250
+        ]
+      },
+      {
+        "donor": 748,
+        "retained": 214,
+        "donor_identity": "Calisia inherited ancient-site label; identification with modern Kalisz is not asserted",
+        "retained_identity": "Kalisz",
+        "reviewed_union_source_cells": 1142,
+        "reviewed_shared_cardinal_edges": 25,
+        "donor_port": false,
+        "retained_R6_game_town_xy": [
+          2658,
+          1234
+        ]
+      }
+    ],
+    "new_held_proposals": [
+      {
+        "donor": 746,
+        "proposed_retained": 210,
+        "reason": "Rugium's intended locality and distinct coastal-seat identity are unresolved. It must not silently become Rugen or Rugenwalde."
+      }
+    ],
+    "preserve_separate_ids": [
+      210,
+      211,
+      213,
+      216,
+      955,
+      958
+    ],
+    "prior_seven_held_donors_unchanged": [
+      143,
+      734,
+      749,
+      833,
+      835,
+      836,
+      837
+    ],
+    "preservation": {
+      "Stettin_210_port_R6_game_xy": [
+        2585,
+        1280
+      ],
+      "all_retained_town_port_positions": "EXACT_PARENT",
+      "source_height_ground_features_water": "EXACT_PARENT",
+      "existing_river_separated_pieces": "RETAINED_NO_ARTIFICIAL_BRIDGE",
+      "all_donor_scenario_payloads": "FULL_SECONDARY_RECORDS_NO_POPULATION_OR_BUILDING_SUM",
+      "all_100_prior_retirement_records": "UNCHANGED",
+      "actors_and_units": "EXACT_PARENT_WITHIN_THREE_NOMINATED_SCENES"
     },
-    {
-      "donor": 720,
-      "retained": 250
-    },
-    {
-      "donor": 882,
-      "retained": 250
-    },
-    {
-      "donor": 966,
-      "retained": 242
-    },
-    {
-      "donor": 967,
-      "retained": 247
-    }
-  ],
-  "held_proposals": [
+    "historical_nine_start_ownership_certified": false,
+    "current_poland_fixture_is_historical_evidence": false,
+    "requires_independent_source_target_physical_and_reference_checks": true,
+    "editor_render": "UNRUN_USER_SAVE_CLOSE_PENDING",
+    "native_acceptance": false,
+    "global_consumer_inventory": "POLICY_BLOCKED_NOT_RETRIED",
+    "whole_map_density_complete": false
+  },
+  "source100_contract": {
+    "utc": "2026-11-02T10:23:13.307065+00:00",
+    "source": "Existing DLVA Map Development completed French and Pannonian review responses, plus Cahors primary-source assessment",
+    "owner_thread": "01a18ee9-1470-77e6-b8de-0b3663bd00dd",
+    "selected_unions": [
+      {
+        "donor": 783,
+        "retained": 71
+      },
+      {
+        "donor": 720,
+        "retained": 250
+      },
+      {
+        "donor": 882,
+        "retained": 250
+      },
+      {
+        "donor": 966,
+        "retained": 242
+      },
+      {
+        "donor": 967,
+        "retained": 247
+      }
+    ],
+    "held_proposals": [
+      {
+        "donor": 143,
+        "proposed_retained": 144,
+        "reason": "Brindisi/Taranto dated political and port contract not admitted"
+      },
+      {
+        "donor": 734,
+        "proposed_retained": 76,
+        "reason": "Vienne distinct ecclesiastical/Imperial history unresolved"
+      },
+      {
+        "donor": 749,
+        "proposed_retained": 243,
+        "reason": "Pannonian review: port occupies separate source body; no bridge or relocation authorized"
+      },
+      {
+        "donor": 833,
+        "proposed_retained": 241,
+        "reason": "Pannonian review: port occupies separate source body; no bridge or relocation authorized"
+      },
+      {
+        "donor": 835,
+        "proposed_retained": 74,
+        "reason": "Velay episcopal rights are not an automatic Auvergne political union"
+      },
+      {
+        "donor": 836,
+        "proposed_retained": 81,
+        "reason": "Cahors temporal county/city and Toulouse rights dispute attested in1211 primary act; keep separate pending representation review"
+      },
+      {
+        "donor": 837,
+        "proposed_retained": 61,
+        "reason": "Argenton/Bourges dated frontier compatibility unresolved; current same-owner fixture is insufficient"
+      }
+    ],
+    "historical_nine_start_ownership_certified": false,
+    "geographic_scope": "Source100 isolated development qualification; held IDs remain active and untouched"
+  },
+  "current_held_proposals": [
     {
       "donor": 143,
       "proposed_retained": 144,
@@ -59,8 +182,13 @@
       "donor": 837,
       "proposed_retained": 61,
       "reason": "Argenton/Bourges dated frontier compatibility unresolved; current same-owner fixture is insufficient"
+    },
+    {
+      "donor": 746,
+      "proposed_retained": 210,
+      "reason": "Rugium's intended locality and distinct coastal-seat identity are unresolved. It must not silently become Rugen or Rugenwalde."
     }
   ],
   "historical_nine_start_ownership_certified": false,
-  "geographic_scope": "Source100 isolated development qualification; held IDs remain active and untouched"
+  "native_admitted": false
 }
