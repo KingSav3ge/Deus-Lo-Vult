@@ -82,9 +82,12 @@
     "assembled_package": "152fbda5cab58c49ee6aa2228cd8cef7d44139f87bc48ddfa56537b2fe20a171",
     "entrypoint_profile": "c51d04c87ec2f4450500f6c1d4b11d86ddbb3e9c7582673110fe59dc72ef6b40",
     "final_native_preflight": "660c6cddb1a0f179e4fec47ad3e0cf1a0d618564c8f72195176ce2b260c6362d",
-    "publication_support": "a68ff6d396b718323dbbf1007078a7fed21baf342f8fbab0ef70b0bb73dc473f",
+    "publication_support": "8167bd653077d8a5642d4b5f53e6aa070d152680a3d90c4c2120ef9902cfce5f",
     "coordinate_delivery": "d45557c690f0e0a9acce6b2935bc25ddf06b074eaf733e9cb5793268d8cbb9fb",
-    "entrypoint_provisional": "fed81e1c339efe65b445fffb8bd1b8465ebedfa7ae1e9e8534975eb6e4cbffde"
+    "entrypoint_provisional": "fed81e1c339efe65b445fffb8bd1b8465ebedfa7ae1e9e8534975eb6e4cbffde",
+    "prior_publication_support": "a68ff6d396b718323dbbf1007078a7fed21baf342f8fbab0ef70b0bb73dc473f",
+    "publication_metadata_correction": "8c104949ebb834f46cad0f888023083173d789506a63fa8449dee9ba74dbfe6f",
+    "publication_metadata_independent17": "ae09dccdbebcfc0a70a3adf0b9292c66f90c6a63e4ce0727563982a89a902186"
   },
   "native_hashes": {
     "regions": "718179ad3c43c01b563c3a2f79a1235fc67090efb2e4d38d099363f8724769cb",
@@ -96,7 +99,7 @@
   "published_artifacts": {
     "CURRENT-REGION-CROSSWALK.json": "366bf20396fed0643f03192cb18989f609b8e22e0d119e273d8ee4fe11091cf2",
     "ORIGINAL-GRID-REGION-MERGES.json": "bd187f355233e5df11faa890910100bcad0d5383b253c01258a1a95445d2eb3c",
-    "POSTSCALE-GEOMETRY-DELTAS.json": "5f2f1f359f05e8be5f0272aadbc509be0a4e0da98533ce35e7dcc457ba400691",
+    "POSTSCALE-GEOMETRY-DELTAS.json": "46c1bf8bcef784147356636d5f4c84fa03cf665bd8228870a855de12691b5e78",
     "regions-review.png": "1a25fad168503ee98cd7cf1233987aebfb6a02eb6f4fef5cadf7e0dd52ba6464",
     "terrain-review.png": "90adea40ec29a1985cbfe122493a8a393d27b1613691f017ca13fe8bcc59deab",
     "POSTSCALE-FEATURE-DELTA.json": "824477951d81fbc14c383da891e32a3214f7c5a01ae98acbe239f5965e6b3fc7",
@@ -214,5 +217,19 @@
     "site573_adopts_existing684_town_and_port": true,
     "old573_full_profile_archived": true,
     "coasts_features_water_unchanged": true
+  },
+  "publication_metadata_correction": {
+    "prior_commit": "2ed735145b15865fcb25179b469f262c2f796f7f",
+    "semantic_paths": 7,
+    "checks": 6,
+    "reason": "Initial export was published before the final provenance review message; exact old receipt and Git blob retained",
+    "candidate_native_bytes_or_acceptance_changed": false,
+    "independent_checks": 17,
+    "export_newline_normalization": {
+      "source_CRLF_sha256": "eae3b0b8653fdd526d83a63f932dc68b9c3b83990062d47d90cb22f35ba10e5c",
+      "published_LF_sha256": "46c1bf8bcef784147356636d5f4c84fa03cf665bd8228870a855de12691b5e78",
+      "semantic_JSON_identical": true,
+      "reason": "Git diff check rejected CRLF export as trailing whitespace; frozen export remains unchanged"
+    }
   }
 }
