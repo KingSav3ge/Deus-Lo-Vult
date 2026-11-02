@@ -2,7 +2,7 @@
 
 Only the verified provisional runtime scenario is copied. The canonical editor
 fixture, recorded runtime overlay, assets and executables are never changed.
-The declaration is placed after the faction's denari option, before settlement
+The declaration is placed after ai_label and before denari, matching stock faction
 data. Its effect in the intended native M2EX build remains a hypothesis.
 """
 import argparse
@@ -158,7 +158,7 @@ def prepare_scenario(raw):
             continue
         if len(body) != 2:
             raise ValueError('Unexpected content in otherwise empty faction: ' + name)
-        insertion = body[1][0]
+        insertion = body[0][0]
         option = lines[insertion]
         newline = b'\r\n' if option.endswith(b'\r\n') else b'\n' if option.endswith(b'\n') else b''
         if not newline:
@@ -197,7 +197,7 @@ def prepare(root, output):
         'native_tested': False,
         'campaign_start_verified': False,
         'hypothesis': 'Explicit dormant lifecycle state may affect faction-status recursion; this is not a verified fix.',
-        'placement': 'After each empty faction denari option, before settlement data; confirm native syntax with the supplied stock campaign before testing.',
+        'placement': 'After each empty faction ai_label option and before denari, matching observed stock faction-option order; native effect remains untested.',
         'source_overlay_manifest_sha256': digest(raw_manifest),
         'source_scenario': {'path': SCENARIO, 'bytes': len(source), 'sha256': digest(source)},
         'candidate_scenario': {'path': SCENARIO, 'bytes': len(candidate), 'sha256': digest(candidate)},

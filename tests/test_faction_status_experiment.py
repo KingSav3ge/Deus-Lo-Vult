@@ -17,6 +17,14 @@ def sha(raw):
 
 
 class FactionStatusExperiment(unittest.TestCase):
+    def symlink_or_skip(self, link, target, *, target_is_directory=False):
+        try:
+            link.symlink_to(target, target_is_directory=target_is_directory)
+        except OSError as error:
+            if getattr(error, 'winerror', None) == 1314:
+                self.skipTest('symlink fixture privilege unavailable; link protection not exercised here')
+            raise
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -63,9 +71,9 @@ class FactionStatusExperiment(unittest.TestCase):
         candidate = (self.output / SCENARIO).read_bytes()
         expected = self.source.replace(
             b'ai_label asc_empty\ndenari 10000\n',
-            b'ai_label asc_empty\ndenari 10000\ndead_until_resurrected\n').replace(
+            b'ai_label asc_empty\ndead_until_resurrected\ndenari 10000\n').replace(
             b'ai_label asc_empty2\r\ndenari 10000\r\n',
-            b'ai_label asc_empty2\r\ndenari 10000\r\ndead_until_resurrected\r\n')
+            b'ai_label asc_empty2\r\ndead_until_resurrected\r\ndenari 10000\r\n')
         self.assertEqual(candidate, expected)
         restored = candidate.replace(b'dead_until_resurrected\r\n', b'').replace(b'dead_until_resurrected\n', b'')
         self.assertEqual(restored, self.source)
@@ -153,12 +161,12 @@ class FactionStatusExperiment(unittest.TestCase):
         outside = self.base / 'outside'
         outside.mkdir()
         link = self.base / 'link'
-        link.symlink_to(outside, target_is_directory=True)
+        self.symlink_or_skip(link, outside, target_is_directory=True)
         with self.assertRaisesRegex(ValueError, 'Symlink'):
             prepare(self.root, link / 'candidate')
         self.assertFalse((outside / 'candidate').exists())
         link.unlink()
-        link.symlink_to(self.base / 'missing', target_is_directory=True)
+        self.symlink_or_skip(link, self.base / 'missing', target_is_directory=True)
         with self.assertRaisesRegex(ValueError, 'Symlink'):
             prepare(self.root, link / 'candidate')
 
@@ -167,7 +175,7 @@ class FactionStatusExperiment(unittest.TestCase):
         outside = self.base / 'dependency.txt'
         outside.write_bytes(dependency.read_bytes())
         dependency.unlink()
-        dependency.symlink_to(outside)
+        self.symlink_or_skip(dependency, outside)
         with self.assertRaisesRegex(ValueError, 'Symlink'):
             prepare(self.root, self.output)
         self.assertFalse(self.output.exists())
@@ -176,7 +184,7 @@ class FactionStatusExperiment(unittest.TestCase):
         original = self.files / 'data'
         renamed = self.files / 'source-data'
         original.rename(renamed)
-        original.symlink_to(renamed, target_is_directory=True)
+        self.symlink_or_skip(original, renamed, target_is_directory=True)
         with self.assertRaisesRegex(ValueError, 'Symlink'):
             prepare(self.root, self.output)
         self.assertFalse(self.output.exists())

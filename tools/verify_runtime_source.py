@@ -94,12 +94,18 @@ def parse_scenario(raw, expected_campaign):
     for index, (start, actor) in enumerate(starts):
         end = starts[index + 1][0] if index + 1 < len(starts) else len(lines)
         body = lines[start + 1:end]
-        if len(body) < 2 or not re.fullmatch(r'ai_label\s+' + ID, body[0][1]) or not re.fullmatch(r'denari\s+\d+', body[1][1]):
+        if len(body) < 2 or not re.fullmatch(r'ai_label\s+' + ID, body[0][1]):
             raise ValueError(f'{actor}: expected ai_label and denari faction options')
+        # Stock declares dormant state between ai_label and denari. Preserve
+        # parsing of held older after-denari evidence, without choosing it for generation.
+        dormant_before_denari = body[1][1] == 'dead_until_resurrected'
+        denari_pos = 2 if dormant_before_denari else 1
+        if len(body) <= denari_pos or not re.fullmatch(r'denari\s+\d+', body[denari_pos][1]):
+            raise ValueError(f'{actor}: expected ai_label, optional dormant state, and denari')
         row = {'ai_label': one(body, 'ai_label', actor), 'settlements': [],
-               'characters': [], 'units': [], 'dormant_declared': False}
+               'characters': [], 'units': [], 'dormant_declared': dormant_before_denari}
         one(body, 'denari', actor)
-        pos = 2
+        pos = denari_pos + 1
         current_character = None
         while pos < len(body):
             number, line = body[pos]

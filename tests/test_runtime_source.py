@@ -11,7 +11,7 @@ import unittest
 TOOLS = Path(__file__).resolve().parents[1] / 'tools'
 sys.path.insert(0, str(TOOLS))
 from prepare_faction_status_experiment import SCENARIO, prepare
-from verify_runtime_source import EDITOR, verify
+from verify_runtime_source import EDITOR, verify, parse_scenario
 
 
 def fingerprint(raw):
@@ -300,6 +300,22 @@ class RuntimeSourceBindings(unittest.TestCase):
                 self.overlay[SCENARIO] = raw
                 self.write_overlay()
                 self.assert_failure('source_binding_inputs_parse_and_resolve')
+
+    def test_stock_order_dormant_option_parses_and_duplicate_is_rejected(self):
+        anchor = b'ai_label\t\tasc_dormant\ndenari 10000\n'
+        stock = scenario(True).replace(anchor, b'ai_label\t\tasc_dormant\ndead_until_resurrected\ndenari 10000\n')
+        self.assertTrue(parse_scenario(stock, 'imperial_campaign')['actors']['dormant']['dormant_declared'])
+        duplicate = stock.replace(b'dead_until_resurrected\ndenari 10000\n', b'dead_until_resurrected\ndenari 10000\ndead_until_resurrected\n')
+        with self.assertRaises(ValueError):
+            parse_scenario(duplicate, 'imperial_campaign')
+
+    def test_stock_order_cannot_mark_populated_actor_dormant(self):
+        override = self.base / 'stock-order-live-override.txt'
+        override.write_bytes(self.overlay[SCENARIO].replace(b'ai_label\t\tasc_england\ndenari 10000\n',
+                             b'ai_label\t\tasc_england\ndead_until_resurrected\ndenari 10000\n'))
+        result = verify(self.root, override)
+        self.assertEqual(result['status'], 'FAIL')
+        self.assertFalse(result['checks']['candidate_changes_only_empty_actor_lifecycle'])
 
     def test_candidate_cannot_mark_live_actor_or_change_other_source(self):
         override = self.base / 'override.txt'
