@@ -29,6 +29,8 @@ def required_inputs(root):
            'tools/build_campaign_candidates.py',
            'campaigns/events/catalogue.json','campaigns/events/sources.json'}
     fixed|={f'campaigns/scenarios/campaign_{year}.json' for year in candidates.YEARS}
+    if (root/'config/campaign-calendar.json').exists():
+        fixed|={'config/campaign-calendar.json','tools/campaign_calendar.py'}
     for relative in fixed:
         if not contained(root,relative).is_file():raise ValueError('missing inputs bytes: '+relative)
     try:
@@ -56,6 +58,9 @@ def verify(root, output, receipt=None):
     if type(inputs) is not dict:raise ValueError('missing input fingerprints')
     for relative in inputs:contained(root,relative)
     required=required_inputs(root)
+    _,policy=candidates.load_calendar(root)
+    if manifest.get('calendar_contract') != policy:
+        raise ValueError('calendar contract differs from selected source policy')
     if len(inputs)!=len(required) or set(inputs)!=required:
         raise ValueError('input inventory differs from required source contract: expected='+str(len(required))+' actual='+str(len(inputs))+' missing='+repr(sorted(required-set(inputs)))+' unexpected='+repr(sorted(set(inputs)-required)))
     counts={}

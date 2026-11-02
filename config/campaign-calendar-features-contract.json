@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "contract_id": "DLVA-CALENDAR-4TPY-V1",
+  "status": "offline_contract_native_binding_unqualified",
+  "calendar_owner": "Campaigns",
+  "counter_adapter_owner": "Features",
+  "selected_design": {"turns_per_year": 4, "months_per_turn": 3, "native_numeric_scale_candidate": "0.25"},
+  "logical_clock": {
+    "authoritative_implementation": "tools/campaign_calendar.py",
+    "calendar": "historical_Julian_label_no_conversion",
+    "turn_index": "zero-based complete campaign rounds, never faction callbacks",
+    "origin": "integrator-measured campaign-global turn origin; never assumed zero or one",
+    "epoch": "selected bookmark and an explicitly identified official date or review proposal",
+    "boundaries": "start inclusive, end exclusive",
+    "month_end_policy": "add months from original anchor; clamp only target-month day, avoiding cumulative drift",
+    "unresolved_dates": "remain null; no January1default",
+    "duplicate_observations": "same global turn yields same pure snapshot; native effect deduplication remains required",
+    "backward_observations": "reject before origin; save-load restoration must bind the same epoch and origin"
+  },
+  "phase_policy": {
+    "id": "civil_quarter_warm_cold_v1",
+    "status": "authored logical adapter proposal, not native season observation or shared activation",
+    "sample_at": "civil quarter containing the historical turn-start label",
+    "rows": [
+      {"civil_quarter": 1, "logical_label": "winter", "legacy_phase": "winter", "season_counter": 0, "kivals_summer": 0, "kivals_winter": 1, "native_season_reference_code": 1},
+      {"civil_quarter": 2, "logical_label": "spring", "legacy_phase": "summer", "season_counter": 1, "kivals_summer": 1, "kivals_winter": 0, "native_season_reference_code": 0},
+      {"civil_quarter": 3, "logical_label": "summer", "legacy_phase": "summer", "season_counter": 1, "kivals_summer": 1, "kivals_winter": 0, "native_season_reference_code": 0},
+      {"civil_quarter": 4, "logical_label": "autumn", "legacy_phase": "winter", "season_counter": 0, "kivals_summer": 0, "kivals_winter": 1, "native_season_reference_code": 1}
+    ],
+    "initial_phase": "context at epoch; no synthetic transition or replay of pre-start effects",
+    "important_distinction": "DLV season_counter1means summer, while the documented upstream native season0means summer. Codes must not be interchanged.",
+    "native_season_write": false,
+    "change_season_counter": "Features-owned latch; no new producer here. Adapt its cadence/order only after native qualification."
+  },
+  "existing_fragment_binding": {
+    "module_id": "dlv-seasonal-core",
+    "bytes": 804,
+    "sha256": "59fa953e5c25688069fcf2e7c4b2024ce5d3ee52567a343dc13ebb8ba6d4fa5a",
+    "unmodified_four_turn_compatibility": "not_qualified_and_cadence_conflicts",
+    "reason": "The inspected fragment alternates on local PreFactionTurnStart; repeating it each three-month tick is not this two-quarter phase schedule.",
+    "source_copied_into_patch": false,
+    "existing_fragment_changed": false
+  },
+  "writer_contract": {
+    "one_calendar_producer": true,
+    "native_writers_installed": [],
+    "Features_script_counter_names": ["season_counter", "change_season_counter"],
+    "Features_event_counter_names": ["kivals_summer", "kivals_winter"],
+    "no_parallel_DLV_BB_GR_producers": true,
+    "adapter_must_persist": ["bookmark_epoch_identity", "measured_global_turn_origin", "last_applied_effect_turn", "last_phase"],
+    "consumer_inventory": "not performed; no global closure claimed"
+  },
+  "native_gate": {
+    "activation_allowed": false,
+    "stage_manifest": null,
+    "engine_sha256_bound_to_stage": null,
+    "loader_contract_verified": false,
+    "calendar_contract_native_verified": false,
+    "dependency_review_verified": false,
+    "counter_inventory_verified": false,
+    "native_baseline_control_verified": false,
+    "save_reload_contract_verified": false
+  },
+  "upstream_representation": {
+    "source_commit": "b525628d3d59f7b07a02bc1a2e615101aa29b516",
+    "source_url": "https://github.com/EOP-Labs/M2TWEOP-library/blob/b525628d3d59f7b07a02bc1a2e615101aa29b516/M2TWEOP%20Code/M2TWEOP%20library/types/campaign.cpp",
+    "documented_fields": ["turnNumber", "timescale", "currentDate", "currentSeason", "startDate", "startSeason"],
+    "native_season_codes": {"summer": 0, "winter": 1},
+    "selected_M2EX_API_equivalence_verified": false,
+    "loader_or_runtime_API_emitted": false
+  }
+}

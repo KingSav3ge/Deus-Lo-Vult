@@ -26,7 +26,7 @@ class PolicyTests(unittest.TestCase):
     def test_reviewed_inert_policies_preserved_in_all_outputs(self):
         out=Path(self.tmp.name)/'valid';self.assertEqual(b.build(self.root,out),(9,22))
         for file in out.glob('campaign_*/scenario-inputs.json'):
-            data=json.loads(file.read_text());self.assertTrue(data['engine_audit']['native_adapter_blocked'])
+            data=json.loads(file.read_text(encoding='utf-8'));self.assertTrue(data['engine_audit']['native_adapter_blocked'])
             for row in data['timeline']:
                 self.assertEqual(row['event']['execution']['pre_start'],'context_only')
                 self.assertEqual(row['event']['execution']['on_boundary'],'review_only')

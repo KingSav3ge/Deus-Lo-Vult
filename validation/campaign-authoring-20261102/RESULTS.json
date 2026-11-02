@@ -1,0 +1,114 @@
+{
+  "scope": "Source-only campaign planning/calendar tools; no native activation",
+  "source_parent": "c344a6f101437585016ea3100301df92183a856f",
+  "patch_order_sha256": [
+    "78661db7631424e481a49c2957634f0c496a7fb0e74fe641825725a24efc999e",
+    "d22f6b4f97ec9fd031660a280cbbd5dce03bf7bfaf3cc0124e9ba187bfab1d9d",
+    "0b9cc071f3dc5fb69e0b835501de0bed5e0a1214af1572c7d66a7f8c7a822a3b",
+    "320b1f30311bfd40ce84f45e9da1ea0d8bde9d1f259d5d5d3f8ccf8582ddf884",
+    "d88b92452beffeecf0bf059a1be39fc4e2983854e93f6ce790622aa4c9f00fad"
+  ],
+  "python": "3.12.14 Windows64",
+  "command": "python -B -m unittest discover -s tests -p test_campaign*.py",
+  "tests_run": 317,
+  "passed": 317,
+  "skipped": 0,
+  "final_exit_code": 0,
+  "full_private_run_log_sha256": "2d3cd50341545d2a6bae6273e060e811bb29c7147059dde147bb55c6b2fa81f4",
+  "initial_run": "316 tests passed; one existing JSON test fixture read failed under Windows cp1252",
+  "intermediate_run": "UTF-8 harness edit initially misindented; import error corrected before final passing run",
+  "utf8_test_harness_fix": "Explicit UTF-8 when reading emitted scenario-inputs.json; production data unchanged",
+  "planner_readset": "38 selected inputs with calendar policy;36 without policy",
+  "official_unknown_starting_fields": 54,
+  "official_playable_starts_generated": 0,
+  "native_calendar_activated": false,
+  "M2EX_loader_API_save_runtime_evidence": "UNVERIFIED; M2TWEOP documentation comparison only",
+  "native_scenario_fixture": "1180 summer /0.50 retained",
+  "source_files": {
+    "campaigns/research-requests/1066-english-pilot-02.json": {
+      "bytes": 5060,
+      "sha256": "79f77fe0a3ff241e1c35326957e252b93dbc949271cc1995999b4dd9be053f3f"
+    },
+    "campaigns/start-plans/1066-britain.json": {
+      "bytes": 7288,
+      "sha256": "cd69852a2fd7074c0e7bdb334d94efd9c8b6a336a44b393e3f6483a7c01e5994"
+    },
+    "campaigns/start-plans/1066-calendar-4tpy-review.json": {
+      "bytes": 3864,
+      "sha256": "c2dc400ddc8816e2d744c1cb0e89af44e9f62245577c9d7b35ffd9368b8552a9"
+    },
+    "campaigns/start-plans/1066-decisions-02.json": {
+      "bytes": 5755,
+      "sha256": "cb5710e52197d69fd570e912fc5d2289ab9f6f583b5f6f51f97d3a95e761106c"
+    },
+    "campaigns/start-plans/1066-english-pilot-02.json": {
+      "bytes": 10898,
+      "sha256": "745493478d7cab47ffb434da1d8cc3addd87127c3bce78ba3943fe007dd5a61c"
+    },
+    "campaigns/start-plans/1066-owner-proposals-02.csv": {
+      "bytes": 468,
+      "sha256": "3b5ee1d0cf635b4988ba8510807cad91f57835cef97d762b23545722001714d4"
+    },
+    "config/campaign-calendar-features-contract.json": {
+      "bytes": 4479,
+      "sha256": "dd77d16f605f2d9c806446b61337c644d915408e07b151f330591a6a781e341a"
+    },
+    "config/campaign-calendar.json": {
+      "bytes": 309,
+      "sha256": "60a12ed721907c38bec72c5fc51287eb4ff419ea8fce0091509b27e56b13c088"
+    },
+    "docs/CAMPAIGN_1066_ENGLISH_PILOT_02.md": {
+      "bytes": 4963,
+      "sha256": "e0ecee0be592508eb135b59c3374d5fafc54a3b983990e7a19811657f0b7932c"
+    },
+    "docs/CAMPAIGN_QUARTERLY_CALENDAR.md": {
+      "bytes": 5192,
+      "sha256": "51bc95f60dba104a49873232f07abbad43f844e05de448e4a23607470c905df7"
+    },
+    "docs/CAMPAIGN_START_REVIEW.md": {
+      "bytes": 5301,
+      "sha256": "4dbc8347777ba70848394b9bba2fa50b7317e90b2c3bf98a3c0b0cab14160675"
+    },
+    "tests/test_campaign_calendar.py": {
+      "bytes": 15444,
+      "sha256": "6e1621f7a2813a15e56fef1dec13a75623ab513d90d8e15c58c5260e93501250"
+    },
+    "tests/test_campaign_policies.py": {
+      "bytes": 2090,
+      "sha256": "c21da20cd18bfb5522542c254d52f2d312ac64d5de1d52cb0939136204ccf2a1"
+    },
+    "tests/test_campaign_quarters_reporting.py": {
+      "bytes": 4273,
+      "sha256": "b199d98e6f29cd3d2aaea6a3b9f08672c0538292194f6f5331397d4be75d2568"
+    },
+    "tests/test_campaign_start_calendar_readset.py": {
+      "bytes": 4275,
+      "sha256": "49eaaf72d13e4839b5edefb85aa5565b4445f39e22720c14a463763e05c9bdfd"
+    },
+    "tests/test_campaign_start_review.py": {
+      "bytes": 12680,
+      "sha256": "7134c04e0937b166dd178b4d3859d2cf2b74e38522d37cd0e216880b52542173"
+    },
+    "tools/audit_campaign_build.py": {
+      "bytes": 5074,
+      "sha256": "285c738fceaa763fd081e072b191640732cce9b0d1bd3897324d57a6445da04e"
+    },
+    "tools/build_campaign_candidates.py": {
+      "bytes": 31138,
+      "sha256": "80c47055c8c09a9ec850ae9a9a80978133eca5de950c27daef1bd2f090050d27"
+    },
+    "tools/campaign_calendar.py": {
+      "bytes": 8035,
+      "sha256": "ad08f51cf1cfa265e74e7e5b1dcdd9c5fb443ff14fd959afe0d1615a426ac8fb"
+    },
+    "tools/review_campaign_quarters.py": {
+      "bytes": 8501,
+      "sha256": "97de8d640c1183e06d7fee877052c48a8830f1f32003888abdbe323b900a7abc"
+    },
+    "tools/review_campaign_start.py": {
+      "bytes": 24154,
+      "sha256": "a10bf866454c5ef8e128a9ccb962594802e24087c9fefb4328d57ec60a8aa44f"
+    }
+  },
+  "canonical_native_files_verified_unchanged": 391
+}

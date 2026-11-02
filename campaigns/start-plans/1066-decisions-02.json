@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "id": "CD-1066-ENGLISH-PILOT-02",
+  "bookmark_id": "campaign_1066",
+  "status": "integration_ready_research_proposals_not_native_scenario",
+  "source_baseline": "8dc1c13dfac785e01655b0983553aa0408410081",
+  "plan_sha256": "745493478d7cab47ffb434da1d8cc3addd87127c3bce78ba3943fe007dd5a61c",
+  "target_revision": "85pct-r2-geo1",
+  "target_crosswalk_sha256": "554a6b663a6af4c59d419bd9e8a1985cae6fc35a9ccfc89c5206cf9b4b37c795",
+  "decisions": [
+    {
+      "id": "CD1066-DATE",
+      "field": "historical_start_date",
+      "proposed_value": "1066-01-07",
+      "status": "proposed",
+      "source_ids": [
+        "CSP-ROYAL-HAROLD",
+        "CSP-ASC-1066"
+      ],
+      "reason": "Day after the sourced coronation; avoid the succession boundary while retaining later invasion choices.",
+      "uncertainty": "Design choice within a supported interval; actual hour and engine date mapping unknown."
+    },
+    {
+      "id": "CD1066-RULER",
+      "field": "England.ruler",
+      "proposed_value": "CP-HAROLD-GODWINSON",
+      "entity_id": "DLVA-0021",
+      "existing_claim_id": "CR1066-HAROLD-CROWNED-ROLE",
+      "status": "supported_at_proposed_date",
+      "uncertainty": "Does not certify undisputed legitimacy; age, character record and placement remain unimplemented."
+    },
+    {
+      "id": "CD1066-LONDON-ESSEX",
+      "field": "region_owner_entity",
+      "target_region": "London_Province",
+      "source_members": [
+        "Essex_Province",
+        "London_Province"
+      ],
+      "proposed_value": "DLVA-0021",
+      "entity_label": "Kingdom of England",
+      "editor_actor_reference": "england",
+      "status": "proposed_owner_for_current_map_revision",
+      "confidence": "moderate",
+      "source_ids": [
+        "CSP-ASC-1066",
+        "CSP-PASE-COLCHESTER-B3K",
+        "CSP-ROYAL-HAROLD"
+      ],
+      "reason": "Both source principal places now support the same crown; complete explicit membership replaces the prior missing-Essex hold.",
+      "uncertainty": "Historical crown-jurisdiction abstraction; detailed polygon boundaries and local tenure are not certified.",
+      "native_assignment": false,
+      "population": null,
+      "garrison": null
+    },
+    {
+      "id": "CD1415-YEAR",
+      "field": "late_bookmark_year",
+      "selected_value": 1415,
+      "status": "selected_year_retained",
+      "superseded_research_year": 1428,
+      "source_ids": [],
+      "authority": "current_parent_direction",
+      "copy_1428_ownership": false
+    },
+    {
+      "id": "CD1066-4TPY",
+      "field": "campaign_calendar_design",
+      "selected_value": {
+        "turns_per_year": 4,
+        "months_per_turn": 3
+      },
+      "status": "user_selected_design_native_adapter_pending",
+      "observed_fixture_timescale": "0.50",
+      "proposed_native_timescale": "0.25",
+      "reason": "The current numeric step conflicts with the four-turn design. The native calendar contract and implementation require an integrator update and runtime validation.",
+      "shared_calendars_changed": false
+    }
+  ],
+  "unimplemented_fields": {
+    "engine_start_season": null,
+    "native_actor_allocation": null,
+    "character_age": null,
+    "character_coordinates": null,
+    "armies": null,
+    "diplomacy": null,
+    "institutions": null,
+    "religion": null
+  },
+  "native_files_generated": 0,
+  "runtime_tested": false,
+  "sources": [
+    {
+      "id": "CSP-ASC-1066",
+      "url": "https://avalon.law.yale.edu/medieval/ang11.asp",
+      "title": "Anglo-Saxon Chronicle, eleventh-century annals, Avalon translated text",
+      "kind": "translated_primary",
+      "access": "full_web_text_read_2026-11-02",
+      "locator": "1065 York revolt and royal confirmation of Morcar; 1066 Harold's York-Westminster journey, London mobilisation and subsequent Norwegian occupation of York; web lines 374-392",
+      "limits": "Older composite translation with variant annals. Sequence supports a pre-invasion crown-jurisdiction inference, not certified polygon boundaries, troop counts or complete summer control. Existing CES-004 research is retained."
+    },
+    {
+      "id": "CSP-PASE-COLCHESTER-B3K",
+      "url": "https://pase.ac.uk/domesday/name/2746/",
+      "title": "PASE Domesday, Gilbert, Colchester B3k",
+      "kind": "scholarly_primary_source_database",
+      "access": "full_web_text_read_2026-11-02",
+      "locator": "Property table: Shire Essex, Phil.ref.B3k, Vill Colchester, Holder 1066 Harold, earl; web line 459",
+      "limits": "Retrospective 1066 holding record; no exact-day observation. Harold's property is not the whole borough or county. Crown jurisdiction at the proposed date is an explicit political-continuity inference. Later 1086 owners are excluded."
+    },
+    {
+      "id": "CSP-ROYAL-HAROLD",
+      "url": "https://www.royal.uk/harold-ii-r-jan-oct-1066?page=1",
+      "title": "Harold II, Royal Household chronology",
+      "kind": "institutional_history",
+      "access": "full_web_text_read_2026-11-02",
+      "locator": "Opening biographical paragraph: coronation on 6 January following Edward's death; web line 24.",
+      "limits": "Used for coronation chronology only. The proposed next day is a design choice; no acceptance of army estimates, rival claim validity, death mechanism or uniform local control."
+    }
+  ],
+  "calendar_design": {
+    "turns_per_year": 4,
+    "months_per_turn": 3,
+    "status": "user_selected_design",
+    "arithmetic_year_increment": "0.25",
+    "native_timescale_proposal": "0.25",
+    "shared_calendars_changed": false,
+    "engine_verified": false,
+    "authority": "User instruction for four turns per year, relayed 2026-11-02. Shared research desk 01a19a2a-e9a8-7376-935c-115c6495d0f0 owns historical movement calibration."
+  }
+}

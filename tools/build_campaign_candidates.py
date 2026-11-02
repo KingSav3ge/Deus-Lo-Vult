@@ -7,12 +7,24 @@ import math
 from pathlib import Path
 import re
 import tempfile
+import importlib.util
 
 YEARS = [1066, 1096, 1185, 1220, 1280, 1337, 1378, 1415, 1444]
 FIELDS = {'rulers', 'holdings', 'diplomacy', 'armies', 'institutions', 'religion'}
 NATIVE = 'data/world/maps/campaign/Ascendance_Editing/descr_strat.txt'
 OVERLAY = 'runtime-overlay/files/data/world/maps/campaign/imperial_campaign/'
 ERAS = ['early_medieval']*3 + ['middle_medieval']*3 + ['late_medieval']*3
+
+def load_calendar(root):
+    """An absent policy retains the old fixture workflow; a present policy is strict."""
+    root=Path(root).resolve()
+    path=root/'config/campaign-calendar.json'
+    if not path.exists():return None,None
+    module_path=root/'tools/campaign_calendar.py'
+    if not module_path.is_file():raise ValueError('calendar policy requires campaign_calendar.py')
+    spec=importlib.util.spec_from_file_location('dlva_calendar_model',module_path)
+    calendar=importlib.util.module_from_spec(spec);spec.loader.exec_module(calendar)
+    return calendar,calendar.validate_policy(read(root,'config/campaign-calendar.json'))
 
 def fields(row, schema, where):
     if type(row) is not dict:
@@ -156,10 +168,17 @@ def temporal_class(event, start):
         return 'after_start'
     return 'overlaps_start_uncertain'
 
-def audit(root):
-    texts = [(root / p).read_text() for p in [NATIVE, OVERLAY+'descr_strat.txt']]
+def audit(root, fixture_mode=None):
+    if fixture_mode is None:
+        _,policy=load_calendar(root)
+        fixture_mode=policy['fixture_mode'] if policy else 'legacy_2tpy'
+    scales={'annual_1tpy':'1.00','legacy_2tpy':'0.50','quarterly_4tpy':'0.25'}
+    if type(fixture_mode) is not str or fixture_mode not in scales:
+        raise ValueError('unsupported fixture calendar mode')
+    scale=scales[fixture_mode]
+    texts = [(root / p).read_text(encoding='utf-8') for p in [NATIVE, OVERLAY+'descr_strat.txt']]
     for text in texts:
-        expected={'start_date':['1180','summer'],'end_date':['9999','winter'],'timescale':['0.50']}
+        expected={'start_date':['1180','summer'],'end_date':['9999','winter'],'timescale':[scale]}
         found={key:[] for key in expected}
         for line in text.splitlines():
             tokens=line.partition(';')[0].split()
@@ -168,12 +187,14 @@ def audit(root):
                 found[tokens[0].lower()].append(tokens[1:])
         if any(found[key] != [value] for key,value in expected.items()):
             raise ValueError('calendar fixture changed or duplicated')
-    events = (root / (OVERLAY+'descr_events.txt')).read_text()
+    events = (root / (OVERLAY+'descr_events.txt')).read_text(encoding='utf-8')
     if any(line.strip() and not line.lstrip().startswith(';') for line in events.splitlines()):
         raise ValueError('overlay event entrypoint changed; re-audit')
-    return {'observed_start':'1180 summer', 'observed_timescale':'0.50',
-            'turn_mapping':'half-year numeric increment suggested; day/season scheduling not native-verified',
+    result={'observed_start':'1180 summer', 'observed_timescale':scale,
+            'turn_mapping':'half-year numeric increment suggested; day/season scheduling not native-verified' if fixture_mode=='legacy_2tpy' else 'declared numeric scale audited; historical day/native season mapping unverified',
             'native_adapter':None, 'native_adapter_blocked':True, 'native_runtime':'not_run'}
+    if fixture_mode!='legacy_2tpy':result['fixture_mode']=fixture_mode
+    return result
 
 def research_status(claim, proposed_date):
     """Date-sensitive evidence review only; never select a starting ruler."""
@@ -305,6 +326,7 @@ def load_research(root, scenarios, sources, registry, actors):
 
 def load_validate(root):
     root=Path(root).resolve()
+    calendar,policy=load_calendar(root)
     validate_input_shapes(root)
     selected = read(root, 'config/campaign-bookmarks.json')['selected_bookmarks']
     if [b['year'] for b in selected] != YEARS:
@@ -368,7 +390,27 @@ def load_validate(root):
             if dep not in events or events[dep]['ordering'] >= e['ordering'] or not set(e['bookmark_ids']) <= set(events[dep]['bookmark_ids']):
                 raise ValueError('missing, cyclic, unordered or inapplicable dependency')
     load_research(root, scenario_map, sources, registry, actors)
-    return scenarios, events, audit(root)
+    engine=audit(root,policy['fixture_mode'] if policy else 'legacy_2tpy')
+    if policy:
+        engine['calendar_contract']=policy
+        engine['selected_calendar']={'mode':policy['selected_mode'],**calendar.mode_spec(policy['selected_mode'])}
+        engine['fixture_matches_selected_calendar']=calendar.fixture_matches_selected(policy)
+    return scenarios, events, engine
+
+def calendar_preview(root, bookmark_id, proposed_date=None):
+    root=Path(root).resolve()
+    scenarios,events,engine=load_validate(root)
+    calendar,policy=load_calendar(root)
+    if not policy:raise ValueError('calendar preview requires an explicit calendar policy')
+    matching=[s for s in scenarios if s['id']==bookmark_id]
+    if not matching:raise ValueError('unknown selected bookmark')
+    scenario=matching[0]
+    when=scenario['exact_start_date'] if proposed_date is None else proposed_date
+    start_date(when,scenario['year'])
+    return {'status':'review_only_not_native_scenario','official_start_date':scenario['exact_start_date'],
+            'proposed_review_date':proposed_date,'engine_audit':engine,
+            'calendar':calendar.plan(bookmark_id,when,[events[eid] for eid in scenario['event_ids']],policy,
+                'explicit_review_proposal' if proposed_date is not None else 'official_start' if when else 'official_unresolved')}
 
 def build(root, output):
     root=Path(root).resolve()
@@ -396,6 +438,11 @@ def build(root, output):
                     'timeline':[dict(event=events[eid],temporal_class=temporal_class(events[eid],s['exact_start_date'])) for eid in sorted(s['event_ids'], key=lambda eid:(events[eid]['date']['earliest'],events[eid]['ordering'],eid))]}
             packets = {p['id']:p for p in [read(root, p.relative_to(root).as_posix()) for p in sorted((root/'campaigns/research').glob('*.json'))]}
             bundle['historical_research'] = [dict(packet=packets[pid], date_review=[dict(claim_id=c['id'], status=research_status(c,s['exact_start_date'])) for c in packets[pid]['claims']]) for pid in s['research_packet_ids']]
+            if 'calendar_contract' in engine:
+                calendar,_=load_calendar(root)
+                bundle['review_calendar']=calendar.plan(s['id'],s['exact_start_date'],
+                    [row['event'] for row in bundle['timeline']],engine['calendar_contract'],
+                    'official_start' if s['exact_start_date'] else 'official_unresolved')
             (folder/'scenario-inputs.json').write_text(json.dumps(bundle,indent=2,ensure_ascii=False,allow_nan=False)+'\n', encoding='utf-8', newline='\n')
         hashes={p.relative_to(stage).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(stage.rglob('*.json'))}
         expected={f'campaign_{year}/scenario-inputs.json' for year in YEARS}
@@ -403,8 +450,12 @@ def build(root, output):
             raise ValueError('generated bundle inventory differs from nine accepted scenarios')
         inputs = [root/'config/campaign-bookmarks.json',root/'CURRENT-REGION-CROSSWALK.json',root/'historical-registry/faction-registry.json',root/NATIVE,root/(OVERLAY+'descr_strat.txt'),root/(OVERLAY+'descr_events.txt'),root/'tools/build_campaign_candidates.py'] + sorted((root/'campaigns/scenarios').glob('*.json')) + sorted((root/'campaigns/events').glob('*.json'))
         inputs += sorted((root/'campaigns/research').glob('*.json'))
+        if 'calendar_contract' in engine:
+            inputs += [root/'config/campaign-calendar.json',root/'tools/campaign_calendar.py']
         fingerprints = {p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
-        (stage/'BUILD.json').write_text(json.dumps({'schema_version':1,'native_files_generated':0,'runtime_tested':False,'bundle_count':len(hashes),'inputs':fingerprints,'outputs':hashes},indent=2,allow_nan=False)+'\n', encoding='utf-8', newline='\n')
+        manifest={'schema_version':1,'native_files_generated':0,'runtime_tested':False,'bundle_count':len(hashes),'inputs':fingerprints,'outputs':hashes}
+        if 'calendar_contract' in engine:manifest['calendar_contract']=engine['calendar_contract']
+        (stage/'BUILD.json').write_text(json.dumps(manifest,indent=2,allow_nan=False)+'\n', encoding='utf-8', newline='\n')
         stage.rename(output)
     return len(hashes),len(events)
 
@@ -413,8 +464,12 @@ if __name__ == '__main__':
     p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1])
     p.add_argument('--output',type=Path)
     p.add_argument('--review-date',help='Historical Julian date label; review only, never chooses a bookmark date')
+    p.add_argument('--review-bookmark',help='Preview the configured calendar for one selected bookmark; optional --review-date remains a proposal')
     args=p.parse_args(); root=args.root.resolve()
-    if args.review_date:
+    if args.review_bookmark:
+        if args.output:p.error('calendar preview cannot also write a bundle output')
+        print(json.dumps(calendar_preview(root,args.review_bookmark,args.review_date),indent=2))
+    elif args.review_date:
         s,e,a=load_validate(root)
         rows=[dict(packet_id=p['id'],claim_id=c['id'],status=research_status(c,args.review_date)) for p in [read(root,p.relative_to(root).as_posix()) for p in sorted((root/'campaigns/research').glob('*.json'))] for c in p['claims']]
         print(json.dumps({'proposed_review_date':date_label(args.review_date),'native_adapter_blocked':True,'native_starting_state_applied':False,'claims':rows},indent=2))

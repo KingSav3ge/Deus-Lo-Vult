@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "id": "CP-1066-ENGLISH-PILOT-02",
+  "bookmark_id": "campaign_1066",
+  "source_baseline": "8dc1c13dfac785e01655b0983553aa0408410081",
+  "source_crosswalk_sha256": "3ecc54d6367739494505a544fddb0c6a2629223f7efd2f849d4d81a55fa3a8fd",
+  "status": "dated_research_candidate",
+  "native_ready": false,
+  "official_start_date": null,
+  "proposed_review_date": "1066-01-07",
+  "review_date_reason": "Use the day after Harold's 6 January coronation, before the later invasions. This is a proposed scenario label, not a claimed event on 7 January or a qualified engine epoch.",
+  "ruler": {
+    "entity_id": "DLVA-0021",
+    "person_id": "CP-HAROLD-GODWINSON",
+    "packet_file": "1066-succession.json",
+    "claim_id": "CR1066-HAROLD-CROWNED-ROLE"
+  },
+  "native_actor_allocation": null,
+  "diplomacy": null,
+  "armies": null,
+  "institutions": null,
+  "religion": null,
+  "sources": [
+    {
+      "id": "CSP-ASC-1066",
+      "url": "https://avalon.law.yale.edu/medieval/ang11.asp",
+      "title": "Anglo-Saxon Chronicle, eleventh-century annals, Avalon translated text",
+      "kind": "translated_primary",
+      "access": "full_web_text_read_2026-11-02",
+      "locator": "1065 York revolt and royal confirmation of Morcar; 1066 Harold's York-Westminster journey, London mobilisation and subsequent Norwegian occupation of York; web lines 374-392",
+      "limits": "Older composite translation with variant annals. Sequence supports a pre-invasion crown-jurisdiction inference, not certified polygon boundaries, troop counts or complete summer control. Existing CES-004 research is retained."
+    },
+    {
+      "id": "CSP-PASE-SHREWSBURY",
+      "url": "https://pase.ac.uk/domesday/person/39267/",
+      "title": "PASE Domesday, Roger 4, Shrewsbury records",
+      "kind": "scholarly_primary_source_database",
+      "access": "full_web_text_read_2026-11-02",
+      "locator": "Subtenant in 1086 table, Shropshire C12, Shrewsbury: Holder 1066 Edward king and unnamed sheriff; web lines 678-679; also Shropshire 4,1,37",
+      "limits": "Structured Domesday evidence is retrospective to pre-Conquest tenure; a 1066 column is not an exact July observation. Property holding and crown jurisdiction differ. The broad source region's Welsh border remains unqualified. Roger's 1086 position must not be assigned to 1066."
+    },
+    {
+      "id": "CSP-PASE-COLCHESTER-B3K",
+      "url": "https://pase.ac.uk/domesday/name/2746/",
+      "title": "PASE Domesday, Gilbert, Colchester B3k",
+      "kind": "scholarly_primary_source_database",
+      "access": "full_web_text_read_2026-11-02",
+      "locator": "Property table: Shire Essex, Phil.ref.B3k, Vill Colchester, Holder 1066 Harold, earl; web line 459",
+      "limits": "Retrospective 1066 holding record; no exact-day observation. Harold's property is not the whole borough or county. Crown jurisdiction at the proposed date is an explicit political-continuity inference. Later 1086 owners are excluded."
+    },
+    {
+      "id": "CSP-ROYAL-HAROLD",
+      "url": "https://www.royal.uk/harold-ii-r-jan-oct-1066?page=1",
+      "title": "Harold II, Royal Household chronology",
+      "kind": "institutional_history",
+      "access": "full_web_text_read_2026-11-02",
+      "locator": "Opening biographical paragraph: coronation on 6 January following Edward's death; web line 24.",
+      "limits": "Used for coronation chronology only. The proposed next day is a design choice; no acceptance of army estimates, rival claim validity, death mechanism or uniform local control."
+    }
+  ],
+  "holdings": [
+    {
+      "source_region": "London_Province",
+      "source_index": 25,
+      "source_settlement": "London",
+      "entity_id": "DLVA-0021",
+      "source_ids": [
+        "CSP-ASC-1066",
+        "CSP-ROYAL-HAROLD"
+      ],
+      "evidence_scope": "principal_place_crown_jurisdiction",
+      "confidence": "high",
+      "inference": "English crown jurisdiction at London on the proposed day after Harold's Westminster coronation; continuity is inferred rather than observed hour by hour.",
+      "limits": "Principal-place inference; the current region polygon and any merged constituents need separate review.",
+      "geographic_frontiers_certified": false,
+      "native_assignment": false,
+      "review_window": {
+        "earliest": "1066-01-07",
+        "latest": "1066-09-01",
+        "basis": "analyst_review_window_not_sourced_tenure"
+      }
+    },
+    {
+      "source_region": "Yorkshire_Province",
+      "source_index": 14,
+      "source_settlement": "York",
+      "entity_id": "DLVA-0021",
+      "source_ids": [
+        "CSP-ASC-1066"
+      ],
+      "evidence_scope": "principal_place_crown_jurisdiction",
+      "confidence": "moderate",
+      "inference": "Treat York as within the English kingdom before the September occupation; Morcar's earldom is a constituent jurisdiction.",
+      "limits": "Local government is not direct royal demesne. Do not apply after the review window or infer uniform control of all Yorkshire.",
+      "geographic_frontiers_certified": false,
+      "native_assignment": false,
+      "review_window": {
+        "earliest": "1066-01-07",
+        "latest": "1066-09-01",
+        "basis": "analyst_review_window_not_sourced_tenure"
+      }
+    },
+    {
+      "source_region": "Lincoln_Alt_Province",
+      "source_index": 844,
+      "source_settlement": "Lincoln",
+      "entity_id": "DLVA-0021",
+      "source_ids": [
+        "CSP-ASC-1066"
+      ],
+      "evidence_scope": "principal_place_crown_jurisdiction",
+      "confidence": "moderate",
+      "inference": "Lincolnshire's participation in the king-confirmed earldom and defence of Lindsey supports English crown jurisdiction.",
+      "limits": "Settlement identity is the actual Lincoln, index 844. Lincoln_Province index 6 is Clyde and is deliberately excluded.",
+      "geographic_frontiers_certified": false,
+      "native_assignment": false,
+      "review_window": {
+        "earliest": "1066-01-07",
+        "latest": "1066-09-01",
+        "basis": "analyst_review_window_not_sourced_tenure"
+      }
+    },
+    {
+      "source_region": "Shropshire_Province",
+      "source_index": 18,
+      "source_settlement": "Shrewsbury",
+      "entity_id": "DLVA-0021",
+      "source_ids": [
+        "CSP-PASE-SHREWSBURY"
+      ],
+      "evidence_scope": "principal_place_crown_jurisdiction",
+      "confidence": "moderate",
+      "inference": "The recorded pre-Conquest royal and sheriff holding supports England for Shrewsbury, correcting the fixture's Wales candidate at place level.",
+      "limits": "Continuity into the summer hypothesis is an inference. Welsh marches, the whole polygon and a Cheshire-Shropshire union require explicit review; no automatic transfer is generated.",
+      "geographic_frontiers_certified": false,
+      "native_assignment": false,
+      "review_window": {
+        "earliest": "1066-01-07",
+        "latest": "1066-09-01",
+        "basis": "analyst_review_window_not_sourced_tenure"
+      }
+    },
+    {
+      "source_region": "Essex_Province",
+      "source_index": 27,
+      "source_settlement": "Colchester",
+      "entity_id": "DLVA-0021",
+      "source_ids": [
+        "CSP-PASE-COLCHESTER-B3K",
+        "CSP-ROYAL-HAROLD"
+      ],
+      "evidence_scope": "principal_place_crown_jurisdiction",
+      "confidence": "moderate",
+      "inference": "Assign the Colchester constituent to the English crown for7 January: the pre-Conquest holding and Harold's kingship support political continuity, rather than an independent Essex faction.",
+      "limits": "Point-date proposal, not certified daily tenure or polygon boundaries. Local property holders retain distinct identities; this makes no demographic, garrison or direct-demesne assumption.",
+      "geographic_frontiers_certified": false,
+      "native_assignment": false,
+      "review_window": {
+        "earliest": "1066-01-07",
+        "latest": "1066-01-07",
+        "basis": "analyst_review_window_not_sourced_tenure"
+      }
+    }
+  ],
+  "coordination_holds": [
+    {
+      "id": "MAP-REGION-MIGRATION",
+      "status": "versioned_input_received_further_changes_require_rebinding",
+      "detail": "Use exact 85pct-r2-geo1target and complete MAP85-CAMPAIGN-MIGRATION.json partition. Future consolidation requires another exact binding; no final density/placement acceptance is implied."
+    },
+    {
+      "id": "FACTION-SLOT-ALLOCATION",
+      "status": "pending_factions_owner",
+      "detail": "Stable registry identities are retained. Existing editor links are review context only. Normandy, Welsh polities, northern islands, Cumbria and all unresearched territories remain unresolved; no slave default is applied."
+    },
+    {
+      "id": "NATIVE-CAMPAIGN-STATE",
+      "status": "pending_researched_world_and_runtime",
+      "detail": "Final date, calendar mapping, complete holdings, characters with ages and valid placements, armies, diplomacy, institutions, religion, executable event adapter and save persistence remain required."
+    }
+  ],
+  "supersedes_plan_id": "CP-1066-BRITAIN-01",
+  "prior_plan_sha256": "17ac36480af5e5db4ce4ab37cbf02caaa75ab5c8d94c1bb2678386867d51a55a",
+  "bookmark_date_proposal": {
+    "date": "1066-01-07",
+    "calendar": "historical_Julian_label_no_conversion",
+    "status": "selected_follow_on_proposal_for_integrator_review",
+    "design_reason": "Begin after the royal succession transition, retaining the year's invasion choices.",
+    "factual_anchor": {
+      "date": "1066-01-06",
+      "event": "Harold coronation",
+      "source_ids": [
+        "CSP-ROYAL-HAROLD",
+        "CSP-ASC-1066"
+      ]
+    },
+    "inference": "The next day lies inside the existing supported crowned-role interval; no fresh election, coronation, battle or transfer is asserted on that day.",
+    "exact_hour": null,
+    "engine_start_season": null,
+    "engine_epoch_verified": false,
+    "acceptance": "proposal_only_not_written_to_canonical_scenarios"
+  },
+  "coordination_resolutions": [
+    {
+      "id": "CAMPAIGN-1415-RETAINED",
+      "status": "resolved_by_current_direction",
+      "selected_late_years": [
+        1378,
+        1415,
+        1444
+      ],
+      "superseded_research_year": 1428,
+      "rule": "Retain 1428 research for provenance; it is neither a selected bookmark nor a blocker to 1415. Do not copy 1428 holdings into 1415.",
+      "authority": "parent delegation from 01a188e8-5fa0-730a-9626-bf5b718210d8, received 2026-11-02"
+    }
+  ],
+  "calendar_design": {
+    "turns_per_year": 4,
+    "months_per_turn": 3,
+    "status": "user_selected_design",
+    "arithmetic_year_increment": "0.25",
+    "native_timescale_proposal": "0.25",
+    "shared_calendars_changed": false,
+    "engine_verified": false,
+    "authority": "User instruction for four turns per year, relayed 2026-11-02. Shared research desk 01a19a2a-e9a8-7376-935c-115c6495d0f0 owns historical movement calibration."
+  }
+}

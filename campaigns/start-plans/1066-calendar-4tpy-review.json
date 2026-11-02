@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "status": "four_turn_design_review_with_native_conflict",
+  "source_baseline": "8dc1c13dfac785e01655b0983553aa0408410081",
+  "bookmark_id": "campaign_1066",
+  "proposed_historical_start": "1066-01-07",
+  "calendar": "historical_Julian_label_no_conversion",
+  "selected_design": {
+    "turns_per_year": 4,
+    "months_per_turn": 3,
+    "arithmetic_year_increment": "0.25"
+  },
+  "planning_alignment": "start_relative_three_calendar_month_windows; not an engine season mapping",
+  "first_year_quarters": [
+    {
+      "index": 0,
+      "start_inclusive": "1066-01-07",
+      "end_exclusive": "1066-04-07"
+    },
+    {
+      "index": 1,
+      "start_inclusive": "1066-04-07",
+      "end_exclusive": "1066-07-07"
+    },
+    {
+      "index": 2,
+      "start_inclusive": "1066-07-07",
+      "end_exclusive": "1066-10-07"
+    },
+    {
+      "index": 3,
+      "start_inclusive": "1066-10-07",
+      "end_exclusive": "1067-01-07"
+    }
+  ],
+  "historical_event_context_slots": [
+    {
+      "id": "CE-1066-HASTINGS",
+      "historical_earliest": "1066-10-14",
+      "historical_latest": "1066-10-14",
+      "classification": "within_quarter_context",
+      "quarter_indices": [
+        3
+      ],
+      "execute": false
+    }
+  ],
+  "fixtures": {
+    "source_editor": {
+      "sha256": "1f2ffbe942bae3ddfd6f33d92ff0d1a4eff730bac18a61cc318123bbe8fd4bd3",
+      "calendar": {
+        "start_date": "1180 summer",
+        "end_date": "9999 winter",
+        "timescale": "0.50"
+      },
+      "numeric_years_per_turn": "0.50",
+      "arithmetic_turns_per_year": "2",
+      "matches_selected_four_turn_design": false,
+      "native_behavior_observed": false
+    },
+    "source_overlay": {
+      "sha256": "5b1da5af9f007fcafea600bbc9125789194902c3b28e3c9f9fe9518e0550ac85",
+      "calendar": {
+        "start_date": "1180 summer",
+        "end_date": "9999 winter",
+        "timescale": "0.50"
+      },
+      "numeric_years_per_turn": "0.50",
+      "arithmetic_turns_per_year": "2",
+      "matches_selected_four_turn_design": false,
+      "native_behavior_observed": false
+    },
+    "corrected_map85_overlay": {
+      "sha256": "5ba6ec409c9a134d18d43e64082e378beb58133344c46057b2e006a258505933",
+      "calendar": {
+        "start_date": "1180 summer",
+        "end_date": "9999 winter",
+        "timescale": "0.50"
+      },
+      "numeric_years_per_turn": "0.50",
+      "arithmetic_turns_per_year": "2",
+      "matches_selected_four_turn_design": false,
+      "native_behavior_observed": false
+    }
+  },
+  "source_builder_calendar_compatibility": {
+    "status": "conflict_observed",
+    "message": "calendar fixture changed or duplicated",
+    "probe": "temporary two-fixture0.25copy; no sharedcalendarwrites"
+  },
+  "native_start_season": null,
+  "native_epoch_mapping": null,
+  "runtime_event_adapter": null,
+  "input_sha256": {
+    "plan": "745493478d7cab47ffb434da1d8cc3addd87127c3bce78ba3943fe007dd5a61c",
+    "planner": "418a1092a7bbf1b7264492d5b6f56b09f9063a896f0e868b844615b7145b7b89",
+    "source_builder": "b248a7a6e9fe3ce105617235f0464c1d067416829ea3bfa2e1d16e97ed924b11",
+    "catalogue": "81c3df514a832966b5f60846826b3dca9bbec3631b87756828f0cfb1a041b7a5"
+  },
+  "implementation_requirements": [
+    "upgrade the old builder's hardcoded0.50fixture contract through the integrator",
+    "qualify0.25or equivalent M2EX calendar implementation on the selected build",
+    "verify the engine's summer/winter labels, dates and four ticks per year; do not invent four native seasons",
+    "implement event chronology and persistent once-only state with save/reload tests",
+    "keep historical battles and outcomes conditional rather than scheduled forced transfers"
+  ],
+  "native_files_generated": 0,
+  "shared_calendar_writes": 0,
+  "runtime_tested": false,
+  "movement_calibration": "owned by shared research desk; not duplicated here"
+}

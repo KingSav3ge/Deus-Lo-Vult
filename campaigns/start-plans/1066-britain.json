@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "CP-1066-BRITAIN-01",
+  "superseded_by_plan_id": "CP-1066-ENGLISH-PILOT-02",
+  "superseded_by_path": "campaigns/start-plans/1066-english-pilot-02.json",
+  "supersession_note": "Historical July review retained for provenance. Normal work uses the 7 January 1066 follow-on. The intended late year is 1415; the earlier pending 1428 selection note below is superseded research history, not a current blocker.",
+  "bookmark_id": "campaign_1066",
+  "source_baseline": "8dc1c13dfac785e01655b0983553aa0408410081",
+  "source_crosswalk_sha256": "3ecc54d6367739494505a544fddb0c6a2629223f7efd2f849d4d81a55fa3a8fd",
+  "status": "dated_research_candidate",
+  "native_ready": false,
+  "official_start_date": null,
+  "proposed_review_date": "1066-07-01",
+  "review_date_reason": "Analyst-selected summer test hypothesis before the September invasions. It does not select a campaign start or engine season. July 1 is not claimed as a historical event date.",
+  "ruler": {
+    "entity_id": "DLVA-0021",
+    "person_id": "CP-HAROLD-GODWINSON",
+    "packet_file": "1066-succession.json",
+    "claim_id": "CR1066-HAROLD-CROWNED-ROLE"
+  },
+  "native_actor_allocation": null,
+  "diplomacy": null,
+  "armies": null,
+  "institutions": null,
+  "religion": null,
+  "sources": [
+    {
+      "id": "CSP-ASC-1066",
+      "url": "https://avalon.law.yale.edu/medieval/ang11.asp",
+      "title": "Anglo-Saxon Chronicle, eleventh-century annals, Avalon translated text",
+      "kind": "translated_primary",
+      "access": "full_web_text_read_2026-11-02",
+      "locator": "1065 York revolt and royal confirmation of Morcar; 1066 Harold's York-Westminster journey, London mobilisation and subsequent Norwegian occupation of York; web lines 374-392",
+      "limits": "Older composite translation with variant annals. Sequence supports a pre-invasion crown-jurisdiction inference, not certified polygon boundaries, troop counts or complete summer control. Existing CES-004 research is retained."
+    },
+    {
+      "id": "CSP-PASE-SHREWSBURY",
+      "url": "https://pase.ac.uk/domesday/person/39267/",
+      "title": "PASE Domesday, Roger 4, Shrewsbury records",
+      "kind": "scholarly_primary_source_database",
+      "access": "full_web_text_read_2026-11-02",
+      "locator": "Subtenant in 1086 table, Shropshire C12, Shrewsbury: Holder 1066 Edward king and unnamed sheriff; web lines 678-679; also Shropshire 4,1,37",
+      "limits": "Structured Domesday evidence is retrospective to pre-Conquest tenure; a 1066 column is not an exact July observation. Property holding and crown jurisdiction differ. The broad source region's Welsh border remains unqualified. Roger's 1086 position must not be assigned to 1066."
+    }
+  ],
+  "holdings": [
+    {
+      "source_region": "London_Province",
+      "source_index": 25,
+      "source_settlement": "London",
+      "entity_id": "DLVA-0021",
+      "source_ids": ["CSP-ASC-1066"],
+      "evidence_scope": "principal_place_crown_jurisdiction",
+      "confidence": "high",
+      "inference": "English crown jurisdiction at London is the conservative summer candidate.",
+      "limits": "Principal-place inference; the current region polygon and any merged constituents need separate review.",
+      "geographic_frontiers_certified": false,
+      "native_assignment": false,
+      "review_window": {"earliest": "1066-01-07", "latest": "1066-09-01", "basis": "analyst_review_window_not_sourced_tenure"}
+    },
+    {
+      "source_region": "Yorkshire_Province",
+      "source_index": 14,
+      "source_settlement": "York",
+      "entity_id": "DLVA-0021",
+      "source_ids": ["CSP-ASC-1066"],
+      "evidence_scope": "principal_place_crown_jurisdiction",
+      "confidence": "moderate",
+      "inference": "Treat York as within the English kingdom before the September occupation; Morcar's earldom is a constituent jurisdiction.",
+      "limits": "Local government is not direct royal demesne. Do not apply after the review window or infer uniform control of all Yorkshire.",
+      "geographic_frontiers_certified": false,
+      "native_assignment": false,
+      "review_window": {"earliest": "1066-01-07", "latest": "1066-09-01", "basis": "analyst_review_window_not_sourced_tenure"}
+    },
+    {
+      "source_region": "Lincoln_Alt_Province",
+      "source_index": 844,
+      "source_settlement": "Lincoln",
+      "entity_id": "DLVA-0021",
+      "source_ids": ["CSP-ASC-1066"],
+      "evidence_scope": "principal_place_crown_jurisdiction",
+      "confidence": "moderate",
+      "inference": "Lincolnshire's participation in the king-confirmed earldom and defence of Lindsey supports English crown jurisdiction.",
+      "limits": "Settlement identity is the actual Lincoln, index 844. Lincoln_Province index 6 is Clyde and is deliberately excluded.",
+      "geographic_frontiers_certified": false,
+      "native_assignment": false,
+      "review_window": {"earliest": "1066-01-07", "latest": "1066-09-01", "basis": "analyst_review_window_not_sourced_tenure"}
+    },
+    {
+      "source_region": "Shropshire_Province",
+      "source_index": 18,
+      "source_settlement": "Shrewsbury",
+      "entity_id": "DLVA-0021",
+      "source_ids": ["CSP-PASE-SHREWSBURY"],
+      "evidence_scope": "principal_place_crown_jurisdiction",
+      "confidence": "moderate",
+      "inference": "The recorded pre-Conquest royal and sheriff holding supports England for Shrewsbury, correcting the fixture's Wales candidate at place level.",
+      "limits": "Continuity into the summer hypothesis is an inference. Welsh marches, the whole polygon and a Cheshire-Shropshire union require explicit review; no automatic transfer is generated.",
+      "geographic_frontiers_certified": false,
+      "native_assignment": false,
+      "review_window": {"earliest": "1066-01-07", "latest": "1066-09-01", "basis": "analyst_review_window_not_sourced_tenure"}
+    }
+  ],
+  "coordination_holds": [
+    {
+      "id": "CAMPAIGN-LATE-YEAR-CONFLICT",
+      "status": "pending_coordinator_reconciliation",
+      "detail": "Pinned source and current delegated year list retain 1415. Forge campaign-files-events revision 33 records a later request for 1428 with migration pending. Preserve both research histories; this patch changes neither selection nor legacy campaign IDs."
+    },
+    {
+      "id": "MAP-REGION-MIGRATION",
+      "status": "pending_map_owner_crosswalk",
+      "detail": "Identity mapping demonstrates the existing source only. Revised duchy-scale targets need an exact source-to-target membership partition and target crosswalk hash. Every constituent requires evidence; no majority-owner inheritance."
+    },
+    {
+      "id": "FACTION-SLOT-ALLOCATION",
+      "status": "pending_factions_owner",
+      "detail": "Stable registry identities are retained. Existing editor links are review context only. Normandy, Welsh polities, northern islands, Cumbria and all unresearched territories remain unresolved; no slave default is applied."
+    },
+    {
+      "id": "NATIVE-CAMPAIGN-STATE",
+      "status": "pending_researched_world_and_runtime",
+      "detail": "Final date, calendar mapping, complete holdings, characters with ages and valid placements, armies, diplomacy, institutions, religion, executable event adapter and save persistence remain required."
+    }
+  ]
+}

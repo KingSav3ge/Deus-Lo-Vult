@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "destination_thread": "01a19a2a-e9a8-7376-935c-115c6495d0f0",
+  "delivery": "parent_to_route_once; no direct message sent",
+  "bookmark_id": "campaign_1066",
+  "proposed_date": "1066-01-07",
+  "calendar": "historical_Julian_label_no_conversion",
+  "target_revision": "85pct-r2-geo1",
+  "target_crosswalk_sha256": "554a6b663a6af4c59d419bd9e8a1985cae6fc35a9ccfc89c5206cf9b4b37c795",
+  "completed_here_do_not_duplicate": [
+    {
+      "id": "RD1066-LONDON-ESSEX-CLOSED",
+      "place_ids": ["London_Province", "Essex_Province"],
+      "entity_id": "DLVA-0021",
+      "result": "England proposed for both principal-place constituents at7 January; merged London candidate supported. Colchester PASE Essex B3k and coronation chronology retained. Scope/continuity inference remains explicit; no new general Essex research request."
+    }
+  ],
+  "questions": [
+    {
+      "id": "RD1066-HAROLD-AGE",
+      "priority": "High",
+      "date": "1066-01-07",
+      "person_id": "CP-HAROLD-GODWINSON",
+      "entity_id": "DLVA-0021",
+      "place_ids": ["London_Province"],
+      "question": "What birth interval supports Harold's integer character age at the proposed date? Retain uncertain birth chronology rather than copying the development fixture's age 35.",
+      "requested_output": "Sourced earliest/latest birth bounds, plausible age range, confidence and any unresolved identification issues; no native character edit."
+    },
+    {
+      "id": "RD1066-ENGLISH-STARTING-FORCES",
+      "priority": "High",
+      "date": "1066-01-07",
+      "entity_id": "DLVA-0021",
+      "place_ids": ["London_Province", "Yorkshire_Province", "Essex_Province"],
+      "question": "What evidence distinguishes standing household forces and local obligations in January from the later coastal mobilisation? Which leaders or bodies can be placed near London, York or Colchester without projecting September forces backward?",
+      "requested_output": "Dated source claims with presence/strength bounds or explicit unknowns. Separate household troops, levy obligations and assembled armies. Do not duplicate march-speed or movement-range calibration."
+    },
+    {
+      "id": "RD1066-NORMANDY-START",
+      "priority": "High",
+      "date": "1066-01-07",
+      "person_id": "CP-WILLIAM-NORMANDY",
+      "entity_id": "DLVA-0040",
+      "place_ids": ["Normandy_Province"],
+      "principal_place": "Rouen",
+      "question": "What dated ducal government, claim status and prepared force evidence is defensible at7 January? Keep William's English claim distinct from crown ownership, and do not project the assembled invasion army into January.",
+      "requested_output": "Dated claims and place-level ducal jurisdiction evidence, with capital/residence distinction and uncertainty. Native actor allocation remains with the factions owner."
+    },
+    {
+      "id": "RD1066-WELSH-POLITIES",
+      "priority": "High",
+      "date": "1066-01-07",
+      "place_ids": ["Gwynedd_Province", "Powys_Province", "Dyfed_Province", "Cardiff_Province"],
+      "question": "Which rulers and politically distinct jurisdictions govern these source principal places at the proposed date following Gruffudd's death? Distinguish overlordship/tribute, local rulers and crown jurisdiction; avoid treating a generic Wales slot as a proved single kingdom.",
+      "requested_output": "Principal-place owner/ruler proposals with source chronology and confidence. Preserve important polities without inventing separate barony factions; propose new registry identities to its owner only."
+    },
+    {
+      "id": "RD1066-CUMBRIA",
+      "priority": "Normal",
+      "date": "1066-01-07",
+      "place_ids": ["Cumberland_Province", "Westmorland_Province"],
+      "principal_places": ["Carlisle", "Kendal"],
+      "question": "What crown jurisdiction and local government can be supported at Carlisle and Kendal on this date, retaining disputed extent and terminology?",
+      "requested_output": "Separate principal-place and territorial claims. Do not inherit the 1180 fixture or merge these places solely by majority ownership."
+    },
+    {
+      "id": "RD1066-NORTHERN-ISLANDS",
+      "priority": "Normal",
+      "date": "1066-01-07",
+      "person_ids": ["CP-HARALD-HARDRADA", "CP-TOSTIG-GODWINSON"],
+      "place_ids": ["Shetland_Province", "Orcades_Province", "Monaoeda_Province", "Caithness_Province"],
+      "question": "Distinguish Norwegian royal claims, Orkney earldom government and Man/Caithness authority at the proposed date. Which local rulers are securely identified, and which later alliances must not be backdated?",
+      "requested_output": "Dated political relationships and principal-place ownership candidates with confidence; no blanket Scotland/Norway ownership or automatic claim-to-control conversion."
+    }
+  ],
+  "calendar_coordination": "The user selected 4 turns per year, 3 months each. This implementation task flags the 0.50 fixture/hardcoded-builder conflict. Movement calibration stays with the research desk; no shared calendar edits here."
+}
