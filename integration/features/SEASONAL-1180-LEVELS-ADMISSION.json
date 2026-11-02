@@ -1,0 +1,80 @@
+{
+  "dependency_hashes": {
+    "config/campaign-calendar-features-contract.json": {
+      "bytes": 4479,
+      "sha256": "dd77d16f605f2d9c806446b61337c644d915408e07b151f330591a6a781e341a"
+    },
+    "config/campaign-calendar.json": {
+      "bytes": 309,
+      "sha256": "60a12ed721907c38bec72c5fc51287eb4ff419ea8fce0091509b27e56b13c088"
+    },
+    "tests/test_calendar_verified_bytes.py": {
+      "bytes": 2940,
+      "sha256": "a25483d57cfed4bfb0c37db0067e4f902bffc18d6278f1efffe741523d6fec9e"
+    },
+    "tools/campaign_calendar.py": {
+      "bytes": 8035,
+      "sha256": "ad08f51cf1cfa265e74e7e5b1dcdd9c5fb443ff14fd959afe0d1615a426ac8fb"
+    },
+    "tools/dlv_quarter_projection.py": {
+      "bytes": 6670,
+      "sha256": "827c4981355f3e12f4d4cc95b9123149b71a8705c26e7a12f340e63d73bc5f42"
+    }
+  },
+  "dispatch_readback_consumer_barrier_save_proof": "UNIMPLEMENTED / UNRUN",
+  "enabled": false,
+  "engine_binding": null,
+  "exact1180epoch": null,
+  "exact_patch_postimages": {
+    "config/dlva-1180-seasonal-levels.json": {
+      "before_sha256": null,
+      "bytes": 879,
+      "sha256": "af8199025d8c6dcce97aeefc265702d76d3c74329dc52b880b30091852dc0a52"
+    },
+    "tests/test_dlv_1180_seasonal_levels.py": {
+      "before_sha256": null,
+      "bytes": 13702,
+      "sha256": "091d872cdce12196f15088ffb96cabbdb4ac3c7f3519ec217fe820d20cecd268"
+    },
+    "tools/dlv_1180_seasonal_levels.py": {
+      "before_sha256": null,
+      "bytes": 8828,
+      "sha256": "09652e99d751386f877aaeef1dc086979b2914079fdc2b207f11740b1e686143"
+    }
+  },
+  "held_gates": [
+    "Select exact summer1180 epoch/quarter anchor and measured global origin",
+    "Qualify actual M2EX loader/dispatch/readback and consumer-evaluation barrier",
+    "Establish selected-stage single producer/writer closure before opt-in",
+    "Native four-round/year, aging, phase/economy and save/reload observations on one pinned isolated candidate"
+  ],
+  "host_boundary": "Caller-supplied projections and inventories are not authenticated. A self-consistent stale packet can produce inert review proposals. Future native caller must bind current campaign, authoritative epoch/origin/turn and matching saved checkpoint before activation.",
+  "independent_review": {
+    "actual_inputs_preserved": true,
+    "flags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "independent_probes": 13,
+    "owner_tests": 31,
+    "patch_applicability_sha256": "31f99a89373dd6c4d1c107b242bec0be4c43ad3ea65ed97525145df702b63305",
+    "python": "3.12.14",
+    "test_results_sha256": "835024ccb12d824d7aab49cf6fdc05ff24f6076e125c1adc09f868001760c98c"
+  },
+  "initial_civil_quarter": null,
+  "measured_global_origin": null,
+  "native_activation": false,
+  "native_four_turns_per_year": "UNVERIFIED; source fixtures0.50, owner candidate0.25 not activated",
+  "native_test_contract_cases": 13,
+  "native_tests_run": 0,
+  "out_of_order_scope": "Owner projection blocks backward/gapped observations when supplied its matching previous review checkpoint. This does not authenticate native observation or save origin.",
+  "prior_verified_calendar_bytes_correction": "Already integrated; not reapplied or included in this increment",
+  "reviewed_main_base": "827078e6179b9f9de11e93ea5fb14155347b1ee1",
+  "runtime_or_campaign_files_changed": [],
+  "save_reload_verified": false,
+  "schema": "dlva-seasonal1180-offline-admission/1",
+  "source_patch_sha256": "7ce5d09cd66633dd18cdad0f2c6eb7520b5fa7e0e1da980af8b17584b548808e",
+  "source_scope": "Three exact additive authored files plus this note; no donor script body, native loader, callback, live map or campaign changes",
+  "status": "QUALIFIED_DISABLED_SOURCE_TOOLING_ONLY"
+}
