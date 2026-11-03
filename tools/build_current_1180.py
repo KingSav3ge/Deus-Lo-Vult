@@ -30,6 +30,7 @@ MOD_NAME_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,99}\Z")
 RESERVED_NAMES = {"con", "prn", "aux", "nul", *(f"com{i}" for i in range(1, 10)), *(f"lpt{i}" for i in range(1, 10))}
 PROVIDER_FLAGS = {"original_donor_backup": "--donor-backup", "reviewed_recovery": "--reviewed-recovery"}
 SUPPORTED_REPAIRS = ("host5", "ireland-model-case")
+SUPPORTED_TERRAIN = ("etna", "eryri")
 # Stage1 NATIVE-GENERATED-OUTPUTS.json: exact engine/user outputs and exact
 # editor-preview filenames. These are runtime-presence exceptions, never source
 # inputs, managed-payload hash exceptions, or build-time output exceptions.
@@ -543,12 +544,47 @@ def preflight_repairs(plan: dict, specs: list[dict], names: list[str], saved_nam
         raise BuildError(f"Repair payload validation failed: {exc}") from exc
 
 
+def terrain_components(plan: dict, names: list[str], repair_names=(), saved_names=()):
+    """Load pinned terrain metadata/code only; no provider payload access."""
+    if not names:
+        return None, None
+    path = Path(__file__).with_name("current_1180_repairs.py")
+    helper = ModuleType("_current_1180_terrain_adapter")
+    helper.__file__ = str(path)
+    try:
+        exec(compile(path.read_bytes(), str(path), "exec"), helper.__dict__)
+        root = Path(__file__).resolve().parents[1]
+        terrain = helper.load_terrain(root, names)
+        terrain["repair_components"] = helper.load_components(root, repair_names)
+        if terrain["repair_components"]:
+            helper.validate_bindings(plan, terrain["repair_components"], saved_names)
+        helper.validate_terrain_bindings(plan, terrain, saved_names)
+    except ValueError as exc:
+        raise BuildError(f"Terrain metadata validation failed: {exc}") from exc
+    return helper, terrain
+
+
+def preflight_terrain(plan: dict, specs: list[dict], names: list[str], repairs: dict, saved_names=()) -> dict:
+    helper, terrain = terrain_components(plan, names, repairs["selected"], saved_names)
+    if helper is None:
+        return {"selected": [], "outputs": {}, "report": None}
+    def reconstruct(spec):
+        target = io.BytesIO()
+        transfer(spec, target)
+        return target.getvalue()
+    try:
+        return helper.prepare_terrain(plan, specs, terrain, repairs, reconstruct, saved_names)
+    except ValueError as exc:
+        raise BuildError(f"Terrain payload validation failed: {exc}") from exc
+
+
 def build(plan: dict, specs: list[dict], roots: dict[str, Path], plan_sha: str, args: argparse.Namespace, saved: list[dict] | None = None) -> dict:
     saved = saved or []
     output = output_destination(args.output_new, roots, args.controls, args.mod_name)
     # All inputs and byte recipes are proven before the first output directory.
     preflight(specs + saved)
     repairs = preflight_repairs(plan, specs, getattr(args, "repair", []), [spec["name"] for spec in saved])
+    terrain = preflight_terrain(plan, specs, getattr(args, "terrain", []), repairs, [spec["name"] for spec in saved])
     generated = portable_controls(plan, args.mod_name, specs) if args.controls == "portable" else {}
     output.mkdir()
     try:
@@ -577,6 +613,13 @@ def build(plan: dict, specs: list[dict], roots: dict[str, Path], plan_sha: str, 
             metadata = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
             require(hash_file(output / name) == (metadata["bytes"], metadata["sha256"]), f"{name}: repaired payload readback mismatch")
             expected[name] = metadata
+        for name, data in terrain["outputs"].items():
+            original = observed_manifest[name]
+            require(hash_file(output / name) == (original["bytes"], original["sha256"]), f"{name}: terrain output preimage changed")
+            (output / name).write_bytes(data)
+            metadata = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+            require(hash_file(output / name) == (metadata["bytes"], metadata["sha256"]), f"{name}: terrain payload readback mismatch")
+            expected[name] = metadata
         derived = {}
         # These three replacements occur only after the exact observed replay passes.
         for name, data in generated.items():
@@ -587,14 +630,14 @@ def build(plan: dict, specs: list[dict], roots: dict[str, Path], plan_sha: str, 
             derived[name] = metadata
         verify_file_set(output, expected)
         final_manifest = {name: expected[name] for name in observed_manifest}
-        derived_profile = bool(generated or saved or repairs["selected"])
-        receipt = {"schema": RECEIPT_SCHEMA, "input_plan_sha256": plan_sha, "profile_id": plan.get("profile_id", "current-1180"), "source_repository_commit": plan.get("source_repository_commit"), "source_providers": sorted(roots), "controls": args.controls, "mod_name": args.mod_name, "engine": plan.get("engine"), "exact_observed_replay": observed_pass, "derived_controls": derived, "saved_user_edits": {"selected": bool(saved), "status": "experimental_unplayed" if saved else "not_selected", "files": saved_manifest}, "repairs": {"selected": repairs["selected"], "status": "experimental_unplayed" if repairs["selected"] else "not_selected", "components": repairs["reports"]}, "derived_profile": derived_profile, "final_manifest": final_manifest, "receipt_excluded_from_manifest": RECEIPT_NAME, "native_tests": "UNRUN", "profile_note": "Final payload is derived from the exact observed replay and is not the all-byte played profile; native tests UNRUN." if derived_profile else "Historical controls retained for audit-only cold replay; native tests UNRUN."}
+        derived_profile = bool(generated or saved or repairs["selected"] or terrain["selected"])
+        receipt = {"schema": RECEIPT_SCHEMA, "input_plan_sha256": plan_sha, "profile_id": plan.get("profile_id", "current-1180"), "source_repository_commit": plan.get("source_repository_commit"), "source_providers": sorted(roots), "controls": args.controls, "mod_name": args.mod_name, "engine": plan.get("engine"), "exact_observed_replay": observed_pass, "derived_controls": derived, "saved_user_edits": {"selected": bool(saved), "status": "experimental_unplayed" if saved else "not_selected", "files": saved_manifest}, "repairs": {"selected": repairs["selected"], "status": "experimental_unplayed" if repairs["selected"] else "not_selected", "components": repairs["reports"]}, "terrain": {"selected": terrain["selected"], "status": "experimental_unplayed" if terrain["selected"] else "not_selected", "component": terrain["report"]}, "derived_profile": derived_profile, "final_manifest": final_manifest, "receipt_excluded_from_manifest": RECEIPT_NAME, "native_tests": "UNRUN", "profile_note": "Final payload is derived from the exact observed replay and is not the all-byte played profile; native tests UNRUN." if derived_profile else "Historical controls retained for audit-only cold replay; native tests UNRUN."}
         with (output / RECEIPT_NAME).open("x", encoding="utf-8", newline="\n") as stream:
             json.dump(receipt, stream, indent=2, sort_keys=True)
             stream.write("\n")
         # Detect unexpected files introduced even during receipt creation.
         verify_file_set(output, expected, receipt_present=True)
-        return {"status": "built", "output": str(output), "controls": args.controls, "saved_user_edits": bool(saved), "repairs": repairs["selected"], "observed_files": len(specs), "final_payload_files": len(final_manifest), "receipt": RECEIPT_NAME, "native_tests": "UNRUN"}
+        return {"status": "built", "output": str(output), "controls": args.controls, "saved_user_edits": bool(saved), "repairs": repairs["selected"], "terrain": terrain["selected"], "observed_files": len(specs), "final_payload_files": len(final_manifest), "receipt": RECEIPT_NAME, "native_tests": "UNRUN"}
     except Exception as exc:
         raise BuildError(f"Build failed; partial output retained at {output}: {exc}") from exc
 
@@ -617,6 +660,7 @@ def parser() -> argparse.ArgumentParser:
     result.add_argument("--saved-user-edits", action="store_true", help="Explicitly select the saved experimental/unplayed copy layer after the exact observed replay")
     result.add_argument("--schema-only", action="store_true", help="Validate only JSON schema/paths/metadata, without opening or resolving any payload")
     result.add_argument("--repair", action="append", choices=SUPPORTED_REPAIRS, default=[], help="Explicit optional repair after exact observed replay; repeat for both repairs. Default selects none; native tests remain UNRUN")
+    result.add_argument("--terrain", action="append", choices=SUPPORTED_TERRAIN, default=[], help="Explicit optional Etna/Eryri terrain after observed replay; repeat to compose both once. Default selects none; native tests remain UNRUN")
     return result
 
 
@@ -630,7 +674,8 @@ def main(argv: list[str] | None = None) -> int:
             schema_check(plan, include_saved=args.saved_user_edits)
             saved_names = list(plan["saved_user_edits"]["files"]) if args.saved_user_edits else []
             _, components = repair_components(plan, args.repair, saved_names)
-            print(json.dumps({"status": "schema-only", "files": len(plan["files"]), "repairs": list(components), "input_plan_sha256": plan_sha, "writes": 0, "payloads_opened": 0}, indent=2, sort_keys=True))
+            _, terrain = terrain_components(plan, args.terrain, args.repair, saved_names)
+            print(json.dumps({"status": "schema-only", "files": len(plan["files"]), "repairs": list(components), "terrain": terrain["selected"] if terrain else [], "input_plan_sha256": plan_sha, "writes": 0, "payloads_opened": 0}, indent=2, sort_keys=True))
             return 0
         provider_arguments = {"repository": args.repo_root, "original_donor_backup": args.donor_backup, "reviewed_recovery": args.reviewed_recovery}
         plan, specs, roots, plan_sha = load_plan(plan_path, provider_arguments)
@@ -640,7 +685,8 @@ def main(argv: list[str] | None = None) -> int:
         else:
             preflight(specs + saved)
             repairs = preflight_repairs(plan, specs, args.repair, [spec["name"] for spec in saved])
-            result = {"status": "verified-only", "files": len(specs), "bytes": sum(spec["bytes"] for spec in specs), "saved_user_edit_files": len(saved), "saved_user_edits_status": "experimental_unplayed" if saved else "not_selected", "repairs": repairs["selected"], "repair_validation": repairs["reports"], "observed_manifest_sha256": OBSERVED_MANIFEST_SHA256, "input_plan_sha256": plan_sha, "writes": 0, "native_tests": "UNRUN"}
+            terrain = preflight_terrain(plan, specs, args.terrain, repairs, [spec["name"] for spec in saved])
+            result = {"status": "verified-only", "files": len(specs), "bytes": sum(spec["bytes"] for spec in specs), "saved_user_edit_files": len(saved), "saved_user_edits_status": "experimental_unplayed" if saved else "not_selected", "repairs": repairs["selected"], "repair_validation": repairs["reports"], "terrain": terrain["selected"], "terrain_validation": terrain["report"], "observed_manifest_sha256": OBSERVED_MANIFEST_SHA256, "input_plan_sha256": plan_sha, "writes": 0, "native_tests": "UNRUN"}
         print(json.dumps(result, indent=2, sort_keys=True))
         return 0
     except (BuildError, OSError) as exc:

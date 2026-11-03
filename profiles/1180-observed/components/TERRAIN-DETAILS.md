@@ -6,6 +6,11 @@ three-file optional terrain component. It never installs or launches a game and
 does not update a full build receipt. The observed/native-tested baseline stays
 unchanged unless an integrator explicitly composes and qualifies a successor.
 
+For a complete new mod output with selected terrain recorded in its final
+manifest, use the [full builder's explicit terrain options](../../../docs/current-1180-terrain-build.md).
+This standalone component tool remains useful for bounded review; do not copy
+its three outputs over an existing runtime or reuse an old compiled map cache.
+
 Read-only verification from the repository root:
 
 ```text

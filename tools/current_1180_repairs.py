@@ -12,6 +12,12 @@ from pathlib import Path
 from types import ModuleType
 
 SUPPORTED = ("host5", "ireland-model-case")
+SUPPORTED_TERRAIN = ("etna", "eryri")
+TERRAIN_BINDING = {
+    "code": "tools/build_current_1180_terrain_component.py",
+    "code_sha256": "09c803bd467f3755137fbb68da16db8f727fdd5c52dd21ed09d63b1128574d37",
+    "recipe": "profiles/1180-observed/components/terrain-details-v1.json",
+    "recipe_sha256": "bdf11b0ef201fd395122da29e0fd2ebd4bdbb743f0db7056924e616d55c698ca"}
 BINDINGS = {
     "host5": {
         "code": "tools/build_host5_component.py",
@@ -172,3 +178,109 @@ def prepare(plan, specs, components, reconstruct, saved_names=()):
                         "component_binding": component["binding"], "input_files": component["inputs"],
                         "output_files": component["outputs"], "preserved_dependencies": component["dependencies"], **proof})
     return {"selected": list(components), "outputs": postimages, "reports": reports}
+
+
+def selected_terrain_names(names):
+    need(isinstance(names, (list, tuple)), "Terrain selection must be a list")
+    need(all(type(name) is str and name in SUPPORTED_TERRAIN for name in names), "Unsupported terrain selection")
+    need(len(set(names)) == len(names), "Duplicate --terrain selection")
+    return [name for name in SUPPORTED_TERRAIN if name in names]
+
+
+def load_terrain(component_root, names):
+    """Read only pinned code/JSON; execute exactly the verified source bytes."""
+    selected = selected_terrain_names(names)
+    need(selected, "Terrain selection is empty")
+    root = Path(component_root).resolve(strict=True)
+    code_path, raw_code = _bound_bytes(root, TERRAIN_BINDING["code"], TERRAIN_BINDING["code_sha256"])
+    _, raw_recipe = _bound_bytes(root, TERRAIN_BINDING["recipe"], TERRAIN_BINDING["recipe_sha256"])
+    module = ModuleType("_dlva_terrain_component")
+    module.__file__ = str(code_path)
+    exec(compile(raw_code, str(code_path), "exec"), module.__dict__)
+    recipe = module.decode(raw_recipe)
+    module.validate_recipe(recipe)
+    observed = [pair for pair in recipe["map_crosswalk_guard_pairs"] if pair["name"] == "observed47"]
+    need(len(observed) == 1, "Terrain observed guard pair missing or duplicate")
+    inputs = dict(recipe["inputs"])
+    inputs[module.REGIONS] = {"bytes": 18+3*module.LW*module.LH, "sha256": observed[0]["map_sha256"]}
+    inputs[module.CROSSWALK] = {"bytes": 1096290, "sha256": observed[0]["crosswalk_sha256"]}
+    outputs = recipe["postimages"]["+".join(selected)]
+    need(set(outputs) == set(module.OUTPUTS), "Terrain must replace exactly three physical files")
+    return {"module": module, "recipe": recipe, "binding": dict(TERRAIN_BINDING),
+            "selected": selected, "inputs": inputs, "outputs": outputs, "repair_components": {}}
+
+
+def validate_terrain_bindings(plan, terrain, saved_names=()):
+    """Protect all seven observed inputs; allow only the exact paired host5 guard."""
+    for field, expected in BASELINE.items():
+        need(plan.get(field) == expected, "Selected terrain requires exact observed47 " + field)
+    files = plan["files"]
+    normalized = [name.replace("\\", "/").casefold() for name in files]
+    need(len(set(normalized)) == len(normalized), "Terrain observed target case collision")
+    need(not any(name.split("/")[-1] == "map.rwm" for name in normalized),
+         "Terrain cannot retain an observed map.rwm; a fresh cache is required")
+    tool, recipe = terrain["module"], terrain["recipe"]
+    targets, dependencies = set(terrain["outputs"]), set(terrain["inputs"])
+    need(targets == set(tool.OUTPUTS) and targets <= dependencies,
+         "Terrain output/dependency set differs")
+    need(dependencies == set(recipe["inputs"]) | {tool.REGIONS, tool.CROSSWALK},
+         "Terrain requires exactly the complete physical inputs and map/crosswalk guard pair")
+    protected = {name.casefold() for name in dependencies}
+    saved = {name.replace("\\", "/").casefold() for name in saved_names}
+    need(not protected & saved, "Saved user edit overlaps a terrain input or protected guard")
+    need(not {name.casefold() for name in targets} & CONTROL_TARGETS, "Terrain control target collision")
+    for name, expected in terrain["inputs"].items():
+        need(name in files, "Terrain observed input missing or case differs: " + name)
+        actual = files[name]
+        need(actual["bytes"] == expected["bytes"] and actual["sha256"] == expected["sha256"],
+             "Terrain observed input preimage differs: " + name)
+    repairs = terrain["repair_components"]
+    for repair, component in repairs.items():
+        repair_targets = {name.replace("\\", "/").casefold() for name in component["outputs"]}
+        overlap = protected & repair_targets
+        if repair == "host5":
+            need(set(component["outputs"]) == {tool.REGIONS, tool.CROSSWALK}
+                 and overlap == {tool.REGIONS.casefold(), tool.CROSSWALK.casefold()}, "Host5 terrain guard substitution must be the complete pair")
+            paired = [pair for pair in recipe["map_crosswalk_guard_pairs"] if pair["name"] == "host5"]
+            need(len(paired) == 1 and component["outputs"][tool.REGIONS]["sha256"] == paired[0]["map_sha256"]
+                 and component["outputs"][tool.CROSSWALK]["sha256"] == paired[0]["crosswalk_sha256"],
+                 "Host5 terrain guard identity differs")
+        else:
+            need(not overlap, "Repair overlaps a protected terrain input: " + repair)
+        need(not {name.casefold() for name in targets} & repair_targets, "Terrain and repair output collision")
+        need(not {name.casefold() for name in targets} & {name.casefold() for name in component["dependencies"]},
+             "Terrain output overlaps a preserved repair dependency")
+    return terrain["inputs"]
+
+
+def prepare_terrain(plan, specs, terrain, prepared_repairs, reconstruct, saved_names=()):
+    """Compose the whole selected ledger set once, entirely in memory."""
+    required = validate_terrain_bindings(plan, terrain, saved_names)
+    by_name = {spec["name"]: spec for spec in specs}
+    need(len(by_name) == len(specs), "Duplicate reconstructed terrain input specification")
+    inputs = {}
+    for name, expected in required.items():
+        need(name in by_name, "Terrain reconstructed input missing: " + name)
+        raw = reconstruct(by_name[name])
+        _check(raw, expected, "Terrain observed input " + name)
+        inputs[name] = raw
+    repairs = terrain["repair_components"]
+    need(prepared_repairs["selected"] == list(repairs), "Terrain prepared repair selection differs")
+    expected_repair_outputs = {name: expected for component in repairs.values() for name, expected in component["outputs"].items()}
+    need(set(prepared_repairs["outputs"]) == set(expected_repair_outputs), "Incomplete or extra prepared repair output")
+    for name, expected in expected_repair_outputs.items():
+        _check(prepared_repairs["outputs"][name], expected, "Terrain prepared repair " + name)
+    tool = terrain["module"]
+    if "host5" in repairs:
+        for name in (tool.REGIONS, tool.CROSSWALK):
+            inputs[name] = prepared_repairs["outputs"][name]
+    report, outputs = tool.transform(inputs, terrain["recipe"], terrain["selected"])
+    need(set(outputs) == set(terrain["outputs"]), "Unexpected terrain postimage set")
+    for name, expected in terrain["outputs"].items():
+        _check(outputs[name], expected, "Terrain postimage " + name)
+    need(report.get("native_test") == "UNRUN", "Terrain native result must remain UNRUN")
+    report = dict(report, component_binding=terrain["binding"], input_files=required,
+                  effective_guard_inputs={name: {"bytes": len(inputs[name]), "sha256": digest(inputs[name])}
+                                          for name in (tool.REGIONS, tool.CROSSWALK)},
+                  fresh_cache_required_after_explicit_integration=True, cache_test="UNRUN")
+    return {"selected": list(terrain["selected"]), "outputs": outputs, "report": report}
