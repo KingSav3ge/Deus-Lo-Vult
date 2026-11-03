@@ -134,3 +134,10 @@ and Etna/Eryri without stacking whole-file component outputs. All optional map
 components remain off by default and require separate native qualification.
 Every production plan, including a custom `--plan`, must describe the complete
 18,694-target observed profile; a partial plan cannot receive exact-replay proof.
+
+The [Pecs inert source candidate](../../docs/current-1180-pecs-inert-source.md)
+adds the explicit `--site-repair pecs-east` selection. Its finite profile
+references and one-tile marker correction are checked; output requires
+`--controls observed` and retains the disabled historical launcher. Portable
+launch output, installation and native qualification remain held. Omitting
+`--output-new` checks the selected sources without emitting payloads.

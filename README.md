@@ -13,6 +13,12 @@ historical and balance limits are explicit. The repository's root `data/` is ret
 legacy4080x2040 input. Use the generated build's `data/` for the current3400x1540
 candidate. It contains actual source map files and repaired town platforms.
 
+The subsequent [paired town-host/model-key repair trial](reports/coordinator/runtime-repaired-1180-20261103/README.md)
+also passed a full application-restart save reload. Its exact receipt and source
+remain distinct from optional terrain or site candidates. New builds must be
+tested under their own identities; source verification does not transfer native
+results to changed maps.
+
 ## Retained source/editor baseline and provenance
 
 Start with the [integrated 1180 development iteration](DEVELOPMENT-ITERATION.md) for the campaign authoring workflow, required base systems, held readable-name catalogue and exact native-test identity. It distinguishes Main's active source from the newer isolated R13 runtime and its remaining gates.
