@@ -5,7 +5,11 @@ Use **`tools/build_current_1180.py`** for the current map and campaign source.
 profile,retained donor inputs and one new-output workflow. The full cold build
 reproduced the observed18,694-file campaign before deriving relative controls.
 The generated launcher is currently blocked by Windows script policy; no policy
-change or new native test is claimed. The repository's root `data/` is retained
+change was made. The reconstructed build has now passed the bounded
+[native smoke session](reports/coordinator/runtime-cold-1180-20261103/README.md):
+England campaign start, one AI/player round, in-process save/reload, a local
+bodyguard move and a resolved custom battle. Remaining access, dependency,
+historical and balance limits are explicit. The repository's root `data/` is retained
 legacy4080x2040 input. Use the generated build's `data/` for the current3400x1540
 candidate. It contains actual source map files and repaired town platforms.
 
@@ -17,7 +21,7 @@ The [November 2 experimental R13 runtime checkpoint](reports/coordinator/runtime
 
 The [Ometepe/Rincón cropped-map component](docs/ometepe-rincon-component.md) is now available as a guarded source builder. It preserves the tested town repairs when composed against Runtime47; it does not install over that runtime or Main's older active grid.
 
-Main contains the qualified source/editor iteration: accepted Old World source `2c455baa0cf690614ab8d91005bbd7e52983fe13` plus admitted Greenland surface `7d0e65f97b8da88dc9c293823b8e06937c83bbeb`. Use the hydrated checkout's `data/` folder with campaign `Ascendance_Editing` in the existing native editor. [Opening instructions](OPEN-IN-EDITOR.txt) and the [current map/source status](docs/MAP-COMPLETION-CANDIDATE.md) describe this iteration.
+The retained legacy source/editor iteration contains accepted Old World source `2c455baa0cf690614ab8d91005bbd7e52983fe13` plus admitted Greenland surface `7d0e65f97b8da88dc9c293823b8e06937c83bbeb`. Its root `data/` and receipts are preserved as providers/history; use the generated build's `data/` for current1180 work. [Opening instructions](OPEN-IN-EDITOR.txt) distinguish these paths.
 
 Ian confirmed **"Map and Factions load correctly."** on November 1, 2026 for local qualification commit `49795c6ddf2acfb3221883b526f6633bbdfb30fe`. This is user-observed editor verification; no automated screenshot or campaign-gameplay result is claimed. Twelve ordinary history-only merges retain that exact qualified tree. The [retained-history and status index](reports/coordinator/HELD-HISTORY-RETENTION.json) records every original branch tip, actual retention parent, receipt and hold.
 

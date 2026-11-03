@@ -43,8 +43,8 @@ that report.
 Default controls use the folder name `Deus_Lo_Vult_Ascendance`. The builder first
 verifies the exact observed payload, then replaces its three historical controls
 with relative controls. Only the mod path and autosave value change in the cfg;
-all other cfg bytes stay exact. Autosave is enabled. These controls are a derived,
-unplayed configuration, not the exact configuration of the earlier observation.
+all other cfg bytes stay exact. Autosave is enabled. These controls are a derived
+configuration, not the exact configuration of the earlier observation.
 The generated launcher checks placement under `Game/mods/<name>` and the pinned
 M2EX.exe. It refuses an uninstalled staging directory or a different executable.
 
@@ -52,8 +52,11 @@ M2EX.exe. It refuses an uninstalled staging directory or a different executable.
 because Windows has scripts disabled. No policy setting was changed and no
 bypass was attempted. The generated launcher also depends on that verifier, so
 its local execution remains blocked. Offline Python construction and full output
-hash readbacks passed independently before this blocked action. No new game or
-editor test was performed.
+hash readbacks passed independently before this blocked action. A later native
+session used a normal shortcut to the existing M2EX.exe, not the blocked script.
+Its scoped results are recorded below. The strict runtime verifier also rejects
+generated outputs such as map.rwm/saves on later launches; its runtime-output
+contract needs separate correction. This does not relax new-build exact-file checks.
 
 For audit-only byte-exact reconstruction, `--controls observed` retains the old
 disabled launcher and path-bound verifier. Those controls are historical inputs,
@@ -76,12 +79,29 @@ cropped candidate. Replacing root Data alone would leave old crosswalk, counts,
 scenario and qualification declarations inconsistent. The explicit profile
 resolves that dependency instead of performing a blind raster substitution.
 
-England campaign entry and a user-driven transition to displayed 1181 were
-observed on the exact precursor. Thirteen port/internal-border assertions,
-roughness/3D consistency and historical placeholder ownership remain open.
-Save/reload, controlled movement, battle and native four-turn calendar tests
-remain unrun. The seven-group required-base tooling is retained separately;
-this reproducible baseline does not silently activate untested mechanics.
+The reconstructed baseline at source29801a3 opened in Campaign Editor and M2EX,
+reached England's summer1180 map, completed one AI/player round, saved/reloaded
+within the same process, moved its bodyguard and completed a separate custom
+battle. See the [exact native report](../../reports/coordinator/runtime-cold-1180-20261103/README.md).
+Eleven town-access and two port assertions, historical/balance completion,
+campaign battle integration, full-restart persistence, wider navigation and native
+four-turn calendar remain open. The seven-group required-base tooling is retained
+separately; this build does not silently activate untested mechanics.
+
+Two later repairs are explicit, independent opt-ins on the same build entrypoint:
+
+```text
+python -B tools/build_current_1180.py --donor-backup <exact-original-donor-root> --repair host5 --repair ireland-model-case
+```
+
+Omitting --output-new verifies only, including selected repair bytes in memory.
+Adding a new output first reconstructs/validates observed47, then applies selected
+repairs and records their final hashes separately. Host5 changes eight existing
+land pixels for five town host rings and ten crosswalk counts; six marker-conflict
+cases remain held. The Ireland repair normalizes four faction-key initials in
+the model database, preserving all model/texture choices. Neither repair is
+selected by default or included in the native report above. Their native retests
+remain UNRUN until separately recorded; schema-only never opens payloads.
 
 Ometepe/Rincón is a separate guarded component. Use
 `tools/build_ometepe_rincon_component.py --source <generated-build> --profile runtime47`

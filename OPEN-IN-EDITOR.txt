@@ -12,13 +12,17 @@ existing RTW & M2TW Campaign Editor. Save and preserve any existing editor work
 before switching. Select Ascendance_Editing for the partial editor scene; the
 full native game scene is imperial_campaign.
 
-The verified cold build on this PC is:
-  C:\Users\ian_c\Documents\Codex\2026-10-30\task-2\current-1180-integration-20261103\cold-build\Deus_Lo_Vult_Ascendance\data
+The independently reconstructed native test folder on this PC is:
+  C:\Program Files (x86)\Steam\steamapps\common\Medieval II Total War\mods\Deus_Lo_Vult_Ascendance\data
 
 It contains the current3400x1540 cropped map and the exact observed creator,
-town and paired-height repairs. Full output readback passed; no new editor or
-native gameplay test was performed. The earlier user-observed editor opening
-on49795c6 describes the older4080x2040 source only.
+town and paired-height repairs. The scratch cold-build directory was moved here
+on the same drive, without replacing an existing mod. Read BUILD-RECEIPT.json
+in the parent folder for its exact selected revision and optional repairs.
+All18,694 managed files matched before/after the source29801a3 native session.
+That build opened in the editor and reached England1180, an AI/player round,
+save/reload within the same process, a local bodyguard move and a resolved
+custom battle. Later optional repairs require their own qualification.
 
 The repository's root data folder and older Editor-Testing launchers remain
 retained legacy inputs. They are not the current-profile selection path. Their
@@ -27,12 +31,15 @@ old qualification receipts remain preserved in Git and the source reports.
 HOST LAUNCH LIMITATION
 Windows blocked the generated PowerShell verifier because scripts are disabled.
 The generated game launcher depends on it and is blocked on this PC. No policy
-change or bypass was attempted. Offline construction/readback passed. Do not
-interpret this as a fresh game test or run an old path-bound control as a
-substitute. The existing tested Steam runtime was not overwritten.
+change or bypass was attempted. Native testing instead used a normal shortcut
+to the existing M2EX.exe with the exact tested cfg and game-root working folder.
+The script launcher remains blocked; do not run an old path-bound control as a
+substitute. Existing other mod deployments were not overwritten.
 
-The exact precursor reached England's1180 map and a user-driven turn to1181.
-Thirteen port/border assertions,roughness/3D,historical ownership,save/reload,
-battle,movement and native4tpy remain open. The default full imperial scene
+The exact test and limits are in:
+  reports/coordinator/runtime-cold-1180-20261103/README.md
+Thirteen port/border assertions, historical ownership/balance, wider navigation,
+campaign-battle integration, full-restart persistence and native4tpy remain open.
+The default full imperial scene
 retains0.50; the optional saved Editing layer's0.25 is separate and unplayed.
 No new ZIP is part of this workflow.
