@@ -123,3 +123,10 @@ neither terrain component. The separate [three-file component tool](components/T
 remains available for bounded review and does not itself create a runnable mod
 or update an installed receipt. Native rendering and movement remain unrun.
 The Sicily region merge and other density proposals stay separate.
+
+The [coalesced Ometepe/Rincon full-build option](../../docs/current-1180-map-components.md)
+adds `--map-component ometepe-rincon` to this same builder. It composes with host5
+and Etna/Eryri without stacking whole-file component outputs. All optional map
+components remain off by default and require separate native qualification.
+Every production plan, including a custom `--plan`, must describe the complete
+18,694-target observed profile; a partial plan cannot receive exact-replay proof.

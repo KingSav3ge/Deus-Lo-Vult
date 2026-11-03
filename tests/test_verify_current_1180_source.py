@@ -32,6 +32,7 @@ class SourceGateTests(unittest.TestCase):
         self.repo.mkdir()
         self.plan = {"schema": gate.builder.PLAN_SCHEMA,
                      "observed_manifest_sha256": gate.builder.OBSERVED_MANIFEST_SHA256,
+                     "observed_target_token": gate.builder.OBSERVED_TARGET_TOKEN,
                      "files": {"data/profile.txt": self.copy_entry("profiles/payload.txt", b"frozen source")}}
         self.bind_projection()
 
@@ -189,8 +190,10 @@ class SourceGateTests(unittest.TestCase):
     def test_production_wrapper_pins_full_profile_totals(self):
         path = self.repo / gate.PROFILE_DIRECTORY / "BUILD-INPUTS.json"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(self.plan), encoding="utf-8")
-        with mock.patch.object(gate, "verify_repository_sources", return_value={}) as verifier:
+        plan = dict(self.plan, observed_file_map_sha256=gate.builder.OBSERVED_FILE_MAP_SHA256)
+        path.write_text(json.dumps(plan), encoding="utf-8")
+        with mock.patch.object(gate.builder, "_expected_observed_targets",
+                               side_effect=lambda: gate.builder.target_map_binding(plan["files"])[1]), mock.patch.object(gate, "verify_repository_sources", return_value={}) as verifier:
             gate.verify_profile(self.repo)
         self.assertEqual(verifier.call_args.kwargs, {"expected_projection_sha256": gate.OBSERVED_FILE_MAP_SHA256, "expected_files": 18694, "expected_bytes": 5994305442})
 

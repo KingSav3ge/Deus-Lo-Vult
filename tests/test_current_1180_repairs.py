@@ -74,6 +74,12 @@ class RepairIntegrationTests(unittest.TestCase):
         self.files[MODEL] = entry
         self.plan = {"schema": builder.PLAN_SCHEMA, **repairs.BASELINE, "files": self.files,
                      "engine": {"path": "M2EX.exe", **metadata(b"never executed fixture engine")}}
+        # Terrain/map fixture constructors reuse this setup and append their
+        # own tiny targets; the production anchor itself has no bypass flag.
+        expected = mock.patch.object(builder, "_expected_observed_targets",
+                                     side_effect=lambda: builder.target_map_binding(self.files)[1])
+        expected.start()
+        self.addCleanup(expected.stop)
         self.saved_entry = self.copy_spec("saved/user.txt", b"experimental user settings")
         self.plan["saved_user_edits"] = {"status": "experimental_unplayed", "files": {USER: self.saved_entry}}
         self.components = {

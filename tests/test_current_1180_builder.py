@@ -39,7 +39,14 @@ class BuilderTests(unittest.TestCase):
         self.plan_path = self.repo / "profiles" / "1180-observed" / "BUILD-INPUTS.json"
         self.plan_path.parent.mkdir(parents=True)
         self.files = {"data/example.txt": self.copy_spec("assets/example.txt", b"frozen baseline\n")}
-        self.plan = {"schema": builder.PLAN_SCHEMA, "observed_manifest_sha256": builder.OBSERVED_MANIFEST_SHA256, "files": self.files, "engine": {"path": "M2EX.exe", **metadata(b"synthetic engine, never executed")}}
+        self.plan = {"schema": builder.PLAN_SCHEMA, "observed_manifest_sha256": builder.OBSERVED_MANIFEST_SHA256,
+                     "observed_file_map_sha256": builder.OBSERVED_FILE_MAP_SHA256,
+                     "observed_target_token": builder.OBSERVED_TARGET_TOKEN,
+                     "files": self.files, "engine": {"path": "M2EX.exe", **metadata(b"synthetic engine, never executed")}}
+        expected = mock.patch.object(builder, "_expected_observed_targets",
+                                     side_effect=lambda: builder.target_map_binding(self.files)[1])
+        expected.start()
+        self.addCleanup(expected.stop)
 
     def copy_spec(self, source_name, data, provider="repository", root=None):
         root = root or self.repo
