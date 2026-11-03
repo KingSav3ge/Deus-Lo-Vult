@@ -106,8 +106,12 @@ repairs and records their final hashes separately. Host5 changes eight existing
 land pixels for five town host rings and ten crosswalk counts; six marker-conflict
 cases remain held. The Ireland repair normalizes four faction-key initials in
 the model database, preserving all model/texture choices. Neither repair is
-selected by default or included in the native report above. Their native retests
-remain UNRUN until separately recorded; schema-only never opens payloads.
+selected by default or included in the native report above. Their paired native
+retest at source `00706f2` passed editor load, England campaign start, one AI/player
+round, manual save and full application-restart reload; see the
+[separate repaired-trial report](../../reports/coordinator/runtime-repaired-1180-20261103/README.md).
+Six town conflicts and two port assertions remain, and wider navigation and
+battle tests remain unqualified on that trial. Schema-only never opens payloads.
 
 Ometepe/Rincón is a separate guarded component. Use
 `tools/build_ometepe_rincon_component.py --source <generated-build> --profile runtime47`
