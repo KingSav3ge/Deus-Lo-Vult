@@ -1,0 +1,195 @@
+{
+  "schema": "dlva-current1180-source-admission/1",
+  "receiving_Main": "60d5ff5c4ebddfc9ae97b0ae175149ee7f60b0d4",
+  "status": "ACTUAL_SOURCE_PROFILE_AND_COLD_BUILD_VERIFIED_NATIVE_RETEST_HELD",
+  "supported_build_entrypoint": "tools/build_current_1180.py",
+  "profile_recipe": "profiles/1180-observed/BUILD-INPUTS.json",
+  "recipe_sha256": "74d68ee2e7d3e00872e656e39ecabb254a756e5870d6361e2df7682ab89b1949",
+  "observed_manifest_sha256": "47dbd282efcd2c62ec917c427b9d37cc37c41f339f73286c02a427efdf5db080",
+  "observed_file_map_sha256": "58331d83898bbee3483235a9ec574d7cffbf1a6f2ee523f6a54bb5fc695d0fe7",
+  "source_providers": [
+    "repository",
+    "original_donor_backup"
+  ],
+  "existing_runtime_used_as_input": false,
+  "actual_selected_source_payloads": {
+    "files": 30,
+    "bytes": 473578188,
+    "native_new_payloads": 19,
+    "native_existing_Main_reuse": 367,
+    "native_existing_overlay_reuse": 5
+  },
+  "geometry": {
+    "cells": [
+      3400,
+      1540
+    ],
+    "paired_height_nodes": [
+      6801,
+      3081
+    ],
+    "roughness": [
+      6800,
+      3080
+    ],
+    "lineage": "Selected user crop after85percenttrial; no fresh resampling in this integration"
+  },
+  "counts": {
+    "native_definitions": 1813,
+    "stable_crosswalk_rows": 1879,
+    "visible_regions": 1682,
+    "towns": 1677,
+    "ports": 570
+  },
+  "imperial_campaign": {
+    "start": "1180 summer",
+    "calendar": "0.50",
+    "settlements": 1677,
+    "actors": 65,
+    "unit_records": 71,
+    "reserve_flags": 27
+  },
+  "actual_repaired_source": {
+    "creator_fields": 489,
+    "town_moves": 5,
+    "region_pixels": 14,
+    "paired_height_nodes": 22,
+    "land_cells554to531": 5,
+    "crosswalk_changed_rows": 6,
+    "emitted_native_files": 4,
+    "crosswalk_emitted": true,
+    "exact_replay_and_readback": true,
+    "evidence_sha256": "9580b2929d0e1c18ad1b8e51863ea618a685956c41258f9b33cd5d7b9ee22018",
+    "pair_proof": "profiles/1180-observed/FINAL-PAIR-PROOF.json"
+  },
+  "cold_build": {
+    "observed_stage": {
+      "bytes": 5994305442,
+      "files": 18694,
+      "observed_manifest_sha256": "47dbd282efcd2c62ec917c427b9d37cc37c41f339f73286c02a427efdf5db080",
+      "passed": true
+    },
+    "all_observed_files_materialized_and_readback": true,
+    "final_payload_files": 18694,
+    "final_bytes": 5994307729,
+    "derived_controls": {
+      "Launch-DLVA.cmd": {
+        "bytes": 356,
+        "sha256": "18b398149eb8a88bc3be9ad66a0ca7ea694d7d314b3777cbf563bfc53add6201"
+      },
+      "Verify-DLVA.ps1": {
+        "bytes": 2593,
+        "sha256": "b176e64656f27299135fee63027fe1268cf91cd9f114ea03ef4279adaacb9fb9"
+      },
+      "dlva.cfg": {
+        "bytes": 278,
+        "sha256": "cf4cc9af06c645b4c2cf6e9b2c325f9d0dd5365009f03b0492c9895ffeee221d"
+      }
+    },
+    "receipt_sha256": "43a63355f1d550a834ffd1e3c85386dfb74d45405e30a8df8c45ee7db55bb968",
+    "game_started": false
+  },
+  "portable_controls": {
+    "derived_unplayed": true,
+    "cfg_only_mod_path_and_autosave_change": true,
+    "auto_save": true,
+    "other_cfg_bytes_preserved": true,
+    "standalone_host_verification": "BLOCKED_WINDOWS_SCRIPT_POLICY",
+    "observed_error": "Verify-DLVA.ps1 cannot be loaded because running scripts is disabled on this system; UnauthorizedAccess",
+    "policy_changes_or_bypass": false,
+    "generated_launcher_current_host": "BLOCKED_BY_SAME_VERIFIER_DEPENDENCY"
+  },
+  "saved_user_layer": {
+    "selection": "--saved-user-edits",
+    "default": false,
+    "status": "experimental_unplayed",
+    "stable_unit_IDs": 498,
+    "saved_cost_numeric_fields": 496,
+    "old_value_conflicts": 0,
+    "all_other_runtime_EDU_bytes_preserved": true,
+    "native_Ireland_ID_preserved": true,
+    "editing_changes": [
+      "timescale0.25",
+      "rebelling_characters_active",
+      "night_battles_enabled"
+    ],
+    "imperial_calendar_unchanged": "0.50",
+    "actual_readback_and_inverse": true,
+    "full_input_preflight": "PASS",
+    "source_raw_files_never_modified": true
+  },
+  "tests": {
+    "builder_cases": 36,
+    "builder_passed": 35,
+    "builder_privilege_skips": 1,
+    "source_gate_cases": 19,
+    "source_gate_passed": 19,
+    "no_privileges_changed": true,
+    "repository_only_profile_gate": {
+      "external_inputs": {
+        "entries": 18265,
+        "providers": [
+          "original_donor_backup"
+        ],
+        "source_bytes": 5421724340,
+        "status": "UNRUN"
+      },
+      "input_plan_sha256": "74d68ee2e7d3e00872e656e39ecabb254a756e5870d6361e2df7682ab89b1949",
+      "native_runtime_status": "UNRUN",
+      "observed_file_map_sha256": "58331d83898bbee3483235a9ec574d7cffbf1a6f2ee523f6a54bb5fc695d0fe7",
+      "observed_manifest_sha256": "47dbd282efcd2c62ec917c427b9d37cc37c41f339f73286c02a427efdf5db080",
+      "observed_target_bytes": 5994305442,
+      "observed_target_files": 18694,
+      "repository_inputs": {
+        "byte_edit_recipes_verified": 1,
+        "entries_verified": 431,
+        "source_bytes_read": 573287138,
+        "status": "PASS"
+      },
+      "saved_user_edits": {
+        "entries": 2,
+        "repository_entries_verified": 2,
+        "status": "experimental_unplayed"
+      },
+      "scope": "repository-source-only",
+      "status": "PASS_REPOSITORY_SOURCE_GATE",
+      "writes": 0
+    },
+    "retained_portability_pin_regressions": 14
+  },
+  "failed_history_retained": {
+    "first_cold_preflight": "Rejected incorrect binary07to04 modeldb recipe before output creation; independent ASCII37to34 correction reproduces5393fce66b20e5c0ff45d17aedf2ef105f155c2d54ac6e164b73b30466d54432",
+    "initial_portable_cfg": "Minimal generated cfg replaced before successful cold build by exact two-value edit",
+    "PowerShell_test": "Blocked; never relabelled passed",
+    "first_integrated_source_gate": "26 checks,25passed; historical verify_current fingerprint rejected. Originalpin retained;exactnewfingerprint admitted with14regressions."
+  },
+  "legacy_Data_replacement": false,
+  "why_profile_separate": [
+    "Root Data has older4080x2040frame and old CW/count/scenario qualification contracts",
+    "Replacing raster files alone would leave dependent declarations inconsistent",
+    "Currentcropped native port/border and roughness/gameplay gates still open"
+  ],
+  "remaining": [
+    "11internal-border and2duplicate-port assertions",
+    "Roughness/3D consistency",
+    "Historical placeholder ownership",
+    "Save/reload,controlled movement,battle and native4tpy",
+    "Fresh native test of portable controls after supported host policy resolution",
+    "Globalpromotion into legacy rootData declarations"
+  ],
+  "optional_terrain": "Ometepe/Rincon separately guarded; Etna/Eryri/Sicily not included in observed profile",
+  "no_UI_runtime_overwrite_executable_change_ZIP_force_push": true,
+  "autosave_and_Ireland_originals": "Preserved; no in-place recovery applied",
+  "retained_source_fingerprint_admission": {
+    "historical_record_unchanged": {
+      "bytes": 14352,
+      "sha256": "cbc46a0bf025c9f0735b2753fda8297e10168c8757585192aba98c48e2dac745"
+    },
+    "exact_successor": {
+      "bytes": 14844,
+      "sha256": "a710d47379f784e38a9a611bf432ba5fddd176b85034f1c9c6c93f6da92a53fe"
+    },
+    "source_patch_sha256": "11b6d27e94c13a5f8978ae56debe93f10f3d69288a0d71a39a011147431f2076",
+    "unreviewed_bytes_and_historical_pin_rewrite_rejected": true
+  }
+}

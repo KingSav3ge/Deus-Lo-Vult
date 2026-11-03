@@ -1,15 +1,16 @@
 {
   "schema": "dlva-integrated-development-iteration/1",
-  "iteration_id": "1180-development-20261103-03",
+  "iteration_id": "1180-development-20261103-04",
   "authoritative_branch": "main",
   "source_identity": "Use this checkout's Git HEAD; no self-referential commit hash is embedded.",
-  "integration_base_commit": "5e11cb72dc6984422df53344570748f155cc9ebc",
+  "integration_base_commit": "60d5ff5c4ebddfc9ae97b0ae175149ee7f60b0d4",
   "entrypoint": "DEVELOPMENT-ITERATION.md",
   "active_native_source": {
     "declaration": "CURRENT-BUILD.json",
     "files": 391,
     "changed_by_this_iteration": false,
-    "experimental_runtime_is_not_this_native_tree": true
+    "experimental_runtime_is_not_this_native_tree": true,
+    "role": "Retained legacy4080x2040 source/provider, not the current1180 build entrypoint"
   },
   "observed_1180_runtime": {
     "technical_folder": "mods/DLVA_R9_RuntimeTest",
@@ -38,7 +39,19 @@
     "native_calendar": "0.50 fixture; four-turn calendar not activated",
     "historically_complete": false,
     "certified_playable_release": false,
-    "portable_full_runtime_in_repository": false
+    "portable_full_runtime_in_repository": false,
+    "reconstructible_profile_in_repository": true,
+    "actual_native_repairs_in_profile_payloads": true,
+    "profile_uses_existing_runtime_as_input": false,
+    "external_original_donor_inputs_required": true,
+    "portable_controls": "Derived two-value cfg plus relative controls; Windows PowerShell script execution blocked on receiving host",
+    "cold_reconstruction": {
+      "observed_files": 18694,
+      "observed_bytes": 5994305442,
+      "exact_observed_replay": true,
+      "generated_controls": 3,
+      "new_game_test": false
+    }
   },
   "selected_campaign_years": [
     1060,
@@ -63,11 +76,12 @@
   },
   "remaining_gates": [
     "Eleven internal-border and two unnamed duplicate-port assertions",
-    "Roughness and 3D consistency for the experimental paired-height repairs",
-    "Source/crosswalk admission of runtime-only repairs and later saved Ireland key recovery",
-    "Historical review of placeholder ownership and other campaign starts",
-    "Controlled movement, save/reload, battle and native quarterly-calendar tests",
-    "Stage-specific donor dependency and writer/consumer closure before selecting optional features"
+    "Roughness/3D consistency and historical placeholder ownership",
+    "Generated portable launcher blocked by Windows script policy; no security changes or bypass",
+    "Controlled movement,save/reload,battle and native quarterly-calendar tests",
+    "Global promotion of cropped source into legacy Data/count/scenario qualification declarations",
+    "Mutable source Ireland key recovery remains unapplied; saved new values preserved in an explicit source layer",
+    "Stage-specific feature/asset native integration; no untested activation in the reproducible baseline"
   ],
   "recovery": {
     "Ireland_rename_preimages": "Original rename and two subsequent EDU/scenario saves preserved separately; whole-file rollback held for key-only rebase",
@@ -119,5 +133,24 @@
       "resource proposals"
     ],
     "native_tests": "UNRUN for the terrain component"
-  }
+  },
+  "authoritative_build_entrypoint": "tools/build_current_1180.py",
+  "selected_current_campaign_profile": "profiles/1180-observed/BUILD-INPUTS.json",
+  "saved_user_edit_layer": {
+    "selection": "--saved-user-edits",
+    "default": false,
+    "status": "experimental_unplayed",
+    "third_cost_fields": 496,
+    "stable_unit_IDs": 498,
+    "old_value_conflicts": 0,
+    "engine_adapter_bytes_preserved": true,
+    "Ireland_native_ID_preserved": true,
+    "editing_settings": [
+      "0.25 timescale",
+      "rebelling_characters_active",
+      "night_battles_enabled"
+    ],
+    "imperial_calendar_unchanged": "0.50"
+  },
+  "current_profile_source_gate": "tools/verify_current_1180_source.py"
 }

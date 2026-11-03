@@ -1,4 +1,15 @@
-# Deus Lo Vult: Ascendance - current source/editor checkpoint
+# Deus Lo Vult: Ascendance - current1180 development build
+
+Use **`tools/build_current_1180.py`** for the current map and campaign source.
+[Build instructions](profiles/1180-observed/README.md) cover the exact native
+profile,retained donor inputs and one new-output workflow. The full cold build
+reproduced the observed18,694-file campaign before deriving relative controls.
+The generated launcher is currently blocked by Windows script policy; no policy
+change or new native test is claimed. The repository's root `data/` is retained
+legacy4080x2040 input. Use the generated build's `data/` for the current3400x1540
+candidate. It contains actual source map files and repaired town platforms.
+
+## Retained source/editor baseline and provenance
 
 Start with the [integrated 1180 development iteration](DEVELOPMENT-ITERATION.md) for the campaign authoring workflow, required base systems, held readable-name catalogue and exact native-test identity. It distinguishes Main's active source from the newer isolated R13 runtime and its remaining gates.
 

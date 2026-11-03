@@ -1,5 +1,6 @@
 """Retained historical scenarios must not count as additional selected starts."""
 import copy
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -86,7 +87,22 @@ class PortabilitySourceAdmissions(unittest.TestCase):
         for name, row in POST_PORTABILITY_SOURCE_ADMISSIONS.items():
             with self.subTest(path=name):
                 self.assertIsNone(portability_source_record(name, row['before'], row['before']))
-                self.assertEqual(portability_source_record(name, row['before'], row['after']), row['commit'])
+                expected = row.get('commit') or 'source-patch:'+row['source_patch_sha256']
+                self.assertEqual(portability_source_record(name, row['before'], row['after']), expected)
+
+    def test_current_profile_gate_has_only_its_exact_reviewed_fingerprint(self):
+        name = 'tools/verify_current.py'
+        row = POST_PORTABILITY_SOURCE_ADMISSIONS[name]
+        raw = (ROOT / name).read_bytes()
+        actual = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+        self.assertEqual(actual, row['after'])
+        self.assertEqual(portability_source_record(name, row['before'], actual),
+                         'source-patch:'+row['source_patch_sha256'])
+        changed = dict(actual, sha256=hashlib.sha256(raw+b'\n').hexdigest())
+        with self.assertRaisesRegex(ValueError, 'file bytes differ'):
+            portability_source_record(name, row['before'], changed)
+        with self.assertRaisesRegex(ValueError, 'historical correction pin'):
+            portability_source_record(name, actual, actual)
 
     def test_unreviewed_source_bytes_reject(self):
         for name, row in POST_PORTABILITY_SOURCE_ADMISSIONS.items():

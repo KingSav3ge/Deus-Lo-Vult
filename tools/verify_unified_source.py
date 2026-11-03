@@ -33,6 +33,11 @@ UNCHANGED_NATIVE_BASELINE = {
     'sha256': '093bec5ef8447c3d376bfff2392796fd338b3e577846288ed2ba9ec6476441e5',
 }
 POST_PORTABILITY_SOURCE_ADMISSIONS = {
+    'tools/verify_current.py': {
+        'source_patch_sha256': '11b6d27e94c13a5f8978ae56debe93f10f3d69288a0d71a39a011147431f2076',
+        'before': {'bytes': 14352, 'sha256': 'cbc46a0bf025c9f0735b2753fda8297e10168c8757585192aba98c48e2dac745'},
+        'after': {'bytes': 14844, 'sha256': 'a710d47379f784e38a9a611bf432ba5fddd176b85034f1c9c6c93f6da92a53fe'},
+    },
     'tools/build_campaign_candidates.py': {
         'commit': '827078e6179b9f9de11e93ea5fb14155347b1ee1',
         'before': {'bytes': 27516, 'sha256': 'b248a7a6e9fe3ce105617235f0464c1d067416829ea3bfa2e1d16e97ed924b11'},
@@ -113,7 +118,9 @@ def portability_source_record(relative, declared, actual):
     if actual == admission['before']:
         return None
     if actual == admission['after']:
-        return admission['commit']
+        if 'commit' in admission:
+            return admission['commit']
+        return 'source-patch:'+admission['source_patch_sha256']
     for later in admission.get('subsequent', []):
         if actual == later['fingerprint']:
             return 'source-patch:'+later['source_patch_sha256']

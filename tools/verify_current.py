@@ -66,6 +66,13 @@ def verify(root=ROOT, archive=False):
     native = {p.relative_to(root/'data').as_posix(): {'bytes':p.stat().st_size, 'sha256':sha(p)}
               for p in (root/'data').rglob('*') if p.is_file()}
     check('all_391_native_files_match_current_declared_manifest', native == build['native_data'] and len(native) == 391)
+    from verify_current_1180_source import verify_profile, builder as profile_builder
+    try:
+        current_1180 = verify_profile(root)
+        check('current_1180_profile_repository_sources_and_exact_observed_binding',
+              current_1180['status'] == 'PASS_REPOSITORY_SOURCE_GATE', current_1180)
+    except (profile_builder.BuildError, OSError, ValueError, KeyError) as error:
+        check('current_1180_profile_repository_sources_and_exact_observed_binding', False, str(error))
     if build.get('faction_display_names'):
         from verify_faction_display_names import verify as verify_names
         naming = verify_names(root)
