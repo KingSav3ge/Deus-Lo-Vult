@@ -112,6 +112,11 @@ remain UNRUN until separately recorded; schema-only never opens payloads.
 Ometepe/Rincón is a separate guarded component. Use
 `tools/build_ometepe_rincon_component.py --source <generated-build> --profile runtime47`
 to verify that optional branch, and explicitly select a new component output to
-materialize it. It is not included in this played-baseline profile. Etna, Eryri
-and the Sicily region merge remain separate admission/test work; their proposals
-are not relabelled as observed gameplay.
+materialize it. It is not included in this played-baseline profile.
+The [Etna/Eryri terrain component](components/TERRAIN-DETAILS.md) now has its own
+compact, pinned source replay: 107 paired height nodes and 320 roughness samples
+when both are selected, preserving all 2,247 current town/port pads. Its default
+verifies only; explicit emission creates a new three-file component, not a full
+mod or an installed successor. It does not replace the supported full-build
+entrypoint or update a runtime receipt. Native rendering and movement remain
+unrun. The Sicily region merge and other density proposals stay separate.
