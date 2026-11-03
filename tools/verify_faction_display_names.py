@@ -216,9 +216,15 @@ def verify(root=ROOT):
             require(old <= set(a['legacy_display_search_aliases']), 'Legacy display/search alias removed')
         checks['display_mirrors_and_legacy_search_alias_retention'] = True
         require(contract['unchanged_inputs'] == UNCHANGED_INPUT_RECORDS, 'Unchanged-input contract changed')
+        admitted_inputs = []
         for name, record in UNCHANGED_INPUT_RECORDS.items():
-            require(fingerprint((root / name).read_bytes()) == record,
+            actual = fingerprint((root / name).read_bytes())
+            admission = POST_NAMING_INPUT_ADMISSIONS.get(name)
+            require(actual == record or (admission is not None and actual == admission['fingerprint']),
                     'Research, IDs, profiles, chronology or scenario changed: ' + name)
+            if actual != record:
+                admitted_inputs.append({'path': name, 'commit': admission['commit'],
+                                        'fingerprint': actual})
         records = strict_json((root / 'historical-registry/faction-registry.json').read_bytes())['records']
         master = {r['id']: r for r in records}
         require(len(records) == len(master) == 366, 'Registry ID count changed')
@@ -250,13 +256,28 @@ def verify(root=ROOT):
         checks['exact_two_native_text_changes_other_389_manifest_rows_unchanged'] = True
         details = {'reviewed_formal_titles': sum(bool(a['formal_name']) for a in actors),
                    'documented_title_exceptions': sum(not a['formal_name'] for a in actors),
-                   'native_text_files_changed': sorted(NATIVE_LABELS), 'research_records_unchanged': 366}
+                   'native_text_files_changed': sorted(NATIVE_LABELS), 'research_records_unchanged': 366,
+                   'separately_admitted_post_naming_inputs': admitted_inputs}
     except (OSError, ValueError, KeyError, TypeError, UnicodeError) as exc:
         checks['naming_contract'] = False
         details['error'] = str(exc)
     return {'status': 'PASS' if checks and all(checks.values()) else 'FAIL', 'checks': checks,
             'details': details, 'historical_truth_certified': False,
             'editor_render_tested': False, 'native_runtime_tested': False}
+
+
+POST_NAMING_INPUT_ADMISSIONS = {
+    # Keep the original naming-only contract exact. This later source admission
+    # changed only the selected campaign schedule, not native labels/identities.
+    # Arbitrary later calendars and refreshed contract hashes remain rejected.
+    'config/campaign-bookmarks.json': {
+        'commit': '827078e6179b9f9de11e93ea5fb14155347b1ee1',
+        'source_patch_sha256': '1ca514877f75c24b493ff74e8e11d4dc9cbbaaaaf3d5eca9fd95783e08118063',
+        'evidence': 'docs/CAMPAIGN_SCHEDULE_1747_ADMISSION.md',
+        'fingerprint': {'bytes': 9773,
+                        'sha256': 'c85d06f0342fc86712e226455d96815d069b2473e0984dfd758099219fa8c745'},
+    },
+}
 
 
 def historical_native_manifest(root, native):

@@ -1,0 +1,82 @@
+{
+  "schema": "dlva-r13-native-observed-checkpoint/1",
+  "created_utc": "2026-11-02T23:57:10.343148+00:00",
+  "source_main": "4421d89c3c29a495193f2910cc1936e629044516",
+  "original_r13_source_manifest_sha256": "9a14430322145af9057738a282ab4d5472d61f2a6abfee61f4469d94e3295148",
+  "source_r13_now_has_later_user_ireland_key_edits": true,
+  "runtime_manifest_sha256": "47dbd282efcd2c62ec917c427b9d37cc37c41f339f73286c02a427efdf5db080",
+  "runtime_token": "2c7131193e1c450f9291f5b8f8d9f2d0",
+  "managed_files": 18694,
+  "managed_bytes": 5994305442,
+  "executable_sha256": "4a4e204658a80067be9af737e4357a67b9109dc284f0c8df78acc12163cd408d",
+  "cfg_sha256": "4ae50539b1129a7de306f8760f54d8f3e91334eacc1b56699bd76ce584f65a2c",
+  "argv": "@mods\\DLVA_R9_RuntimeTest\\dlva.cfg",
+  "process": {
+    "pid": 20632,
+    "started_utc": "2026-11-02T23:27:11.394229Z",
+    "finished_utc": "2026-11-02T23:36:21.910343+00:00",
+    "exit_code": "0x00000000",
+    "closure_cause": "UNATTRIBUTED"
+  },
+  "passed_observations": {
+    "campaign_map": "ROOT_OBSERVED_GUI_1180_ENGLAND",
+    "ai_to_player_turn": "LOG_SUPPORTED_AND_ROOT_OBSERVED_GUI_1181_USER_DRIVEN",
+    "map_cache_compiled": true
+  },
+  "unrun": [
+    "controlled unit movement",
+    "save/reload",
+    "battle",
+    "four-turn calendar",
+    "all other factions and bookmarks"
+  ],
+  "held": [
+    "11 internal-border placement assertions",
+    "2 unnamed duplicate-port assertions",
+    "roughness/3D physical consistency",
+    "historical ownership completeness;1218 prior placeholder assignments",
+    "source-editor admission of runtime-only marker/height changes"
+  ],
+  "changes_from_initial_crashed_runtime": {
+    "creator_tokens": 489,
+    "town_marker_moves": 5,
+    "RGT_pixel_changes": 14,
+    "paired_height_nodes_changed": 22,
+    "existing_land_identity_cells_554_to_531": 5,
+    "scenario_actor_and_owner_files_changed": false,
+    "ports_changed": false,
+    "coast_landmask_changed": false
+  },
+  "diagnostic_engine_regions": [
+    277,
+    327,
+    329,
+    545,
+    560,
+    572,
+    867,
+    953,
+    1288,
+    1460,
+    1562
+  ],
+  "residual_diagnostics_do_not_prove_process_crash": true,
+  "generated_cache_sha256": "c9141925d2f97f655cee666dec059b70047b32529a7a7e8a4236a2c3b9e7c068",
+  "computer_control": "PHYSICAL_ESCAPE_STOP_RESPECTED_NO_RESUME",
+  "steam_live_mod_source_changed": false,
+  "runtime_folder": "mods/DLVA_R9_RuntimeTest",
+  "scope": "Experimental local R13 runtime, not the active canonical data tree or a certified release.",
+  "evidence": {
+    "RESULT.json": {
+      "bytes": 2178,
+      "sha256": "ff281dada619aeb303b73c1b666a215730b5c4eb27146729bae4edcc96c9cb2a"
+    },
+    "last-captured-root-system.bin": {
+      "bytes": 8119419,
+      "sha256": "77a46706e7856a54ad8a238d9545f8a8fcdff4844408d58c31f56ce15b9d6014"
+    }
+  },
+  "observer_RESULT_sha256": "ff281dada619aeb303b73c1b666a215730b5c4eb27146729bae4edcc96c9cb2a",
+  "observer_SAMPLES_sha256": "75b9df5f3317243ec37992b4b9c7203ea77a306979173c2d625d41a956484d67",
+  "autosave_recovery": "Test-owned auto_save=0 remains pending selective restoration to original1 at next safe authorized boundary. No whole-preference overwrite."
+}

@@ -91,6 +91,25 @@ class FactionDisplayNames(unittest.TestCase):
             self.assertEqual(values['ST_' + key.upper()], basic)
             self.assertEqual(key + ' - ' + values[key.upper()], key + ' - ' + formal)
 
+    def test_exact_separately_admitted_campaign_schedule_passes(self):
+        report = names.verify(self.root)
+        self.assertEqual(report['status'], 'PASS', report)
+        admitted = report['details']['separately_admitted_post_naming_inputs']
+        self.assertEqual([x['path'] for x in admitted], ['config/campaign-bookmarks.json'])
+        self.assertEqual(admitted[0]['commit'], '827078e6179b9f9de11e93ea5fb14155347b1ee1')
+
+    def test_unreviewed_calendar_change_still_rejects(self):
+        path = self.root / 'config/campaign-bookmarks.json'
+        path.write_bytes(path.read_bytes() + b'\n')
+        self.assert_naming_failure('chronology or scenario changed: config/campaign-bookmarks.json')
+
+    def test_refreshing_naming_contract_cannot_bless_calendar_change(self):
+        contract = self.read(names.CONTRACT)
+        path = 'config/campaign-bookmarks.json'
+        contract['unchanged_inputs'][path] = names.fingerprint((self.root / path).read_bytes())
+        self.write(names.CONTRACT, contract)
+        self.assert_naming_failure('Unchanged-input contract changed')
+
     def test_composed_native_value_is_rejected(self):
         contract = self.read(names.CONTRACT)
         contract['actors'][0]['native_value'] = 'England - Kingdom of England'

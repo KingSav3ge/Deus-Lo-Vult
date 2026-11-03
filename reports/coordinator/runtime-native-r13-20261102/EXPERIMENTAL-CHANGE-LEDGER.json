@@ -1,0 +1,1454 @@
+{
+  "schema": "dlva-experimental-r13-runtime-change-ledger/1",
+  "active_runtime_manifest_sha256": "47dbd282efcd2c62ec917c427b9d37cc37c41f339f73286c02a427efdf5db080",
+  "source_manifest_sha256": "9a14430322145af9057738a282ab4d5472d61f2a6abfee61f4469d94e3295148",
+  "not_applied_to_main_data": true,
+  "apply_profile": "Experimental runtime only; prior HELD proposal records remain unchanged, roughness/3D coupling is still unverified.",
+  "creator_ledger": "CREATOR-TOKEN-INVERSE.json",
+  "Genoa": {
+    "CW_ID": 179,
+    "old_town_GAME": [
+      2495,
+      1005
+    ],
+    "new_town_GAME": [
+      2494,
+      1006
+    ],
+    "RGT_delta_and_inverse": {
+      "schema": "dlva-private-two-pixel-genoa-marker-move/1",
+      "input": {
+        "bytes": 15708018,
+        "sha256": "37d1d0e5f2045bf3c2a35d73a745bdf40d7c4ef594db687b67ab3066f1d8572c"
+      },
+      "output": {
+        "bytes": 15708018,
+        "sha256": "6de2420827d29877e100de6992d347af9d796c0be36e242ea6de008a613b3a67"
+      },
+      "pixels": [
+        {
+          "GAME": [
+            2495,
+            1005
+          ],
+          "IMAGE": [
+            2495,
+            534
+          ],
+          "native_offset": 10258503,
+          "before_RGB": [
+            0,
+            0,
+            0
+          ],
+          "after_RGB": [
+            157,
+            13,
+            198
+          ],
+          "before_native_BGR": [
+            0,
+            0,
+            0
+          ],
+          "after_native_BGR": [
+            198,
+            13,
+            157
+          ]
+        },
+        {
+          "GAME": [
+            2494,
+            1006
+          ],
+          "IMAGE": [
+            2494,
+            533
+          ],
+          "native_offset": 10268700,
+          "before_RGB": [
+            157,
+            13,
+            198
+          ],
+          "after_RGB": [
+            0,
+            0,
+            0
+          ],
+          "before_native_BGR": [
+            198,
+            13,
+            157
+          ],
+          "after_native_BGR": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "changed_native_byte_offsets": [
+        10258503,
+        10258504,
+        10258505,
+        10268700,
+        10268701,
+        10268702
+      ],
+      "logical_mask_sha256_before": "f2e6c2148908fd7a70a821d0047f3b7b9171ea95c1ed12855624c819b040b91d",
+      "logical_mask_sha256_after": "f2e6c2148908fd7a70a821d0047f3b7b9171ea95c1ed12855624c819b040b91d",
+      "scene_and_actor_changes": 0,
+      "Tortona_marker_changes": 0
+    },
+    "paired_height_operations": {
+      "map_heights.hgt": {
+        "source": {
+          "bytes": 83815532,
+          "sha256": "e7496142e740f45420297df5fd1e42a9e26b74898021c79b73250133b487afba"
+        },
+        "held_postimage": {
+          "bytes": 83815532,
+          "sha256": "13962534845e265fdc6609aa1bdb6625943ff24991a34e39df27839553cb75b0"
+        },
+        "forward": [
+          {
+            "offset": 54808816,
+            "bytes": 4,
+            "physical_IMAGE": [
+              4988,
+              1066
+            ],
+            "expected_before_hex": "6dcbdf43",
+            "write_after_hex": "49321543"
+          },
+          {
+            "offset": 54808820,
+            "bytes": 4,
+            "physical_IMAGE": [
+              4989,
+              1066
+            ],
+            "expected_before_hex": "2425cd43",
+            "write_after_hex": "49321543"
+          },
+          {
+            "offset": 54808824,
+            "bytes": 4,
+            "physical_IMAGE": [
+              4990,
+              1066
+            ],
+            "expected_before_hex": "6dcbdf43",
+            "write_after_hex": "49321543"
+          },
+          {
+            "offset": 54781612,
+            "bytes": 4,
+            "physical_IMAGE": [
+              4988,
+              1067
+            ],
+            "expected_before_hex": "db7eba43",
+            "write_after_hex": "49321543"
+          },
+          {
+            "offset": 54781616,
+            "bytes": 4,
+            "physical_IMAGE": [
+              4989,
+              1067
+            ],
+            "expected_before_hex": "92d8a743",
+            "write_after_hex": "49321543"
+          },
+          {
+            "offset": 54781620,
+            "bytes": 4,
+            "physical_IMAGE": [
+              4990,
+              1067
+            ],
+            "expected_before_hex": "db7eba43",
+            "write_after_hex": "49321543"
+          },
+          {
+            "offset": 54754408,
+            "bytes": 4,
+            "physical_IMAGE": [
+              4988,
+              1068
+            ],
+            "expected_before_hex": "92d8a743",
+            "write_after_hex": "49321543"
+          },
+          {
+            "offset": 54754412,
+            "bytes": 4,
+            "physical_IMAGE": [
+              4989,
+              1068
+            ],
+            "expected_before_hex": "008c8243",
+            "write_after_hex": "49321543"
+          }
+        ],
+        "inverse_reverse_order": [
+          {
+            "offset": 54754412,
+            "bytes": 4,
+            "physical_IMAGE": [
+              4989,
+              1068
+            ],
+            "expected_after_hex": "49321543",
+            "restore_before_hex": "008c8243"
+          },
+          {
+            "offset": 54754408,
+            "bytes": 4,
+            "physical_IMAGE": [
+              4988,
+              1068
+            ],
+            "expected_after_hex": "49321543",
+            "restore_before_hex": "92d8a743"
+          },
+          {
+            "offset": 54781620,
+            "bytes": 4,
+            "physical_IMAGE": [
+              4990,
+              1067
+            ],
+            "expected_after_hex": "49321543",
+            "restore_before_hex": "db7eba43"
+          },
+          {
+            "offset": 54781616,
+            "bytes": 4,
+            "physical_IMAGE": [
+              4989,
+              1067
+            ],
+            "expected_after_hex": "49321543",
+            "restore_before_hex": "92d8a743"
+          },
+          {
+            "offset": 54781612,
+            "bytes": 4,
+            "physical_IMAGE": [
+              4988,
+              1067
+            ],
+            "expected_after_hex": "49321543",
+            "restore_before_hex": "db7eba43"
+          },
+          {
+            "offset": 54808824,
+            "bytes": 4,
+            "physical_IMAGE": [
+              4990,
+              1066
+            ],
+            "expected_after_hex": "49321543",
+            "restore_before_hex": "6dcbdf43"
+          },
+          {
+            "offset": 54808820,
+            "bytes": 4,
+            "physical_IMAGE": [
+              4989,
+              1066
+            ],
+            "expected_after_hex": "49321543",
+            "restore_before_hex": "2425cd43"
+          },
+          {
+            "offset": 54808816,
+            "bytes": 4,
+            "physical_IMAGE": [
+              4988,
+              1066
+            ],
+            "expected_after_hex": "49321543",
+            "restore_before_hex": "6dcbdf43"
+          }
+        ],
+        "full_inverse_result_sha256": "e7496142e740f45420297df5fd1e42a9e26b74898021c79b73250133b487afba",
+        "no_postimage_file_created": true
+      },
+      "map_heights.tga": {
+        "source": {
+          "bytes": 62861661,
+          "sha256": "c1b7c300565896a5b084b9325fe859f7d4852c2026a5e42af38e5f34537be526"
+        },
+        "held_postimage": {
+          "bytes": 62861661,
+          "sha256": "922e367486219cc3e1ee35200bbbb34ea02471694aa3c88a209e496d8f7e6c05"
+        },
+        "forward": [
+          {
+            "offset": 41106624,
+            "bytes": 3,
+            "physical_IMAGE": [
+              4988,
+              1066
+            ],
+            "expected_before_hex": "0c0c0c",
+            "write_after_hex": "040404"
+          },
+          {
+            "offset": 41106627,
+            "bytes": 3,
+            "physical_IMAGE": [
+              4989,
+              1066
+            ],
+            "expected_before_hex": "0b0b0b",
+            "write_after_hex": "040404"
+          },
+          {
+            "offset": 41106630,
+            "bytes": 3,
+            "physical_IMAGE": [
+              4990,
+              1066
+            ],
+            "expected_before_hex": "0c0c0c",
+            "write_after_hex": "040404"
+          },
+          {
+            "offset": 41086221,
+            "bytes": 3,
+            "physical_IMAGE": [
+              4988,
+              1067
+            ],
+            "expected_before_hex": "0a0a0a",
+            "write_after_hex": "040404"
+          },
+          {
+            "offset": 41086224,
+            "bytes": 3,
+            "physical_IMAGE": [
+              4989,
+              1067
+            ],
+            "expected_before_hex": "090909",
+            "write_after_hex": "040404"
+          },
+          {
+            "offset": 41086227,
+            "bytes": 3,
+            "physical_IMAGE": [
+              4990,
+              1067
+            ],
+            "expected_before_hex": "0a0a0a",
+            "write_after_hex": "040404"
+          },
+          {
+            "offset": 41065818,
+            "bytes": 3,
+            "physical_IMAGE": [
+              4988,
+              1068
+            ],
+            "expected_before_hex": "090909",
+            "write_after_hex": "040404"
+          },
+          {
+            "offset": 41065821,
+            "bytes": 3,
+            "physical_IMAGE": [
+              4989,
+              1068
+            ],
+            "expected_before_hex": "070707",
+            "write_after_hex": "040404"
+          }
+        ],
+        "inverse_reverse_order": [
+          {
+            "offset": 41065821,
+            "bytes": 3,
+            "physical_IMAGE": [
+              4989,
+              1068
+            ],
+            "expected_after_hex": "040404",
+            "restore_before_hex": "070707"
+          },
+          {
+            "offset": 41065818,
+            "bytes": 3,
+            "physical_IMAGE": [
+              4988,
+              1068
+            ],
+            "expected_after_hex": "040404",
+            "restore_before_hex": "090909"
+          },
+          {
+            "offset": 41086227,
+            "bytes": 3,
+            "physical_IMAGE": [
+              4990,
+              1067
+            ],
+            "expected_after_hex": "040404",
+            "restore_before_hex": "0a0a0a"
+          },
+          {
+            "offset": 41086224,
+            "bytes": 3,
+            "physical_IMAGE": [
+              4989,
+              1067
+            ],
+            "expected_after_hex": "040404",
+            "restore_before_hex": "090909"
+          },
+          {
+            "offset": 41086221,
+            "bytes": 3,
+            "physical_IMAGE": [
+              4988,
+              1067
+            ],
+            "expected_after_hex": "040404",
+            "restore_before_hex": "0a0a0a"
+          },
+          {
+            "offset": 41106630,
+            "bytes": 3,
+            "physical_IMAGE": [
+              4990,
+              1066
+            ],
+            "expected_after_hex": "040404",
+            "restore_before_hex": "0c0c0c"
+          },
+          {
+            "offset": 41106627,
+            "bytes": 3,
+            "physical_IMAGE": [
+              4989,
+              1066
+            ],
+            "expected_after_hex": "040404",
+            "restore_before_hex": "0b0b0b"
+          },
+          {
+            "offset": 41106624,
+            "bytes": 3,
+            "physical_IMAGE": [
+              4988,
+              1066
+            ],
+            "expected_after_hex": "040404",
+            "restore_before_hex": "0c0c0c"
+          }
+        ],
+        "full_inverse_result_sha256": "c1b7c300565896a5b084b9325fe859f7d4852c2026a5e42af38e5f34537be526",
+        "no_postimage_file_created": true
+      }
+    }
+  },
+  "remaining_four": {
+    "moves": {
+      "1641": {
+        "old_GAME": [
+          2428,
+          1426
+        ],
+        "new_GAME": [
+          2429,
+          1425
+        ],
+        "scene_owner": "slave"
+      },
+      "1506": {
+        "old_GAME": [
+          1046,
+          1219
+        ],
+        "new_GAME": [
+          1046,
+          1220
+        ],
+        "scene_owner": "slave"
+      },
+      "531": {
+        "old_GAME": [
+          2877,
+          1022
+        ],
+        "new_GAME": [
+          2881,
+          1020
+        ],
+        "scene_owner": "slave"
+      },
+      "1108": {
+        "old_GAME": [
+          1128,
+          404
+        ],
+        "new_GAME": [
+          1129,
+          405
+        ],
+        "scene_owner": "slave"
+      }
+    },
+    "RGT_delta_and_inverse": {
+      "input": {
+        "bytes": 15708018,
+        "sha256": "6de2420827d29877e100de6992d347af9d796c0be36e242ea6de008a613b3a67"
+      },
+      "output": {
+        "bytes": 15708018,
+        "sha256": "7094886c8d0aef3911a223cc7f27954f4f16c193765ba24ec1286fc2f9457fe6"
+      },
+      "pixels": [
+        {
+          "GAME": [
+            2428,
+            1426
+          ],
+          "IMAGE": [
+            2428,
+            113
+          ],
+          "offset": 14552502,
+          "before_RGB": [
+            0,
+            0,
+            0
+          ],
+          "after_RGB": [
+            38,
+            124,
+            65
+          ],
+          "before_BGR_hex": "000000",
+          "after_BGR_hex": "417c26",
+          "reason": "Restore only original BLACK to its exact ownRGB"
+        },
+        {
+          "GAME": [
+            2429,
+            1425
+          ],
+          "IMAGE": [
+            2429,
+            114
+          ],
+          "offset": 14542305,
+          "before_RGB": [
+            38,
+            124,
+            65
+          ],
+          "after_RGB": [
+            0,
+            0,
+            0
+          ],
+          "before_BGR_hex": "417c26",
+          "after_BGR_hex": "000000",
+          "reason": "Move same-region town to selected pure-own platform"
+        },
+        {
+          "GAME": [
+            1046,
+            1219
+          ],
+          "IMAGE": [
+            1046,
+            320
+          ],
+          "offset": 12436956,
+          "before_RGB": [
+            0,
+            0,
+            0
+          ],
+          "after_RGB": [
+            246,
+            31,
+            6
+          ],
+          "before_BGR_hex": "000000",
+          "after_BGR_hex": "061ff6",
+          "reason": "Restore only original BLACK to its exact ownRGB"
+        },
+        {
+          "GAME": [
+            1046,
+            1220
+          ],
+          "IMAGE": [
+            1046,
+            319
+          ],
+          "offset": 12447156,
+          "before_RGB": [
+            246,
+            31,
+            6
+          ],
+          "after_RGB": [
+            0,
+            0,
+            0
+          ],
+          "before_BGR_hex": "061ff6",
+          "after_BGR_hex": "000000",
+          "reason": "Move same-region town to selected pure-own platform"
+        },
+        {
+          "GAME": [
+            2877,
+            1022
+          ],
+          "IMAGE": [
+            2877,
+            517
+          ],
+          "offset": 10433049,
+          "before_RGB": [
+            0,
+            0,
+            0
+          ],
+          "after_RGB": [
+            45,
+            187,
+            26
+          ],
+          "before_BGR_hex": "000000",
+          "after_BGR_hex": "1abb2d",
+          "reason": "Restore only original BLACK to its exact ownRGB"
+        },
+        {
+          "GAME": [
+            1128,
+            404
+          ],
+          "IMAGE": [
+            1128,
+            1135
+          ],
+          "offset": 4124202,
+          "before_RGB": [
+            0,
+            0,
+            0
+          ],
+          "after_RGB": [
+            84,
+            164,
+            37
+          ],
+          "before_BGR_hex": "000000",
+          "after_BGR_hex": "25a454",
+          "reason": "Restore only original BLACK to its exact ownRGB"
+        },
+        {
+          "GAME": [
+            1129,
+            405
+          ],
+          "IMAGE": [
+            1129,
+            1134
+          ],
+          "offset": 4134405,
+          "before_RGB": [
+            84,
+            164,
+            37
+          ],
+          "after_RGB": [
+            0,
+            0,
+            0
+          ],
+          "before_BGR_hex": "25a454",
+          "after_BGR_hex": "000000",
+          "reason": "Move same-region town to selected pure-own platform"
+        },
+        {
+          "GAME": [
+            2881,
+            1019
+          ],
+          "IMAGE": [
+            2881,
+            520
+          ],
+          "offset": 10402461,
+          "before_RGB": [
+            122,
+            221,
+            200
+          ],
+          "after_RGB": [
+            45,
+            187,
+            26
+          ],
+          "before_BGR_hex": "c8dd7a",
+          "after_BGR_hex": "1abb2d",
+          "reason": "Five-cell already-land531/554 identity correction; significantports untouched"
+        },
+        {
+          "GAME": [
+            2881,
+            1020
+          ],
+          "IMAGE": [
+            2881,
+            519
+          ],
+          "offset": 10412661,
+          "before_RGB": [
+            122,
+            221,
+            200
+          ],
+          "after_RGB": [
+            0,
+            0,
+            0
+          ],
+          "before_BGR_hex": "c8dd7a",
+          "after_BGR_hex": "000000",
+          "reason": "Five-cell already-land531/554 identity correction; significantports untouched"
+        },
+        {
+          "GAME": [
+            2881,
+            1021
+          ],
+          "IMAGE": [
+            2881,
+            518
+          ],
+          "offset": 10422861,
+          "before_RGB": [
+            122,
+            221,
+            200
+          ],
+          "after_RGB": [
+            45,
+            187,
+            26
+          ],
+          "before_BGR_hex": "c8dd7a",
+          "after_BGR_hex": "1abb2d",
+          "reason": "Five-cell already-land531/554 identity correction; significantports untouched"
+        },
+        {
+          "GAME": [
+            2882,
+            1020
+          ],
+          "IMAGE": [
+            2882,
+            519
+          ],
+          "offset": 10412664,
+          "before_RGB": [
+            122,
+            221,
+            200
+          ],
+          "after_RGB": [
+            45,
+            187,
+            26
+          ],
+          "before_BGR_hex": "c8dd7a",
+          "after_BGR_hex": "1abb2d",
+          "reason": "Five-cell already-land531/554 identity correction; significantports untouched"
+        },
+        {
+          "GAME": [
+            2882,
+            1021
+          ],
+          "IMAGE": [
+            2882,
+            518
+          ],
+          "offset": 10422864,
+          "before_RGB": [
+            122,
+            221,
+            200
+          ],
+          "after_RGB": [
+            45,
+            187,
+            26
+          ],
+          "before_BGR_hex": "c8dd7a",
+          "after_BGR_hex": "1abb2d",
+          "reason": "Five-cell already-land531/554 identity correction; significantports untouched"
+        }
+      ],
+      "inverse_reverse_order": [
+        {
+          "offset": 10422864,
+          "expected_after_hex": "1abb2d",
+          "restore_before_hex": "c8dd7a"
+        },
+        {
+          "offset": 10412664,
+          "expected_after_hex": "1abb2d",
+          "restore_before_hex": "c8dd7a"
+        },
+        {
+          "offset": 10422861,
+          "expected_after_hex": "1abb2d",
+          "restore_before_hex": "c8dd7a"
+        },
+        {
+          "offset": 10412661,
+          "expected_after_hex": "000000",
+          "restore_before_hex": "c8dd7a"
+        },
+        {
+          "offset": 10402461,
+          "expected_after_hex": "1abb2d",
+          "restore_before_hex": "c8dd7a"
+        },
+        {
+          "offset": 4134405,
+          "expected_after_hex": "000000",
+          "restore_before_hex": "25a454"
+        },
+        {
+          "offset": 4124202,
+          "expected_after_hex": "25a454",
+          "restore_before_hex": "000000"
+        },
+        {
+          "offset": 10433049,
+          "expected_after_hex": "1abb2d",
+          "restore_before_hex": "000000"
+        },
+        {
+          "offset": 12447156,
+          "expected_after_hex": "000000",
+          "restore_before_hex": "061ff6"
+        },
+        {
+          "offset": 12436956,
+          "expected_after_hex": "061ff6",
+          "restore_before_hex": "000000"
+        },
+        {
+          "offset": 14542305,
+          "expected_after_hex": "000000",
+          "restore_before_hex": "417c26"
+        },
+        {
+          "offset": 14552502,
+          "expected_after_hex": "417c26",
+          "restore_before_hex": "000000"
+        }
+      ],
+      "native_pixel_count": 12,
+      "full_inverse_sha256": "6de2420827d29877e100de6992d347af9d796c0be36e242ea6de008a613b3a67",
+      "logical_transfers": [
+        [
+          2881,
+          1019
+        ],
+        [
+          2881,
+          1020
+        ],
+        [
+          2881,
+          1021
+        ],
+        [
+          2882,
+          1020
+        ],
+        [
+          2882,
+          1021
+        ]
+      ]
+    },
+    "paired_nodes": [
+      {
+        "CW_ID": 1641,
+        "physical_native_bottom": [
+          4858,
+          2850
+        ],
+        "physical_IMAGE": [
+          4858,
+          230
+        ],
+        "HGT_offset": 77550840,
+        "TGA_offset": 58163142,
+        "before_HGT_hex": "49329543",
+        "after_HGT_hex": "49321542",
+        "before_height": 298.3928527832031,
+        "after_height": 37.29910659790039,
+        "before_TGA_BGR_hex": "080808",
+        "after_TGA_BGR_hex": "010101",
+        "before_TGA_RGB": [
+          8,
+          8,
+          8
+        ],
+        "after_TGA_RGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "CW_ID": 1641,
+        "physical_native_bottom": [
+          4859,
+          2850
+        ],
+        "physical_IMAGE": [
+          4859,
+          230
+        ],
+        "HGT_offset": 77550844,
+        "TGA_offset": 58163145,
+        "before_HGT_hex": "49329543",
+        "after_HGT_hex": "49321542",
+        "before_height": 298.3928527832031,
+        "after_height": 37.29910659790039,
+        "before_TGA_BGR_hex": "080808",
+        "after_TGA_BGR_hex": "010101",
+        "before_TGA_RGB": [
+          8,
+          8,
+          8
+        ],
+        "after_TGA_RGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "CW_ID": 1641,
+        "physical_native_bottom": [
+          4860,
+          2850
+        ],
+        "physical_IMAGE": [
+          4860,
+          230
+        ],
+        "HGT_offset": 77550848,
+        "TGA_offset": 58163148,
+        "before_HGT_hex": "db7eba43",
+        "after_HGT_hex": "49321542",
+        "before_height": 372.9910583496094,
+        "after_height": 37.29910659790039,
+        "before_TGA_BGR_hex": "0a0a0a",
+        "after_TGA_BGR_hex": "010101",
+        "before_TGA_RGB": [
+          10,
+          10,
+          10
+        ],
+        "after_TGA_RGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "CW_ID": 1641,
+        "physical_native_bottom": [
+          4858,
+          2851
+        ],
+        "physical_IMAGE": [
+          4858,
+          229
+        ],
+        "HGT_offset": 77578044,
+        "TGA_offset": 58183545,
+        "before_HGT_hex": "db7e3a43",
+        "after_HGT_hex": "49321542",
+        "before_height": 186.4955291748047,
+        "after_height": 37.29910659790039,
+        "before_TGA_BGR_hex": "050505",
+        "after_TGA_BGR_hex": "010101",
+        "before_TGA_RGB": [
+          5,
+          5,
+          5
+        ],
+        "after_TGA_RGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "CW_ID": 1641,
+        "physical_native_bottom": [
+          4859,
+          2851
+        ],
+        "physical_IMAGE": [
+          4859,
+          229
+        ],
+        "HGT_offset": 77578048,
+        "TGA_offset": 58183548,
+        "before_HGT_hex": "6dcb5f43",
+        "after_HGT_hex": "49321542",
+        "before_height": 223.7946319580078,
+        "after_height": 37.29910659790039,
+        "before_TGA_BGR_hex": "060606",
+        "after_TGA_BGR_hex": "010101",
+        "before_TGA_RGB": [
+          6,
+          6,
+          6
+        ],
+        "after_TGA_RGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "CW_ID": 1641,
+        "physical_native_bottom": [
+          4860,
+          2851
+        ],
+        "physical_IMAGE": [
+          4860,
+          229
+        ],
+        "HGT_offset": 77578052,
+        "TGA_offset": 58183551,
+        "before_HGT_hex": "49329543",
+        "after_HGT_hex": "49321542",
+        "before_height": 298.3928527832031,
+        "after_height": 37.29910659790039,
+        "before_TGA_BGR_hex": "080808",
+        "after_TGA_BGR_hex": "010101",
+        "before_TGA_RGB": [
+          8,
+          8,
+          8
+        ],
+        "after_TGA_RGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "CW_ID": 1641,
+        "physical_native_bottom": [
+          4859,
+          2852
+        ],
+        "physical_IMAGE": [
+          4859,
+          228
+        ],
+        "HGT_offset": 77605252,
+        "TGA_offset": 58203951,
+        "before_HGT_hex": "49329542",
+        "after_HGT_hex": "49321542",
+        "before_height": 74.59821319580078,
+        "after_height": 37.29910659790039,
+        "before_TGA_BGR_hex": "020202",
+        "after_TGA_BGR_hex": "010101",
+        "before_TGA_RGB": [
+          2,
+          2,
+          2
+        ],
+        "after_TGA_RGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "CW_ID": 1641,
+        "physical_native_bottom": [
+          4860,
+          2852
+        ],
+        "physical_IMAGE": [
+          4860,
+          228
+        ],
+        "HGT_offset": 77605256,
+        "TGA_offset": 58203954,
+        "before_HGT_hex": "6dcbdf42",
+        "after_HGT_hex": "49321542",
+        "before_height": 111.8973159790039,
+        "after_height": 37.29910659790039,
+        "before_TGA_BGR_hex": "030303",
+        "after_TGA_BGR_hex": "010101",
+        "before_TGA_RGB": [
+          3,
+          3,
+          3
+        ],
+        "after_TGA_RGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "CW_ID": 1108,
+        "physical_native_bottom": [
+          2259,
+          810
+        ],
+        "physical_IMAGE": [
+          2259,
+          2270
+        ],
+        "HGT_offset": 22044284,
+        "TGA_offset": 16533225,
+        "before_HGT_hex": "49329542",
+        "after_HGT_hex": "49321542",
+        "before_height": 74.59821319580078,
+        "after_height": 37.29910659790039,
+        "before_TGA_BGR_hex": "020202",
+        "after_TGA_BGR_hex": "010101",
+        "before_TGA_RGB": [
+          2,
+          2,
+          2
+        ],
+        "after_TGA_RGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "CW_ID": 1108,
+        "physical_native_bottom": [
+          2260,
+          810
+        ],
+        "physical_IMAGE": [
+          2260,
+          2270
+        ],
+        "HGT_offset": 22044288,
+        "TGA_offset": 16533228,
+        "before_HGT_hex": "49329542",
+        "after_HGT_hex": "49321542",
+        "before_height": 74.59821319580078,
+        "after_height": 37.29910659790039,
+        "before_TGA_BGR_hex": "020202",
+        "after_TGA_BGR_hex": "010101",
+        "before_TGA_RGB": [
+          2,
+          2,
+          2
+        ],
+        "after_TGA_RGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "CW_ID": 1108,
+        "physical_native_bottom": [
+          2259,
+          811
+        ],
+        "physical_IMAGE": [
+          2259,
+          2269
+        ],
+        "HGT_offset": 22071488,
+        "TGA_offset": 16553628,
+        "before_HGT_hex": "49329542",
+        "after_HGT_hex": "49321542",
+        "before_height": 74.59821319580078,
+        "after_height": 37.29910659790039,
+        "before_TGA_BGR_hex": "020202",
+        "after_TGA_BGR_hex": "010101",
+        "before_TGA_RGB": [
+          2,
+          2,
+          2
+        ],
+        "after_TGA_RGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "CW_ID": 1108,
+        "physical_native_bottom": [
+          2260,
+          811
+        ],
+        "physical_IMAGE": [
+          2260,
+          2269
+        ],
+        "HGT_offset": 22071492,
+        "TGA_offset": 16553631,
+        "before_HGT_hex": "6dcbdf42",
+        "after_HGT_hex": "49321542",
+        "before_height": 111.8973159790039,
+        "after_height": 37.29910659790039,
+        "before_TGA_BGR_hex": "030303",
+        "after_TGA_BGR_hex": "010101",
+        "before_TGA_RGB": [
+          3,
+          3,
+          3
+        ],
+        "after_TGA_RGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "CW_ID": 1108,
+        "physical_native_bottom": [
+          2259,
+          812
+        ],
+        "physical_IMAGE": [
+          2259,
+          2268
+        ],
+        "HGT_offset": 22098692,
+        "TGA_offset": 16574031,
+        "before_HGT_hex": "49329542",
+        "after_HGT_hex": "49321542",
+        "before_height": 74.59821319580078,
+        "after_height": 37.29910659790039,
+        "before_TGA_BGR_hex": "020202",
+        "after_TGA_BGR_hex": "010101",
+        "before_TGA_RGB": [
+          2,
+          2,
+          2
+        ],
+        "after_TGA_RGB": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "CW_ID": 1108,
+        "physical_native_bottom": [
+          2260,
+          812
+        ],
+        "physical_IMAGE": [
+          2260,
+          2268
+        ],
+        "HGT_offset": 22098696,
+        "TGA_offset": 16574034,
+        "before_HGT_hex": "6dcbdf42",
+        "after_HGT_hex": "49321542",
+        "before_height": 111.8973159790039,
+        "after_height": 37.29910659790039,
+        "before_TGA_BGR_hex": "030303",
+        "after_TGA_BGR_hex": "010101",
+        "before_TGA_RGB": [
+          3,
+          3,
+          3
+        ],
+        "after_TGA_RGB": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "HGT_inverse": [
+      {
+        "offset": 22098696,
+        "expected_after_hex": "49321542",
+        "restore_before_hex": "6dcbdf42"
+      },
+      {
+        "offset": 22098692,
+        "expected_after_hex": "49321542",
+        "restore_before_hex": "49329542"
+      },
+      {
+        "offset": 22071492,
+        "expected_after_hex": "49321542",
+        "restore_before_hex": "6dcbdf42"
+      },
+      {
+        "offset": 22071488,
+        "expected_after_hex": "49321542",
+        "restore_before_hex": "49329542"
+      },
+      {
+        "offset": 22044288,
+        "expected_after_hex": "49321542",
+        "restore_before_hex": "49329542"
+      },
+      {
+        "offset": 22044284,
+        "expected_after_hex": "49321542",
+        "restore_before_hex": "49329542"
+      },
+      {
+        "offset": 77605256,
+        "expected_after_hex": "49321542",
+        "restore_before_hex": "6dcbdf42"
+      },
+      {
+        "offset": 77605252,
+        "expected_after_hex": "49321542",
+        "restore_before_hex": "49329542"
+      },
+      {
+        "offset": 77578052,
+        "expected_after_hex": "49321542",
+        "restore_before_hex": "49329543"
+      },
+      {
+        "offset": 77578048,
+        "expected_after_hex": "49321542",
+        "restore_before_hex": "6dcb5f43"
+      },
+      {
+        "offset": 77578044,
+        "expected_after_hex": "49321542",
+        "restore_before_hex": "db7e3a43"
+      },
+      {
+        "offset": 77550848,
+        "expected_after_hex": "49321542",
+        "restore_before_hex": "db7eba43"
+      },
+      {
+        "offset": 77550844,
+        "expected_after_hex": "49321542",
+        "restore_before_hex": "49329543"
+      },
+      {
+        "offset": 77550840,
+        "expected_after_hex": "49321542",
+        "restore_before_hex": "49329543"
+      }
+    ],
+    "TGA_inverse": [
+      {
+        "offset": 16574034,
+        "expected_after_hex": "010101",
+        "restore_before_hex": "030303"
+      },
+      {
+        "offset": 16574031,
+        "expected_after_hex": "010101",
+        "restore_before_hex": "020202"
+      },
+      {
+        "offset": 16553631,
+        "expected_after_hex": "010101",
+        "restore_before_hex": "030303"
+      },
+      {
+        "offset": 16553628,
+        "expected_after_hex": "010101",
+        "restore_before_hex": "020202"
+      },
+      {
+        "offset": 16533228,
+        "expected_after_hex": "010101",
+        "restore_before_hex": "020202"
+      },
+      {
+        "offset": 16533225,
+        "expected_after_hex": "010101",
+        "restore_before_hex": "020202"
+      },
+      {
+        "offset": 58203954,
+        "expected_after_hex": "010101",
+        "restore_before_hex": "030303"
+      },
+      {
+        "offset": 58203951,
+        "expected_after_hex": "010101",
+        "restore_before_hex": "020202"
+      },
+      {
+        "offset": 58183551,
+        "expected_after_hex": "010101",
+        "restore_before_hex": "080808"
+      },
+      {
+        "offset": 58183548,
+        "expected_after_hex": "010101",
+        "restore_before_hex": "060606"
+      },
+      {
+        "offset": 58183545,
+        "expected_after_hex": "010101",
+        "restore_before_hex": "050505"
+      },
+      {
+        "offset": 58163148,
+        "expected_after_hex": "010101",
+        "restore_before_hex": "0a0a0a"
+      },
+      {
+        "offset": 58163145,
+        "expected_after_hex": "010101",
+        "restore_before_hex": "080808"
+      },
+      {
+        "offset": 58163142,
+        "expected_after_hex": "010101",
+        "restore_before_hex": "080808"
+      }
+    ]
+  },
+  "preserved": {
+    "towns": 1677,
+    "ports": 570,
+    "scenario_actor_owner_writes": 0,
+    "coast_landmask_writes": 0,
+    "roughness_writes": 0
+  },
+  "not_an_automatic_installer": true
+}

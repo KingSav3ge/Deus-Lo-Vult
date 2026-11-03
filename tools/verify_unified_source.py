@@ -32,6 +32,28 @@ UNCHANGED_NATIVE_BASELINE = {
     'bytes': 73137,
     'sha256': '093bec5ef8447c3d376bfff2392796fd338b3e577846288ed2ba9ec6476441e5',
 }
+POST_PORTABILITY_SOURCE_ADMISSIONS = {
+    'tools/build_campaign_candidates.py': {
+        'commit': '827078e6179b9f9de11e93ea5fb14155347b1ee1',
+        'before': {'bytes': 27516, 'sha256': 'b248a7a6e9fe3ce105617235f0464c1d067416829ea3bfa2e1d16e97ed924b11'},
+        'after': {'bytes': 35213, 'sha256': '3bb6445ca3e0892905dde3f5db77ab3c0dd0e04c3bdaea634e3d6965a1324904'},
+    },
+    'tools/audit_campaign_build.py': {
+        'commit': '827078e6179b9f9de11e93ea5fb14155347b1ee1',
+        'before': {'bytes': 4762, 'sha256': '221df06c67f0c04cdb8249a132a2b83603ee2eeab7bdf82ba4694392399753b7'},
+        'after': {'bytes': 5165, 'sha256': '839e9b9cd43ed45f17cf2586356a17750fdd6d097b99b1a5fc7320dd8fe1b793'},
+    },
+    'tests/test_faction_status_experiment.py': {
+        'commit': 'c344a6f101437585016ea3100301df92183a856f',
+        'before': {'bytes': 11152, 'sha256': '1500cb02157f11d374b576681b1fbe0817ddc864015873958705e5c69adf8af9'},
+        'after': {'bytes': 11577, 'sha256': '5c84ee39b05b8968b62c4ae1aec25205a38515c5cbc9d15c2502ed0591ae2941'},
+    },
+    'tests/test_campaign_portable_receipts.py': {
+        'commit': '827078e6179b9f9de11e93ea5fb14155347b1ee1',
+        'before': {'bytes': 2366, 'sha256': '7cb5f54a47b93f5fb8cde9fcb66248f4e749e62b077903e0328e785a13e3476a'},
+        'after': {'bytes': 2366, 'sha256': '654c7b2cb8580619749419d0298a5a7955bdb5fa4f9514ae96dcb32374f65f15'},
+    },
+}
 
 
 def require(value, message):
@@ -74,6 +96,46 @@ def hash_record(row):
 def false_flags(obj, names):
     require(type(obj) is dict and all(obj.get(name) is False for name in names),
             'required false flags changed: '+', '.join(names))
+
+
+def portability_source_record(relative, declared, actual):
+    """Retain historical correction pins and admit only reviewed later bytes."""
+    declared, actual = hash_record(declared), hash_record(actual)
+    admission = POST_PORTABILITY_SOURCE_ADMISSIONS.get(relative)
+    if admission is None:
+        require(actual == declared, 'file bytes differ: '+relative)
+        return None
+    require(declared == admission['before'], 'historical correction pin changed: '+relative)
+    require(actual in (admission['before'], admission['after']), 'file bytes differ: '+relative)
+    return admission['commit'] if actual == admission['after'] else None
+
+
+def selected_pending_scenarios(selection, read):
+    """Check the nine selected scenarios without counting retained research files."""
+    selected = selection.get('selected_bookmarks')
+    require(type(selected) is list and len(selected) == 9, 'nine selected bookmarks required')
+    ids, scenarios = set(), []
+    for row in selected:
+        require(type(row) is dict, 'selected bookmark must be an object')
+        key, year = row.get('id'), row.get('year')
+        require(type(key) is str and re.fullmatch(r'campaign_[0-9]{4}', key)
+                and type(year) is int and key == 'campaign_'+str(year)
+                and key not in ids, 'invalid or duplicate selected campaign identity')
+        ids.add(key)
+        scenario = read('campaigns/scenarios/'+key+'.json')
+        require(type(scenario) is dict and scenario.get('id') == key
+                and type(scenario.get('year')) is int and scenario['year'] == year,
+                'selected campaign scenario identity differs')
+        require('exact_start_date' in scenario and scenario['exact_start_date'] is None
+                and 'engine_start_season' in scenario and scenario['engine_start_season'] is None
+                and scenario.get('native_ready') is False
+                and type(scenario.get('starting_state')) is dict
+                and set(scenario['starting_state']) == {'rulers', 'holdings', 'diplomacy',
+                                                       'armies', 'institutions', 'religion'}
+                and all(value is None for value in scenario['starting_state'].values()),
+                'campaign undecided starts/native states changed')
+        scenarios.append(scenario)
+    return scenarios
 
 
 def unchanged_native_baseline(current, previous, declaration):
@@ -431,11 +493,7 @@ def verify(root=ROOT):
         require(fingerprint('tools/audit_native_trait_closure.py')['sha256'] == correction['corrected_tool_sha256']
                 and fingerprint('tests/test_native_trait_features.py')['sha256'] == correction['corrected_test_sha256'],
                 'coordinator trait correction differs')
-        scenarios = [load(p.relative_to(root).as_posix()) for p in sorted((root/'campaigns/scenarios').glob('*.json'))]
-        require(len(scenarios) == 9 and all(p.get('exact_start_date') is None and p.get('engine_start_season') is None
-                and p.get('native_ready') is False and type(p.get('starting_state')) is dict
-                and len(p['starting_state']) == 6 and all(v is None for v in p['starting_state'].values()) for p in scenarios),
-                'campaign undecided starts/native states changed')
+        scenarios = selected_pending_scenarios(load('config/campaign-bookmarks.json'), load)
         require(m['null_fields'] == {'starting_state': 54, 'actual_dates': 9, 'engine_seasons': 9}, 'null-state counts differ')
         finish(stage)
 
@@ -464,7 +522,7 @@ def verify(root=ROOT):
                     'tests/test_faction_status_experiment.py', 'tests/test_campaign_portable_receipts.py'},
                     'source correction file set differs')
             for relative, record in correction['files'].items():
-                match(relative, record)
+                portability_source_record(relative, record, fingerprint(relative))
             require(set(correction['unchanged_capture_files']) == {'tests/test_runtime_identity.py'},
                     'capture preservation file set differs')
             for relative, record in correction['unchanged_capture_files'].items():
