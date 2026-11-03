@@ -1,9 +1,9 @@
 {
   "schema": "dlva-integrated-development-iteration/1",
-  "iteration_id": "1180-development-20261103-02",
+  "iteration_id": "1180-development-20261103-03",
   "authoritative_branch": "main",
   "source_identity": "Use this checkout's Git HEAD; no self-referential commit hash is embedded.",
-  "integration_base_commit": "e5d4dc99fa88b59814527b6ff833b31f48acb382",
+  "integration_base_commit": "5e11cb72dc6984422df53344570748f155cc9ebc",
   "entrypoint": "DEVELOPMENT-ITERATION.md",
   "active_native_source": {
     "declaration": "CURRENT-BUILD.json",
@@ -98,5 +98,26 @@
     "native_description_installation": false,
     "native_events_or_selector_activated": false
   },
-  "owner_admission_index": "integration/OWNER-DELIVERIES-20261103.json"
+  "owner_admission_index": "integration/OWNER-DELIVERIES-20261103.json",
+  "cropped_map_component": {
+    "contract": "development/map-85pct/components/ometepe-rincon-v1.json",
+    "consumer": "tools/build_ometepe_rincon_component.py",
+    "instructions": "docs/ometepe-rincon-component.md",
+    "admission": "reports/coordinator/ometepe-rincon-20261103/ADMISSION.json",
+    "supported_receivers": [
+      "r13-source",
+      "runtime47"
+    ],
+    "active_Main_grid_compatible": false,
+    "active_native_source_changed": false,
+    "tested_runtime_modified": false,
+    "default_behavior": "Verify only; optional new isolated seven-file component output, never in-place installation",
+    "excluded": [
+      "66-pixel Guanacaste optimization",
+      "region retirements",
+      "ownership changes",
+      "resource proposals"
+    ],
+    "native_tests": "UNRUN for the terrain component"
+  }
 }

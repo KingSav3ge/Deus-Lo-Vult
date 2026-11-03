@@ -4,6 +4,8 @@ Start with the [integrated 1180 development iteration](DEVELOPMENT-ITERATION.md)
 
 The [November 2 experimental R13 runtime checkpoint](reports/coordinator/runtime-native-r13-20261102/README.md) reached England's campaign map and a user-driven turn transition. Its repairs and remaining assertions are recorded separately from Main's active native map. The [portable creator candidate tool](docs/runtime-region-creators.md) now reproduces the tested 489-field correction without changing scenario ownership or installing a runtime.
 
+The [Ometepe/Rincón cropped-map component](docs/ometepe-rincon-component.md) is now available as a guarded source builder. It preserves the tested town repairs when composed against Runtime47; it does not install over that runtime or Main's older active grid.
+
 Main contains the qualified source/editor iteration: accepted Old World source `2c455baa0cf690614ab8d91005bbd7e52983fe13` plus admitted Greenland surface `7d0e65f97b8da88dc9c293823b8e06937c83bbeb`. Use the hydrated checkout's `data/` folder with campaign `Ascendance_Editing` in the existing native editor. [Opening instructions](OPEN-IN-EDITOR.txt) and the [current map/source status](docs/MAP-COMPLETION-CANDIDATE.md) describe this iteration.
 
 Ian confirmed **"Map and Factions load correctly."** on November 1, 2026 for local qualification commit `49795c6ddf2acfb3221883b526f6633bbdfb30fe`. This is user-observed editor verification; no automated screenshot or campaign-gameplay result is claimed. Twelve ordinary history-only merges retain that exact qualified tree. The [retained-history and status index](reports/coordinator/HELD-HISTORY-RETENTION.json) records every original branch tip, actual retention parent, receipt and hold.

@@ -1,0 +1,153 @@
+{
+  "schema": "dlva-ometepe-rincon-source-admission/1",
+  "receiving_Main": "5e11cb72dc6984422df53344570748f155cc9ebc",
+  "status": "SOURCE_COMPONENT_ADMITTED_ACTIVE_MAP_INSTALLATION_HELD",
+  "implemented": [
+    "tools/build_ometepe_rincon_component.py",
+    "tests/test_ometepe_rincon_component.py",
+    "development/map-85pct/components/ometepe-rincon-v1.json"
+  ],
+  "component": {
+    "bytes": 24232,
+    "sha256": "1d4107447c01959e59001bc8a79491e93cec079a8b9f2cfeb35667063112df18"
+  },
+  "original_private_contract_sha256": "c398357523d28c6123712e529f895523c11d31d7a4ba80156139900a9fbc1911",
+  "supported_profiles": [
+    "r13-source",
+    "runtime47"
+  ],
+  "component_only_not_runnable_mod": true,
+  "default_verify_only": true,
+  "new_disjoint_output_only": true,
+  "input_scope": "Exactly six nominated native files and the selected profile crosswalk; no receiver inventory",
+  "crosswalk_operation": {
+    "stable_id": 1254,
+    "field": "candidate_tiles",
+    "before": 156,
+    "after": 163,
+    "all_other_bytes_preserved": true
+  },
+  "root_execution": {
+    "regressions": {
+      "run": 23,
+      "passed": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "real_r13_source_verify": "PASS",
+    "real_runtime47_verify": "PASS",
+    "active_Main_rejected_before_output": true,
+    "actual_isolated_materialization": "PASS",
+    "actual_files": 7,
+    "actual_bytes": 352036841,
+    "actual_output_hashes": {
+      "data/world/maps/base/map_regions.tga": {
+        "bytes": 15708018,
+        "sha256": "b3faad0a30571b7095edb3bba9e656115f4f86cbd67d310fdb7f70fc73b31261"
+      },
+      "data/world/maps/base/map_ground_types.tga": {
+        "bytes": 62861661,
+        "sha256": "41a817424ea5f2968a8a9e21e30634ec171e1987fcdd8871159b278097946332"
+      },
+      "data/world/maps/base/map_climates.tga": {
+        "bytes": 62861661,
+        "sha256": "24d268b5c11d481a9b30ae22de7771807bb8f58725aac3b8ee8766880a90192e"
+      },
+      "data/world/maps/base/map_heights.hgt": {
+        "bytes": 83815532,
+        "sha256": "4c82ad483bc3f394ac2f6108fea0a126c2f5b6e52c11d43091201ce7b142cfc8"
+      },
+      "data/world/maps/base/map_heights.tga": {
+        "bytes": 62861661,
+        "sha256": "f0993c8cb67103681e69e166f71d692ca48602b4e4505bb50ccb513fc6d3de90"
+      },
+      "data/world/maps/base/map_roughness.tga": {
+        "bytes": 62832018,
+        "sha256": "90e6eff934713ae71963439d3b2249ade888b547a1dd05df1d07210dc2c1af19"
+      },
+      "RUNTIME-REGION-CROSSWALK.json": {
+        "bytes": 1096290,
+        "sha256": "1bea8380a833cf30d6e2ef2ce6422ddb30badbc134db446b677f6a3e1261dd83"
+      }
+    },
+    "actual_all7_output_readback": "PASS",
+    "selected_runtime_inputs_still_exact": true,
+    "runtime_manifest_still_exact": "47dbd282efcd2c62ec917c427b9d37cc37c41f339f73286c02a427efdf5db080",
+    "restored_autosave_and_later_EDU_scenario_saves_preserved": true,
+    "evidence": {
+      "bytes": 11011,
+      "sha256": "5991ed2e13df16db516caa2f04818e7da86d7e2703bf4872c3e90a1e6ae2df65"
+    }
+  },
+  "independent_review": {
+    "checks": 33,
+    "passed": 33,
+    "evidence": {
+      "bytes": 6612,
+      "sha256": "30a0bfa65893a7019eb72b7c7c262899ffcdb3faa9c715c86a699b72a48d7b6d"
+    },
+    "native_ledger_spans": 161,
+    "protected_current_marker_platforms": 2247,
+    "prior_5town_14regionpixel_22pairednode_repairs_preserved": true,
+    "actual6_original_postimages_and_streaming_inverses_verified": true,
+    "full_height_pair_and_DEM_checks": "Owner receipt and code reviewed; not independently rerun in this admission",
+    "portable_consumer": "Read-only peer review found no code blocker under the trusted-repository contract; exact raw-CW pin corrected by independent token-span calculation"
+  },
+  "initial_failure_preserved": {
+    "observed": "Raw-R13 verify rejected an incorrect bundled CW postimage pin before materialization",
+    "incorrect_pin": "1995b5ffd3e307838acf8e1f6154a20aad388575780aba8e2241d3f1c2d8bed5",
+    "correct_field_only_pin": "654529a9c12dbabddb67aba25c798cb9be1b1504263ff28352e808428ed8ce55",
+    "source_pin_unchanged": "00b59a3f2ea200530985d3ccb93ceac414724efec9302b5276debd6a734ac0dc",
+    "exact_token_span": [
+      694228,
+      694231
+    ],
+    "before": "156",
+    "after": "163",
+    "all_other_raw_and_semantic_bytes_unchanged": true,
+    "prior_failed_receipt": {
+      "bytes": 1505,
+      "sha256": "cf0ea28e17677e4613c8ef0092a1ee5a3e3de3efa97305ff8e7f76e2784d9d36"
+    }
+  },
+  "Main_native_rejection": {
+    "Main_grid": [
+      4080,
+      2040
+    ],
+    "component_grid": [
+      3400,
+      1540
+    ],
+    "Main_height_nodes": [
+      8161,
+      4081
+    ],
+    "component_height_nodes": [
+      6801,
+      3081
+    ],
+    "Main_carrier1254_count": 214,
+    "required_count": 156,
+    "silent_resampling_or_whole_file_substitution": false
+  },
+  "runtime_repair_representation": {
+    "creator_fix_implemented_source_tool": "tools/build_runtime_region_creators.py",
+    "creator_actual_replay": "489 corrected tokens reproduced tested descriptor",
+    "town_and_paired_height_fixes": "Published exact reversible ledger; repaired native files remain isolated Runtime47",
+    "complete_portable_R13_profile_builder_in_Main": false,
+    "Main_active_native_files_changed_by_this_increment": false,
+    "tested_runtime_changed_by_this_increment": false
+  },
+  "held": [
+    "66-pixel Guanacaste optimization and town retirements",
+    "1254 inherited naming and dated1180 island affiliation",
+    "Editor rendering, lake access, island movement and native gameplay",
+    "Existing runtime duplicate-port/internal-border assertions",
+    "Full R13/source profile promotion and Ireland key-only recovery"
+  ],
+  "UI_control_or_game_launch": false,
+  "autosave": "Original1 remains restored; exact preference bytes match post-run cleanup",
+  "whole_shared_library_or_game_installation_changes": false
+}

@@ -1,7 +1,7 @@
 # Integrated 1180 development iteration
 
 This is the single source/workflow entrypoint for iteration
-`1180-development-20261103-02` on `main`. Use Git HEAD as its source identity.
+`1180-development-20261103-03` on `main`. Use Git HEAD as its source identity.
 [The machine-readable checkpoint](CURRENT-DEVELOPMENT-ITERATION.json) joins the
 accepted campaign contracts, optional feature builder, readable-name proposal and
 the separately observed native runtime.
@@ -80,3 +80,11 @@ this iteration. Autosave was selectively restored to its original one after the
 game exited and a fresh no-game-process probe passed. All other preferences and
 three named saves remain preserved; [the cleanup receipt](reports/coordinator/runtime-native-r13-20261102/POST-RUN-CLEANUP.json)
 records the single-byte inverse. Desktop control remains paused.
+
+The next map increment is the [Ometepe/Rincón source component](docs/ometepe-rincon-component.md).
+Its guarded consumer composes six bounded native ledgers and one crosswalk field
+for the exact cropped R13 or tested Runtime47 receiver. Main's active older grid
+and count preconditions deliberately reject it. No tested runtime is overwritten
+and no desktop test was performed. The Guanacaste optimization and dated island
+affiliation remain separate holds. This is executable component source, not a
+claim that Main's visible map or the proven game has received it.
