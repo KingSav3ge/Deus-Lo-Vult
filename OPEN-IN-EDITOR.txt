@@ -1,17 +1,38 @@
-CURRENT DLVA SOURCE / EDITOR ITERATION
+CURRENT 1180 DEVELOPMENT PROFILE
 
-Use the canonical Main checkout's data folder:
-  C:\Users\ian_c\Documents\DLVA\Deus-Lo-Vult\data
-Campaign: Ascendance_Editing
+One supported source/build entrypoint:
+  python -B tools/build_current_1180.py --donor-backup <exact-original-donor-root> --output-new <new-parent>/Deus_Lo_Vult_Ascendance
 
-Open that folder in the existing native editor, select Ascendance_Editing and draw the map. Keep any unsaved editor work preserved when changing projects. The admitted Old World and Greenland payload is active; this is not the old deferred-Greenland candidate.
+The output must be new and its parent must exist. Default invocation without
+--output-new verifies only. See profiles/1180-observed/README.md for source pins,
+donor requirements, optional saved edits and remaining native gates.
 
-Ian confirmed "Map and Factions load correctly." for local qualification source49795c6ddf2acfb3221883b526f6633bbdfb30fe on2026-11-01. Receipt SHA25671d74c785a345ba2adacf609a40a33e792c605201c5bf4dad71db69bd1ca5d9b records user observation, not an automated screenshot or campaign start. Publication implementation4bec3f6067672ae7ffea5726f511f9b13e4def4e preserves that exact qualified tree. The12 publication history-only merges end atd574012130ed9bd6b1224651519b3a3ac678b0fe. reports/coordinator/PUBLICATION-COMMIT-EQUIVALENCE.json maps the local evidence IDs to publication counterparts; no test/editor/runtime rerun is claimed.
+For the current cropped map, open the GENERATED BUILD's data folder in the
+existing RTW & M2TW Campaign Editor. Save and preserve any existing editor work
+before switching. Select Ascendance_Editing for the partial editor scene; the
+full native game scene is imperial_campaign.
 
-The source has391 native files. Five differ from historicalb3 and386 remain exact; Greenland changes3 versus accepted2c and388 remain exact. Region IDs, town/port positions,547 owners, ground and ice/access stay preserved from2c. The selected31-town/262-positive-node platform profile is explicit.
+The verified cold build on this PC is:
+  C:\Users\ian_c\Documents\Codex\2026-10-30\task-2\current-1180-integration-20261103\cold-build\Deus_Lo_Vult_Ascendance\data
 
-Use tools/verify_current.py for the source gate and tools/preflight_editor_source.py --root <checkout> --expected-commit <full-clean-Git-SHA> for exact source/editor assets. Existing qualification covers119 affected tests,25 source gates withoutSciPy,6 clean-pin preflight checks and the nonlaunching diagnostic. Final metadata-only consolidation checks will be recorded against their own sealed pin. No new ZIP is required.
+It contains the current3400x1540 cropped map and the exact observed creator,
+town and paired-height repairs. Full output readback passed; no new editor or
+native gameplay test was performed. The earlier user-observed editor opening
+on49795c6 describes the older4080x2040 source only.
 
-Current status and exact receipts: README.md, docs/MAP-COMPLETION-CANDIDATE.md and reports/coordinator/HELD-HISTORY-RETENTION.json. Earlier instructions remain available in Git history; original reports and frozen map evidence remain unchanged.
+The repository's root data folder and older Editor-Testing launchers remain
+retained legacy inputs. They are not the current-profile selection path. Their
+old qualification receipts remain preserved in Git and the source reports.
 
-The separately verified runtime target is C:\Program Files (x86)\Steam\steamapps\common\Medieval II Total War\mods\dlva_smoke_20261101. Its18,693 payloads,10 readsets and10 world rasters finalized successfully. One120-second AI-only attempt reached ProcessInit/DataBuild/world allocation and passability-defence INFO reporting; the exact-PID watchdog then stopped it. Initialization is INCOMPLETE/UNVERIFIED, not a demonstrated native crash or hang. No new error/fatal/crash report, completed cache, campaign start or AI turn was established. Human Castile/control, navigation, battle, end turn and save/reload are unrun. The olde478 Castile crash is historical only. Current config/runtime-target.json and reports/coordinator/runtime-recovery-20261101/README.md record the exact target, observation and inactive recovery snapshots.
+HOST LAUNCH LIMITATION
+Windows blocked the generated PowerShell verifier because scripts are disabled.
+The generated game launcher depends on it and is blocked on this PC. No policy
+change or bypass was attempted. Offline construction/readback passed. Do not
+interpret this as a fresh game test or run an old path-bound control as a
+substitute. The existing tested Steam runtime was not overwritten.
+
+The exact precursor reached England's1180 map and a user-driven turn to1181.
+Thirteen port/border assertions,roughness/3D,historical ownership,save/reload,
+battle,movement and native4tpy remain open. The default full imperial scene
+retains0.50; the optional saved Editing layer's0.25 is separate and unplayed.
+No new ZIP is part of this workflow.
