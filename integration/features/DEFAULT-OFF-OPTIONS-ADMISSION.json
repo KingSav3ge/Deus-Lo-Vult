@@ -1,0 +1,101 @@
+{
+  "schema": "dlva-default-off-feature-root-admission/1",
+  "receiving_commit": "b7dd2ce904b1c2ff8ddc4a0511c0cfad602fb1de",
+  "status": "SOURCE_MODULES_ADMITTED_ALL_OPTIONS_OFF",
+  "patches": [
+    {
+      "name": "NATIVE-RESTORATION-TOOLS.patch",
+      "sha256": "5214ef83b86ab752d37620a2501da338a2579c02192075a539a06a7d7609e84c"
+    },
+    {
+      "name": "OTHER-MOD-FEATURES.patch",
+      "sha256": "4c2c75dadb4a6154c43c3b2a6f62899333d0df74522f5c00ab0a18a2288539f3"
+    },
+    {
+      "name": "SELECTABLE-FEATURES.patch",
+      "sha256": "0a4baa5a93a43ec21e7f2b393ccb7728961e156f512e7c2c13991b4a2d96c096"
+    },
+    {
+      "name": "PORTABLE-TESTS.patch",
+      "sha256": "577b0d7f36443f96a79f2ee5840272b703db2ad859996ff8d0a645b3f11d4f52"
+    }
+  ],
+  "files": {
+    "config/dlva-feature-options.json": {
+      "bytes": 202,
+      "sha256": "c67d9877c1ed49c2b3f199ad98f1aabba2e8edd9903e208215e701912fd3c321"
+    },
+    "tests/test_dlv_native_restoration.py": {
+      "bytes": 8839,
+      "sha256": "1e28a669ba95b470a8c450eb874e75ef4bae28c652249ff5563714039c7d0796"
+    },
+    "tests/test_feature_options.py": {
+      "bytes": 15236,
+      "sha256": "79131959c0ddbf1c2de98af54e4f75e2c2db7bd2514dadb17d941afdbd9efaf4"
+    },
+    "tests/test_other_mod_features.py": {
+      "bytes": 8584,
+      "sha256": "eaa19ff149cc7b1a84a1e9e7bd32d3da91857d50a8aae4d6947659f1aa3e866c"
+    },
+    "tools/build_feature_options.py": {
+      "bytes": 12346,
+      "sha256": "0cf54c37a4f3986fa92d9b56a31e5abd0820ac6af97270da591abfe6c1d60ab9"
+    },
+    "tools/dlva_treasury_inflation.py": {
+      "bytes": 2303,
+      "sha256": "4728b957158ad4fab54505e8ab070969d836bf18a6b7313edecbfc911b60f953"
+    },
+    "tools/restore_dlv_native_features.py": {
+      "bytes": 10608,
+      "sha256": "ad9beae2eae6d542bfec71fd537d30813afd7159399ab3c51d61ef03f633ee0a"
+    },
+    "tools/stage_other_mod_features.py": {
+      "bytes": 7906,
+      "sha256": "754c124703f69aac11a9c122342a472dca7f1774d73c0605b646fa9540f8692e"
+    }
+  },
+  "test_only_portability_change": {
+    "tests/test_dlv_native_restoration.py": {
+      "bytes": 8839,
+      "original_function_bodies_preserved": 23,
+      "original_sha256": "12ca213fa33cd49e0d8c8b11d9a4421508811b1301f764edf607e50d26e790e9",
+      "successor_sha256": "1e28a669ba95b470a8c450eb874e75ef4bae28c652249ff5563714039c7d0796"
+    },
+    "tests/test_feature_options.py": {
+      "bytes": 15236,
+      "original_function_bodies_preserved": 22,
+      "original_sha256": "e149a2373232af0dada813500fa7301734f35699dac8e5dc7e7850b27bc05bd0",
+      "successor_sha256": "79131959c0ddbf1c2de98af54e4f75e2c2db7bd2514dadb17d941afdbd9efaf4"
+    },
+    "tests/test_other_mod_features.py": {
+      "bytes": 8584,
+      "original_function_bodies_preserved": 24,
+      "original_sha256": "2085557d950f4cacd5066326cc39b839e878fb33731c459d2b1c912524afaf03",
+      "successor_sha256": "eaa19ff149cc7b1a84a1e9e7bd32d3da91857d50a8aae4d6947659f1aa3e866c"
+    }
+  },
+  "owner_reported_ordinary_fixture_absent_discovery": {
+    "total": 65,
+    "passed": 41,
+    "skipped_explicit_missing_fixtures": 24,
+    "failures": 0,
+    "errors": 0
+  },
+  "root_execution": {
+    "ordinary_discovery": {
+      "tests": 65,
+      "passed": 41,
+      "skipped": 24,
+      "failures": 0,
+      "errors": 0,
+      "scope": "ordinary fixture-absent source discovery; no native execution"
+    },
+    "actual_default_off_CLI_exit": 0,
+    "default_off_payloads": 0,
+    "default_off_receipt_files": 1
+  },
+  "native_activation": false,
+  "native_files_changed": 0,
+  "runtime_writer_inventory_created": false,
+  "selected_real_donor_tests_rerun": false
+}

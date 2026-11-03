@@ -1,0 +1,27 @@
+{
+  "schema": "dlva-readable-name-editor-evidence/1",
+  "observed_editor_version": "0.35.4",
+  "observed_mechanism": "Raw technical key + separator + stored primary label",
+  "preserved_observation": "R13 actual editor receipt: england - Kingdom of England while ENGLAND stored Kingdom of England; short field separately England.",
+  "latest_image": "Parent inspected libfile_e0af82b2fc348191b3428b7b8c43cfd7: kingdom_of_ireland - Ireland; dropdown crop does not prove detail-data deletion.",
+  "source_formatter_code_inspected": false,
+  "new_UI_actions": [],
+  "supported_readable_prefix_override": "NOT_IDENTIFIED_IN_REVIEWED_PUBLIC_DOCS; no claim that none exists",
+  "docs_reviewed": [
+    {
+      "url": "https://github.com/Pfadfinder-Adam/Rome-and-Medieval-Campaign-Editor",
+      "finding": "Current README describes names, preview/backups and settings, but no specific selector prefix override. Current documented version is 0.35.5, installed observation is 0.35.4."
+    },
+    {
+      "url": "https://github.com/Pfadfinder-Adam/Rome-and-Medieval-Campaign-Editor/wiki/First-steps",
+      "finding": "Documents preview/apply and backup restoration; no named display formatter configuration."
+    },
+    {
+      "url": "https://github.com/Pfadfinder-Adam/Rome-and-Medieval-Campaign-Editor/wiki/FAQ",
+      "finding": "General mod/restore guidance; no named selector display override."
+    }
+  ],
+  "lookup_limit": "The linked raw changelog was restricted on fetch; not retried. Executable not disassembled or replaced.",
+  "implementation_boundary": "A supported selector adapter must render label from metadata while keeping selected value=canonical_id. Proposed binding JSON is a contract, not a verified external editor API.",
+  "future_validation": "Root may inspect a supported configuration/source hook when editor control resumes. Test in an isolated clone: visible Basic - Full, selected ID unchanged, preview label-only, all nonlabel files unchanged. Never use internal identifier rename as a label workaround."
+}

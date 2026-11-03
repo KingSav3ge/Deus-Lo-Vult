@@ -48,10 +48,11 @@ before source/editor admission. Main's current source counts and runtime flags
 therefore remain unchanged. [Structured observations and evidence hashes](OBSERVATION.json)
 preserve the exact scope.
 
-Computer control is paused after Escape. The temporary test-owned autosave
-setting remains zero, with original value one and a prepared selective recovery
-plan; restoring the whole preference file would overwrite unrelated user changes.
-No further launch or configuration write was performed for this handoff.
+Computer control is paused after Escape. At the captured observation handoff,
+test-owned autosave was zero with selective recovery pending. It was subsequently
+[restored to its original one](POST-RUN-CLEANUP.json) after process quiescence was
+confirmed, changing only byte 1216 and preserving every other current preference
+and the three named saves. No further game launch or desktop control was used.
 
 The source publication also reconciles the naming verifier with the exact
 campaign-calendar bytes already admitted by commit
