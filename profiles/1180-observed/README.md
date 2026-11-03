@@ -54,9 +54,15 @@ bypass was attempted. The generated launcher also depends on that verifier, so
 its local execution remains blocked. Offline Python construction and full output
 hash readbacks passed independently before this blocked action. A later native
 session used a normal shortcut to the existing M2EX.exe, not the blocked script.
-Its scoped results are recorded below. The strict runtime verifier also rejects
-generated outputs such as map.rwm/saves on later launches; its runtime-output
-contract needs separate correction. This does not relax new-build exact-file checks.
+Its scoped results are recorded below. New builds now render a finite runtime-output
+policy: 47 exact filenames observed during that session plus direct named
+`saves/*.sav` files may be present after use. All receipt-bound sizes and hashes
+remain mandatory, and unknown assets, duplicate case aliases, reparse points and directories
+in place of generated files are rejected. This accepts generated-file presence;
+it does not certify cache compatibility, save validity or output provenance.
+New-build exact-file checks remain strict. The policy has 13 offline source/semantic
+regressions; actual PowerShell execution and relaunch remain unrun under the host
+policy above. Existing test-build controls have not been replaced in place.
 
 For audit-only byte-exact reconstruction, `--controls observed` retains the old
 disabled launcher and path-bound verifier. Those controls are historical inputs,

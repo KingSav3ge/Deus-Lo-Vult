@@ -30,6 +30,25 @@ MOD_NAME_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,99}\Z")
 RESERVED_NAMES = {"con", "prn", "aux", "nul", *(f"com{i}" for i in range(1, 10)), *(f"lpt{i}" for i in range(1, 10))}
 PROVIDER_FLAGS = {"original_donor_backup": "--donor-backup", "reviewed_recovery": "--reviewed-recovery"}
 SUPPORTED_REPAIRS = ("host5", "ireland-model-case")
+# Stage1 NATIVE-GENERATED-OUTPUTS.json: exact engine/user outputs and exact
+# editor-preview filenames. These are runtime-presence exceptions, never source
+# inputs, managed-payload hash exceptions, or build-time output exceptions.
+RUNTIME_GENERATED_EXACT_PATHS = (
+    "custom/previous battle.cbx", "preferences/advice", "preferences/keys.dat", "preferences/player.txt",
+    "data/animations/aninterp.cache", "data/world/maps/base/map.rwm",
+) + tuple("terrain/aerial_map/ground_types/" + name for name in (
+    "arctic.dds", "beach.dds", "cultivated_high.dds", "desert_hills.dds", "desert_impassable.dds",
+    "desert_mountains.dds", "desert_rocky_medium_fertility.dds", "desert_sandy_medium_fertility.dds",
+    "fertility_10.dds", "fertility_2.dds", "fertility_3.dds", "fertility_4.dds", "fertility_5.dds",
+    "fertility_6.dds", "fertility_7.dds", "fertility_8.dds", "fertility_9.dds", "impassable_land.dds",
+    "impassable_sea.dds", "impassable_shrouded.dds", "middle_east_farm.dds", "mountains_low.dds",
+    "scorched.dds", "snow_mountain.dds", "snow_thick.dds", "swamp.dds", "temperate_grassland_farm.dds",
+    "temperate_hills_small.dds", "temperate_mountain.dds", "temperate_mountain_small.dds",
+    "texture1_hilly.dds", "texture1_hilly_d.dds", "texture1_hilly_g.dds", "texture1_hilly_h.dds",
+    "texture1_hilly_j.dds", "texture1_hilly_k.dds", "texture1_hilly_l.dds", "texture3.dds", "texture4.dds",
+    "texture5.dds", "texture6.dds",
+))
+RUNTIME_SAVE_PATH_PATTERN = r"^saves/([^/]+)\.sav$"
 
 
 class BuildError(Exception):
@@ -51,6 +70,44 @@ def relative_name(value: object, context: str) -> str:
         require(not part.endswith((" ", ".")), f"{context}: trailing dot or space")
         require(part.split(".")[0].casefold() not in RESERVED_NAMES, f"{context}: reserved Windows path")
     return "/".join(parts)
+
+
+def runtime_generated_path(value: object) -> bool:
+    """Pure path semantics for source tests, without any runtime-check entrypoint."""
+    try:
+        name = relative_name(value, "generated runtime path")
+    except BuildError:
+        return False
+    if name.casefold() in {path.casefold() for path in RUNTIME_GENERATED_EXACT_PATHS}:
+        return True
+    match = re.fullmatch(RUNTIME_SAVE_PATH_PATTERN, name, re.IGNORECASE)
+    return match is not None and bool(match[1].strip(" ."))
+
+
+def runtime_generated_policy_source() -> str:
+    """Render the same finite policy into source; never execute PowerShell."""
+    names = ",\n".join("    '" + path.replace("'", "''") + "'" for path in sorted(RUNTIME_GENERATED_EXACT_PATHS))
+    return r'''# dlva-runtime-generated-path-policy/1; stage1 presence evidence only.
+# Managed receipt entries are always hashed before these extra-file exceptions.
+$generatedExact = @{}
+foreach ($generatedName in @(
+__EXACT_PATHS__
+)) { $generatedExact[$generatedName] = $true }
+function Test-DLVAGeneratedPath {
+    param([object]$RelativePath)
+    if ($RelativePath -isnot [string] -or [string]::IsNullOrEmpty($RelativePath)) { return $false }
+    $normalized = $RelativePath.Replace('\', '/')
+    if ($normalized -match '(^/|:|[\x00-\x1f<>"|?*]|(^|/)\.\.?(/|$)|//|[ .](/|$))') { return $false }
+    foreach ($part in $normalized.Split('/')) {
+        if ([string]::IsNullOrEmpty($part) -or $part -match '^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)') { return $false }
+    }
+    if ($generatedExact.ContainsKey($normalized)) { return $true }
+    if ($normalized -match '__SAVE_PATTERN__') {
+        return $Matches[1].Trim([char[]]' .').Length -gt 0
+    }
+    return $false
+}
+'''.replace("__EXACT_PATHS__", names).replace("__SAVE_PATTERN__", RUNTIME_SAVE_PATH_PATTERN)
 
 
 def size_value(value: object, context: str) -> int:
@@ -379,6 +436,7 @@ def portable_controls(plan: dict, mod_name: str, specs: list[dict]) -> dict[str,
     verifier = r'''# Standalone offline payload and pinned-engine verification. No installation or policy changes.
 param([switch]$PayloadOnly)
 $ErrorActionPreference = 'Stop'
+__RUNTIME_GENERATED_POLICY__
 try {
     $root = [IO.Path]::GetFullPath($PSScriptRoot)
     $receiptPath = Join-Path $root 'BUILD-RECEIPT.json'
@@ -395,13 +453,21 @@ try {
         if ($item.Length -ne $entry.Value.bytes -or (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() -ne $entry.Value.sha256) { throw "Payload hash mismatch: $name" }
     }
     $seen = 0
+    $generated = 0
+    $actualNames = @{}
     foreach ($item in Get-ChildItem -LiteralPath $root -Recurse -Force) {
         if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Payload contains a reparse point.' }
-        if ($item.PSIsContainer) { continue }
         $name = $item.FullName.Substring($root.Length + 1).Replace('\', '/')
+        if ($actualNames.ContainsKey($name)) { throw "Duplicate case-insensitive runtime path: $name" }
+        $actualNames[$name] = $true
+        if ($item.PSIsContainer) {
+            if (Test-DLVAGeneratedPath $name) { throw "Generated file path is a directory: $name" }
+            continue
+        }
         if ($name -eq 'BUILD-RECEIPT.json') { continue }
-        if (-not $expected.ContainsKey($name)) { throw "Unexpected payload file: $name" }
-        $seen++
+        if ($expected.ContainsKey($name)) { $seen++; continue }
+        if (Test-DLVAGeneratedPath $name) { $generated++; continue }
+        throw "Unexpected payload file: $name"
     }
     if ($seen -ne $expected.Count) { throw 'Payload file set mismatch.' }
     if (-not $PayloadOnly) {
@@ -411,13 +477,14 @@ try {
         $engine = Get-Item -LiteralPath $enginePath
         if ($engine.Length -ne $receipt.engine.bytes -or (Get-FileHash -LiteralPath $enginePath -Algorithm SHA256).Hash.ToLowerInvariant() -ne $receipt.engine.sha256) { throw 'Pinned M2EX.exe size/SHA-256 mismatch.' }
     }
-    Write-Host 'DLVA payload verification passed. Native/game tests remain UNRUN by this offline builder.'
+    Write-Host "DLVA payload verification passed ($generated documented generated files allowed). Native/game tests remain UNRUN by this offline builder."
     exit 0
 } catch {
     Write-Error $_ -ErrorAction Continue
     exit 1
 }
 '''
+    verifier = verifier.replace("__RUNTIME_GENERATED_POLICY__", runtime_generated_policy_source())
     launcher = f'''@echo off
 setlocal
 powershell.exe -NoProfile -File "%~dp0Verify-DLVA.ps1"
