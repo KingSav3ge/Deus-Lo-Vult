@@ -19,7 +19,7 @@ class Documents1415Tests(unittest.TestCase):
             self.assertEqual(b.research_status(c,'1415-10-25'),'past_context')
         self.assertIn('not evidence that redirection occurred',self.packet()['claims'][2]['limits'])
     def test_access_limit_survives_build_and_notices_have_no_effects(self):
-        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,22));d=b.reference_review(self.root,'campaign_1415')
+        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,25));d=b.reference_review(self.root,'campaign_1415')
         self.assertEqual(d['historical_research'][0]['packet']['id'],self.packet()['id'])
         s={x['id']:x for x in b.read(self.root,'campaigns/events/sources.json')}
         self.assertEqual(s['CES-041']['access'],'search_indexed_excerpt_direct_timeout')

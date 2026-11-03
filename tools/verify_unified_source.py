@@ -52,6 +52,10 @@ POST_PORTABILITY_SOURCE_ADMISSIONS = {
         'commit': '827078e6179b9f9de11e93ea5fb14155347b1ee1',
         'before': {'bytes': 2366, 'sha256': '7cb5f54a47b93f5fb8cde9fcb66248f4e749e62b077903e0328e785a13e3476a'},
         'after': {'bytes': 2366, 'sha256': '654c7b2cb8580619749419d0298a5a7955bdb5fa4f9514ae96dcb32374f65f15'},
+        'subsequent': [{
+            'source_patch_sha256': '0ff176ef8e4e867c50ff8f4c7c3d503a6fe861d8f436e95776fbf323b7731fc4',
+            'fingerprint': {'bytes': 2364, 'sha256': '7bc0181c85afbafac7146886d58a31c661130e56db7d094ca513647bfa300f82'},
+        }],
     },
 }
 
@@ -106,8 +110,14 @@ def portability_source_record(relative, declared, actual):
         require(actual == declared, 'file bytes differ: '+relative)
         return None
     require(declared == admission['before'], 'historical correction pin changed: '+relative)
-    require(actual in (admission['before'], admission['after']), 'file bytes differ: '+relative)
-    return admission['commit'] if actual == admission['after'] else None
+    if actual == admission['before']:
+        return None
+    if actual == admission['after']:
+        return admission['commit']
+    for later in admission.get('subsequent', []):
+        if actual == later['fingerprint']:
+            return 'source-patch:'+later['source_patch_sha256']
+    require(False, 'file bytes differ: '+relative)
 
 
 def selected_pending_scenarios(selection, read):

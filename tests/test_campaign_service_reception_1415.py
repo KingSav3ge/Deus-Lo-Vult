@@ -19,6 +19,6 @@ class ServiceReception1415Tests(unittest.TestCase):
         p=self.root/'campaigns/events/sources.json';p.write_text(json.dumps([x for x in b.read(self.root,str(p.relative_to(self.root))) if x['id']!='CES-056']))
         with self.assertRaises(ValueError):b.load_validate(self.root)
     def test_bundle_preserves_contract_packet_and_null_armies(self):
-        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,22));d=b.reference_review(self.root,'campaign_1415');self.assertEqual([x['packet']['id'] for x in d['historical_research']],['CR-1415-CONSTANCE-INDENTURE','CR-1415-SERVICE-RECEPTION']);self.assertTrue(all(x is None for x in d['scenario']['starting_state'].values()));self.assertIsNone(d['scenario']['exact_start_date'])
+        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,25));d=b.reference_review(self.root,'campaign_1415');self.assertEqual([x['packet']['id'] for x in d['historical_research']],['CR-1415-CONSTANCE-INDENTURE','CR-1415-SERVICE-RECEPTION']);self.assertTrue(all(x is None for x in d['scenario']['starting_state'].values()));self.assertIsNone(d['scenario']['exact_start_date'])
         for x in d['timeline']:self.assertEqual(x['event']['execution']['effects'],[]);self.assertIsNone(x['event']['execution']['adapter'])
 if __name__=='__main__':unittest.main()

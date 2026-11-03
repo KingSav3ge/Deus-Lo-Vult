@@ -1,7 +1,7 @@
 # Integrated 1180 development iteration
 
 This is the single source/workflow entrypoint for iteration
-`1180-development-20261103-01` on `main`. Use Git HEAD as its source identity.
+`1180-development-20261103-02` on `main`. Use Git HEAD as its source identity.
 [The machine-readable checkpoint](CURRENT-DEVELOPMENT-ITERATION.json) joins the
 accepted campaign contracts, optional feature builder, readable-name proposal and
 the separately observed native runtime.
@@ -36,11 +36,27 @@ fields remain unknown until reviewed; retained earlier research is not silently
 retimed. The authoring quarterly calendar does not activate M2EX dispatch or
 change the runtime's 0.50 fixture.
 
-Optional DLV/BB/GR source modules are available through
-`tools/build_feature_options.py` and `config/dlva-feature-options.json`, with every
-option **off**. The default build produces a receipt and zero feature payloads.
-[Feature workflow](docs/OPTIONAL-FEATURES.md) explains exact inputs and held native
-bindings. Selecting an option stages a new candidate; it does not install it.
+The required mod-feature source pipeline is now
+`tools/build_base_mod_systems.py` with `config/dlva-mod-features.json`. It composes
+seven mandatory Vanilla++ groups, including DLV titles and education, and rejects
+player enable/disable switches for core systems. The old four-false profile is a
+developer fixture only. [Required base workflow](docs/REQUIRED-BASE-SYSTEMS.md)
+distinguishes actual composed source payloads from the still-held native loader,
+map/title, aging and save gates. No core feature has been silently activated in
+the proven runtime.
+
+The first 1180 campaign writing is implemented in the authoring source: an
+opening, twelve faction-description bodies, three historical chronicles and six
+choice drafts. The event catalogue now has 25 entries while the original 22 are
+retained. `tools/render_campaign_description_bodies.py` generates a new UTF-16
+candidate by key, preserving existing titles and unrelated bytes. Active native
+descriptions, event execution and major/minor selector enforcement remain held;
+the source builder is not a claim that those native hooks run.
+
+[Owner-delivery admissions](integration/OWNER-DELIVERIES-20261103.json) identify
+actual code/data implementations versus reference proposals. Map/environment,
+asset and genealogy research is not relabelled as installed terrain, units or
+characters merely because its own audit passed.
 
 [Readable faction-name metadata](development/faction-readable-display-v1/README.md)
 uses basic English names followed by full English names, preserving all technical

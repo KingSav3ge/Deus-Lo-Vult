@@ -207,7 +207,7 @@ class CalendarBuilderTests(unittest.TestCase):
 
     def test_quarter_build_and_independent38input_receipt(self):
         output = Path(self.tmp.name) / "quarter"
-        self.assertEqual(base.b.build(self.root, output), (9, 22))
+        self.assertEqual(base.b.build(self.root, output), (9,25))
         self.assertEqual(a.verify(self.root, output), {"inputs": 45, "outputs": 9})
         for path in output.glob("campaign_*/scenario-inputs.json"):
             row = json.loads(path.read_text(encoding="utf-8"))

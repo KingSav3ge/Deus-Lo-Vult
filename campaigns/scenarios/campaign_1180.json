@@ -23,7 +23,129 @@
     "institutions",
     "religion"
   ],
-  "event_ids": [],
+  "event_ids": [
+    "CE-1180-GELNHAUSEN",
+    "CE-1180-FRENCH-CROWN",
+    "CE-1180-IMPERIAL-SUCCESSION"
+  ],
   "research_packet_ids": [],
-  "development_season": "summer"
+  "development_season": "summer",
+  "opening_message": {
+    "id": "CW-1180-OPENING",
+    "title": "A World of Contested Rights",
+    "body": "Summer, 1180. Messengers carry demands between courts, merchants bargain for passage, and frontier garrisons watch the roads. A ruler's seal can lay claim to distant lands; making that claim obeyed is another matter.\n\nAcross the world, power rests upon different foundations. A royal household, a council of citizens, a religious establishment or an alliance of local lords may command the men and revenues on which a campaign depends. Old agreements offer protection, but they also bind their heirs. Victory can enlarge a realm faster than its ruler can secure it.\n\nBegin with the country entrusted to you. Decide which borders must be defended, which neighbours can be approached, and which ambitions your treasury can sustain. A threatened town may need soldiers more urgently than a distant claim needs a champion. An agreement honoured today may preserve the strength needed for tomorrow's war.\n\nThe chronicles have their own account of the years ahead. Your campaign will be written through the choices you make.",
+    "presentation_request": "once at campaign opening, after the selected faction briefing",
+    "native_adapter": null,
+    "effects": [],
+    "audience": "current player faction"
+  },
+  "campaign_event_proposals": [
+    {
+      "id": "CW-1180-FIRST-COUNCIL",
+      "title": "The First Council",
+      "body": "Petitions and reports have reached the court from across your lands. Each asks for men, money or a promise of protection. Your advisers cannot pursue every demand at once. Which task should receive your attention first?",
+      "choices": [
+        "Secure the frontiers.",
+        "Protect commerce and communications.",
+        "Attend to government at home."
+      ],
+      "condition_intent": "First eligible faction council after campaign opening.",
+      "scope": "once per faction in the campaign",
+      "consequence_intent": "A declared short-term focus; any numerical effect requires separate implementation review.",
+      "native_adapter": null,
+      "effects": [],
+      "audience": "current player faction; not a minor AI choice interface"
+    },
+    {
+      "id": "CW-1180-PRICE-OF-SERVICE",
+      "title": "The Price of Service",
+      "body": "Those expected to sustain your next campaign have sent their answer. They ask how long service will last, who will meet its cost and which lands will be left protected. The army's muster is becoming a negotiation before it becomes a march.",
+      "choices": [
+        "Seek a limited commitment.",
+        "Offer support for a longer campaign.",
+        "Delay the expedition."
+      ],
+      "condition_intent": "A planned campaign creates a supported service or supply dispute; no automatic levy or army spawn.",
+      "scope": "repeatable only after a reviewed cooldown",
+      "minimum_interval_months": 12,
+      "native_adapter": null,
+      "effects": [],
+      "audience": "current player faction; not a minor AI choice interface"
+    },
+    {
+      "id": "CW-1180-SAFE-PASSAGE",
+      "title": "Merchants Seek Safe Passage",
+      "body": "Merchants using an important route have asked for your protection. They report delays, uncertain passage and costs which their agreements were supposed to prevent. A dependable route would serve their business and the country around it; restoring it will require attention that might otherwise go to war.",
+      "choices": [
+        "Prioritise protection along the route.",
+        "Seek an agreement with the neighbouring authority.",
+        "Leave the petition for now."
+      ],
+      "condition_intent": "A real represented trade route faces a supported disruption; route and parties must be bound before activation.",
+      "scope": "per route with a reviewed cooldown",
+      "minimum_interval_months": 12,
+      "native_adapter": null,
+      "effects": [],
+      "audience": "current player faction; not a minor AI choice interface"
+    },
+    {
+      "id": "CW-1180-CUSTOM-AND-WRIT",
+      "title": "Custom and the Ruler's Writ",
+      "body": "A local authority has challenged a demand made in your name, citing an older custom and a promise it says your government must honour. Your officials insist that accepting the objection will weaken their position. Both sides are waiting for an answer.",
+      "choices": [
+        "Hear the custom before deciding.",
+        "Seek a negotiated settlement.",
+        "Uphold the demand, subject to its lawful basis."
+      ],
+      "condition_intent": "A sourced or explicitly designed local-rights dispute; no region owner changes from a title or adjacency.",
+      "scope": "per dispute, not automatic across all dependencies",
+      "native_adapter": null,
+      "effects": [],
+      "audience": "current player faction; not a minor AI choice interface"
+    },
+    {
+      "id": "CW-1180-AFTER-THE-BANNERS",
+      "title": "After the Banners Depart",
+      "body": "The field army has moved on, but local officers still ask who will protect the roads, repair the defences and answer the next alarm. The expense of holding the country is less spectacular than winning it, and more difficult to avoid.",
+      "choices": [
+        "Review the local garrison.",
+        "Restore the most important communications.",
+        "Conserve resources and accept the risk."
+      ],
+      "condition_intent": "A verified withdrawal or end of local fighting; no invented battle result or automatic settlement transfer.",
+      "scope": "per eligible area with a reviewed cooldown",
+      "minimum_interval_months": 12,
+      "native_adapter": null,
+      "effects": [],
+      "audience": "current player faction; not a minor AI choice interface"
+    },
+    {
+      "id": "CW-1180-NEW-REIGN",
+      "title": "The Work of a New Reign",
+      "body": "A change at the head of government has brought old promises back before the court. Some ask for confirmation of their rights; others hope that a new ruler will hear a petition refused by the last. The first answers will shape expectations of the reign.",
+      "choices": [
+        "Confirm the agreements you can sustain.",
+        "Hear the leading petitions before committing.",
+        "Review the government inherited from your predecessor."
+      ],
+      "condition_intent": "Consume an actual succession outcome supplied by the family-tree/leadership owner. This card creates no death, heir, marriage or ruler.",
+      "scope": "once per confirmed change of government",
+      "native_adapter": null,
+      "effects": [],
+      "audience": "current player faction; not a minor AI choice interface"
+    }
+  ],
+  "campaign_selection_policy": {
+    "id": "CW-1180-SELECTION-POLICY",
+    "allowed_selectable_classifications": [
+      "major"
+    ],
+    "minor_factions_playable": false,
+    "minor_factions_unlockable": false,
+    "minor_factions_remain_world_actors": true,
+    "classification_owner": "Factions & Personalities",
+    "unknown_classification": "do not add to selection lists until the owner classifies it",
+    "native_selection_lists_changed_here": false,
+    "status": "content_policy_recorded_selector_binding_requires_authoritative_classification"
+  }
 }

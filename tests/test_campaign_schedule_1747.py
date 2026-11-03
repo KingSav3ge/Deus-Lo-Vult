@@ -31,7 +31,7 @@ class ScheduleMigrationTests(unittest.TestCase):
     def test_no_old_events_or_packets_retimed_to_new_starts(self):
         for year in b.SUPERSEDED.values():
             s=b.read(self.root,f'campaigns/scenarios/campaign_{year}.json')
-            self.assertEqual(s['event_ids'],[]);self.assertEqual(s['research_packet_ids'],[])
+            self.assertEqual(s['event_ids'],['CE-1180-GELNHAUSEN','CE-1180-FRENCH-CROWN','CE-1180-IMPERIAL-SUCCESSION'] if year==1180 else []);self.assertEqual(s['research_packet_ids'],[])
     def test_1415_evidence_stays_1415_not_1428(self):
         old=b.reference_review(self.root,'campaign_1415')
         self.assertEqual(old['status'],'superseded_research_reference_not_selected_start')
@@ -40,7 +40,7 @@ class ScheduleMigrationTests(unittest.TestCase):
         self.assertTrue(all(x['event']['date']['earliest'].startswith('1415-') for x in old['timeline']))
         self.assertEqual(len(old['historical_research']),2)
     def test_only_nine_selected_output_folders(self):
-        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,22))
+        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,25))
         self.assertEqual({p.name for p in out.iterdir() if p.is_dir()},{f'campaign_{y}' for y in EXPECTED})
         self.assertFalse((out/'campaign_1415').exists());self.assertFalse((out/'campaign_1066').exists())
     def test_missing_reference_inventory_rejected(self):
@@ -78,8 +78,8 @@ class ScheduleMigrationTests(unittest.TestCase):
         self.mutate(lambda s:s['starting_state'].update(holdings=[]),'campaigns/scenarios/campaign_1180.json');self.rejected()
     def test_catalogue_distinguishes_active_and_historical_applicability(self):
         selected,events,_=b.load_validate(self.root)
-        self.assertEqual(sum(len(s['event_ids']) for s in selected),5)
-        self.assertEqual(len(events),22)
+        self.assertEqual(sum(len(s['event_ids']) for s in selected),8)
+        self.assertEqual(len(events),25)
         self.assertEqual(sum(len(s['event_ids']) for s in b.reference_scenarios(self.root).values()),17)
     def test_1180_desk_identities_resolve_without_native_allocation(self):
         review=b.read(base.ROOT,'campaigns/research-requests/1180-owner-evidence-crosswalk.json')

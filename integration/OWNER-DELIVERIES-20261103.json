@@ -1,0 +1,90 @@
+{
+  "schema": "dlva-owner-delivery-admissions/1",
+  "receiving_commit": "e5d4dc99fa88b59814527b6ff833b31f48acb382",
+  "remote_owner_branch_commits_available": false,
+  "provenance_note": "Latest seven owner summaries supplied staged deliveries, not new branch SHAs. Actual patches were replayed against receiving Main; references below are not labelled native implementations.",
+  "implemented_source": [
+    {
+      "owner": "Campaigns",
+      "source_admission": "integration/campaigns/1180-WRITING-ROOT-ADMISSION.json",
+      "source_patch_sha256": "0ff176ef8e4e867c50ff8f4c7c3d503a6fe861d8f436e95776fbf323b7731fc4",
+      "actual_paths": 29,
+      "behavior": "1180 authored review-bundle content and portable description-body generation preserving titles",
+      "root_campaign_tests": 350,
+      "native_activation": false
+    },
+    {
+      "owner": "Mod Features",
+      "source_admission": "integration/features/MANDATORY-BASE-ROOT-ADMISSION.json",
+      "source_patch_sha256": "f930371baa3bcbd6573c5f092816ee2225f128119e364d53904cfd9d6960af81",
+      "actual_paths": 7,
+      "behavior": "Required seven-group default layer; KU/RoCSS wrappers, title/education checks, no player core toggles",
+      "root_fixture_tests": 34,
+      "root_actual_offline_CLI_exit": 0,
+      "native_activation": false
+    },
+    {
+      "owner": "Factions and Personalities",
+      "source_admission": "development/faction-readable-display-v1/ROOT-ADMISSION.json",
+      "previously_admitted_commit": "e5d4dc99fa88b59814527b6ff833b31f48acb382",
+      "behavior": "93 readable display bindings and exact label-only recipes; stable IDs preserved",
+      "status": "Metadata admitted; external editor override and active-label application held"
+    }
+  ],
+  "held_native_or_reference": [
+    {
+      "owner": "Map Development",
+      "handoff": "WORLD-MAP-ENVIRONMENT-HANDOFF.md",
+      "sha256": "a8aaa19e1814784c29357b8ca98b917fa02e573dd97c1de41239d1996c36731f",
+      "status": "Intake/proposals; no global terrain implementation claimed",
+      "scope": "1682 regions in23 review batches, Guanacaste66pixel proposal,2resource proposals; earlier13NewForestnodes/Devontin/Dartmoor/habitats",
+      "holds": [
+        "Private producers hardcode older source paths; no portable receiving code patch",
+        "Current source geometry and runtime47 have different selected hashes; compose ledgers, never overwrite whole postimages",
+        "Town/port retirements need CW/scenario/principal-port/dated ownership joins",
+        "Roughness/native and resource visual binding unresolved",
+        "Ometepe mask and Rincon town/volcano conflicts retained"
+      ]
+    },
+    {
+      "owner": "Assets Assignment",
+      "handoff": "HANDOFF.md",
+      "sha256": "359466c93510a6ded02a5a80bffbe6b2a1d2f530d350dff4989682548210c665",
+      "status": "93-slot guide and correction queue, not a native assignment patch",
+      "holds": [
+        "Recruitment/model/skeleton/material/period binding and native tests",
+        "EDU/EDB receiving joins differ between reference packets",
+        "Do not overwrite the later496-record local cost edits"
+      ]
+    },
+    {
+      "owner": "Historical Research",
+      "handoff": "HANDOFF.md",
+      "sha256": "089e31cd894252b098f27b827172ae4c52607fae8bb31bcfe68a950590aed84c",
+      "status": "Eight-command genealogy research; no native character insertion",
+      "holds": [
+        "57 other selectable commands lack equivalent review",
+        "Unknown/disputed ancestors remain null",
+        "Opening-date co-ruler roles and engine genealogy/aging/duplicate-person adapter unqualified"
+      ]
+    },
+    {
+      "owner": "Build Validation",
+      "handoff": "QA-R11-ACTUAL-HANDOFF.md",
+      "sha256": "f9eeb5018f9259116e624093bcfad171e92abdf633ad4a8a1a930f36fa5e7105",
+      "status": "Historical pinnedR11 scoped QA; no automatic transfer to runtime47"
+    }
+  ],
+  "protected_local_work": {
+    "original_Ireland_transaction": "Preserved22posts+symbol+preimages; key-only recovery not applied",
+    "later_source_saves": "EDU496third stat_cost values and scenario0.25/rebellion/night flags preserved separately; not admitted as tested",
+    "tested_runtime_manifest": "47dbd282efcd2c62ec917c427b9d37cc37c41f339f73286c02a427efdf5db080",
+    "physical_UI_stop": "Respected; no new control or native launch"
+  },
+  "campaign_native_holds": [
+    "Description cache/manifest/display admission",
+    "Authoritative major/minor classification before playable/unlockable enforcement",
+    "Chronicle/event adapters absent; exact dates and quarterly engine binding pending"
+  ],
+  "no_new_ZIP_or_donor_payload_publication": true
+}

@@ -1,9 +1,9 @@
 {
   "schema": "dlva-integrated-development-iteration/1",
-  "iteration_id": "1180-development-20261103-01",
+  "iteration_id": "1180-development-20261103-02",
   "authoritative_branch": "main",
   "source_identity": "Use this checkout's Git HEAD; no self-referential commit hash is embedded.",
-  "integration_base_commit": "b7dd2ce904b1c2ff8ddc4a0511c0cfad602fb1de",
+  "integration_base_commit": "e5d4dc99fa88b59814527b6ff833b31f48acb382",
   "entrypoint": "DEVELOPMENT-ITERATION.md",
   "active_native_source": {
     "declaration": "CURRENT-BUILD.json",
@@ -52,7 +52,7 @@
     1444
   ],
   "authoring_calendar": "config/campaign-calendar.json",
-  "default_feature_profile": "config/dlva-feature-options.json",
+  "default_feature_profile": "config/dlva-mod-features.json",
   "feature_options_enabled_by_default": [],
   "feature_stage_installed_or_activated": false,
   "readable_faction_names": {
@@ -70,9 +70,33 @@
     "Stage-specific donor dependency and writer/consumer closure before selecting optional features"
   ],
   "recovery": {
-    "Ireland_rename_preimages": "Preserved locally; recovery plan prepared, no live editor changes",
+    "Ireland_rename_preimages": "Original rename and two subsequent EDU/scenario saves preserved separately; whole-file rollback held for key-only rebase",
     "autosave": "Restored original1 by the owned single-byte inverse after quiescence; all other preferences and three named saves preserved",
     "computer_control": "Paused after Escape; this source iteration does not resume it",
     "autosave_receipt": "reports/coordinator/runtime-native-r13-20261102/POST-RUN-CLEANUP.json"
-  }
+  },
+  "required_base_builder": "tools/build_base_mod_systems.py",
+  "required_base_groups": [
+    "dlv_royal_references",
+    "dlv_player_ai_context",
+    "bb_player_bonus_cleanup",
+    "ku_diplomat_language_practice",
+    "roc_fortification_loyalty",
+    "dlv_title_ancillaries",
+    "dlv_education"
+  ],
+  "developer_only_review_profile": "config/dlva-feature-options.json",
+  "required_core_has_player_toggles": false,
+  "campaign_writing": {
+    "source": "campaigns/writing/1180-first-batch.json",
+    "description_renderer": "tools/render_campaign_description_bodies.py",
+    "opening": 1,
+    "faction_description_bodies": 12,
+    "historical_chronicles": 3,
+    "choice_event_drafts": 6,
+    "catalogue_events": 25,
+    "native_description_installation": false,
+    "native_events_or_selector_activated": false
+  },
+  "owner_admission_index": "integration/OWNER-DELIVERIES-20261103.json"
 }

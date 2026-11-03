@@ -1,6 +1,6 @@
 # Deus Lo Vult: Ascendance - current source/editor checkpoint
 
-Start with the [integrated 1180 development iteration](DEVELOPMENT-ITERATION.md) for the current workflow, optional features, held readable-name catalogue and exact native-test identity. It distinguishes Main's active source from the newer isolated R13 runtime and its remaining gates.
+Start with the [integrated 1180 development iteration](DEVELOPMENT-ITERATION.md) for the campaign authoring workflow, required base systems, held readable-name catalogue and exact native-test identity. It distinguishes Main's active source from the newer isolated R13 runtime and its remaining gates.
 
 The [November 2 experimental R13 runtime checkpoint](reports/coordinator/runtime-native-r13-20261102/README.md) reached England's campaign map and a user-driven turn transition. Its repairs and remaining assertions are recorded separately from Main's active native map. The [portable creator candidate tool](docs/runtime-region-creators.md) now reproduces the tested 489-field correction without changing scenario ownership or installing a runtime.
 

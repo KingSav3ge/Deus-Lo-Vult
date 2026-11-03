@@ -1,5 +1,11 @@
 # Default-off development feature options
 
+This is the retained **developer review layer**. It is superseded as shipping
+product configuration by [the seven required base systems](REQUIRED-BASE-SYSTEMS.md).
+Do not use these review switches to disable mandatory mod content. The product
+entrypoint is `tools/build_base_mod_systems.py`; advanced optional gameplay systems
+remain unavailable until their native adapters are qualified.
+
 The integrated source includes four selectable **build-time** slices. Every
 boolean in `config/dlva-feature-options.json` is false. No loader, native feature,
 runtime setting or in-game options menu is activated by adding these modules.

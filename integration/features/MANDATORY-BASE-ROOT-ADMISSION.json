@@ -1,0 +1,127 @@
+{
+  "schema": "dlva-mandatory-base-source-admission/1",
+  "receiving_source_commit": "e5d4dc99fa88b59814527b6ff833b31f48acb382",
+  "source_patch_sha256": "f930371baa3bcbd6573c5f092816ee2225f128119e364d53904cfd9d6960af81",
+  "files": {
+    "config/dlva-mod-features.json": {
+      "bytes": 65,
+      "original_delivery_sha256": "d0e8c7a6e0c2f069c0b765b2169b829c489a010fd12f7373375dbe2c39d04d0e",
+      "sha256": "d0e8c7a6e0c2f069c0b765b2169b829c489a010fd12f7373375dbe2c39d04d0e"
+    },
+    "tests/test_base_mod_systems.py": {
+      "bytes": 8851,
+      "original_delivery_sha256": "972a5dc87544c12864edb30a66712caf2c42abd54a99696022c391897f094375",
+      "sha256": "3701606e677a657a6cdae854631fb6fa689ab7d783465c6d445d1edbda19e335"
+    },
+    "tests/test_mod_feature_policy.py": {
+      "bytes": 11845,
+      "original_delivery_sha256": "b17205b822cd4dfd261b2a8cad75ec912f3d3a09b1c7eab9ae3d7ea2806148b4",
+      "sha256": "fca4793e3273046faa53b2bd5135db1337c140aadd5c3e236409175b10121bb7"
+    },
+    "tools/build_base_mod_systems.py": {
+      "bytes": 9702,
+      "original_delivery_sha256": "536f3bdcfdd338c6caec5484c2d33fe17fc6bbe1e5d60574f90b3b4888d22b27",
+      "sha256": "536f3bdcfdd338c6caec5484c2d33fe17fc6bbe1e5d60574f90b3b4888d22b27"
+    },
+    "tools/build_ku_feature_options.py": {
+      "bytes": 10724,
+      "original_delivery_sha256": "a25db196ec38ec81f852023f62daffe8c00a4cc2384ba008013768d208387031",
+      "sha256": "a25db196ec38ec81f852023f62daffe8c00a4cc2384ba008013768d208387031"
+    },
+    "tools/build_mod_feature_policy.py": {
+      "bytes": 9193,
+      "original_delivery_sha256": "4884c3371834659ca645a7b5cf08b04aa97c71292119f247aed7be071c89a9c2",
+      "sha256": "4884c3371834659ca645a7b5cf08b04aa97c71292119f247aed7be071c89a9c2"
+    },
+    "tools/stage_roc_loyalty_option.py": {
+      "bytes": 9480,
+      "original_delivery_sha256": "0e700ec3dd2620d5ec39fbeb14ff47ad009d60cbaa2aadfa9426f912e711c987",
+      "sha256": "0e700ec3dd2620d5ec39fbeb14ff47ad009d60cbaa2aadfa9426f912e711c987"
+    }
+  },
+  "original_patch_provenance": {
+    "base-mod-systems/REQUIRED-DLV-BASE-SYSTEMS.patch": {
+      "omitted_developer_fixtures": [],
+      "selected_files": [
+        "tools/build_base_mod_systems.py",
+        "tests/test_base_mod_systems.py"
+      ],
+      "sha256": "40d573878d0f97bbd938e0820889677a78203af08c34c1481a7716b26193d875"
+    },
+    "ku-feature-increment/KU-FEATURE-OPTION.patch": {
+      "omitted_developer_fixtures": [
+        "tests/test_ku_feature_options.py",
+        "config/dlva-feature-options-ku.json"
+      ],
+      "selected_files": [
+        "tools/build_ku_feature_options.py"
+      ],
+      "sha256": "0ce57bd314a252bebd2f5925e7da6ba29dd9d7765c776924e5b01412ea828d9b"
+    },
+    "roc-feature-increment/ROCSS-LOYALTY-OPTION.patch": {
+      "omitted_developer_fixtures": [
+        "tests/test_roc_loyalty_option.py",
+        "config/roc-fortification-loyalty.json"
+      ],
+      "selected_files": [
+        "tools/stage_roc_loyalty_option.py"
+      ],
+      "sha256": "74e64889ee96997237cb838f429392e0aa8f99cc65295be657178d418d3c3779"
+    },
+    "vanilla-plus-core/VANILLA-PLUS-CORE-POLICY.patch": {
+      "omitted_developer_fixtures": [],
+      "selected_files": [
+        "tools/build_mod_feature_policy.py",
+        "tests/test_mod_feature_policy.py",
+        "config/dlva-mod-features.json"
+      ],
+      "sha256": "fda95912bea8e3c27256eb2b542b015cc35dc7b767308dc34908ea46fb83714a"
+    }
+  },
+  "requirement_provenance": {
+    "base-mod-systems/HANDOFF.md": "Latest user instruction explicitly requires DLV title ancillaries and education-like native development as mandatory base systems, without player checkboxes.",
+    "vanilla-plus-core/HANDOFF.md": "Vanilla++ features belong automatically; only beyond-core systems are player choices. Earlier per-feature review switches are superseded as product configuration."
+  },
+  "required_default_entrypoint": "tools/build_base_mod_systems.py",
+  "product_config": "config/dlva-mod-features.json",
+  "old_four_option_config": "Developer fixture only; not shipping player settings",
+  "mandatory_groups": [
+    "DLV royal reference repairs",
+    "player/AI context",
+    "BB bonus cleanup",
+    "KU diplomat language practice",
+    "RoCSS fortification loyalty",
+    "DLV title ancillaries",
+    "DLV education"
+  ],
+  "native_activation": false,
+  "root_regressions": {
+    "fixture_absent": {
+      "tests": 34,
+      "passed": 10,
+      "skipped_missing_fixtures": 24
+    },
+    "exact_offline_fixture_composition": {
+      "tests": 34,
+      "passed": 34,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "scope": "offline exact native-source composition with synthetic owner inventory, not actual runtime closure"
+    },
+    "actual_default_base_CLI": {
+      "exit": 0,
+      "required_groups": 7,
+      "ancillary_definitions": 700,
+      "education_programs": 15,
+      "native_activation": false
+    }
+  },
+  "held_native_gates": [
+    "real exact-stage writer/consumer ownership review",
+    "native parser/callback/effect behavior",
+    "final title geography/faction/image binding",
+    "education aging/calendar observations",
+    "save/reload compatibility"
+  ]
+}

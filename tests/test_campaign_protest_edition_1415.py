@@ -22,7 +22,7 @@ class ProtestEdition1415Tests(unittest.TestCase):
         path='campaigns/events/sources.json';p=self.root/path;p.write_text(json.dumps([x for x in b.read(self.root,path) if x['id']!='CES-058']))
         with self.assertRaises(ValueError):b.load_validate(self.root)
     def test_bundle_keeps_single_notice_and_no_native_state(self):
-        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,22));d=b.reference_review(self.root,'campaign_1415');ids=[x['event']['id'] for x in d['timeline']];self.assertEqual(ids.count('CE-1415-BOHEMIAN-PROTEST'),1)
+        out=Path(self.tmp.name)/'out';self.assertEqual(b.build(self.root,out),(9,25));d=b.reference_review(self.root,'campaign_1415');ids=[x['event']['id'] for x in d['timeline']];self.assertEqual(ids.count('CE-1415-BOHEMIAN-PROTEST'),1)
         packet=next(x['packet'] for x in d['historical_research'] if x['packet']['id']=='CR-1415-SERVICE-RECEPTION');self.assertEqual(len(packet['claims']),5)
         self.assertTrue(all(x is None for x in d['scenario']['starting_state'].values()));self.assertTrue(d['engine_audit']['native_adapter_blocked']);self.assertTrue(packet['native_adapter_blocked'])
         for x in d['timeline']:self.assertEqual(x['event']['execution']['effects'],[]);self.assertIsNone(x['event']['execution']['adapter'])

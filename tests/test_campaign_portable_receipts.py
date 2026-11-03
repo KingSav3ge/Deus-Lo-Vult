@@ -30,7 +30,7 @@ class PortableCampaignReceipts(unittest.TestCase):
     def test_unicode_bundle_uses_utf8_under_cp1252_defaults(self):
         output = Path(self.tmp.name)/'cp1252'
         with mock.patch.object(Path, 'open', cp1252_open):
-            self.assertEqual(b.build(self.root, output), (9, 22))
+            self.assertEqual(b.build(self.root, output), (9,25))
             self.assertEqual(a.verify(self.root, output), {'inputs': 43, 'outputs': 9})
         data = (output/'campaign_1444/scenario-inputs.json').read_bytes()
         self.assertIn('\u0142'.encode('utf-8'), data)
@@ -42,7 +42,7 @@ class PortableCampaignReceipts(unittest.TestCase):
         windows = Path(self.tmp.name)/'windows'
         b.build(self.root, posix)
         with mock.patch.object(Path, 'relative_to', windows_relative), mock.patch.object(Path, 'open', cp1252_open):
-            self.assertEqual(b.build(self.root, windows), (9, 22))
+            self.assertEqual(b.build(self.root, windows), (9,25))
             self.assertEqual(a.verify(self.root, windows), {'inputs': 43, 'outputs': 9})
         def files(root):
             return {p.relative_to(root).as_posix(): p.read_bytes() for p in root.rglob('*.json')}

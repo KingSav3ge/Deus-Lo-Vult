@@ -73,6 +73,15 @@ class UnifiedCampaignSelection(unittest.TestCase):
 
 
 class PortabilitySourceAdmissions(unittest.TestCase):
+    def test_exact_reviewed_writing_successor_keeps_historical_pin(self):
+        name = 'tests/test_campaign_portable_receipts.py'
+        row = POST_PORTABILITY_SOURCE_ADMISSIONS[name]
+        later = row['subsequent'][0]
+        self.assertEqual(portability_source_record(name, row['before'], later['fingerprint']),
+                         'source-patch:'+later['source_patch_sha256'])
+        with self.assertRaisesRegex(ValueError, 'historical correction pin'):
+            portability_source_record(name, later['fingerprint'], later['fingerprint'])
+
     def test_original_pins_and_reviewed_later_source_both_pass(self):
         for name, row in POST_PORTABILITY_SOURCE_ADMISSIONS.items():
             with self.subTest(path=name):

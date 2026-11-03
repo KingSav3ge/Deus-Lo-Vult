@@ -20,7 +20,7 @@ class CampaignTests(unittest.TestCase):
     def rejected(self):
         with self.assertRaises(ValueError): b.load_validate(self.root)
     def test_valid_nine_three(self):
-        s,e,_=b.load_validate(self.root);self.assertEqual((len(s),len(e)),(9,22))
+        s,e,_=b.load_validate(self.root);self.assertEqual((len(s),len(e)),(9,25))
     def test_duplicate_id(self):
         self.mutate(lambda d:d.append(copy.deepcopy(d[0])));self.rejected()
     def test_invalid_day(self):
@@ -53,7 +53,7 @@ class CampaignTests(unittest.TestCase):
         self.assertEqual(b.temporal_class(e,'1185-07-01'),'overlaps_start_uncertain')
     def test_reproducible_build_no_overwrite(self):
         a=Path(self.tmp.name)/'a';c=Path(self.tmp.name)/'c'
-        self.assertEqual(b.build(self.root,a),(9,22));b.build(self.root,c)
+        self.assertEqual(b.build(self.root,a),(9,25));b.build(self.root,c)
         self.assertEqual((a/'BUILD.json').read_bytes(),(c/'BUILD.json').read_bytes())
         with self.assertRaises(ValueError): b.build(self.root,a)
     def test_fixture_calendar_drift(self):
