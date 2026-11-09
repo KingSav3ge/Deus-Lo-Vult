@@ -31,6 +31,8 @@ CONTEXT_LINES = [b'script', b'monitor_event PreFactionTurnStart FactionIsLocal',
     b'set_event_counter is_the_ai 0', b'end_monitor',
     b'monitor_event PreFactionTurnStart not FactionIsLocal',
     b'set_event_counter is_the_ai 1', b'end_monitor', b'end_script']
+EMITTED_CONTEXT_SHA = '0cf5d28b995ddb9e62d11459e161c006074488989806919629e05d735eb0756a'
+CONTEXT_WAIT = b'wait_monitors\r\n'
 
 
 def require(ok, message):
@@ -89,6 +91,32 @@ def context_audit(raw):
             'arms': [{'condition': 'FactionIsLocal', 'value': 0},
                      {'condition': 'not FactionIsLocal', 'value': 1}],
             'native_event_order_timing_and_save_behavior': 'UNRUN'}
+
+
+def emitted_context_audit(raw):
+    require(len(raw) == 248 and sha(raw) == EMITTED_CONTEXT_SHA,
+            'Exact normalized248-byte context script required')
+    require([line.strip() for line in raw.splitlines() if line.strip()] ==
+            CONTEXT_LINES[:-1] + [b'wait_monitors', b'end_script'],
+            'One outer wait_monitors must follow both monitor registrations before end_script')
+    return {'outer_wait_monitors': 1, 'after_both_monitor_registrations': True,
+            'monitor_bodies_unchanged': True, 'native_lifecycle_after_normalization': 'UNRUN'}
+
+
+def normalize_context(raw):
+    context_audit(raw)  # The immutable authored layer remains the trusted233-byte input.
+    offset = 221
+    require(raw[offset:] == b'end_script\r\n', 'Authored end_script offset differs')
+    result = raw[:offset] + CONTEXT_WAIT + raw[offset:]
+    lifecycle = emitted_context_audit(result)
+    require(result[:offset] + result[offset + len(CONTEXT_WAIT):] == raw,
+            'Context normalization inverse differs')
+    return result, {'reason': 'Native log: script terminated with2active monitors; wait_monitors required',
+        'authored_fragment': {'bytes': len(raw), 'sha256': sha(raw)},
+        'emitted_fragment': {'bytes': len(result), 'sha256': sha(result)},
+        'forward_spans': [{'offset': offset, 'old_hex': '', 'new_hex': CONTEXT_WAIT.hex()}],
+        'inverse_spans': [{'offset': offset, 'old_hex': CONTEXT_WAIT.hex(), 'new_hex': ''}],
+        'inverse_restores_authored_fragment': True, 'lifecycle': lifecycle}
 
 
 def line_spans(before, after):
@@ -171,7 +199,8 @@ def build(repo, image, layer, evidence_path, output, merge_tool=None, rebase_too
     require(SCRIPT not in manifest and not (image / SCRIPT).exists() and not (image / SCRIPT).is_symlink(),
             'New native script target must be absent in source image')
     references = loader_evidence(read(evidence_path), merger)
-    context = actual_layer[CONTEXT]; context_info = context_audit(context)
+    authored_context = actual_layer[CONTEXT]; context_info = context_audit(authored_context)
+    context, context_normalization = normalize_context(authored_context)
     baseline = read(repo / EDCT)
     amended, rebase_info = rebase.compose(baseline, known[EDCT], actual_layer['native-candidate/' + EDCT])
     old_programs = rebase.programs(actual_layer['native-candidate/' + EDCT]); new_programs = rebase.programs(amended)
@@ -205,7 +234,8 @@ def build(repo, image, layer, evidence_path, output, merge_tool=None, rebase_too
         'verified_helpers': {str(merger_path): MERGER_SHA, str(rebase_path): REBASE_SHA},
         'rebase_entrypoint': 'verified compose; no original core rebuild', 'rebase_proof': rebase_info,
         'required_programs_preserved': {name: sha(new_programs[name]) for name in sorted(names)},
-        'context_writer': context_info, 'named_consumer_inventory': inventory,
+        'context_writer': context_info, 'context_normalization': context_normalization,
+        'named_consumer_inventory': inventory,
         'loader_source_evidence': references, 'loader_source_scope': 'frozen recorded contexts; engine parsing UNRUN',
         'inverse_and_component_proof': proof, 'calendar': {'timescale': '0.50', 'scene_prefix_unchanged': True},
         'source_image_scope': 'exact f684 receipt/complete metadata and six named payloads; not full image readback',

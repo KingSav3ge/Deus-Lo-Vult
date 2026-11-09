@@ -13,9 +13,40 @@ from unittest import mock
 TOOL = Path(__file__).resolve().parents[1] / 'tools/bind_required_base_1180.py'
 spec = importlib.util.spec_from_file_location('required_base_binder', TOOL)
 b = importlib.util.module_from_spec(spec); spec.loader.exec_module(b)
+AUTHORED_CONTEXT = (b'script\r\n\r\nmonitor_event PreFactionTurnStart FactionIsLocal\r\n\r\n'
+    b'\tset_event_counter is_the_ai 0\r\n\t\r\nend_monitor\r\n\r\n'
+    b'monitor_event PreFactionTurnStart not FactionIsLocal\r\n\r\n'
+    b'\tset_event_counter is_the_ai 1\r\n\t\r\nend_monitor   \r\n\r\nend_script\r\n')
 
 
 class PureTests(unittest.TestCase):
+    def test_context_normalization_outer_wait_preserves_bodies_and_exact_inverse(self):
+        emitted, ledger = b.normalize_context(AUTHORED_CONTEXT)
+        self.assertEqual(len(emitted), 248)
+        self.assertEqual(b.sha(emitted), '0cf5d28b995ddb9e62d11459e161c006074488989806919629e05d735eb0756a')
+        self.assertEqual(emitted, AUTHORED_CONTEXT[:221] + b'wait_monitors\r\n' + AUTHORED_CONTEXT[221:])
+        self.assertEqual(emitted[:221] + emitted[236:], AUTHORED_CONTEXT)
+        self.assertEqual(ledger['forward_spans'], [{'offset': 221, 'old_hex': '', 'new_hex': b'wait_monitors\r\n'.hex()}])
+        self.assertTrue(ledger['inverse_restores_authored_fragment'])
+        self.assertEqual(ledger['lifecycle']['native_lifecycle_after_normalization'], 'UNRUN')
+
+    def test_emitted_context_rejects_wait_inside_between_or_after_monitors(self):
+        variants = [AUTHORED_CONTEXT.replace(b'\tset_event_counter', b'wait_monitors\r\n\tset_event_counter', 1),
+            AUTHORED_CONTEXT.replace(b'end_monitor\r\n', b'end_monitor\r\nwait_monitors\r\n', 1),
+            AUTHORED_CONTEXT + b'wait_monitors\r\n']
+        # Equal length and a mocked digest make this a real placement check.
+        for raw in variants:
+            self.assertEqual(len(raw), 248)
+            with self.subTest(raw=raw), mock.patch.object(b, 'sha', return_value=b.EMITTED_CONTEXT_SHA):
+                with self.assertRaisesRegex(ValueError, 'One outer wait_monitors'):
+                    b.emitted_context_audit(raw)
+
+    def test_context_normalization_rejects_altered_or_already_emitted_fragment(self):
+        emitted, _ = b.normalize_context(AUTHORED_CONTEXT)
+        for raw in [emitted, AUTHORED_CONTEXT[:-1], AUTHORED_CONTEXT.replace(b'is_the_ai 1', b'is_the_ai 0')]:
+            with self.subTest(raw=raw), self.assertRaisesRegex(ValueError, 'Exact authored233'):
+                b.normalize_context(raw)
+
     def test_line_edits_preserve_binary_bytes_and_original_offsets(self):
         before, after = b'a\r\n\xffold\r\nz\n', b'a\r\n\xffnewer\r\nx\nz\n'
         edits = b.line_spans(before, after)
@@ -124,8 +155,23 @@ class RealNamedInputTests(unittest.TestCase):
         self.assertEqual(new[:len(old)], old)
         self.assertEqual(new[len(old):], b'\nscript\ncampaign_script.txt\n')
         self.assertEqual(b.sha(new), '9967f3f58300626f15a93496973192076c686606e8745bfd3293e3e540db8e87')
-        self.assertEqual((self.output / 'payload' / b.SCRIPT).read_bytes(), (self.layer / b.CONTEXT).read_bytes())
-        self.assertEqual(len((self.output / 'payload' / b.SCRIPT).read_bytes()), 233)
+        authored = (self.layer / b.CONTEXT).read_bytes()
+        self.assertEqual(authored, AUTHORED_CONTEXT)
+        self.assertEqual((self.output / 'payload' / b.SCRIPT).read_bytes(), b.normalize_context(authored)[0])
+        self.assertEqual(len((self.output / 'payload' / b.SCRIPT).read_bytes()), 248)
+
+    def test_actual_receipt_distinguishes_immutable_input_and_normalized_output(self):
+        before = (self.layer / b.CONTEXT).read_bytes(); self.run_build()
+        report = json.loads((self.output / b.RECEIPT_NAME).read_bytes())
+        ledger = report['context_normalization']
+        self.assertEqual(ledger['authored_fragment'], self.m.fingerprint(before))
+        self.assertEqual(ledger['emitted_fragment'], self.m.fingerprint((self.output / 'payload' / b.SCRIPT).read_bytes()))
+        self.assertEqual(ledger['authored_fragment']['sha256'], 'e1e854e593fc86aabd5d4a5e00684d2822fc85f160959c509c82866a5a969246')
+        self.assertEqual(ledger['emitted_fragment']['sha256'], b.EMITTED_CONTEXT_SHA)
+        self.assertEqual(ledger['lifecycle']['outer_wait_monitors'], 1)
+        self.assertEqual(report['source_inputs'][str(self.layer / b.CONTEXT)], self.m.fingerprint(before))
+        self.assertEqual((self.layer / b.CONTEXT).read_bytes(), before)
+        self.assertTrue(ledger['inverse_restores_authored_fragment'])
 
     def test_layer_three_payloads_are_individually_bound(self):
         self.copy_layer()
