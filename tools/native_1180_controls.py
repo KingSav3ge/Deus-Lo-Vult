@@ -26,6 +26,7 @@ SCENE_B = {'bytes': 333328, 'sha256': '35e52e731c31eface02a91ae8944e45247538bc41
 PLAN = 'CONTROL-PLAN.json'
 APPLIED_SCHEMA = 'dlva-native-control-applied-receipt/1'
 RUNTIME = Path(r'C:\Program Files (x86)\Steam\steamapps\common\Medieval II Total War\mods\Deus_Lo_Vult_Ascendance_Beta_1180')
+ASSET_MANIFEST_SHA = 'e9ca6bd9e0073a4cfcbb99cbb19b2480a746dfc8023cb3ba7b4429487675f5bf'
 
 
 def require(ok, message):
@@ -108,6 +109,66 @@ def inherited_manifest(base_manifest, posts, w, m):
     return result
 
 
+def asset_rows(value, base_manifest, m):
+    require(value.get('schema') == 'dlva-london-fixture-finite-C-source-projection/1'
+        and value.get('file_count') == 26 and value.get('bytes') == 2574374
+        and value.get('unresolved_required') == [] and type(value.get('files')) is list
+        and len(value['files']) == 26, 'Exact finite26-file London asset projection required')
+    rows = {}; suffixes = {}; prefixes = {}
+    for name in base_manifest:
+        parts = name.split('/')
+        for end in range(1, len(parts)): prefixes['/'.join(parts[:end]).casefold()] = '/'.join(parts[:end])
+    for row in value['files']:
+        name = m.relative_path(row['target']); suffix = Path(name).suffix
+        require((name.startswith('data/unit_models/') and suffix == '.mesh')
+            or (name.startswith('data/unit_sprites/') and suffix in {'.spr', '.texture'})
+            or (name.startswith('data/ui/unit_info/england/') and suffix == '.tga'), 'Forbidden control asset target')
+        require(name.casefold() not in {n.casefold() for n in rows}, 'Case-aliased control assets')
+        pin = {'bytes': row['source_bytes'], 'sha256': row['source_sha256']}; m.checked_fingerprint(pin)
+        match = next((n for n in base_manifest if n.casefold() == name.casefold()), None)
+        require(match is None or (match == name and base_manifest[name] == pin), 'Asset would overwrite or alias base')
+        parts = name.split('/')
+        for end in range(1, len(parts)):
+            parent = '/'.join(parts[:end]); require(parent.casefold() not in prefixes or prefixes[parent.casefold()] == parent,
+                'Asset receiving directory spelling differs from base')
+        rows[name] = pin; suffixes[suffix] = suffixes.get(suffix, 0) + 1
+    require(suffixes == {'.mesh': 12, '.spr': 4, '.texture': 8, '.tga': 2}
+            and sum(pin['bytes'] for pin in rows.values()) == 2574374, 'London asset classes/size differ')
+    names = {n.casefold() for n in base_manifest} | {n.casefold() for n in rows}
+    require(all('/'.join(name.split('/')[:i]) not in names for name in names for i in range(1, len(name.split('/')))),
+            'Asset file/directory prefix collision')
+    return rows
+
+
+def assets_input(variant, path, expected_sha, projection, base_manifest, w, m, inputs):
+    if variant != 'I':
+        require(path is None and expected_sha is None and projection is None, 'B/L/G cannot select I-only assets')
+        return None, {}
+    require(path is not None and expected_sha == ASSET_MANIFEST_SHA and projection is not None,
+            'I requires the exact pinned materialized London asset projection')
+    path, raw = m.checked_read(path); require(fp(raw)['sha256'] == ASSET_MANIFEST_SHA, 'London asset manifest differs')
+    inputs[path] = raw; root = w.plain(projection); w.no_game_ancestor(root)
+    require(root.anchor.casefold() == Path('C:/').anchor.casefold(), 'Only materialized C projection inputs permitted')
+    rows = asset_rows(m.parse_json(raw), base_manifest, m)
+    payload = {name: read_pin(root / name, pin, m, inputs) for name, pin in rows.items()}
+    return {'manifest': {'path': str(path), **fp(raw)}, 'projection_root': str(root), 'files': rows,
+        'new_control_owned_candidates': {n: p for n, p in rows.items() if n not in base_manifest},
+        'original_provider_reads': False}, payload
+
+
+def producer_proof(producer, execution, w, m, inputs):
+    path = w.plain(producer['path']); pin = {key: producer[key] for key in ('bytes', 'sha256')}
+    if path.is_file() and fp(path.read_bytes()) == pin:
+        read_pin(path, pin, m, inputs); return
+    # Preserve v1 plans when this one helper advances to the asset-aware version.
+    # Only the exact recorded source commit/blob is accepted, never alternate code.
+    repo = Path(w.__file__).resolve().parents[1]
+    require(path == repo / 'tools/native_1180_controls.py', 'Historical producer path is outside the source helper')
+    result = subprocess.run(['git', '-C', str(repo), 'show', execution['head'] + ':tools/native_1180_controls.py'],
+                            capture_output=True, env=dict(os.environ, GIT_OPTIONAL_LOCKS='0'))
+    require(result.returncode == 0 and fp(result.stdout) == pin, 'Exact historical source producer blob unavailable')
+
+
 def recheck(inputs, w, m, repo, identity):
     for path, raw in inputs.items(): require(m.checked_read(path)[1] == raw, 'Input changed: ' + str(path))
     require(w.source_identity(repo) == identity, 'Source identity/status changed')
@@ -125,38 +186,44 @@ def seal(args):
         inputs[p] = raw; component = m.parse_json(raw)
         component_spec = {'path': str(p), **fp(raw), 'id': component['id']}
     payload, proof = variant_payload(args.variant, base, originals, component, w, m)
+    assets, asset_payload = assets_input(args.variant, args.assets_manifest, args.assets_manifest_sha256,
+        args.asset_projection, base_receipt['final_manifest'], w, m, inputs)
     expected = inherited_manifest(base_receipt['final_manifest'], {n: fp(b) for n, b in payload.items()}, w, m)
+    if assets: expected.update(assets['files'])
     identity = w.source_identity(repo); clean_identity(identity)
     inputs[own.resolve()] = own_raw
-    output = m.output_guard(args.output_new, [repo, base, own.parent.parent,
-        *(p.parent for p in inputs if p != own.resolve())])
+    protected = [repo, base, own.parent.parent, *(p.parent for p in inputs if p != own.resolve())]
+    if assets: protected.append(Path(assets['projection_root']))
+    output = m.output_guard(args.output_new, protected)
     plan = {'schema': 'dlva-native-control-plan/1', 'status': 'SEALED_SOURCE_CONTROL_EXPECTATION',
         'variant': args.variant, 'base_receipt': fp(base_raw), 'base_manifest_binding': BASE_BINDING,
         'base_source_execution': base_receipt['source_execution'], 'source_execution': identity,
         'producer': {'path': str(own.resolve()), **fp(own_raw)},
         'engine': w.ENGINE, 'cfg': w.BETA_CFG_PIN, 'component': component_spec, 'component_proof': proof,
+        'assets': assets,
         'controlled_files': {n: {'before': base_receipt['final_manifest'][n], 'after': fp(raw)} for n, raw in payload.items()},
         'expected_manifest': expected, 'expected_manifest_binding': w.binding(expected, m),
-        'source_scope': 'Exact base receipt/full metadata and two native payloads; no full base reread',
+        'source_scope': 'Exact base receipt/full metadata, two native payloads and explicit I-only assets; no full base reread',
         'native_tests': 'UNRUN', 'native_activation': 'HELD', 'beta_ready': False}
     serialized = encode(plan); recheck(inputs, w, m, repo, identity)
     output.mkdir()
-    for name, raw in payload.items():
+    sparse_payload = {**payload, **asset_payload}
+    for name, raw in sparse_payload.items():
         path = output / 'payload' / name; path.parent.mkdir(parents=True, exist_ok=True)
         w.checked_write(path, raw, m)
     pending = output / (PLAN + '.pending'); final = output / PLAN
     w.checked_write(pending, serialized, m)
     try:
-        w.verify_tree(output / 'payload', {n: fp(b) for n, b in payload.items()}, m, receipt_present=False)
+        w.verify_tree(output / 'payload', {n: fp(b) for n, b in sparse_payload.items()}, m, receipt_present=False)
         recheck(inputs, w, m, repo, identity); pending.rename(final)
         m.verify_written(final, serialized, 'Sealed source control plan')
-        w.verify_tree(output / 'payload', {n: fp(b) for n, b in payload.items()}, m, receipt_present=False)
+        w.verify_tree(output / 'payload', {n: fp(b) for n, b in sparse_payload.items()}, m, receipt_present=False)
         recheck(inputs, w, m, repo, identity)
     except Exception:
         if final.exists(): final.rename(output / ('FAILED-' + PLAN))
         raise
     return {'status': plan['status'], 'variant': args.variant, 'plan': str(final), **fp(serialized),
-            'managed_files': len(expected), 'sparse_files': 2, 'native_tests': 'UNRUN', 'beta_ready': False}
+            'managed_files': len(expected), 'sparse_files': len(sparse_payload), 'native_tests': 'UNRUN', 'beta_ready': False}
 
 
 def load_plan(path, expected_sha, base, base_raw, base_receipt, originals, w, m, inputs):
@@ -177,17 +244,26 @@ def load_plan(path, expected_sha, base, base_raw, base_receipt, originals, w, m,
         spec = plan['component']; component_raw = read_pin(Path(spec['path']), {k: spec[k] for k in ('bytes', 'sha256')}, m, inputs)
         component = m.parse_json(component_raw); require(component['id'] == spec['id'], 'Component ID differs')
     payload, proof = variant_payload(plan['variant'], base, originals, component, w, m)
+    declared_assets = plan.get('assets')
+    assets, asset_payload = assets_input(plan['variant'],
+        Path(declared_assets['manifest']['path']) if declared_assets else None,
+        declared_assets['manifest']['sha256'] if declared_assets else None,
+        Path(declared_assets['projection_root']) if declared_assets else None,
+        base_receipt['final_manifest'], w, m, inputs)
+    require(declared_assets == assets, 'Control asset metadata differs')
     posts = {n: fp(b) for n, b in payload.items()}
     expected = inherited_manifest(base_receipt['final_manifest'], posts, w, m)
+    if assets: expected.update(assets['files'])
     require(plan['component_proof'] == proof and plan['controlled_files'] == {
         n: {'before': base_receipt['final_manifest'][n], 'after': posts[n]} for n in ALLOWED}
         and plan['expected_manifest'] == expected and plan['expected_manifest_binding'] == w.binding(expected, m),
         'Control manifest/postimage/proof differs from the pinned source recipe')
-    w.verify_tree(path.parent / 'payload', posts, m, receipt_present=False)
-    for name, pin in posts.items(): read_pin(path.parent / 'payload' / name, pin, m, inputs)
+    sparse_posts = {**posts, **({n: fp(b) for n, b in asset_payload.items()})}
+    w.verify_tree(path.parent / 'payload', sparse_posts, m, receipt_present=False)
+    for name, pin in sparse_posts.items(): read_pin(path.parent / 'payload' / name, pin, m, inputs)
     # Producer is provenance, never executed through this recorded path.
-    producer = plan['producer']; read_pin(Path(producer['path']), {k: producer[k] for k in ('bytes', 'sha256')}, m, inputs)
-    return plan, raw, payload
+    producer_proof(plan['producer'], plan['source_execution'], w, m, inputs)
+    return plan, raw, {**payload, **asset_payload}
 
 
 def no_game_processes():
@@ -222,6 +298,40 @@ def verify_managed(root, manifest, w):
         require(w.fingerprint_file(root / name) == pin, 'Managed runtime fingerprint differs: ' + name)
 
 
+def exact_asset_path(root, name, w):
+    path = w.plain(root / name); current = root
+    for part in name.split('/'):
+        if not current.exists(): break
+        require(current.is_dir(), 'Asset parent is a file')
+        matches = [p.name for p in current.iterdir() if p.name.casefold() == part.casefold()]
+        require(len(matches) <= 1 and (not matches or matches == [part]), 'Asset receiving case alias differs')
+        current = current / part
+    return path
+
+
+def asset_transition(plan, current_plan, applied, target, w):
+    universe = ((current_plan or {}).get('assets') or {}).get('new_control_owned_candidates', {})
+    owned = (applied or {}).get('control_owned_assets', {})
+    reused = (applied or {}).get('preexisting_identical_assets', {})
+    require(type(owned) is dict and type(reused) is dict and not (set(owned) & set(reused))
+        and {**owned, **reused} == universe, 'Predecessor control asset ownership is not exact')
+    desired = (plan.get('assets') or {}).get('new_control_owned_candidates', {})
+    additions, removals, after_owned, after_reused = {}, {}, {}, {}
+    for name, pin in owned.items():
+        require(w.fingerprint_file(exact_asset_path(target, name, w)) == pin, 'Prior owned control asset differs')
+        if name not in desired: removals[name] = pin
+    for name, pin in desired.items():
+        path = exact_asset_path(target, name, w)
+        if path.exists():
+            require(w.fingerprint_file(path) == pin, 'Different-hash receiving asset must be preserved; transition refused')
+            if name in owned: after_owned[name] = pin
+            else: after_reused[name] = pin
+        else:
+            require(name not in universe, 'Known predecessor asset is missing')
+            additions[name] = pin; after_owned[name] = pin
+    return additions, removals, after_owned, after_reused
+
+
 def prepare_transition(args):
     own = Path(__file__).absolute(); own_raw = own.read_bytes()
     w, m, inputs = tools(args.repo_root); repo = w.plain(args.repo_root)
@@ -238,6 +348,7 @@ def prepare_transition(args):
         require(current_raw == base_raw and args.current_plan is None and args.current_plan_sha256 is None,
                 'Base predecessor must be exact43e5 with no control-plan substitution')
         current_manifest = base_receipt['final_manifest']; predecessor = {'variant': 'B', 'schema': base_receipt['schema']}
+        current_plan, current = None, None
     else:
         require(args.current_plan is not None and args.current_plan_sha256 is not None,
                 'Applied predecessor requires its exact source control plan')
@@ -250,9 +361,13 @@ def prepare_transition(args):
             and current.get('engine') == w.ENGINE and current.get('cfg') == w.BETA_CFG_PIN
             and current.get('managed_manifest') == current_plan['expected_manifest']
             and current.get('managed_manifest_binding') == current_plan['expected_manifest_binding']
-            and current.get('native_tests') == 'UNRUN' and current.get('beta_ready') is False,
+            and current.get('native_tests') == 'UNRUN' and current.get('native_activation') == 'TEST_CONTROL_ONLY'
+            and current.get('beta_ready') is False,
             'Current applied receipt is not the known source-control state')
         current_manifest = current_plan['expected_manifest']; predecessor = {'variant': current_plan['variant'], 'schema': APPLIED_SCHEMA}
+    asset_additions, asset_removals, owned_assets_after, reused_assets_after = asset_transition(plan, current_plan, current, target, w)
+    preserved_unmanaged_assets = {name: pin for name, pin in (current or {}).get('preexisting_identical_assets', {}).items()
+        if name not in ((plan.get('assets') or {}).get('new_control_owned_candidates', {}))}
     identity = w.source_identity(repo); clean_identity(identity); inputs[own.resolve()] = own_raw
     no_game_processes(); verify_managed(target, current_manifest, w)
     require(m.checked_read(current_path)[1] == current_raw, 'Predecessor receipt changed during verification')
@@ -267,6 +382,10 @@ def verify_preimages(tx, c, retired):
                 'Transaction preimage backup changed')
     m.verify_written(tx / 'PREDECESSOR-BUILD-RECEIPT.json', c['current_raw'], 'Backed-up predecessor receipt')
     if retired.exists(): m.verify_written(retired, c['current_raw'], 'Retired predecessor receipt')
+    for name in c.get('moved_assets', []):
+        require(w.fingerprint_file(tx / 'deactivated-assets' / name) == c['asset_removals'][name],
+                'Deactivated control asset recovery file changed')
+        require(not (c['target'] / name).exists(), 'Deactivated control-owned asset reappeared')
 
 
 def transition(args):
@@ -275,10 +394,14 @@ def transition(args):
         recheck(c['inputs'], w, m, c['repo'], c['identity'])
         return {'status': 'VERIFIED_KNOWN_MANAGED_STATE_NO_WRITES', 'predecessor': c['predecessor'],
             'requested_variant': c['plan']['variant'], 'changed_files': c['changed'], 'writes': 0,
+            'asset_additions': sorted(c.get('asset_additions', {})), 'asset_deactivations': sorted(c.get('asset_removals', {})),
             'native_tests': 'UNRUN', 'beta_ready': False}
     protected = [c['repo'], c['base'], c['target'], Path(args.plan).absolute().parent,
                  Path(__file__).resolve().parent.parent, *(path.parent for path in c['inputs'])]
     if args.current_plan is not None: protected.append(Path(args.current_plan).absolute().parent)
+    for source_plan in (c['plan'], c.get('current_plan')):
+        if source_plan and source_plan.get('assets'):
+            protected.append(Path(source_plan['assets']['projection_root']))
     tx = m.output_guard(args.transaction_new, protected)
     require(tx.anchor.casefold() == c['target'].anchor.casefold(), 'Receipt retirement requires same-volume external transaction')
     no_game_processes(); recheck(c['inputs'], w, m, c['repo'], c['identity'])
@@ -286,6 +409,9 @@ def transition(args):
     tx.mkdir(); state_path = tx / 'TRANSACTION-STATUS.json'; success = c['current_path']; retired = tx / 'RETIRED-BUILD-RECEIPT.json'
     state = {'schema': 'dlva-native-control-transaction/1', 'status': 'BACKUP_IN_PROGRESS',
              'variant': c['plan']['variant'], 'changed_files': c['changed'], 'native_tests': 'UNRUN', 'beta_ready': False}
+    state.update(asset_additions=sorted(c.get('asset_additions', {})), asset_deactivations=sorted(c.get('asset_removals', {})),
+                 created_asset_paths=[], moved_asset_paths=[])
+    c['moved_assets'] = state['moved_asset_paths']
     published = False; retired_old = False
     try:
         w.checked_write(state_path, encode(state), m)
@@ -311,6 +437,22 @@ def transition(args):
             require(w.fingerprint_file(tx / 'staged' / name) == c['plan']['expected_manifest'][name], 'Staged control changed')
             (tx / 'staged' / name).replace(c['target'] / name)
             require(w.fingerprint_file(c['target'] / name) == c['plan']['expected_manifest'][name], 'Switched control readback differs')
+        for name, pin in c.get('asset_removals', {}).items():
+            source = exact_asset_path(c['target'], name, w)
+            require(w.fingerprint_file(source) == pin, 'Prior control-owned asset changed before deactivation')
+            destination = tx / 'deactivated-assets' / name; destination.parent.mkdir(parents=True, exist_ok=True)
+            require(not destination.exists(), 'Recovery asset path already exists'); no_game_processes()
+            source.rename(destination); c['moved_assets'].append(name)
+            require(w.fingerprint_file(destination) == pin and not source.exists(), 'Control asset move readback differs')
+        for name, pin in c.get('asset_additions', {}).items():
+            destination = exact_asset_path(c['target'], name, w)
+            require(not destination.exists(), 'Control addition appeared; refusing overwrite')
+            raw = c['payload'][name]; require(fp(raw) == pin, 'Sealed control asset bytes differ')
+            no_game_processes(); destination.parent.mkdir(parents=True, exist_ok=True); no_game_processes()
+            # Exclusive creation prevents overwriting an unmanaged file appearing late.
+            with destination.open('xb') as writer:
+                state['created_asset_paths'].append(name); writer.write(raw)
+            m.verify_written(destination, raw, 'Added control asset')
         verify_managed(c['target'], c['plan']['expected_manifest'], w)
         verify_preimages(tx, c, retired)
         recheck(c['inputs'], w, m, c['repo'], c['identity']); no_game_processes()
@@ -329,6 +471,11 @@ def transition(args):
                               for name in c['changed']},
             'predecessor_backup': {'path': str(tx / 'PREDECESSOR-BUILD-RECEIPT.json'), **fp(c['current_raw'])},
             'retired_receipt': {'path': str(retired), **fp(c['current_raw'])},
+            'control_owned_assets': c.get('owned_assets_after', {}),
+            'preexisting_identical_assets': c.get('reused_assets_after', {}),
+            'preserved_unmanaged_prior_asset_paths': c.get('preserved_unmanaged_assets', {}),
+            'asset_deactivations': {name: {'path': str(tx / 'deactivated-assets' / name), **pin}
+                                   for name, pin in c.get('asset_removals', {}).items()},
             'native_tests': 'UNRUN', 'native_activation': 'TEST_CONTROL_ONLY', 'beta_ready': False}
         serialized = encode(applied); pending = tx / 'APPLIED-RECEIPT.pending.json'
         w.checked_write(pending, serialized, m)
@@ -357,6 +504,8 @@ def parser():
     for name in ('repo-root', 'sealed-base', 'output-new'): s.add_argument('--' + name, type=Path, required=True)
     s.add_argument('--variant', choices=['B', 'L', 'G', 'I'], required=True)
     s.add_argument('--component', type=Path); s.add_argument('--component-sha256')
+    s.add_argument('--assets-manifest', type=Path); s.add_argument('--assets-manifest-sha256')
+    s.add_argument('--asset-projection', type=Path)
     for command in ('verify-only', 'apply'):
         q = commands.add_parser(command)
         for name in ('repo-root', 'sealed-base', 'plan', 'runtime-target'): q.add_argument('--' + name, type=Path, required=True)

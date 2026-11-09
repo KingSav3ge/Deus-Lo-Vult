@@ -233,4 +233,152 @@ class TinyTransitionTests(unittest.TestCase):
         self.assertFalse(self.args.transaction_new.exists())
 
 
+class AssetMetadataTests(unittest.TestCase):
+    def test_I_requires_pinned_projection_and_other_controls_cannot_inherit_it(self):
+        for variant in ['B', 'L', 'G']:
+            with self.subTest(variant=variant), self.assertRaisesRegex(ValueError, 'cannot select'):
+                t.assets_input(variant, Path('manifest'), t.ASSET_MANIFEST_SHA, Path('projection'), {}, w, m, {})
+        with self.assertRaisesRegex(ValueError, 'I requires'):
+            t.assets_input('I', None, None, None, {}, w, m, {})
+
+    def test_exact_materialized_owner26_asset_metadata_and_conflict_rejection(self):
+        path = Path(os.environ.get('DLVA_LONDON_ASSET_MANIFEST',
+            r'C:\Users\ian_c\Documents\Codex\2026-11-01\task-5\asset-assignment\london-build-recruit-20261109\proposal\development\1180-london-control-v1\ASSET-PROJECTION.json'))
+        if not path.is_file(): self.skipTest('Explicit finite owner metadata fixture unavailable')
+        raw = path.read_bytes(); self.assertEqual(t.fp(raw)['sha256'], t.ASSET_MANIFEST_SHA)
+        value = json.loads(raw); rows = t.asset_rows(value, {}, m)
+        self.assertEqual(len(rows), 26); self.assertEqual(sum(p['bytes'] for p in rows.values()), 2574374)
+        first = next(iter(rows)); different = dict(rows[first], sha256='0' * 64)
+        with self.assertRaisesRegex(ValueError, 'overwrite or alias'):
+            t.asset_rows(value, {first: different}, m)
+        changed = copy.deepcopy(value); changed['files'][0]['target'] = 'dlva.cfg'
+        with self.assertRaisesRegex(ValueError, 'Forbidden'):
+            t.asset_rows(changed, {}, m)
+
+    def test_old_plan_producer_remains_bound_to_its_exact_Git_blob(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name); path = root / 'tools/native_1180_controls.py'; path.parent.mkdir()
+            old, new = b'original committed v1', b'current v2'; path.write_bytes(new)
+            wrapper = types.SimpleNamespace(plain=w.plain, __file__=str(root / 'tools/build_1180_beta_candidate.py'))
+            producer = {'path': str(path), **t.fp(old)}
+            with patch.object(t.subprocess, 'run', return_value=types.SimpleNamespace(returncode=0, stdout=old)) as run:
+                t.producer_proof(producer, {'head': 'a' * 40}, wrapper, m, {})
+                self.assertIn('a' * 40 + ':tools/native_1180_controls.py', run.call_args.args[0])
+            with patch.object(t.subprocess, 'run', return_value=types.SimpleNamespace(returncode=0, stdout=b'substituted')):
+                with self.assertRaisesRegex(ValueError, 'historical source producer'):
+                    t.producer_proof(producer, {'head': 'a' * 40}, wrapper, m, {})
+
+
+class AssetTransitionTests(unittest.TestCase):
+    setUp = TinyTransitionTests.setUp
+    tearDown = TinyTransitionTests.tearDown
+    assert_unmanaged_exact = TinyTransitionTests.assert_unmanaged_exact
+
+    def setup_I(self):
+        rows = {}
+        for i in range(26):
+            if i < 12: name = 'data/unit_models/control/militia_' + str(i) + '.mesh'
+            elif i < 16: name = 'data/unit_sprites/control_' + str(i) + '.spr'
+            elif i < 24: name = 'data/unit_sprites/control_' + str(i) + '.texture'
+            else: name = 'data/ui/unit_info/england/control_' + str(i) + '.tga'
+            raw = ('fixture art ' + str(i)).encode(); rows[name] = t.fp(raw); self.c['payload'][name] = raw
+        self.c['plan']['variant'] = 'I'
+        projection = self.root / 'owner-projection'; projection.mkdir()
+        self.c['plan']['assets'] = {'new_control_owned_candidates': rows, 'projection_root': str(projection)}
+        self.c['plan']['expected_manifest'].update(rows)
+        self.c['plan']['expected_manifest_binding'] = w.binding(self.c['plan']['expected_manifest'], m)
+        self.previous_plan, self.previous_applied = None, None
+        return rows
+
+    def run_assets(self):
+        def prepared(args):
+            t.no_game_processes(); t.verify_managed(self.target, self.c['current_manifest'], w)
+            a, d, owned, reused = t.asset_transition(self.c['plan'], self.previous_plan,
+                self.previous_applied, self.target, w)
+            self.c.update(asset_additions=a, asset_removals=d, owned_assets_after=owned, reused_assets_after=reused)
+            self.c['current_plan'] = self.previous_plan
+            desired = (self.c['plan'].get('assets') or {}).get('new_control_owned_candidates', {})
+            self.c['preserved_unmanaged_assets'] = {n: p for n, p in (self.previous_applied or {}).get('preexisting_identical_assets', {}).items() if n not in desired}
+            return self.c
+        with patch.object(t, 'prepare_transition', side_effect=prepared): return t.transition(self.args)
+
+    def prepare_B_reset(self):
+        self.previous_plan = copy.deepcopy(self.c['plan'])
+        self.previous_applied = json.loads((self.target / w.RECEIPT).read_bytes())
+        self.c.update(current_raw=(self.target / w.RECEIPT).read_bytes(),
+            current_manifest=self.previous_plan['expected_manifest'], predecessor={'variant': 'I', 'schema': t.APPLIED_SCHEMA})
+        expected = {n: t.fp(raw) for n, raw in self.old.items()}
+        self.c['plan'] = {'variant': 'B', 'assets': None, 'expected_manifest': expected,
+            'expected_manifest_binding': w.binding(expected, m), 'source_execution': self.identity}
+        self.c['payload'] = {n: self.old[n] for n in t.ALLOWED}; self.args.transaction_new = self.txroot / 'I-to-B'
+
+    def test_26_additions_and_I_to_B_recoverably_moves_only_owned_assets(self):
+        rows = self.setup_I(); self.run_assets()
+        applied = json.loads((self.target / w.RECEIPT).read_bytes())
+        self.assertEqual(applied['control_owned_assets'], rows); self.assertEqual(applied['preexisting_identical_assets'], {})
+        for name, pin in rows.items(): self.assertEqual(w.fingerprint_file(self.target / name), pin)
+        self.prepare_B_reset(); result = self.run_assets(); self.assertEqual(result['variant'], 'B')
+        for name, pin in rows.items():
+            self.assertFalse((self.target / name).exists())
+            self.assertEqual(w.fingerprint_file(self.args.transaction_new / 'deactivated-assets' / name), pin)
+        self.assertEqual(json.loads((self.target / w.RECEIPT).read_bytes())['control_owned_assets'], {})
+        self.assert_unmanaged_exact()
+
+    def test_different_hash_asset_override_refuses_before_any_backup_or_write(self):
+        rows = self.setup_I(); name = next(iter(rows)); target = self.target / name
+        target.parent.mkdir(parents=True); target.write_bytes(b'user override')
+        with self.assertRaisesRegex(ValueError, 'Different-hash'):
+            self.run_assets()
+        self.assertFalse(self.args.transaction_new.exists()); self.assertEqual(target.read_bytes(), b'user override')
+        self.assertEqual((self.target / w.RECEIPT).read_bytes(), self.c['current_raw'])
+
+    def test_preexisting_identical_unmanaged_assets_are_reused_and_never_moved(self):
+        rows = self.setup_I(); preexisting = dict(list(rows.items())[:2]); mtimes = {}
+        for name in preexisting:
+            p = self.target / name; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(self.c['payload'][name]); mtimes[name] = p.stat().st_mtime_ns
+        self.run_assets(); applied = json.loads((self.target / w.RECEIPT).read_bytes())
+        self.assertEqual(applied['preexisting_identical_assets'], preexisting); self.assertEqual(len(applied['control_owned_assets']), 24)
+        self.prepare_B_reset(); self.run_assets(); reset = json.loads((self.target / w.RECEIPT).read_bytes())
+        self.assertEqual(reset['preserved_unmanaged_prior_asset_paths'], preexisting)
+        for name, pin in preexisting.items():
+            self.assertEqual(w.fingerprint_file(self.target / name), pin); self.assertEqual((self.target / name).stat().st_mtime_ns, mtimes[name])
+            self.assertFalse((self.args.transaction_new / 'deactivated-assets' / name).exists())
+
+    def test_late_unmanaged_addition_is_not_overwritten_or_removed(self):
+        rows = self.setup_I(); name = next(iter(rows)); original = w.checked_write
+        def write(path, raw, merger, exclusive=True):
+            original(path, raw, merger, exclusive)
+            if path.name == 'TRANSACTION-STATUS.json' and b'APPLYING_TWO_FILE_CONTROL' in raw:
+                p = self.target / name; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(b'late user file')
+        with patch.object(w, 'checked_write', side_effect=write):
+            with self.assertRaisesRegex(ValueError, 'addition appeared'):
+                self.run_assets()
+        self.assertEqual((self.target / name).read_bytes(), b'late user file')
+        self.assertFalse((self.target / w.RECEIPT).exists()); self.assertTrue((self.args.transaction_new / 'RETIRED-BUILD-RECEIPT.json').exists())
+
+    def test_asset_ownership_tamper_cannot_move_unknown_file(self):
+        rows = self.setup_I(); self.run_assets(); self.prepare_B_reset()
+        self.previous_applied['control_owned_assets']['logs/system.log.txt'] = t.fp(b'existing log')
+        with self.assertRaisesRegex(ValueError, 'ownership is not exact'):
+            self.run_assets()
+        self.assertFalse(self.args.transaction_new.exists()); self.assert_unmanaged_exact()
+
+    def test_transaction_cannot_create_sibling_inside_entire_projection_root(self):
+        self.setup_I()
+        projection = Path(self.c['plan']['assets']['projection_root'])
+        self.args.transaction_new = projection / 'new-sibling'
+        with self.assertRaisesRegex(ValueError, 'overlaps'):
+            self.run_assets()
+        self.assertFalse(self.args.transaction_new.exists())
+
+    def test_I_owned_asset_deactivation_selection_applies_to_B_L_and_G(self):
+        rows = self.setup_I(); self.run_assets()
+        applied = json.loads((self.target / w.RECEIPT).read_bytes())
+        for variant in ['B', 'L', 'G']:
+            desired = {'variant': variant, 'assets': None}
+            adds, removes, owned, reused = t.asset_transition(desired, self.c['plan'], applied, self.target, w)
+            self.assertEqual(adds, {}); self.assertEqual(removes, rows)
+            self.assertEqual(owned, {}); self.assertEqual(reused, {})
+
+
 if __name__ == '__main__': unittest.main()
