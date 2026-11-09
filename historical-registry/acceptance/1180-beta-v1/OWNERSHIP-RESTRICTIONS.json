@@ -1,0 +1,20 @@
+{
+  "schema": "dlva1180-evidence-backed-ownership-restrictions/1",
+  "year": 1180,
+  "season": "summer",
+  "native_changes_applied": false,
+  "sources": [
+    {"id": "SH01", "title": "Jarlshof: History and stories", "publisher": "Historic Environment Scotland", "url": "https://www.historicenvironment.scot/visit/all/jarlshof-prehistoric-and-norse-settlement/history-and-stories/", "access": "relevant_text_read", "scope": "Institutional historical summary: Shetland passed from Norway to Scotland in 1469. Supports Norwegian rather than Scottish realm affiliation before that transition; not a precise medieval demesne or map-footprint survey."},
+    {"id": "SH02", "title": "The Eyjarskeggjar", "publisher": "Shetland Museum and Archives", "author": "Angus Johnson", "url": "https://www.shetlandmuseumandarchives.org.uk/blog/the-eyjarskeggjar", "access": "relevant_text_read", "scope": "Late-twelfth-century Shetland under the Orkney earl and Norwegian kingship; civil-war uncertainty is explicit. Its detailed events are 1192-1193 and are not retimed to 1180."}
+  ],
+  "restrictions": [
+    {"id": "SHETLAND-1180-OWNER", "region": "Shetland_Province", "region_id": 1, "source_owner": "scotland", "supported_gameplay_command": "norway", "date": 1180, "confidence": "high_for_Norwegian_realm_affiliation_not_personal_demesne", "source_ids": ["SH01", "SH02"], "decision": "Current Scottish command ownership is not admitted for the named Shetland district. Norway is the existing command representation for Norwegian realm affiliation; this is not a claim of direct royal demesne or one uncontested Norwegian king.", "native_transfer_status": "HELD_FOR_ACTOR_HOST_AND_RECEIVING_PROFILE_JOIN", "preserve": ["native faction IDs", "full settlement payload", "geometry", "all coordinates until separately qualified", "Norwegian and Scottish capital order", "all unrelated user edits"], "do_not_infer": ["1192 events happened in 1180", "Lerwick was the medieval capital", "Shetland was the Norwegian king's personal estate", "all Scottish or Northern Isles masks have been reviewed"], "required_followup": "The current Scottish generic leader is at the Shetland marker. An isolated transfer must resolve his host/role/location and keep capital order and actor/unit payloads coherent before native admission. Do not transfer the town alone or move actors without a reviewed receiving coordinate."}
+  ],
+  "other_historical_limits": [
+    "Suidinum/Le Mans alias remains held; do not transfer from a Roman-name guess.",
+    "Powys and western Welsh masks retain mixed-authority/site uncertainty.",
+    "Ireland and Brittany are explicit multi-authority gameplay aggregates, not universal direct personal demesnes.",
+    "Scotland's distinct kingdom and English overlordship are separate from blanket English territorial ownership.",
+    "Duchy of Burgundy remains an important polity without a separate admitted native slot; no new binding is invented."
+  ]
+}

@@ -1,0 +1,17 @@
+# Narrow 1180 startup source preparation
+
+`tools/build_narrow_1180_startup.py` prepares three exact native text postimages from the pinned f684 source image and the accepted C:-only required-base binder. It performs no deployment, native launch, save modification, library traversal or executable change.
+
+Run with `--source-image`, `--required-base` and a new `--output-new` directory. The default policy is the included `integration/narrow-startup/THORN-POLICY.json`. Existing output directories are refused. Every named source is hash-bound, re-read before and after generation, and every output is read back before the success receipt is issued. Failed partial outputs are retained and are not marked successful.
+
+The single `dlva-byte-component/1` component binds all three targets to their ORIGINAL f684 preimages. Its EDCT lane combines original 3ded -> required Core 30d -> narrowed f7fa; it replaces the separate Core EDCT component. Do not feed both sequential baselines to a generic merger. The EDA lane is original 206 -> 037c and excludes the independently admitted two title-case corrections. The imperial scene lane is original 60217 -> 8f0c, changing only Chilapan_Milli_province's village population 1600 -> 1500. Resource insertion and the context loader EOF declaration remain separate root-composed components. All edits have exact preimages and complete shifted inverses.
+
+The fixed scene has 1,613 settlements and its definitions have no Thorn settlement token. 348 complete programs with positive Thorn predicates are retained in a restoration archive rather than weakened. Exactly one negative location conjunct, `and not SettlementName Thorn`, is removed from `Seat_of_Power_teutons_02a`. Its four remaining guards, effect and chance remain exact. This equivalence uses the fixed namespace and EndedInSettlement domain, with no short-circuit assumption or invented native API. It is not observed M2EX missing-name behavior. Any new Thorn definition, different receiver, mixed Boolean expression or changed actor namespace requires a fresh review.
+
+All 48 required Core education/royal/BB/KU/RoC programs remain byte-exact. All trait/ancillary definitions remain exact. Three Thorn-dependent title-grant paths are held, while the full title system is not disabled. Hanse four-city branches decrease from 595 to 255; the 340 Thorn combinations remain archived, not converted to weaker three-city conditions. Features must accept these behavior limits before beta acceptance.
+
+The population correction reduces native population from 670,800 to 670,700. The recorded 100-person authoring residual is not native conservation. The calendar remains 0.50: the separate 0.25 quarterly option is not activated. There is no alias remapping, new town, broader 89-name rewrite or historical-completeness claim.
+
+`HELD-THORN-RESTORATION.json` preserves complete held bytes, original receiver offsets, the original negative rule/conjunct, and exact whole-source inverse recipes. Restoration must require the matching postimage and preserve any later user changes; do not overwrite a later divergent file wholesale.
+
+Offline tests verify exact source and output pins, all original-preimage inverses, required programs and definitions, Hanse combinatorics, the population/calendar delta, rejected changed namespace/grammar, and existing-output preservation. Editor/campaign load, native turn-cycle, saves and mechanics remain separate runtime gates.

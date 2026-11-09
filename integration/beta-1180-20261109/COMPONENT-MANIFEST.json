@@ -1,0 +1,364 @@
+{
+  "schema": "dlva-beta-component-manifest/1",
+  "candidate_id": "1180-beta-candidate-20261109-02",
+  "state": "SOURCE_FROZEN_CHECKS_PASS_FULL_BUILD_NEXT",
+  "base_commit": "7f7dc875c4df86cda4ca98503b1c45b46491d011",
+  "integration_branch": "dlva/beta/1180-20261109-02",
+  "canonical_main_modified": false,
+  "remote_publication_authorized_for_this_checkpoint": false,
+  "base_source_profile": {
+    "builder": "tools/build_current_1180.py",
+    "observed_plan": "profiles/1180-observed/BUILD-INPUTS.json",
+    "selected_source_receipt_sha256": "f68466a898a38039d4e1220da4d51bda02cf48c539fc5b8e79590c99836cb4cb",
+    "selected_source_manifest_sha256": "208ad30962daae7bac07df967839df2028d911d4a4cb37301d7014a3f6da9d62",
+    "files": 18694,
+    "regions": 1618,
+    "towns": 1613,
+    "ports": 568,
+    "imperial_scene": {
+      "path": "data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+      "bytes": 333089,
+      "sha256": "602170967759d3e269d06ba1bbc77b0d5b288d74cd1b82e5ddf0e477a57cabdf"
+    },
+    "original_donor_inputs_required": false,
+    "existing_runtime_used_as_provider": false,
+    "controls": "observed_inert",
+    "saved_user_layer_selected": false,
+    "foundation_mode": "explicit_pinned_source_image",
+    "fresh_original_donor_rebuild": "UNRUN_ORIGINAL_D_READS_STOPPED",
+    "region_grid": [
+      3400,
+      1540
+    ],
+    "height_grid": [
+      6801,
+      3081
+    ]
+  },
+  "components": [
+    {
+      "id": "current-americas-source",
+      "owner": "integrator",
+      "state": "BASELINE_SOURCE_QUALIFIED",
+      "source_receipt_sha256": "f68466a898a38039d4e1220da4d51bda02cf48c539fc5b8e79590c99836cb4cb",
+      "native_evidence": "Separate installed derivative; not automatically transferred to the beta"
+    },
+    {
+      "id": "world-resource-five-site-pilot",
+      "owner": "world-layer-worker",
+      "state": "SOURCE_REPLAY_QUALIFIED_PENDING_COMPLETE_BUILD",
+      "target": "data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+      "individual_postimage_sha256": "e19b76ed06dbf7f200ff9b682dd372bab98f7612b14d4de50e481bba98973497",
+      "composition": "One insertion against the same pinned scene as campaign changes; merge by original byte spans",
+      "native_tests": "UNRUN",
+      "recipe": "integration/beta-1180-20261109/components/world-resource-pilot.json",
+      "recipe_sha256": "e668b4d5ac6a3c43577f6bde0d7ae44117093b5fca34bd0f2dbc2c5816a4ac22"
+    },
+    {
+      "id": "world-novgorod-woodland-pilot",
+      "owner": "world-layer-worker",
+      "state": "SOURCE_REPLAY_QUALIFIED_PENDING_COMPLETE_BUILD",
+      "target": "data/world/maps/base/map_ground_types.tga",
+      "individual_postimage_sha256": "3b008c4ad368fc80cfa67d5377d9a5925c835244f99004591423728de92f80be",
+      "native_tests": "UNRUN",
+      "recipe": "integration/beta-1180-20261109/components/world-novgorod-woodland.json",
+      "recipe_sha256": "ba08df42d378e625d0435e0891cfdcc72dd22a7164a6c77c8920af02ca71cb5f"
+    },
+    {
+      "id": "six-invalid-town-repairs",
+      "owner": "world-layer-worker",
+      "state": "SOURCE_REPLAY_QUALIFIED_PENDING_COMPLETE_BUILD",
+      "sites": [
+        "Zagreb",
+        "Northern Yucatan Centre",
+        "Pecs",
+        "Panticapaeum",
+        "Tunis",
+        "Thapsus"
+      ],
+      "old_pecs_component_selected": false,
+      "native_tests": "UNRUN",
+      "recipe": "integration/beta-1180-20261109/components/world-town-rings.json",
+      "recipe_sha256": "9872e27d55137f5f7cde62d9f213c45c75f7bc0b2f5826a1d177b8c9e1711ceb",
+      "town_markers_moved": 5,
+      "region_pixels_changed": 12,
+      "port_markers_changed": 0,
+      "physical_nodes_changed": 0,
+      "Phanagoria_diagonal_association": "NATIVE_RETEST_REQUIRED"
+    },
+    {
+      "id": "campaign-1180-corrections",
+      "owner": "Campaigns",
+      "state": "NARROW_STARTUP_SOURCE_COMPONENT_ADMITTED_NATIVE_UNRUN",
+      "required_review": [
+        "Thorn lookup",
+        "population1600/max1500 assertion",
+        "England defeat events",
+        "four-turn calendar"
+      ],
+      "preserve_region_retirements": 64,
+      "native_tests": "UNRUN",
+      "four_turn_clock": "EXCLUDED_FROM_FIRST_FREEZE_0.50_PRESERVED",
+      "England_defeat_cue": "UNRESOLVED_NATIVE_CALLER_REQUIRED_NO_SUPPRESSION",
+      "recipe": "integration/beta-1180-20261109/components/startup-minimal-compatibility.json",
+      "recipe_sha256": "9b9bc539b101bb9467e768f6c83080c1fc0cc520b3589e0472ae01dfdac57364",
+      "positive_programs_held": 348,
+      "negative_absent_Thorn_conjunct_bytes_removed": 31,
+      "negative_cleanup_other_guards_preserved": 4,
+      "restoration_archive": "integration/beta-1180-20261109/upstream/held-thorn-restoration.json",
+      "restoration_archive_sha256": "522b99add62367e7c72b27acc31a8a5b3d535ae43144afc8c831c51230522865",
+      "native_population_delta": -100,
+      "native_population_changed_region": "Chilapan_Milli_province",
+      "startup_native_crash_resolution_claimed": false,
+      "source_code": "tools/build_narrow_1180_startup.py",
+      "source_code_sha256": "947ba51b33e12630ea262c4846b4f5ea5edcf8ef81ba7745337b7d1b511f6897"
+    },
+    {
+      "id": "required-base-mechanics",
+      "owner": "Features",
+      "state": "REQUIRED_CORE_AND_CONTEXT_SOURCE_COMPONENTS_ADMITTED_NATIVE_UNRUN",
+      "groups": [
+        "dlv_royal_references",
+        "dlv_player_ai_context",
+        "bb_player_bonus_cleanup",
+        "ku_diplomat_language_practice",
+        "roc_fortification_loyalty",
+        "dlv_title_ancillaries",
+        "dlv_education"
+      ],
+      "trait_rebase_expected_sha256": "30d975e429f7c1d2c60b47df05b9b66bf54dc514a5617984641eaf3b7a774bb5",
+      "required_systems_have_player_toggles": false,
+      "native_tests": "UNRUN",
+      "title_case_stager": {
+        "state": "APPLIED_SOURCE_TOOLING_ONLY",
+        "entrypoint": "tools/stage_title_case_bindings_1180.py",
+        "patch_sha256": "85446fb5b6ecdc4c27c7c07d93ec43af448a1a24601da289c10b30ff7eafea77",
+        "postimage_sha256": "0a55b6dc17284dd1a568e0722ffec3237343d8daaa1302b5e505dd30f7b5b060",
+        "native_output_applied": false,
+        "unresolved_distinct_settlement_literals": 89,
+        "physical_donor_verification": "STOPPED_AFTER_WINERROR5_NO_RETRY",
+        "source_recipe": "integration/beta-1180-20261109/components/required-title-case-bindings.json",
+        "source_recipe_sha256": "127f3c2ec06c7b873d9f49a106421966758c87c74540dfca2c7bc5491d5be37a",
+        "optimized_scene_binding_verified": true
+      },
+      "net_core_recipe": "integration/beta-1180-20261109/components/startup-minimal-compatibility.json",
+      "net_core_recipe_sha256": "9b9bc539b101bb9467e768f6c83080c1fc0cc520b3589e0472ae01dfdac57364",
+      "context_recipe": "integration/beta-1180-20261109/components/required-context-loader.json",
+      "context_recipe_sha256": "90119931205e6dcdfa1f23f4cd001c593a3fbdf708434831f7e03aa29450d63a",
+      "audited_required_programs_preserved": 48,
+      "context_script_bytes": 233,
+      "loader_source_examples": 6,
+      "all_mechanics_equivalence_claimed": false
+    },
+    {
+      "id": "regular-troop-coverage",
+      "owner": "Assets",
+      "state": "SOURCE_COMPONENT_AND_114_FILE_PROVIDER_ADMITTED_PENDING_FULL_BUILD",
+      "baseline_slots_without_ordinary_regular_land_units": 62,
+      "bodyguard_fallbacks_preserved": true,
+      "native_tests": "UNRUN",
+      "recipe": "integration/beta-1180-20261109/components/troops-four-command-freeze.json",
+      "recipe_sha256": "b4b65bd4241489843b8c807477fd7f2e1ba4118b301f293eb5ff3c3db287de09",
+      "selected_commands": [
+        "aragon",
+        "sweden",
+        "kingdom_of_leon",
+        "kingdom_of_navarre"
+      ],
+      "remaining_selectable_without_ordinary_troops_source_projection": 37,
+      "remaining_total_without_ordinary_troops_source_projection": 58,
+      "asset_provider_files": 114,
+      "asset_provider_bytes": 11659403,
+      "provider_provenance_sha256": "35d9eec342f44dff9c32ba4123432addc5e91a69b4f89862f2aebb72dab533fd",
+      "batch3": "REVIEW_ONLY_EXCLUDED"
+    },
+    {
+      "id": "dated-factions-personalities",
+      "owner": "Factions-and-Personalities",
+      "state": "APPLIED_ACCEPTANCE_REVIEW_ONLY",
+      "stable_native_ids_preserved": true,
+      "historical_whole_roster_certified": false,
+      "native_tests": "UNRUN",
+      "patch_sha256": "aaebdcb0bb2b5469038577e98c1cd3ea98708cd194cd9dca22377f047aff3fda",
+      "reviewer": "tools/review_1180_faction_acceptance.py",
+      "review_scope": "Retained observed-source roster; final beta requires fresh joined review",
+      "baseline_selectable_without_regular_units": 41,
+      "major_minor_authority": "UNRESOLVED",
+      "Shetland_actor_host_correction": "HELD_NOT_APPLIED"
+    },
+    {
+      "id": "expanded-minimap",
+      "owner": "UI-worker",
+      "state": "HELD_EXCLUDED_UNQUALIFIED_UI_DERIVATIVE",
+      "native_tests": "UNRUN_WINDOWS_LOCK",
+      "existing_UI_files_retained": true
+    }
+  ],
+  "admission_policy": {
+    "whole_file_replacements_require_exact_current_preimage": true,
+    "shared_targets_require_semantic_or_disjoint_span_merge": true,
+    "component_individual_postimages_verified_before_composition": true,
+    "final_payload_and_receipt_readback_required": true,
+    "failed_partial_outputs_preserved": true,
+    "implicit_global_consumer_closure_claimed": false,
+    "known_denied_operations_remain_stopped": true
+  },
+  "qualification": {
+    "component_source_tests": {
+      "executed_distinct_test_methods": 248,
+      "passed": 246,
+      "skipped_methods": 2,
+      "skip_reason": "Windows symlink fixture privilege unavailable; no privilege changes",
+      "failures": 0,
+      "errors": 0,
+      "evidence": [
+        "beta-integration-20261109/evidence/source-admission-03/RESULT.json",
+        "beta-integration-20261109/evidence/source-admission-04/RESULT.json"
+      ],
+      "fixture_note": "ResourcePilotTests was unconfigured in run03, not counted as a method; its three real-input tests all ran and passed in run04. Run03 passed-math undercounted by one because its class-level skip was subtracted from testsRun; actual aggregate here uses method counts.",
+      "native_tests": "UNRUN"
+    },
+    "combined_reference_checks": "INDEPENDENT_SELECTED_OUTPUT_SEMANTIC_REVIEW_RUNNING",
+    "cold_build": "PENDING",
+    "reproducibility": "PENDING",
+    "independent_qa": "PENDING_IMMUTABLE_CANDIDATE",
+    "editor": "UNRUN",
+    "campaign_start": "UNRUN",
+    "movement_and_port_access": "UNRUN",
+    "ai_to_player_turn": "UNRUN",
+    "save_full_restart_reload": "UNRUN",
+    "full_battle_resolution_and_campaign_return": "UNRUN",
+    "native_four_turn_calendar": "UNRUN",
+    "beta_ready": false,
+    "world_component_replay": {
+      "status": "PASS",
+      "forward_and_inverse": true,
+      "targets": 4,
+      "evidence": "beta-integration-20261109/evidence/world-normalization-01.json",
+      "native_tests": "UNRUN"
+    },
+    "independent_composer_review": {
+      "status": "PASS",
+      "tests": 43,
+      "passed": 42,
+      "skipped": 1,
+      "additional_distinct_tests_count_claimed": false,
+      "actual_world_cli_and_inverses": true,
+      "real_junction_rejections": 2,
+      "handoff_sha256": "791bef91497b77aed0cd0434e2048a66af50a936252bd51c95534b9f4b46b232"
+    },
+    "root_world_overlay_cli": {
+      "status": "PASS_SOURCE_ONLY",
+      "targets": 4,
+      "receipt_path": "beta-integration-20261109/evidence/world-overlay-01/COMPONENT-MERGE-RECEIPT.json",
+      "receipt_sha256": "c9c739f0a1fa862ccc1bd5685a8e044ac3865c2ed4cedc795e32a60c46f3a2f6",
+      "native_tests": "UNRUN"
+    },
+    "qa_checker_admission": {
+      "status": "APPLIED_EXACT_SCHEMA_EXECUTION_HEAD_CLEAN_AND_EXTERNAL_EVIDENCE_GUARDS",
+      "tool_sha256": "2969e1d0ff414c7783b3d2f4bf873bd870807072ea9b15a3014b97c3c845e2a7",
+      "private_tests": 64,
+      "native_tests": "UNRUN",
+      "root_combined_tests": "PASS_WITH_CURRENT_STRICT_TYPED_RECEIPT_CHECKER"
+    },
+    "orchestrator_R4_admission": {
+      "executed": 52,
+      "passed": 51,
+      "skipped": 1,
+      "evidence": "beta-integration-20261109/evidence/r4-root-admission-01/RESULT.json",
+      "tool_sha256": "ada85b5f4bc1a6781feb5d410615c9feb327acf8f00b2b2e2f421a09d2d26a31",
+      "native_tests": "UNRUN"
+    },
+    "actual_mixed_provider_metadata": {
+      "status": "PASS_METADATA_ONLY",
+      "external_assets": 126,
+      "payload_verified": false,
+      "writes": 0,
+      "evidence": "beta-integration-20261109/evidence/r4-mixed-provider-metadata-01.json"
+    },
+    "required_base_binder": "19_ROOT_TESTS_PASS_EXACT_C_INPUTS",
+    "narrow_startup": "24_ROOT_TESTS_PASS_EXACT_C_INPUTS"
+  },
+  "protected_state": {
+    "main": "7f7dc875c4df86cda4ca98503b1c45b46491d011",
+    "native_test_mod": "mods/DLVA_Americas_Test_20261109_01",
+    "installed_derivative_receipt_sha256": "6499f6349151bf588bbb2bd66a69f695d4c0ead5c5b6aa653425d06d9db05ae2",
+    "existing_save": "asa.sav",
+    "native_test_in_flight": false,
+    "no_runtime_or_settings_or_save_writes_by_integrator": true,
+    "last_native_worker_status": "Protected widescreen A/B blocked by Windows lock; protections restored per coordinator. No beta native result."
+  },
+  "composition_tool": {
+    "entrypoint": "tools/merge_1180_beta_components.py",
+    "sha256": "8a9fcd91a55a0abcde33881f6c813a6e37d679d3cbf367e959c3245149628716",
+    "patch_sha256": "11ce2deb17cd5ef0d902b2de83ef9f197672dd0f153c01f0237b55081f14e063",
+    "independent_review": "PASS_SOURCE_ONLY",
+    "full_beta_wrapper": "APPLIED_R4_SOURCE_IMAGE_OR_DONOR_MODE_EXPLICIT_NO_FALLBACK",
+    "wrapper_entrypoint": "tools/build_1180_beta_candidate.py",
+    "wrapper_sha256": "ada85b5f4bc1a6781feb5d410615c9feb327acf8f00b2b2e2f421a09d2d26a31"
+  },
+  "assembly_inputs": {
+    "world_selection": {
+      "path": "integration/beta-1180-20261109/world-selection.json",
+      "sha256": "c2aeb028158b06b0699c9dbfc4723a8bbdb8d82d743fe90d88af019bda1bf136"
+    },
+    "external_additions": {
+      "path": "integration/beta-1180-20261109/beta-external-additions.json",
+      "sha256": "08cadb2ce9222e6b915cfdc0f2c9746e15547191f8ffdfdc3d957f3caca6a182",
+      "files": 126,
+      "bytes": 11823684,
+      "providers": [
+        "base_game",
+        "assets_owner_projection"
+      ]
+    },
+    "source_image_mode": {
+      "source_receipt_sha256": "f68466a898a38039d4e1220da4d51bda02cf48c539fc5b8e79590c99836cb4cb",
+      "requires_full_exact_readback": true,
+      "source_image_is_installed_runtime": false,
+      "fresh_original_donor_rebuild": "NOT_RUN_DONOR_WINERROR5_READS_REMAIN_STOPPED"
+    },
+    "selection": {
+      "path": "integration/beta-1180-20261109/beta-selection.json",
+      "sha256": "bd849dbfbf051e6d1e226da3a313f8b0f54e7b858df4334649814a96c940ad0b",
+      "components": 8,
+      "target_files": 12
+    }
+  },
+  "coordination": {
+    "owner_reads": "WORKING",
+    "five_owner_note_sends": "FAILED_ABSOLUTE_PATH_BUF_NO_RETRY",
+    "components_already_active": true,
+    "coordinator_relays_in_use": true
+  },
+  "beta_configuration": {
+    "technical_mod_folder": "Deus_Lo_Vult_Ascendance_Beta_1180",
+    "native_mod_path": "mods/Deus_Lo_Vult_Ascendance_Beta_1180",
+    "auto_save": true,
+    "source_cfg_sha256": "d961bb9e63abb4f41fb57714614a2ce5d53a2aee6710aaf24a2c620656a7cc71",
+    "source_cfg_recipe": "integration/beta-1180-20261109/components/beta-local-routing-and-autosave.json",
+    "only_candidate_source_config_changes": true,
+    "live_settings_changed": false,
+    "launcher": "Historical exit3 stub unchanged; native activation held"
+  },
+  "last_checkpoint_utc": "2026-11-09T14:37:35.273060+00:00",
+  "beta_scope": {
+    "selected_native_test_commands": [
+      "england",
+      "aragon",
+      "sweden",
+      "kingdom_of_leon",
+      "kingdom_of_navarre"
+    ],
+    "all_roster_beta_claimed": false,
+    "historical_major_minor_policy": "UNRESOLVED_NOT_CHANGED",
+    "Thorn_Hanse_paths_original": 595,
+    "Thorn_Hanse_paths_remaining": 255,
+    "Thorn_Hanse_paths_held": 340,
+    "mechanics_equivalence_claimed": false,
+    "calendar_for_first_candidate": "existing_0.50_control; quarterly_variant_excluded",
+    "test_scope_reason": "Existing England control plus four source troop increments; not historical major/minor admission or qualification of other visible menu commands",
+    "UI_derivative": "EXCLUDED",
+    "FX_closure_followon": "SEPARATE_UNADMITTED_NOT_IN_FIRST_FREEZE"
+  }
+}

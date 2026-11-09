@@ -1,0 +1,83 @@
+{
+  "schema": "dlva-beta-ledger/1",
+  "source_baseline": "7f7dc875c4df86cda4ca98503b1c45b46491d011",
+  "candidate": null,
+  "release_limitations": [
+    {
+      "id": "ordinary-troop-coverage-reference",
+      "description": "The scoped Aragon/Sweden component reduces selectable factions lacking ordinary troops from 41 to 39. Six grants and 40 pools do not establish all-faction coverage. Freeze the intended beta roster, validate every included faction and qualify actual recruitment/combat/projectiles/art on the final candidate.",
+      "source_patch_sha256": "b7938d707010b2f264b3770f317f6cf4b2c5b80c61fe4dd836be9becd8a8a19c",
+      "scope": "Source reference only; exact final candidate and beta-roster intersection pending"
+    },
+    {
+      "id": "ordinary-troop-coverage-four-command-source-projection",
+      "description": "The pinned batches1+2 source projection covers Aragon, Sweden, kingdom_of_leon and kingdom_of_navarre, and still leaves 58 total / 37 currently selectable commands without ordinary troops. This is not a final assembled-candidate readback or native qualification. The older 39-gap Aragon/Sweden reference above is retained as its own dated input, not substituted for the current projection.",
+      "scope": "Unresolved source projection only; verify actual assembled coverage against the frozen beta roster. No gap is declared resolved by this record.",
+      "source_projection_evidence": [
+        {
+          "path": "C:\\Users\\ian_c\\Documents\\DLVA\\work\\beta-integration-20261109\\reviews\\troop-batches12-freeze\\HANDOFF.md",
+          "bytes": 6729,
+          "sha256": "c23b10483d4e9832a83263194353d33a0dd2467a2713d9053e471bff396a0c6c"
+        },
+        {
+          "path": "C:\\Users\\ian_c\\Documents\\DLVA\\work\\beta-integration-20261109\\reviews\\troop-batches12-freeze\\FREEZE-PROOF.json",
+          "bytes": 56198,
+          "sha256": "5e1adf1f653f87b2ba7eb293c482564584c95ff768ef4b06016cca642245ca31"
+        },
+        {
+          "path": "C:\\Users\\ian_c\\Documents\\DLVA\\work\\beta-integration-20261109\\reviews\\troop-batches12-freeze\\DELIVERY-MANIFEST.json",
+          "bytes": 1533,
+          "sha256": "91897c4e75a56e52068548ebb3889c78b1e6ad5a3497d29368ef6ba3a02ee68d"
+        }
+      ]
+    }
+  ],
+  "mechanics_limitations": [
+    {
+      "id": "thorn-required-behavior-hold",
+      "state": "UNRESOLVED",
+      "description": "Thorn-dependent mandatory behavior is reduced. The reviewed Features/Campaigns source hold contains 349 paths, including 340 Hanse-founder rules. Hanse founding retains 15 of 35 combinations per supported faction; Hanse-admiral acquisition retains 14 of 16 paths. A proposed narrower 348-path hold preserves cleanup but does not establish complete positive behavior. Exact current-candidate impact remains to be pinned.",
+      "reference_impact": {
+        "path": "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-2\\title-binding-followon-20261109\\THORN-HOLD-MANDATORY-IMPACT.json",
+        "source_commit": "7f7dc875c4df86cda4ca98503b1c45b46491d011",
+        "ledger_sha256": "5201882379c00c255f401a8313207e8fb8dd2387914d0329250a0c044be4cdd4",
+        "scope": "Reference source hold only; no qualification transfer to an unpinned successor"
+      },
+      "resolution_owner": "Campaigns/map integration; same-candidate source and native/save qualification required"
+    }
+  ],
+  "evidence_roots": [],
+  "protected_roots": [
+    "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Medieval II Total War"
+  ],
+  "forbidden_receipt_sha256": [
+    "7f8bf89308f2fa45262c5bbb2b48bf5d0b67f0fbcdf5793524a69830145a8021"
+  ],
+  "reference_only_not_beta": {
+    "americas_source_receipt_sha256": "f68466a898a38039d4e1220da4d51bda02cf48c539fc5b8e79590c99836cb4cb",
+    "native_qualification_transfer": false
+  },
+  "gates": {
+    "source_integrity": {"status": "HELD", "reason": "Await integration owner's single sealed combined candidate and final receipt; no live-folder scan."},
+    "source_regressions": {"status": "UNRUN", "reason": "Attach current required source results to the final source composition; protocol fixtures alone do not qualify a candidate."},
+    "map_town_integrity": {"status": "HELD", "reason": "Exact new candidate not designated. Six town and two port conflicts in the last qualified trial need current-candidate dispositions."},
+    "faction_starting_troops": {"status": "HELD", "reason": "Freeze beta roster and validate actual assembled starting-unit ownership/coverage."},
+    "recruitment_source": {"status": "HELD", "reason": "Validate actual assembled EDU/EDB and requirements against the frozen roster."},
+    "mechanics_composition": {"status": "HELD", "reason": "Thorn source-safe startup hold reduces required behavior. Seven named groups and preserved trait/education definitions are insufficient for complete mandatory-mechanics qualification. Explicit beta limitation and exact candidate impact required."},
+    "calendar_contract": {"status": "HELD", "reason": "Declare native release calendar scope. Authoring quarterly policy is not activation; observed fixture was half-year."},
+    "terrain_resources": {"status": "UNRUN", "reason": "Check final composed terrain/resource and campaign payloads together without clobbering either contribution."},
+    "packaging": {"status": "HELD", "reason": "Await the complete assembled receipt, distribution boundary and recovery instructions."},
+    "native_new_campaign": {"status": "HELD", "reason": "Protected native A/B is owned elsewhere; no native UI action by this QA task."},
+    "native_diagnostics": {"status": "HELD", "reason": "Require closed complete same-candidate native log segments from controller; no unexplained assertions or Thorn failures."},
+    "native_movement_ports": {"status": "HELD", "reason": "Native controller must exercise land/town/port/sea and corrected conflict sites on exact new candidate."},
+    "native_multiturn": {"status": "HELD", "reason": "At least four consecutive completed turns and returned control required; earlier one-turn evidence cannot transfer."},
+    "native_save_restart": {"status": "HELD", "reason": "New run must save, exit process normally, restart and reload with post-reload action; historical receipt cannot transfer."},
+    "native_custom_battle": {"status": "HELD", "reason": "Full conclusion, results screen and menu return required; partial custom combat is insufficient."},
+    "native_campaign_battle": {"status": "HELD", "reason": "Full campaign battle conclusion, strategy return and persistent army state required."},
+    "native_recruitment": {"status": "HELD", "reason": "Native controller must complete and use recruited units for declared reviewed roster cases."},
+    "native_calendar": {"status": "HELD", "reason": "Trace the declared calendar through a full cycle/year boundary on the new build."},
+    "native_mechanics": {"status": "HELD", "reason": "Require actual complete behavior evidence for all seven required groups after reviewed restoration. Clean logs or a source-safe Thorn hold cannot clear this gate; no native test by this task."},
+    "native_ui": {"status": "HELD", "reason": "Controller owns widescreen/video test; use only complete observations matching final candidate/context."},
+    "safe_restoration": {"status": "HELD", "reason": "Native controller must close owned processes normally and verify named user files/settings and saves against its preimages."}
+  }
+}
