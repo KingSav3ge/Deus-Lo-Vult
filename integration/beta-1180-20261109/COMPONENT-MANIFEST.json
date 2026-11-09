@@ -1,7 +1,7 @@
 {
   "schema": "dlva-beta-component-manifest/1",
   "candidate_id": "1180-beta-candidate-20261109-02",
-  "state": "SOURCE_FROZEN_CHECKS_PASS_FULL_BUILD_NEXT",
+  "state": "RETAINED_COPY_CASE_METADATA_CORRECTED_PENDING_FINALIZATION",
   "base_commit": "7f7dc875c4df86cda4ca98503b1c45b46491d011",
   "integration_branch": "dlva/beta/1180-20261109-02",
   "canonical_main_modified": false,
@@ -218,7 +218,13 @@
       "fixture_note": "ResourcePilotTests was unconfigured in run03, not counted as a method; its three real-input tests all ran and passed in run04. Run03 passed-math undercounted by one because its class-level skip was subtracted from testsRun; actual aggregate here uses method counts.",
       "native_tests": "UNRUN"
     },
-    "combined_reference_checks": "INDEPENDENT_SELECTED_OUTPUT_SEMANTIC_REVIEW_RUNNING",
+    "combined_reference_checks": {
+      "status": "PASS_BOUNDED_23_CHECKS",
+      "report_sha256": "a867c5029d0dc64aa7d40f4f27d4506197c59f36016868b62308671a186ecb41",
+      "targets": 12,
+      "inherited_trait_localization_gaps": 16,
+      "new_trait_localization_gaps": 0
+    },
     "cold_build": "PENDING",
     "reproducibility": "PENDING",
     "independent_qa": "PENDING_IMMUTABLE_CANDIDATE",
@@ -304,7 +310,7 @@
     },
     "external_additions": {
       "path": "integration/beta-1180-20261109/beta-external-additions.json",
-      "sha256": "08cadb2ce9222e6b915cfdc0f2c9746e15547191f8ffdfdc3d957f3caca6a182",
+      "sha256": "60fef8c373249565fd5b5e5c885b95b366187a085205c279f8463f468329e3f2",
       "files": 126,
       "bytes": 11823684,
       "providers": [
@@ -341,7 +347,7 @@
     "live_settings_changed": false,
     "launcher": "Historical exit3 stub unchanged; native activation held"
   },
-  "last_checkpoint_utc": "2026-11-09T14:37:35.273060+00:00",
+  "last_checkpoint_utc": "2026-11-09T15:02:01.896223+00:00",
   "beta_scope": {
     "selected_native_test_commands": [
       "england",
@@ -360,5 +366,22 @@
     "test_scope_reason": "Existing England control plus four source troop increments; not historical major/minor admission or qualification of other visible menu commands",
     "UI_derivative": "EXCLUDED",
     "FX_closure_followon": "SEPARATE_UNADMITTED_NOT_IN_FIRST_FREEZE"
+  },
+  "retained_copy_recovery": {
+    "original_copy_source_commit": "e2195cd339613d918118ecff9aab596e7573dba7",
+    "original_copy_orchestrator_sha256": "ada85b5f4bc1a6781feb5d410615c9feb327acf8f00b2b2e2f421a09d2d26a31",
+    "original_output": "beta-integration-20261109/builds/1180-beta-20261109-02",
+    "original_error": "Owned/source-image file set differs from complete manifest",
+    "expected_and_actual_files": 18821,
+    "case_only_directory_spelling_rows": 48,
+    "affected_payload_hashes_verified": 48,
+    "payload_bytes_or_native_model_references_changed": false,
+    "second_full_copy_performed": false,
+    "attestation": "integration/beta-1180-20261109/case-target-normalization.json",
+    "attestation_sha256": "1842be096f5520f1ea02e7cc8ffbae18ef86d9a3cc583e1a70bc0ffaf59c844c",
+    "finalizer": "tools/finalize_retained_1180_beta.py",
+    "finalizer_sha256": "119f64a911bac1f8ab091a19a6e14705f17d0e0853252ad6deaf327db4f19d49",
+    "finalization_state": "UNRUN_NEEDS_CLEAN_SOURCE_AND_FULL_ALL_FILE_READBACK",
+    "native_state": "UNRUN"
   }
 }
