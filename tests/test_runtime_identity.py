@@ -164,7 +164,12 @@ class RuntimeIdentity(unittest.TestCase):
 
     def test_selected_tree_and_output_symlinks_are_rejected(self):
         outside = put(self.base, 'outside.txt', b'do not follow me')
-        (self.mod / 'linked.txt').symlink_to(outside)
+        try:
+            (self.mod / 'linked.txt').symlink_to(outside)
+        except OSError as exc:
+            if getattr(exc, "winerror", None) == 1314:
+                self.skipTest("Windows symlink privilege unavailable; no security settings changed")
+            raise
         with self.assertRaisesRegex(ValueError, 'Symlink'):
             self.run_capture()
         self.assertFalse(self.output.exists())

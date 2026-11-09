@@ -1,0 +1,49 @@
+{
+  "schema": "dlva1180-life-status-admission/1",
+  "baseline": "4775755c619785198c7e727b5dd943c3b48de4da",
+  "opening_year": 1180,
+  "season": "summer",
+  "source_id": "L02",
+  "person_id": "william_x_aquitaine",
+  "death_not_after_year": 1137,
+  "inference": "An indexed death in 1137 precedes the 1180 opening. Only deceased-ancestor status is admitted.",
+  "changes": [
+    {
+      "person_id": "william_x_aquitaine",
+      "before": {
+        "person_id": "william_x_aquitaine",
+        "opening_life_status": "VITAL_STATUS_NOT_ADMITTED_FROM_READSET",
+        "source_ids": [],
+        "basis": "Named parentage is supported, but no life-status claim is admitted from this bounded readset. Do not default to living or spawn a character.",
+        "death_evidence": null,
+        "native_actor_materialization": false,
+        "native_age": null,
+        "native_location": null
+      },
+      "after": {
+        "person_id": "william_x_aquitaine",
+        "opening_life_status": "DECEASED_ANCESTOR_ONLY",
+        "source_ids": [
+          "L02"
+        ],
+        "basis": "BnF authority record identifies Guillaume X, duke of Aquitaine, and records his death in 1137. Therefore deceased before the summer 1180 opening; genealogy identity only.",
+        "death_evidence": "1137, year precision admitted for pre-1180 classification; the authority entry prints 1137-04-09. No normalized vital date or native age is added.",
+        "native_actor_materialization": false,
+        "native_age": null,
+        "native_location": null
+      }
+    }
+  ],
+  "original_life_sha256": "c3ccf9c7629bb038715dd95a1b338b2585d397fd86d08c039ab2090de5b3e645",
+  "allowed_changed_person_fields": [
+    "opening_life_status",
+    "source_ids",
+    "basis",
+    "death_evidence"
+  ],
+  "unresolved_person_ids": [
+    "aenor_chatellerault"
+  ],
+  "new_native_actors": 0,
+  "native_activation": false
+}

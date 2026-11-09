@@ -1,0 +1,63 @@
+{
+  "records": [
+    {
+      "id": "A01",
+      "url": "https://poms.ac.uk/record/person/95/",
+      "result": "Web tool returned restricted URL; person record not consulted.",
+      "retry_or_bypass": false
+    },
+    {
+      "id": "A02",
+      "url": "https://doi.org/10.1093/ref:odnb/50012",
+      "result": "Not accessible via web tool; Ada full ODNB article not consulted.",
+      "retry_or_bypass": false
+    },
+    {
+      "id": "A03",
+      "url": "https://melrosechronicle.gla.ac.uk/pages/viewer.html?source=faustina&lang=lat&folio=14v",
+      "result": "Not accessible via web tool; no claim from this folio.",
+      "retry_or_bypass": false
+    },
+    {
+      "id": "A04",
+      "url": "https://melrosechronicle.gla.ac.uk/pages/viewer.html?source=faustina&lang=lat&folio=22v",
+      "result": "Not accessible via web tool; no claim from this folio.",
+      "retry_or_bypass": false
+    },
+    {
+      "id": "A05",
+      "path": "C:\\Users\\ian_c\\Documents\\DLVA\\Deus-Lo-Vult",
+      "result": "Local git rev-parse/status/log all returned cannot change directory: Permission denied in one initial batch. No local HEAD/dirty-state attestation.",
+      "retry_or_bypass": false
+    }
+  ],
+  "source_conflicts": [
+    {
+      "id": "Q01",
+      "source_id": "SC02",
+      "rejected_fact": "12 or13June1153 as Henry's death",
+      "reason": "Same extract gives Henry's death1152. SC03 and SC07 support1152. Exact day is not needed and is not serialized."
+    },
+    {
+      "id": "Q02",
+      "source_id": "SC10",
+      "rejected_fact": "Louis VII died1181",
+      "reason": "Adjacent annal is inconsistent with the already retained1180 French transition evidence; not used or retimed."
+    },
+    {
+      "id": "Q03",
+      "source_id": "SC04",
+      "rejected_fact": "Exact Isabel death date from this reference",
+      "reason": "Only parentage and reported pre1180 death classification used; precise death chronology remains held."
+    },
+    {
+      "id": "Q04",
+      "source_ids": [
+        "SC01",
+        "SC11"
+      ],
+      "rejected_fact": "Every castle listed in the1174 settlement had an English garrison",
+      "reason": "Scholarly implementation evidence says not all required garrisons were established."
+    }
+  ]
+}

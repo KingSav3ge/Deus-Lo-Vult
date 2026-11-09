@@ -1,0 +1,80 @@
+{
+  "schema": "dlva-reviewed-owner-deliveries/1",
+  "iteration": "1180-development-20261109-01",
+  "base_commit": "4775755c619785198c7e727b5dd943c3b48de4da",
+  "native_runtime_changed": false,
+  "new_native_tests": "UNRUN_CAPABILITY_UNAVAILABLE",
+  "deliveries": [
+    {
+      "workstream": "Map",
+      "status": "ADMITTED_COMPLETE_INERT_SOURCE_BUILD",
+      "entrypoint": "docs/current-1180-americas-optimization.md",
+      "component_sha256": "20014067595792a113c567574dad66045db88b94c426e8df7de2e4bb3c45d65d",
+      "builder_sha256": "0c0cc544fad8ba267d586f7b547ae12ee068b803f036f61fe71c1f3913dc72a2",
+      "cold_build_receipt": "f68466a898a38039d4e1220da4d51bda02cf48c539fc5b8e79590c99836cb4cb",
+      "full_file_readback": 18694,
+      "native_activation": "HELD"
+    },
+    {
+      "workstream": "Factions",
+      "status": "ADMITTED_RESEARCH_AND_VALIDATOR",
+      "path": "historical-registry/research/genealogy-1180-life-admission-v2",
+      "patch_sha256": "1574970ffacdd8a7d56779e30d96fb1c04e6374052ac42c145a1c3ac35ab2900",
+      "focused_tests_passed": 26,
+      "native_changes": false,
+      "holds": [
+        "Aenor life status",
+        "Native family adapter",
+        "Major/minor classification"
+      ]
+    },
+    {
+      "workstream": "Features",
+      "status": "ADMITTED_SOURCE_TOOLING_ONLY",
+      "entrypoint": "docs/REQUIRED-BASE-1180-COMPATIBILITY.md",
+      "patch_sha256": "ce58221061f55b35f8c69a3590caf993f41144cb71ee88bb864d7a92432ec0c0",
+      "focused_tests_passed": 25,
+      "native_base_layer_applied": false,
+      "corrected": "Payload and receipt readback before success; corruption regression"
+    },
+    {
+      "workstream": "Research",
+      "status": "ADMITTED_SEPARATE_DATA_SUBSET",
+      "path": "development/research-scotland-1180-20261109",
+      "source_manifest_sha256": "51d6a4c27f0b819982a7cce2012a14c8931453f1ce2b34176883f9b87a53fbb4",
+      "independent_checks": 25,
+      "rejection_tests": 12,
+      "people": 8,
+      "sources": 14,
+      "native_changes": false,
+      "portable_validator_claimed": false
+    },
+    {
+      "workstream": "Assets",
+      "status": "ADMITTED_DATED_ADVISORY_SUBSET",
+      "path": "development/assets-1180-reconciliation-20261109",
+      "component_sha256": "27f8a7c9d383da643df9bbbb7cbd11e9b689168bebd39a648f62b4a6d050b249",
+      "author_reported_tests": 15,
+      "independent_test_rerun": false,
+      "independent_hash_and_count_review": true,
+      "native_binaries_and_artwork_admitted": false
+    },
+    {
+      "workstream": "QA",
+      "status": "ADMITTED_EXISTING_TRIAL_EVIDENCE",
+      "entrypoint": "reports/coordinator/overnight-integration-20261109/INSTALLED-REFERENCE-QA.json",
+      "bounded_checks": 31,
+      "regression_tests": 60,
+      "receipt_sha256": "7f8bf89308f2fa45262c5bbb2b48bf5d0b67f0fbcdf5793524a69830145a8021",
+      "applies_to_new_americas_map": false
+    },
+    {
+      "workstream": "Campaign",
+      "status": "ADMITTED_SOURCE_TOOLING_ONLY",
+      "native_activation": "HELD",
+      "entrypoint": "docs/CAMPAIGN_1180_CONTENT_BINDING.md",
+      "patch_sha256": "e492020896520148bfbdef0bfe08e3fd3788c4c52d889fc9bb9e1ac0e33b7c89",
+      "focused_tests_passed": 41
+    }
+  ]
+}

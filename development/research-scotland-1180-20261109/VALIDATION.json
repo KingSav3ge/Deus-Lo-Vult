@@ -1,0 +1,217 @@
+{
+  "scope": "Offline research/schema/source and negative-admission checks; not historical truth, native tests, gameplay or a completed Scotland scenario.",
+  "baseline_commit": "4775755c619785198c7e727b5dd943c3b48de4da",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "compatible research schema and chronological/identity guards",
+      "pass": true
+    },
+    {
+      "name": "one ruler and one auxiliary family case",
+      "pass": true
+    },
+    {
+      "name": "exact six-position ancestry for both cases",
+      "pass": true
+    },
+    {
+      "name": "eight people, six new and two exact reuses",
+      "pass": true
+    },
+    {
+      "name": "eight deduplicated parentage edges match independent derivation",
+      "pass": true
+    },
+    {
+      "name": "no collision with prior family case IDs",
+      "pass": true
+    },
+    {
+      "name": "one1139marriage, no backdated1186union",
+      "pass": true
+    },
+    {
+      "name": "Scotland registry ID and native command preserved",
+      "pass": true
+    },
+    {
+      "name": "no ownership, slot or native activation",
+      "pass": true
+    },
+    {
+      "name": "all decision citations resolve",
+      "pass": true
+    },
+    {
+      "name": "public extracts retain access limits",
+      "pass": true
+    },
+    {
+      "name": "explicit freeze changes only one input path without changing original byte/hash pins",
+      "pass": true
+    },
+    {
+      "name": "frozen README equals original receipt and exact remote4775755blob",
+      "pass": true
+    },
+    {
+      "name": "documented live drift is append-only unrelated Americas context",
+      "pass": true
+    },
+    {
+      "name": "original failed validation and source receipt retained byte-exact",
+      "pass": true
+    },
+    {
+      "name": "all nominated source and prior-packet byte hashes unchanged",
+      "pass": true
+    },
+    {
+      "name": "three source files match pinned remote git blobs",
+      "pass": true
+    },
+    {
+      "name": "prior genealogy packet exact",
+      "pass": true
+    },
+    {
+      "name": "Wales mixed-authority packet exact",
+      "pass": true
+    },
+    {
+      "name": "canonical nine years unchanged",
+      "pass": true
+    },
+    {
+      "name": "native leader remains exact Amlaib placeholder",
+      "pass": true
+    },
+    {
+      "name": "placeholder host mismatch remains explicit",
+      "pass": true
+    },
+    {
+      "name": "no native age, name, location or family postimage",
+      "pass": true
+    },
+    {
+      "name": "Uilliam and Dabid exist in Scottish character names",
+      "pass": true
+    },
+    {
+      "name": "candidate localization keys and current values present",
+      "pass": true
+    }
+  ],
+  "negative_checks": [
+    {
+      "name": "unknown source cannot qualify an ancestor",
+      "expected_error": "unadmitted_ancestor_evidence",
+      "observed_errors": [
+        "unadmitted_ancestor_evidence"
+      ],
+      "pass": true
+    },
+    {
+      "name": "shared Henry identity cannot be renamed",
+      "expected_error": "changed_shared_identity",
+      "observed_errors": [
+        "changed_shared_identity"
+      ],
+      "pass": true
+    },
+    {
+      "name": "duplicate Ada is refused",
+      "expected_error": "duplicate_person",
+      "observed_errors": [
+        "duplicate_person"
+      ],
+      "pass": true
+    },
+    {
+      "name": "self-parent refused",
+      "expected_error": "self_parent",
+      "observed_errors": [
+        "ancestor_life_status",
+        "conflicting_parent",
+        "cycle",
+        "self_parent"
+      ],
+      "pass": true
+    },
+    {
+      "name": "ancestral cycle refused",
+      "expected_error": "cycle",
+      "observed_errors": [
+        "ancestor_life_status",
+        "conflicting_parent",
+        "cycle"
+      ],
+      "pass": true
+    },
+    {
+      "name": "future1186marriage cannot enter opening family",
+      "expected_error": "future_marriage",
+      "observed_errors": [
+        "future_marriage"
+      ],
+      "pass": true
+    },
+    {
+      "name": "native ruler selection cannot be silently enabled",
+      "expected_error": "native_activation",
+      "observed_errors": [
+        "native_activation"
+      ],
+      "pass": true
+    },
+    {
+      "name": "deceased Henry cannot default to living",
+      "expected_error": "ancestor_life_status",
+      "observed_errors": [
+        "ancestor_life_status"
+      ],
+      "pass": true
+    },
+    {
+      "name": "English overlordship cannot change Scottish actor",
+      "expected_error": "actor_or_year",
+      "observed_errors": [
+        "actor_or_year"
+      ],
+      "pass": true
+    },
+    {
+      "name": "prior campaign date cannot be copied into increment",
+      "expected_error": "opening_date",
+      "observed_errors": [
+        "opening_date"
+      ],
+      "pass": true
+    },
+    {
+      "name": "changed live README hash cannot replace original baseline pin",
+      "expected_error": "unreviewed_receipt_change",
+      "observed_errors": [
+        "unreviewed_receipt_change"
+      ],
+      "pass": true
+    },
+    {
+      "name": "freeze cannot retarget another source input",
+      "expected_error": "unreviewed_receipt_change",
+      "observed_errors": [
+        "unreviewed_receipt_change"
+      ],
+      "pass": true
+    }
+  ],
+  "checks_passed": 25,
+  "checks_total": 25,
+  "negative_passed": 12,
+  "negative_total": 12,
+  "native_tests": "UNRUN_UNAVAILABLE",
+  "native_writes": 0,
+  "local_git_status_verified": false
+}

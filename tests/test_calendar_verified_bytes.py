@@ -14,7 +14,7 @@ import dlv_quarter_projection as adapter
 
 
 def prepare(root):
-    source=Path(os.environ['DLVA_QUARTERLY_SOURCE'])
+    source=Path(os.environ.get('DLVA_QUARTERLY_SOURCE', Path(__file__).resolve().parents[1]))
     for relative in adapter.PINS:
         target=root/relative;target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(source/relative,target)

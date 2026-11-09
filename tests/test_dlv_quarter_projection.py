@@ -14,7 +14,7 @@ import dlv_quarter_projection as adapter
 class QuarterProjectionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.root = Path(os.environ['DLVA_QUARTERLY_SOURCE'])
+        cls.root = Path(os.environ.get('DLVA_QUARTERLY_SOURCE', Path(__file__).resolve().parents[1]))
         cls.clock = adapter.load_calendar(cls.root)
 
     def setUp(self):

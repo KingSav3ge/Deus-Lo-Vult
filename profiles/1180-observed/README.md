@@ -141,3 +141,10 @@ references and one-tile marker correction are checked; output requires
 `--controls observed` and retains the disabled historical launcher. Portable
 launch output, installation and native qualification remain held. Omitting
 `--output-new` checks the selected sources without emitting payloads.
+
+## Americas region optimization
+
+The explicit default-off Americas aggregate now uses this same complete builder.
+See [inert source instructions](../../docs/current-1180-americas-optimization.md).
+It preserves definition ordinals and exact finite consumer pins, requires the
+reviewed repaired terrain receiver, and keeps native activation held.

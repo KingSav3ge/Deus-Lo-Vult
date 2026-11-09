@@ -1,6 +1,26 @@
 # Integrated 1180 development iteration
 
-Iteration `1180-development-20261103-04` on Main has one supported current build
+## 9 November source integration
+
+The latest iteration adds a complete, default-off Americas-optimized source build:
+1,618 regions, 1,613 towns and 568 ports. Its 18,694-file cold reconstruction and
+independent final hash readback passed. All native definition rows and stable IDs
+are retained. See [build instructions](docs/current-1180-americas-optimization.md)
+and [exact evidence](reports/coordinator/overnight-integration-20261109/AMERICAS-COLD-BUILD.json).
+
+This is an inert source candidate, not a newly certified playable release. Native
+control tooling was unavailable, so the existing installed terrain trial was not changed
+and no new native test was claimed. Earlier native results below retain their own
+exact source and receipt scope. Six town and two port conflicts remain in the
+last qualified repaired trial; this source iteration does not claim to clear them.
+
+Additional admitted work is listed in the [owner index](integration/OWNER-DELIVERIES-20261109.json):
+Factions life-status/parentage validation, separate Scotland research, required-base
+trait compatibility tooling, failure-safe campaign review tooling and dated asset reconciliation. None silently changes
+native identities, historical ownership, artwork or the campaign calendar.
+[Source test setup](docs/source-tests.md) documents reproducible checks and host skips.
+
+Iteration `1180-development-20261109-01` on Main has one supported current build
 entrypoint: `tools/build_current_1180.py`. Use Git HEAD as source identity and
 [the current profile instructions](profiles/1180-observed/README.md).
 
@@ -59,4 +79,4 @@ Default build invocation verifies only; add an explicit unused `--output-new`
 to create a build. Full source instructions explain donor layout, optional saved
 edits and audit-only historical controls. No ZIP or executable replacement is
 required. Restored autosave and all original saved user edits remain preserved.
-Desktop control is still paused.
+Native desktop testing is currently blocked by unavailable control tooling.

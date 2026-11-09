@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 import unittest
 
-SOURCE=Path(os.environ['DLVA_QUARTERLY_SOURCE'])
+SOURCE=Path(os.environ.get('DLVA_QUARTERLY_SOURCE', Path(__file__).resolve().parents[1]))
 sys.path.insert(0,str(SOURCE/'tools'))
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
 import dlv_quarter_projection as calendar

@@ -33,6 +33,7 @@ UNCHANGED_NATIVE_BASELINE = {
     'sha256': '093bec5ef8447c3d376bfff2392796fd338b3e577846288ed2ba9ec6476441e5',
 }
 POST_PORTABILITY_SOURCE_ADMISSIONS = {
+    'tests/test_runtime_identity.py': {'source_patch_path': 'reports/coordinator/overnight-integration-20261109/runtime-identity-windows-symlink.patch', 'source_patch_sha256': 'df8815a5d7afd72423fec9225e818e129e20cc1b5325d1f4fb07f6d140d7c6f5', 'before': {'bytes': 11741, 'sha256': '405bb21ba93da2f513305a2834f931eb83ee83714acba7b6c8afdabc06cd4e38'}, 'after': {'bytes': 11963, 'sha256': '55acd06780fe195394abfc6bcf860ca6dbc8c0233f06186083d5ce87a473f0d6'}},
     'tools/verify_current.py': {
         'source_patch_sha256': '11b6d27e94c13a5f8978ae56debe93f10f3d69288a0d71a39a011147431f2076',
         'before': {'bytes': 14352, 'sha256': 'cbc46a0bf025c9f0735b2753fda8297e10168c8757585192aba98c48e2dac745'},
@@ -543,7 +544,12 @@ def verify(root=ROOT):
             require(set(correction['unchanged_capture_files']) == {'tests/test_runtime_identity.py'},
                     'capture preservation file set differs')
             for relative, record in correction['unchanged_capture_files'].items():
-                match(relative, record)
+                admitted = portability_source_record(relative, record, fingerprint(relative))
+                if admitted is not None:
+                    admission = POST_PORTABILITY_SOURCE_ADMISSIONS[relative]
+                    require(fingerprint(admission['source_patch_path'])['sha256']
+                            == admission['source_patch_sha256'],
+                            'capture capability source patch differs')
             identity = m['windows_identity_correction']
             require(correction['runtime_identity_guard_changed'] is True
                     and identity['reviewer_snapshot_sha256'] ==

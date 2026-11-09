@@ -4,7 +4,7 @@
 The default is read-only verification. A build always requires --output-new and
 never replaces, resumes, removes, launches, or installs anything. Inputs are a
 reviewed plan plus finite files rooted in explicitly selected source providers.
-Only Python's standard library is used.
+The baseline uses only the standard library. Optional Americas validation uses NumPy/Pillow.
 """
 from __future__ import annotations
 
@@ -37,6 +37,13 @@ SUPPORTED_REPAIRS = ("host5", "ireland-model-case")
 SUPPORTED_TERRAIN = ("etna", "eryri")
 SUPPORTED_MAP_COMPONENTS = ("ometepe-rincon",)
 SUPPORTED_SITE_REPAIRS = ("pecs-east",)
+SUPPORTED_REGION_OPTIMIZATION = ("americas",)
+REGION_PLAN_PATH = "profiles/1180-observed/components/americas-aggregate-v1.json"
+REGION_CONSUMER_PATH = "profiles/1180-observed/components/americas-consumers-v1.json"
+REGION_PLAN_SHA256 = "ad661e1ea55e3cdffd71fc904d95aaec0f53a4b1ccc11a6474a34aa020fbcb15"
+REGION_CONSUMER_SHA256 = "7da9492634d61bd5d973dd40b30306eb7a45c6e449b03ff59b8153a2903c948e"
+REGION_ADAPTER_SHA256 = "959598ab68f0aeadb6bcc74bdbfff52a0d98f556f923170fbfb2d523d0b4b5d9"
+REGION_REPLAY_SHA256 = "d363e777041f2f544449c5cd305daca6818c8e7e20761b46a72768f2f1f9947d"
 SITES_ADAPTER_SHA256 = "abc1bde47545adae879d81e0a7e8398dc0e4fab9812ad899170f32598e469771"
 SITE_ACTIVATION_HOLD = "HELD_PORTABLE_NATIVE_ACTIVATION: Pecs output requires inert observed controls; no portable/native activation"
 REPAIRS_ADAPTER_SHA256 = "978d96bf76f773bc86faabd7a3810c71320d7f770067c3bc46bad8e83e43ce89"
@@ -752,7 +759,105 @@ def preflight_site_repairs(plan, specs, names, repairs, terrain, geography, save
         raise BuildError(f"Site-repair payload validation failed: {exc}") from exc
 
 
+def region_policy(args, roots=None):
+    selected = getattr(args, "region_optimization", None)
+    require(selected is None or selected in SUPPORTED_REGION_OPTIMIZATION, "Unsupported region optimization")
+    if selected is None:
+        return
+    require(sorted(getattr(args, "repair", [])) == sorted(SUPPORTED_REPAIRS), "Americas requires exact host5 + ireland-model-case repairs")
+    require(sorted(getattr(args, "terrain", [])) == sorted(SUPPORTED_TERRAIN), "Americas requires exact Etna + Eryri terrain")
+    require(getattr(args, "map_component", []) == ["ometepe-rincon"], "Americas requires exactly Ometepe/Rincon")
+    require(not getattr(args, "saved_user_edits", False) and not getattr(args, "site_repair", []), "Americas saved/Pecs crossproducts are unreviewed")
+    if getattr(args, "output_new", None):
+        require(args.controls == "observed", "Americas native activation held; output requires observed controls")
+        candidate = Path(args.output_new).absolute()
+        require(not os.path.lexists(candidate), "Americas output must be new")
+        parent = candidate.parent.resolve(strict=True)
+        for ancestor in (parent, *parent.parents):
+            require(not any((ancestor / engine).exists() for engine in ("M2EX.exe", "medieval2.exe")), "Americas inert output cannot be inside a game installation")
+        known_roots = [Path(__file__).resolve().parents[1]] + [Path(v).resolve() for v in (roots or {}).values() if v is not None]
+        require(not any(within(parent / candidate.name, r) or within(r, parent / candidate.name) for r in known_roots), "Americas output overlaps source/provider root")
+
+
+def region_metadata(plan, args):
+    """Metadata-only path: no adapter import or provider file resolution."""
+    region_policy(args)
+    if getattr(args, "region_optimization", None) is None:
+        return None
+    root = Path(__file__).resolve().parents[1]
+    raw = (root / REGION_PLAN_PATH).read_bytes()
+    consumer_raw = (root / REGION_CONSUMER_PATH).read_bytes()
+    require(hashlib.sha256(raw).hexdigest() == REGION_PLAN_SHA256, "Americas plan hash differs")
+    require(hashlib.sha256(consumer_raw).hexdigest() == REGION_CONSUMER_SHA256, "Americas consumer hash differs")
+    component = json.loads(raw, object_pairs_hook=unique_json_object)
+    consumers = json.loads(consumer_raw, object_pairs_hook=unique_json_object)
+    require(component["selection"] == "americas" and not component["native_runtime_tested"], "Invalid Americas component metadata")
+    require(set(component["files"]).isdisjoint(component["guard_files"]), "Americas source/guard overlap")
+    for name in set(component["files"]) | set(component["guard_files"]):
+        relative_name(name, "Americas component input")
+        require(name in plan["files"], "Americas input absent from observed provider plan: " + name)
+    for name, pin in consumers["files"].items():
+        relative_name(name, "Americas finite consumer")
+        if pin.get("absent"):
+            require(name not in plan["files"], "Previously absent Americas consumer now present: " + name)
+        else:
+            require(name in plan["files"] and plan["files"][name]["bytes"] == pin["bytes"] and plan["files"][name]["sha256"] == pin["sha256"], "Americas consumer metadata drift: " + name)
+    return {"raw": raw, "consumer_raw": consumer_raw, "plan": component, "consumers": consumers}
+
+
+def _region_adapter():
+    # Import dependency only from reviewed bytes; do not trust a same-name cached module.
+    had_previous = 'current_map_composite' in sys.modules
+    previous = sys.modules.get("current_map_composite")
+    replay = _load_reviewed_adapter("current_map_composite.py", REGION_REPLAY_SHA256, "_reviewed_americas_replay")
+    sys.modules["current_map_composite"] = replay
+    try:
+        return _load_reviewed_adapter("export_americas_admission.py", REGION_ADAPTER_SHA256, "_reviewed_americas_admission")
+    finally:
+        if not had_previous:
+            sys.modules.pop("current_map_composite", None)
+        else:
+            sys.modules["current_map_composite"] = previous
+
+
+def preflight_region_optimization(plan, specs, args, repairs, terrain, geography, saved=()):
+    context = region_metadata(plan, args)
+    if context is None:
+        return {"selected": [], "outputs": {}, "report": None}
+    require(not saved, "Americas cannot compose saved user edits")
+    require(sorted(repairs["selected"]) == sorted(SUPPORTED_REPAIRS) and sorted(terrain["selected"]) == sorted(SUPPORTED_TERRAIN) and geography["selected"] == ["ometepe-rincon"], "Americas preflight receiver selections differ")
+    byname = {spec["name"]: spec for spec in specs}
+    require(len(byname) == len(specs), "Duplicate resolved spec")
+    composed = {**repairs["outputs"], **terrain["outputs"], **geography["outputs"]}
+    def reconstruct(name):
+        require(name in byname, "Americas finite input missing from specs: " + name)
+        if name in composed:
+            return composed[name]
+        stream = io.BytesIO()
+        transfer(byname[name], stream)
+        return stream.getvalue()
+    source = {name: reconstruct(name) for name in set(context["plan"]["files"]) | set(context["plan"]["guard_files"])}
+    consumers = {}
+    for name, pin in context["consumers"]["files"].items():
+        if pin.get("absent"):
+            require(name not in byname and name not in composed, "Unexpected Americas consumer in resolved composition")
+            consumers[name] = None
+        else:
+            consumers[name] = reconstruct(name)
+    try:
+        outputs, report = _region_adapter().build_from_bytes(context["raw"], source, context["consumer_raw"], consumers)
+    except (ValueError, ImportError) as exc:
+        raise BuildError("Americas admission failed: " + str(exc)) from exc
+    require(set(outputs) <= set(byname), "Americas output extends frozen target set")
+    report["component_binding"] = {"plan": REGION_PLAN_SHA256, "consumers": REGION_CONSUMER_SHA256, "adapter": REGION_ADAPTER_SHA256, "replay": REGION_REPLAY_SHA256}
+    for prior in [*repairs["reports"], terrain["report"], geography["report"]]:
+        if prior is not None:
+            prior["proof_scope"] = "pre_region_optimization_union; final identities are in region_optimization/final_manifest"
+    return {"selected": ["americas"], "outputs": outputs, "report": report}
+
+
 def build(plan: dict, specs: list[dict], roots: dict[str, Path], plan_sha: str, args: argparse.Namespace, saved: list[dict] | None = None) -> dict:
+    region_policy(args, roots)
     site_output_policy(getattr(args, "site_repair", []), args.controls, args.output_new, roots)
     saved = saved or []
     observed_targets, target_binding = bind_resolved_specs(plan, specs)
@@ -763,6 +868,7 @@ def build(plan: dict, specs: list[dict], roots: dict[str, Path], plan_sha: str, 
     terrain = preflight_terrain(plan, specs, getattr(args, "terrain", []), repairs, [spec["name"] for spec in saved])
     geography = preflight_map_components(plan, specs, getattr(args, "map_component", []), repairs, terrain, [spec["name"] for spec in saved])
     sites = preflight_site_repairs(plan, specs, getattr(args, "site_repair", []), repairs, terrain, geography, saved, roots)
+    regions = preflight_region_optimization(plan, specs, args, repairs, terrain, geography, saved)
     generated = portable_controls(plan, args.mod_name, specs) if args.controls == "portable" else {}
     output.mkdir()
     try:
@@ -788,7 +894,7 @@ def build(plan: dict, specs: list[dict], roots: dict[str, Path], plan_sha: str, 
             saved_manifest[spec["name"]] = metadata
             expected[spec["name"]] = metadata
         for name, data in repairs["outputs"].items():
-            if name in geography["outputs"] or name in sites["outputs"]:
+            if name in geography["outputs"] or name in sites["outputs"] or name in regions["outputs"]:
                 continue
             # Only baseline files owned by this new output are replaced.
             original = observed_manifest[name]
@@ -798,7 +904,7 @@ def build(plan: dict, specs: list[dict], roots: dict[str, Path], plan_sha: str, 
             require(hash_file(output / name) == (metadata["bytes"], metadata["sha256"]), f"{name}: repaired payload readback mismatch")
             expected[name] = metadata
         for name, data in terrain["outputs"].items():
-            if name in geography["outputs"] or name in sites["outputs"]:
+            if name in geography["outputs"] or name in sites["outputs"] or name in regions["outputs"]:
                 continue
             original = observed_manifest[name]
             require(hash_file(output / name) == (original["bytes"], original["sha256"]), f"{name}: terrain output preimage changed")
@@ -808,7 +914,7 @@ def build(plan: dict, specs: list[dict], roots: dict[str, Path], plan_sha: str, 
             expected[name] = metadata
         # Coalesced geography owns each shared target once after observed proof.
         for name, data in geography["outputs"].items():
-            if name in sites["outputs"]:
+            if name in sites["outputs"] or name in regions["outputs"]:
                 continue
             original = observed_manifest[name]
             require(hash_file(output / name) == (original["bytes"], original["sha256"]), f"{name}: geography output preimage changed")
@@ -818,11 +924,21 @@ def build(plan: dict, specs: list[dict], roots: dict[str, Path], plan_sha: str, 
             expected[name] = metadata
         # Site outputs already compose all selected map/CW edits in memory.
         for name, data in sites["outputs"].items():
+            if name in regions["outputs"]:
+                continue
             original = observed_manifest[name]
             require(hash_file(output / name) == (original["bytes"], original["sha256"]), f"{name}: site output preimage changed")
             (output / name).write_bytes(data)
             metadata = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
             require(hash_file(output / name) == (metadata["bytes"], metadata["sha256"]), f"{name}: site payload readback mismatch")
+            expected[name] = metadata
+        # Final region union owns each of its targets exactly once after observed proof.
+        for name, data in regions["outputs"].items():
+            original = observed_manifest[name]
+            require(hash_file(output / name) == (original["bytes"], original["sha256"]), f"{name}: region output preimage changed")
+            (output / name).write_bytes(data)
+            metadata = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+            require(hash_file(output / name) == (metadata["bytes"], metadata["sha256"]), f"{name}: region readback mismatch")
             expected[name] = metadata
         derived = {}
         # These three replacements occur only after the exact observed replay passes.
@@ -834,8 +950,11 @@ def build(plan: dict, specs: list[dict], roots: dict[str, Path], plan_sha: str, 
             derived[name] = metadata
         verify_file_set(output, expected)
         final_manifest = {name: expected[name] for name in observed_manifest}
-        derived_profile = bool(generated or saved or repairs["selected"] or terrain["selected"] or geography["selected"] or sites["selected"])
+        derived_profile = bool(generated or saved or repairs["selected"] or terrain["selected"] or geography["selected"] or sites["selected"] or regions["selected"])
         receipt = {"schema": RECEIPT_SCHEMA, "input_plan_sha256": plan_sha, "profile_id": plan.get("profile_id", "current-1180"), "source_repository_commit": plan.get("source_repository_commit"), "source_providers": sorted(roots), "controls": args.controls, "mod_name": args.mod_name, "engine": plan.get("engine"), "exact_observed_replay": observed_pass, "derived_controls": derived, "saved_user_edits": {"selected": bool(saved), "status": "experimental_unplayed" if saved else "not_selected", "files": saved_manifest}, "repairs": {"selected": repairs["selected"], "status": "experimental_unplayed" if repairs["selected"] else "not_selected", "components": repairs["reports"]}, "terrain": {"selected": terrain["selected"], "status": "experimental_unplayed" if terrain["selected"] else "not_selected", "component": terrain["report"]}, "map_components": {"selected": geography["selected"], "status": "experimental_unplayed" if geography["selected"] else "not_selected", "component": geography["report"]}, "site_repairs": {"selected": sites["selected"], "status": "STATIC_SOURCE_CANDIDATE" if sites["selected"] else "not_selected", "component": sites["report"]}, "derived_profile": derived_profile, "final_manifest": final_manifest, "receipt_excluded_from_manifest": RECEIPT_NAME, "native_tests": "UNRUN", "profile_note": "Final payload is derived from the exact observed replay and is not the all-byte played profile; native tests UNRUN." if derived_profile else "Historical controls retained for audit-only cold replay; native tests UNRUN."}
+        if regions["selected"]:
+            receipt["region_optimization"] = {"selected": regions["selected"], "status": "STATIC_SOURCE_CANDIDATE", "component": regions["report"], "source_builder": {"path": "tools/build_current_1180.py", "sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), "identity_note": "Exact executed builder bytes. Top-level source_repository_commit is historical observed-profile provenance, not the current integration commit."}}
+            receipt.update(candidate_class="STATIC_SOURCE_CANDIDATE", native_activation="HELD", history_precision="UNQUALIFIED", global_library_archive_consumers="NOT_IN_SCOPE")
         if sites["selected"]:
             receipt.update(candidate_class="STATIC_SOURCE_CANDIDATE", native_activation="HELD", history_precision="UNQUALIFIED",
                            global_library_archive_consumers="NOT_IN_SCOPE", implicit_M2EX_runtime_loading="UNCLAIMED")
@@ -844,7 +963,7 @@ def build(plan: dict, specs: list[dict], roots: dict[str, Path], plan_sha: str, 
             stream.write("\n")
         # Detect unexpected files introduced even during receipt creation.
         verify_file_set(output, expected, receipt_present=True)
-        return {"status": "built", "output": str(output), "controls": args.controls, "saved_user_edits": bool(saved), "repairs": repairs["selected"], "terrain": terrain["selected"], "map_components": geography["selected"], "site_repairs": sites["selected"], "site_class": "STATIC_SOURCE_CANDIDATE" if sites["selected"] else "not_selected", "observed_files": len(specs), "final_payload_files": len(final_manifest), "receipt": RECEIPT_NAME, "native_tests": "UNRUN"}
+        return {"status": "built", "output": str(output), "controls": args.controls, "saved_user_edits": bool(saved), "repairs": repairs["selected"], "terrain": terrain["selected"], "map_components": geography["selected"], "site_repairs": sites["selected"], "site_class": "STATIC_SOURCE_CANDIDATE" if sites["selected"] else "not_selected", **({"region_optimization": regions["selected"], "native_activation": "HELD"} if regions["selected"] else {}), "observed_files": len(specs), "final_payload_files": len(final_manifest), "receipt": RECEIPT_NAME, "native_tests": "UNRUN"}
     except Exception as exc:
         raise BuildError(f"Build failed; partial output retained at {output}: {exc}") from exc
 
@@ -870,6 +989,7 @@ def parser() -> argparse.ArgumentParser:
     result.add_argument("--terrain", action="append", choices=SUPPORTED_TERRAIN, default=[], help="Explicit optional Etna/Eryri terrain after observed replay; repeat to compose both once. Default selects none; native tests remain UNRUN")
     result.add_argument("--map-component", action="append", choices=SUPPORTED_MAP_COMPONENTS, default=[], help="Explicit optional Ometepe/Rincon geography, coalesced with host5/terrain from observed bytes. Default off; native/access/history holds remain")
     result.add_argument("--site-repair", action="append", choices=SUPPORTED_SITE_REPAIRS, default=[], help="Optional Pecs239 inert source amendment; output requires observed controls. Portable/native activation held")
+    result.add_argument("--region-optimization", choices=SUPPORTED_REGION_OPTIMIZATION, help="Optional Americas-only aggregate; exact repaired terrain/geography receiver required; inert observed output only")
     return result
 
 
@@ -877,6 +997,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     plan_path = args.plan or args.repo_root / "profiles" / "1180-observed" / "BUILD-INPUTS.json"
     try:
+        region_policy(args, {"repository": args.repo_root, "original_donor_backup": args.donor_backup, "reviewed_recovery": args.reviewed_recovery})
         if args.output_new:
             site_output_policy(args.site_repair, args.controls, args.output_new, {"repository": args.repo_root, "original_donor_backup": args.donor_backup, "reviewed_recovery": args.reviewed_recovery})
         if args.schema_only:
@@ -889,7 +1010,8 @@ def main(argv: list[str] | None = None) -> int:
             _, terrain = terrain_components(plan, args.terrain, args.repair, saved_names)
             _, geography = map_components(plan, args.map_component, args.repair, args.terrain, saved_names)
             _, sites = site_components(plan, args.site_repair, saved_names)
-            print(json.dumps({"status": "schema-only", "files": len(plan["files"]), "observed_target_binding": binding, "repairs": list(components), "terrain": terrain["selected"] if terrain else [], "map_components": geography["selected"] if geography else [], "input_plan_sha256": plan_sha, "writes": 0, "payloads_opened": 0, "site_repairs": sites["selected"] if sites else [], "site_activation": "INERT_OBSERVED_CONTROLS_ONLY" if sites else "not_selected"}, indent=2, sort_keys=True))
+            region_context = region_metadata(plan, args)
+            print(json.dumps({"status": "schema-only", **({"region_optimization": ["americas"], "native_activation": "HELD"} if region_context else {}), "files": len(plan["files"]), "observed_target_binding": binding, "repairs": list(components), "terrain": terrain["selected"] if terrain else [], "map_components": geography["selected"] if geography else [], "input_plan_sha256": plan_sha, "writes": 0, "payloads_opened": 0, "site_repairs": sites["selected"] if sites else [], "site_activation": "INERT_OBSERVED_CONTROLS_ONLY" if sites else "not_selected"}, indent=2, sort_keys=True))
             return 0
         provider_arguments = {"repository": args.repo_root, "original_donor_backup": args.donor_backup, "reviewed_recovery": args.reviewed_recovery}
         plan, specs, roots, plan_sha = load_plan(plan_path, provider_arguments)
@@ -903,7 +1025,8 @@ def main(argv: list[str] | None = None) -> int:
             terrain = preflight_terrain(plan, specs, args.terrain, repairs, [spec["name"] for spec in saved])
             geography = preflight_map_components(plan, specs, args.map_component, repairs, terrain, [spec["name"] for spec in saved])
             sites = preflight_site_repairs(plan, specs, args.site_repair, repairs, terrain, geography, saved, roots)
-            result = {"status": "verified-only", "files": len(specs), "bytes": sum(spec["bytes"] for spec in specs), "observed_target_binding": binding, "saved_user_edit_files": len(saved), "saved_user_edits_status": "experimental_unplayed" if saved else "not_selected", "repairs": repairs["selected"], "repair_validation": repairs["reports"], "terrain": terrain["selected"], "terrain_validation": terrain["report"], "map_components": geography["selected"], "map_component_validation": geography["report"], "site_repairs": sites["selected"], "site_repair_validation": sites["report"], "site_activation": "INERT_OBSERVED_CONTROLS_ONLY" if sites["selected"] else "not_selected", "observed_manifest_sha256": OBSERVED_MANIFEST_SHA256, "input_plan_sha256": plan_sha, "writes": 0, "native_tests": "UNRUN"}
+            regions = preflight_region_optimization(plan, specs, args, repairs, terrain, geography, saved)
+            result = {"status": "verified-only", **({"region_optimization": regions["selected"], "region_validation": regions["report"], "native_activation": "HELD"} if regions["selected"] else {}), "files": len(specs), "bytes": sum(spec["bytes"] for spec in specs), "observed_target_binding": binding, "saved_user_edit_files": len(saved), "saved_user_edits_status": "experimental_unplayed" if saved else "not_selected", "repairs": repairs["selected"], "repair_validation": repairs["reports"], "terrain": terrain["selected"], "terrain_validation": terrain["report"], "map_components": geography["selected"], "map_component_validation": geography["report"], "site_repairs": sites["selected"], "site_repair_validation": sites["report"], "site_activation": "INERT_OBSERVED_CONTROLS_ONLY" if sites["selected"] else "not_selected", "observed_manifest_sha256": OBSERVED_MANIFEST_SHA256, "input_plan_sha256": plan_sha, "writes": 0, "native_tests": "UNRUN"}
         print(json.dumps(result, indent=2, sort_keys=True))
         return 0
     except (BuildError, OSError) as exc:

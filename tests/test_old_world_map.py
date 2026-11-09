@@ -22,7 +22,56 @@ import build_kizilirmak_increment as kizil_producer
 import verify_coherent_map as consumer
 
 
+def historical_physical_preimages(root, output):
+    """Recover only the exact admitted Greenland preimages for historical tests.
+
+    The production b3 consumer remains unchanged. Current native files are never
+    mutated: its successor surface is verified, then reversed into private files.
+    """
+    current=json.loads((root/'CURRENT-BUILD.json').read_bytes())
+    if not current.get('greenland_surface_amendment'):
+        return {}
+    import verify_greenland_map_amendment as greenland
+    from verify_greenland_surface import restored_bytes
+    # Verify the complete frozen packet, actual surface/model and exact inverse
+    # before creating any fixture output. No arbitrary source drift is admitted.
+    baseline,proof=greenland.unwind(root,current)
+    if proof['status']!='PASS_EXACT_2C_GREENLAND_ROLLBACK':
+        raise ValueError('Exact Greenland predecessor proof required')
+    b3=json.loads((root/consumer.FOLDER/'baseline/CURRENT-BUILD.json').read_bytes())
+    evidence=root/greenland.FOLDER/'evidence'
+    names=['mainland-mask','physical-write-mask','height-before-grey',
+           'height-before-f32bits','roughness-before-grey']
+    arrays={name:np.load(evidence/(name+'.npy'),allow_pickle=False) for name in names}
+    masks={'region':arrays['mainland-mask'],'nodes':arrays['physical-write-mask']}
+    restored={}
+    for name in greenland.NAMES:
+        relative='world/maps/base/'+name
+        expected=b3['native_data'][relative]
+        if baseline['native_data'][relative]!=expected:
+            raise ValueError('Greenland predecessor does not match historical b3 physical identity')
+        raw=restored_bytes(root,name,arrays,masks)
+        if len(raw)!=expected['bytes'] or hashlib.sha256(raw).hexdigest()!=expected['sha256']:
+            raise ValueError('Historical physical inverse hash mismatch: '+name)
+        restored[relative]=raw
+    output.mkdir()
+    paths={}
+    for relative,raw in restored.items():
+        target=output/Path(relative).name
+        target.write_bytes(raw)
+        if hashlib.sha256(target.read_bytes()).hexdigest()!=b3['native_data'][relative]['sha256']:
+            raise ValueError('Historical fixture output readback mismatch')
+        paths[relative]=target
+    return paths
+
+
 class OldWorldMapGuards(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls._temporary=tempfile.TemporaryDirectory(prefix='dlva-historical-coherent-')
+        cls.addClassCleanup(cls._temporary.cleanup)
+        cls._physical_preimages=historical_physical_preimages(ROOT,Path(cls._temporary.name)/'preimages')
+
     def fixture(self,temp):
         dst=Path(temp)/'review';dst.mkdir()
         # Copy only the consumer's actual readset. In particular every mutated
@@ -33,7 +82,7 @@ class OldWorldMapGuards(unittest.TestCase):
         for p in (ROOT/'data').rglob('*'):
             if not p.is_file():continue
             target=dst/p.relative_to(ROOT);target.parent.mkdir(parents=True,exist_ok=True)
-            shutil.copy2(p,target)
+            shutil.copy2(self._physical_preimages.get(p.relative_to(ROOT/'data').as_posix(),p),target)
         for name in ('CURRENT-BUILD.json','CURRENT-REGION-CROSSWALK.json','map_regions.tga','map_features.tga'):
             target=dst/consumer.FOLDER/'baseline'/name;target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copy2(ROOT/consumer.FOLDER/'baseline'/name,target)
@@ -47,19 +96,40 @@ class OldWorldMapGuards(unittest.TestCase):
         return dst
 
     def test_actual_native_increment_passes_independent_consumer(self):
-        result=consumer.verify(ROOT)
+        with tempfile.TemporaryDirectory() as temp:
+            result=consumer.verify(self.fixture(temp))
         self.assertEqual(result['status'],'PASS')
         self.assertFalse(result['editor_opened']);self.assertFalse(result['native_gameplay_tested'])
 
     def test_cold_recipe_reproduces_coherent_native_and_CRLF_bytes(self):
         with tempfile.TemporaryDirectory() as temp:
-            output=Path(temp)/'cold';coherent_producer.build(ROOT,output)
+            output=Path(temp)/'cold';coherent_producer.build(self.fixture(temp),output)
             self.assertEqual(hashlib.sha256((output/'map_regions.tga').read_bytes()).hexdigest(),
                              '6c490c73f9c91825a142a27f801f6f8efeb794d8c631a15d4c1e5269e8c50419')
             self.assertEqual((output/'CURRENT-REGION-CROSSWALK.json').read_bytes(),(ROOT/'CURRENT-REGION-CROSSWALK.json').read_bytes())
             self.assertEqual((output/'map_features.tga').read_bytes(),(ROOT/'data/world/maps/base/map_features.tga').read_bytes())
             self.assertTrue(np.array_equal(np.asarray(Image.open(output/'map_regions.native.png')),
                                            np.asarray(Image.open(ROOT/'map_regions.native.png'))))
+
+    def test_historical_fixture_preserves_current_physical_source(self):
+        before={relative:hashlib.sha256((ROOT/'data'/relative).read_bytes()).hexdigest()
+                for relative in self._physical_preimages}
+        expected=json.loads((ROOT/consumer.FOLDER/'baseline/CURRENT-BUILD.json').read_bytes())['native_data']
+        with tempfile.TemporaryDirectory() as temp:
+            fixture=self.fixture(temp)
+            for relative,source_hash in before.items():
+                self.assertEqual(hashlib.sha256((ROOT/'data'/relative).read_bytes()).hexdigest(),source_hash)
+                self.assertEqual(hashlib.sha256((fixture/'data'/relative).read_bytes()).hexdigest(),expected[relative]['sha256'])
+
+    def test_unknown_greenland_profile_rejected_before_fixture_output(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)/'source';root.mkdir();out=Path(temp)/'new'
+            current=json.loads((ROOT/'CURRENT-BUILD.json').read_bytes())
+            current['greenland_surface_amendment']='unreviewed'
+            (root/'CURRENT-BUILD.json').write_text(json.dumps(current),encoding='utf-8')
+            with self.assertRaisesRegex(ValueError,'Greenland selected owner/profile differs'):
+                historical_physical_preimages(root,out)
+            self.assertFalse(out.exists())
 
     def test_pointer_baseline_rejected_before_output(self):
         with tempfile.TemporaryDirectory() as temp:

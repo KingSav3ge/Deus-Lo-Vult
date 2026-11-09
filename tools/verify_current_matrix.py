@@ -6,6 +6,7 @@ not needed, so the same verifier can inspect a freshly extracted current package
 import argparse
 import csv
 import hashlib
+import io
 import json
 import re
 import zipfile
@@ -243,28 +244,30 @@ def verify(root=ROOT, matrix=None):
               and len(directed) == len(data['Directed Relations']) == len(ids) * (len(ids)-1),
               bad_pairs[:10])
 
-        workbook = load_workbook(matrix / 'Ascendance_Current_Personality_Matrix.xlsx',
-                                 read_only=True, data_only=False)
-        workbook_errors = []
-        try:
-            check('workbook_has_exact_dataset_sheets', set(workbook.sheetnames) == set(SHEETS))
-            for name, rows in data.items():
-                sheet = workbook[name]
-                headers = list(rows[0])
-                if sheet.max_row != len(rows)+1 or sheet.max_column != len(headers):
-                    workbook_errors.append(name + ': dimensions')
-                    continue
-                cells = sheet.iter_rows()
-                if [cell.value for cell in next(cells)] != headers:
-                    workbook_errors.append(name + ': headers')
-                    continue
-                for number, (cells_row, row) in enumerate(zip(cells, rows), 2):
-                    if any(not workbook_value_matches(cell, row[field])
-                           for cell, field in zip(cells_row, headers)):
-                        workbook_errors.append(f'{name}: row {number}')
-                        break
-        finally:
-            workbook.close()
+        # Snapshot bytes release the OS file before read-only row generators exist.
+        with io.BytesIO((matrix / 'Ascendance_Current_Personality_Matrix.xlsx').read_bytes()) as workbook_bytes:
+            workbook = load_workbook(workbook_bytes,
+                                     read_only=True, data_only=False)
+            workbook_errors = []
+            try:
+                check('workbook_has_exact_dataset_sheets', set(workbook.sheetnames) == set(SHEETS))
+                for name, rows in data.items():
+                    sheet = workbook[name]
+                    headers = list(rows[0])
+                    if sheet.max_row != len(rows)+1 or sheet.max_column != len(headers):
+                        workbook_errors.append(name + ': dimensions')
+                        continue
+                    cells = sheet.iter_rows()
+                    if [cell.value for cell in next(cells)] != headers:
+                        workbook_errors.append(name + ': headers')
+                        continue
+                    for number, (cells_row, row) in enumerate(zip(cells, rows), 2):
+                        if any(not workbook_value_matches(cell, row[field])
+                               for cell, field in zip(cells_row, headers)):
+                            workbook_errors.append(f'{name}: row {number}')
+                            break
+            finally:
+                workbook.close()
         check('every_workbook_data_cell_matches_csv', not workbook_errors, workbook_errors)
         reconciliation = read_json(matrix / 'RECONCILIATION.json')
         check('reconciliation_describes_current_registry', reconciliation.get('registry_version') ==

@@ -1,0 +1,116 @@
+{
+  "schema": "dlva1180-scotland-authority-proposals/1",
+  "baseline_commit": "4775755c619785198c7e727b5dd943c3b48de4da",
+  "year": 1180,
+  "season": "summer",
+  "exact_opening_date": null,
+  "registry_id": "DLVA-0022",
+  "native_actor": "scotland",
+  "display_name": {
+    "basic": "Scotland",
+    "formal": "Kingdom of Scotland",
+    "action": "RETAIN"
+  },
+  "polity_action": "KEEP_DISTINCT; DO_NOT_MERGE_WITH_ENGLAND",
+  "proposed_opening_ruler": "william_i_scotland",
+  "proposed_ruler_role": "king_of_scots_under_english_overlordship",
+  "native_materialization": false,
+  "native_slot_changes": [],
+  "region_ownership_changes": [],
+  "whole_mask_ownership_certified": false,
+  "decisions": [
+    {
+      "id": "SCO1180-01",
+      "status": "SOURCE_SUPPORTED_PROPOSAL",
+      "decision": "William I is the1180 opening king; replace the generic identity only through the integrator's tested character adapter.",
+      "source_ids": [
+        "SC01",
+        "SC02",
+        "SC10"
+      ]
+    },
+    {
+      "id": "SCO1180-02",
+      "status": "SOURCE_SUPPORTED_RESEARCH",
+      "decision": "Both parents and four grandparents are named in the compatible family increment. Reuse henry_huntingdon and ada_warenne; no duplicate Scottish/Breton identities.",
+      "source_ids": [
+        "SC02",
+        "SC03",
+        "SC04",
+        "SC08",
+        "SC13"
+      ]
+    },
+    {
+      "id": "SCO1180-03",
+      "status": "SOURCE_SUPPORTED_RELATIONSHIP",
+      "decision": "Henry II's overlordship under the1174 settlement remains applicable in1180;1189 release is later. Keep kingship, personal allegiance, castle custody and territorial ownership separate.",
+      "source_ids": [
+        "SC01",
+        "SC09",
+        "SC11",
+        "SC12"
+      ]
+    },
+    {
+      "id": "SCO1180-04",
+      "status": "DO_NOT_INFER",
+      "decision": "No blanket English ownership of Scottish regions, mandatory vassal mechanic or automatic transfer of every named castle follows. Exact garrisons require dated site review.",
+      "source_ids": [
+        "SC11",
+        "SC12"
+      ]
+    },
+    {
+      "id": "SCO1180-05",
+      "status": "SUPPORTED_KINSHIP_NOT_NATIVE_HEIR",
+      "decision": "David is William's living younger brother and important royal associate. Retain as a family/supporting-role candidate, not a second king, separate faction or formally designated1180heir.",
+      "source_ids": [
+        "SC10",
+        "SC13"
+      ]
+    },
+    {
+      "id": "SCO1180-06",
+      "status": "EXCLUDE_FUTURE_MARRIAGE_FROM_OPENING",
+      "decision": "William's marriage to Ermengarde is1186. Do not create an1180queen/marriage or later legitimate children from that union.",
+      "source_ids": [
+        "SC14"
+      ]
+    },
+    {
+      "id": "SCO1180-07",
+      "status": "HELD_DATE_AND_POSSESSION",
+      "decision": "For St Andrews distinguish John the elected/consecrated bishop from actual possession. The annal prints8June1180; opening day remains unselected. Do not infer a papal territorial owner or blanket royal excommunication.",
+      "source_ids": [
+        "SC10",
+        "SC11"
+      ]
+    },
+    {
+      "id": "SCO1180-08",
+      "status": "DESIGN_INFERENCE_ONLY",
+      "decision": "A ruler-aware policy may seek relief from English constraints, preserve negotiated peace while weak, manage northern challengers, and negotiate church appointments. These are dated incentives, not national traits or validated numeric AI weights.",
+      "source_ids": [
+        "SC02",
+        "SC11",
+        "SC12"
+      ]
+    },
+    {
+      "id": "SCO1180-09",
+      "status": "NATIVE_ADAPTER_AND_PLACEMENT_HELD",
+      "decision": "Pinned profile leader is Amlaib, age35, at2260,1270; crosswalk names this Lerwick/Shetland. Name token Uilliam and David token Dabid exist, but English display, age/calendar, family serialization and summer location remain separate joins.",
+      "source_ids": []
+    },
+    {
+      "id": "SCO1180-10",
+      "status": "PRESERVE_OTHER_RESEARCH_HOLDS",
+      "decision": "Do not backdate post1180 titles or events; do not certify Scotland's eight current territories. Wales15/17 mixed authorities and every old family qualifier remain untouched.",
+      "source_ids": [
+        "SC11",
+        "SC12"
+      ]
+    }
+  ]
+}
