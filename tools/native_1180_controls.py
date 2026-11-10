@@ -34,6 +34,16 @@ LONDON_ASSET_ROWS_SHA = '996b92f4bf3bba5c18e624b85087ad9c5cf7034897de4c57349cbb0
 PEASANTS_INFO = 'data/ui/unit_info/england/peasants_info.tga'
 PEASANTS_INFO_PIN = {'bytes': 213964,
     'sha256': 'ff06c83c63b3399d0f96ab006bebe3115012c99c41da39e0d5e1025741e02a33'}
+# Exactly the independently reviewed union; provider metadata is never a read route.
+BROADER_ASSET_SCHEMA = 'dlva-broader-military-finite-C-source-projection/1'
+BROADER_ASSET_PROFILE = {
+    'sha256': '431a73436b77cf3503393d6db4bd14abdb0230b61752f744ce0de59a7d0b5095',
+    'files': 130, 'bytes': 12490548,
+    'suffixes': {'.mesh': 31, '.spr': 25, '.texture': 50, '.tga': 24},
+    'rows_sha256': 'af1b94da8b8961c8f6a1ef6ce6dacf10959937cc4e13a00c4b4711c4794c1558',
+}
+ENGLAND_ASSET_ROWS_SHA = '4d2d1715b161e3fa913f344b0449f9db73db59b4eb971b94b25cf3b1bc8230ec'
+ENGLAND_ASSET_TARGETS = ('data/ui/unit_info/england/peasants_info.tga', 'data/ui/unit_info/england/spear_militia_info.tga', 'data/ui/unit_info/england/town_militia_info.tga', 'data/unit_models/_units/en_lmail_hmail/town_militia_ug2_lod0.mesh', 'data/unit_models/_units/en_lmail_hmail/town_militia_ug2_lod1.mesh', 'data/unit_models/_units/en_lmail_hmail/town_militia_ug2_lod2.mesh', 'data/unit_models/_units/en_lmail_hmail/town_militia_ug2_lod3.mesh', 'data/unit_models/_units/en_peasant_padded/town_militia_lod0.mesh', 'data/unit_models/_units/en_peasant_padded/town_militia_lod1.mesh', 'data/unit_models/_units/en_peasant_padded/town_militia_lod2.mesh', 'data/unit_models/_units/en_peasant_padded/town_militia_lod3.mesh', 'data/unit_models/_units/en_peasant_padded/town_militia_ug1_lod0.mesh', 'data/unit_models/_units/en_peasant_padded/town_militia_ug1_lod1.mesh', 'data/unit_models/_units/en_peasant_padded/town_militia_ug1_lod2.mesh', 'data/unit_models/_units/en_peasant_padded/town_militia_ug1_lod3.mesh', 'data/unit_sprites/england_Dummy_EN_Spearmen_sprite.spr', 'data/unit_sprites/england_Dummy_EN_Spearmen_sprite_000.texture', 'data/unit_sprites/england_Dummy_EN_Spearmen_sprite_001.texture', 'data/unit_sprites/england_Dummy_EN_Spearmen_ug1_sprite.spr', 'data/unit_sprites/england_Dummy_EN_Spearmen_ug1_sprite_000.texture', 'data/unit_sprites/england_Dummy_EN_Spearmen_ug1_sprite_001.texture', 'data/unit_sprites/england_Dummy_EN_Spearmen_ug2_sprite.spr', 'data/unit_sprites/england_Dummy_EN_Spearmen_ug2_sprite_000.texture', 'data/unit_sprites/england_Dummy_EN_Spearmen_ug2_sprite_001.texture', 'data/unit_sprites/england_Dummy_EN_Spearmen_ug3_sprite.spr', 'data/unit_sprites/england_Dummy_EN_Spearmen_ug3_sprite_000.texture', 'data/unit_sprites/england_Dummy_EN_Spearmen_ug3_sprite_001.texture')
 CORE_VALIDATOR_SHA = '8bc56101712bb1e774e495e8348bce4e922c72c59b73126b4e08125e3e4da587'
 CONTROL_SETTLEMENT_COUNT = 1613
 
@@ -138,15 +148,38 @@ def inherited_manifest(base_manifest, posts, w, m):
     return result
 
 
+def broader_asset_profile():
+    """Only an explicit audited constant can enable the broader projection."""
+    value = BROADER_ASSET_PROFILE
+    require(type(value) is dict and set(value) == {'sha256', 'files', 'bytes', 'suffixes', 'rows_sha256'},
+            'Broader asset projection is disabled until its exact audited profile is bound')
+    require(type(value['sha256']) is str and re.fullmatch('[0-9a-f]{64}', value['sha256'])
+            and value['sha256'] not in {ASSET_MANIFEST_SHA, ENGLAND_ASSET_MANIFEST_SHA}
+            and type(value['rows_sha256']) is str and re.fullmatch('[0-9a-f]{64}', value['rows_sha256'])
+            and type(value['files']) is int and value['files'] > 27
+            and type(value['bytes']) is int and value['bytes'] > 2788338
+            and type(value['suffixes']) is dict and set(value['suffixes']) == {'.mesh', '.spr', '.texture', '.tga'}
+            and all(type(n) is int and n > 0 for n in value['suffixes'].values())
+            and sum(value['suffixes'].values()) == value['files'], 'Invalid exact broader asset profile')
+    return value
+
+
 def asset_rows(value, base_manifest, m):
-    england = value.get('schema') == ENGLAND_ASSET_SCHEMA
-    count, size = (27, 2788338) if england else (26, 2574374)
-    require(value.get('schema') == (ENGLAND_ASSET_SCHEMA if england
-        else 'dlva-london-fixture-finite-C-source-projection/1')
-        and value.get('file_count') == count and value.get('bytes') == size
+    schema = value.get('schema')
+    broader = schema == BROADER_ASSET_SCHEMA
+    england = schema == ENGLAND_ASSET_SCHEMA
+    profile = broader_asset_profile() if broader else None
+    count, size = ((profile['files'], profile['bytes']) if broader
+                   else (27, 2788338) if england else (26, 2574374))
+    expected_schema = (BROADER_ASSET_SCHEMA if broader else ENGLAND_ASSET_SCHEMA if england
+                       else 'dlva-london-fixture-finite-C-source-projection/1')
+    require(schema == expected_schema and value.get('file_count') == count and value.get('bytes') == size
         and value.get('unresolved_required') == [] and type(value.get('files')) is list
-        and len(value['files']) == count, 'Exact finite26/27-file control asset projection required')
-    if england:
+        and len(value['files']) == count, 'Exact finite26/27 or audited broader control asset projection required')
+    if broader:
+        require(value.get('parent_england_manifest_sha256') == ENGLAND_ASSET_MANIFEST_SHA,
+                'Broader asset projection parent pin differs')
+    elif england:
         require(value.get('parent_london_manifest_sha256') == ASSET_MANIFEST_SHA,
                 'England asset projection parent pin differs')
     rows = {}; suffixes = {}; prefixes = {}
@@ -155,21 +188,34 @@ def asset_rows(value, base_manifest, m):
         for end in range(1, len(parts)): prefixes['/'.join(parts[:end]).casefold()] = '/'.join(parts[:end])
     for row in value['files']:
         name = m.relative_path(row['target']); suffix = Path(name).suffix
+        parts = name.split('/')
+        broader_card = (broader and suffix == '.tga' and len(parts) == 5
+            and parts[:3] == ['data', 'ui', 'unit_info']
+            and re.fullmatch('[a-z0-9_]+', parts[3]))
         require((name.startswith('data/unit_models/') and suffix == '.mesh')
             or (name.startswith('data/unit_sprites/') and suffix in {'.spr', '.texture'})
-            or (name.startswith('data/ui/unit_info/england/') and suffix == '.tga'), 'Forbidden control asset target')
+            or (name.startswith('data/ui/unit_info/england/') and suffix == '.tga')
+            or broader_card, 'Forbidden control asset target')
         require(name.casefold() not in {n.casefold() for n in rows}, 'Case-aliased control assets')
         pin = {'bytes': row['source_bytes'], 'sha256': row['source_sha256']}; m.checked_fingerprint(pin)
         match = next((n for n in base_manifest if n.casefold() == name.casefold()), None)
         require(match is None or (match == name and base_manifest[name] == pin), 'Asset would overwrite or alias base')
-        parts = name.split('/')
         for end in range(1, len(parts)):
             parent = '/'.join(parts[:end]); require(parent.casefold() not in prefixes or prefixes[parent.casefold()] == parent,
                 'Asset receiving directory spelling differs from base')
+            prefixes.setdefault(parent.casefold(), parent)
         rows[name] = pin; suffixes[suffix] = suffixes.get(suffix, 0) + 1
-    require(suffixes == {'.mesh': 12, '.spr': 4, '.texture': 8, '.tga': 3 if england else 2}
-            and sum(pin['bytes'] for pin in rows.values()) == size, 'Control asset classes/size differ')
-    if england:
+    expected_suffixes = (profile['suffixes'] if broader
+                        else {'.mesh': 12, '.spr': 4, '.texture': 8, '.tga': 3 if england else 2})
+    require(suffixes == expected_suffixes and sum(pin['bytes'] for pin in rows.values()) == size,
+            'Control asset classes/size differ')
+    if broader:
+        require(all(name in rows for name in ENGLAND_ASSET_TARGETS), 'Broader projection omitted inherited England assets')
+        inherited = {name: rows[name] for name in ENGLAND_ASSET_TARGETS}
+        require(fp(encode(inherited))['sha256'] == ENGLAND_ASSET_ROWS_SHA,
+                'Broader projection changed inherited England assets')
+        require(fp(encode(rows))['sha256'] == profile['rows_sha256'], 'Broader asset target/pin map differs')
+    elif england:
         require(rows.get(PEASANTS_INFO) == PEASANTS_INFO_PIN, 'Exact English Peasants info pin required')
         inherited = {name: pin for name, pin in rows.items() if name != PEASANTS_INFO}
         require(fp(encode(inherited))['sha256'] == LONDON_ASSET_ROWS_SHA,
@@ -191,6 +237,9 @@ def assets_input(variant, path, expected_sha, projection, base_manifest, w, m, i
                 and ENGLAND_ASSET_MANIFEST_SHA != ASSET_MANIFEST_SHA,
                 'England asset manifest constant is not a distinct exact pin')
         approved[ENGLAND_ASSET_MANIFEST_SHA] = ENGLAND_ASSET_SCHEMA
+    if BROADER_ASSET_PROFILE is not None:
+        profile = broader_asset_profile()
+        approved[profile['sha256']] = BROADER_ASSET_SCHEMA
     require(path is not None and expected_sha in approved and projection is not None,
             'I requires an exact pinned materialized control asset projection')
     path, raw = m.checked_read(path); require(fp(raw)['sha256'] == expected_sha, 'Control asset manifest differs')

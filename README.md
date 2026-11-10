@@ -1,5 +1,12 @@
 # Deus Lo Vult: Ascendance - current1180 development build
 
+The [England Defence20 source option](integration/playability-controls-20261110/england-defence20/README.md)
+retains the exact later beta control that passed three idle rounds and a full
+save/process restart/reload with all21 English holdings and20 added garrisons
+intact. Its evidence, original build identity and limitations are bound together;
+it is not a whole-campaign or every-settlement-commander acceptance. The
+installed test mod was restored to I-03 after testing.
+
 Use **`tools/build_current_1180.py`** for the current map and campaign source.
 [Build instructions](profiles/1180-observed/README.md) cover the exact native
 profile,retained donor inputs and one new-output workflow. The full cold build

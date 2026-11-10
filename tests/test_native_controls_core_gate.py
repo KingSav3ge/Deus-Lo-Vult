@@ -416,5 +416,212 @@ class Finite27OwnershipTransitionTests(unittest.TestCase):
         self.assertFalse(self.args.transaction_new.exists());self.assertEqual(p.read_bytes(),b'user art')
 
 
+
+class BroaderDisabledProfileTests(unittest.TestCase):
+    def test_unbound_broader_rows_fail_closed(self):
+        with patch.object(t, 'BROADER_ASSET_PROFILE', None):
+            with self.assertRaisesRegex(ValueError, 'disabled'):
+                t.asset_rows({'schema': t.BROADER_ASSET_SCHEMA}, {}, types.SimpleNamespace())
+
+    def test_unbound_broader_raw_pin_is_not_admitted(self):
+        with patch.object(t, 'BROADER_ASSET_PROFILE', None):
+            with self.assertRaisesRegex(ValueError, 'I requires'):
+                t.assets_input('I', Path('unread'), 'f'*64, Path('unread'), {}, None, None, {})
+
+    def test_incomplete_broader_profile_is_not_admitted(self):
+        with patch.object(t, 'BROADER_ASSET_PROFILE', {'sha256': 'f'*64}):
+            with self.assertRaisesRegex(ValueError, 'disabled'):
+                t.assets_input('I', Path('unread'), 'f'*64, Path('unread'), {}, None, None, {})
+
+    def test_old27_target_set_is_exactly_bound(self):
+        self.assertEqual(len(t.ENGLAND_ASSET_TARGETS), 27)
+        self.assertEqual(len(set(t.ENGLAND_ASSET_TARGETS)), 27)
+        self.assertEqual(t.ENGLAND_ASSET_ROWS_SHA,
+            '4d2d1715b161e3fa913f344b0449f9db73db59b4eb971b94b25cf3b1bc8230ec')
+
+
+BROADER_FIXTURE = ROOT / 'reviews/native-controls/broader341-assets-01/ASSET-PROJECTION-130.json'
+BROADER_PROJECTION = ROOT / 'inputs/broader341-assets-130/asset-projection'
+
+
+@unittest.skipUnless(BROADER_FIXTURE.is_file() and ENGLAND_FIXTURE.is_file()
+    and LONDON_FIXTURE.is_file() and BROADER_PROJECTION.is_dir(),
+    'Exact admitted finite 26/27/130 C-source fixtures unavailable')
+class Finite130AssetMetadataTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.raw = BROADER_FIXTURE.read_bytes(); cls.value = json.loads(cls.raw)
+        cls.old27 = json.loads(ENGLAND_FIXTURE.read_bytes())
+        cls.old26 = json.loads(LONDON_FIXTURE.read_bytes())
+        if t.fp(cls.raw) != {'bytes': 262642, 'sha256': t.BROADER_ASSET_PROFILE['sha256']}:
+            raise AssertionError('Broader fixture drift')
+        cls.w, cls.m, _ = t.tools(STAGE)
+
+    def rows(self, value=None, base=None):
+        return t.asset_rows(self.value if value is None else value, {} if base is None else base, self.m)
+
+    def changed_new(self, **fields):
+        value = copy.deepcopy(self.value)
+        next(row for row in value['files'] if row['target'] not in t.ENGLAND_ASSET_TARGETS).update(fields)
+        return value
+
+    def test_exact_130_retains_both_old_profiles_and_finite_full_map(self):
+        rows = self.rows(); old27 = self.rows(self.old27); old26 = self.rows(self.old26)
+        self.assertEqual(len(rows), 130); self.assertEqual(sum(p['bytes'] for p in rows.values()), 12490548)
+        self.assertEqual({n: rows[n] for n in old27}, old27)
+        self.assertEqual({n: rows[n] for n in old26}, old26)
+        self.assertEqual(t.fp(t.encode(rows))['sha256'],
+            'af1b94da8b8961c8f6a1ef6ce6dacf10959937cc4e13a00c4b4711c4794c1558')
+
+    def test_parent_or_unresolved_requirement_refused(self):
+        for field, value in [('parent_england_manifest_sha256', '0'*64), ('unresolved_required', ['missing'])]:
+            changed = copy.deepcopy(self.value); changed[field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError): self.rows(changed)
+
+    def test_changed_old27_or_omitted_old27_refused(self):
+        for field, value in [('source_sha256', '0'*64), ('target', 'data/ui/unit_info/england/replaced.tga')]:
+            changed = copy.deepcopy(self.value)
+            next(row for row in changed['files'] if row['target'] == t.PEASANTS_INFO)[field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'inherited England'): self.rows(changed)
+
+    def test_new_pin_or_same_class_target_substitution_refused(self):
+        name = next(row['target'] for row in self.value['files'] if row['target'] not in t.ENGLAND_ASSET_TARGETS)
+        substituted = str(Path(name).with_name('unreviewed' + Path(name).suffix)).replace('\\', '/')
+        for fields in [{'source_sha256': '0'*64}, {'target': substituted}]:
+            with self.subTest(fields=fields), self.assertRaisesRegex(ValueError, 'target/pin map'):
+                self.rows(self.changed_new(**fields))
+
+    def test_extra_count_executable_table_and_card_namespace_refused(self):
+        for name in ['data/run.exe', 'data/export_descr_unit.txt', 'data/ui/units/france/unreviewed.tga']:
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'Forbidden'):
+                self.rows(self.changed_new(target=name))
+        changed = copy.deepcopy(self.value); changed['files'].append(copy.deepcopy(changed['files'][-1]))
+        with self.assertRaisesRegex(ValueError, 'Exact finite'): self.rows(changed)
+
+    def test_case_alias_directory_alias_and_base_overwrite_refused(self):
+        changed = copy.deepcopy(self.value); changed['files'][-1]['target'] = changed['files'][0]['target']
+        with self.assertRaisesRegex(ValueError, 'Case-aliased'): self.rows(changed)
+        changed = self.changed_new(target='data/ui/unit_info/France/same.tga')
+        with self.assertRaisesRegex(ValueError, 'Forbidden'): self.rows(changed)
+        name = next(row['target'] for row in self.value['files'] if row['target'] not in t.ENGLAND_ASSET_TARGETS)
+        with self.assertRaisesRegex(ValueError, 'overwrite or alias'):
+            self.rows(base={name: {'bytes': 1, 'sha256': '0'*64}})
+        with self.assertRaisesRegex(ValueError, 'directory spelling'):
+            self.rows(base={'data/ui/unit_info/England/existing.tga': {'bytes': 1, 'sha256': '0'*64}})
+
+    def test_new_new_parent_case_alias_refused_before_map_digest(self):
+        changed = copy.deepcopy(self.value)
+        meshes = [row for row in changed['files'] if row['target'].endswith('.mesh')
+                  and row['target'] not in t.ENGLAND_ASSET_TARGETS]
+        # A differently cased _units directory may not create a second namespace.
+        meshes[-1]['target'] = meshes[-1]['target'].replace('/_units/', '/_UNITS/')
+        with self.assertRaisesRegex(ValueError, 'directory spelling'): self.rows(changed)
+
+    def test_identical_existing_rows_are_preserved(self):
+        rows = self.rows()
+        self.assertEqual(self.rows(base=rows), rows)
+
+    def test_exact_projection_only_reads_manifest_and_130_materialized_files(self):
+        with patch.object(self.m, 'checked_read', wraps=self.m.checked_read) as read:
+            spec, payload = t.assets_input('I', BROADER_FIXTURE, t.BROADER_ASSET_PROFILE['sha256'],
+                BROADER_PROJECTION, {}, self.w, self.m, {})
+        self.assertEqual(len(payload), 130); self.assertFalse(spec['original_provider_reads'])
+        expected = {BROADER_FIXTURE.resolve(), *((BROADER_PROJECTION/n).resolve() for n in payload)}
+        self.assertEqual({Path(c.args[0]).resolve() for c in read.call_args_list}, expected)
+        self.assertEqual(len(read.call_args_list), 131)
+
+    def test_wrong_raw_sha_schema_and_other_variants_refused(self):
+        with self.assertRaisesRegex(ValueError, 'manifest differs'):
+            t.assets_input('I', BROADER_FIXTURE, t.ENGLAND_ASSET_MANIFEST_SHA,
+                BROADER_PROJECTION, {}, self.w, self.m, {})
+        changed = copy.deepcopy(self.value); changed['schema'] = t.ENGLAND_ASSET_SCHEMA; raw = t.encode(changed)
+        # Pin spoofing in a test must still encounter the independent schema guard.
+        with patch.object(self.m, 'checked_read', return_value=(BROADER_FIXTURE.resolve(), raw)), \
+             patch.object(t, 'fp', return_value={'bytes': len(raw), 'sha256': t.BROADER_ASSET_PROFILE['sha256']}):
+            with self.assertRaisesRegex(ValueError, 'schema/pin'):
+                t.assets_input('I', BROADER_FIXTURE, t.BROADER_ASSET_PROFILE['sha256'],
+                    BROADER_PROJECTION, {}, self.w, self.m, {})
+        for variant in ['B', 'L', 'G']:
+            with self.subTest(variant=variant), self.assertRaisesRegex(ValueError, 'cannot select'):
+                t.assets_input(variant, BROADER_FIXTURE, t.BROADER_ASSET_PROFILE['sha256'],
+                    BROADER_PROJECTION, {}, self.w, self.m, {})
+
+
+class Finite130OwnershipTransitionTests(unittest.TestCase):
+    setUp = fixture_tests.AssetTransitionTests.setUp
+    tearDown = fixture_tests.AssetTransitionTests.tearDown
+    setup_I = fixture_tests.AssetTransitionTests.setup_I
+    run_assets = fixture_tests.AssetTransitionTests.run_assets
+    assert_unmanaged_exact = fixture_tests.AssetTransitionTests.assert_unmanaged_exact
+
+    def setup_130(self, preexisting=False):
+        rows = self.setup_I(); self.old26 = set(rows); self.extra_raw = {}
+        for index in range(104):
+            name = (t.PEASANTS_INFO if index == 0 else
+                    'data/ui/unit_info/france/synthetic_extra_' + str(index) + '.tga')
+            raw = ('synthetic transition-only asset ' + str(index)).encode()
+            self.extra_raw[name] = raw; rows[name] = fixture_tests.t.fp(raw); self.c['payload'][name] = raw
+            self.c['plan']['expected_manifest'][name] = rows[name]
+            if preexisting:
+                path = self.target/name; path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(raw)
+        self.c['plan']['expected_manifest_binding'] = fixture_tests.w.binding(self.c['plan']['expected_manifest'], fixture_tests.m)
+        return rows
+
+    def prepare_older(self, count):
+        self.previous_plan = copy.deepcopy(self.c['plan'])
+        raw = (self.target/fixture_tests.w.RECEIPT).read_bytes(); self.previous_applied = json.loads(raw)
+        self.c.update(current_raw=raw, current_manifest=self.previous_plan['expected_manifest'],
+            predecessor={'variant': 'I', 'schema': fixture_tests.t.APPLIED_SCHEMA})
+        self.c['plan'] = copy.deepcopy(self.previous_plan)
+        retained = self.old26 | ({t.PEASANTS_INFO} if count == 27 else set())
+        self.removed = set(self.extra_raw) - retained
+        for name in self.removed:
+            self.c['plan']['assets']['new_control_owned_candidates'].pop(name)
+            self.c['plan']['expected_manifest'].pop(name); self.c['payload'].pop(name)
+        self.c['plan']['expected_manifest_binding'] = fixture_tests.w.binding(self.c['plan']['expected_manifest'], fixture_tests.m)
+        self.args.transaction_new = self.txroot/('I130-to-I' + str(count))
+
+    def check_owned_reset(self, count):
+        rows = self.setup_130(); self.assertEqual(len(rows), 130); self.run_assets()
+        self.prepare_older(count); self.run_assets(); recovery = self.args.transaction_new/'deactivated-assets'
+        recovered = {p.relative_to(recovery).as_posix() for p in recovery.rglob('*') if p.is_file()}
+        self.assertEqual(recovered, self.removed); self.assertEqual(len(recovered), 130-count)
+        for name, pin in rows.items():
+            path = recovery/name if name in self.removed else self.target/name
+            self.assertEqual(fixture_tests.w.fingerprint_file(path), pin)
+            if name in self.removed: self.assertFalse((self.target/name).exists())
+        self.assert_unmanaged_exact()
+
+    def test_owned_130_to27_recovers_only_103_extras(self): self.check_owned_reset(27)
+
+    def test_owned_130_to26_recovers_only_104_extras(self): self.check_owned_reset(26)
+
+    def test_preexisting_identical_130_extras_preserved_on27_reset(self):
+        self.setup_130(preexisting=True); mtimes = {n: (self.target/n).stat().st_mtime_ns for n in self.extra_raw}
+        self.run_assets(); self.prepare_older(27); self.run_assets()
+        self.assertFalse((self.args.transaction_new/'deactivated-assets').exists())
+        for name, raw in self.extra_raw.items():
+            self.assertEqual((self.target/name).read_bytes(), raw)
+            self.assertEqual((self.target/name).stat().st_mtime_ns, mtimes[name])
+        self.assert_unmanaged_exact()
+
+    def test_corrupt_or_missing_owned_extra_refused_before_transaction(self):
+        self.setup_130(); self.run_assets(); self.prepare_older(26)
+        name = next(iter(self.removed)); path = self.target/name; original = path.read_bytes()
+        for state in ['corrupt', 'missing']:
+            if state == 'corrupt': path.write_bytes(b'user-edited art')
+            else: path.unlink()
+            with self.subTest(state=state), self.assertRaises(ValueError): self.run_assets()
+            self.assertFalse(self.args.transaction_new.exists())
+            self.assertEqual((self.target/fixture_tests.w.RECEIPT).read_bytes(), self.c['current_raw'])
+            path.write_bytes(original)
+
+    def test_conflicting_unmanaged_extra_never_overwritten(self):
+        self.setup_130(); name = next(iter(self.extra_raw)); path = self.target/name
+        path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(b'unmanaged user art')
+        with self.assertRaisesRegex(ValueError, 'Different-hash'): self.run_assets()
+        self.assertFalse(self.args.transaction_new.exists()); self.assertEqual(path.read_bytes(), b'unmanaged user art')
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

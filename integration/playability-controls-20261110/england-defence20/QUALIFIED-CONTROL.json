@@ -1,0 +1,97 @@
+{
+  "schema": "dlva-native-qualified-bounded-control/1",
+  "id": "england-defence20-1180-20261110",
+  "status": "QUALIFIED_FOR_RECORDED_THREE_IDLE_ROUNDS_AND_RESTART_RELOAD_ONLY",
+  "beta_ready": false,
+  "component": {
+    "path": "COMPONENT.json",
+    "sha256": "b811c38ad8d1ba741209d3169c5e2f8b74fe1798ae31c740c21b06eb41451132"
+  },
+  "assets": {
+    "manifest": "ASSET-PROJECTION-27.json",
+    "sha256": "4ed08b3dae618d7544a67c90dda334dd93ab0b9397ec170e1e45df626790e5ba",
+    "files": 27,
+    "bytes": 2788338
+  },
+  "foundation_receipt_sha256": "43e5d4bfdebe4144a548d263720e0b979d804b6b2019394d9fe8e94925a0b636",
+  "original_source_commit": "db7562188eb9cc83c46c87f0d24cdffbb441a5ae",
+  "original_helper_sha256": "7f489d8e12137603b9ccf687f1d7fe1ebb47983e7ed8799aa3ad6c166cffd84c",
+  "original_control_plan_sha256": "9326d450db6c3c143d4bb48d7c95f79434758262b60d59e78c21b3c28d4b3165",
+  "native_applied_receipt_sha256": "39d5f743a85347da185c36a8fdab03003543e79845a69185e31769ec71a78a45",
+  "managed_manifest_binding": {
+    "files": 18848,
+    "bytes": 6008737080,
+    "sha256": "8c9c73c01e93b49c29b363b11fade975af96dce03ccebd43e84019dfd691bee2"
+  },
+  "controlled_postimages": {
+    "descr_strat.txt": {
+      "bytes": 335787,
+      "sha256": "8d70ffe9ef2c50a261f7ac5e962f71a8445dde4a15a7a16177515a1329f90b16"
+    },
+    "campaign_script.txt": {
+      "bytes": 4127,
+      "sha256": "6c2515b212645b4da0fd91393033b3100d84a9b634a69f7fec6aa31cdbee0955"
+    }
+  },
+  "native_observations": {
+    "fresh_english_sites": 21,
+    "new_peasants_garrisons": 20,
+    "men_per_added_company": 200,
+    "idle_rounds": 3,
+    "all_english_holdings_retained_each_round": true,
+    "english_riots_or_losses_in_complete_logs": false,
+    "full_process_restart_reload": true,
+    "final_date": "Winter1181",
+    "final_treasury": 27705,
+    "final_upkeep": 1687,
+    "live_named_characters": 1
+  },
+  "save": {
+    "name": "ed20r2.sav",
+    "bytes": 9254283,
+    "sha256": "1c020fca06d7f269c4549f21e3797cef21cc2da59b39b518490c01ab10f4452c",
+    "copied_into_source": false
+  },
+  "native_evidence": {
+    "result": {
+      "path": "NATIVE-RESULT.md",
+      "sha256": "1877bbdfc46d6df73de50da642d9049040898e0bebf0ce928ea15e865855565c"
+    },
+    "restoration": {
+      "path": "FINAL-INDEPENDENT-VERIFICATION.json",
+      "sha256": "a989b22e00d9a0d5da9dec8aa40f9b97a113580d54acb5c729e212b76558ff21"
+    },
+    "session02_log_sha256": "569f33daa8f501f148e711b642aa69241d6ff6f38336e6002f3c606b12d84562",
+    "original_evidence_root": "C:\\Users\\ian_c\\Documents\\DLVA\\work\\beta-integration-20261109\\native-controls\\ENGLAND-DEFENCE-20"
+  },
+  "restoration_observation": {
+    "england20_currently_installed": false,
+    "restored_control": "I-03",
+    "observed_restored_receipt_sha256": "6785c1b924b26c1021f61e86a2a1ce40f02bb716554ed9cba4a70a8c66e2bd94",
+    "must_reverify_current_preimage_before_any_future_apply": true
+  },
+  "source_coverage": {
+    "sites": 1613,
+    "military_covered": 82,
+    "military_gaps": 1531,
+    "persistent_commander_holds": 1551
+  },
+  "limits": [
+    "No all-settlement commander or noble qualification;20 new sites show No overseer",
+    "Implicit military-captain identity remains unknown",
+    "No battle/combat qualification from this test",
+    "Only three rounds; Rouen order declined87to82 and Saintes120to105",
+    "Calendar remains0.50; no4tpy activation",
+    "Historical1180 ownership and wider faction troop coverage incomplete",
+    "Inherited model/HUD/white-map issues remain; no diagnostic suppression"
+  ],
+  "engine": {
+    "bytes": 43486720,
+    "path": "M2EX.exe",
+    "sha256": "4a4e204658a80067be9af737e4357a67b9109dc284f0c8df78acc12163cd408d"
+  },
+  "cfg": {
+    "bytes": 288,
+    "sha256": "d961bb9e63abb4f41fb57714614a2ce5d53a2aee6710aaf24a2c620656a7cc71"
+  }
+}
