@@ -27,6 +27,15 @@ PLAN = 'CONTROL-PLAN.json'
 APPLIED_SCHEMA = 'dlva-native-control-applied-receipt/1'
 RUNTIME = Path(r'C:\Program Files (x86)\Steam\steamapps\common\Medieval II Total War\mods\Deus_Lo_Vult_Ascendance_Beta_1180')
 ASSET_MANIFEST_SHA = 'e9ca6bd9e0073a4cfcbb99cbb19b2480a746dfc8023cb3ba7b4429487675f5bf'
+# Exactly the reviewed English Peasants info image plus the preserved London26.
+ENGLAND_ASSET_MANIFEST_SHA = '4ed08b3dae618d7544a67c90dda334dd93ab0b9397ec170e1e45df626790e5ba'
+ENGLAND_ASSET_SCHEMA = 'dlva-england-starter-finite-C-source-projection/1'
+LONDON_ASSET_ROWS_SHA = '996b92f4bf3bba5c18e624b85087ad9c5cf7034897de4c57349cbb07918a4576'
+PEASANTS_INFO = 'data/ui/unit_info/england/peasants_info.tga'
+PEASANTS_INFO_PIN = {'bytes': 213964,
+    'sha256': 'ff06c83c63b3399d0f96ab006bebe3115012c99c41da39e0d5e1025741e02a33'}
+CORE_VALIDATOR_SHA = '8bc56101712bb1e774e495e8348bce4e922c72c59b73126b4e08125e3e4da587'
+CONTROL_SETTLEMENT_COUNT = 1613
 
 
 def require(ok, message):
@@ -47,7 +56,27 @@ def tools(repo):
     w = types.ModuleType('control_source_verifier'); w.__file__ = str(path)
     exec(compile(raw, str(path), 'exec'), w.__dict__)
     m, merge_path, merge_raw = w.load_merger(Path(repo) / 'tools/merge_1180_beta_components.py')
-    return w, m, {path.resolve(): raw, merge_path: merge_raw}
+    # The portable startup-rank guard travels with this producer, while the
+    # frozen source wrapper remains rooted at the selected repository.
+    core_path, core_raw = m.checked_read(Path(__file__).absolute().with_name('validate_settlement_cores.py'))
+    require(fp(core_raw)['sha256'] == CORE_VALIDATOR_SHA, 'Pinned settlement core validator differs')
+    core = types.ModuleType('control_settlement_core_validator'); core.__file__ = str(core_path)
+    exec(compile(core_raw, str(core_path), 'exec'), core.__dict__)
+    w._native_control_core_validator = core
+    return w, m, {path.resolve(): raw, merge_path: merge_raw, core_path: core_raw}
+
+
+def validate_desired_cores(payload, w):
+    """Reject invalid desired startup cores in this exact sealed control frame.
+
+    Construction settlement_min is deliberately not used as a startup rank.
+    The guard proves source compatibility only, not native parsing/rendering.
+    """
+    report = w._native_control_core_validator.validate_all_cores(payload[SCENE], strict=False)
+    require(report['settlements'] == CONTROL_SETTLEMENT_COUNT,
+            'Desired scene must retain exactly1613 settlement records')
+    require(report['compatible'], 'Desired settlement core incompatibility: ' + json.dumps(report['errors'], sort_keys=True))
+    return report
 
 
 def clean_identity(value):
@@ -110,10 +139,16 @@ def inherited_manifest(base_manifest, posts, w, m):
 
 
 def asset_rows(value, base_manifest, m):
-    require(value.get('schema') == 'dlva-london-fixture-finite-C-source-projection/1'
-        and value.get('file_count') == 26 and value.get('bytes') == 2574374
+    england = value.get('schema') == ENGLAND_ASSET_SCHEMA
+    count, size = (27, 2788338) if england else (26, 2574374)
+    require(value.get('schema') == (ENGLAND_ASSET_SCHEMA if england
+        else 'dlva-london-fixture-finite-C-source-projection/1')
+        and value.get('file_count') == count and value.get('bytes') == size
         and value.get('unresolved_required') == [] and type(value.get('files')) is list
-        and len(value['files']) == 26, 'Exact finite26-file London asset projection required')
+        and len(value['files']) == count, 'Exact finite26/27-file control asset projection required')
+    if england:
+        require(value.get('parent_london_manifest_sha256') == ASSET_MANIFEST_SHA,
+                'England asset projection parent pin differs')
     rows = {}; suffixes = {}; prefixes = {}
     for name in base_manifest:
         parts = name.split('/')
@@ -132,8 +167,13 @@ def asset_rows(value, base_manifest, m):
             parent = '/'.join(parts[:end]); require(parent.casefold() not in prefixes or prefixes[parent.casefold()] == parent,
                 'Asset receiving directory spelling differs from base')
         rows[name] = pin; suffixes[suffix] = suffixes.get(suffix, 0) + 1
-    require(suffixes == {'.mesh': 12, '.spr': 4, '.texture': 8, '.tga': 2}
-            and sum(pin['bytes'] for pin in rows.values()) == 2574374, 'London asset classes/size differ')
+    require(suffixes == {'.mesh': 12, '.spr': 4, '.texture': 8, '.tga': 3 if england else 2}
+            and sum(pin['bytes'] for pin in rows.values()) == size, 'Control asset classes/size differ')
+    if england:
+        require(rows.get(PEASANTS_INFO) == PEASANTS_INFO_PIN, 'Exact English Peasants info pin required')
+        inherited = {name: pin for name, pin in rows.items() if name != PEASANTS_INFO}
+        require(fp(encode(inherited))['sha256'] == LONDON_ASSET_ROWS_SHA,
+                'England projection changed inherited London assets')
     names = {n.casefold() for n in base_manifest} | {n.casefold() for n in rows}
     require(all('/'.join(name.split('/')[:i]) not in names for name in names for i in range(1, len(name.split('/')))),
             'Asset file/directory prefix collision')
@@ -144,12 +184,21 @@ def assets_input(variant, path, expected_sha, projection, base_manifest, w, m, i
     if variant != 'I':
         require(path is None and expected_sha is None and projection is None, 'B/L/G cannot select I-only assets')
         return None, {}
-    require(path is not None and expected_sha == ASSET_MANIFEST_SHA and projection is not None,
-            'I requires the exact pinned materialized London asset projection')
-    path, raw = m.checked_read(path); require(fp(raw)['sha256'] == ASSET_MANIFEST_SHA, 'London asset manifest differs')
+    approved = {ASSET_MANIFEST_SHA: 'dlva-london-fixture-finite-C-source-projection/1'}
+    if ENGLAND_ASSET_MANIFEST_SHA is not None:
+        require(type(ENGLAND_ASSET_MANIFEST_SHA) is str
+                and re.fullmatch('[0-9a-f]{64}', ENGLAND_ASSET_MANIFEST_SHA)
+                and ENGLAND_ASSET_MANIFEST_SHA != ASSET_MANIFEST_SHA,
+                'England asset manifest constant is not a distinct exact pin')
+        approved[ENGLAND_ASSET_MANIFEST_SHA] = ENGLAND_ASSET_SCHEMA
+    require(path is not None and expected_sha in approved and projection is not None,
+            'I requires an exact pinned materialized control asset projection')
+    path, raw = m.checked_read(path); require(fp(raw)['sha256'] == expected_sha, 'Control asset manifest differs')
+    value = m.parse_json(raw)
+    require(value.get('schema') == approved[expected_sha], 'Control asset manifest schema/pin differ')
     inputs[path] = raw; root = w.plain(projection); w.no_game_ancestor(root)
     require(root.anchor.casefold() == Path('C:/').anchor.casefold(), 'Only materialized C projection inputs permitted')
-    rows = asset_rows(m.parse_json(raw), base_manifest, m)
+    rows = asset_rows(value, base_manifest, m)
     payload = {name: read_pin(root / name, pin, m, inputs) for name, pin in rows.items()}
     return {'manifest': {'path': str(path), **fp(raw)}, 'projection_root': str(root), 'files': rows,
         'new_control_owned_candidates': {n: p for n, p in rows.items() if n not in base_manifest},
@@ -186,6 +235,7 @@ def seal(args):
         inputs[p] = raw; component = m.parse_json(raw)
         component_spec = {'path': str(p), **fp(raw), 'id': component['id']}
     payload, proof = variant_payload(args.variant, base, originals, component, w, m)
+    validate_desired_cores(payload, w)
     assets, asset_payload = assets_input(args.variant, args.assets_manifest, args.assets_manifest_sha256,
         args.asset_projection, base_receipt['final_manifest'], w, m, inputs)
     expected = inherited_manifest(base_receipt['final_manifest'], {n: fp(b) for n, b in payload.items()}, w, m)
@@ -226,7 +276,7 @@ def seal(args):
             'managed_files': len(expected), 'sparse_files': len(sparse_payload), 'native_tests': 'UNRUN', 'beta_ready': False}
 
 
-def load_plan(path, expected_sha, base, base_raw, base_receipt, originals, w, m, inputs):
+def _load_plan_verified(path, expected_sha, base, base_raw, base_receipt, originals, w, m, inputs):
     path, raw = m.checked_read(path); require(fp(raw)['sha256'] == expected_sha, 'Control plan pin differs')
     w.no_game_ancestor(path.parent)
     inputs[path] = raw; plan = m.parse_json(raw)
@@ -264,6 +314,38 @@ def load_plan(path, expected_sha, base, base_raw, base_receipt, originals, w, m,
     # Producer is provenance, never executed through this recorded path.
     producer_proof(plan['producer'], plan['source_execution'], w, m, inputs)
     return plan, raw, {**payload, **asset_payload}
+
+
+def load_plan(path, expected_sha, base, base_raw, base_receipt, originals, w, m, inputs):
+    """Load a desired control only after complete proof and startup-core checks."""
+    result = _load_plan_verified(path, expected_sha, base, base_raw, base_receipt, originals, w, m, inputs)
+    validate_desired_cores(result[2], w)
+    return result
+
+
+def _load_predecessor_plan(path, expected_sha, base, base_raw, base_receipt, originals,
+                           w, m, inputs, *, applied_raw, applied_sha):
+    """Read an exact applied predecessor for recovery; never a desired target.
+
+    A failed historical core may be read, but its recipe, producer, all sparse
+    bytes, managed manifest and applied receipt must still match exactly.
+    prepare_transition additionally verifies the actual managed tree and no
+    game process before any write. There is no desired-core CLI waiver.
+    """
+    require(fp(applied_raw)['sha256'] == applied_sha, 'Predecessor applied receipt pin differs')
+    result = _load_plan_verified(path, expected_sha, base, base_raw, base_receipt, originals, w, m, inputs)
+    plan, plan_raw, _ = result
+    current = m.parse_json(applied_raw)
+    require(current.get('schema') == APPLIED_SCHEMA and current.get('status') == 'APPLIED_VERIFIED'
+        and current.get('source_control_plan') == fp(plan_raw)
+        and current.get('variant') == plan['variant'] and current.get('base_receipt') == fp(base_raw)
+        and current.get('engine') == w.ENGINE and current.get('cfg') == w.BETA_CFG_PIN
+        and current.get('managed_manifest') == plan['expected_manifest']
+        and current.get('managed_manifest_binding') == plan['expected_manifest_binding']
+        and current.get('native_tests') == 'UNRUN' and current.get('native_activation') == 'TEST_CONTROL_ONLY'
+        and current.get('beta_ready') is False,
+        'Predecessor receipt is not the exact known source-control state')
+    return result
 
 
 def no_game_processes():
@@ -352,8 +434,9 @@ def prepare_transition(args):
     else:
         require(args.current_plan is not None and args.current_plan_sha256 is not None,
                 'Applied predecessor requires its exact source control plan')
-        current_plan, current_plan_raw, _ = load_plan(args.current_plan, args.current_plan_sha256,
-            base, base_raw, base_receipt, originals, w, m, inputs)
+        current_plan, current_plan_raw, _ = _load_predecessor_plan(args.current_plan, args.current_plan_sha256,
+            base, base_raw, base_receipt, originals, w, m, inputs,
+            applied_raw=current_raw, applied_sha=args.current_receipt_sha256)
         current = m.parse_json(current_raw)
         require(current.get('schema') == APPLIED_SCHEMA and current.get('status') == 'APPLIED_VERIFIED'
             and current.get('source_control_plan') == fp(current_plan_raw)
