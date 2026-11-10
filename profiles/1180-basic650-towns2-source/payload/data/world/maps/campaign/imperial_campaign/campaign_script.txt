@@ -1,0 +1,126 @@
+script
+
+; DLVA census qualification only: phase 0 is frozen initial snapshot.
+; phase 1 = local England turn start; phase 2 = local England turn end.
+declare_counter dlva_init_eng_chars
+declare_counter dlva_init_reb_chars
+declare_counter dlva_init_lon_units
+declare_counter dlva_init_lon_pop
+declare_counter dlva_init_eng_towns
+declare_counter dlva_init_eng_cash
+declare_counter dlva_live_eng_chars
+declare_counter dlva_live_york_units
+declare_counter dlva_live_york_men
+declare_counter dlva_live_rouen_units
+declare_counter dlva_live_rouen_men
+declare_counter dlva_cen_phase
+declare_counter dlva_cen_seq
+declare_counter dlva_cen_epoch
+set_counter dlva_cen_phase 0
+set_counter dlva_cen_seq 0
+set_counter dlva_cen_epoch -777
+get_counter dlva_cen_epoch turn
+set_counter dlva_live_eng_chars -777
+set_counter dlva_live_york_units -777
+set_counter dlva_live_york_men -777
+set_counter dlva_live_rouen_units -777
+set_counter dlva_live_rouen_men -777
+set_counter dlva_init_eng_chars -777
+get_counter dlva_init_eng_chars num_characters england
+set_counter dlva_init_reb_chars -777
+get_counter dlva_init_reb_chars num_characters slave
+set_counter dlva_init_lon_units -777
+get_counter dlva_init_lon_units garrison_units London
+set_counter dlva_init_lon_pop -777
+get_counter dlva_init_lon_pop population London
+set_counter dlva_init_eng_towns -777
+get_counter dlva_init_eng_towns num_settlements england
+set_counter dlva_init_eng_cash -777
+get_counter dlva_init_eng_cash treasury england
+console_command show_counters
+; Initial values are not later live totals.
+
+
+set_event_counter governor_present 0
+
+monitor_event PreFactionTurnStart FactionIsLocal
+
+	set_event_counter is_the_ai 0
+	
+end_monitor
+
+monitor_event PreFactionTurnStart not FactionIsLocal
+
+	set_event_counter is_the_ai 1
+	
+end_monitor   
+
+; DLVA selected-settlement governor context: no global level/rank bypass.
+monitor_event SettlementSelected GovernorInResidence
+and FactionIsLocal
+	set_event_counter governor_present 1
+end_monitor
+
+monitor_event SettlementSelected not GovernorInResidence
+and FactionIsLocal
+	set_event_counter governor_present 0
+end_monitor
+
+monitor_event SettlementPanelOpen GovernorInResidence
+and FactionIsLocal
+	set_event_counter governor_present 1
+end_monitor
+
+monitor_event SettlementPanelOpen not GovernorInResidence
+and FactionIsLocal
+	set_event_counter governor_present 0
+end_monitor
+
+monitor_event ButtonPressed ButtonPressed end_turn
+	set_event_counter governor_present 1
+end_monitor
+
+monitor_event FactionTurnEnd FactionIsLocal
+	set_event_counter governor_present 1
+end_monitor
+
+monitor_event FactionTurnStart FactionIsLocal
+and FactionType england
+	inc_counter dlva_cen_seq 1
+	set_counter dlva_cen_phase 1
+	set_counter dlva_cen_epoch -777
+	get_counter dlva_cen_epoch turn
+	set_counter dlva_live_eng_chars -777
+	get_counter dlva_live_eng_chars num_characters england
+	set_counter dlva_live_york_units -777
+	get_counter dlva_live_york_units garrison_units York
+	set_counter dlva_live_york_men -777
+	get_counter dlva_live_york_men garrison_soldiers York
+	set_counter dlva_live_rouen_units -777
+	get_counter dlva_live_rouen_units garrison_units Rouen
+	set_counter dlva_live_rouen_men -777
+	get_counter dlva_live_rouen_men garrison_soldiers Rouen
+	console_command show_counters
+end_monitor
+
+monitor_event FactionTurnEnd FactionIsLocal
+and FactionType england
+	inc_counter dlva_cen_seq 1
+	set_counter dlva_cen_phase 2
+	set_counter dlva_cen_epoch -777
+	get_counter dlva_cen_epoch turn
+	set_counter dlva_live_eng_chars -777
+	get_counter dlva_live_eng_chars num_characters england
+	set_counter dlva_live_york_units -777
+	get_counter dlva_live_york_units garrison_units York
+	set_counter dlva_live_york_men -777
+	get_counter dlva_live_york_men garrison_soldiers York
+	set_counter dlva_live_rouen_units -777
+	get_counter dlva_live_rouen_units garrison_units Rouen
+	set_counter dlva_live_rouen_men -777
+	get_counter dlva_live_rouen_men garrison_soldiers Rouen
+	console_command show_counters
+end_monitor
+
+wait_monitors
+end_script

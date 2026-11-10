@@ -1,0 +1,246 @@
+{
+  "schema": "dlva.1180-history-implementation-decisions.v1",
+  "baseline_commit": "7f7dc875c4df86cda4ca98503b1c45b46491d011",
+  "contract_sha256": "855d0bf22301594776e7cc85f8e778347db0b51eb6e1654ef2e6e3183c8a9400",
+  "status": "PROPOSED_ADDITIVE_SOURCE_METADATA_NOT_NATIVE_ADMISSION",
+  "first_safe_correction_set": {
+    "operation": "ADD_NEW_METADATA_FILES_ONLY",
+    "suggested_namespace": "development/history-1180-admission-v1",
+    "precondition": "Target namespace absent; ten source pins exact; owner review accepts this sealed contract",
+    "catalogue_person_ids": [
+      "henry_ii",
+      "henry_young",
+      "eleanor_aquitaine",
+      "richard_henry_son",
+      "geoffrey_henry_son",
+      "john_henry_son",
+      "william_henry_son",
+      "geoffrey_v_anjou",
+      "matilda_empress",
+      "eleanor_castile",
+      "joan_sicily",
+      "adela_champagne",
+      "william_scotland",
+      "malcolm_iv",
+      "ermengarde_beaumont",
+      "hugh_lacy",
+      "john_courcy",
+      "william_marshal",
+      "frederick_barbarossa",
+      "henry_vi",
+      "beatrix_burgundy",
+      "william_ii_sicily",
+      "william_i_sicily",
+      "margaret_navarre",
+      "constance_sicily",
+      "baldwin_iv",
+      "sibylla_jerusalem",
+      "baldwin_v",
+      "guy_lusignan",
+      "william_montferrat",
+      "amalric_i",
+      "agnes_courtenay",
+      "joscelin_courtenay",
+      "tancred_lecce",
+      "margaritus_brindisi",
+      "alfonso_viii",
+      "sancho_iii_castile",
+      "blanca_navarre",
+      "sancho_vi",
+      "sancha_navarre",
+      "sancho_vii",
+      "berengaria_navarre",
+      "alfonso_ii_aragon",
+      "sancha_aragon",
+      "peter_ii_aragon",
+      "ramon_berenguer_iv_provence",
+      "guillem_ramon_montcada",
+      "guillem_torroja",
+      "afonso_i",
+      "sancho_i_portugal",
+      "dulce_aragon",
+      "saladin",
+      "al_afdal_ali",
+      "taqi_umar",
+      "al_nasir_abbasid",
+      "al_mustadi"
+    ],
+    "current_research_anchors": [
+      {
+        "catalogue_id": "henry_ii",
+        "person_id": "henry_ii",
+        "path": "historical-registry/research/genealogy-1180-life-admission-v2/FAMILIES.json",
+        "pointer": "/people/0",
+        "record_sha256": "daa2621f21f071f34f513b2fdd6ce6e6f97066cb338c9c9d57eed6fb804f2795",
+        "resolution": "EXACT_ACCEPTED_ID"
+      },
+      {
+        "catalogue_id": "henry_young",
+        "person_id": "henry_young",
+        "path": "historical-registry/research/genealogy-1180-life-admission-v2/FAMILIES.json",
+        "pointer": "/people/7",
+        "record_sha256": "9bdb521710cbe690e33922b99fbd2ec3237e12b080edd02b0b60ff9ee2af235e",
+        "resolution": "EXACT_ACCEPTED_ID"
+      },
+      {
+        "catalogue_id": "eleanor_aquitaine",
+        "person_id": "eleanor_aquitaine",
+        "path": "historical-registry/research/genealogy-1180-life-admission-v2/FAMILIES.json",
+        "pointer": "/people/8",
+        "record_sha256": "df73b4a2cfc28e8168c73ad0ca49002558f56add7b59c0d9208d4e5b575690f8",
+        "resolution": "EXACT_ACCEPTED_ID"
+      },
+      {
+        "catalogue_id": "geoffrey_henry_son",
+        "person_id": "geoffrey_henry_son",
+        "path": "historical-registry/research/genealogy-1180-life-admission-v2/FAMILIES.json",
+        "pointer": "/people/11",
+        "record_sha256": "f6b04a6497627fcc43febef2b479376af1e13993bcc7726a9cb5790415e32fc5",
+        "resolution": "EXACT_ACCEPTED_ID"
+      },
+      {
+        "catalogue_id": "john_henry_son",
+        "person_id": "john_henry_son",
+        "path": "historical-registry/research/genealogy-1180-life-admission-v2/FAMILIES.json",
+        "pointer": "/people/12",
+        "record_sha256": "e5610c11065cbac2d681134fc7a54281832a855c8f5c2d1b32b141cb3cb43f8f",
+        "resolution": "EXACT_ACCEPTED_ID"
+      },
+      {
+        "catalogue_id": "geoffrey_v_anjou",
+        "person_id": "geoffrey_v_anjou",
+        "path": "historical-registry/research/genealogy-1180-life-admission-v2/FAMILIES.json",
+        "pointer": "/people/1",
+        "record_sha256": "faf0ec59cc33343247b6102566c2c38b812948e35edced6d5f278128a050b0ef",
+        "resolution": "EXACT_ACCEPTED_ID"
+      },
+      {
+        "catalogue_id": "matilda_empress",
+        "person_id": "matilda_empress",
+        "path": "historical-registry/research/genealogy-1180-life-admission-v2/FAMILIES.json",
+        "pointer": "/people/2",
+        "record_sha256": "e15f3630ec23eb8639ade21e2dc23dc5cb1ce87a9216bc98d86ec0c639fb5394",
+        "resolution": "EXACT_ACCEPTED_ID"
+      },
+      {
+        "catalogue_id": "louis_vii",
+        "person_id": "louis_vii",
+        "path": "historical-registry/research/genealogy-1180-life-admission-v2/FAMILIES.json",
+        "pointer": "/people/13",
+        "record_sha256": "86decb0d81c2d21192e76e65ea6d76a4b01b22c40d11071f89e0f3fb1c81a578",
+        "resolution": "EXACT_ACCEPTED_ID"
+      },
+      {
+        "catalogue_id": "philip_ii",
+        "person_id": "philip_ii",
+        "path": "historical-registry/research/genealogy-1180-life-admission-v2/FAMILIES.json",
+        "pointer": "/people/16",
+        "record_sha256": "3a99d405b8e966a250db3c6a40829b4c396d82ab8c415b6e9784562ade2f550f",
+        "resolution": "EXACT_ACCEPTED_ID"
+      },
+      {
+        "catalogue_id": "adela_champagne",
+        "person_id": "adela_champagne",
+        "path": "historical-registry/research/genealogy-1180-life-admission-v2/FAMILIES.json",
+        "pointer": "/people/17",
+        "record_sha256": "8bf4e8418fa6417b2c87a1e995a7789420d260aeb6ab83eb415e47b004602207",
+        "resolution": "EXACT_ACCEPTED_ID"
+      },
+      {
+        "catalogue_id": "william_scotland",
+        "person_id": "william_i_scotland",
+        "path": "development/research-scotland-1180-20261109/FAMILIES.json",
+        "pointer": "/people/2",
+        "record_sha256": "4f9a5b1945936090c7ee3cd0f9791e0b9a585ee3ab04fef155db869a75202090",
+        "resolution": "EXPLICIT_SCOTLAND_AUTHORITY_ALIAS_ONLY"
+      },
+      {
+        "catalogue_id": "frederick_barbarossa",
+        "person_id": "frederick_barbarossa",
+        "path": "historical-registry/research/genealogy-1180-life-admission-v2/FAMILIES.json",
+        "pointer": "/people/20",
+        "record_sha256": "9c82ac04ff3070de42b4e7340fbdd72f4d7721093064a52161ba9875d23780ab",
+        "resolution": "EXACT_ACCEPTED_ID"
+      }
+    ],
+    "allowed_effects": [
+      "Record cited research constraints",
+      "Preserve deceased and future-only exclusions",
+      "Expose unknown or phase-dependent cases to generators",
+      "Record exact current authored command and seat references"
+    ],
+    "existing_record_replacements": [],
+    "native_effects": []
+  },
+  "opening_date_decisions": [
+    {
+      "person_id": "louis_vii",
+      "boundary": "18 September 1180",
+      "action": "Retain phase condition; do not set life/role unconditionally or select an official day"
+    },
+    {
+      "person_id": "philip_ii",
+      "boundary": "18 September 1180",
+      "action": "Retain phase condition; do not set life/role unconditionally or select an official day"
+    },
+    {
+      "person_id": "manuel_i",
+      "boundary": "24 September 1180",
+      "action": "Retain phase condition; do not set life/role unconditionally or select an official day"
+    },
+    {
+      "person_id": "alexios_ii",
+      "boundary": "24 September 1180",
+      "action": "Retain phase condition; do not set life/role unconditionally or select an official day"
+    },
+    {
+      "person_id": "maria_antioch",
+      "boundary": "24 September 1180",
+      "action": "Retain phase condition; do not set life/role unconditionally or select an official day"
+    },
+    {
+      "person_id": "teresa_traba",
+      "boundary": "year-only 1180 death evidence",
+      "action": "Retain phase condition; do not set life/role unconditionally or select an official day"
+    },
+    {
+      "person_id": "turan_shah",
+      "boundary": "June/July 1180 death variants",
+      "action": "Retain phase condition; do not set life/role unconditionally or select an official day"
+    }
+  ],
+  "evidence_holds": [
+    "sancho_castile_1181",
+    "fernando_ii_leon",
+    "alfonso_ix",
+    "urraca_portugal",
+    "ramon_torroja",
+    "mafalda_savoy",
+    "najm_ayyub",
+    "zumurrud"
+  ],
+  "family_and_command_use": {
+    "parentage": "Research graph only; no native relatives output",
+    "succession": "Crowned son or dynastic candidate is not a native heir flag",
+    "command": "No exact host assigned from biography; no duplicate historical ruler",
+    "generic_commander_persistence": "UNQUALIFIED"
+  },
+  "seat_use": {
+    "current_authored_joins": 7,
+    "capital_changes_permitted": false,
+    "installed_or_derived_build_join_verified": false,
+    "authority_owner": "Campaigns"
+  },
+  "coverage": {
+    "playable": 65,
+    "partial": 16,
+    "not_covered_by_batches": 49,
+    "complete_families_certified": 0
+  },
+  "next_priority": [
+    "Join existing accepted Scotland research without duplicating William/David",
+    "Resolve opening phase for Turan Shah and Teresa; retain French/Byzantine September conditions",
+    "Next historical courts: Denmark, Norway, Sweden, Hungary, Poland, Bohemia and Novgorod"
+  ],
+  "native_activation": false
+}

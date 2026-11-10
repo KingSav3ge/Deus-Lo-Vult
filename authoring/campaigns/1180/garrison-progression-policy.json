@@ -1,0 +1,35 @@
+{
+  "schema": "dlva-tiered-starting-garrison-policy/1",
+  "status": "PROVISIONAL_CAMPAIGNS_DESIGN",
+  "basic_only_level_one_city_includes_capitals": true,
+  "company_size": "Use each admitted EDU soldier count unchanged. Do not equate nominal EDU men with native unit-scale men or invent partial-strength unit syntax.",
+  "quality_bands": {
+    "BASIC": "Low-tier levy, peasant or explicitly admitted basic militia. Cost or plain appearance alone does not make a unit basic.",
+    "TRAINED": "Regular defensive foot or capable missile company, selected from an actual suitable and admitted roster.",
+    "ELITE": "Restricted high-quality defensive foot or guard, only on an explicit suitable roster. No automatic bodyguard, knight, cavalry or named-character substitution."
+  },
+  "city": {
+    "village": {"tier": 1, "slots": ["BASIC"], "capital_extra": ["BASIC"]},
+    "town": {"tier": 2, "slots": ["BASIC", "BASIC"], "capital_extra": ["TRAINED"]},
+    "large_town": {"tier": 3, "slots": ["BASIC", "BASIC", "TRAINED"], "capital_extra": ["TRAINED"]},
+    "city": {"tier": 4, "slots": ["BASIC", "BASIC", "TRAINED", "TRAINED"], "capital_extra": ["ELITE"]},
+    "large_city": {"tier": 5, "slots": ["BASIC", "BASIC", "TRAINED", "TRAINED", "ELITE"], "capital_extra": ["ELITE"]},
+    "huge_city": {"tier": 6, "slots": ["BASIC", "BASIC", "TRAINED", "TRAINED", "TRAINED", "ELITE"], "capital_extra": ["ELITE"]}
+  },
+  "castle": {
+    "village": {"tier": 1, "slots": ["BASIC", "TRAINED"], "capital_extra": ["TRAINED"]},
+    "town": {"tier": 2, "slots": ["BASIC", "BASIC", "TRAINED"], "capital_extra": ["TRAINED"]},
+    "large_town": {"tier": 3, "slots": ["BASIC", "TRAINED", "TRAINED", "TRAINED"], "capital_extra": ["ELITE"]},
+    "city": {"tier": 4, "slots": ["BASIC", "TRAINED", "TRAINED", "TRAINED", "ELITE"], "capital_extra": ["ELITE"]},
+    "large_city": {"tier": 5, "slots": ["BASIC", "TRAINED", "TRAINED", "TRAINED", "ELITE", "ELITE"], "capital_extra": ["ELITE"]}
+  },
+  "capital_authority": "Only an explicit accepted campaign mapping or a pinned native observation tied to this source. Missing authority means UNKNOWN, not false. No name, first settlement, treasury or leader-location inference.",
+  "unknown_capital_policy": "Produce the non-capital lower-bound plan and retain a capital-authority hold. Never claim final qualification or automatically grant a boost.",
+  "existing_strength": "Preserve all original characters and original unit records. Count original resident companies separately, credit their quantity against the target and flag original force exceptions. Do not charge the same defence twice or silently delete/downgrade historical troops.",
+  "added_strength": "Audit every provisional added company against the settlement quality ceiling and exact slot count. Existing physical/ordinary-role admission is not basic-tier admission.",
+  "cost_policy": "Sum unchanged actual EDU recruitment value, nominal upkeep and nominal soldiers. Starting forces are an endowment; no automatic purchase-price debit, treasury change, stat discount or global budget override. New exact allocations need explicit per-site totals and retained prior budget provenance.",
+  "roster_policy": "Each selected unit requires actual faction ownership, exact source definition, explicit regional/site suitability, band, physical dependency admission and scoped budget. No geographic or creator-token fallback.",
+  "default_experience": 0,
+  "native_activation": false,
+  "native_unit_scale_charges_capacity_and_persistence": "UNQUALIFIED"
+}

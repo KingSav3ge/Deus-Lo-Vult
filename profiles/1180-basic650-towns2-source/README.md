@@ -1,0 +1,13 @@
+# 1180 BASIC650 plus two-town source snapshot
+
+This preserves the completed cumulative source result: one reversible six-target component and its six exact native source postimages. It is a source snapshot, not an installed build or a playable release. No physical assets, executables, saves, captures, private authority files or external input chain are included.
+
+The component is `1180-cumulative-basic650-and-towns2-authority-replayed`, SHA-256 `29a6f898969ec61e25579da0722ec6465564dfcc183f932ac11e3e866a0b3156`. The scene is SHA-256 `b07adb4f1768318eec6387326c135abac9916f75247182698557b94f64297498`. Its source allocation contains troops at all 1,613 settlements and 1,553 added BASIC companies. York and Rouen each retain their existing actor/company and receive one approved additional Peasants line. This does not establish historical identity, capital authority or persistent commanders.
+
+`SOURCE-SNAPSHOT.json` pins the component, payload files, this README and `ASSET-TARGET-PINS.json` using relative references. The asset file contains only 222 canonical target paths, byte counts and hashes. Provider files are not bundled and no private physical locator is retained.
+
+Reconstruction requires the external exact frozen BASE: receipt SHA-256 `43e5d4bfdebe4144a548d263720e0b979d804b6b2019394d9fe8e94925a0b636`, 18,821-file manifest binding `48badff92e563bb89aea0820242518cabbfdf7cdd9eea070da47dd99ea4fe902`. The component states all six required beforeimages. Apply it once to a fresh source composition with those exact preimages, then verify all six postimages against this snapshot. Do not stack Western11, a relative levy component or the older 650-only cumulative component. Supply separately verified assets matching the 222 target pins; no provider search, installation or activation is performed here.
+
+All six hashes and all 70 spans were independently checked forward and inverse in memory when packaging. The immutable component was not rewritten. The snapshot keeps 503 EDU types, 995 model records and 15 new localization keys. Compilation, cache paths/preimages, selected-language/provider resolution and new-key display remain unqualified. No compiled bins or guessed cache targets are included.
+
+This is a fresh-campaign candidate only. A fresh 503-type engine load, representative rendering/SPR/stakes, capacity, persistent commanders, capitals/historical hierarchy, actual economy, turns, combat and restart/save-reload remain held. Menaulatoi moves from ordinal 497 to 502; existing-save compatibility is unqualified. Nominal upkeep and unit counts are source values, not observed engine charges or sustainability. Earlier native results do not transfer to this snapshot.

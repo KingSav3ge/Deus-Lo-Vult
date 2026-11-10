@@ -1,4 +1,12 @@
-# Deus Lo Vult: Ascendance - current1180 development build
+# Deus Lo Vult: Ascendance - completed development source
+
+The current completed-source baseline is **`dlva-source-20261110.1`**.
+See [the source baseline](docs/SOURCE-BASELINE-20261110.md) and
+[`CURRENT-SOURCE-BASELINE.json`](CURRENT-SOURCE-BASELINE.json) for the beta build
+tools, tested bounded garrison source, validation and remaining native gates.
+This source update changes no installed game or save. The retained build and
+historical native-input instructions follow.
+
 
 The [England Defence20 source option](integration/playability-controls-20261110/england-defence20/README.md)
 retains the exact later beta control that passed three idle rounds and a full

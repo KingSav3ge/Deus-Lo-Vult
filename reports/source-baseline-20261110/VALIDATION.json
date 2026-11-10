@@ -1,0 +1,546 @@
+{
+  "all_settlement_snapshot": {
+    "files": 10,
+    "military_source_sites": 1613,
+    "native_qualified": false,
+    "postimages": 6,
+    "private_fixture_chain_included": false,
+    "spans_forward_inverse": 70
+  },
+  "authored_research": {
+    "accepted_capitals": 0,
+    "files_verified_against_seals": 31,
+    "history_reviewed": 31,
+    "history_total": 65,
+    "native_actor_changes": 0
+  },
+  "baseline_id": "dlva-source-20261110.1",
+  "execution_scope": "Selected synthetic/owned-TEMP cases. External fixture probes fenced and cases explicitly skipped; no private fixture/native consumption.",
+  "focused_tests": {
+    "discovered": 476,
+    "errors": 0,
+    "failures": 0,
+    "fixture_dependent_skips": 93,
+    "passed": 381,
+    "skipped": 95,
+    "suites": [
+      {
+        "discovered": 28,
+        "errors": 0,
+        "failures": 0,
+        "module": "test_1180_faction_acceptance.py",
+        "passed": 28,
+        "skipped": []
+      },
+      {
+        "discovered": 94,
+        "errors": 0,
+        "failures": 0,
+        "module": "test_1180_garrison_progression.py",
+        "passed": 89,
+        "skipped": [
+          {
+            "reason": "Recursive parent fixture is blocked; requires separately admitted closed replay and explicit coordination",
+            "test": "test_1180_garrison_progression.FullSourceTests.test_all_1613_sites_and_71_original_units_accounted"
+          },
+          {
+            "reason": "Recursive parent fixture is blocked; requires separately admitted closed replay and explicit coordination",
+            "test": "test_1180_garrison_progression.FullSourceTests.test_all_current_higher_tiers_and_actual_costs"
+          },
+          {
+            "reason": "Recursive parent fixture is blocked; requires separately admitted closed replay and explicit coordination",
+            "test": "test_1180_garrison_progression.FullSourceTests.test_native_source_classification_and_pending_scopes_honest"
+          },
+          {
+            "reason": "Recursive parent fixture is blocked; requires separately admitted closed replay and explicit coordination",
+            "test": "test_1180_garrison_progression.FullSourceTests.test_repeated_full_producer_byte_identical"
+          },
+          {
+            "reason": "Named closed receipt/manifest metadata fixture is not supplied",
+            "test": "test_1180_garrison_progression.ZeroByteLogPinTests.test_two_direct_parent_zero_logs_are_bound_by_closed_metadata"
+          }
+        ]
+      },
+      {
+        "discovered": 64,
+        "errors": 0,
+        "failures": 0,
+        "module": "test_beta_acceptance.py",
+        "passed": 64,
+        "skipped": []
+      },
+      {
+        "discovered": 43,
+        "errors": 0,
+        "failures": 0,
+        "module": "test_beta_byte_merge.py",
+        "passed": 39,
+        "skipped": [
+          {
+            "reason": "Windows symlink creation privilege unavailable; no privilege change or retry.",
+            "test": "test_beta_byte_merge.MergeTests.test_symlink_source_rejected_where_supported"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_beta_byte_merge.ResourcePilotTests.test_real_resource_import_and_exact_individual_replay"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_beta_byte_merge.ResourcePilotTests.test_real_source_resource_merge_with_synthetic_disjoint_population_fixture"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_beta_byte_merge.ResourcePilotTests.test_resource_receipt_pin_and_scope_rejections"
+          }
+        ]
+      },
+      {
+        "discovered": 52,
+        "errors": 0,
+        "failures": 0,
+        "module": "test_beta_candidate_orchestrator.py",
+        "passed": 48,
+        "skipped": [
+          {
+            "reason": "Explicit real cfg input is not configured",
+            "test": "test_beta_candidate_orchestrator.OrchestratorTests.test_exact_reviewed_cfg_is_bound_as_derived_source_not_native_control_override"
+          },
+          {
+            "reason": "Explicit actual QA checker/real cfg input is not configured",
+            "test": "test_beta_candidate_orchestrator.OrchestratorTests.test_real_qa_candidate_identity_accepts_new_serialized_engine_and_cfg"
+          },
+          {
+            "reason": "Windows symlink creation privilege unavailable; no privilege change or retry.",
+            "test": "test_beta_candidate_orchestrator.OrchestratorTests.test_source_provider_symlink_rejected_when_privilege_available"
+          },
+          {
+            "reason": "Explicit real source-image fixture is not configured",
+            "test": "test_beta_candidate_orchestrator.ProductionBoundaryTests.test_real_metadata_receipt_binding_without_full_payload_read"
+          }
+        ]
+      },
+      {
+        "discovered": 22,
+        "errors": 0,
+        "failures": 0,
+        "module": "test_core_comments.py",
+        "passed": 16,
+        "skipped": [
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_core_comments.ActualDesiredCommentTests.test_actual_comment_brace_cannot_hide_plain_bad_core"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_core_comments.ActualDesiredCommentTests.test_actual_cross_chain_comment_rejected"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_core_comments.ActualDesiredCommentTests.test_actual_duplicate_inline_comment_rejected"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_core_comments.ActualDesiredCommentTests.test_actual_malformed_missing_level_rejected"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_core_comments.ActualDesiredCommentTests.test_actual_valid_inline_comments_keep_world_and_offsets"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_core_comments.ActualDesiredCommentTests.test_actual_village_commented_wrong_rank_rejected"
+          }
+        ]
+      },
+      {
+        "discovered": 24,
+        "errors": 0,
+        "failures": 0,
+        "module": "test_narrow_1180_startup.py",
+        "passed": 5,
+        "skipped": [
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_narrow_1180_startup.NarrowStartupTests.test_346_ancillary_positive_programs_held"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_narrow_1180_startup.NarrowStartupTests.test_all_48_required_programs_byte_exact"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_narrow_1180_startup.NarrowStartupTests.test_calendar_and_context_remain_separate"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_narrow_1180_startup.NarrowStartupTests.test_every_component_uses_original_f684_baseline"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_narrow_1180_startup.NarrowStartupTests.test_exact_three_target_contract"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_narrow_1180_startup.NarrowStartupTests.test_existing_output_refused_without_mutation"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_narrow_1180_startup.NarrowStartupTests.test_forward_and_inverse_bytes"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_narrow_1180_startup.NarrowStartupTests.test_golden_native_postimages"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_narrow_1180_startup.NarrowStartupTests.test_hanse_does_not_weaken_four_city_rules"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_narrow_1180_startup.NarrowStartupTests.test_held_archive_preserves_all_exact_payloads"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_narrow_1180_startup.NarrowStartupTests.test_inputs_preserved"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_narrow_1180_startup.NarrowStartupTests.test_namespace_with_bound_thorn_rejected"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_narrow_1180_startup.NarrowStartupTests.test_narrow_rejects_unexpected_negative_payload"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_narrow_1180_startup.NarrowStartupTests.test_negative_cleanup_keeps_four_guards_and_effect"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_narrow_1180_startup.NarrowStartupTests.test_no_active_thorn_references_or_fake_alias"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_narrow_1180_startup.NarrowStartupTests.test_output_has_receipt_and_preserved_archive"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_narrow_1180_startup.NarrowStartupTests.test_population_single_token_diff_and_nonconservation"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_narrow_1180_startup.NarrowStartupTests.test_traits_and_ancillary_definitions_unchanged"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_narrow_1180_startup.NarrowStartupTests.test_two_trait_positive_programs_held"
+          }
+        ]
+      },
+      {
+        "discovered": 29,
+        "errors": 0,
+        "failures": 0,
+        "module": "test_native_1180_controls.py",
+        "passed": 28,
+        "skipped": [
+          {
+            "reason": "External London provider metadata excluded from publication synthetic qualification",
+            "test": "test_native_1180_controls.AssetMetadataTests.test_exact_materialized_owner26_asset_metadata_and_conflict_rejection"
+          }
+        ]
+      },
+      {
+        "discovered": 55,
+        "errors": 0,
+        "failures": 0,
+        "module": "test_native_controls_core_gate.py",
+        "passed": 24,
+        "skipped": [
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.Finite130AssetMetadataTests.test_case_alias_directory_alias_and_base_overwrite_refused"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.Finite130AssetMetadataTests.test_changed_old27_or_omitted_old27_refused"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.Finite130AssetMetadataTests.test_exact_130_retains_both_old_profiles_and_finite_full_map"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.Finite130AssetMetadataTests.test_exact_projection_only_reads_manifest_and_130_materialized_files"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.Finite130AssetMetadataTests.test_extra_count_executable_table_and_card_namespace_refused"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.Finite130AssetMetadataTests.test_identical_existing_rows_are_preserved"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.Finite130AssetMetadataTests.test_new_new_parent_case_alias_refused_before_map_digest"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.Finite130AssetMetadataTests.test_new_pin_or_same_class_target_substitution_refused"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.Finite130AssetMetadataTests.test_parent_or_unresolved_requirement_refused"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.Finite130AssetMetadataTests.test_wrong_raw_sha_schema_and_other_variants_refused"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.Finite27AssetMetadataTests.test_different_base_and_parent_case_rejected"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.Finite27AssetMetadataTests.test_disabled_new_pin_fails_before_read"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.Finite27AssetMetadataTests.test_extra_executable_and_case_alias_rejected"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.Finite27AssetMetadataTests.test_identical_base_preserved"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.Finite27AssetMetadataTests.test_materialized_projection_is_only_asset_source"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.Finite27AssetMetadataTests.test_new_info_pin_or_name_cannot_be_substituted"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.Finite27AssetMetadataTests.test_old26_and_exact_new27_subset"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.Finite27AssetMetadataTests.test_old26_cannot_be_changed_under_parent_metadata"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.Finite27AssetMetadataTests.test_other_controls_cannot_select_new_assets"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.Finite27AssetMetadataTests.test_parent_pin_rejected"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.Finite27AssetMetadataTests.test_raw_sha_and_profile_schema_are_both_required"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.NamedCoreGateTests.test_I01_I03_T01_desired_accept_all_1613"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.NamedCoreGateTests.test_desired_loader_cannot_accept_old_I02"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.NamedCoreGateTests.test_desired_loader_runs_full_verification_before_gate"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.NamedCoreGateTests.test_no_public_loader_or_CLI_waiver"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.NamedCoreGateTests.test_old_I02_desired_rejects_exact_two_regions"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.NamedCoreGateTests.test_pinned_sibling_validator"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.NamedCoreGateTests.test_seal_rejects_bad_desired_before_assets_output_or_writes"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.NamedCoreGateTests.test_tools_reject_changed_validator_pin_before_executing_it"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.NamedCoreGateTests.test_valid_small_scene_cannot_satisfy_fixed_world_gate"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_native_controls_core_gate.NamedCoreGateTests.test_wrong_full_plan_proof_does_not_reach_core_gate"
+          }
+        ]
+      },
+      {
+        "discovered": 23,
+        "errors": 0,
+        "failures": 0,
+        "module": "test_required_base_1180_binder.py",
+        "passed": 8,
+        "skipped": [
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_required_base_1180_binder.RealNamedInputTests.test_actual_binding_has_split_targets_48_programs_and_explicit_holds"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_required_base_1180_binder.RealNamedInputTests.test_actual_receipt_distinguishes_immutable_input_and_normalized_output"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_required_base_1180_binder.RealNamedInputTests.test_changed_helper_cannot_execute"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_required_base_1180_binder.RealNamedInputTests.test_cli_wrong_image_receipt_is_early_refusal"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_required_base_1180_binder.RealNamedInputTests.test_component_truncation_retains_partial_without_success"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_required_base_1180_binder.RealNamedInputTests.test_existing_script_is_preserved_and_rejects_binding"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_required_base_1180_binder.RealNamedInputTests.test_layer_three_payloads_are_individually_bound"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_required_base_1180_binder.RealNamedInputTests.test_loader_evidence_drift_is_rejected_before_output"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_required_base_1180_binder.RealNamedInputTests.test_named_retained_dependency_drift_is_rejected"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_required_base_1180_binder.RealNamedInputTests.test_output_reuse_and_known_game_ancestry_are_refused"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_required_base_1180_binder.RealNamedInputTests.test_pending_receipt_corruption_cannot_leave_success"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_required_base_1180_binder.RealNamedInputTests.test_postpublication_script_damage_quarantines_success_receipt"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_required_base_1180_binder.RealNamedInputTests.test_required_layer_receipt_and_no_toggle_contract_are_not_replaceable"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_required_base_1180_binder.RealNamedInputTests.test_scene_has_only_one_disjoint_eof_loader_and_clock_unchanged"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_required_base_1180_binder.RealNamedInputTests.test_split_component_replay_and_inverse_are_exact"
+          }
+        ]
+      },
+      {
+        "discovered": 16,
+        "errors": 0,
+        "failures": 0,
+        "module": "test_retained_1180_beta_finalizer.py",
+        "passed": 16,
+        "skipped": []
+      },
+      {
+        "discovered": 8,
+        "errors": 0,
+        "failures": 0,
+        "module": "test_settlement_cores.py",
+        "passed": 8,
+        "skipped": []
+      },
+      {
+        "discovered": 18,
+        "errors": 0,
+        "failures": 0,
+        "module": "test_title_case_bindings_1180.py",
+        "passed": 8,
+        "skipped": [
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_title_case_bindings_1180.RealSourceTests.test_actual_cli_and_changed_source_failure"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_title_case_bindings_1180.RealSourceTests.test_actual_profile_readiness_is_not_activation"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_title_case_bindings_1180.RealSourceTests.test_ambiguous_case_target_rejected"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_title_case_bindings_1180.RealSourceTests.test_changed_ancillary_preimage_rejected"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_title_case_bindings_1180.RealSourceTests.test_corrupt_receipt_never_published"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_title_case_bindings_1180.RealSourceTests.test_exact_two_case_bytes_and_all_definitions_preserved"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_title_case_bindings_1180.RealSourceTests.test_existing_output_and_repository_protected"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_title_case_bindings_1180.RealSourceTests.test_final_payload_corruption_quarantines_receipt"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_title_case_bindings_1180.RealSourceTests.test_inactive_target_rejected"
+          },
+          {
+            "reason": "External/private retained fixture excluded from publication synthetic qualification",
+            "test": "test_title_case_bindings_1180.RealSourceTests.test_payload_truncation_prevents_receipt_and_retains_partial"
+          }
+        ]
+      }
+    ],
+    "windows_symlink_privilege_skips": 2
+  },
+  "formatting_check": {
+    "authored_text": "PASS_CR_AT_EOL_RECOGNIZED",
+    "immutable_native_source_payload": "PRESERVE_EXACT_BYTES_HASH_AND_70_SPAN_INVERSE_VERIFIED",
+    "legacy_whitespace_paths": [
+      "data/export_descr_unit.txt",
+      "data/unit_models/battle_models.modeldb",
+      "data/world/maps/campaign/imperial_campaign/campaign_script.txt"
+    ],
+    "no_global_git_setting_changed": true
+  },
+  "held_excluded": [
+    "V3 protection and its dependencies: confirmed preference-path defect",
+    "V4 successor pending independent admission",
+    "unfinished six-target helper/localization/cache activation",
+    "saves, recovery backups, credentials, private captures, unclosed fixture/code chains and physical asset bulk"
+  ],
+  "installed_or_settings_writes": false,
+  "native_results_transfer_to_this_source_tree": false,
+  "new_checker_source_files_exact": 4,
+  "new_native_test_run": false,
+  "schema": "dlva-source-publication-validation/1",
+  "source_hashes_unchanged_during_tests": 123,
+  "status": "SOURCE_PASS_WITH_EXPLICIT_SKIPS"
+}

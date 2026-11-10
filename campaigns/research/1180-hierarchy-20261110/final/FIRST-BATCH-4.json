@@ -1,0 +1,618 @@
+[
+  {
+    "priority": 1,
+    "phase": "1_TOWN_PAIR",
+    "region": "Yorkshire_Province",
+    "name": "York",
+    "owner": "england",
+    "actor_culture": "northern_european",
+    "xy": [
+      2302,
+      1168
+    ],
+    "source_scene": {
+      "bytes": 532516,
+      "sha256": "b07adb4f1768318eec6387326c135abac9916f75247182698557b94f64297498"
+    },
+    "source_settlement_byte_range": [
+      36067,
+      36343
+    ],
+    "source_settlement_line": 2548,
+    "source_settlement_payload": "settlement\n{\n\tlevel town\n\tregion Yorkshire_Province\n\n\tyear_founded 0\n\tpopulation 2000\n\tplan_set default_set\n\tfaction_creator england\n\n\tbuilding\n\t{\n\t\ttype core_building wooden_pallisade\n\t}\n\tbuilding\n\t{\n\t\ttype market corn_exchange\n\t}\n\tbuilding\n\t{\n\t\ttype barracks town_watch\n\t}\n}",
+    "source_settlement_pin": {
+      "bytes": 276,
+      "sha256": "eca854412a5de0ab73080913d5e89cf636c18a79cfd76974eed8b708cbaaced5"
+    },
+    "current_kind": "city",
+    "current_native_level": "town",
+    "current_population": 2000,
+    "current_buildings": [
+      "core_building wooden_pallisade",
+      "market corn_exchange",
+      "barracks town_watch"
+    ],
+    "current_actor_headers_and_units": [
+      {
+        "header": "character\tRoger, general, male, age 30, x 2302, y 1168",
+        "unit_records": [
+          "Peasants\t\texp 0 armour 0 weapon_lvl 0",
+          "Peasants\t\texp 0 armour 0 weapon_lvl 0"
+        ],
+        "source_name_is_not_historical_identity_proof": true
+      }
+    ],
+    "original_companies": {},
+    "added_companies_to_preserve": {
+      "Peasants": 2
+    },
+    "original_quality_certified": false,
+    "proposed_authoring_kind": "city",
+    "proposed_authoring_tier": 4,
+    "proposed_native_level_for_separate_review": "city",
+    "native_core_candidate": {
+      "chain": "core_building",
+      "level": "stone_wall",
+      "index": 2,
+      "basis": "Candidate from reported city-core one-less constraint and existing town/pallisade, large_town/wooden_wall pairs. Target city4 native test remains unrun.",
+      "construction_min_is_not_native_pairing_authority": true
+    },
+    "fortification_1180": "Norman castle mound with a timber tower predecessor; Norman fabric survives in Bootham Bar\u2019s base arch. A complete present stone enceinte is not established here.",
+    "excluded_later_fabric": [
+      "The present stone Clifford\u2019s Tower dates to the1250s. Exclude later Gothic minster phases and avoid copying the full later medieval wall circuit into1180."
+    ],
+    "source_evidence": [
+      {
+        "title": "Gazetteer of Markets and Fairs to 1516: Yorkshire, York entry",
+        "publisher": "Centre for Metropolitan History, Institute of Historical Research",
+        "url": "https://archives.history.ac.uk/gazetteer/yorks.html",
+        "access": "relevant full entry read",
+        "evidence": "York is recorded as a borough/civitas and market in 1086, had an established archbishopric and mint, and an archiepiscopal fair is recorded in 1114\u20131140 and 1125\u20131135.",
+        "date_limit": "The 1334 tax assessment and later market changes are not used to calculate its 1180 size."
+      },
+      {
+        "title": "The Norman Minster",
+        "publisher": "History of York, York Museums Trust",
+        "url": "https://www.historyofyork.org.uk/themes/norman/the-norman-minster",
+        "access": "relevant indexed institutional text read",
+        "evidence": "Following the 1137 fire, Archbishop Roger\u2019s remodelling began in 1154; the eastern end was completed in 1175.",
+        "date_limit": "Later Gothic cathedral construction is not used as completed 1180 fabric."
+      },
+      {
+        "title": "Conservation works at Bootham Bar",
+        "publisher": "City of York Council",
+        "url": "https://www.york.gov.uk/york-city-centre/caring-city-walls/6",
+        "access": "relevant publisher text read",
+        "evidence": "The base gateway arch is attributed to the Norman eleventh\u2013twelfth-century period, with reused earlier materials.",
+        "date_limit": "This is evidence for one gateway, not proof that the entire present stone wall circuit existed in 1180."
+      },
+      {
+        "title": "Clifford\u2019s Tower Revealed",
+        "publisher": "English Heritage",
+        "url": "https://www.english-heritage.org.uk/visit/places/cliffords-tower-york/cliffords-tower-revealed/",
+        "access": "relevant publisher text read",
+        "evidence": "William I raised the castle mound in 1068. The present stone tower belongs to the 1250s, replacing a wooden predecessor.",
+        "date_limit": "The present stone Clifford\u2019s Tower is excluded from 1180."
+      }
+    ],
+    "historical_confidence": {
+      "city_class": "high",
+      "specific_numeric_tier": "medium",
+      "completed_fortification_detail": "qualified"
+    },
+    "coded_core_numeric_delta": {
+      "wall_level": 2,
+      "tower_level": 0,
+      "gate_strength": 1,
+      "gate_defences": 2,
+      "recruitment_slots": 2,
+      "free_upkeep": 2,
+      "population_growth_bonus": -1,
+      "trade_base_income_bonus": -6
+    },
+    "coded_human_bonus_before": {
+      "happiness_bonus": -4,
+      "law_bonus": -4,
+      "population_loyalty_bonus": -4
+    },
+    "coded_human_bonus_after": {
+      "happiness_bonus": -2,
+      "law_bonus": -2,
+      "population_loyalty_bonus": -2
+    },
+    "target_core_construction_requires": "stone_wall city requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and event_counter governor_present 1  and building_present_min_level market market",
+    "market_prerequisite_not_automatically_granted": "market market",
+    "noncapital_slots": [
+      "BASIC",
+      "BASIC",
+      "TRAINED",
+      "TRAINED"
+    ],
+    "conditional_capital_slots": null,
+    "capital_authority": "UNKNOWN",
+    "capital_review_proposed": false,
+    "new_company_lower_bound_by_band": {
+      "TRAINED": 2
+    },
+    "capital_incremental_new_company_request": {},
+    "original_quality_evidence_only_bands": [],
+    "population_assignment": null,
+    "native_capital_assignment": null,
+    "native_change_emitted": false,
+    "ready_for_native_application": false,
+    "required_gates": [
+      "Accept dated urban tier as a design decision",
+      "Resolve period-correct wall/model consequences without later fabric",
+      "Verify native city/core pairing and selected population thresholds",
+      "Review market prerequisite/starting economy without automatic building grant",
+      "Accept and verify authoring/native capital semantics before capital boost",
+      "Obtain exact roster physical/quality/budget acceptance; preserve original forces"
+    ]
+  },
+  {
+    "priority": 2,
+    "phase": "1_TOWN_PAIR",
+    "region": "Normandy_Province",
+    "name": "Rouen",
+    "owner": "england",
+    "actor_culture": "northern_european",
+    "xy": [
+      2358,
+      1091
+    ],
+    "source_scene": {
+      "bytes": 532516,
+      "sha256": "b07adb4f1768318eec6387326c135abac9916f75247182698557b94f64297498"
+    },
+    "source_settlement_byte_range": [
+      37703,
+      37978
+    ],
+    "source_settlement_line": 2692,
+    "source_settlement_payload": "settlement\n{\n\tlevel town\n\tregion Normandy_Province\n\n\tyear_founded 0\n\tpopulation 2000\n\tplan_set default_set\n\tfaction_creator england\n\n\tbuilding\n\t{\n\t\ttype core_building wooden_pallisade\n\t}\n\tbuilding\n\t{\n\t\ttype market corn_exchange\n\t}\n\tbuilding\n\t{\n\t\ttype barracks town_watch\n\t}\n}",
+    "source_settlement_pin": {
+      "bytes": 275,
+      "sha256": "f350fdebe53609de181dee821a94c87c4d2e015a66f4cbe205e8afe81d0976e8"
+    },
+    "current_kind": "city",
+    "current_native_level": "town",
+    "current_population": 2000,
+    "current_buildings": [
+      "core_building wooden_pallisade",
+      "market corn_exchange",
+      "barracks town_watch"
+    ],
+    "current_actor_headers_and_units": [
+      {
+        "header": "character\tHenry, general, male, age 30, x 2358, y 1091",
+        "unit_records": [
+          "Peasants\t\texp 0 armour 0 weapon_lvl 0",
+          "Peasants\t\texp 0 armour 0 weapon_lvl 0"
+        ],
+        "source_name_is_not_historical_identity_proof": true
+      }
+    ],
+    "original_companies": {},
+    "added_companies_to_preserve": {
+      "Peasants": 2
+    },
+    "original_quality_certified": false,
+    "proposed_authoring_kind": "city",
+    "proposed_authoring_tier": 4,
+    "proposed_native_level_for_separate_review": "city",
+    "native_core_candidate": {
+      "chain": "core_building",
+      "level": "stone_wall",
+      "index": 2,
+      "basis": "Candidate from reported city-core one-less constraint and existing town/pallisade, large_town/wooden_wall pairs. Target city4 native test remains unrun.",
+      "construction_min_is_not_native_pairing_authority": true
+    },
+    "fortification_1180": "A major urban port is established; this packet does not reconstruct every pre-1180 town wall. The later Bouvreuil castle is separately excluded.",
+    "excluded_later_fabric": [
+      {
+        "feature": "Bouvreuil / Vieux Ch\u00e2teau of Philippe Auguste",
+        "earliest_year": 1204
+      }
+    ],
+    "source_evidence": [
+      {
+        "id": "rouen_port",
+        "title": "Le port de Rouen, un chemin vers le monde",
+        "publisher": "Sorbonne Universit\u00e9; interview with maritime historian Olivier Chaline",
+        "url": "https://www.sorbonne-universite.fr/actualites/le-port-de-rouen-un-chemin-vers-le-monde",
+        "source_kind": "institutional research interpretation",
+        "access": "relevant full page read",
+        "relevant_summary": "Describes Rouen as a major pole of the Anglo-Norman realm and a sea/river transshipment port. It dates its important stone Seine bridge to the twelfth century."
+      },
+      {
+        "id": "rouen_later_castle",
+        "title": "Ch\u00e2teau fort dit Vieux Ch\u00e2teau, notice IA00021900",
+        "publisher": "French Ministry of Culture, Inventaire g\u00e9n\u00e9ral",
+        "url": "https://pop.culture.gouv.fr/notice/merimee/IA00021900",
+        "source_kind": "official architectural inventory",
+        "access": "relevant full page read",
+        "relevant_summary": "Dates the Bouvreuil/Vieux Ch\u00e2teau to after the conquest of Normandy in 1204. Its surviving keep is not evidence for that castle in 1180."
+      }
+    ],
+    "historical_confidence": {
+      "class": "high",
+      "tier": "medium"
+    },
+    "coded_core_numeric_delta": {
+      "wall_level": 2,
+      "tower_level": 0,
+      "gate_strength": 1,
+      "gate_defences": 2,
+      "recruitment_slots": 2,
+      "free_upkeep": 2,
+      "population_growth_bonus": -1,
+      "trade_base_income_bonus": -6
+    },
+    "coded_human_bonus_before": {
+      "happiness_bonus": -4,
+      "law_bonus": -4,
+      "population_loyalty_bonus": -4
+    },
+    "coded_human_bonus_after": {
+      "happiness_bonus": -2,
+      "law_bonus": -2,
+      "population_loyalty_bonus": -2
+    },
+    "target_core_construction_requires": "stone_wall city requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and event_counter governor_present 1  and building_present_min_level market market",
+    "market_prerequisite_not_automatically_granted": "market market",
+    "noncapital_slots": [
+      "BASIC",
+      "BASIC",
+      "TRAINED",
+      "TRAINED"
+    ],
+    "conditional_capital_slots": null,
+    "capital_authority": "UNKNOWN",
+    "capital_review_proposed": false,
+    "new_company_lower_bound_by_band": {
+      "TRAINED": 2
+    },
+    "capital_incremental_new_company_request": {},
+    "original_quality_evidence_only_bands": [],
+    "population_assignment": null,
+    "native_capital_assignment": null,
+    "native_change_emitted": false,
+    "ready_for_native_application": false,
+    "required_gates": [
+      "Accept dated urban tier as a design decision",
+      "Resolve period-correct wall/model consequences without later fabric",
+      "Verify native city/core pairing and selected population thresholds",
+      "Review market prerequisite/starting economy without automatic building grant",
+      "Accept and verify authoring/native capital semantics before capital boost",
+      "Obtain exact roster physical/quality/budget acceptance; preserve original forces"
+    ]
+  },
+  {
+    "priority": 3,
+    "phase": "2_CAPITAL_AND_ORIGINAL_FORCE_REVIEW",
+    "region": "London_Province",
+    "name": "London",
+    "owner": "england",
+    "actor_culture": "northern_european",
+    "xy": [
+      2330,
+      1127
+    ],
+    "source_scene": {
+      "bytes": 532516,
+      "sha256": "b07adb4f1768318eec6387326c135abac9916f75247182698557b94f64297498"
+    },
+    "source_settlement_byte_range": [
+      34339,
+      34708
+    ],
+    "source_settlement_line": 2394,
+    "source_settlement_payload": "settlement\n{\n\tlevel large_town\n\tregion London_Province\n\n\tyear_founded 0\n\tpopulation 3800\n\tplan_set default_set\n\tfaction_creator england\n\n\tbuilding\n\t{\n\t\ttype core_building wooden_wall\n\t}\n\tbuilding\n\t{\n\t\ttype barracks town_guard\n\t}\n\tbuilding\n\t{\n\t\ttype temple_catholic small_church\n\t}\n\tbuilding\n\t{\n\t\ttype city_hall town_hall\n\t}\n\tbuilding\n\t{\n\t\ttype market corn_exchange\n\t}\n}",
+    "source_settlement_pin": {
+      "bytes": 369,
+      "sha256": "2ea2ecc1edd07f339384f4afcaa7ece85d9fc605f37b240325442e4f5dc5b01e"
+    },
+    "current_kind": "city",
+    "current_native_level": "large_town",
+    "current_population": 3800,
+    "current_buildings": [
+      "core_building wooden_wall",
+      "barracks town_guard",
+      "temple_catholic small_church",
+      "city_hall town_hall",
+      "market corn_exchange"
+    ],
+    "current_actor_headers_and_units": [
+      {
+        "header": "character\tAlan, named character, male, leader, age 35, x 2330, y 1127",
+        "unit_records": [
+          "NE Bodyguard\t\t\t\texp 1 armour 0 weapon_lvl 0",
+          "Spear Militia\t\t\t\texp 0 armour 0 weapon_lvl 0",
+          "Spear Militia\t\t\t\texp 0 armour 0 weapon_lvl 0",
+          "Archer Militia\t\t\t\texp 0 armour 0 weapon_lvl 0",
+          "Archer Militia\t\t\t\texp 0 armour 0 weapon_lvl 0",
+          "Peasants\t\t\t\texp 0 armour 0 weapon_lvl 0",
+          "Peasants\t\t\t\texp 0 armour 0 weapon_lvl 0"
+        ],
+        "source_name_is_not_historical_identity_proof": true
+      }
+    ],
+    "original_companies": {
+      "NE Bodyguard": 1,
+      "Spear Militia": 2,
+      "Archer Militia": 2,
+      "Peasants": 2
+    },
+    "added_companies_to_preserve": {},
+    "original_quality_certified": false,
+    "proposed_authoring_kind": "city",
+    "proposed_authoring_tier": 4,
+    "proposed_native_level_for_separate_review": "city",
+    "native_core_candidate": {
+      "chain": "core_building",
+      "level": "stone_wall",
+      "index": 2,
+      "basis": "Candidate from reported city-core one-less constraint and existing town/pallisade, large_town/wooden_wall pairs. Target city4 native test remains unrun.",
+      "construction_min_is_not_native_pairing_authority": true
+    },
+    "fortification_1180": "Stone White Tower completed in 1078\u20131100; royal fortress exists within a larger city context.",
+    "excluded_later_fabric": [
+      "Do not add the thirteenth-century concentric Tower fortress or medieval palace. Do not assume the treasury had already permanently moved from Winchester in 1180."
+    ],
+    "source_evidence": [
+      {
+        "title": "Centre of administration",
+        "publisher": "UK Parliament",
+        "url": "https://www.parliament.uk/about/living-heritage/building/palace/westminsterhall/government-and-administration/centre-of-admin/",
+        "access": "relevant publisher text read",
+        "evidence": "Westminster became an administrative centre during the twelfth century. Under Henry II, Exchequer court sessions met there, although government was not wholly fixed in one place.",
+        "date_limit": "Do not import the later settled treasury under John, the 1244 Exchequer building or the fourteenth-century Chancery."
+      },
+      {
+        "title": "Restoration and Renewal of the Palace of Westminster, historical background",
+        "publisher": "UK Parliament, Joint Committee report 2016",
+        "url": "https://publications.parliament.uk/pa/jt201617/jtselect/jtpow/41/4104.htm",
+        "access": "relevant indexed publisher text read",
+        "evidence": "The report describes London growing as a trading port and business centre after the Norman Conquest; Westminster government developed subsequently.",
+        "date_limit": "General post-Conquest context; no exact 1180 population is derived."
+      },
+      {
+        "title": "The White Tower",
+        "publisher": "Historic Royal Palaces",
+        "url": "https://www.hrp.org.uk/tower-of-london/whats-on/white-tower/",
+        "access": "relevant publisher text read",
+        "evidence": "The stone White Tower dates to 1078\u20131100 and was a royal fortress confronting the existing town.",
+        "date_limit": "The larger concentric fortress and medieval palace expanded substantially during the thirteenth century; these are not granted in 1180."
+      }
+    ],
+    "historical_confidence": {
+      "city_class": "high",
+      "specific_numeric_tier": "medium",
+      "completed_fortification_detail": "qualified"
+    },
+    "coded_core_numeric_delta": {
+      "wall_level": 1,
+      "tower_level": 0,
+      "gate_strength": 0,
+      "gate_defences": 2,
+      "recruitment_slots": 1,
+      "free_upkeep": 1,
+      "population_growth_bonus": -1,
+      "trade_base_income_bonus": -6
+    },
+    "coded_human_bonus_before": {
+      "happiness_bonus": -2,
+      "law_bonus": -2,
+      "population_loyalty_bonus": -2
+    },
+    "coded_human_bonus_after": {
+      "happiness_bonus": -2,
+      "law_bonus": -2,
+      "population_loyalty_bonus": -2
+    },
+    "target_core_construction_requires": "stone_wall city requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and event_counter governor_present 1  and building_present_min_level market market",
+    "market_prerequisite_not_automatically_granted": "market market",
+    "noncapital_slots": [
+      "BASIC",
+      "BASIC",
+      "TRAINED",
+      "TRAINED"
+    ],
+    "conditional_capital_slots": [
+      "BASIC",
+      "BASIC",
+      "TRAINED",
+      "TRAINED",
+      "ELITE"
+    ],
+    "capital_authority": "UNKNOWN",
+    "capital_review_proposed": true,
+    "new_company_lower_bound_by_band": {},
+    "capital_incremental_new_company_request": {},
+    "original_quality_evidence_only_bands": [
+      "ELITE",
+      "TRAINED"
+    ],
+    "population_assignment": null,
+    "native_capital_assignment": null,
+    "native_change_emitted": false,
+    "ready_for_native_application": false,
+    "required_gates": [
+      "Accept dated urban tier as a design decision",
+      "Resolve period-correct wall/model consequences without later fabric",
+      "Verify native city/core pairing and selected population thresholds",
+      "Review market prerequisite/starting economy without automatic building grant",
+      "Accept and verify authoring/native capital semantics before capital boost",
+      "Obtain exact roster physical/quality/budget acceptance; preserve original forces"
+    ]
+  },
+  {
+    "priority": 4,
+    "phase": "2_CAPITAL_AND_ORIGINAL_FORCE_REVIEW",
+    "region": "Ile_de_France_Province",
+    "name": "Paris",
+    "owner": "france",
+    "actor_culture": "northern_european",
+    "xy": [
+      2378,
+      1082
+    ],
+    "source_scene": {
+      "bytes": 532516,
+      "sha256": "b07adb4f1768318eec6387326c135abac9916f75247182698557b94f64297498"
+    },
+    "source_settlement_byte_range": [
+      43920,
+      44114
+    ],
+    "source_settlement_line": 3047,
+    "source_settlement_payload": "settlement\n{\n\tlevel village\n\tregion Ile_de_France_Province\n\n\tyear_founded 0\n\tpopulation 400\n\tplan_set default_set\n\tfaction_creator france\n\n\tbuilding\n\t{\n\t\ttype core_building wooden_pallisade\n\t}\n}",
+    "source_settlement_pin": {
+      "bytes": 194,
+      "sha256": "9ae48b9e2d4d4dcee82bee36c6dad2fb5d1dfe1bc96914fb35fdf81a7f5d43b8"
+    },
+    "current_kind": "city",
+    "current_native_level": "village",
+    "current_population": 400,
+    "current_buildings": [
+      "core_building wooden_pallisade"
+    ],
+    "current_actor_headers_and_units": [
+      {
+        "header": "character\tAlain, named character, male, leader, age 35, x 2378, y 1082",
+        "unit_records": [
+          "NE Bodyguard\t\t\t\texp 1 armour 0 weapon_lvl 0"
+        ],
+        "source_name_is_not_historical_identity_proof": true
+      }
+    ],
+    "original_companies": {
+      "NE Bodyguard": 1
+    },
+    "added_companies_to_preserve": {},
+    "original_quality_certified": false,
+    "proposed_authoring_kind": "city",
+    "proposed_authoring_tier": 4,
+    "proposed_native_level_for_separate_review": "city",
+    "native_core_candidate": {
+      "chain": "core_building",
+      "level": "stone_wall",
+      "index": 2,
+      "basis": "Candidate from reported city-core one-less constraint and existing town/pallisade, large_town/wooden_wall pairs. Target city4 native test remains unrun.",
+      "construction_min_is_not_native_pairing_authority": true
+    },
+    "fortification_1180": "The pre-1190 defensive circuit is not reconstructed here. Do not infer absence of older defences from exclusion of the later royal enclosure.",
+    "excluded_later_fabric": [
+      {
+        "feature": "Philippe-Auguste enclosure",
+        "earliest_year": 1190
+      },
+      {
+        "feature": "completed Notre-Dame choir campaign",
+        "earliest_year": 1182
+      }
+    ],
+    "source_evidence": [
+      {
+        "id": "paris_palace",
+        "title": "Conciergerie",
+        "publisher": "French Ministry of Culture / Centre des monuments nationaux",
+        "url": "https://www.culture.gouv.fr/rechercher-une-publication-du-ministere-de-la-culture/repertoire-des-informations-publiques/Monuments-nationaux/conciergerie?step=288755",
+        "source_kind": "institutional monument interpretation",
+        "access": "relevant text returned by search; opened page content varied",
+        "relevant_summary": "Identifies the Palais de la Cit\u00e9 as a royal residence from the tenth century. This supports a long-established royal urban seat, not an exact population."
+      },
+      {
+        "id": "paris_wall",
+        "title": "Sur la piste de l\u2019enceinte m\u00e9di\u00e9vale Philippe-Auguste, rive gauche (2/2)",
+        "publisher": "City of Paris",
+        "url": "https://www.paris.fr/pages/sur-la-piste-de-l-enceinte-medievale-philippe-auguste-rive-gauche-episode-2-2-21081",
+        "source_kind": "municipal heritage interpretation",
+        "access": "relevant full page read",
+        "relevant_summary": "Dates the Philippe-Auguste enclosure to 1190\u20131215; those walls cannot be present in summer 1180."
+      },
+      {
+        "id": "paris_cathedral",
+        "title": "Architecture of Notre-Dame de Paris",
+        "publisher": "Notre-Dame de Paris cathedral",
+        "url": "https://www.notredamedeparis.fr/en/understand/architecture/",
+        "source_kind": "monument custodian chronology",
+        "access": "relevant text returned by search",
+        "relevant_summary": "The first construction campaign begins in 1163, with the choir phase extending to 1182. The completed later cathedral must not be assumed for 1180."
+      },
+      {
+        "id": "orleans_urban",
+        "title": "Focus Orl\u00e9ans: Au fil des si\u00e8cles",
+        "publisher": "City of Orl\u00e9ans, Ville d\u2019art et d\u2019histoire service",
+        "url": "https://www.orleans.fr/fileadmin/orleans/MEDIA/kiosque/ville_art_histoire/vdh_aufildelaville.pdf",
+        "source_kind": "municipal urban history and archaeology synthesis",
+        "access": "relevant PDF text read; printed pages 3 and 9\u201310",
+        "relevant_summary": "Records a royal coronation in 1108 and a prosperous twelfth-century city at road/river routes with wine commerce. Its older walled core and commercial suburbs preceded the thirteenth-century Tour Neuve and later enclosure extensions."
+      }
+    ],
+    "historical_confidence": {
+      "class": "high",
+      "tier": "medium"
+    },
+    "coded_core_numeric_delta": {
+      "wall_level": 2,
+      "tower_level": 0,
+      "gate_strength": 1,
+      "gate_defences": 2,
+      "recruitment_slots": 2,
+      "free_upkeep": 2,
+      "population_growth_bonus": -1,
+      "trade_base_income_bonus": -6
+    },
+    "coded_human_bonus_before": {
+      "happiness_bonus": -4,
+      "law_bonus": -4,
+      "population_loyalty_bonus": -4
+    },
+    "coded_human_bonus_after": {
+      "happiness_bonus": -2,
+      "law_bonus": -2,
+      "population_loyalty_bonus": -2
+    },
+    "target_core_construction_requires": "stone_wall city requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and event_counter governor_present 1  and building_present_min_level market market",
+    "market_prerequisite_not_automatically_granted": "market market",
+    "noncapital_slots": [
+      "BASIC",
+      "BASIC",
+      "TRAINED",
+      "TRAINED"
+    ],
+    "conditional_capital_slots": [
+      "BASIC",
+      "BASIC",
+      "TRAINED",
+      "TRAINED",
+      "ELITE"
+    ],
+    "capital_authority": "UNKNOWN",
+    "capital_review_proposed": true,
+    "new_company_lower_bound_by_band": {
+      "BASIC": 1,
+      "TRAINED": 2
+    },
+    "capital_incremental_new_company_request": {
+      "ELITE": 1
+    },
+    "original_quality_evidence_only_bands": [
+      "ELITE",
+      "TRAINED"
+    ],
+    "population_assignment": null,
+    "native_capital_assignment": null,
+    "native_change_emitted": false,
+    "ready_for_native_application": false,
+    "required_gates": [
+      "Accept dated urban tier as a design decision",
+      "Resolve period-correct wall/model consequences without later fabric",
+      "Verify native city/core pairing and selected population thresholds",
+      "Review market prerequisite/starting economy without automatic building grant",
+      "Accept and verify authoring/native capital semantics before capital boost",
+      "Obtain exact roster physical/quality/budget acceptance; preserve original forces"
+    ]
+  }
+]

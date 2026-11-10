@@ -1,0 +1,564 @@
+{
+  "schema": "dlva-first-hierarchy-core-consequences/1",
+  "captured_edb": {
+    "path": "C:\\Users\\ian_c\\Documents\\DLVA\\work\\beta-integration-20261109\\builds\\1180-beta-20261109-02\\payload\\data\\export_descr_buildings.txt",
+    "bytes": 505952,
+    "sha256": "b9f3f9c110894543917c3705032872b791cda842a2593c9b370ccda8b5bd1919"
+  },
+  "canonical_edb_comparison_only": {
+    "path": "C:\\Users\\ian_c\\Documents\\DLVA\\work\\beta-integration-20261109\\source\\data\\export_descr_buildings.txt",
+    "bytes": 497462,
+    "sha256": "a8323b5f27316d4e77bd7806ac2c5acf0221c5f91053fac0d7bd940a56d25758"
+  },
+  "effective_integrated_EDB_rebind_required": true,
+  "city_chain": {
+    "chain": "core_building",
+    "source_block": {
+      "bytes": 13448,
+      "sha256": "c3a05b3e3e408745954ea7ea633c934891ca7ebce5b1d9cd5b2b4b6d4ece5545"
+    },
+    "levels": [
+      "wooden_pallisade",
+      "wooden_wall",
+      "stone_wall",
+      "large_stone_wall",
+      "huge_stone_wall"
+    ],
+    "rows": {
+      "wooden_pallisade": {
+        "index": 0,
+        "kind": "city",
+        "raw_block": "        wooden_pallisade city requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and event_counter governor_present 1 \r\n        {\r\n            capability\r\n            {\r\n                ; DLVA Iberian starter levy increment: Leon/Navarre only.\r\n                recruit_pool \"Peasants\" 1 1 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                ; DLVA beta starter levy pools: aragon/sweden only.\r\n                recruit_pool \"Peasant Archers\" 1 0.7 6 0 requires factions { sweden, }\r\n                recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { aragon, }\r\n                recruit_pool \"Peasants\" 1 1 4 0 requires factions { aragon, sweden, }\r\n                recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { aragon, sweden, }\r\n                wall_level 0\r\n                tower_level 1\r\n                free_upkeep bonus 2\r\n\t\thappiness_bonus bonus -4 requires event_counter is_the_ai 0\r\n\t\tlaw_bonus bonus -4 requires event_counter is_the_ai 0\r\n\t\tpopulation_loyalty_bonus bonus -4 requires event_counter is_the_ai 0\r\n\t\trecruits_exp_bonus bonus 1 requires event_counter is_the_ai 1\r\n\t\trecruits_morale_bonus bonus 1 requires event_counter is_the_ai 1\r\n\t\thappiness_bonus bonus 8  requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america\r\n\t\tlaw_bonus bonus 8  requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america\r\n\t\tpopulation_loyalty_bonus bonus 8  requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america\r\n                recruitment_slots 1\r\n            }\r\n            material wooden\r\n            construction  4 \r\n            cost  2400 \r\n            settlement_min village\r\n            upgrades\r\n            {\r\n                wooden_wall\r\n            }\r\n        }",
+        "block": {
+          "bytes": 2288,
+          "sha256": "31a7319a21846fa1460e35e8d306fb282e00dda48c74e1ca375a3892dcf10d67"
+        },
+        "material": "wooden",
+        "construction_settlement_min": "village",
+        "construction_requires": "wooden_pallisade city requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and event_counter governor_present 1",
+        "construction_cost": 2400,
+        "capability_lines": [
+          "recruit_pool \"Peasants\" 1 1 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Peasant Archers\" 1 0.7 6 0 requires factions { sweden, }",
+          "recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { aragon, }",
+          "recruit_pool \"Peasants\" 1 1 4 0 requires factions { aragon, sweden, }",
+          "recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { aragon, sweden, }",
+          "wall_level 0",
+          "tower_level 1",
+          "free_upkeep bonus 2",
+          "happiness_bonus bonus -4 requires event_counter is_the_ai 0",
+          "law_bonus bonus -4 requires event_counter is_the_ai 0",
+          "population_loyalty_bonus bonus -4 requires event_counter is_the_ai 0",
+          "recruits_exp_bonus bonus 1 requires event_counter is_the_ai 1",
+          "recruits_morale_bonus bonus 1 requires event_counter is_the_ai 1",
+          "happiness_bonus bonus 8  requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america",
+          "law_bonus bonus 8  requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america",
+          "population_loyalty_bonus bonus 8  requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america",
+          "recruitment_slots 1"
+        ],
+        "coded_numeric_capabilities": {
+          "wall_level": 0,
+          "tower_level": 1,
+          "gate_strength": 0,
+          "gate_defences": 0,
+          "recruitment_slots": 1,
+          "free_upkeep": 2,
+          "population_growth_bonus": 0,
+          "trade_base_income_bonus": 0
+        },
+        "human_coded_conditional_bonuses": {
+          "happiness_bonus": -4,
+          "law_bonus": -4,
+          "population_loyalty_bonus": -4
+        }
+      },
+      "wooden_wall": {
+        "index": 1,
+        "kind": "city",
+        "raw_block": "        wooden_wall city requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and event_counter governor_present 1  and building_present_min_level market corn_exchange \r\n        {\r\n            capability\r\n            {\r\n                ; DLVA Iberian starter levy increment: Leon/Navarre only.\r\n                recruit_pool \"Peasants\" 1 1 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                ; DLVA beta starter levy pools: aragon/sweden only.\r\n                recruit_pool \"Peasant Archers\" 1 0.7 6 0 requires factions { sweden, }\r\n                recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { aragon, }\r\n                recruit_pool \"Peasants\" 1 1 4 0 requires factions { aragon, sweden, }\r\n                recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { aragon, sweden, }\r\n                wall_level 1\r\n                gate_strength 1\r\n                tower_level 1\r\n                free_upkeep bonus 3\r\n\t\thappiness_bonus bonus -2 requires event_counter is_the_ai 0\r\n\t\tlaw_bonus bonus -2 requires event_counter is_the_ai 0\r\n\t\tpopulation_loyalty_bonus bonus -2 requires event_counter is_the_ai 0\r\n\t\trecruits_exp_bonus bonus 2 requires event_counter is_the_ai 1\r\n\t\trecruits_morale_bonus bonus 1 requires event_counter is_the_ai 1\r\n\t\thappiness_bonus bonus 8  requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america\r\n\t\tlaw_bonus bonus 8  requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america\r\n\t\tpopulation_loyalty_bonus bonus 8  requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america\r\n                recruitment_slots 2\r\n            }\r\n            material wooden\r\n            construction  6 \r\n            cost  3600 \r\n            settlement_min town\r\n            upgrades\r\n            {\r\n                stone_wall\r\n            }\r\n        }",
+        "block": {
+          "bytes": 2365,
+          "sha256": "0dedff58132f42f6908abfa92070d142d9ab35da85319952f5a1f23ec7176669"
+        },
+        "material": "wooden",
+        "construction_settlement_min": "town",
+        "construction_requires": "wooden_wall city requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and event_counter governor_present 1  and building_present_min_level market corn_exchange",
+        "construction_cost": 3600,
+        "capability_lines": [
+          "recruit_pool \"Peasants\" 1 1 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Peasant Archers\" 1 0.7 6 0 requires factions { sweden, }",
+          "recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { aragon, }",
+          "recruit_pool \"Peasants\" 1 1 4 0 requires factions { aragon, sweden, }",
+          "recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { aragon, sweden, }",
+          "wall_level 1",
+          "gate_strength 1",
+          "tower_level 1",
+          "free_upkeep bonus 3",
+          "happiness_bonus bonus -2 requires event_counter is_the_ai 0",
+          "law_bonus bonus -2 requires event_counter is_the_ai 0",
+          "population_loyalty_bonus bonus -2 requires event_counter is_the_ai 0",
+          "recruits_exp_bonus bonus 2 requires event_counter is_the_ai 1",
+          "recruits_morale_bonus bonus 1 requires event_counter is_the_ai 1",
+          "happiness_bonus bonus 8  requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america",
+          "law_bonus bonus 8  requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america",
+          "population_loyalty_bonus bonus 8  requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america",
+          "recruitment_slots 2"
+        ],
+        "coded_numeric_capabilities": {
+          "wall_level": 1,
+          "tower_level": 1,
+          "gate_strength": 1,
+          "gate_defences": 0,
+          "recruitment_slots": 2,
+          "free_upkeep": 3,
+          "population_growth_bonus": 0,
+          "trade_base_income_bonus": 0
+        },
+        "human_coded_conditional_bonuses": {
+          "happiness_bonus": -2,
+          "law_bonus": -2,
+          "population_loyalty_bonus": -2
+        }
+      },
+      "stone_wall": {
+        "index": 2,
+        "kind": "city",
+        "raw_block": "        stone_wall city requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and event_counter governor_present 1  and building_present_min_level market market \r\n        {\r\n            capability\r\n            {\r\n                ; DLVA Iberian starter levy increment: Leon/Navarre only.\r\n                recruit_pool \"Peasants\" 1 1 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                ; DLVA beta starter levy pools: aragon/sweden only.\r\n                recruit_pool \"Peasant Archers\" 1 0.7 6 0 requires factions { sweden, }\r\n                recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { aragon, }\r\n                recruit_pool \"Peasants\" 1 1 4 0 requires factions { aragon, sweden, }\r\n                recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { aragon, sweden, }\r\n                recruit_pool \"Papal Guard\"  1   0.4   3  0  requires factions { papal_states, }  and region_religion catholic 80  \r\n;\t\trecruit_pool \"Desert Archers\"  1   1   4  0  requires factions { hedjaz, }  and region_religion islam 60  \r\n                wall_level 2\r\n                tower_level 1\r\n                gate_strength 1\r\n                gate_defences 2\r\n                free_upkeep bonus 4\r\n\t\tpopulation_growth_bonus bonus -1\r\n                recruitment_slots 3\r\n\t\thappiness_bonus bonus -2 requires event_counter is_the_ai 0\r\n\t\tlaw_bonus bonus -2 requires event_counter is_the_ai 0\r\n\t\tpopulation_loyalty_bonus bonus -2 requires event_counter is_the_ai 0\r\n\t\trecruits_exp_bonus bonus 2 requires event_counter is_the_ai 1\r\n\t\trecruits_morale_bonus bonus 2 requires event_counter is_the_ai 1\r\n\t\ttrade_base_income_bonus bonus -6\r\n\t\thappiness_bonus bonus 8  requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america\r\n\t\tlaw_bonus bonus 8  requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america\r\n\t\tpopulation_loyalty_bonus bonus 8  requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america\r\n            }\r\n            material stone\r\n            construction  10 \r\n            cost  7200 \r\n            settlement_min large_town\r\n            upgrades\r\n            {\r\n                large_stone_wall\r\n            }\r\n        }",
+        "block": {
+          "bytes": 2717,
+          "sha256": "62271a38197f061d09b4f44a761b4369c45e9410d4b5a9d825e5da64a13e8397"
+        },
+        "material": "stone",
+        "construction_settlement_min": "large_town",
+        "construction_requires": "stone_wall city requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and event_counter governor_present 1  and building_present_min_level market market",
+        "construction_cost": 7200,
+        "capability_lines": [
+          "recruit_pool \"Peasants\" 1 1 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Peasant Archers\" 1 0.7 6 0 requires factions { sweden, }",
+          "recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { aragon, }",
+          "recruit_pool \"Peasants\" 1 1 4 0 requires factions { aragon, sweden, }",
+          "recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { aragon, sweden, }",
+          "recruit_pool \"Papal Guard\"  1   0.4   3  0  requires factions { papal_states, }  and region_religion catholic 80",
+          "wall_level 2",
+          "tower_level 1",
+          "gate_strength 1",
+          "gate_defences 2",
+          "free_upkeep bonus 4",
+          "population_growth_bonus bonus -1",
+          "recruitment_slots 3",
+          "happiness_bonus bonus -2 requires event_counter is_the_ai 0",
+          "law_bonus bonus -2 requires event_counter is_the_ai 0",
+          "population_loyalty_bonus bonus -2 requires event_counter is_the_ai 0",
+          "recruits_exp_bonus bonus 2 requires event_counter is_the_ai 1",
+          "recruits_morale_bonus bonus 2 requires event_counter is_the_ai 1",
+          "trade_base_income_bonus bonus -6",
+          "happiness_bonus bonus 8  requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america",
+          "law_bonus bonus 8  requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america",
+          "population_loyalty_bonus bonus 8  requires factions { northern_european, mesoamerican, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america"
+        ],
+        "coded_numeric_capabilities": {
+          "wall_level": 2,
+          "tower_level": 1,
+          "gate_strength": 1,
+          "gate_defences": 2,
+          "recruitment_slots": 3,
+          "free_upkeep": 4,
+          "population_growth_bonus": -1,
+          "trade_base_income_bonus": -6
+        },
+        "human_coded_conditional_bonuses": {
+          "happiness_bonus": -2,
+          "law_bonus": -2,
+          "population_loyalty_bonus": -2
+        }
+      },
+      "large_stone_wall": {
+        "index": 3,
+        "kind": "city",
+        "raw_block": "        large_stone_wall city requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }  and event_counter governor_present 1  and building_present_min_level market fairground \r\n        {\r\n            capability\r\n            {\r\n                ; DLVA Iberian starter levy increment: Leon/Navarre only.\r\n                recruit_pool \"Peasants\" 1 1 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                ; DLVA beta starter levy pools: aragon/sweden only.\r\n                recruit_pool \"Peasant Archers\" 1 0.7 6 0 requires factions { sweden, }\r\n                recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { aragon, }\r\n                recruit_pool \"Peasants\" 1 1 4 0 requires factions { aragon, sweden, }\r\n                recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { aragon, sweden, }\r\n                recruit_pool \"Conquistadores\"  1   0.4   3  1  requires factions { spain, portugal, }  and hidden_resource america  and region_religion catholic 60  \r\n                recruit_pool \"Papal Guard\"  1   0.4   3  0  requires factions { papal_states, }  and region_religion catholic 80   \r\n                recruit_pool \"Dismounted Conquistadores\"  1   0.4   3  1  requires factions { spain, portugal, }  and hidden_resource america  and region_religion catholic 60  \r\n                wall_level 3\r\n                tower_level 1\r\n                gate_strength 2\r\n                gate_defences 2\r\n                free_upkeep bonus 5\r\n\t\tpopulation_growth_bonus bonus -1\r\n                recruitment_slots 4\r\n\t\thappiness_bonus bonus -4 requires event_counter is_the_ai 0\r\n\t\tlaw_bonus bonus -2 requires event_counter is_the_ai 0\r\n\t\tpopulation_loyalty_bonus bonus -2 requires event_counter is_the_ai 0\r\n\t\trecruits_exp_bonus bonus 3 requires event_counter is_the_ai 1\r\n\t\trecruits_morale_bonus bonus 2 requires event_counter is_the_ai 1\r\n\t\ttrade_base_income_bonus bonus -7\r\n\t\thappiness_bonus bonus 8  requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america\r\n\t\tlaw_bonus bonus 8  requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america\r\n\t\tpopulation_loyalty_bonus bonus 8  requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america\r\n            }\r\n            material stone\r\n            construction  12 \r\n            cost  14400 \r\n            settlement_min city\r\n            upgrades\r\n            {\r\n                huge_stone_wall\r\n            }\r\n        }",
+        "block": {
+          "bytes": 2900,
+          "sha256": "04e218dfde30910f378fb52d2f6f6122aa01059f2c36eeda78b6b25f1915138e"
+        },
+        "material": "stone",
+        "construction_settlement_min": "city",
+        "construction_requires": "large_stone_wall city requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }  and event_counter governor_present 1  and building_present_min_level market fairground",
+        "construction_cost": 14400,
+        "capability_lines": [
+          "recruit_pool \"Peasants\" 1 1 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Peasant Archers\" 1 0.7 6 0 requires factions { sweden, }",
+          "recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { aragon, }",
+          "recruit_pool \"Peasants\" 1 1 4 0 requires factions { aragon, sweden, }",
+          "recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { aragon, sweden, }",
+          "recruit_pool \"Conquistadores\"  1   0.4   3  1  requires factions { spain, portugal, }  and hidden_resource america  and region_religion catholic 60",
+          "recruit_pool \"Papal Guard\"  1   0.4   3  0  requires factions { papal_states, }  and region_religion catholic 80",
+          "recruit_pool \"Dismounted Conquistadores\"  1   0.4   3  1  requires factions { spain, portugal, }  and hidden_resource america  and region_religion catholic 60",
+          "wall_level 3",
+          "tower_level 1",
+          "gate_strength 2",
+          "gate_defences 2",
+          "free_upkeep bonus 5",
+          "population_growth_bonus bonus -1",
+          "recruitment_slots 4",
+          "happiness_bonus bonus -4 requires event_counter is_the_ai 0",
+          "law_bonus bonus -2 requires event_counter is_the_ai 0",
+          "population_loyalty_bonus bonus -2 requires event_counter is_the_ai 0",
+          "recruits_exp_bonus bonus 3 requires event_counter is_the_ai 1",
+          "recruits_morale_bonus bonus 2 requires event_counter is_the_ai 1",
+          "trade_base_income_bonus bonus -7",
+          "happiness_bonus bonus 8  requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america",
+          "law_bonus bonus 8  requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america",
+          "population_loyalty_bonus bonus 8  requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america"
+        ],
+        "coded_numeric_capabilities": {
+          "wall_level": 3,
+          "tower_level": 1,
+          "gate_strength": 2,
+          "gate_defences": 2,
+          "recruitment_slots": 4,
+          "free_upkeep": 5,
+          "population_growth_bonus": -1,
+          "trade_base_income_bonus": -7
+        },
+        "human_coded_conditional_bonuses": {
+          "happiness_bonus": -4,
+          "law_bonus": -2,
+          "population_loyalty_bonus": -2
+        }
+      },
+      "huge_stone_wall": {
+        "index": 4,
+        "kind": "city",
+        "raw_block": "        huge_stone_wall city requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }  and event_counter governor_present 1 and hidden_resource metropolis and building_present_min_level market great_market  \r\n        {\r\n            capability\r\n            {\r\n                ; DLVA Iberian starter levy increment: Leon/Navarre only.\r\n                recruit_pool \"Peasants\" 1 1 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                ; DLVA beta starter levy pools: aragon/sweden only.\r\n                recruit_pool \"Peasant Archers\" 1 0.7 6 0 requires factions { sweden, }\r\n                recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { aragon, }\r\n                recruit_pool \"Peasants\" 1 1 4 0 requires factions { aragon, sweden, }\r\n                recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { aragon, sweden, }\r\n                recruit_pool \"Conquistadores\"  1   0.5   4  1  requires factions { spain, portugal, }  and hidden_resource america  and region_religion catholic 60  \r\n                recruit_pool \"Swiss Guard\"  1   0.5   4  0  requires factions { papal_states, }  and region_religion catholic 80   \r\n\t\trecruit_pool \"Papal Guard\"  1   0.4   3  0  requires factions { papal_states, }  and region_religion catholic 80     \r\n                recruit_pool \"Dismounted Conquistadores\"  1   0.5   4  1  requires factions { spain, portugal, }  and hidden_resource america  and region_religion catholic 60  \r\n\t\twall_level 4\r\n                tower_level 1\r\n                gate_strength 2\r\n                gate_defences 2\r\n                free_upkeep bonus 6\r\n\t\tpopulation_growth_bonus bonus -2\r\n                recruitment_slots 4\r\n\t\thappiness_bonus bonus -4 requires event_counter is_the_ai 0\r\n\t\tlaw_bonus bonus -2 requires event_counter is_the_ai 0\r\n\t\tpopulation_loyalty_bonus bonus -2 requires event_counter is_the_ai 0\r\n\t\trecruits_exp_bonus bonus 3 requires event_counter is_the_ai 1\r\n\t\trecruits_morale_bonus bonus 3 requires event_counter is_the_ai 1\r\n\t\ttrade_base_income_bonus bonus -8\r\n\t\thappiness_bonus bonus 8  requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america\r\n\t\tlaw_bonus bonus 8  requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america\r\n\t\tpopulation_loyalty_bonus bonus 8  requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america\r\n            }\r\n            material stone\r\n            construction  14 \r\n            cost  19200 \r\n            settlement_min large_city\r\n            upgrades\r\n            {\r\n            }\r\n        }",
+        "block": {
+          "bytes": 3012,
+          "sha256": "8bfb86d0c408c2a6f16a75e8e87a407e149b0dc828ae5922a8850e9652dba451"
+        },
+        "material": "stone",
+        "construction_settlement_min": "large_city",
+        "construction_requires": "huge_stone_wall city requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }  and event_counter governor_present 1 and hidden_resource metropolis and building_present_min_level market great_market",
+        "construction_cost": 19200,
+        "capability_lines": [
+          "recruit_pool \"Peasants\" 1 1 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Peasant Archers\" 1 0.7 6 0 requires factions { sweden, }",
+          "recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { aragon, }",
+          "recruit_pool \"Peasants\" 1 1 4 0 requires factions { aragon, sweden, }",
+          "recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { aragon, sweden, }",
+          "recruit_pool \"Conquistadores\"  1   0.5   4  1  requires factions { spain, portugal, }  and hidden_resource america  and region_religion catholic 60",
+          "recruit_pool \"Swiss Guard\"  1   0.5   4  0  requires factions { papal_states, }  and region_religion catholic 80",
+          "recruit_pool \"Papal Guard\"  1   0.4   3  0  requires factions { papal_states, }  and region_religion catholic 80",
+          "recruit_pool \"Dismounted Conquistadores\"  1   0.5   4  1  requires factions { spain, portugal, }  and hidden_resource america  and region_religion catholic 60",
+          "wall_level 4",
+          "tower_level 1",
+          "gate_strength 2",
+          "gate_defences 2",
+          "free_upkeep bonus 6",
+          "population_growth_bonus bonus -2",
+          "recruitment_slots 4",
+          "happiness_bonus bonus -4 requires event_counter is_the_ai 0",
+          "law_bonus bonus -2 requires event_counter is_the_ai 0",
+          "population_loyalty_bonus bonus -2 requires event_counter is_the_ai 0",
+          "recruits_exp_bonus bonus 3 requires event_counter is_the_ai 1",
+          "recruits_morale_bonus bonus 3 requires event_counter is_the_ai 1",
+          "trade_base_income_bonus bonus -8",
+          "happiness_bonus bonus 8  requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america",
+          "law_bonus bonus 8  requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america",
+          "population_loyalty_bonus bonus 8  requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }  and hidden_resource america"
+        ],
+        "coded_numeric_capabilities": {
+          "wall_level": 4,
+          "tower_level": 1,
+          "gate_strength": 2,
+          "gate_defences": 2,
+          "recruitment_slots": 4,
+          "free_upkeep": 6,
+          "population_growth_bonus": -2,
+          "trade_base_income_bonus": -8
+        },
+        "human_coded_conditional_bonuses": {
+          "happiness_bonus": -4,
+          "law_bonus": -2,
+          "population_loyalty_bonus": -2
+        }
+      }
+    }
+  },
+  "castle_chain": {
+    "chain": "core_castle_building",
+    "source_block": {
+      "bytes": 9048,
+      "sha256": "e9f41a7a917e66d7a598bdad9f79a28a7872fb9119e5b96fabeb3e4304a75bf7"
+    },
+    "levels": [
+      "motte_and_bailey",
+      "wooden_castle",
+      "castle",
+      "fortress",
+      "citadel"
+    ],
+    "rows": {
+      "motte_and_bailey": {
+        "index": 0,
+        "kind": "castle",
+        "raw_block": "        motte_and_bailey castle requires factions { northern_european, middle_eastern, mesoamerican, eastern_european, greek, southern_european, }  and event_counter governor_present 1 \r\n        {\r\n            capability\r\n            {\r\n                ; DLVA Iberian starter levy increment: Leon/Navarre only.\r\n                recruit_pool \"Peasants\" 1 1 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                ; DLVA beta starter levy pools: aragon/sweden only.\r\n                recruit_pool \"Peasant Archers\" 1 0.7 6 0 requires factions { sweden, }\r\n                recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { aragon, }\r\n                recruit_pool \"Peasants\" 1 1 4 0 requires factions { aragon, sweden, }\r\n                recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { aragon, sweden, }\r\n                wall_level 0\r\n                tower_level 1\r\n\t\ttrade_base_income_bonus bonus -4 \r\n\t\thappiness_bonus bonus 1\r\n\t\tlaw_bonus bonus 1\r\n\t\trecruits_exp_bonus bonus 1 requires event_counter is_the_ai 1\r\n\t\trecruits_morale_bonus bonus 1 requires event_counter is_the_ai 1\r\n                recruitment_slots 2\r\n            }\r\n            material wooden\r\n            construction  4 \r\n            cost  2400 \r\n            settlement_min village\r\n            upgrades\r\n            {\r\n                wooden_castle\r\n            }\r\n        }",
+        "block": {
+          "bytes": 1629,
+          "sha256": "03628cd2270012f2baa0ac10154d15669589492660bec2fa68a2657dbb012ecf"
+        },
+        "material": "wooden",
+        "construction_settlement_min": "village",
+        "construction_requires": "motte_and_bailey castle requires factions { northern_european, middle_eastern, mesoamerican, eastern_european, greek, southern_european, }  and event_counter governor_present 1",
+        "construction_cost": 2400,
+        "capability_lines": [
+          "recruit_pool \"Peasants\" 1 1 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Peasant Archers\" 1 0.7 6 0 requires factions { sweden, }",
+          "recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { aragon, }",
+          "recruit_pool \"Peasants\" 1 1 4 0 requires factions { aragon, sweden, }",
+          "recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { aragon, sweden, }",
+          "wall_level 0",
+          "tower_level 1",
+          "trade_base_income_bonus bonus -4",
+          "happiness_bonus bonus 1",
+          "law_bonus bonus 1",
+          "recruits_exp_bonus bonus 1 requires event_counter is_the_ai 1",
+          "recruits_morale_bonus bonus 1 requires event_counter is_the_ai 1",
+          "recruitment_slots 2"
+        ],
+        "coded_numeric_capabilities": {
+          "wall_level": 0,
+          "tower_level": 1,
+          "gate_strength": 0,
+          "gate_defences": 0,
+          "recruitment_slots": 2,
+          "free_upkeep": 0,
+          "population_growth_bonus": 0,
+          "trade_base_income_bonus": -4
+        },
+        "human_coded_conditional_bonuses": {
+          "happiness_bonus": null,
+          "law_bonus": null,
+          "population_loyalty_bonus": null
+        }
+      },
+      "wooden_castle": {
+        "index": 1,
+        "kind": "castle",
+        "raw_block": "        wooden_castle castle requires factions { northern_european, middle_eastern, mesoamerican, eastern_european, greek, southern_european, }  and event_counter governor_present 1  and building_present_min_level castle_barracks mustering_hall \r\n        {\r\n            capability\r\n            {\r\n                ; DLVA Iberian starter levy increment: Leon/Navarre only.\r\n                recruit_pool \"Peasants\" 1 1 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                ; DLVA beta starter levy pools: aragon/sweden only.\r\n                recruit_pool \"Peasant Archers\" 1 0.7 6 0 requires factions { sweden, }\r\n                recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { aragon, }\r\n                recruit_pool \"Peasants\" 1 1 4 0 requires factions { aragon, sweden, }\r\n                recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { aragon, sweden, }\r\n                wall_level 1\r\n                gate_strength 1\r\n                tower_level 1\r\n                free_upkeep bonus 1\r\n\t\ttrade_base_income_bonus bonus -5 \r\n\t\thappiness_bonus bonus 2\r\n\t\tlaw_bonus bonus 2\r\n\t\tpopulation_loyalty_bonus bonus 1\r\n\t\trecruits_exp_bonus bonus 1 requires event_counter is_the_ai 1\r\n\t\trecruits_morale_bonus bonus 2 requires event_counter is_the_ai 1\r\n                recruitment_slots 3\r\n            }\r\n            material wooden\r\n            construction  6 \r\n            cost  4800 \r\n            settlement_min village\r\n            upgrades\r\n            {\r\n                castle\r\n            }\r\n        }",
+        "block": {
+          "bytes": 1788,
+          "sha256": "ce21a4981a21eb83b63e4772219cfc84163d7af9873500b2fa19e5eb7915f64d"
+        },
+        "material": "wooden",
+        "construction_settlement_min": "village",
+        "construction_requires": "wooden_castle castle requires factions { northern_european, middle_eastern, mesoamerican, eastern_european, greek, southern_european, }  and event_counter governor_present 1  and building_present_min_level castle_barracks mustering_hall",
+        "construction_cost": 4800,
+        "capability_lines": [
+          "recruit_pool \"Peasants\" 1 1 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Peasant Archers\" 1 0.7 6 0 requires factions { sweden, }",
+          "recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { aragon, }",
+          "recruit_pool \"Peasants\" 1 1 4 0 requires factions { aragon, sweden, }",
+          "recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { aragon, sweden, }",
+          "wall_level 1",
+          "gate_strength 1",
+          "tower_level 1",
+          "free_upkeep bonus 1",
+          "trade_base_income_bonus bonus -5",
+          "happiness_bonus bonus 2",
+          "law_bonus bonus 2",
+          "population_loyalty_bonus bonus 1",
+          "recruits_exp_bonus bonus 1 requires event_counter is_the_ai 1",
+          "recruits_morale_bonus bonus 2 requires event_counter is_the_ai 1",
+          "recruitment_slots 3"
+        ],
+        "coded_numeric_capabilities": {
+          "wall_level": 1,
+          "tower_level": 1,
+          "gate_strength": 1,
+          "gate_defences": 0,
+          "recruitment_slots": 3,
+          "free_upkeep": 1,
+          "population_growth_bonus": 0,
+          "trade_base_income_bonus": -5
+        },
+        "human_coded_conditional_bonuses": {
+          "happiness_bonus": null,
+          "law_bonus": null,
+          "population_loyalty_bonus": null
+        }
+      },
+      "castle": {
+        "index": 2,
+        "kind": "castle",
+        "raw_block": "        castle castle requires factions { northern_european, middle_eastern, eastern_european, mesoamerican, greek, southern_european, }  and event_counter governor_present 1  and building_present_min_level castle_barracks garrison_quarters \r\n        {\r\n            capability\r\n            {\r\n                ; DLVA Iberian starter levy increment: Leon/Navarre only.\r\n                recruit_pool \"Peasants\" 1 1 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                ; DLVA beta starter levy pools: aragon/sweden only.\r\n                recruit_pool \"Peasant Archers\" 1 0.7 6 0 requires factions { sweden, }\r\n                recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { aragon, }\r\n                recruit_pool \"Peasants\" 1 1 4 0 requires factions { aragon, sweden, }\r\n                recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { aragon, sweden, }\r\n                wall_level 2\r\n                tower_level 1\r\n\t\tfree_upkeep bonus 1\r\n                gate_strength 1\r\n                gate_defences 2\r\n\t\ttrade_base_income_bonus bonus -6\r\n\t\thappiness_bonus bonus 3\r\n\t\tlaw_bonus bonus 3\r\n\t\tpopulation_loyalty_bonus bonus 2\r\n\t\trecruits_exp_bonus bonus 2 requires event_counter is_the_ai 1\r\n\t\trecruits_morale_bonus bonus 2 requires event_counter is_the_ai 1\r\n                recruitment_slots 4\r\n            }\r\n            material stone\r\n            construction  10 \r\n            cost  9600 \r\n            settlement_min town\r\n            upgrades\r\n            {\r\n                fortress\r\n            }\r\n        }",
+        "block": {
+          "bytes": 1801,
+          "sha256": "5dd4f4eb57a6dd0f2576f7c357c81e279a92178f573b27473194b554245a521f"
+        },
+        "material": "stone",
+        "construction_settlement_min": "town",
+        "construction_requires": "castle castle requires factions { northern_european, middle_eastern, eastern_european, mesoamerican, greek, southern_european, }  and event_counter governor_present 1  and building_present_min_level castle_barracks garrison_quarters",
+        "construction_cost": 9600,
+        "capability_lines": [
+          "recruit_pool \"Peasants\" 1 1 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Peasant Archers\" 1 0.7 6 0 requires factions { sweden, }",
+          "recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { aragon, }",
+          "recruit_pool \"Peasants\" 1 1 4 0 requires factions { aragon, sweden, }",
+          "recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { aragon, sweden, }",
+          "wall_level 2",
+          "tower_level 1",
+          "free_upkeep bonus 1",
+          "gate_strength 1",
+          "gate_defences 2",
+          "trade_base_income_bonus bonus -6",
+          "happiness_bonus bonus 3",
+          "law_bonus bonus 3",
+          "population_loyalty_bonus bonus 2",
+          "recruits_exp_bonus bonus 2 requires event_counter is_the_ai 1",
+          "recruits_morale_bonus bonus 2 requires event_counter is_the_ai 1",
+          "recruitment_slots 4"
+        ],
+        "coded_numeric_capabilities": {
+          "wall_level": 2,
+          "tower_level": 1,
+          "gate_strength": 1,
+          "gate_defences": 2,
+          "recruitment_slots": 4,
+          "free_upkeep": 1,
+          "population_growth_bonus": 0,
+          "trade_base_income_bonus": -6
+        },
+        "human_coded_conditional_bonuses": {
+          "happiness_bonus": null,
+          "law_bonus": null,
+          "population_loyalty_bonus": null
+        }
+      },
+      "fortress": {
+        "index": 3,
+        "kind": "castle",
+        "raw_block": "        fortress castle requires factions { northern_european, middle_eastern, mesoamerican, eastern_european, greek, southern_european, }  and event_counter governor_present 1  and building_present_min_level castle_barracks drill_square\r\n        {\r\n            capability\r\n            {\r\n                ; DLVA Iberian starter levy increment: Leon/Navarre only.\r\n                recruit_pool \"Peasants\" 1 1 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                ; DLVA beta starter levy pools: aragon/sweden only.\r\n                recruit_pool \"Peasant Archers\" 1 0.7 6 0 requires factions { sweden, }\r\n                recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { aragon, }\r\n                recruit_pool \"Peasants\" 1 1 4 0 requires factions { aragon, sweden, }\r\n                recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { aragon, sweden, }\r\n                wall_level 3\r\n                tower_level 1\r\n                free_upkeep bonus 2\r\n                gate_strength 2\r\n                gate_defences 2\r\n\t\ttrade_base_income_bonus bonus -7\r\n\t\tpopulation_growth_bonus bonus -1\r\n\t\thappiness_bonus bonus 3\r\n\t\tlaw_bonus bonus 3\r\n\t\tpopulation_loyalty_bonus bonus 2\r\n\t\trecruits_exp_bonus bonus 2 requires event_counter is_the_ai 1\r\n\t\trecruits_morale_bonus bonus 3 requires event_counter is_the_ai 1\r\n                recruitment_slots 5\r\n            }\r\n            material stone\r\n            construction  12 \r\n            cost  14400 \r\n            settlement_min large_town\r\n            upgrades\r\n            {\r\n                citadel\r\n            }\r\n        }",
+        "block": {
+          "bytes": 1853,
+          "sha256": "ebd2aaadec8c56c79b652e4aaabb1b494e83ce2f4cd264b9903867902e7844f1"
+        },
+        "material": "stone",
+        "construction_settlement_min": "large_town",
+        "construction_requires": "fortress castle requires factions { northern_european, middle_eastern, mesoamerican, eastern_european, greek, southern_european, }  and event_counter governor_present 1  and building_present_min_level castle_barracks drill_square",
+        "construction_cost": 14400,
+        "capability_lines": [
+          "recruit_pool \"Peasants\" 1 1 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Peasant Archers\" 1 0.7 6 0 requires factions { sweden, }",
+          "recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { aragon, }",
+          "recruit_pool \"Peasants\" 1 1 4 0 requires factions { aragon, sweden, }",
+          "recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { aragon, sweden, }",
+          "wall_level 3",
+          "tower_level 1",
+          "free_upkeep bonus 2",
+          "gate_strength 2",
+          "gate_defences 2",
+          "trade_base_income_bonus bonus -7",
+          "population_growth_bonus bonus -1",
+          "happiness_bonus bonus 3",
+          "law_bonus bonus 3",
+          "population_loyalty_bonus bonus 2",
+          "recruits_exp_bonus bonus 2 requires event_counter is_the_ai 1",
+          "recruits_morale_bonus bonus 3 requires event_counter is_the_ai 1",
+          "recruitment_slots 5"
+        ],
+        "coded_numeric_capabilities": {
+          "wall_level": 3,
+          "tower_level": 1,
+          "gate_strength": 2,
+          "gate_defences": 2,
+          "recruitment_slots": 5,
+          "free_upkeep": 2,
+          "population_growth_bonus": -1,
+          "trade_base_income_bonus": -7
+        },
+        "human_coded_conditional_bonuses": {
+          "happiness_bonus": null,
+          "law_bonus": null,
+          "population_loyalty_bonus": null
+        }
+      },
+      "citadel": {
+        "index": 4,
+        "kind": "castle",
+        "raw_block": "        citadel castle requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }  and event_counter governor_present 1 and hidden_resource metropolis and building_present_min_level castle_barracks barracks  \r\n        {\r\n            capability\r\n            {\r\n                ; DLVA Iberian starter levy increment: Leon/Navarre only.\r\n                recruit_pool \"Peasants\" 1 1 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }\r\n                ; DLVA beta starter levy pools: aragon/sweden only.\r\n                recruit_pool \"Peasant Archers\" 1 0.7 6 0 requires factions { sweden, }\r\n                recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { aragon, }\r\n                recruit_pool \"Peasants\" 1 1 4 0 requires factions { aragon, sweden, }\r\n                recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { aragon, sweden, }\r\n                wall_level 4\r\n                tower_level 1\r\n\t\tfree_upkeep bonus 3\r\n                gate_strength 2\r\n                gate_defences 2\r\n\t\ttrade_base_income_bonus bonus -8 \r\n\t\tpopulation_growth_bonus bonus -2\r\n\t\thappiness_bonus bonus 3\r\n\t\tlaw_bonus bonus 3\r\n\t\tpopulation_loyalty_bonus bonus 2\r\n\t\trecruits_exp_bonus bonus 3 requires event_counter is_the_ai 1\r\n\t\trecruits_morale_bonus bonus 3 requires event_counter is_the_ai 1\r\n                recruitment_slots 6\r\n            }\r\n            material stone\r\n            construction  16 \r\n            cost  19200 \r\n            settlement_min city\r\n            upgrades\r\n            {\r\n            }\r\n        }",
+        "block": {
+          "bytes": 1822,
+          "sha256": "478415b7ef35a9ce3712793acfd55dd1f8344e466c2464c147314ab300f323cd"
+        },
+        "material": "stone",
+        "construction_settlement_min": "city",
+        "construction_requires": "citadel castle requires factions { northern_european, middle_eastern, eastern_european, greek, southern_european, }  and event_counter governor_present 1 and hidden_resource metropolis and building_present_min_level castle_barracks barracks",
+        "construction_cost": 19200,
+        "capability_lines": [
+          "recruit_pool \"Peasants\" 1 1 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { kingdom_of_leon, kingdom_of_navarre, }",
+          "recruit_pool \"Peasant Archers\" 1 0.7 6 0 requires factions { sweden, }",
+          "recruit_pool \"Peasant Crossbowmen\" 1 0.7 6 0 requires factions { aragon, }",
+          "recruit_pool \"Peasants\" 1 1 4 0 requires factions { aragon, sweden, }",
+          "recruit_pool \"Spear Militia\" 1 0.5 4 0 requires factions { aragon, sweden, }",
+          "wall_level 4",
+          "tower_level 1",
+          "free_upkeep bonus 3",
+          "gate_strength 2",
+          "gate_defences 2",
+          "trade_base_income_bonus bonus -8",
+          "population_growth_bonus bonus -2",
+          "happiness_bonus bonus 3",
+          "law_bonus bonus 3",
+          "population_loyalty_bonus bonus 2",
+          "recruits_exp_bonus bonus 3 requires event_counter is_the_ai 1",
+          "recruits_morale_bonus bonus 3 requires event_counter is_the_ai 1",
+          "recruitment_slots 6"
+        ],
+        "coded_numeric_capabilities": {
+          "wall_level": 4,
+          "tower_level": 1,
+          "gate_strength": 2,
+          "gate_defences": 2,
+          "recruitment_slots": 6,
+          "free_upkeep": 3,
+          "population_growth_bonus": -2,
+          "trade_base_income_bonus": -8
+        },
+        "human_coded_conditional_bonuses": {
+          "happiness_bonus": null,
+          "law_bonus": null,
+          "population_loyalty_bonus": null
+        }
+      }
+    }
+  },
+  "construction_settlement_min_not_starting_level": true,
+  "native_target_city4_pair_not_yet_observed": true,
+  "coded_values_not_native_percent_or_additive_formula": true,
+  "trained_foot_has_free_upkeep_attribute": {
+    "Sergeant Swordsmen": true,
+    "Armored Sergeants": true
+  },
+  "no_engine_paid_upkeep_prediction": true,
+  "no_automatic_market_population_or_capital_grant": true,
+  "period_wall_model_and_population_joins_required": true
+}
