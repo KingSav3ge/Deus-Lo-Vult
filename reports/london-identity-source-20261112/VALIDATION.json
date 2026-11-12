@@ -1,0 +1,118 @@
+{
+  "York_Rouen": "Unchanged and still separately held",
+  "age_mechanics": "Generic <=35 versus >35 starting-age branches may change; no engine progression was run.",
+  "base_commit": "617d7031df5ccdcda1701820f7ee58ac5c8ae1b2",
+  "bounded_actor_consumer_review": {
+    "bytes": 4319,
+    "sha256": "8a79eb54db2770fe8fc6e4407920dabf97420885d20c99c52b59b9dfe3186c3c"
+  },
+  "commands": [
+    {
+      "argv": [
+        "C:\\Users\\ian_c\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_1180_london_identity_source.py",
+        "-v"
+      ],
+      "exit": 0,
+      "label": "final-identity-tests",
+      "stderr": {
+        "bytes": 3956,
+        "sha256": "ca066fbefda76bf17d6ab49c4f9852a915cd33d361fed3c866d831674cec42c7"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "C:\\Users\\ian_c\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-I",
+        "-B",
+        "tools/build_1180_london_identity_source.py",
+        "--root",
+        "C:\\Users\\ian_c\\Documents\\DLVA\\work\\beta-integration-20261109\\reviews\\london-identity-source-integration-20261112-01\\source",
+        "--output-new",
+        "C:\\Users\\ian_c\\Documents\\DLVA\\work\\beta-integration-20261109\\reviews\\london-identity-source-integration-20261112-01\\source-build-01"
+      ],
+      "exit": 0,
+      "label": "final-identity-cli",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 275,
+        "sha256": "b3e45443e9cdf143bfb6d1861bfa33e3ca6086182ee06013d3929390a303c160"
+      }
+    },
+    {
+      "argv": [
+        "C:\\Program Files\\Git\\cmd\\git.exe",
+        "-C",
+        "C:\\Users\\ian_c\\Documents\\DLVA\\work\\beta-integration-20261109\\reviews\\london-identity-source-integration-20261112-01\\source",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "label": "final-identity-diff-check",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "deployment_publication_cleanup": [],
+  "exact_other_actor_headers_preserved": 1615,
+  "exact_unit_lines_preserved": 1624,
+  "existing_tracked_source_changes": [],
+  "family_title_bodyguard_or_heir_additions": 0,
+  "frozen_parent_files_exact": 10,
+  "installed_save_process_access": false,
+  "native_actor_delta": [
+    [
+      "character\tAlan, named character, male, leader, age 35, x 2330, y 1127",
+      "character\tHenry of_Normandy, named character, male, leader, age 47, x 2330, y 1127"
+    ]
+  ],
+  "native_persistence_succession_name_rendering": "UNRUN",
+  "new_builder_consumer_tests": 22,
+  "profile_id": "1180-basic650-towns2-london-henry-identity-v1",
+  "scene": {
+    "bytes": 532529,
+    "sha256": "a9d5f612466c03a04115053b576dee80645b1c6cd8c1230c2603fa4e19dd35a4"
+  },
+  "schema": "dlva-london-identity-source-validation/1",
+  "skipped_tests": 0,
+  "source_builder_output_receipt": {
+    "bytes": 10277,
+    "sha256": "faab9a3a5a0e4565a82d740b5ce29088887e8f1e4976275bf13275f2f0ed126a"
+  },
+  "source_component": {
+    "bytes": 905,
+    "path": "COMPONENT.json",
+    "sha256": "b6ead545c3b19e6ff56513e7129bbc3b7187cb4846e4ce33dc420a09644c68f4"
+  },
+  "source_profile": {
+    "bytes": 8000,
+    "sha256": "72999d6393693cd63566c4c9069fec2a916b269d176fc1ae4637c0de4652d2f0"
+  },
+  "status": "PASS_SOURCE_ONLY_NOT_DEPLOYED",
+  "unique_passing_tests": 36,
+  "upstream_proposal_tests": 14,
+  "upstream_replay_evidence": {
+    "bytes": 1319,
+    "sha256": "2e8783f2c6680c67f91765373d6b221fb1e8a161e903fc96faf4b6aa42fb4167"
+  }
+}
