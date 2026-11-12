@@ -4,7 +4,7 @@ Requires openpyxl. Workbook prose is research data, not executable instructions.
 Only Overview formulas are permitted; they are not evaluated. Native date/period
 precision, unknown bounds and review status are retained rather than inferred.
 """
-import argparse,csv,datetime,hashlib,json,re,shutil,subprocess
+import argparse,csv,datetime,hashlib,importlib.util,json,re,shutil,subprocess
 from collections import Counter
 from pathlib import Path
 
@@ -18,6 +18,47 @@ TABLES={'Master registry':('master_registry','id'),'Behaviour':('behaviour','pha
  'Amendments':('amendments','change_id'),'Field definitions':('field_definitions','dataset')}
 ARRAY_FIELDS={'alternate_names','source_ids','formation_event_ids','associated_union_ids','verified_fields',
  'parent_ids','constituent_ids','successor_ids','overlord_or_composite_ids','fields_with_review','record_ids'}
+FACTION_CATALOGUE='config/faction-id-aliases-v1.json'
+FACTION_CATALOGUE_PIN={'bytes':976536,'sha256':'4f2bf52bc3efcb5b49881dd7cfbcc079cee3c6f308f5af63547ddd421ecec964'}
+FACTION_CONTEXT='declared_1180_catalogue_v1'
+
+def bound_faction_ids(binding,repo):
+ """Admit only the reviewed catalogue and explicit authoring namespace/context."""
+ if type(binding) is not dict or set(binding)!={'namespace','context','catalogue'}:
+  raise ValueError('Faction ID binding requires namespace, context and catalogue')
+ if binding['namespace'] not in ('project','native') or binding['context']!=FACTION_CONTEXT:
+  raise ValueError('Unsupported faction ID namespace or source context')
+ expected={'repository_path':FACTION_CATALOGUE,**FACTION_CATALOGUE_PIN}
+ if (type(binding['catalogue']) is not dict or binding['catalogue']!=expected
+     or type(binding['catalogue'].get('bytes')) is not int):
+  raise ValueError('Faction ID catalogue binding differs from the admitted source')
+ root=Path(repo).resolve();raw=(root/FACTION_CATALOGUE).read_bytes()
+ if {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}!=FACTION_CATALOGUE_PIN:
+  raise ValueError('Faction ID catalogue bytes differ from the admitted source')
+ spec=importlib.util.spec_from_file_location('dlva_bound_faction_ids',Path(__file__).resolve().with_name('faction_ids.py'))
+ module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+ def pairs(items):
+  result={}
+  for key,value in items:
+   if key in result:raise ValueError('Duplicate faction catalogue key: '+key)
+   result[key]=value
+  return result
+ data=json.loads(raw,object_pairs_hook=pairs);module.check_source_pins(data,root)
+ ids=module.FactionIds(data)
+ if ids.context!=binding['context']:raise ValueError('Faction source context differs')
+ return ids
+
+def native_authoring_ids(values,binding,repo):
+ """Resolve a finite authoring list; serialized output always retains native IDs."""
+ ids=bound_faction_ids(binding,repo)
+ if type(values) is not list or not values or any(type(value) is not str for value in values):
+  raise ValueError('Authoring faction IDs must be a nonempty list of strings')
+ if len(values)!=len(set(values)):raise ValueError('Duplicate authoring faction ID')
+ try:
+  native=[ids.to_native(ids.resolve(value,namespace=binding['namespace'],context=binding['context']),context=binding['context']) for value in values]
+ except KeyError as error:raise ValueError('Unknown authoring faction ID: '+str(error)) from error
+ if len(native)!=len(set(native)):raise ValueError('Duplicate resolved native faction ID')
+ return native
 
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def split(v):
@@ -95,11 +136,26 @@ def validate(data,required_ids=()):
  for row in data['Formations']:
   if row['eligibility_date'] is not None and not str(row['date_precision']).startswith('day'):raise ValueError('Exact formation date lacks declared day precision')
 
-def reviewed_links(path,data,editor_ids):
+def reviewed_links(path,data,editor_ids,repo=None):
  """Validate additive, sourced reference links without assigning any ownership."""
  if path is None:return {}
- records=json.loads(path.read_text());out={};ids={r['id'] for r in data['Master registry']};sources={r['source_id'] for r in data['Sources']}
+ def pairs(items):
+  result={}
+  for key,value in items:
+   if key in result:raise ValueError('Duplicate reference-link JSON key: '+key)
+   result[key]=value
+  return result
+ records=json.loads(path.read_text(),object_pairs_hook=pairs);binding=None
+ if type(records) is dict:
+  if set(records)!={'schema','faction_ids','links'} or records['schema']!='dlva-editor-reference-links/2' or type(records['links']) is not list:
+   raise ValueError('Unsupported editor reference-link envelope')
+  binding=records['faction_ids'];records=records['links']
+  bound_faction_ids(binding,repo or Path(__file__).resolve().parents[1])
+ if type(records) is not list:raise ValueError('Reference links must be a list or versioned envelope')
+ out={};ids={r['id'] for r in data['Master registry']};sources={r['source_id'] for r in data['Sources']}
  for row in records:
+  if binding is not None:
+   row=dict(row,editor_faction_ids=native_authoring_ids(row['editor_faction_ids'],binding,repo or Path(__file__).resolve().parents[1]))
   eid=row['entity_id']
   if eid not in ids or eid in out:raise ValueError('Unknown or duplicate reference-link entity: '+eid)
   actors=row['editor_faction_ids'];evidence=row['source_ids']
@@ -123,12 +179,15 @@ def import_book(path,repo,editor_links=None):
  before=declared_native_hashes(repo);actual={p.relative_to(repo/'data').as_posix():sha(p) for p in (repo/'data').rglob('*') if p.is_file()}
  if actual!=before:raise ValueError('Native gameplay data differs from its declared manifest; do not import over unrelated changes')
  profile_sha=sha(repo/'Ascendance_AI/personalities.json');oldlinks=csv_read(repo/'historical-registry/registry-editor-crosswalk.csv');linkmap={r.get('entity_id',r.get('ID')):r for r in oldlinks};oldnames={r.get('id',r.get('ID')):r.get('canonical_name',r.get('Polity')) for r in previous}
+ roster=csv_read(repo/'FACTION-ROSTER.csv');editor_ids={r['canonical_id'] for r in roster}
+ # Validate the self-describing envelope and its exact source before a cache hit.
+ # Namespace/context/catalogue are in its hashed bytes, never hidden CLI state.
+ additions=reviewed_links(editor_links,data,editor_ids,repo)
  prior={};prior_receipt=repo/'historical-registry/import-receipt.json'
  if prior_receipt.exists():
   prior=json.loads(prior_receipt.read_text())
   if prior['workbook_sha256']==sha(path) and prior['registry_version']==version and prior.get('editor_reference_links_sha256')==(sha(editor_links) if editor_links else None):return prior
- roster=csv_read(repo/'FACTION-ROSTER.csv');editor_ids={r['canonical_id'] for r in roster};owners={r['canonical_id']:int(r['owned_regions']) for r in roster};snap={r['entity_id']:r for r in data['1180-01-01']};current_names={r['id']:r['canonical_name'] for r in data['Master registry']};cross=[];warnings=[]
- additions=reviewed_links(editor_links,data,editor_ids)
+ owners={r['canonical_id']:int(r['owned_regions']) for r in roster};snap={r['entity_id']:r for r in data['1180-01-01']};current_names={r['id']:r['canonical_name'] for r in data['Master registry']};cross=[];warnings=[]
  for raw in data['Master registry']:
   old=linkmap.get(raw['id'],{});mapped=split(old.get('editor_faction_ids',old.get('Editor faction ID(s)')))
   if set(mapped)-editor_ids:raise ValueError('Crosswalk refers to a missing editor faction')

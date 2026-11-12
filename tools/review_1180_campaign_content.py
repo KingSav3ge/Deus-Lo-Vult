@@ -88,16 +88,32 @@ def selector(raw):
             'body': body, 'body_actors': actors}
 
 
-def classes_from_owner(document, actors, baseline):
-    require(type(document) is dict and set(document) ==
-            {'schema_version', 'campaign_id', 'source_commit', 'owner', 'classes'},
-            'classification fields differ from version 1 contract')
-    require(type(document['schema_version']) is int and document['schema_version'] == 1,
+def classes_from_owner(document, actors, baseline, faction_source_root=None):
+    require(type(document) is dict and type(document.get('schema_version')) is int,
+            'unsupported classification version')
+    version = document['schema_version']
+    fields = {'schema_version', 'campaign_id', 'source_commit', 'owner', 'classes'}
+    if version == 2:
+        fields.add('faction_ids')
+    require(set(document) == fields,
+            'classification fields differ from the versioned contract')
+    require(version in (1, 2),
             'unsupported classification version')
     require(document['campaign_id'] == 'campaign_1180' and
             document['source_commit'] == baseline and document['owner'] == 'Factions & Personalities',
             'classification campaign, source commit or owner differs')
     values = document['classes']
+    require(type(values) is dict, 'classifications must be an object')
+    if version == 2:
+        # Authoring IDs are resolved only at this explicitly versioned boundary.
+        # Native output and existing v1 artifacts retain their original keys.
+        spec = importlib.util.spec_from_file_location(
+            'dlva_classification_faction_binding', Path(__file__).resolve().with_name('import_registry.py'))
+        binding = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(binding)
+        native = binding.native_authoring_ids(list(values), document['faction_ids'],
+                                             faction_source_root or Path(__file__).resolve().parents[1])
+        values = dict(zip(native, values.values()))
     require(type(values) is dict and set(values) == set(actors),
             'classifications must cover exactly the selected native actor IDs')
     require(all(value is None or type(value) is str and value in CLASSIFICATIONS for value in values.values()),
@@ -228,7 +244,7 @@ def review(root, baseline, class_document=None, review_start=None, scenario_path
     parsed = selector(raw[paths[0]])
     classes = {actor: None for actor in parsed['entries']}
     if class_document is not None:
-        classes = classes_from_owner(class_document, parsed['entries'], baseline)
+        classes = classes_from_owner(class_document, parsed['entries'], baseline, faction_source_root=root)
     packet, scenario, catalogue, sources = [unique_json(raw[path]) for path in paths[1:5]]
     require({row['actor_id'] for row in packet['descriptions']} <= set(parsed['entries']),
             'description actor absent from selected scenario')
@@ -335,7 +351,7 @@ def main(argv=None):
             require(class_document is not None, 'owner classifications required for selector output')
             scenario_bytes = (args.root / SCENARIO).read_bytes()
             require(digest(scenario_bytes) == result['inputs'][SCENARIO], 'scenario changed during review')
-            staged = exclude_minors(scenario_bytes, class_document['classes'])
+            staged = exclude_minors(scenario_bytes, result['classification_request']['classes'])
         outputs = [args.report_new] + ([args.selector_new] if args.selector_new else [])
         resolved = [p.resolve() for p in outputs]
         require(len(resolved) == len(set(resolved)), 'output files must differ')

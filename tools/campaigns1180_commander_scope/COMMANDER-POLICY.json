@@ -1,0 +1,31 @@
+{
+  "schema": "dlva-village-commander-exception/1",
+  "status": "USER_DIRECTED_SOURCE_POLICY_NO_NATIVE_ACTIVATION",
+  "authority": {
+    "reported_by": "Coordinator 01a1a313-3559-763b-8510-fae18e8240da",
+    "received_date_UTC": "2026-11-12",
+    "verbatim_user_direction": "Village tier will have no commanders. Just units. A single higher quality unit can be added to be made the commander by the twme.",
+    "scope": "Supersedes the every-settlement named/persistent commander requirement only for civil villages. All other settlement classes retain that requirement."
+  },
+  "village_exception": {"kind": "city", "native_level": "village"},
+  "castle_native_village_is_a_castle_not_a_civil_village": true,
+  "non_village_commander_required": true,
+  "village_commander_policy": "Do not require or newly assign a named/persistent commander to a civil village. Retain ordinary starting units. Existing leaders, other actors and engine army-serialization records are not deleted or relocated by this additive amendment.",
+  "existing_actor_preservation": "Preserve all original characters and sealed native files. Existing village-resident named leaders need a separate reviewed placement decision if future design requires relocation; this amendment supplies no new location or historical identity.",
+  "optional_higher_quality_unit": {
+    "required": false,
+    "automatic_placement": false,
+    "max_additional_companies_per_site": 1,
+    "relation_to_BASIC_default": "The default civil-village garrison remains BASIC. The later instruction permits one separately scoped higher-quality commander-candidate unit as an optional exception; it does not reclassify all village slots or authorize a worldwide template.",
+    "required_future_tuple_fields": ["source_scene_sha256", "EDU_sha256", "region", "owner_faction", "settlement_kind", "native_level", "exact_unit_type", "unit_definition_sha256", "source_faction_ownership", "physical_and_role_acceptance", "quality_band", "company_count", "nominal_EDU_men", "recruitment_value", "nominal_upkeep", "scoped_budget_authority", "native_creation_and_conversion_eligibility_evidence_or_explicit_hold"],
+    "TWME_conversion_proven": false,
+    "qualification": "Do not equate a unit, cosmetic officer, generic army header or TRAINED band with a persistent commander/governor. The user's TWME term is retained without inferring the installed API or runtime behavior. No conversion command, stat discount, treasury debit or new unit is emitted."
+  },
+  "selected_optional_unit_proposals": [],
+  "hierarchy_change_rule": "Recompute scope from actual branch and level after every accepted promotion or conversion. A village promoted to a town/city immediately enters the commander requirement. Historical proposals alone do not change native classification.",
+  "all_settlement_military_coverage_requirement_retained": true,
+  "historical_identity_and_capital_authority_unchanged": true,
+  "existing_garrison_tier_quality_quantity_and_budget_policy_unchanged_except_explicit_optional_role": true,
+  "native_activation": false,
+  "gameplay_launches_save_changes_and_installation": "Not authorized in this lane. The sole integrator may consume source outputs; testing remains later."
+}

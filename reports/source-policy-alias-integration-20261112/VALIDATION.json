@@ -1,0 +1,244 @@
+{
+  "adopted_consumers": [
+    "import_registry.reviewed_links/import_book",
+    "review_1180_campaign_content.classes_from_owner/review/main selector staging",
+    "review_1180_faction_acceptance via the shared classification API"
+  ],
+  "baseline_commit": "fd8265efb6c470f3bb40b5c726ec745ebc43dc29",
+  "commands": [
+    {
+      "argv": [
+        "C:\\Users\\ian_c\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_faction_id_aliases.py",
+        "-v"
+      ],
+      "exit": 0,
+      "label": "final-test_faction_id_aliases",
+      "passing_methods": 26,
+      "stderr": {
+        "bytes": 3662,
+        "sha256": "d88d166a0aa11cba54029d5f3ac03ed57cc3c0e57ea2b219791a3e10c3558ce9"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "C:\\Users\\ian_c\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_faction_id_consumers.py",
+        "-v"
+      ],
+      "exit": 0,
+      "label": "final-test_faction_id_consumers",
+      "passing_methods": 34,
+      "stderr": {
+        "bytes": 5655,
+        "sha256": "6bac0b8d22d318d185770f5fb1c3e4d2dd3d497a5e199b79d00c8f34056796ca"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "C:\\Users\\ian_c\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_registry_import.py",
+        "-v"
+      ],
+      "exit": 0,
+      "label": "final-test_registry_import",
+      "passing_methods": 11,
+      "stderr": {
+        "bytes": 1688,
+        "sha256": "53f508c9e907166aef3656deb887dd2f1d2d07fa86eaf4a5ad3fc5be1c4465da"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "C:\\Users\\ian_c\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_1180_campaign_content_review.py",
+        "-v"
+      ],
+      "exit": 0,
+      "label": "final-test_1180_campaign_content_review",
+      "passing_methods": 41,
+      "stderr": {
+        "bytes": 8964,
+        "sha256": "23279b4062c7c19505de0c117a704db31fa85d3f9497a92f1f948af5f01107d5"
+      },
+      "stdout": {
+        "bytes": 491,
+        "sha256": "4623c27cf13181bc3e29ae2cd9f644ae7f4cb77ae6e29f34cc029f67102bbd4f"
+      }
+    },
+    {
+      "argv": [
+        "C:\\Users\\ian_c\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_1180_faction_acceptance.py",
+        "-v"
+      ],
+      "exit": 0,
+      "label": "final-test_1180_faction_acceptance",
+      "passing_methods": 28,
+      "stderr": {
+        "bytes": 3916,
+        "sha256": "45cc2ada5f99d84dec1bd16f5c8f36451880e9d9154449526d2219a37c6421ae"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "C:\\Users\\ian_c\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-I",
+        "-B",
+        "tools/campaigns1180_commander_scope/test_commander_scope.py"
+      ],
+      "exit": 0,
+      "label": "final-commander-policy",
+      "passing_methods": 16,
+      "stderr": {
+        "bytes": 2386,
+        "sha256": "b4448ac187e0678d19f47ef1b110784e2f8262c58bc0f96cfbe595fc1e15e8c4"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "C:\\Users\\ian_c\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "tools/faction_ids.py",
+        "--check-source",
+        "."
+      ],
+      "exit": 0,
+      "label": "final-alias-source-pins",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 179,
+        "sha256": "16da2aeb98ea610394cf4b52978f09befdf01bd33db38c00872d27ba7010ee30"
+      }
+    },
+    {
+      "argv": [
+        "C:\\Program Files\\Git\\cmd\\git.exe",
+        "-C",
+        "C:\\Users\\ian_c\\Documents\\DLVA\\work\\beta-integration-20261109\\reviews\\source-policy-alias-integration-20261112-01\\source",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "label": "final-diff-check",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "deployment": "None; installed receipt 6e58ef194624e24693e39f740a6935cfce3ea05533f2048b0d906d3bf41a4b40 is unchanged by this source batch.",
+  "exact_policy_replay": {
+    "fixture_scope": "The complete local pinned Campaigns readset was replayed; it is not embedded in this source commit or claimed portable.",
+    "held_inputs_rechecked": 137,
+    "local_intake_evidence": {
+      "bytes": 39814,
+      "sha256": "45334f37e59816d6de0d29c9400586bfb82006fdd5e08013fa915d8259e6dd94"
+    },
+    "outputs": 5,
+    "receipt_and_result_files_byte_identical": true,
+    "scope_summary": {
+      "bytes": 7636,
+      "sha256": "99f779f51b8f044455d2a0955a3310bc7fe8de5d22eacaaa46bf5280cd777ab4"
+    }
+  },
+  "frozen_consumer_source": {
+    "tests/test_faction_id_consumers.py": {
+      "bytes": 20459,
+      "sha256": "50b3d8ae1a997d78e9e181e30132ff0d9c4be5e52dda8ad39c17a14953d6b4e2"
+    },
+    "tools/import_registry.py": {
+      "bytes": 21466,
+      "sha256": "008380e5c5362f9119dd2900a3e62836747731bbf174ced94a0630835a96f095"
+    },
+    "tools/review_1180_campaign_content.py": {
+      "bytes": 20864,
+      "sha256": "675724f93c671c3dedb5756065238b76a5a5c0bd859257974bc6c9c6f197a2b4"
+    }
+  },
+  "held": [
+    "York/Rouen persistent commander and history admission",
+    "Existing village actor placement review",
+    "TWME optional conversion",
+    "Global authoring ID conversion outside the declared interfaces",
+    "Native faction-key or external-editor migration",
+    "Yorkshire identity/title proposal",
+    "504-type York/Rouen tier successor",
+    "Minimap fog rendering",
+    "Native gameplay qualification"
+  ],
+  "installed_or_save_access": false,
+  "native_source_changes": [],
+  "original_additive_patch_hashes": [
+    "3888dd6e0855cfdbea9cfa21b07a889e948d37b41ec05a9ec42f83900faab299",
+    "24d8bf2a813870fbabd7d31b9c4137428af80bfe3fd46843c263cd30e5a418ad"
+  ],
+  "original_eight_postimages_unchanged": true,
+  "publication": "None; local isolated source branch only.",
+  "schema": "dlva-source-policy-alias-integration/1",
+  "skipped_tests": 0,
+  "status": "PASS_SOURCE_ONLY_NOT_DEPLOYED",
+  "unique_passing_tests": 156
+}
