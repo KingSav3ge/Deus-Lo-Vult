@@ -6,6 +6,13 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-11-13T00:44Z — Claude — campaigns: 65 playable-faction descriptions, version 3 (third person)
+Status: claimed
+Baseline: cde69128bc8901c61a4f41e60672cd47dbb0aed2   Branch: claude/playable-descriptions-1180   Head: d3d1eeada499d1ceae7ce5acd7853d120a80f63e before this claim
+Area: Ian reversed the voice ruling on 2026-11-12 20:43 Halifax: the player plays as the nation, so every description is third person. Other four rulings stand.
+Files claimed: `campaigns/research/1180-playable-descriptions-20261113/v3/**` (new), `EDITS-V3.json`, `tools/build_v3.py`, `tools/test_build_v3.py`, the packet README and this record. `inputs/`, version 1 and version 2 stay unchanged; version 2 becomes superseded.
+Not claimed: native `data/`, identifiers, display names, localization keys, installed builds, saves.
+
 ## 2026-11-13T00:45Z — Claude — campaigns: 65 playable-faction descriptions, version 2 edits (release)
 Status: released-partial
 Baseline: cde69128bc8901c61a4f41e60672cd47dbb0aed2   Branch: claude/playable-descriptions-1180   Head: branch tip (hash in pull request #24 and Ian's relayed summary)
