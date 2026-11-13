@@ -115,3 +115,15 @@ Scope: accepted source36 authoring bodies, truthful current manifests/README/tes
 Current source: CURRENT-SOURCE-BASELINE.json. The evidence reference7b is not called this checkout HEAD.
 Other five lanes are stopped; unique branches and all earlier claims remain preserved. No later proposal is selected.
 No MSI, runtime, installed, save, cache, cleanup or publication operation is part of this candidate.
+
+
+## 2026-11-13T19:14:09Z — Codex — additive current-authority reconciliation
+Status: isolated local note-only review successor; publication held.
+Baseline: d4407c11da1b1df7d399f0ff64d264803c1cbb4a   Branch: codex/source-authority-note-20261113-40
+Authority: Ian's later resume, June 14 historical reference and flexible lower-tier commander directions are recorded in docs/CURRENT-AUTHORITY-20261113.md, linked from README.md.
+Changed: that note, its README link, this additive entry and the two declared source/export inventories only.
+Preserved: every preceding byte of this ledger, dated stop/historical records, all native/profile data, opening-reference metadata, source36 selection and excluded source38/held proposals. Other five lanes remain stopped; no claim is released.
+Checks: resolve this commit's private review handoff for exact source/export, discoverability and unchanged-body results. Prior reviews retain their original heads and do not certify this successor automatically.
+Not authorized here: push, PR, merge, MSI/source replacement, installation, cleanup or native test. Publication requires specific new approval after independent review.
+Next: independently verify the exact successor commit, diff and sealed handoff; do not infer actor removal, appointments, engine date implementation or runtime readiness from policy.
+For Codex to record in Forge: note-only authority reconciliation; no Forge record was changed by this local proposal.

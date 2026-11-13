@@ -2,7 +2,11 @@
 
 The current source checkpoint is **dlva-authoring-source36-sync-20261113**.
 [`CURRENT-SOURCE-BASELINE.json`](CURRENT-SOURCE-BASELINE.json) is the source of
-truth. This checkout selects the accepted source36 authoring changes: the
+truth. Read the [current authority note](docs/CURRENT-AUTHORITY-20261113.md) for
+the later development-resume, June 14 opening-date and flexible lower-tier
+commander directions that supersede older dated instructions.
+
+This checkout selects the accepted source36 authoring changes: the
 standard namespace, three-owner mail definition, Prague source, 24 existing
 description values, required-gameplay builder guard and inert economy/date core.
 Source38 Manuel, optional UI, London, family/heir, radar and port diagnostics are
