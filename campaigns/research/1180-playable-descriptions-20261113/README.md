@@ -33,13 +33,38 @@ python -I -B campaigns/research/1180-playable-descriptions-20261113/tools/test_a
 The tool refuses an existing output directory and a changed pinned input.
 Run on Linux with Python 3.13; not run on Windows.
 
-## Decisions waiting on Ian
+## Version 2 (current)
 
-1. Accept, change or reject the three amendments.
-2. One voice: 24 bodies say "you", 41 are third person.
-3. One spelling convention: two Americas groups use US spelling, the rest British.
-4. Whether the 12 existing descriptions should name 1180 and get claim tables like the other 53.
-5. Romanise or keep ě, ř, Þ, þ, š, ž and similar; none has been seen rendering in game.
+Ian ruled on 2026-11-12 (Halifax): accept the three amendments; address the
+player; British spelling; name 1180 and add claim tables for the 12 older
+descriptions; romanise special characters. `EDITS-V2.json` records every edit
+and `tools/build_v2.py` applies them to the unchanged version 1 set.
+
+| File | Content |
+| --- | --- |
+| `EDITS-V2.json` | 3 amendments, 11 year references, 41 voice edits, 14 spelling pairs, 17 romanisations, 12 claim tables. |
+| `v2/DESCRIPTIONS-V2.json` | The 65 descriptions after the edits. Use this, not version 1. |
+| `v2/DESCRIPTIONS-V2-READING-COPY.md` | The 65 bodies as plain reading text. |
+| `v2/CHANGES-V1-TO-V2.json` | Before and after for every body: 60 changed, 5 unchanged. |
+| `v2/VALIDATION-V2.json` | PASS: every body has three paragraphs, is ASCII only, addresses the player, names 1180, has no listed US spelling and has a claim table. |
+
+```text
+python -I -B campaigns/research/1180-playable-descriptions-20261113/tools/build_v2.py --packet campaigns/research/1180-playable-descriptions-20261113 --output-new <new-directory>
+python -I -B campaigns/research/1180-playable-descriptions-20261113/tools/test_build_v2.py
+```
+
+Limits of version 2:
+
+- The 12 new claim tables cite each description's existing catalogue source,
+  but those pages could not be reopened from Claude's session (network
+  allowlist). France, Castile and Flanders dates were corroborated from search
+  excerpts only. Treat the 12 tables as reviewer-authored, not source-verified.
+- Voice edits add "you/your" to the guidance paragraph; they do not rewrite
+  the historical paragraphs.
+- Oxford commas in two Americas groups were left as written; only spelling
+  was changed.
+- Display labels outside the bodies (for example "Taíno", "Zenú") belong to
+  the Factions naming work and are untouched.
 
 ## Still blocked
 

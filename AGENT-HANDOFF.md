@@ -6,6 +6,19 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-11-13T00:45Z — Claude — campaigns: 65 playable-faction descriptions, version 2 edits (release)
+Status: released-partial
+Baseline: cde69128bc8901c61a4f41e60672cd47dbb0aed2   Branch: claude/playable-descriptions-1180   Head: branch tip (hash in pull request #24 and Ian's relayed summary)
+Changed: `campaigns/research/1180-playable-descriptions-20261113/EDITS-V2.json` (new): the exact edits for Ian's five rulings.
+Changed: `.../v2/` (new, 4 files): DESCRIPTIONS-V2.json, reading copy, v1-to-v2 changes, validation.
+Changed: `.../tools/build_v2.py`, `.../tools/test_build_v2.py` (new); packet README (version 2 section replaces the decisions list).
+Unchanged: `inputs/` and all version 1 outputs (a test rehashes them).
+Checks run: `tools/build_v2.py` twice into new directories -> PASS, 65 descriptions, 0 problems, identical outputs. `tools/test_build_v2.py` -> 8 tests OK. `tools/test_assemble_descriptions.py` -> 7 tests OK. Linux, Python 3.13, branch tip.
+Not verified: Windows run; editor load; compilation; faction select; campaign start; battle; end turn; save/reload; in-game display. The 12 older descriptions' sources could not be reopened (session network allowlist); their claim tables are reviewer-authored.
+Open issues: destination localization keys still null for all 65; SPAIN/RUSSIA/TIMURIDS key mismatch; Novgorod and Mosul June 1180 ruler changes; AM-02 (Siena coinage) still rests on a tertiary source; display labels with accents left to Factions.
+Next step for the next agent: when the Factions identifier map is final, bind `v2/DESCRIPTIONS-V2.json` bodies to destination keys and write the UTF-16LE component (literal backslash-n paragraph marks, CRLF) against the selected successor of `campaign_descriptions.txt`; then native display check on that exact candidate.
+For Codex to record in Forge: work item "65 playable descriptions 1180" -> version 2 text complete under Ian's rulings, binding blocked on Factions migration; validation "description v2 structural check" reported by Claude as PASS, offline only, evidence `v2/VALIDATION-V2.json`.
+
 ## 2026-11-13 — Claude — campaigns: 65 playable-faction descriptions, version 2 edits
 Status: claimed
 Baseline: cde69128bc8901c61a4f41e60672cd47dbb0aed2   Branch: claude/playable-descriptions-1180   Head: 59eea7d7f3be25baeeb57183edab8f0f9ce8ad66 before this claim

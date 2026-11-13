@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""Apply the recorded version 2 edits to the assembled 1180 playable descriptions.
+
+Inputs: ASSEMBLED-DESCRIPTIONS.json (version 1, unchanged) and EDITS-V2.json.
+Outputs go to an explicit --output-new directory that must not already exist.
+No native file is read or written and no destination localization key is invented.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+US = re.compile(
+    r"\b(labor\w*|center\w*|neighbor\w*|honor\w*|favor\w*|harbor\w*|defense|judgment|toward|travel(?:ing|ed|er)\w*|"
+    r"\w+iz(?:e|ed|es|ing|ation)|color\w*|gray|fiber|plow\w*)\b",
+    re.I,
+)
+ALLOWED_Z = {"maize", "size", "seize", "seized", "prize", "prized"}
+SECOND = re.compile(r"\b(you|your)\b", re.I)
+
+
+def sha(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def once(body: str, before: str, after: str, where: str) -> str:
+    n = body.count(before)
+    if n != 1:
+        raise SystemExit(f"{where}: expected one occurrence of {before!r}, found {n}")
+    return body.replace(before, after)
+
+
+def respell(body: str, pairs) -> tuple[str, int]:
+    total = 0
+    for old, new in pairs:
+        def sub(m, new=new):
+            w = m.group(0)
+            return new.capitalize() if w[0].isupper() else new
+
+        body, n = re.subn(rf"\b{re.escape(old)}\b", sub, body, flags=re.I)
+        total += n
+    return body, total
+
+
+def us_markers(body: str) -> list[str]:
+    return sorted({m.lower() for m in US.findall(body)} - ALLOWED_Z)
+
+
+def build(packet: Path):
+    a_bytes = (packet / "ASSEMBLED-DESCRIPTIONS.json").read_bytes()
+    e_bytes = (packet / "EDITS-V2.json").read_bytes()
+    assembled = json.loads(a_bytes.decode("utf-8"))
+    edits = json.loads(e_bytes.decode("utf-8"))
+    ids = {d["actor_id"] for d in assembled["descriptions"]}
+    for section in ("amendments", "year_1180", "voice", "claim_tables_existing_twelve"):
+        for actor in edits[section]:
+            if actor not in ids:
+                raise SystemExit(f"{section}: unknown actor {actor}")
+    out_rows, changes, problems = [], [], []
+    for d in assembled["descriptions"]:
+        a = d["actor_id"]
+        body = d["body"]
+        applied = []
+        for section in ("amendments", "year_1180", "voice"):
+            for ed in edits[section].get(a, []):
+                body = once(body, ed["before"], ed["after"], f"{a}/{section}")
+                applied.append(section)
+        body, n_spell = respell(body, edits["spelling"])
+        if n_spell:
+            applied.append(f"spelling x{n_spell}")
+        n_rom = 0
+        for old, new in edits["romanisation"]:
+            n_rom += body.count(old)
+            body = body.replace(old, new)
+        if n_rom:
+            applied.append(f"romanisation x{n_rom}")
+        row = {k: v for k, v in d.items() if k not in ("checks",)}
+        row["body"] = body
+        table = edits["claim_tables_existing_twelve"].get(a)
+        if table:
+            if d["origin"]["group"] != "existing-twelve":
+                raise SystemExit(f"{a}: claim table supplied for a non-existing-twelve row")
+            known = {s["id"] for s in d["sources"]}
+            for c in table["claims"]:
+                for s in c["source_ids"]:
+                    if s not in known:
+                        raise SystemExit(f"{a}: claim cites unknown source {s}")
+            row["claims"] = table["claims"]
+            row["uncertainties"] = table["uncertainties"]
+            applied.append("claim table")
+        paras = [p for p in body.split("\n\n") if p.strip()]
+        checks = {
+            "words": len(body.split()),
+            "characters": len(body),
+            "paragraphs": len(paras),
+            "ascii_only": body.isascii(),
+            "addresses_player_as_you": bool(SECOND.search(body)),
+            "names_year_1180": "1180" in body,
+            "us_spelling_markers": us_markers(body),
+            "has_claim_table": bool(row["claims"]),
+        }
+        row["checks"] = checks
+        row["version"] = 2
+        for key, ok in (
+            ("three paragraphs", checks["paragraphs"] == 3),
+            ("ASCII only", checks["ascii_only"]),
+            ("addresses the player", checks["addresses_player_as_you"]),
+            ("names 1180", checks["names_year_1180"]),
+            ("British spelling", not checks["us_spelling_markers"]),
+            ("claim table", checks["has_claim_table"]),
+        ):
+            if not ok:
+                problems.append(f"{a}: fails {key}")
+        out_rows.append(row)
+        changes.append(
+            {
+                "actor_id": a,
+                "changed": body != d["body"],
+                "applied": applied,
+                "v1_body_sha256": sha(d["body"].encode("utf-8")),
+                "v2_body_sha256": sha(body.encode("utf-8")),
+                "v1_body": d["body"],
+                "v2_body": body,
+            }
+        )
+    v2 = {
+        "schema": "dlva-1180-playable-descriptions/2",
+        "opening": assembled["opening"],
+        "count": len(out_rows),
+        "native_activation": False,
+        "destination_keys_bound": False,
+        "inputs": [
+            {"path": "ASSEMBLED-DESCRIPTIONS.json", "bytes": len(a_bytes), "sha256": sha(a_bytes)},
+            {"path": "EDITS-V2.json", "bytes": len(e_bytes), "sha256": sha(e_bytes)},
+        ],
+        "authority": edits["authority"],
+        "descriptions": out_rows,
+    }
+    return v2, changes, problems
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--packet", required=True, type=Path)
+    ap.add_argument("--output-new", required=True, type=Path)
+    a = ap.parse_args()
+    if a.output_new.exists():
+        print("output directory already exists; refusing", file=sys.stderr)
+        return 1
+    v2, changes, problems = build(a.packet)
+    reading = "\n\n".join(
+        f"## {d['display_label_for_review']}  [{d['actor_id']}]\n\n{d['body']}" for d in v2["descriptions"]
+    )
+    out = {
+        "DESCRIPTIONS-V2.json": json.dumps(v2, indent=1, ensure_ascii=False) + "\n",
+        "CHANGES-V1-TO-V2.json": json.dumps(
+            {
+                "schema": "dlva-1180-playable-descriptions-changes/1",
+                "changed": sum(c["changed"] for c in changes),
+                "unchanged": sum(not c["changed"] for c in changes),
+                "rows": changes,
+            },
+            indent=1,
+            ensure_ascii=False,
+        )
+        + "\n",
+        "DESCRIPTIONS-V2-READING-COPY.md": "# Summer 1180 playable descriptions, version 2 (inactive reading copy)\n\n"
+        + reading
+        + "\n",
+    }
+    val = {
+        "schema": "dlva-1180-playable-descriptions-validation/2",
+        "result": "PASS" if not problems else "FAIL",
+        "problems": problems,
+        "count": v2["count"],
+        "outputs": [
+            {"path": k, "bytes": len(v.encode("utf-8")), "sha256": sha(v.encode("utf-8"))} for k, v in out.items()
+        ],
+        "scope": "Every body: three paragraphs, ASCII only, addresses the player, names 1180, no listed US spelling, "
+        "has a claim table. Structural only: not historical certification, not native display.",
+    }
+    out["VALIDATION-V2.json"] = json.dumps(val, indent=1, ensure_ascii=False) + "\n"
+    a.output_new.mkdir(parents=True)
+    for k, v in out.items():
+        (a.output_new / k).write_bytes(v.encode("utf-8"))
+    print(val["result"], v2["count"], "descriptions;", len(problems), "problems")
+    return 0 if not problems else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
