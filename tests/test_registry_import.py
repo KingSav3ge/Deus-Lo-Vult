@@ -2,7 +2,7 @@
 import copy,csv,json,sys,tempfile,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
-from import_registry import SNAPSHOTS,validate,normalize,csv_write,load_book,reviewed_links,declared_native_hashes
+from import_registry import SNAPSHOTS,validate,normalize,csv_write,load_book,reviewed_links,declared_native_hashes,protected_native_data,sha
 
 def fixture():
  entity={'id':'DLVA-0001','canonical_name':'Example polity','start_year':None,'end_year':None,'source_ids':'S001','formation_event_ids':None,'associated_union_ids':None}
@@ -61,5 +61,34 @@ class RegistrySafety(unittest.TestCase):
    (root/'CURRENT-BUILD.json').write_text(json.dumps({'native_data':{'map.tga':{'sha256':'current','bytes':10}}}))
    (root/'manifest-standalone.json').write_text(json.dumps({'active_data_sha256':{'map.tga':'old'}}))
    self.assertEqual(declared_native_hashes(root),{'map.tga':'current'})
+
+ def test_selected_authoring_profile_takes_precedence_over_legacy_native_data(self):
+  with tempfile.TemporaryDirectory() as temp:
+   root=Path(temp)
+   (root/'CURRENT-BUILD.json').write_text(json.dumps({'active_native_authoring_root':'authoring/current-x',
+    'active_authoring_data':{'data/text/a.txt':{'sha256':'selected','bytes':1}},'native_data':{'a.txt':{'sha256':'legacy','bytes':1}}}))
+   data_dir,declared=protected_native_data(root)
+   self.assertEqual(data_dir,root/'authoring/current-x/data')
+   self.assertEqual(declared,{'text/a.txt':'selected'})
+   self.assertEqual(declared_native_hashes(root),{'text/a.txt':'selected'})
+ def test_selected_authoring_profile_root_must_be_safe(self):
+  for bad in ['', '../outside', '/abs']:
+   with tempfile.TemporaryDirectory() as temp:
+    root=Path(temp)
+    (root/'CURRENT-BUILD.json').write_text(json.dumps({'active_native_authoring_root':bad,'active_authoring_data':{}}))
+    with self.assertRaisesRegex(ValueError,'missing or unsafe'):protected_native_data(root)
+ def test_manifest_without_any_native_declaration_is_refused(self):
+  with tempfile.TemporaryDirectory() as temp:
+   root=Path(temp);(root/'CURRENT-BUILD.json').write_text('{}')
+   with self.assertRaisesRegex(ValueError,'declares neither'):protected_native_data(root)
+ def test_repository_manifest_resolves_to_existing_selected_bodies(self):
+  repo=Path(__file__).resolve().parents[1]
+  data_dir,declared=protected_native_data(repo)
+  self.assertEqual(len(declared),412)
+  sample=sorted(declared)[:5]
+  for name in sample:
+   p=data_dir/name
+   if p.read_bytes()[:40].startswith(b'version https://git-lfs'):self.skipTest('Git LFS source assets not hydrated')
+   self.assertEqual(sha(p),declared[name],name)
 
 if __name__=='__main__':unittest.main()

@@ -184,16 +184,40 @@ def reviewed_links(path,data,editor_ids,repo=None):
   out[eid]=row
  return out
 
-def declared_native_hashes(repo):
- """Use the consolidated native manifest when present; retain pinned V8 support."""
+def protected_native_data(repo):
+ """Return the active native data directory and its declared hashes.
+
+ The selected authoring profile (CURRENT-BUILD.json active_native_authoring_root
+ plus active_authoring_data) takes precedence. The legacy consolidated
+ native_data manifest and the pinned V8 manifest remain supported for older
+ checkouts. Names are relative to the returned data directory."""
  current=repo/'CURRENT-BUILD.json'
  if current.exists():
-  return {name:info['sha256'] for name,info in json.loads(current.read_text())['native_data'].items()}
- return json.loads((repo/'manifest-standalone.json').read_text())['active_data_sha256']
+  build=json.loads(current.read_text(encoding='utf-8'))
+  if 'active_authoring_data' in build:
+   root=build.get('active_native_authoring_root')
+   if not isinstance(root,str) or not root or root.startswith(('/','\\')) or '..' in Path(root).parts:
+    raise ValueError('Selected authoring profile root is missing or unsafe')
+   declared={}
+   for name,info in build['active_authoring_data'].items():
+    if not name.startswith('data/'):raise ValueError('Selected authoring data name outside data/: '+name)
+    declared[name[len('data/'):]]=info['sha256']
+   return repo/root/'data',declared
+  if 'native_data' in build:
+   return repo/'data',{name:info['sha256'] for name,info in build['native_data'].items()}
+  raise ValueError('CURRENT-BUILD.json declares neither active_authoring_data nor native_data')
+ return repo/'data',json.loads((repo/'manifest-standalone.json').read_text())['active_data_sha256']
+
+def declared_native_hashes(repo):
+ """Declared hashes of the active native data, relative to its data directory."""
+ return protected_native_data(repo)[1]
+
+def data_snapshot(directory):
+ return {p.relative_to(directory).as_posix():sha(p) for p in directory.rglob('*') if p.is_file()} if directory.is_dir() else {}
 
 def import_book(path,repo,editor_links=None):
  version,data,formulas,sheets=load_book(path);previous=csv_read(repo/'HISTORICAL-FACTION-REGISTRY.csv');previous_ids={r.get('id',r.get('ID')) for r in previous};validate(data,previous_ids)
- before=declared_native_hashes(repo);actual={p.relative_to(repo/'data').as_posix():sha(p) for p in (repo/'data').rglob('*') if p.is_file()}
+ data_dir,before=protected_native_data(repo);actual=data_snapshot(data_dir);legacy_before=data_snapshot(repo/'data') if data_dir!=repo/'data' else None
  if actual!=before:raise ValueError('Native gameplay data differs from its declared manifest; do not import over unrelated changes')
  profile_sha=sha(repo/'Ascendance_AI/personalities.json');oldlinks=csv_read(repo/'historical-registry/registry-editor-crosswalk.csv');linkmap={r.get('entity_id',r.get('ID')):r for r in oldlinks};oldnames={r.get('id',r.get('ID')):r.get('canonical_name',r.get('Polity')) for r in previous}
  roster=csv_read(repo/'FACTION-ROSTER.csv');editor_ids={r['canonical_id'] for r in roster}
@@ -261,7 +285,8 @@ def import_book(path,repo,editor_links=None):
  report['active_native_data_files_unchanged']=report.pop('active_V8_data_files_unchanged')
  report['active_native_data_file_count']=len(actual)
  dump(history/'import-receipt.json',report)
- after={p.relative_to(repo/'data').as_posix():sha(p) for p in (repo/'data').rglob('*') if p.is_file()}
+ after=data_snapshot(data_dir)
+ if legacy_before is not None and data_snapshot(repo/'data')!=legacy_before:raise AssertionError('Import unexpectedly changed retained legacy root data')
  if after!=before or sha(repo/'Ascendance_AI/personalities.json')!=profile_sha:raise AssertionError('Import unexpectedly changed protected gameplay data')
  return report
 

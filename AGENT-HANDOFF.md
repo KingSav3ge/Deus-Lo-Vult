@@ -127,3 +127,23 @@ Checks: resolve this commit's private review handoff for exact source/export, di
 Not authorized here: push, PR, merge, MSI/source replacement, installation, cleanup or native test. Publication requires specific new approval after independent review.
 Next: independently verify the exact successor commit, diff and sealed handoff; do not infer actor removal, appointments, engine date implementation or runtime readiness from policy.
 For Codex to record in Forge: note-only authority reconciliation; no Forge record was changed by this local proposal.
+
+## 2026-11-13T21:31Z — Claude — source36: registry importer fix, France description, six dormant-faction descriptions
+Status: claimed
+Baseline: 4b5f95f705064a3b85a27a4c1a52e9ce2f2b3b3e (main)   Branch: claude/source36-fixes-20261113
+Authority: Ian, 2026-11-13 17:28 Halifax ("both"), after Claude reported the unresolved PR #25 importer finding, the unrecorded France wording and six legacy 1180-unsuitable descriptions in source36.
+Files claimed: `tools/import_registry.py`, `tests/test_registry_import.py`; `authoring/current-source36/data/text/campaign_descriptions.txt` and `.../text/english/campaign_descriptions.txt` (keys FRANCE, MEXICA, TEUTONIC_ORDER, MONGOLS, HEJAZ, KYIV, CILICIA only; every other byte preserved); the hash pins for those two files in CURRENT-BUILD.json, CURRENT-SOURCE-BASELINE.json, repository-manifest.json, manifest-standalone.json, PACKAGE-CONTENTS.json and `reports/source36-sync/**` only where the verifier requires them; new `campaigns/research/1180-dormant-descriptions-20261113/**`; this record.
+Not claimed: any other source36 file, faction identifiers, selection lists, scene, runtime, installed builds, saves, Forge.
+Note: appended at the end of this file to follow the order Codex now uses.
+
+## 2026-11-13T21:36Z — Claude — source36: registry importer fix, France description, six dormant-faction descriptions (release)
+Status: released-complete
+Baseline: 4b5f95f705064a3b85a27a4c1a52e9ce2f2b3b3e (main)   Branch: claude/source36-fixes-20261113   Head: branch tip (hash in the pull request and Ian's relayed summary)
+Changed: `tools/import_registry.py` resolves `active_native_authoring_root` + `active_authoring_data` (legacy `native_data` and V8 kept; unsafe root refused; retained root `data/` also guarded); `tests/test_registry_import.py` +4 tests. Fixes the open PR #25 review finding (KeyError 'native_data').
+Changed: both source36 `campaign_descriptions.txt` files, keys FRANCE (rebound to PR24 v3), MEXICA, TEUTONIC_ORDER, MONGOLS, HEJAZ, KYIV, CILICIA only, via `tools/render_campaign_description_bodies.py` (all other bytes preserved; files identical); sha256 b287f546… -> fe5b3075…, 172226 -> 170626 bytes.
+Changed: pins for those files and this record in the four metadata files, AUTHORING-INPUTS.json, PACKAGE-CONTENTS.json, RUNTIME-TARGET-PROVIDER-MAP.json and SOURCE-ASSET-ROLES.json; new `campaigns/research/1180-dormant-descriptions-20261113/` (BINDINGS.json with sources and uncertainties, README.md), inventoried (1216 -> 1218).
+Checks run (Linux, Python 3.13.18, LFS source assets pulled): `tools/verify_current.py --root .` -> PASS_SELECTED_AUTHORING_SOURCE_ONLY, owner gate SOURCE_AND_PLACEMENT_CONTEXT_VALID_BETA_HELD; `tools/run_current_source_tests.py --root .` -> all six cohorts exit 0 (one pre-existing skip); `tests.test_registry_import` 15 OK; PR24 description tests 32 OK; `export_current_authoring_source.py` -> PASS, 1220 files. `tests.test_faction_id_consumers`: the same 16 failures/errors as on main before this change, none new.
+Not verified: Windows; compiled strings.bin; in-game display; any native test. Description sources read as search excerpts only.
+Open issues: the six rewritten factions are nonplayable and dormant in 1180, so their text is not currently shown; `tests.test_faction_id_consumers` has 16 pre-existing failures on main (not caused here, not investigated); 41 playable descriptions still lack destination keys.
+Next step for the next agent: Integration & Release reviews and merges or rejects; if merged, rerun the Windows cohort on the MSI receiver.
+For Codex to record in Forge: "PR #25 importer finding" fixed on this branch; "65 descriptions" France rebound to v3 in source36; six dormant-faction descriptions replaced (offline only).
