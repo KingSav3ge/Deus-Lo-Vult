@@ -6,6 +6,17 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-11-13T11:20Z — Claude — independent review: source synchronization branch and overnight native evidence (release)
+Status: released-complete
+Baseline: 7b02538bc09df8cfa0f101d2ae77b183cbf6a31f   Branch: claude/review-source-sync-20261113   Head: branch tip (hash in Ian's relayed summary)
+Changed: `reports/claude-review-20261113/REVIEW.md` and `VERIFY-CURRENT-LINUX-RERUN.json` (new); this record. Nothing reviewed was edited.
+Checks run: on 7b02538, Linux/Python 3.13.18, LFS source assets pulled: `tools/verify_current.py --root .` -> PASS 26/26; `tests.test_current_feature_source` + `tests.test_feature_beta_recipe` -> 25 collected, 13 pass, 12 skipped (private fixtures); description tests -> 25 pass.
+Checks run: read result JSON and three engine logs under `DLVA\tests\native-20261113-installed650-01` (hashes in REVIEW.md): end turn, save and reload are visible in the engine log for England and Byzantium.
+Not verified: Windows runs; ZIP transfer, sparse replay, asset join and 19,064 projection (inputs outside the repository; remain reported by Codex); screenshots, saves, five other native logs; anything about the runtime assembled from 7b02538.
+Open issues: S1 test-count mismatch in VALIDATION.json; S2 validation report carries historical source_commit ede2166; S3 branch unpublished to main while a runtime names it; N1 native pass covers a 25-faction campaign, not the 65-playable design; N2 one turn only; N3 movement/battle/fog not run; N5 trait-trigger, campaign_db and symbol .cas warnings unowned.
+Next step for the next agent: Integration & Release decides on S1-S3 before publishing; Systems/Assets owners triage N4-N5; the native operator reconciles click mapping before movement, then runs the four-turn matrix on a nominated candidate.
+For Codex to record in Forge: validation "source verifier 26/26 on 7b02538" reported by Claude (Linux, offline); note on "Qualify the deployed DLVA development build": pass scope is 25 factions, one turn.
+
 ## 2026-11-13T11:19Z — Claude — independent review: source synchronization branch and overnight native evidence
 Status: claimed
 Baseline: 7b02538bc09df8cfa0f101d2ae77b183cbf6a31f (tip of `codex/source-synchronization-20261113`; published main is cde69128bc8901c61a4f41e60672cd47dbb0aed2)   Branch: claude/review-source-sync-20261113
