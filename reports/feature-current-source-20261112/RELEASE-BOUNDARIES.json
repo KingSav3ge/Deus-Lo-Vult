@@ -1,0 +1,25 @@
+{
+  "schema": "dlva-feature-source-release-boundaries/1",
+  "scope": "Isolated source composition only; no native operation or release is granted.",
+  "protected_installed_receipt_sha256": "6e58ef194624e24693e39f740a6935cfce3ea05533f2048b0d906d3bf41a4b40",
+  "installed_save_gameplay_deployment_publication_cleanup": [],
+  "retained_protection": "The V4 fence, historical HOLD, all saves and recovery transactions remain unchanged. They are not reconciled or cleared by a source recipe.",
+  "retired_copy_reconstruction_dependency": {
+    "source": "A separate authorized cleanup reported completion. This source batch read only its preservation metadata and performs no cleanup or live Beta inspection.",
+    "artifact_directory_relative_to_DLVA": "_WorkspaceBackups/cleanup-old-ascendance-20261112-01",
+    "dependency_document": {"path": "RECONSTRUCTION-DEPENDENCY.md", "bytes": 1169, "sha256": "3836d99a9dc3668992732d3d36468103a34015a0f9fbfda8fab0815600970f0e"},
+    "preservation_manifest": {"path": "PRESERVATION-MANIFEST.json", "bytes": 10171652, "sha256": "5e2e51e7905de5c3b6c7d8ab5806ff1601c7bfa3edd362453cc55f9afad18bed"},
+    "archived_distinct_files": 24,
+    "active_Beta_duplicate_dependencies": 18717,
+    "future_update_gate": "Before changing or removing any depended-on active Beta byte, preserve its exact old bytes in the cleanup archive or equivalent independently verified storage and update the restoration location without changing the expected hash. Retain all restoration sources and the archive. No such update is performed here.",
+    "historical_manifest_status": "The pinned preservation manifest retains its original pre-deletion status. It is not rewritten to imply that this source batch executed or independently verified the separate deletion."
+  },
+  "current_faction_ids": "Existing native IDs are frozen inputs for this candidate. The alias source layer at 617d7031 is intermediate compatibility, not completion of internal/display name standardization. The full migration remains a separate reviewed workstream.",
+  "excluded": [
+    "Central Plains v3 town move until current-profile actor/consumer rebase is admitted",
+    "Ranulf/William name support and unresolved York/Rouen actor, age, family or bodyguard changes",
+    "The 504-type York/Rouen tier successor",
+    "Minimap fog rendering and gameplay validation",
+    "Any native CFG/cache/protection operation"
+  ]
+}

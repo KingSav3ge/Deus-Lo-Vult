@@ -7,6 +7,7 @@ explicit release gates.
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import types
@@ -140,9 +141,36 @@ def build(config, inputs, core_path, output):
         if digest(Path(name).read_bytes()) != expected: raise ValueError('Base-system input changed')
     receipt['outputs'] = {name: {'bytes': len(raw), 'sha256': digest(raw)} for name, raw in payload.items()}
     output.mkdir(parents=True)
-    for name, raw in payload.items():
-        target = output / name; target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(raw)
-    (output / 'BASE-MOD-SYSTEMS-RECEIPT.json').write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
+    receipt_path = output / 'BASE-MOD-SYSTEMS-RECEIPT.json'
+
+    def verify_written_inputs_and_payloads():
+        for name, expected in receipt['source_inputs'].items():
+            if digest(Path(name).read_bytes()) != expected:
+                raise ValueError('Base-system input changed during publication: ' + name)
+        for name, expected in receipt['outputs'].items():
+            raw = (output / name).read_bytes()
+            if len(raw) != expected['bytes'] or digest(raw) != expected['sha256']:
+                raise ValueError('Required base-system payload readback differs: ' + name)
+
+    try:
+        for name, raw in payload.items():
+            target = output / name; target.parent.mkdir(parents=True, exist_ok=True)
+            if target.write_bytes(raw) != len(raw):
+                raise ValueError('Short required base-system payload write: ' + name)
+        verify_written_inputs_and_payloads()
+        # Match the original write_text newline policy on the current platform.
+        serialized = (json.dumps(receipt, indent=2) + '\n').replace('\n', os.linesep).encode('utf-8')
+        if receipt_path.write_bytes(serialized) != len(serialized):
+            raise ValueError('Short required base-system receipt write')
+        verify_written_inputs_and_payloads()
+        if receipt_path.read_bytes() != serialized:
+            raise ValueError('Required base-system receipt readback differs')
+    except (OSError, ValueError):
+        # Preserve partial evidence, but never leave a failed success receipt.
+        # Existing output is refused above; this only renames our fresh output.
+        if receipt_path.exists():
+            receipt_path.rename(output / 'FAILED-BASE-MOD-SYSTEMS-RECEIPT.json')
+        raise
     return receipt
 
 

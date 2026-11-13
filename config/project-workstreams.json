@@ -1,25 +1,42 @@
 {
-  "schema_version": 1,
-  "updated": "2026-10-30",
   "assigned_by": "User",
+  "build_version_policy": "docs/BUILD_VERSION_POLICY.md",
+  "campaign_bookmark_policy": "config/campaign-bookmarks.json",
+  "combined_edition": "2026.10.30.3",
+  "coordination_record": "config/dlva-coordination.json",
+  "current_branch": "main",
+  "current_checkpoint": "dlva-source-edition-20261030.3",
+  "historical_registry_reference": {
+    "behavioural_phases": 42,
+    "formation_designs": 33,
+    "gameplay_actor_count": 93,
+    "new_records_automatically_assigned": false,
+    "records": 366,
+    "source_sha256": "f352642b4897ff0f488769b09d3a8bd787f8b77ff12397ccc9af4084b93e694f",
+    "source_workbook": "historical-registry/DLVA_Historical_Registry_v0.3.0.xlsx",
+    "sources": 110,
+    "version": "0.3.0"
+  },
+  "qualification": "source_editor_checkpoint",
+  "schema_version": 1,
+  "support_policy": {
+    "bookmark_policy_reference": "config/campaign-bookmarks.json",
+    "campaign_start": "1180 summer",
+    "campaign_start_status": "editor_fixture_not_a_selected_playable_bookmark",
+    "event_support_status": "Scope policy; full historical event implementation remains pending. No automatic stop, annexation or faction deletion is scheduled at either date.",
+    "future_campaign_bookmarks": "provisional_event_based_start_points",
+    "hard_stop_at_content_cutoffs": false,
+    "intended_play": "open-ended continuation",
+    "major_content_cutoff_year": 1780,
+    "minimal_event_support_through": "1800-01-01",
+    "registry_snapshot_dates_are_fixed_campaign_starts": false,
+    "technical_end_date_note": "Distant scenario placeholder to avoid a victory deadline at either content cutoff; not a claim that engine calendars are mathematically unbounded. Actual M2EX continuation requires runtime testing.",
+    "technical_engine_end_date": "9999 winter"
+  },
+  "synchronization": "Versioned file or commit handoffs; no automatic cross-chat content synchronization or messaging.",
+  "updated": "2026-10-30",
   "workstreams": [
     {
-      "id": "ai_personalities",
-      "name": "AI personalities",
-      "owner_chat": "codex://threads/01a18da0-917c-709f-a519-9704f008f0ec?hostId=durable",
-      "expected_handoff": [
-        "profiles",
-        "canonical faction/era mappings",
-        "behavior rationale",
-        "validation"
-      ],
-      "historical_owner_chats": [
-        "https://chatgpt.com/s/cx_6ae34f9af4148191ae4aab3ecc821b57"
-      ],
-      "owner_thread_id": "01a18da0-917c-709f-a519-9704f008f0ec",
-      "owner_identity_source": "user_supplied; live_thread_status_not_read",
-      "branch": "dlva/personalities/current-matrix-reconciliation",
-      "selected_commit": "6e8fdf2c19b95cc04fa11e03b5b51ffd356e601d",
       "accepted_additional_deliveries": [
         {
           "branch": "dlva/personalities/leader-succession-audit",
@@ -31,31 +48,47 @@
           "commit": "777d7b329a28422d88441251d47478ea250bd281",
           "scope": "joint research evidence; actor/profile settings unchanged"
         }
-      ]
+      ],
+      "branch": "dlva/personalities/current-matrix-reconciliation",
+      "expected_handoff": [
+        "profiles",
+        "canonical faction/era mappings",
+        "behavior rationale",
+        "validation"
+      ],
+      "historical_owner_chats": [
+        "https://chatgpt.com/s/cx_6ae34f9af4148191ae4aab3ecc821b57"
+      ],
+      "id": "ai_personalities",
+      "name": "AI personalities",
+      "owner_chat": "AGENT-HANDOFF.md",
+      "owner_identity_source": "user_supplied; live_thread_status_not_read",
+      "owner_thread_id": "01a18da0-917c-709f-a519-9704f008f0ec",
+      "selected_commit": "6e8fdf2c19b95cc04fa11e03b5b51ffd356e601d"
     },
     {
-      "id": "map_regions",
-      "name": "Map regions",
-      "owner_chat": "codex://threads/01a18d9c-ffed-71b9-99b3-ef742c0a40c4?hostId=durable",
+      "branch": "dlva/map/river-source-passage-audit",
+      "current_native_source": {
+        "archive_sha256": "9ffcf2958735b0e8d73190a39910baf60864963a6f782a269a7b2dfdb9eda5e5",
+        "commit": "ede21662659ffbc1c99af6525df7245969a09404",
+        "provenance_role": "original_published_V3; current successor receipts are listed separately"
+      },
       "expected_handoff": [
         "native rasters",
         "region definitions",
         "stable ID crosswalks",
         "coordinates and geography evidence"
       ],
-      "map_fix_handoff": "Versioned native rasters, definitions, crosswalk, baseline and reversible delta. Retain runtime-map corrections followed by the separate one-pixel source refinement. Chats do not auto-synchronize.",
-      "current_native_source": {
-        "commit": "ede21662659ffbc1c99af6525df7245969a09404",
-        "archive_sha256": "9ffcf2958735b0e8d73190a39910baf60864963a6f782a269a7b2dfdb9eda5e5",
-        "provenance_role": "original_published_V3; current successor receipts are listed separately"
-      },
       "historical_owner_chats": [
         "https://chatgpt.com/s/cx_6ae34faf93588191bea0348703c9f68e",
         "https://chatgpt.com/s/cx_6ae3b0dd70f48191b70e004bf2c117e0"
       ],
-      "owner_thread_id": "01a18d9c-ffed-71b9-99b3-ef742c0a40c4",
+      "id": "map_regions",
+      "map_fix_handoff": "Versioned native rasters, definitions, crosswalk, baseline and reversible delta. Retain runtime-map corrections followed by the separate one-pixel source refinement. Chats do not auto-synchronize.",
+      "name": "Map regions",
+      "owner_chat": "AGENT-HANDOFF.md",
       "owner_identity_source": "user_supplied; live_thread_status_not_read",
-      "branch": "dlva/map/river-source-passage-audit",
+      "owner_thread_id": "01a18d9c-ffed-71b9-99b3-ef742c0a40c4",
       "selected_commit": "44f92c752120861f9bbd288d551dd012f3271d72",
       "successor_receipts": [
         "validation/runtime-map-compatibility/changes.json",
@@ -63,9 +96,14 @@
       ]
     },
     {
-      "id": "faction_registry",
-      "name": "Faction registry",
-      "owner_chat": "codex://threads/01a18d9e-f82e-73e9-a1b5-3952b227e0fc?hostId=durable",
+      "accepted_additional_deliveries": [
+        {
+          "branch": "dlva/registry-personality/combined-responsibility",
+          "commit": "777d7b329a28422d88441251d47478ea250bd281",
+          "scope": "joint research evidence; canonical registry release unchanged"
+        }
+      ],
+      "branch": "dlva/registry/community-identities-0.3.0",
       "expected_handoff": [
         "canonical identities",
         "dated phases",
@@ -75,22 +113,15 @@
       "historical_owner_chats": [
         "https://chatgpt.com/share/6ae35068-be4c-83e9-a516-ea6891a90785"
       ],
-      "owner_thread_id": "01a18d9e-f82e-73e9-a1b5-3952b227e0fc",
+      "id": "faction_registry",
+      "name": "Faction registry",
+      "owner_chat": "AGENT-HANDOFF.md",
       "owner_identity_source": "user_supplied; live_thread_status_not_read",
-      "branch": "dlva/registry/community-identities-0.3.0",
-      "selected_commit": "cef2bb9f8f4bbf00bd6f99474f18adadba3f08dd",
-      "accepted_additional_deliveries": [
-        {
-          "branch": "dlva/registry-personality/combined-responsibility",
-          "commit": "777d7b329a28422d88441251d47478ea250bd281",
-          "scope": "joint research evidence; canonical registry release unchanged"
-        }
-      ]
+      "owner_thread_id": "01a18d9e-f82e-73e9-a1b5-3952b227e0fc",
+      "selected_commit": "cef2bb9f8f4bbf00bd6f99474f18adadba3f08dd"
     },
     {
-      "id": "systems_integration",
-      "name": "Systems, integration and QA",
-      "owner_chat": "current coordinator hub",
+      "coordinator_instructions": "docs/COORDINATOR.md",
       "expected_handoff": [
         "source audits",
         "engine capability proof",
@@ -98,40 +129,9 @@
         "event integration",
         "runtime and regression evidence"
       ],
-      "coordinator_instructions": "docs/COORDINATOR.md"
+      "id": "systems_integration",
+      "name": "Systems, integration and QA",
+      "owner_chat": "current coordinator hub"
     }
-  ],
-  "synchronization": "Versioned file or commit handoffs; no automatic cross-chat content synchronization or messaging.",
-  "current_checkpoint": "dlva-source-edition-20261030.3",
-  "support_policy": {
-    "campaign_start": "1180 summer",
-    "major_content_cutoff_year": 1780,
-    "minimal_event_support_through": "1800-01-01",
-    "hard_stop_at_content_cutoffs": false,
-    "intended_play": "open-ended continuation",
-    "technical_engine_end_date": "9999 winter",
-    "technical_end_date_note": "Distant scenario placeholder to avoid a victory deadline at either content cutoff; not a claim that engine calendars are mathematically unbounded. Actual M2EX continuation requires runtime testing.",
-    "event_support_status": "Scope policy; full historical event implementation remains pending. No automatic stop, annexation or faction deletion is scheduled at either date.",
-    "campaign_start_status": "editor_fixture_not_a_selected_playable_bookmark",
-    "future_campaign_bookmarks": "provisional_event_based_start_points",
-    "bookmark_policy_reference": "config/campaign-bookmarks.json",
-    "registry_snapshot_dates_are_fixed_campaign_starts": false
-  },
-  "historical_registry_reference": {
-    "version": "0.3.0",
-    "records": 366,
-    "behavioural_phases": 42,
-    "formation_designs": 33,
-    "sources": 110,
-    "source_workbook": "historical-registry/DLVA_Historical_Registry_v0.3.0.xlsx",
-    "source_sha256": "f352642b4897ff0f488769b09d3a8bd787f8b77ff12397ccc9af4084b93e694f",
-    "gameplay_actor_count": 93,
-    "new_records_automatically_assigned": false
-  },
-  "campaign_bookmark_policy": "config/campaign-bookmarks.json",
-  "current_branch": "main",
-  "combined_edition": "2026.10.30.3",
-  "qualification": "source_editor_checkpoint",
-  "coordination_record": "config/dlva-coordination.json",
-  "build_version_policy": "docs/BUILD_VERSION_POLICY.md"
+  ]
 }

@@ -1,0 +1,331 @@
+{
+  "schema": "dlva-cloud-sparse-feature-audit/1",
+  "result": "PASS_AVAILABLE_BYTES_ONLY",
+  "components": 10,
+  "target_declarations": 39,
+  "unique_targets": 38,
+  "materialized_targets_independent_inverse_and_replay": 31,
+  "proof": [
+    {
+      "path": "data/descr_event_effects.txt",
+      "before": {
+        "bytes": 3113,
+        "sha256": "1bdd7522aec71cd89854767b807996ed9378219ffe4c02152452be28736a278b"
+      },
+      "after": {
+        "bytes": 4055,
+        "sha256": "51c5d41fc56ec6407f59acc075c2aa00c9b7d27fca40fbfabd9badf7f5804355"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/descr_sounds_generic.txt",
+      "before": null,
+      "after": {
+        "bytes": 100229,
+        "sha256": "6b60f0c9b1af71d1f754d0a2579f1ab37096864bb3597669deea738beba18dca"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/export_descr_character_traits.txt",
+      "before": {
+        "bytes": 1079022,
+        "sha256": "3ded527b79edd2f0a27914ec9c2176fb6a022a35fba0e57b8eeb53b37c99aeaf"
+      },
+      "after": {
+        "bytes": 1080909,
+        "sha256": "5eb688661c6d13fc5734bdf6a74c44bff1940e870a608e1e681d1bfceccfec28"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/export_descr_unit.txt",
+      "before": {
+        "bytes": 636067,
+        "sha256": "aa90eac24e1283325cbf62beef91caa88456a536d8873b51daccb38e6d462391"
+      },
+      "after": {
+        "bytes": 641989,
+        "sha256": "e9cf091460e0a4b332d17e664b3ac7fea5a0932c2b0c03ed7f918ece6e743f3a"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/sounds/Effect_EVT/barrel_explode.evt",
+      "before": null,
+      "after": {
+        "bytes": 241,
+        "sha256": "2adb1f1da354de8eff9714b7905e866cbca5a5a3fad95e0def1d419eadf6444f"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/sounds/Effect_EVT/barrel_fly.evt",
+      "before": null,
+      "after": {
+        "bytes": 243,
+        "sha256": "b0c7b250919b7cda266eb129f70f8ab40299aec5beab75540e4b60d2ffa8d100"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/sounds/Effect_EVT/barrel_hit_ground.evt",
+      "before": null,
+      "after": {
+        "bytes": 244,
+        "sha256": "863289d8005fd3388366e7fa084905f76dfc3a8b9266332c1cf645ff4ab8c612"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/sounds/Effect_EVT/barrel_projectile_burn.evt",
+      "before": null,
+      "after": {
+        "bytes": 248,
+        "sha256": "935c51ef468f4ed7aeae143a62764726feedf19870ba7bbc0e0917afec5e9187"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/sounds/Effect_EVT/barrel_projectile_explode.evt",
+      "before": null,
+      "after": {
+        "bytes": 252,
+        "sha256": "c41551def8eaee5b4a18d5c5d7232005393bfe9cd2f318113eb053d7d93ef3b0"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/sounds/Effect_EVT/barrel_projectile_fly.evt",
+      "before": null,
+      "after": {
+        "bytes": 254,
+        "sha256": "c238922ba8e2c622d1564c4d9b66258e0683edaa3a8577e79187e608fb3ffe01"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/sounds/Effect_EVT/flamethrower_start.evt",
+      "before": null,
+      "after": {
+        "bytes": 236,
+        "sha256": "0dc3af0355aec8ca59730a7ece7648680fff41e8a2033f91a933d9b8b700685f"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/sounds/SFX/Individual/flamethrower/start_firing_burst_01.wav",
+      "before": null,
+      "after": {
+        "bytes": 72426,
+        "sha256": "8fb5330eda24f2191d95bb6e71896fd7b4ad5b30488768ed949ea6adf107e344"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/sounds/SFX/Individual/flamethrower/start_firing_burst_02.wav",
+      "before": null,
+      "after": {
+        "bytes": 48286,
+        "sha256": "8c70420a2ba20b7484c7efa5c6530f5d0fb1ba8e70bd8908d9a4a1697a0647ed"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/sounds/SFX/Individual/flamethrower/start_firing_burst_03.wav",
+      "before": null,
+      "after": {
+        "bytes": 48808,
+        "sha256": "cb53c53622169fe05ef7c311505fcbf10280c7660723d31318ab472e9019c38b"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/sounds/SFX/Individual/flamethrower/start_firing_burst_04.wav",
+      "before": null,
+      "after": {
+        "bytes": 70738,
+        "sha256": "93198534c8e976ad519533c435f3d0bff2cf07cbd380636d69719f9da969e17d"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/sounds/SFX/Individual/flamethrower/start_firing_burst_05.wav",
+      "before": null,
+      "after": {
+        "bytes": 65604,
+        "sha256": "0ca51d32425b4d875ebf8c4c641bf7d61ef26a9cbdf5fdada629896389e36fac"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/sounds/SFX/Individual/mangonel/barrel_explode_in_air.wav",
+      "before": null,
+      "after": {
+        "bytes": 304202,
+        "sha256": "9952d0be10b91b87fecb10a1ead8e56a4ae1d95ea86a748fe913730274396a02"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/sounds/SFX/Individual/mangonel/barrel_fly.wav",
+      "before": null,
+      "after": {
+        "bytes": 56828,
+        "sha256": "a1fa35955f03ddce86f9c82c20860eb02b47fbdc3f49842c800db49c621e40da"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/sounds/SFX/Individual/mangonel/barrel_projectile_explode_01.wav",
+      "before": null,
+      "after": {
+        "bytes": 68088,
+        "sha256": "40105c71ddfd7394647f072e7ba2f2ce64d2cc96cde52985a2253ecfe6eba509"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/sounds/SFX/Individual/mangonel/barrel_projectile_explode_02.wav",
+      "before": null,
+      "after": {
+        "bytes": 68540,
+        "sha256": "c9414cd5051aeaf9d19d86ffa1abc2fb2f647589497d695179db61a5aae08ed0"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/sounds/SFX/Individual/mangonel/barrel_projectile_fly_01.wav",
+      "before": null,
+      "after": {
+        "bytes": 159446,
+        "sha256": "a378356ba66eb4d165fcc87dbf59e4b4d996d0ed26d93ae9ee22ec25f23e0585"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/sounds/SFX/Individual/mangonel/barrel_projectile_fly_02.wav",
+      "before": null,
+      "after": {
+        "bytes": 151330,
+        "sha256": "281501055696be517bed99a7cfc79b2c57f4c94bafd01a5504bfe4f19b3b812b"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/sounds/SFX/Individual/mangonel/mangonel_barrel_hit_ground.wav",
+      "before": null,
+      "after": {
+        "bytes": 229300,
+        "sha256": "de0edf507d4b3aa33d5ceeb1417ed3cb14cac1b6bb788a7c77385e106ac9fc13"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/sounds/SFX/Individual/mangonel/mangonel_projectile_burn.wav",
+      "before": null,
+      "after": {
+        "bytes": 110696,
+        "sha256": "e74ac42c3970fcd9bfff356f7ef5b820708a0774e492b770d7512b1f5d1c8ccd"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/text/english/export_VnVs.txt",
+      "before": {
+        "bytes": 788834,
+        "sha256": "78ad5abdbe8f4bfbdfecda17b1cb9aeaca9c2a09c39f713ddf17a9ab3d112700"
+      },
+      "after": {
+        "bytes": 790510,
+        "sha256": "69bf51d1db73b2aaaed7bf22ca8590a7f9f8ecf89fb893008ebeacc6c2744a79"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/text/english/export_units.txt",
+      "before": {
+        "bytes": 582286,
+        "sha256": "7cc8c53fd707b956c624a4e9868a2240752fef3a8f423b431f8473f4cbb90145"
+      },
+      "after": {
+        "bytes": 585306,
+        "sha256": "2f0dc2c2be15693a3a293812277e01b30c95daa08c437ac94e526c064751a590"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/text/export_VnVs.txt",
+      "before": {
+        "bytes": 788834,
+        "sha256": "78ad5abdbe8f4bfbdfecda17b1cb9aeaca9c2a09c39f713ddf17a9ab3d112700"
+      },
+      "after": {
+        "bytes": 790510,
+        "sha256": "69bf51d1db73b2aaaed7bf22ca8590a7f9f8ecf89fb893008ebeacc6c2744a79"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/text/export_units.txt",
+      "before": {
+        "bytes": 582286,
+        "sha256": "7cc8c53fd707b956c624a4e9868a2240752fef3a8f423b431f8473f4cbb90145"
+      },
+      "after": {
+        "bytes": 585306,
+        "sha256": "2f0dc2c2be15693a3a293812277e01b30c95daa08c437ac94e526c064751a590"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/unit_models/battle_models.modeldb",
+      "before": {
+        "bytes": 2285459,
+        "sha256": "b7d68930259a7043fab6c20b601e966a577b7a4d392714214303bf091819da9e"
+      },
+      "after": {
+        "bytes": 2309442,
+        "sha256": "7cb4ccffbddbbb496f75631cd41e960a35b1785186ed6aa8ae49ff9dfd9a46dc"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/world/maps/campaign/imperial_campaign/campaign_script.txt",
+      "before": null,
+      "after": {
+        "bytes": 4127,
+        "sha256": "6c2515b212645b4da0fd91393033b3100d84a9b634a69f7fec6aa31cdbee0955"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    },
+    {
+      "path": "data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+      "before": {
+        "bytes": 333089,
+        "sha256": "602170967759d3e269d06ba1bbc77b0d5b288d74cd1b82e5ddf0e477a57cabdf"
+      },
+      "after": {
+        "bytes": 532529,
+        "sha256": "a9d5f612466c03a04115053b576dee80645b1c6cd8c1230c2603fa4e19dd35a4"
+      },
+      "result": "EXACT_IN_MEMORY_INVERSE_AND_FORWARD"
+    }
+  ],
+  "retained_reference_metadata_exact": 7,
+  "retained_reference_bodies_tested": false,
+  "absence_proof": "Inverse yields empty for declared additions; actual original filesystem absence is not observed in cloud.",
+  "physical_assets": 348,
+  "physical_asset_bytes": 34252527,
+  "asset_origins": {
+    "feature-original-126": 126,
+    "basic650-current-222": 222
+  },
+  "disjoint_exact_126_plus_222": true,
+  "projected_manifest_exact_to_transferred_oracle": true,
+  "projected_files": 19064,
+  "full_foundation_or_runtime_verified": false,
+  "native_tests": "NOT_RUN_CLOUD",
+  "original_payloads_mutated": false
+}

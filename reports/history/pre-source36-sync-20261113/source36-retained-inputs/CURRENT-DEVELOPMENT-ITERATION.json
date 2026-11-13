@@ -1,0 +1,181 @@
+{
+  "schema": "dlva-integrated-development-iteration/1",
+  "iteration_id": "1180-development-20261109-01",
+  "authoritative_branch": "main",
+  "source_identity": "Use this checkout's Git HEAD; no self-referential commit hash is embedded.",
+  "integration_base_commit": "4775755c619785198c7e727b5dd943c3b48de4da",
+  "entrypoint": "DEVELOPMENT-ITERATION.md",
+  "active_native_source": {
+    "declaration": "CURRENT-BUILD.json",
+    "files": 391,
+    "changed_by_this_iteration": false,
+    "experimental_runtime_is_not_this_native_tree": true,
+    "role": "Retained legacy4080x2040 source/provider, not the current1180 build entrypoint"
+  },
+  "observed_1180_runtime": {
+    "technical_folder": "mods/DLVA_R9_RuntimeTest",
+    "manifest_sha256": "47dbd282efcd2c62ec917c427b9d37cc37c41f339f73286c02a427efdf5db080",
+    "managed_files": 18694,
+    "managed_bytes": 5994305442,
+    "region_grid": [
+      3400,
+      1540
+    ],
+    "paired_height_grid": [
+      6801,
+      3081
+    ],
+    "visible_regions": 1682,
+    "towns": 1677,
+    "ports": 570,
+    "geography_lineage": "85-percent trial followed by the later user-approved R13 crop; not the unchanged nominal scaled canvas.",
+    "source_manifest_before_later_Ireland_edit": "9a14430322145af9057738a282ab4d5472d61f2a6abfee61f4469d94e3295148",
+    "report": "reports/coordinator/runtime-native-r13-20261102/README.md",
+    "campaign_entry": "England strategy map observed",
+    "turn_observation": "User-driven AI-to-player transition and 1181 display observed",
+    "controlled_movement": "UNRUN",
+    "save_reload": "UNRUN",
+    "battle": "UNRUN",
+    "native_calendar": "0.50 fixture; four-turn calendar not activated",
+    "historically_complete": false,
+    "certified_playable_release": false,
+    "portable_full_runtime_in_repository": false,
+    "reconstructible_profile_in_repository": true,
+    "actual_native_repairs_in_profile_payloads": true,
+    "profile_uses_existing_runtime_as_input": false,
+    "external_original_donor_inputs_required": true,
+    "portable_controls": "Derived two-value cfg plus relative controls; Windows PowerShell script execution blocked on receiving host",
+    "cold_reconstruction": {
+      "observed_files": 18694,
+      "observed_bytes": 5994305442,
+      "exact_observed_replay": true,
+      "generated_controls": 3,
+      "new_game_test": false
+    }
+  },
+  "selected_campaign_years": [
+    1060,
+    1100,
+    1180,
+    1225,
+    1280,
+    1330,
+    1380,
+    1428,
+    1444
+  ],
+  "authoring_calendar": "config/campaign-calendar.json",
+  "default_feature_profile": "config/dlva-mod-features.json",
+  "feature_options_enabled_by_default": [],
+  "feature_stage_installed_or_activated": false,
+  "readable_faction_names": {
+    "catalogue": "development/faction-readable-display-v1/README.md",
+    "root_admission": "development/faction-readable-display-v1/ROOT-ADMISSION.json",
+    "scope": "Metadata and exact label-only recipes; active labels and IDs unchanged",
+    "external_editor_readable_prefix_override": "UNRESOLVED"
+  },
+  "remaining_gates": [
+    "Native editor/compiler/campaign/movement/ports/save-restart qualification of the exact new Americas aggregate; required computer-control tool unavailable this session",
+    "Six town and two port conflicts remain in the last qualified repaired trial; no new native clearing claim",
+    "Native quarterly calendar remains unactivated; observed fixture is0.50",
+    "Required-base mechanics composition, title/education behavior, campaign writing and artwork native activation remain separate held stages",
+    "Authoritative major/minor faction classification and historical ownership/rosters remain incomplete",
+    "Generated PowerShell verifier remains blocked by host policy; no bypass or security change"
+  ],
+  "recovery": {
+    "Ireland_rename_preimages": "Original rename and two subsequent EDU/scenario saves preserved separately; whole-file rollback held for key-only rebase",
+    "autosave": "Restored original1 by the owned single-byte inverse after quiescence; all other preferences and three named saves preserved",
+    "computer_control": "Historical Escape pause superseded by user overnight resume authorization; native testing unrun because control tool transport is unavailable",
+    "autosave_receipt": "reports/coordinator/runtime-native-r13-20261102/POST-RUN-CLEANUP.json"
+  },
+  "required_base_builder": "tools/build_base_mod_systems.py",
+  "required_base_groups": [
+    "dlv_royal_references",
+    "dlv_player_ai_context",
+    "bb_player_bonus_cleanup",
+    "ku_diplomat_language_practice",
+    "roc_fortification_loyalty",
+    "dlv_title_ancillaries",
+    "dlv_education"
+  ],
+  "developer_only_review_profile": "config/dlva-feature-options.json",
+  "required_core_has_player_toggles": false,
+  "campaign_writing": {
+    "source": "campaigns/writing/1180-first-batch.json",
+    "description_renderer": "tools/render_campaign_description_bodies.py",
+    "opening": 1,
+    "faction_description_bodies": 12,
+    "historical_chronicles": 3,
+    "choice_event_drafts": 6,
+    "catalogue_events": 25,
+    "native_description_installation": false,
+    "native_events_or_selector_activated": false
+  },
+  "owner_admission_index": "integration/OWNER-DELIVERIES-20261109.json",
+  "cropped_map_component": {
+    "contract": "development/map-85pct/components/ometepe-rincon-v1.json",
+    "consumer": "tools/build_ometepe_rincon_component.py",
+    "instructions": "docs/ometepe-rincon-component.md",
+    "admission": "reports/coordinator/ometepe-rincon-20261103/ADMISSION.json",
+    "supported_receivers": [
+      "r13-source",
+      "runtime47"
+    ],
+    "active_Main_grid_compatible": false,
+    "active_native_source_changed": false,
+    "tested_runtime_modified": false,
+    "default_behavior": "Verify only; optional new isolated seven-file component output, never in-place installation",
+    "excluded": [
+      "66-pixel Guanacaste optimization",
+      "region retirements",
+      "ownership changes",
+      "resource proposals"
+    ],
+    "native_tests": "UNRUN for the terrain component"
+  },
+  "authoritative_build_entrypoint": "tools/build_current_1180.py",
+  "selected_current_campaign_profile": "profiles/1180-observed/BUILD-INPUTS.json",
+  "saved_user_edit_layer": {
+    "selection": "--saved-user-edits",
+    "default": false,
+    "status": "experimental_unplayed",
+    "third_cost_fields": 496,
+    "stable_unit_IDs": 498,
+    "old_value_conflicts": 0,
+    "engine_adapter_bytes_preserved": true,
+    "Ireland_native_ID_preserved": true,
+    "editing_settings": [
+      "0.25 timescale",
+      "rebelling_characters_active",
+      "night_battles_enabled"
+    ],
+    "imperial_calendar_unchanged": "0.50"
+  },
+  "current_profile_source_gate": "tools/verify_current_1180_source.py",
+  "latest_optimized_source": {
+    "selection": "--region-optimization americas",
+    "status": "STATIC_SOURCE_CANDIDATE",
+    "native_activation": "HELD",
+    "native_tests": "UNRUN_CAPABILITY_UNAVAILABLE",
+    "files": 18694,
+    "bytes": 5994291291,
+    "regions": 1618,
+    "towns": 1613,
+    "ports": 568,
+    "retirements": 64,
+    "native_definition_rows_preserved": 1813,
+    "cold_build_report": "reports/coordinator/overnight-integration-20261109/AMERICAS-COLD-BUILD.json",
+    "receipt_sha256": "f68466a898a38039d4e1220da4d51bda02cf48c539fc5b8e79590c99836cb4cb",
+    "source_and_game_unchanged_by_construction": "New isolated directory only; existing runtime preserved"
+  },
+  "latest_qualified_native_trial": {
+    "date": "2026-11-03",
+    "scope": "host5 and ireland-model-case without optional terrain or region aggregate",
+    "source_commit": "00706f2ecd7407efff76aa1180485b34449e5f68",
+    "receipt_sha256": "8b987f272018cdeed45b03e27952f23b3eda6230eb1d17ac4df08db2fec08544",
+    "report": "reports/coordinator/runtime-repaired-1180-20261103/README.md",
+    "town_conflicts": 6,
+    "duplicate_port_assertions": 2,
+    "qualification_transfer_to_new_map": false
+  }
+}

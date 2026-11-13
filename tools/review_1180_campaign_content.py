@@ -93,18 +93,29 @@ def classes_from_owner(document, actors, baseline, faction_source_root=None):
             'unsupported classification version')
     version = document['schema_version']
     fields = {'schema_version', 'campaign_id', 'source_commit', 'owner', 'classes'}
-    if version == 2:
+    if version in (2, 3):
         fields.add('faction_ids')
     require(set(document) == fields,
             'classification fields differ from the versioned contract')
-    require(version in (1, 2),
+    require(version in (1, 2, 3),
             'unsupported classification version')
     require(document['campaign_id'] == 'campaign_1180' and
             document['source_commit'] == baseline and document['owner'] == 'Factions & Personalities',
             'classification campaign, source commit or owner differs')
     values = document['classes']
     require(type(values) is dict, 'classifications must be an object')
-    if version == 2:
+    if version in (1, 2, 3):
+        # Every authoring epoch is checked against the actual selected receiver.
+        spec = importlib.util.spec_from_file_location(
+            'dlva_classification_faction_binding', Path(__file__).resolve().with_name('import_registry.py'))
+        binding = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(binding)
+        root = faction_source_root or Path(__file__).resolve().parents[1]
+        is_v2 = type(document.get('faction_ids')) is dict and document['faction_ids'].get('schema') == 'dlva-native-authoring-binding/1'
+        require((version == 3) == is_v2, 'Classification version and native epoch binding differ')
+        if version != 3:
+            binding._require_legacy_receiver(root)
+    if version in (2, 3):
         # Authoring IDs are resolved only at this explicitly versioned boundary.
         # Native output and existing v1 artifacts retain their original keys.
         spec = importlib.util.spec_from_file_location(
@@ -232,9 +243,20 @@ def writing_review(packet, scenario, catalogue, sources, native_text, review_sta
             'strings_bin_compiled': False, 'native_description_display_observed': False}
 
 
+def require_legacy_source(root):
+    spec = importlib.util.spec_from_file_location('dlva_selected_epoch_registry', Path(__file__).with_name('import_registry.py'))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module._require_legacy_receiver(root)
+
+
 def review(root, baseline, class_document=None, review_start=None, scenario_path=None):
     require(type(baseline) is str and SHA_RE.fullmatch(baseline), 'full lowercase source commit required')
     root = Path(root)
+    if class_document is not None and class_document.get('schema_version') == 3:
+        require(scenario_path is not None, 'Native v3 review requires an explicit migrated scenario source')
+    else:
+        require_legacy_source(root)
     paths = [SCENARIO, 'campaigns/writing/1180-first-batch.json', 'campaigns/scenarios/campaign_1180.json',
              'campaigns/events/catalogue.json', 'campaigns/events/sources.json',
              'data/text/campaign_descriptions.txt', 'config/campaign-bookmarks.json']
@@ -332,6 +354,7 @@ def main(argv=None):
     parser.add_argument('--classifications', type=Path)
     parser.add_argument('--classifications-sha256')
     parser.add_argument('--review-start')
+    parser.add_argument('--scenario-source', type=Path, help='Explicit migrated scenario for v3 native identity review')
     parser.add_argument('--report-new', type=Path, required=True)
     parser.add_argument('--selector-new', type=Path)
     args = parser.parse_args(argv)
@@ -344,7 +367,7 @@ def main(argv=None):
             class_receipt = digest(payload)
             require(class_receipt['sha256'] == args.classifications_sha256, 'classification SHA256 differs')
             class_document = unique_json(payload)
-        result = review(args.root, args.baseline_commit, class_document, args.review_start)
+        result = review(args.root, args.baseline_commit, class_document, args.review_start, args.scenario_source)
         result['classification_receipt'] = class_receipt
         staged = None
         if args.selector_new:

@@ -1,73 +1,54 @@
-# Deus Lo Vult: Ascendance - completed development source
+# Deus Lo Vult: Ascendance — current authoring source
 
-The current completed-source baseline is **`dlva-source-20261110.1`**.
-See [the source baseline](docs/SOURCE-BASELINE-20261110.md) and
-[`CURRENT-SOURCE-BASELINE.json`](CURRENT-SOURCE-BASELINE.json) for the beta build
-tools, tested bounded garrison source, validation and remaining native gates.
-This source update changes no installed game or save. The retained build and
-historical native-input instructions follow.
+The current source checkpoint is **dlva-authoring-source36-sync-20261113**.
+[`CURRENT-SOURCE-BASELINE.json`](CURRENT-SOURCE-BASELINE.json) is the source of
+truth. Read the [current authority note](docs/CURRENT-AUTHORITY-20261113.md) for
+the later development-resume, June 14 opening-date and flexible lower-tier
+commander directions that supersede older dated instructions.
 
+This checkout selects the accepted source36 authoring changes: the
+standard namespace, three-owner mail definition, Prague source, 24 existing
+description values, required-gameplay builder guard and inert economy/date core.
+Source38 Manuel, optional UI, London, family/heir, radar and port diagnostics are
+not selected. No new description key is invented.
 
-The [England Defence20 source option](integration/playability-controls-20261110/england-defence20/README.md)
-retains the exact later beta control that passed three idle rounds and a full
-save/process restart/reload with all21 English holdings and20 added garrisons
-intact. Its evidence, original build identity and limitations are bound together;
-it is not a whole-campaign or every-settlement-commander acceptance. The
-installed test mod was restored to I-03 after testing.
+Build a fresh source-only export with
+`python -B tools/export_current_authoring_source.py --root . --output-new ABSENT_DIRECTORY`.
+It reads this active profile and does not build/install a full mod.
 
-Use **`tools/build_current_1180.py`** for the current map and campaign source.
-[Build instructions](profiles/1180-observed/README.md) cover the exact native
-profile,retained donor inputs and one new-output workflow. The full cold build
-reproduced the observed18,694-file campaign before deriving relative controls.
-The generated launcher is currently blocked by Windows script policy; no policy
-change was made. The reconstructed build has now passed the bounded
-[native smoke session](reports/coordinator/runtime-cold-1180-20261103/README.md):
-England campaign start, one AI/player round, in-process save/reload, a local
-bodyguard move and a resolved custom battle. Remaining access, dependency,
-historical and balance limits are explicit. The repository's root `data/` is retained
-legacy4080x2040 input. Use the generated build's `data/` for the current3400x1540
-candidate. It contains actual source map files and repaired town platforms.
+Run `python -B tools/verify_current.py --root .` and
+`python -B tools/run_current_source_tests.py --root .` from the checkout.
+The verifier reports the actual Git HEAD separately from the preserved 7b
+evidence reference. Hydrate required `authoring/current-source36/data/**` Git LFS bodies before resolved
+source verification. Historical archives may remain pointers and are not
+current source payloads. A pointer is never counted as its resolved body.
 
-The subsequent [paired town-host/model-key repair trial](reports/coordinator/runtime-repaired-1180-20261103/README.md)
-also passed a full application-restart save reload. Its exact receipt and source
-remain distinct from optional terrain or site candidates. New builds must be
-tested under their own identities; source verification does not transfer native
-results to changed maps.
+`authoring/current-source36/data/` contains the **412 exact selected authoring files**. It is a
+bounded authoring source, not a complete mod or editor/runtime input tree.
+The previous 391-file legacy root `data/` remains unchanged at its original paths.
+Prior current manifests are preserved under `reports/history/pre-source36-sync-20261113/`. Their old editor
+and native successes retain their original identities. Other old profiles,
+downloads, reports and research remain unselected history; cleanup is held.
 
-## Retained source/editor baseline and provenance
+The current 25-input source gate remains `SOURCE_AND_PLACEMENT_CONTEXT_VALID_BETA_HELD`.
+Source36's 39 new checks have 38 passes and one explicit missing pinned standalone
+Squirrel-compiler skip; its inherited 24 gameplay checks pass. No live driver,
+money/clock/timer/aging/save rewrite follows from the pure model. June 14, 1180
+is the historical reference; native turn origin and season conversion are separate.
 
-Start with the [integrated 1180 development iteration](DEVELOPMENT-ITERATION.md) for the campaign authoring workflow, required base systems, held readable-name catalogue and exact native-test identity. It distinguishes Main's active source from the newer isolated R13 runtime and its remaining gates.
+The unchanged 4116 map retains the known duplicate-port startup assertion.
+Full provider assembly, engine parse, campaign/battle/turn/save behavior and
+existing-save compatibility are unqualified. The protected installed Beta,
+its saves, the failed test runtime/cache, Americas foundation and cleanup
+reconstruction dependencies are separate scopes. Do not install this checkout
+or use mutable test clones as providers.
 
-The [November 2 experimental R13 runtime checkpoint](reports/coordinator/runtime-native-r13-20261102/README.md) reached England's campaign map and a user-driven turn transition. Its repairs and remaining assertions are recorded separately from Main's active native map. The [portable creator candidate tool](docs/runtime-region-creators.md) now reproduces the tested 489-field correction without changing scenario ownership or installing a runtime.
+Source37 closes the exact-original donor composer evidence gate; its original
+envelopes and donor bodies are not published here. Publication remains gated on
+independent review, exact approval and the explicit explicit public-derivative review.
+No historical validation record has been rewritten as a current result.
 
-The [Ometepe/Rincón cropped-map component](docs/ometepe-rincon-component.md) is now available as a guarded source builder. It preserves the tested town repairs when composed against Runtime47; it does not install over that runtime or Main's older active grid.
-
-The retained legacy source/editor iteration contains accepted Old World source `2c455baa0cf690614ab8d91005bbd7e52983fe13` plus admitted Greenland surface `7d0e65f97b8da88dc9c293823b8e06937c83bbeb`. Its root `data/` and receipts are preserved as providers/history; use the generated build's `data/` for current1180 work. [Opening instructions](OPEN-IN-EDITOR.txt) distinguish these paths.
-
-Ian confirmed **"Map and Factions load correctly."** on November 1, 2026 for local qualification commit `49795c6ddf2acfb3221883b526f6633bbdfb30fe`. This is user-observed editor verification; no automated screenshot or campaign-gameplay result is claimed. Twelve ordinary history-only merges retain that exact qualified tree. The [retained-history and status index](reports/coordinator/HELD-HISTORY-RETENTION.json) records every original branch tip, actual retention parent, receipt and hold.
-
-Publication implementation `4bec3f6067672ae7ffea5726f511f9b13e4def4e` has the exact same qualified tree `f4f69c322d7ed6c1b1d74b7ba09e6fc6f3a195fe`. The [commit/tree equivalence map](reports/coordinator/PUBLICATION-COMMIT-EQUIVALENCE.json) connects14 recreated, previously unpublished session commits to their local originals. Original qualification receipts retain their actual local IDs; no rerun or prior publication of those local commits is implied. The current history-retention anchor is `d574012130ed9bd6b1224651519b3a3ac678b0fe`.
-
-| Native comparison | Changed files | Files preserved exactly |
-|---|---:|---:|
-| Historical Main `b3b84e4` | 5 | 386 |
-| Accepted Old World `2c455baa` | 3 | 388 |
-
-The five changed native files are regions, features, height TGA/HGT and roughness; Greenland adds only the latter three. All 1,844 town and 625 port coordinates, 547 owners, region IDs, coast, ground and ice/access remain preserved from accepted Old World source. The 31 existing Greenland mainland town platforms follow the explicit selected-model relevel profile (262 positive nodes). Modern surface evidence supports coarse ice relief; medieval thickness and engine behavior remain unqualified.
-
-Qualification covers 119 affected tests (15 new admission regressions), 25 default source gates with SciPy blocked, six clean-pin editor-preflight checks and the nonlaunching editor diagnostic. The frozen Greenland payload passed 86 consumer checks, three platform-profile checks, 17 regressions and a cold 86-check replay; cold-build and rollback bytes are exact, and an independent oracle reproduced all 14 delivered arrays. The historical generic no-relevel elevation audit remains FAIL; the explicit selected-model platform proof is preserved separately. Checks retain their recorded source/readset scope; a full Windows/gameplay suite is unqualified.
-
-From a clean Main checkout, hydrate source assets and use the existing qualified Python environment:
-
-```powershell
-git lfs pull --exclude="downloads/**,**/*.zip"
-python -B tools/verify_current.py --root .
-$dlvaSourceCommit = git rev-parse HEAD
-python -B tools/preflight_editor_source.py --root . --expected-commit $dlvaSourceCommit
-```
-
-No new ZIP is required. Political-allegiance prototype code, the revised campaign builder with unresolved CD-QA-01, and unselected earlier map experiments remain inactive. Corrected authoring/research payloads already accepted into source stay preserved; history-retention merges activate no additional code or maps.
-
-The source-library owner reports physical consolidation complete: **145,083 files**, with parser checks completed. Whole runtime reference closure remains a separate validation scope. The [source-library provenance record](docs/SOURCE_LIBRARY_PROVENANCE.json) preserves an earlier metadata snapshot; its in-progress fields do not describe current physical completion. The live library stays under its existing owner's control, and selected runtime assemblies retain their own exact-byte and native-observation receipts.
-
-Runtime recovery finalized 18,693 payloads, 10 readsets and 10 canonical world rasters from local qualification source49795c6. One 120-second AI-only attempt reached ProcessInit, DataBuild, world allocation and passability/defence INFO reporting before its exact-PID watchdog stopped it. Initialization remains **incomplete/unverified**: no fresh native error/fatal/crash report, completed cache, campaign start or AI turn was established. The INFO log identifies no bad region, native fault or demonstrated hang. Preferences and all10 world rasters stayed unchanged. The [inactive recovery evidence](reports/coordinator/runtime-recovery-20261101/README.md) preserves the exact scripts,26-test result and receipt hashes. The old `e47832b` Castile failure stays historical. Human Castile/control, navigation, battle, end turn and save/reload remain unrun; whole-map completion and final locations/holdings remain open.
+The current scene and roster are under `authoring/current-source36/data/`; the
+current crosswalk is `RUNTIME-REGION-CROSSWALK.json`. `CURRENT-REGION-CROSSWALK.json`
+is a retained legacy input. Current commands refuse missing/mixed profile data
+and never use legacy root data as a fallback.

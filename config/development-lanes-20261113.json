@@ -1,0 +1,71 @@
+{
+  "schema": "dlva-development-lane-coordination/1",
+  "source_baseline_id": "dlva-source-20261113.1",
+  "authoritative_branch": "main",
+  "claim_ledger": "AGENT-HANDOFF.md",
+  "commit_resolution": "Use the published Git commit/tree from the coordinator acceptance receipt; do not substitute a branch name",
+  "one_canonical_publisher": "Integration & Release",
+  "msi_legacy_lanes": "INACTIVE_NOT_RESTARTED",
+  "other_lane_claims_released": false,
+  "lanes": [
+    {
+      "lane": "Integration & Release",
+      "role": "canonical composition, publication, PR24 submission review",
+      "claimed_feature_paths": [
+        "docs/CURRENT-FEATURE-SOURCE.md",
+        "docs/FEATURE-BETA-RECIPE.md",
+        "reports/feature-current-source-20261112/ACTOR-CONSUMER-REVIEW.json",
+        "reports/feature-current-source-20261112/RELEASE-BOUNDARIES.json",
+        "tests/test_current_feature_source.py",
+        "tests/test_feature_beta_recipe.py",
+        "tools/compose_current_feature_source.py",
+        "tools/compose_feature_beta_recipe.py"
+      ],
+      "claim_state": "ACQUIRED_BY_IAN_SOLE_WRITER_ASSIGNMENT",
+      "source_state": "bounded source subset admitted; runtime/dependent increments held"
+    },
+    {
+      "lane": "Factions",
+      "role": "final simultaneous internal/display ID map and commander/personality contracts",
+      "destination_key_contract": "AWAIT_VERIFIED_OWNER_HANDOFF",
+      "canonical_claim_expansion": "Must declare exact paths before owner edits; no integration release authority",
+      "transfer_status": "Coordinator reports1,077 files consumer-verified; verified final map/owner handoff not admitted here"
+    },
+    {
+      "lane": "Campaigns",
+      "role": "settlement tiers, placement, costs and Neka ledger; description evidence read-only",
+      "dependent_handoffs": "AWAIT_VERIFIED_CASTLE_AND_NEKA_HANDOFFS",
+      "transfer_status": "Coordinator reports both archives consumer-verified; placement/accounting handoffs not admitted here"
+    },
+    {
+      "lane": "Assets",
+      "role": "roster/model/provider migration boundaries",
+      "dependent_handoffs": "SERBIAN_UNSEALED_HELD; owner execution environment was reported blocked",
+      "transfer_status": "Coordinator reports50 files consumer-verified after executor recovery; source remains unsealed, not admitted"
+    },
+    {
+      "lane": "Map",
+      "role": "geometry/terrain and scene-relative map proposals",
+      "dependent_handoffs": "TRANSFER_REPORTED_VERIFIED_113_MEMBERS; UNSEALED_DERIVATIVE_REVIEW_PENDING",
+      "transfer_status": "Verification continuing; unsealed derivative remains held"
+    },
+    {
+      "lane": "Systems",
+      "role": "scripts, HRE/fog contracts and cleanup fix",
+      "dependent_handoffs": "NEWER_FAILED_CONTEXT_REPLAY_HELD; exact trigger prefix collision requires reviewed successor and rerun",
+      "transfer_status": "Verification continuing; failed current-context replay needs reviewed fix/rerun"
+    }
+  ],
+  "handoff_contract": {
+    "required": [
+      "baseline commit/tree",
+      "exact changed paths and ownership",
+      "raw transfer/manifest/seal identities",
+      "tests executed vs reported and skips",
+      "failed/unsealed labels",
+      "input byte availability and exact next step"
+    ],
+    "admission": "Only Integration & Release admits verified owner outputs; transfer integrity alone is insufficient"
+  },
+  "native_operator": "Single coordinated MSI operator; cloud lanes do not launch games or modify installed Beta/shared saves"
+}

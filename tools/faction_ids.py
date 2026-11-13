@@ -70,7 +70,27 @@ class FactionIds:
 def check_source_pins(data,root):
     """Explicit receiving-source admission check; not a global consumer search."""
     root=Path(root).resolve()
-    for row in data['baseline_file_pins']:
+    rows=data['baseline_file_pins']
+    marker=root/'config/faction-id-receiving-source-7b.json'
+    if marker.exists() or marker.is_symlink():
+        # Selection is an exact, separately staged source contract. An absent or
+        # invalid contract never makes a stale source pin acceptable.
+        if marker.is_symlink() or not marker.resolve().is_relative_to(root):
+            raise ValueError('Explicit receiving readset path differs')
+        raw=marker.read_bytes()
+        if len(raw)!=1970 or hashlib.sha256(raw).hexdigest()!='57429598d8c769eedd80dc916da6ada902f31876c2d6fe5ca1709336e6da10a7':
+            raise ValueError('Explicit receiving readset bytes differ')
+        receiving=json.loads(raw)
+        catalogue=root/receiving['historical_catalogue']['repository_path']
+        if catalogue.is_symlink() or not catalogue.resolve().is_relative_to(root):
+            raise ValueError('Historical catalogue path differs')
+        historical=catalogue.read_bytes()
+        if len(historical)!=976536 or hashlib.sha256(historical).hexdigest()!='4f2bf52bc3efcb5b49881dd7cfbcc079cee3c6f308f5af63547ddd421ecec964':
+            raise ValueError('Historical catalogue bytes differ')
+        if data!=json.loads(historical):
+            raise ValueError('Receiving readset requires its exact historical catalogue')
+        rows=receiving['baseline_file_pins']
+    for row in rows:
         path=(root/row['repository_path']).resolve()
         if not path.is_relative_to(root):raise ValueError('Source path escapes root')
         raw=path.read_bytes()
