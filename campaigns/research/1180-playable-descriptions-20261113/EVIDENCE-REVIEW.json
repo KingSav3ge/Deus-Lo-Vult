@@ -1,0 +1,657 @@
+{
+ "schema": "dlva-1180-playable-descriptions-evidence-review/1",
+ "reviewer": "Claude",
+ "date": "2026-11-13",
+ "baseline_commit": "cde69128bc8901c61a4f41e60672cd47dbb0aed2",
+ "method": "Every body was read in full. For the 44 European, Mediterranean and Near Eastern descriptions, each dated or named claim was compared with the reviewer's general knowledge of the period; three doubtful points were then checked on the web. For the 21 Americas descriptions the review looked for backdated institutions, invented rulers and claims beyond the stated archaeology.",
+ "limits": [
+  "The reviewer did not reopen the drafts' cited sources; their access notes are the original authors'.",
+  "'No error found' is not whole-entry certification.",
+  "Web checks used search-result excerpts, mostly tertiary; specialist confirmation is still wanted for AM-02.",
+  "No native display, key load or in-game observation."
+ ],
+ "summary": {
+  "descriptions": 65,
+  "no_error_found": 62,
+  "amendment_proposed": 3
+ },
+ "cross_cutting": [
+  {
+   "id": "X-01",
+   "topic": "voice",
+   "finding": "24 bodies address the player as 'you' (all 12 existing, 7 south, 5 mississippi-plains); 41 use third person. Decide one voice before localization."
+  },
+  {
+   "id": "X-02",
+   "topic": "spelling",
+   "finding": "mississippi-plains and northeast groups use US spelling (labor, center, neighboring, favorable); the other groups use British spelling. Decide one convention."
+  },
+  {
+   "id": "X-03",
+   "topic": "year",
+   "finding": "11 of the 12 existing descriptions never state 1180; all 53 new drafts do."
+  },
+  {
+   "id": "X-04",
+   "topic": "evidence_structure",
+   "finding": "The 12 existing descriptions carry one catalogue source id each and no claim table, unlike the 53 new drafts. 14 descriptions in total rest on a single source."
+  },
+  {
+   "id": "X-05",
+   "topic": "source_access",
+   "finding": "8 sources across 7 Americas descriptions were read only as search-index excerpts, hosted copies or after a failed direct fetch; listed per row as sources_with_limited_access."
+  },
+  {
+   "id": "X-06",
+   "topic": "characters",
+   "finding": "14 non-ASCII characters appear. ě and ř (bohemia) are outside Windows-1252. The current native file uses only ¬ á â ì í ó ö ü ā ī ō ū and curly quotes, so Þ þ š ž é Á ú ě ř have no in-game display precedent."
+  },
+  {
+   "id": "X-07",
+   "topic": "length",
+   "finding": "Bodies are 116-181 words, 730-1219 characters. The 30 current native IMPERIAL_CAMPAIGN_*_DESCR entries run 496-2620 characters (median 1676), so all bodies are inside the observed range. Screen fit is not observed."
+  },
+  {
+   "id": "X-08",
+   "topic": "paragraph_encoding",
+   "finding": "The native file marks breaks with a literal backslash-n; the inactive preview converts the two blank-line breaks per body to that form. UTF-16LE with BOM and CRLF conversion is left to the native writer."
+  },
+  {
+   "id": "X-09",
+   "topic": "keys",
+   "finding": "24 rows have one observed current key; 41 have none. Three observed keys name a different polity from the text (SPAIN=Castile, RUSSIA=Novgorod, TIMURIDS=Georgia), and MILAN, MOORS, TURKS, EGYPT, ELO, LIT are legacy labels. Destination keys remain with the Factions identifier migration."
+  },
+  {
+   "id": "X-10",
+   "topic": "opening_day",
+   "finding": "No body asserts an exact opening day. '1 July' stays a proposal, as the stop handoff requires."
+  }
+ ],
+ "rows": [
+  {
+   "actor_id": "england",
+   "group": "existing-twelve",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "france",
+   "group": "existing-twelve",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": "Depends on Louis VII being alive; he died 18 September 1180, so true for any summer day.",
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "hre",
+   "group": "existing-twelve",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "spain",
+   "group": "existing-twelve",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": "Legacy actor id; the description is Castile.",
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "venice",
+   "group": "existing-twelve",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "sicily",
+   "group": "existing-twelve",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "milan",
+   "group": "mediterranean",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": "Legacy actor id; the description is the Lombard League.",
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "scotland",
+   "group": "existing-twelve",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "byzantium",
+   "group": "existing-twelve",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": "Depends on Manuel I being alive; he died 24 September 1180, so true for any summer day.",
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "russia",
+   "group": "mediterranean",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": "Opening window straddles Prince Mstislav Rostislavich's death (14 June 1180 in the chronicle). Body names no prince; any named in-game leader needs an explicit phase decision.",
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "moors",
+   "group": "mediterranean",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "turks",
+   "group": "existing-twelve",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": "Reigning sultan (Kilij Arslan II) is not named; acceptable, optional addition.",
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "egypt",
+   "group": "existing-twelve",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "denmark",
+   "group": "north-europe",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "AMENDMENT_PROPOSED",
+   "amendment": "AM-03",
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "portugal",
+   "group": "north-europe",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "poland",
+   "group": "north-europe",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "hungary",
+   "group": "north-europe",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": "Manuel-alive dependency as for byzantium.",
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "papal_states",
+   "group": "existing-twelve",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "timurids",
+   "group": "north-europe",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": "Legacy actor id; the description is Georgia. Highest mis-binding risk at key migration.",
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "flanders",
+   "group": "existing-twelve",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "ireland",
+   "group": "north-europe",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "lit",
+   "group": "north-europe",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "elo",
+   "group": "mediterranean",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": "Sibylla-Guy marriage (Easter 1180), the two-year truce and Manuel-alive dependency are mutually consistent for summer 1180.",
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "norway",
+   "group": "north-europe",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "antioch",
+   "group": "mediterranean",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": "Manuel-alive dependency as for byzantium.",
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "aragon",
+   "group": "north-europe",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "mayans",
+   "group": "south",
+   "review_basis": "read for backdated institutions, invented named rulers and overclaiming beyond the stated archaeology",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "wales",
+   "group": "north-europe",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "AMENDMENT_PROPOSED",
+   "amendment": "AM-01",
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "kingdom_of_leon",
+   "group": "north-europe",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "kingdom_of_navarre",
+   "group": "north-europe",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "dlva_cahokia",
+   "group": "mississippi-plains",
+   "review_basis": "read for backdated institutions, invented named rulers and overclaiming beyond the stated archaeology",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "dlva_caddo",
+   "group": "mississippi-plains",
+   "review_basis": "read for backdated institutions, invented named rulers and overclaiming beyond the stated archaeology",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "dlva_wichita",
+   "group": "mississippi-plains",
+   "review_basis": "read for backdated institutions, invented named rulers and overclaiming beyond the stated archaeology",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "dlva_pawnee",
+   "group": "mississippi-plains",
+   "review_basis": "read for backdated institutions, invented named rulers and overclaiming beyond the stated archaeology",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "dlva_pueblo",
+   "group": "mississippi-plains",
+   "review_basis": "read for backdated institutions, invented named rulers and overclaiming beyond the stated archaeology",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "dlva_haudenosaunee",
+   "group": "northeast",
+   "review_basis": "read for backdated institutions, invented named rulers and overclaiming beyond the stated archaeology",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "dlva_mikmaq",
+   "group": "northeast",
+   "review_basis": "read for backdated institutions, invented named rulers and overclaiming beyond the stated archaeology",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "dlva_abenaki",
+   "group": "northeast",
+   "review_basis": "read for backdated institutions, invented named rulers and overclaiming beyond the stated archaeology",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "dlva_taino",
+   "group": "south",
+   "review_basis": "read for backdated institutions, invented named rulers and overclaiming beyond the stated archaeology",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "dlva_timucua",
+   "group": "south",
+   "review_basis": "read for backdated institutions, invented named rulers and overclaiming beyond the stated archaeology",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "sweden",
+   "group": "north-europe",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "dlva_cree",
+   "group": "northeast",
+   "review_basis": "read for backdated institutions, invented named rulers and overclaiming beyond the stated archaeology",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "dlva_ojibwe",
+   "group": "northeast",
+   "review_basis": "read for backdated institutions, invented named rulers and overclaiming beyond the stated archaeology",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "dlva_algonquin",
+   "group": "northeast",
+   "review_basis": "read for backdated institutions, invented named rulers and overclaiming beyond the stated archaeology",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "dlva_innu",
+   "group": "northeast",
+   "review_basis": "read for backdated institutions, invented named rulers and overclaiming beyond the stated archaeology",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "dlva_blackfoot",
+   "group": "mississippi-plains",
+   "review_basis": "read for backdated institutions, invented named rulers and overclaiming beyond the stated archaeology",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "dlva_dakota",
+   "group": "mississippi-plains",
+   "review_basis": "read for backdated institutions, invented named rulers and overclaiming beyond the stated archaeology",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "muisca",
+   "group": "south",
+   "review_basis": "read for backdated institutions, invented named rulers and overclaiming beyond the stated archaeology",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "tairona",
+   "group": "south",
+   "review_basis": "read for backdated institutions, invented named rulers and overclaiming beyond the stated archaeology",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "zenu",
+   "group": "south",
+   "review_basis": "read for backdated institutions, invented named rulers and overclaiming beyond the stated archaeology",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "marajoara",
+   "group": "south",
+   "review_basis": "read for backdated institutions, invented named rulers and overclaiming beyond the stated archaeology",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "bohemia",
+   "group": "north-europe",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": "Uses ě and ř (Bedřich, Soběslav, Přemyslid), outside Windows-1252; display must be checked natively or the names romanised.",
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "serbia",
+   "group": "north-europe",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": "Manuel-alive dependency as for byzantium.",
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "bosnia",
+   "group": "north-europe",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": "Manuel-alive dependency as for byzantium. Kulin's first attestation in 1180 has no fixed month; body states this limit.",
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "brittany",
+   "group": "mediterranean",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "toulouse",
+   "group": "mediterranean",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "genoa",
+   "group": "mediterranean",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "florence",
+   "group": "mediterranean",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": "Consul names rest on later tradition; the body says so.",
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "pisa",
+   "group": "mediterranean",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "siena",
+   "group": "mediterranean",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "AMENDMENT_PROPOSED",
+   "amendment": "AM-02",
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "iceland",
+   "group": "north-europe",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": "Uses Þ/þ (Þingvellir, Alþingi); in Windows-1252 but absent from the current native text file; display unverified.",
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "abbasids",
+   "group": "mediterranean",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "zengids_aleppo",
+   "group": "mediterranean",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "zengids_mosul",
+   "group": "mediterranean",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": "Opening window straddles Sayf al-Din Ghazi II's death (29 June 1180). Body names no incumbent; same phase decision needed for a named leader.",
+   "cited_sources_reopened_by_reviewer": false
+  },
+  {
+   "actor_id": "tripoli",
+   "group": "mediterranean",
+   "review_basis": "dated and named claims read against reviewer's general historical knowledge",
+   "verdict": "NO_ERROR_FOUND",
+   "amendment": null,
+   "note": null,
+   "cited_sources_reopened_by_reviewer": false
+  }
+ ]
+}

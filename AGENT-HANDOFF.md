@@ -6,6 +6,18 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-11-13 — Claude — campaigns: 65 playable-faction descriptions, summer 1180 (release)
+Status: released-partial
+Baseline: cde69128bc8901c61a4f41e60672cd47dbb0aed2   Branch: claude/playable-descriptions-1180   Head: branch tip (hash in the pull request and Ian's relayed summary)
+Changed: `campaigns/research/1180-playable-descriptions-20261113/` (new, 24 files): assembled 65-row set, evidence review, three proposed amendments, key-binding review, inactive 24-key preview, assembly tool and tests, Codex's 15 draft inputs copied unchanged.
+Changed: `AGENT-HANDOFF.md` (new coordination record; this entry and the claim below).
+Checks run: `tools/assemble_descriptions.py` twice into new directories -> PASS, 65 descriptions, 0 problems, byte-identical outputs; existing output directory refused (exit 1). `tools/test_assemble_descriptions.py` -> 7 tests OK. Linux, Python 3.13, on the branch tip.
+Checks run: 16 draft files rehashed against `handoffs/2026-11-13-development-stop/LOCAL-PARTIAL-SNAPSHOT-INVENTORY.json` -> all match. 242 stop-handoff files rehashed against `PUBLICATION-MANIFEST.json` -> all match.
+Not verified: Windows run; editor load; compilation; faction select; campaign start; battle; end turn; save/reload; in-game display of any description or character. Cited sources were not reopened by the reviewer.
+Open issues: destination localization keys null for all 65 (Factions migration owns them); SPAIN/RUSSIA/TIMURIDS keys name different polities from their text; Novgorod and Mosul ruler changes inside June 1180; mixed voice and spelling across groups; 12 existing descriptions lack claim tables; ě and ř fall outside Windows-1252.
+Next step for the next agent: after Ian rules on `PROPOSED-AMENDMENTS.json` and the voice/spelling questions, apply the accepted edits as a new versioned set (do not edit `inputs/`), then bind keys only from the finished Factions identifier map and write the UTF-16LE native component against the selected successor of `campaign_descriptions.txt` (preimage sha256 00ff104717d1822094a7fe71e5466b804f3056eddd79600f0201ec53f6a05a95 was the capture reviewed here).
+For Codex to record in Forge: work item "65 playable descriptions 1180" -> assembled and reviewed, binding blocked on Factions migration; validation record "description assembly mechanical check" PASS on this branch (offline only, evidence `MECHANICAL-VALIDATION.json`).
+
 ## 2026-11-13 — Claude — campaigns: 65 playable-faction descriptions, summer 1180
 Status: claimed
 Baseline: cde69128bc8901c61a4f41e60672cd47dbb0aed2   Branch: claude/playable-descriptions-1180   Head: (this commit)
