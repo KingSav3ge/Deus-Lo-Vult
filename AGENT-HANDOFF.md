@@ -71,3 +71,39 @@ Input: Codex's unsealed local drafts at
 read only; all 16 files matched the hashes in
 `handoffs/2026-11-13-development-stop/LOCAL-PARTIAL-SNAPSHOT-INVENTORY.json`.
 Started at Ian's instruction in the Claude session of 2026-11-12 (Halifax time).
+
+
+## 2026-11-13T01:48:28Z — Codex — Integration & Release cloud intake
+Status: released-partial
+Baseline: cde69128bc8901c61a4f41e60672cd47dbb0aed2   Branch: codex/integration-release-pr24-20261113   Head: review commit containing this append (resolve with git log)
+Authority: Ian reassigned submitted Claude PR24 review/integration to this lane; prior Claude-exclusive hold superseded for that submission only. Other inactive claims are not released.
+Preserved: supplied59eea7d7f3be25baeeb57183edab8f0f9ce8ad66 is an ancestor of live submitted d474c699e4f8f4c64f60050328a33aa70de126f1; original research files unchanged.
+Changed: reports/integration-release-pr24-20261113/INTAKE.json and HANDOFF.md (new); this record append only. External owned intake workspace /workspace/integration-release-cloud-intake-20261113-01/**. No feature canonical path admitted.
+Checks run: published242/236hashes, BASIC/Henry replay and inverse PASS;22London tests/6clean-pin preflight gates PASS at cde. Broader verifier FAIL24/26, stale manifests preserved. PR2425tests PASS0skips on Python3.12.14; three versions replay twice exactly;65bindings remain null.
+Transfer: original Library ZIP23691920bytes SHA2561f05a50f5d2b49941850e5b9846c8e85ecee804efff6e7a2a2e02c6f51308081 and seal89861bytes SHA25699eb6cfaf0af17bf02ef3c7d3f5739f58916e59b1de0cb721bf32bc7b96547ca verified locally; all449members and fresh extraction exact;415original inventory entries exact. Source-side ARCHIVE-VERIFICATION.json not received.
+Not verified: feature code/tests not run in cloud; original25Windows tests remain reported. Foundation/BASE43 full trees and seven external reference bodies absent at selected providers; full19064tree remains projection. Historical review qualified/partial; key binding blocked on final Factions contract; native tests deferred/unrun.
+Open issues: eight feature path claims unresolved; no source admission, push, merge, release or native/installed change. Latest failed Systems current-context cleanup and unsealed Serbian increment excluded.
+Next step: reconcile shared claims, inspect exact transferred authored code/fixtures, obtain missing pinned input bodies and replay only in fresh owned destinations; continue PR24 separately without guessing keys.
+For Codex to record in Forge: integration-release-cloud-intake-20261113 -> bounded transfer and source intake complete; canonical admission and final binding blocked.
+
+
+## 2026-11-13T02:04:20Z — Codex — source synchronization and exact feature claims
+Status: claimed
+Baseline: cde69128bc8901c61a4f41e60672cd47dbb0aed2   Branch: codex/integration-release-pr24-20261113
+Authority: Ian assigned Integration & Release as sole canonical publisher and authorized completed safe source publication; native work is now allowed only through one coordinated MSI operator. No other inactive claim is released.
+Exact feature paths: docs/CURRENT-FEATURE-SOURCE.md, docs/FEATURE-BETA-RECIPE.md, reports/feature-current-source-20261112/ACTOR-CONSUMER-REVIEW.json, reports/feature-current-source-20261112/RELEASE-BOUNDARIES.json, tests/test_current_feature_source.py, tests/test_feature_beta_recipe.py, tools/compose_current_feature_source.py, tools/compose_feature_beta_recipe.py.
+Metadata scope: README.md; CURRENT-SOURCE-BASELINE.json; config/dlva-coordination.json (ledger designation); config/development-lanes-20261113.json; PACKAGE-CONTENTS.json; reports/current-build-validation.json; reports/source-synchronization-20261113/**. manifest-standalone.json requires no change and is preserved.
+Admission: original eight authored source files and PR24 research only, inactive. Cloud feature checks: 13 portable tests pass, one private-fixture test skipped; all31 materialized bodies inverse/replay exactly; all348 assets and disjoint126+222 provenance join; 19064 projection matches transferred oracle. Actual original absences, seven retained bodies/full foundations and native behavior remain unverified.
+Held: all unsealed/failed increments and final faction binding; no null key filled. Other five lanes provide verified handoffs before dependent admission.
+Next: current-source inventory refresh retains prior failed receipts; verify accepted subset, publish through reviewed branch/PR, then coordinator copies exact published commit to a new MSI source checkout without touching originals or installed bytes.
+
+
+## 2026-11-13T02:12:45Z — Codex — accepted source subset / publication candidate
+Status: released-partial
+Baseline: cde69128bc8901c61a4f41e60672cd47dbb0aed2   Publication branch: codex/source-synchronization-20261113
+Completed: PR24 original research ancestry through d474c699e4f8f4c64f60050328a33aa70de126f1 accepted inactive; original prose unchanged and all65destination keys null. Eight claimed feature authored files accepted byte-exact as inactive tools/tests/contracts. Shared functional/path ledger designated; no other lane claim released.
+Checks: current source26/26 PASS after explicit inventory refresh with original24/26failure preserved. Feature14tests:13PASS/1private-fixture skip; original upstream11fixture tests not rerun. Independent31body inverse/forward and348asset126+222join PASS;38target oracle/projection metadata exact. PR24original25tests/replay proof remains bound to unchanged bytes. Native/data/profile/historical manifest diff is empty.
+Pending:37exact original fixture paths (34unique objects/175758426bytes); full foundation/retained-body replay and Windows-path relocation interface; final Factions key map; verified owner handoffs for dependent increments. Failed Systems cleanup and unsealed work remain excluded.
+Publication: candidate only until GitHub confirms. Private local intake history is retained on its separate local branch; publication ancestry preserves the original submitted PR head without publishing private Library identity records. Coordinator acceptance receipt must state the actual published commit/tree after verification.
+Native: testing is authorized only through one coordinated MSI operator on a nominated verified separate build, with idle/backup/new-save gates. No native candidate is nominated here and no installed byte changed.
+Next: publish the verified safe source subset through reviewed GitHub branch/PR, verify remote main/tree, then synchronize exactly that commit into a new MSI source checkout. Continue remaining fixtures/owner inputs without overwriting originals.

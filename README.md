@@ -1,9 +1,11 @@
 # Deus Lo Vult: Ascendance - completed development source
 
-The current completed-source baseline is **`dlva-source-20261110.1`**.
+The current completed-source baseline is **`dlva-source-20261113.1`**.
 See [the source baseline](docs/SOURCE-BASELINE-20261110.md) and
 [`CURRENT-SOURCE-BASELINE.json`](CURRENT-SOURCE-BASELINE.json) for the beta build
 tools, tested bounded garrison source, validation and remaining native gates.
+The [November 13 synchronization baseline](reports/source-synchronization-20261113/BASELINE.md) admits the reproducible PR #24 research source and eight reviewed inactive feature-tool files. The shared claim ledger is [AGENT-HANDOFF.md](AGENT-HANDOFF.md). Final faction keys, full foundation assembly and native qualification remain separate gates.
+
 This source update changes no installed game or save. The retained build and
 historical native-input instructions follow.
 

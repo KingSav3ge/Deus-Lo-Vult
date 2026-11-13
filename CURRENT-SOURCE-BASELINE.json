@@ -5,7 +5,7 @@
     "production_requests_released": [],
     "status": "V3_HELD_EXCLUDED_CONFIRMED_PREFERENCE_PATH_DEFECT"
   },
-  "baseline_id": "dlva-source-20261110.1",
+  "baseline_id": "dlva-source-20261113.1",
   "branch": "main",
   "completed_all_settlement_source": {
     "added_basic_companies": 1553,
@@ -112,7 +112,7 @@
       "sha256": "2ea273034ac6c4a80470c66eaf703351e2e4333221c9edcc9a1e09c91f4671d3"
     }
   ],
-  "previous_published_main": "7f7dc875c4df86cda4ca98503b1c45b46491d011",
+  "previous_published_main": "cde69128bc8901c61a4f41e60672cd47dbb0aed2",
   "readme": "docs/SOURCE-BASELINE-20261110.md",
   "retained_completed_beta_source": "c821b3e6ec5d65739a1dbd099cb4e98b93d3f62b",
   "retained_source_profiles": [
@@ -120,7 +120,7 @@
     "integration/playability-controls-20261110/broader341"
   ],
   "schema": "dlva-completed-source-baseline/1",
-  "source_commit_resolution": "git rev-parse HEAD from the clean checkout containing this baseline",
+  "source_commit_resolution": "Resolve exact published git commit and tree from the coordinator publication receipt; from an isolated accepted checkout use git rev-parse HEAD.",
   "source_policy_gates": [
     "capital authority",
     "historic hierarchy",
@@ -129,5 +129,26 @@
     "new candidate native qualification"
   ],
   "status": "SOURCE_VALIDATED_DEVELOPMENT_NATIVE_LIMITS_RETAINED",
-  "whole_beta_playability_claim": false
+  "whole_beta_playability_claim": false,
+  "source_synchronization": "reports/source-synchronization-20261113/BASELINE.json",
+  "claim_ledger": "AGENT-HANDOFF.md",
+  "completed_source_admissions": {
+    "playable_descriptions": {
+      "source_pr": 24,
+      "original_head": "d474c699e4f8f4c64f60050328a33aa70de126f1",
+      "supplied_ancestor": "59eea7d7f3be25baeeb57183edab8f0f9ce8ad66",
+      "selected_reading_source": "campaigns/research/1180-playable-descriptions-20261113/v3/DESCRIPTIONS-V3.json",
+      "state": "ACCEPTED_INACTIVE_RESEARCH_SOURCE",
+      "prose_changed_during_integration": false,
+      "destination_keys_bound": false,
+      "historical_certification": false,
+      "native_activation": false
+    },
+    "current_feature_authored_source": {
+      "state": "ACCEPTED_INACTIVE_TOOLS_AND_CONTRACTS_ONLY",
+      "receipt": "reports/source-synchronization-20261113/FEATURE-SOURCE-ADMISSION.json",
+      "full_foundation_replay": false,
+      "native_activation": false
+    }
+  }
 }

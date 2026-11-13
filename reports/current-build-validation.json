@@ -3,6 +3,7 @@
   "checks": {
     "all_delivery_bytes_materialized_no_LFS_pointers": true,
     "all_391_native_files_match_current_declared_manifest": true,
+    "current_1180_profile_repository_sources_and_exact_observed_binding": true,
     "English_faction_values_keys_aliases_dates_and_display_views": true,
     "current_native_manifest_agrees": true,
     "repository_metadata_describes_current_native_source": true,
@@ -29,6 +30,36 @@
   },
   "details": {
     "all_delivery_bytes_materialized_no_LFS_pointers": [],
+    "current_1180_profile_repository_sources_and_exact_observed_binding": {
+      "status": "PASS_REPOSITORY_SOURCE_GATE",
+      "scope": "repository-source-only",
+      "observed_manifest_sha256": "47dbd282efcd2c62ec917c427b9d37cc37c41f339f73286c02a427efdf5db080",
+      "observed_file_map_sha256": "58331d83898bbee3483235a9ec574d7cffbf1a6f2ee523f6a54bb5fc695d0fe7",
+      "observed_target_files": 18694,
+      "observed_target_bytes": 5994305442,
+      "repository_inputs": {
+        "status": "PASS",
+        "entries_verified": 431,
+        "source_bytes_read": 573287138,
+        "byte_edit_recipes_verified": 1
+      },
+      "saved_user_edits": {
+        "status": "experimental_unplayed",
+        "entries": 2,
+        "repository_entries_verified": 2
+      },
+      "external_inputs": {
+        "status": "UNRUN",
+        "entries": 18265,
+        "source_bytes": 5421724340,
+        "providers": [
+          "original_donor_backup"
+        ]
+      },
+      "native_runtime_status": "UNRUN",
+      "writes": 0,
+      "input_plan_sha256": "74d68ee2e7d3e00872e656e39ecabb254a756e5870d6361e2df7682ab89b1949"
+    },
     "English_faction_values_keys_aliases_dates_and_display_views": {
       "status": "PASS",
       "checks": {
@@ -45,7 +76,17 @@
           "text/expanded.txt",
           "text/expanded_geo.txt"
         ],
-        "research_records_unchanged": 366
+        "research_records_unchanged": 366,
+        "separately_admitted_post_naming_inputs": [
+          {
+            "path": "config/campaign-bookmarks.json",
+            "commit": "827078e6179b9f9de11e93ea5fb14155347b1ee1",
+            "fingerprint": {
+              "bytes": 9773,
+              "sha256": "c85d06f0342fc86712e226455d96815d069b2473e0984dfd758099219fa8c745"
+            }
+          }
+        ]
       },
       "historical_truth_certified": false,
       "editor_render_tested": false,
@@ -146,7 +187,7 @@
       "physical_input_sha256": {
         "map_regions.tga": "6c490c73f9c91825a142a27f801f6f8efeb794d8c631a15d4c1e5269e8c50419",
         "map_ground_types.tga": "db758c9fd23ce0bcb3920b7dbe3cd13bf9d219f70c89db9574d271d2631a7433",
-        "map_heights.hgt": "b2db66a8062c38bfe1c5b47fac7d8c20b1b6ca5e41e243d85467189ca948b732"
+        "map_heights.hgt": "4f20d04466116dd137acba9884dcf7ba98bdd6571bcaf66922809f0b7ebcaad2"
       },
       "evidence_inputs_sha256": "2a2c614b33a8fc5288049ac6ee4b50b75839ba2b59dda9e8c3058615effc19cc",
       "counts": {
@@ -650,7 +691,36 @@
           "actual_all_native_hashes_checked_here": false,
           "physical_banks_or_navigation_qualified_here": false
         },
-        "total_changed_feature_pixels_from_b3": 207
+        "total_changed_feature_pixels_from_b3": 207,
+        "upstream_Greenland_surface_amendment": {
+          "status": "PASS_EXACT_2C_GREENLAND_ROLLBACK",
+          "baseline_commit": "2c455baa0cf690614ab8d91005bbd7e52983fe13",
+          "owner_commit": "7d0e65f97b8da88dc9c293823b8e06937c83bbeb",
+          "profile": "supported-centres-land-only-platforms-v1",
+          "changed_native_paths": [
+            "world/maps/base/map_heights.tga",
+            "world/maps/base/map_heights.hgt",
+            "world/maps/base/map_roughness.tga"
+          ],
+          "packet_inventory_sha256": "e7e1ed26be4ef3801344bd41a709f284159c741172cd10a513a9ab0d1a2835a9",
+          "model_and_reversal": {
+            "model_nodes": 523818,
+            "platform_towns": 31,
+            "platform_positive_nodes": 262,
+            "changed_platform_towns": 19,
+            "changed_platform_nodes": 161,
+            "unchanged_port_footprints": 625,
+            "raw_preimages_reconstructed": [
+              "map_heights.tga",
+              "map_heights.hgt",
+              "map_roughness.tga"
+            ],
+            "raw_TIFF_quadrature_replayed_here": false
+          },
+          "other_388_declared_native_records_unchanged": true,
+          "actual_all_native_hashes_checked_here": false,
+          "editor_or_gameplay_qualified_here": false
+        }
       },
       "runtime_playability_verified": false
     },
@@ -4915,8 +4985,8 @@
           "sha256": "90e68fbd03f0b05740b961a9f3e468e177813e81f0544f0fbfadf74e47559e82"
         },
         "CURRENT-BUILD.json": {
-          "bytes": 76065,
-          "sha256": "360160bbdc9c48aa73097cfe93f8bc1fd3bacc6e1c433046ceba58de1dfd96a8"
+          "bytes": 76726,
+          "sha256": "34fdb7ce50e247c078eff4fa42f475a34b54ad13905d4a9aa74ac596dd027879"
         },
         "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt": {
           "bytes": 81722,
@@ -5204,12 +5274,12 @@
       },
       "inputs": {
         "integration/coordinator/UNIFIED-SOURCE-MANIFEST.json": {
-          "bytes": 19459,
-          "sha256": "3057ada39f72f2557c6d2436525d5c17b78cb897d47d7f9ed104f29e48240e9a"
+          "bytes": 20121,
+          "sha256": "4d02c0193aae546dd7ce75f824d99a8a16e989e64fd7021c949320b0d898160c"
         },
         "CURRENT-BUILD.json": {
-          "bytes": 76065,
-          "sha256": "360160bbdc9c48aa73097cfe93f8bc1fd3bacc6e1c433046ceba58de1dfd96a8"
+          "bytes": 76726,
+          "sha256": "34fdb7ce50e247c078eff4fa42f475a34b54ad13905d4a9aa74ac596dd027879"
         },
         "reports/coordinator/history/2026.10.31.2/qualified-source/CURRENT-BUILD.json": {
           "bytes": 69297,
@@ -6741,11 +6811,11 @@
         },
         "data/world/maps/base/map_heights.hgt": {
           "bytes": 133220172,
-          "sha256": "b2db66a8062c38bfe1c5b47fac7d8c20b1b6ca5e41e243d85467189ca948b732"
+          "sha256": "4f20d04466116dd137acba9884dcf7ba98bdd6571bcaf66922809f0b7ebcaad2"
         },
         "data/world/maps/base/map_heights.tga": {
           "bytes": 99915167,
-          "sha256": "9486277b38fcbd6165354ff7cc798658c4deea0d6c331c26d9948516dbac4c52"
+          "sha256": "f821a448eb9e35de6d00334d0226d2d210e63e572efa678d1dcdba700918ae92"
         },
         "data/world/maps/base/map_regions.tga": {
           "bytes": 24969644,
@@ -6753,7 +6823,7 @@
         },
         "data/world/maps/base/map_roughness.tga": {
           "bytes": 99878444,
-          "sha256": "8c57661a1cd6266531209a52d718663809167b09f8b52340f05a00f6e4c789d1"
+          "sha256": "14d20a491820bef9019f4eda5d408a73330eb4c6af6e4dd29db855214b9b53e2"
         },
         "data/world/maps/base/map_trade_routes.tga": {
           "bytes": 24969644,
@@ -7023,65 +7093,73 @@
           "bytes": 7619,
           "sha256": "5cedee0457f872bca29ec683e67fe08be835beed2fd96d3e49a70eca944d41c2"
         },
-        "campaigns/scenarios/campaign_1066.json": {
-          "bytes": 634,
-          "sha256": "f61f87ec66749bd7fd98f48c13904a919d7a47cf9ee7d0a1747edd782d57dbd3"
+        "config/campaign-bookmarks.json": {
+          "bytes": 9773,
+          "sha256": "c85d06f0342fc86712e226455d96815d069b2473e0984dfd758099219fa8c745"
         },
-        "campaigns/scenarios/campaign_1096.json": {
-          "bytes": 646,
-          "sha256": "48a58eb151b6a424a44bd9bf9f94097246728baa3b4b3b452b8ad3b9d7dea461"
+        "campaigns/scenarios/campaign_1060.json": {
+          "bytes": 548,
+          "sha256": "51258f191c6f0becf7c143583e816f962e6df8cb6ef6d0d909e0a08ad9df4d26"
         },
-        "campaigns/scenarios/campaign_1185.json": {
-          "bytes": 684,
-          "sha256": "fea421d9d83c1a09b5657fd242ba747ec73bb61bc85366aac5a3890af621c4eb"
+        "campaigns/scenarios/campaign_1100.json": {
+          "bytes": 548,
+          "sha256": "86d6b12bef91c7b445652a933a974d96c557187555ff6a7f0d433880cb1d8ad4"
         },
-        "campaigns/scenarios/campaign_1220.json": {
-          "bytes": 628,
-          "sha256": "3fbbf29ce130d311ec161243160a4dad21a60953c9b4da7da275619c9d901496"
+        "campaigns/scenarios/campaign_1180.json": {
+          "bytes": 7906,
+          "sha256": "93be36b7813ee114739f819afe1dd5f4543b33fe8660828e1521508c1f3da245"
+        },
+        "campaigns/scenarios/campaign_1225.json": {
+          "bytes": 549,
+          "sha256": "90140c090b7470b108aab2a0ecb255ceef5bcd7cdf1b4ce683a485fd197c03bc"
         },
         "campaigns/scenarios/campaign_1280.json": {
           "bytes": 631,
           "sha256": "ae62d94ce2d5f3e615d066c29f99b0f1f7510ac7354c67d878f1990dafb69261"
         },
-        "campaigns/scenarios/campaign_1337.json": {
-          "bytes": 817,
-          "sha256": "d581495603944b195885e655307c7e3a7369029f183e33e570c529eb789b126c"
+        "campaigns/scenarios/campaign_1330.json": {
+          "bytes": 549,
+          "sha256": "e437848efa8fe445be994411395c46ddae471fcc7971a8f87d7073aff0dcedd6"
         },
-        "campaigns/scenarios/campaign_1378.json": {
-          "bytes": 674,
-          "sha256": "8b5635eb669c4674be61207c5ab22f9331bbf92c7b596c55cb2997faea0ddcb6"
+        "campaigns/scenarios/campaign_1380.json": {
+          "bytes": 547,
+          "sha256": "393907f35b22d1ce3dfcf1aa978819e04a7d26f0eb374a13ab83f351fef05653"
         },
-        "campaigns/scenarios/campaign_1415.json": {
-          "bytes": 761,
-          "sha256": "9e31866c26492b1a79c361c321eaa282f4f705c7a9cbf4ef81e6acdd088e3db6"
+        "campaigns/scenarios/campaign_1428.json": {
+          "bytes": 547,
+          "sha256": "709be9e20f261612ec389383f450215d729e17e2d0ccb7d5ecaf0ff261e674dd"
         },
         "campaigns/scenarios/campaign_1444.json": {
           "bytes": 744,
           "sha256": "099ae8a52ae50c4d790e8887d4da5d9828ef49703e38662d2ec4554da8261206"
         },
         "tools/build_campaign_candidates.py": {
-          "bytes": 27516,
-          "sha256": "b248a7a6e9fe3ce105617235f0464c1d067416829ea3bfa2e1d16e97ed924b11"
+          "bytes": 35213,
+          "sha256": "3bb6445ca3e0892905dde3f5db77ab3c0dd0e04c3bdaea634e3d6965a1324904"
         },
         "tools/audit_campaign_build.py": {
-          "bytes": 4762,
-          "sha256": "221df06c67f0c04cdb8249a132a2b83603ee2eeab7bdf82ba4694392399753b7"
+          "bytes": 5165,
+          "sha256": "839e9b9cd43ed45f17cf2586356a17750fdd6d097b99b1a5fc7320dd8fe1b793"
         },
         "tools/verify_current.py": {
-          "bytes": 14352,
-          "sha256": "cbc46a0bf025c9f0735b2753fda8297e10168c8757585192aba98c48e2dac745"
+          "bytes": 14844,
+          "sha256": "a710d47379f784e38a9a611bf432ba5fddd176b85034f1c9c6c93f6da92a53fe"
         },
         "tests/test_faction_status_experiment.py": {
-          "bytes": 11152,
-          "sha256": "1500cb02157f11d374b576681b1fbe0817ddc864015873958705e5c69adf8af9"
+          "bytes": 11577,
+          "sha256": "5c84ee39b05b8968b62c4ae1aec25205a38515c5cbc9d15c2502ed0591ae2941"
         },
         "tests/test_campaign_portable_receipts.py": {
-          "bytes": 2366,
-          "sha256": "7cb5f54a47b93f5fb8cde9fcb66248f4e749e62b077903e0328e785a13e3476a"
+          "bytes": 2364,
+          "sha256": "7bc0181c85afbafac7146886d58a31c661130e56db7d094ca513647bfa300f82"
         },
         "tests/test_runtime_identity.py": {
-          "bytes": 11741,
-          "sha256": "405bb21ba93da2f513305a2834f931eb83ee83714acba7b6c8afdabc06cd4e38"
+          "bytes": 11963,
+          "sha256": "55acd06780fe195394abfc6bcf860ca6dbc8c0233f06186083d5ce87a473f0d6"
+        },
+        "reports/coordinator/overnight-integration-20261109/runtime-identity-windows-symlink.patch": {
+          "bytes": 713,
+          "sha256": "df8815a5d7afd72423fec9225e818e129e20cc1b5325d1f4fb07f6d140d7c6f5"
         },
         "tools/capture_runtime_identity.py": {
           "bytes": 16025,
