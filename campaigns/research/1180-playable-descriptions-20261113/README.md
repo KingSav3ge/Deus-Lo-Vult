@@ -33,7 +33,37 @@ python -I -B campaigns/research/1180-playable-descriptions-20261113/tools/test_a
 The tool refuses an existing output directory and a changed pinned input.
 Run on Linux with Python 3.13; not run on Windows.
 
-## Version 2 (current)
+## Version 3 (current): third person
+
+Ian revised the voice ruling on 2026-11-12 at 20:43 Halifax: the player plays
+as the nation, so descriptions are third person. The other four rulings stand
+(amendments accepted, British spelling, 1180 named and claim tables for the 12
+older descriptions, romanised). `EDITS-V3.json` records every edit and
+`tools/build_v3.py` applies them to the unchanged version 1 set.
+
+| File | Content |
+| --- | --- |
+| `EDITS-V3.json` | 3 amendments, 11 year references, 71 third-person edits across 41 descriptions, 14 spelling pairs, 17 romanisations, 12 claim tables. |
+| `v3/DESCRIPTIONS-V3.json` | The 65 descriptions. **Use this.** |
+| `v3/DESCRIPTIONS-V3-READING-COPY.md` | The 65 bodies as plain reading text. |
+| `v3/CHANGES-V1-TO-V3.json` | Before and after for every body: 56 changed, 9 unchanged. |
+| `v3/VALIDATION-V3.json` | PASS: every body has three paragraphs, is ASCII only, is third person (no "you/your", no sentence opening with a bare instruction), names 1180, has no listed US spelling and has a claim table. |
+
+```text
+python -I -B campaigns/research/1180-playable-descriptions-20261113/tools/build_v3.py --packet campaigns/research/1180-playable-descriptions-20261113 --output-new <new-directory>
+python -I -B campaigns/research/1180-playable-descriptions-20261113/tools/test_build_v3.py
+```
+
+The third-person rule also converted 17 drafts that had no "you" but gave one
+direct instruction ("Preserve agreement among the communes, ..."). The
+instruction check is a word list, so a final human read is still worthwhile.
+The limits listed under version 2 for claim tables, Oxford commas and display
+labels apply unchanged.
+
+## Version 2 (superseded: addressed the player)
+
+Kept for the record only. Do not bind or ship version 2.
+
 
 Ian ruled on 2026-11-12 (Halifax): accept the three amendments; address the
 player; British spelling; name 1180 and add claim tables for the 12 older

@@ -6,6 +6,19 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-11-13T00:45Z — Claude — campaigns: 65 playable-faction descriptions, version 3 (third person) (release)
+Status: released-partial
+Baseline: cde69128bc8901c61a4f41e60672cd47dbb0aed2   Branch: claude/playable-descriptions-1180   Head: branch tip (hash in pull request #24 and Ian's relayed summary)
+Changed: `campaigns/research/1180-playable-descriptions-20261113/EDITS-V3.json` (new): version 2 edits with the voice section replaced by 71 third-person edits across 41 descriptions.
+Changed: `.../v3/` (new, 4 files): DESCRIPTIONS-V3.json (current), reading copy, v1-to-v3 changes, validation.
+Changed: `.../tools/build_v3.py`, `.../tools/test_build_v3.py` (new); packet README (version 3 current, version 2 marked superseded).
+Unchanged: `inputs/`, version 1 outputs, `v2/` (tests rehash them). Version 2 addressed the player and is superseded by Ian's revised ruling; do not bind it.
+Checks run: `tools/build_v3.py` twice into new directories -> PASS, 65 descriptions, 0 problems, identical outputs. `tools/test_build_v3.py`, `tools/test_build_v2.py`, `tools/test_assemble_descriptions.py` -> all OK. Linux, Python 3.13, branch tip.
+Not verified: Windows run; editor load; compilation; faction select; campaign start; battle; end turn; save/reload; in-game display. The 12 older descriptions' sources were not reopened; their claim tables are reviewer-authored. The third-person check is a word list, not a grammar parse.
+Open issues: unchanged from the version 2 release below (destination keys null; SPAIN/RUSSIA/TIMURIDS key mismatch; Novgorod and Mosul June 1180 ruler changes; Siena amendment on a tertiary source; accented display labels left to Factions). The version 2 release entry below is timestamped 00:45Z but was written a few minutes earlier.
+Next step for the next agent: when the Factions identifier map is final, bind `v3/DESCRIPTIONS-V3.json` bodies to destination keys and write the UTF-16LE component (literal backslash-n paragraph marks, CRLF) against the selected successor of `campaign_descriptions.txt`; then a native display check on that exact candidate.
+For Codex to record in Forge: work item "65 playable descriptions 1180" -> version 3 third-person text complete under Ian's rulings, binding blocked on Factions migration; validation "description v3 structural check" reported by Claude as PASS, offline only, evidence `v3/VALIDATION-V3.json`.
+
 ## 2026-11-13T00:44Z — Claude — campaigns: 65 playable-faction descriptions, version 3 (third person)
 Status: claimed
 Baseline: cde69128bc8901c61a4f41e60672cd47dbb0aed2   Branch: claude/playable-descriptions-1180   Head: d3d1eeada499d1ceae7ce5acd7853d120a80f63e before this claim
