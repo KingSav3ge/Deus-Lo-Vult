@@ -127,3 +127,11 @@ Checks: resolve this commit's private review handoff for exact source/export, di
 Not authorized here: push, PR, merge, MSI/source replacement, installation, cleanup or native test. Publication requires specific new approval after independent review.
 Next: independently verify the exact successor commit, diff and sealed handoff; do not infer actor removal, appointments, engine date implementation or runtime readiness from policy.
 For Codex to record in Forge: note-only authority reconciliation; no Forge record was changed by this local proposal.
+
+## 2026-11-13T21:31Z — Claude — source36: registry importer fix, France description, six dormant-faction descriptions
+Status: claimed
+Baseline: 4b5f95f705064a3b85a27a4c1a52e9ce2f2b3b3e (main)   Branch: claude/source36-fixes-20261113
+Authority: Ian, 2026-11-13 17:28 Halifax ("both"), after Claude reported the unresolved PR #25 importer finding, the unrecorded France wording and six legacy 1180-unsuitable descriptions in source36.
+Files claimed: `tools/import_registry.py`, `tests/test_registry_import.py`; `authoring/current-source36/data/text/campaign_descriptions.txt` and `.../text/english/campaign_descriptions.txt` (keys FRANCE, MEXICA, TEUTONIC_ORDER, MONGOLS, HEJAZ, KYIV, CILICIA only; every other byte preserved); the hash pins for those two files in CURRENT-BUILD.json, CURRENT-SOURCE-BASELINE.json, repository-manifest.json, manifest-standalone.json, PACKAGE-CONTENTS.json and `reports/source36-sync/**` only where the verifier requires them; new `campaigns/research/1180-dormant-descriptions-20261113/**`; this record.
+Not claimed: any other source36 file, faction identifiers, selection lists, scene, runtime, installed builds, saves, Forge.
+Note: appended at the end of this file to follow the order Codex now uses.
