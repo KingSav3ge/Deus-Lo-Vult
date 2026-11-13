@@ -6,6 +6,13 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-11-13T11:19Z — Claude — independent review: source synchronization branch and overnight native evidence
+Status: claimed
+Baseline: 7b02538bc09df8cfa0f101d2ae77b183cbf6a31f (tip of `codex/source-synchronization-20261113`; published main is cde69128bc8901c61a4f41e60672cd47dbb0aed2)   Branch: claude/review-source-sync-20261113
+Authority: Ian, 2026-11-13 07:16 Halifax: "Find what tasks are suited to you and handle them."
+Area: read-only review. Files claimed: `reports/claude-review-20261113/**` (new) and this record only.
+Not claimed: every path Codex changed or holds, native `data/`, installed builds, the isolated test clone, saves, Forge records. Nothing reviewed is edited.
+
 ## 2026-11-13T00:45Z — Claude — campaigns: 65 playable-faction descriptions, version 3 (third person) (release)
 Status: released-partial
 Baseline: cde69128bc8901c61a4f41e60672cd47dbb0aed2   Branch: claude/playable-descriptions-1180   Head: branch tip (hash in pull request #24 and Ian's relayed summary)
