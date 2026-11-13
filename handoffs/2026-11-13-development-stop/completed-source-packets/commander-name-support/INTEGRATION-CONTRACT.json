@@ -1,0 +1,25 @@
+{
+  "schema": "dlva-three-site-name-support-admission/1",
+  "status": "SOURCE_DEPENDENCY_READY_NOT_REGISTERED_OR_INSTALLED",
+  "source_plan_sha256": "22ddfbad8e6620729015d872cd02f83fb000bd86ecc694b3e56e42f762e5ceeb",
+  "component": "proposal/COMPONENT.json",
+  "component_id": "1180-three-site-name-dependencies-v1",
+  "native_targets": ["data/descr_names.txt", "data/text/english/names.txt", "data/text/names.txt"],
+  "new_name_tokens": ["Ranulf", "de_Glanvill", "fitz_Ralph"],
+  "coverage": "English name-pool and both exact plan-pinned localization text sources",
+  "compiled_or_effective_localization_qualified": false,
+  "profile_gate": "Requires a distinct reviewed finite profile/component/plan. Do not rewrite frozen BASIC650/towns2 pins or silently add targets to its installation transaction.",
+  "receiving_gate": "Exactly all three beforeimages, or exactly all three postimages as a no-op; reject partial and changed states. Source composition only, no current installed apply.",
+  "source_effects": [
+    "One additional English given-name entry and two surname entries; existing weights, entries and order remain exact.",
+    "Three new localization keys per provider; existing raw UTF-16 bytes, duplicate keys and order are preserved.",
+    "These names can also be selected by future English generated-name pools; a matching name alone must never assign a historical person identity."
+  ],
+  "unchanged": ["all actor and unit records", "armies and bodyguards", "family and heir flags", "faction IDs and aliases", "campaign tier/capital policy", "scripts", "models and portraits", "stats and budgets"],
+  "initialization_choices": "Separate proposed simulation ages and a Rouen regional-representative abstraction. They are not exact biography, actor serialization or native admission.",
+  "native_role_gate": "Historical office/title/name support does not solve persistent command, governor capability or succession. Do not create another unqualified general/bodyguard permutation.",
+  "later_observation": "Military army captain, governor and historical officeholder are distinct. The existing frozen build may later be observed under a new authorized plan; no test is authorized by this source packet.",
+  "no_cache_deletion_compiler_guess_or_executable_install": true,
+  "installed_or_save_changes": [],
+  "new_native_execution": false
+}

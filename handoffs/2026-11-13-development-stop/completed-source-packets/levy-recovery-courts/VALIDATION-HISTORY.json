@@ -1,0 +1,27 @@
+{
+  "repair_TEST_01": {
+    "methods": 22,
+    "passed": 21,
+    "failed": 1,
+    "cause": "Test expected CRCRLF; inspected source is CRLF. No producer mutation was required."
+  },
+  "repair_TEST_02": {
+    "methods": 23,
+    "passed": 23,
+    "skipped": 0,
+    "correction": "Actual CRLF asserted and separate doubled-CR fixture added."
+  },
+  "repair_applied_tests": {
+    "methods": 23,
+    "passed": 23,
+    "not_46_distinct_tests": true
+  },
+  "court_tests": {
+    "methods": 8,
+    "passed": 8,
+    "applied_same_8_pass": true
+  },
+  "total_distinct_focused_methods": 31,
+  "native_tests": 0,
+  "uncertain_operations": null
+}

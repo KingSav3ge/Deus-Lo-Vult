@@ -1,0 +1,59 @@
+{
+  "schema": "dlva-three-non-village-actor-proposal/1",
+  "year": 1180,
+  "season": "summer",
+  "source_plan_sha256": "22ddfbad8e6620729015d872cd02f83fb000bd86ecc694b3e56e42f762e5ceeb",
+  "scene_sha256": "b07adb4f1768318eec6387326c135abac9916f75247182698557b94f64297498",
+  "crosswalk_sha256": "eaf2676f05607c1559674b0a7be116c53ab05c71c45f2c74b4730f82c91dcbac",
+  "rows": [
+    {
+      "region": "London_Province", "settlement": "London", "xy": [2330,1127], "native_tier": "large_town", "native_faction_slot": "england",
+      "before": {"name": "Alan", "age": 35, "type": "named character", "leader": true, "unit_records": 7},
+      "person_id": "henry_ii", "historical_name": "Henry II", "primary_title": "King of England", "secondary_titles": ["Duke of Normandy"],
+      "source_ids": ["H1"], "birth_date": "1133-03-05", "summer_1180_completed_age": 47,
+      "historical_identity_title_admission": "SUPPORTED",
+      "proposed_native_name": "Henry of_Normandy", "proposed_native_age": 47,
+      "native_name_note": "Retains the reviewed full-name disambiguator using existing English tokens; not asserted as a contemporary personal epithet. Source metadata/display calls him Henry II.",
+      "native_name_providers": "Henry and of_Normandy exist in the exact English pool and both plan-pinned names-file copies.",
+      "proposed_patch": "ONLY_LONDON_NAME_AND_AGE; same named-character class, leader flag, coordinates, army and all unit records",
+      "bodyguard_dependency": "Existing NE Bodyguard remains unchanged; no added company or model.",
+      "family_succession_dependency": "Preserve existing source relationships; no Young King, Eleanor or experimental relative fragment is inserted. Historical family completeness remains a separate admission.",
+      "location_claim": "London is a gameplay host and not certified as his exact summer opening location.",
+      "native_acceptance": "UNQUALIFIED_FOR_CHANGED_SCENE",
+      "installation_admission": "HELD_NOT_FOR_FROZEN_INSTALL"
+    },
+    {
+      "region": "Yorkshire_Province", "settlement": "York", "xy": [2302,1168], "native_tier": "town", "native_faction_slot": "england",
+      "before": {"name": "Roger", "age": 30, "type": "general", "leader": false, "unit_records": 2},
+      "person_id": "ranulf_de_glanvill", "historical_name": "Ranulf de Glanvill", "primary_title": "Sheriff of Yorkshire",
+      "secondary_office": {"title": "Chief Justiciar of England", "appointment_year": 1180, "exact_date": null, "opening_phase_status": "HOLD_EXACT_APPOINTMENT_PHASE"},
+      "source_ids": ["H2"], "second_sheriff_tenure": "exchequer year 1175–76 through 1189", "birth_date": null, "proposed_native_age": null,
+      "historical_identity_title_admission": "SUPPORTED_USER_SELECTED_COUNTY_OFFICE",
+      "proposed_native_name": "Ranulf de_Glanvill",
+      "native_name_providers": "HOLD: Ranulf and de_Glanvill absent in checked exact English/root-name providers. English localization copies need a reviewed addition and join.",
+      "bodyguard_dependency": "HOLD exact persistent-actor representation and any required bodyguard allocation/model/budget; preserve both existing Peasant companies.",
+      "native_role_dependency": "Existing general is not qualified as persistent; no new named actor or unsupported non-family flag is emitted.",
+      "family_succession_dependency": "No biological connection to Henry II, heir flag or fictional relative line is inferred from office.",
+      "location_claim": "County office supports a York-based gameplay representative; exact opening-day presence is not established.",
+      "proposed_patch": null, "native_acceptance": "HELD_AGE_NAME_PROVIDER_AND_ROLE_SUCCESSION", "installation_admission": "HELD_NOT_FOR_FROZEN_INSTALL"
+    },
+    {
+      "region": "Normandy_Province", "settlement": "Rouen", "xy": [2358,1091], "native_tier": "town", "native_faction_slot": "england",
+      "before": {"name": "Henry", "age": 30, "type": "general", "leader": false, "unit_records": 2},
+      "person_id": "william_fitz_ralph", "historical_name": "William fitz Ralph", "candidate_title": "Seneschal of Normandy",
+      "source_ids": ["H3"], "regional_office_tenure_basis": "1178–1200; full-year 1179–80 pay cited from the 1180 roll", "birth_date": null, "proposed_native_age": null,
+      "historical_identity_title_admission": "SUPPORTED_REGIONAL_OFFICE_CANDIDATE_ONLY",
+      "specific_Rouen_local_office": "UNRESOLVED; do not call him Rouen's castellan, count or duke",
+      "proposed_native_name": null,
+      "native_name_providers": "William exists; FitzRalph, Fitz_Ralph and fitz_Ralph were not found. Final token spelling and localization require admission.",
+      "bodyguard_dependency": "HOLD any required bodyguard and role; preserve both existing Peasant companies.",
+      "family_succession_dependency": "Do not duplicate Henry II here or infer royal kinship or hereditary succession from the seneschalship.",
+      "location_claim": "Regional administration and later Rouen activity do not establish a permanent local command or summer 1180 residence.",
+      "proposed_patch": null, "native_acceptance": "HELD_LOCAL_HOST_AUTHORITY_AGE_NAME_AND_ROLE", "installation_admission": "HELD_NOT_FOR_FROZEN_INSTALL"
+    }
+  ],
+  "no_new_native_faction_slots": true,
+  "village_actors_moved_or_deleted": [],
+  "faction_id_resolver_or_campaign_policy_changes": [],
+  "native_persistence_or_succession_certification": false
+}

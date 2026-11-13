@@ -1,0 +1,276 @@
+{
+  "schema": "dlva-five-levy-recovery-replay/1",
+  "source_patch": {
+    "bytes": 36016,
+    "sha256": "fac6d48f97b2e050633a457a5150ef49469c7cbabf1fa23aa761f0d09e7f8f82"
+  },
+  "applied_source_files_byte_exact": 4,
+  "applied_tests": 23,
+  "skipped": 0,
+  "actual_producer_artifacts_byte_exact": {
+    "COMPONENT.json": {
+      "bytes": 528474,
+      "sha256": "50d02153fcb0a595a5f916533141dc6df29f11107046a8aab0a14f69f83a799c"
+    },
+    "FROZEN-MERGER-API-PROOF.json": {
+      "bytes": 1064390,
+      "sha256": "71fd3a0c9a93de3677aa298a4df50c5655313841332189ea887332860a720ecd"
+    },
+    "POLICY.json": {
+      "bytes": 4562,
+      "sha256": "fabb096540a312137671b3ae4b7031b0a88b5a1e373db6892c63ae21aab327ec"
+    },
+    "RECOVERY-EVIDENCE.json": {
+      "bytes": 9419,
+      "sha256": "fb45665d29d7d3ebe15e53e3c71f2fcd2b75288ef9e3eacb92a53fd605b88aa3"
+    },
+    "ROUTES-633.json": {
+      "bytes": 526413,
+      "sha256": "05e6a56df24c949fa6ccd9b02e9f13cbfcb659ff2f490a9748a5ff707802f7b5"
+    },
+    "SOURCE-RECEIPT.json": {
+      "bytes": 21117,
+      "sha256": "afd364d7a09c1191f3f65bfbb64bd1c4e1a3acde050e4ed7de5c649b9eb2b883"
+    },
+    "payload\\data\\export_descr_buildings.txt": {
+      "bytes": 508737,
+      "sha256": "be885facbbb5ce95df5d26563ed57993ec6534fd37b305f6af633cb20be77787"
+    },
+    "payload\\data\\export_descr_unit.txt": {
+      "bytes": 641989,
+      "sha256": "e9cf091460e0a4b332d17e664b3ac7fea5a0932c2b0c03ed7f918ece6e743f3a"
+    },
+    "payload\\data\\text\\export_units.txt": {
+      "bytes": 585306,
+      "sha256": "2f0dc2c2be15693a3a293812277e01b30c95daa08c437ac94e526c064751a590"
+    },
+    "payload\\data\\unit_models\\battle_models.modeldb": {
+      "bytes": 2309442,
+      "sha256": "7cb4ccffbddbbb496f75631cd41e960a35b1785186ed6aa8ae49ff9dfd9a46dc"
+    },
+    "payload\\data\\text\\english\\export_units.txt": {
+      "bytes": 585306,
+      "sha256": "2f0dc2c2be15693a3a293812277e01b30c95daa08c437ac94e526c064751a590"
+    },
+    "payload\\data\\world\\maps\\campaign\\imperial_campaign\\campaign_script.txt": {
+      "bytes": 4127,
+      "sha256": "6c2515b212645b4da0fd91393033b3100d84a9b634a69f7fec6aa31cdbee0955"
+    },
+    "payload\\data\\world\\maps\\campaign\\imperial_campaign\\descr_strat.txt": {
+      "bytes": 532516,
+      "sha256": "b07adb4f1768318eec6387326c135abac9916f75247182698557b94f64297498"
+    }
+  },
+  "all_seven_captured_BASE_inputs_also_equal": true,
+  "real_frozen_merger_CLI_and_independent_inverses": {
+    "data/export_descr_unit.txt": {
+      "after": {
+        "bytes": 641989,
+        "sha256": "e9cf091460e0a4b332d17e664b3ac7fea5a0932c2b0c03ed7f918ece6e743f3a"
+      },
+      "inverse_restores_BASE": true
+    },
+    "data/text/english/export_units.txt": {
+      "after": {
+        "bytes": 585306,
+        "sha256": "2f0dc2c2be15693a3a293812277e01b30c95daa08c437ac94e526c064751a590"
+      },
+      "inverse_restores_BASE": true
+    },
+    "data/text/export_units.txt": {
+      "after": {
+        "bytes": 585306,
+        "sha256": "2f0dc2c2be15693a3a293812277e01b30c95daa08c437ac94e526c064751a590"
+      },
+      "inverse_restores_BASE": true
+    },
+    "data/unit_models/battle_models.modeldb": {
+      "after": {
+        "bytes": 2309442,
+        "sha256": "7cb4ccffbddbbb496f75631cd41e960a35b1785186ed6aa8ae49ff9dfd9a46dc"
+      },
+      "inverse_restores_BASE": true
+    },
+    "data/world/maps/campaign/imperial_campaign/campaign_script.txt": {
+      "after": {
+        "bytes": 4127,
+        "sha256": "6c2515b212645b4da0fd91393033b3100d84a9b634a69f7fec6aa31cdbee0955"
+      },
+      "inverse_restores_BASE": true
+    },
+    "data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+      "after": {
+        "bytes": 532516,
+        "sha256": "b07adb4f1768318eec6387326c135abac9916f75247182698557b94f64297498"
+      },
+      "inverse_restores_BASE": true
+    },
+    "data/export_descr_buildings.txt": {
+      "after": {
+        "bytes": 508737,
+        "sha256": "be885facbbb5ce95df5d26563ed57993ec6534fd37b305f6af633cb20be77787"
+      },
+      "inverse_restores_BASE": true
+    }
+  },
+  "uppercase_ID_rejected_exit2_without_output": true,
+  "input_pins_rechecked": 72,
+  "commands": [
+    {
+      "argv": [
+        "C:/Program Files/Git/cmd/git.exe",
+        "-c",
+        "core.autocrlf=false",
+        "apply",
+        "--check",
+        "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-3\\levy-recovery-1180-26\\LEVY-REPAIR-SOURCE.patch"
+      ],
+      "cwd": "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-3\\levy-recovery-1180-26\\patch-applied",
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "C:/Program Files/Git/cmd/git.exe",
+        "-c",
+        "core.autocrlf=false",
+        "apply",
+        "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-3\\levy-recovery-1180-26\\LEVY-REPAIR-SOURCE.patch"
+      ],
+      "cwd": "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-3\\levy-recovery-1180-26\\patch-applied",
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "C:\\Users\\ian_c\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-I",
+        "-B",
+        "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-3\\levy-recovery-1180-26\\patch-applied\\tools\\campaigns1180_levy_recovery\\test_1180_levy_recovery.py",
+        "--inputs",
+        "levy-recovery-1180-26\\INPUTS.json"
+      ],
+      "cwd": "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-3",
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 3131,
+        "sha256": "52c639b7959fd88179e3f329d9d864f5ad89b8d17c69f225d16056141ab36665"
+      }
+    },
+    {
+      "argv": [
+        "C:\\Users\\ian_c\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-I",
+        "-B",
+        "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-3\\levy-recovery-1180-26\\build_1180_levy_recovery.py",
+        "--inputs",
+        "levy-recovery-1180-26\\INPUTS.json",
+        "--output-new",
+        "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-3\\levy-recovery-1180-26\\final"
+      ],
+      "cwd": "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-3",
+      "exit": 0,
+      "stdout": {
+        "bytes": 106,
+        "sha256": "e98530489f62ae60cbfd7e411c5002bd4bf28d32f9aca587ffb469648277156c"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "C:\\Users\\ian_c\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-I",
+        "-B",
+        "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-3\\levy-recovery-1180-26\\patch-applied\\tools\\campaigns1180_levy_recovery\\build_1180_levy_recovery.py",
+        "--inputs",
+        "levy-recovery-1180-26\\INPUTS.json",
+        "--output-new",
+        "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-3\\levy-recovery-1180-26\\replay-from-patch"
+      ],
+      "cwd": "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-3",
+      "exit": 0,
+      "stdout": {
+        "bytes": 106,
+        "sha256": "e98530489f62ae60cbfd7e411c5002bd4bf28d32f9aca587ffb469648277156c"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "C:\\Users\\ian_c\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-I",
+        "-B",
+        "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-3\\horn-west29-id-amendment-1180-09\\merger-source\\tools\\merge_1180_beta_components.py",
+        "--base-root",
+        "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-3\\levy-recovery-1180-26\\final\\captured-base",
+        "--selection",
+        "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-3\\levy-recovery-1180-26\\final\\SELECTION.json",
+        "--selection-sha256",
+        "8f7ef032b3e367cc9deb0689f301251af3f97eed43d1520cbe580dea1af4755a",
+        "--output-new",
+        "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-3\\levy-recovery-1180-26\\frozen-cli-output"
+      ],
+      "cwd": "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-3",
+      "exit": 0,
+      "stdout": {
+        "bytes": 126,
+        "sha256": "51d42bdfb5ea10b2596d9909d04dc68a678dbb9da1f1b388dedf978e39c72b9f"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "C:\\Users\\ian_c\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-I",
+        "-B",
+        "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-3\\horn-west29-id-amendment-1180-09\\merger-source\\tools\\merge_1180_beta_components.py",
+        "--base-root",
+        "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-3\\levy-recovery-1180-26\\final\\captured-base",
+        "--selection",
+        "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-3\\levy-recovery-1180-26\\invalid-id\\SELECTION.json",
+        "--selection-sha256",
+        "015e63998e5fb7e945d65bc0cd827c5e332b71847db008324a4542a2db50f336",
+        "--output-new",
+        "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-3\\levy-recovery-1180-26\\must-not-exist"
+      ],
+      "cwd": "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-3",
+      "exit": 2,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 40,
+        "sha256": "6c83428ad174770e6cfe8b9275e96c82d4d14e5ef30c0723303b8e93c64a952c"
+      }
+    }
+  ],
+  "native_tests_or_installs": 0
+}

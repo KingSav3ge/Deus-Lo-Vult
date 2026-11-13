@@ -1,0 +1,121 @@
+{
+  "region": "Shipaulovi_Bikeyand_province",
+  "source_ledger": {
+    "path": "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-3\\accepted-basic650-towns2-replay-1180-22\\final\\FULL-1613-LEDGER.json",
+    "pin": {
+      "bytes": 2056061,
+      "sha256": "47079a92321ea873e5458d04312e5e1ce822b448b10428b9e6b9a892297c5325"
+    }
+  },
+  "fields": [
+    {
+      "field": "xy",
+      "before": [
+        910,
+        792
+      ],
+      "after": [
+        918,
+        844
+      ]
+    },
+    {
+      "field": "basic650_change.xy",
+      "before": [
+        910,
+        792
+      ],
+      "after": [
+        918,
+        844
+      ]
+    }
+  ],
+  "existing_company": {
+    "actor": "slave",
+    "capital_authority_unknown_lower_bound_only": true,
+    "definition_sha256": "8217fb8936d17c1ec84bf0f5c2ce6dcb17d5e768249fbc201110ddda4ddac0bc",
+    "mode": "REPLACE_ONLY_ONE_PROVISIONAL_ADDED_UNIT_RECORD",
+    "no_original_character_or_unit_removal": true,
+    "nominal_soldiers": 56,
+    "nominal_upkeep_not_native_charges": 58,
+    "old_provisional_unit_companies": {
+      "Native Archers": 1
+    },
+    "persistent_commander_qualified": false,
+    "quality_band": "BASIC",
+    "recruitment_value_not_debited": 585,
+    "region": "Shipaulovi_Bikeyand_province",
+    "requested_companies": 1,
+    "role_qualifications": [
+      "Original painted faces, light cloth/headbands, stone-looking axe and three decorated quivers remain. No shield, officer or mount is added. No exact local 1180 or all-season uniform certificate follows."
+    ],
+    "scope_group": "REPLACE_NATIVE_ARCHERS_166",
+    "start_only_no_new_EDB_pool": true,
+    "subgroup": null,
+    "type": "Native Levy Archers",
+    "xy": [
+      910,
+      792
+    ]
+  },
+  "physical_envelope": {
+    "path": "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-5\\asset-assignment\\basic650-physical-role-admission-20261110\\ACCEPTED-PHYSICAL-650.json",
+    "pin": {
+      "bytes": 374124,
+      "sha256": "24f1e645148aa13b505de0f387afa01d0059f24ed2df4ecbfef507ccb7927678"
+    },
+    "matching_rows": [
+      {
+        "band": "BASIC",
+        "definition_sha256": "8217fb8936d17c1ec84bf0f5c2ce6dcb17d5e768249fbc201110ddda4ddac0bc",
+        "dependency_manifest": {
+          "bytes": 557759,
+          "sha256": "e021dfa965aab7d028bd395e700697b56e7f0b5cc89b5f3577b6c87e21e055f3"
+        },
+        "owner": "slave",
+        "physical_source_accepted": true,
+        "readback_receipt": {
+          "bytes": 1999,
+          "sha256": "8896e44eb1b2d7a7055871cbd38f9d80dddfaf08ffd1276c98ec6ff134322d52"
+        },
+        "region": "Shipaulovi_Bikeyand_province",
+        "unit": "Native Levy Archers"
+      }
+    ]
+  },
+  "choice_provider": {
+    "path": "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-5\\asset-assignment\\basic-levy-final650-20261110\\GENERATOR-CHOICES-BY-REGION-650.json",
+    "pin": {
+      "bytes": 1013238,
+      "sha256": "7a06e4c2b5970720beaff5a835f19819d67ae3da086cf034442cb249ec66b632"
+    },
+    "matching_value": {
+      "companies": 1,
+      "operation": "REPLACE_ONLY_ONE_PROVISIONAL_ADDED_UNIT_RECORD",
+      "owner": "slave",
+      "quality_band": "BASIC",
+      "unit": {
+        "armour": 0,
+        "assets_admitted_for_isolated_stage": true,
+        "definition_sha256": "8217fb8936d17c1ec84bf0f5c2ce6dcb17d5e768249fbc201110ddda4ddac0bc",
+        "evidence": [
+          "AUTHORED_BASIC_DEVELOPMENT_VARIANT: lower combat stats, weak morale and true costs from UNIT-DEFINITIONS.json; old definitions/models unchanged.",
+          "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-5\\asset-assignment\\basic-levy-scope-review-20261110\\BASIC-ROLE-ALLOWLIST-428.json SHA256 5ebacf6089e3cc853726287f0c1de2ac7a36a117eec8632195e878e39b59395e; exact owner/region only, original source art/date/wardrobe and officer qualifications retained.",
+          "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-5\\asset-assignment\\basic-levy-complete-asset-support-20261110\\RECEIPT.json SHA256 8896e44eb1b2d7a7055871cbd38f9d80dddfaf08ffd1276c98ec6ff134322d52; current210 plus twelve explicit UI aliases, BASE graphs, new Innu palette and localization dependencies.",
+          "Start-only source admission. No EDB pool, persistent commander, historical identity, selected-language loading, native rendering/charges/SPR/stakes/save compatibility or beta qualification follows."
+        ],
+        "exp": 0,
+        "period_1180_admitted_for_isolated_stage": true,
+        "type": "Native Levy Archers",
+        "weapon_lvl": 0
+      },
+      "xy": [
+        910,
+        792
+      ]
+    }
+  },
+  "authority_status": "AMENDMENT_REQUEST_NOT_REISSUED_APPROVAL",
+  "policy": "Unit/owner/region/band/definition and nominal budget unchanged. New scene/coordinate consumers must be rejoined by Campaigns/Integrator; no Assets/Campaigns authority is fabricated."
+}

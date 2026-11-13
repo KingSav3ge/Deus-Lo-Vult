@@ -1,0 +1,139 @@
+{
+  "status": "PASS_SOURCE_ONLY",
+  "targets": [
+    "data/descr_names.txt",
+    "data/text/english/names.txt",
+    "data/text/names.txt"
+  ],
+  "postimages_exact": 3,
+  "source_reversal_exact": true,
+  "patch_bytes": 1329,
+  "patch_sha256": "3b7e45127b42ad1c7721f336027f4645e057fa128e3032c77f6ac33900310373",
+  "commands": [
+    {
+      "argv": [
+        "C:\\Program Files\\Git\\cmd\\git.exe",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "C:\\Users\\ian_c\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{d9e7c359-88d4-47fb-b7ab-28521a772209}\\Temp\\dlva-name-support-diff-1_7bjltz",
+        "init",
+        "--quiet"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "C:\\Program Files\\Git\\cmd\\git.exe",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "C:\\Users\\ian_c\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{d9e7c359-88d4-47fb-b7ab-28521a772209}\\Temp\\dlva-name-support-diff-1_7bjltz",
+        "add",
+        "--",
+        "data/descr_names.txt",
+        "data/text/english/names.txt",
+        "data/text/names.txt"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "C:\\Program Files\\Git\\cmd\\git.exe",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "C:\\Users\\ian_c\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{d9e7c359-88d4-47fb-b7ab-28521a772209}\\Temp\\dlva-name-support-diff-1_7bjltz",
+        "diff",
+        "--binary",
+        "--no-ext-diff",
+        "--",
+        "data/descr_names.txt",
+        "data/text/english/names.txt",
+        "data/text/names.txt"
+      ],
+      "returncode": 0,
+      "stdout": "diff --git a/data/descr_names.txt b/data/descr_names.txt\nindex 4d85bf7..bd5a3e2 100644\n--- a/data/descr_names.txt\n+++ b/data/descr_names.txt\n@@ -102,6 +102,8 @@ faction: england\n \t\tWalter\n \t\tWilliam\n \n+\t\tRanulf\n+\n \tsurnames\t\n \t\tArundel\n \t\tAstley\n@@ -454,6 +456,9 @@ faction: england\n \t\tof Worcester\n \t\tof York\n \t\t\n+\t\tde Glanvill\n+\t\tfitz Ralph\n+\n \twomen\t\n \t\tAdela\n \t\tAdelicia\ndiff --git a/data/text/english/names.txt b/data/text/english/names.txt\nindex b2f12ddacfad56d536aed5c5022e37bb58842eb9..7342a1eb2a8a670b31098e73904396d677ff0c5d 100644\nGIT binary patch\ndelta 165\nzcmV;W09yaL;3dN0C4hthgaU*Egam{Iga(8Mgb1_=I&gmt015zm08#*90B!(v0Bite\nz0DS;b0AT=b0CfOt0A>IU015zm0Av7V0ABz{0BitZ0B!(w0BHbh0Bit#0Av7V03ZNI\nz0BitZ0B!(w0BHbh0Bisa015zm0A>Jb0CWI)0AB!70AT=Z0B`_k0DS;v0BHbp0D1r*\nT08#*90Bi{WZ~$lk4FC!N%|{}+\n\ndelta 27\nlcmV+$0ObF|;U&7@C4hthgaU*Egam{Iga(8Mgb1_=I&hs439|qI\n\ndiff --git a/data/text/names.txt b/data/text/names.txt\nindex b2f12ddacfad56d536aed5c5022e37bb58842eb9..7342a1eb2a8a670b31098e73904396d677ff0c5d 100644\nGIT binary patch\ndelta 165\nzcmV;W09yaL;3dN0C4hthgaU*Egam{Iga(8Mgb1_=I&gmt015zm08#*90B!(v0Bite\nz0DS;b0AT=b0CfOt0A>IU015zm0Av7V0ABz{0BitZ0B!(w0BHbh0Bit#0Av7V03ZNI\nz0BitZ0B!(w0BHbh0Bisa015zm0A>Jb0CWI)0AB!70AT=Z0B`_k0DS;v0BHbp0D1r*\nT08#*90Bi{WZ~$lk4FC!N%|{}+\n\ndelta 27\nlcmV+$0ObF|;U&7@C4hthgaU*Egam{Iga(8Mgb1_=I&hs439|qI\n\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "C:\\Program Files\\Git\\cmd\\git.exe",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "C:\\Users\\ian_c\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{d9e7c359-88d4-47fb-b7ab-28521a772209}\\Temp\\dlva-name-support-replay-q3jj_caq",
+        "init",
+        "--quiet"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "C:\\Program Files\\Git\\cmd\\git.exe",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "C:\\Users\\ian_c\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{d9e7c359-88d4-47fb-b7ab-28521a772209}\\Temp\\dlva-name-support-replay-q3jj_caq",
+        "apply",
+        "--check",
+        "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-02\\task\\fp-commander-name-support-1180-20261112\\COMMANDER-NAME-SUPPORT.patch"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "C:\\Program Files\\Git\\cmd\\git.exe",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "C:\\Users\\ian_c\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{d9e7c359-88d4-47fb-b7ab-28521a772209}\\Temp\\dlva-name-support-replay-q3jj_caq",
+        "apply",
+        "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-02\\task\\fp-commander-name-support-1180-20261112\\COMMANDER-NAME-SUPPORT.patch"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "C:\\Program Files\\Git\\cmd\\git.exe",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "C:\\Users\\ian_c\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{d9e7c359-88d4-47fb-b7ab-28521a772209}\\Temp\\dlva-name-support-replay-q3jj_caq",
+        "apply",
+        "--reverse",
+        "--check",
+        "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-02\\task\\fp-commander-name-support-1180-20261112\\COMMANDER-NAME-SUPPORT.patch"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "C:\\Program Files\\Git\\cmd\\git.exe",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "C:\\Users\\ian_c\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{d9e7c359-88d4-47fb-b7ab-28521a772209}\\Temp\\dlva-name-support-replay-q3jj_caq",
+        "apply",
+        "--reverse",
+        "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-02\\task\\fp-commander-name-support-1180-20261112\\COMMANDER-NAME-SUPPORT.patch"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "native_execution": false
+}

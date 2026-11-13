@@ -1,0 +1,440 @@
+diff --git a/tools/compose_feature_beta_recipe.py b/tools/compose_feature_beta_recipe.py
+new file mode 100644
+--- /dev/null
++++ b/tools/compose_feature_beta_recipe.py
+@@ -0,0 +1,182 @@
++"""Rebase reviewed mechanics/FX onto the retained beta foundation recipe.
++
++Only emits a new recipe and feature payloads. Existing campaign/map/control
++components are preserved, not redesigned or activated. No full build or install.
++"""
++import argparse
++import copy
++import hashlib
++import json
++from pathlib import Path
++from types import ModuleType
++
++PINS = {'merger': '8a9fcd91a55a0abcde33881f6c813a6e37d679d3cbf367e959c3245149628716',
++        'beta_builder': 'ada85b5f4bc1a6781feb5d410615c9feb327acf8f00b2b2e2f421a09d2d26a31'}
++FOUNDATION = 'f68466a898a38039d4e1220da4d51bda02cf48c539fc5b8e79590c99836cb4cb'
++RESTORE = '37ccfaee45ae171483ba7ecb94e39596a4559bce2e5673bd8bf1d57fcd09dffe'
++FX = '6ebc972ad46347c18d45064c3b735ba0622c0c18d55f0419ee847a366cbb2d86'
++EDCT = 'data/export_descr_character_traits.txt'
++TEXTS = ('data/text/export_VnVs.txt', 'data/text/english/export_VnVs.txt')
++OLD_AFTER = 'f7fa8a3593470e0c97d864f23d1ea0e2c032e347834b4899849712781a22c96b'
++NEW_AFTER = '5eb688661c6d13fc5734bdf6a74c44bff1940e870a608e1e681d1bfceccfec28'
++
++
++def require(ok, message):
++    if not ok: raise ValueError(message)
++
++
++def sha(raw): return hashlib.sha256(raw).hexdigest()
++
++
++def pin(raw): return {'bytes': len(raw), 'sha256': sha(raw)}
++
++
++def unique(pairs):
++    result = {}
++    for key, value in pairs:
++        require(key not in result, 'Duplicate JSON key: ' + key); result[key] = value
++    return result
++
++
++def packed(value): return (json.dumps(value, indent=2) + '\n').encode()
++
++
++def module(path, expected):
++    raw = path.read_bytes(); require(sha(raw) == expected, 'Changed reviewed tool: ' + str(path))
++    m = ModuleType('dlva_' + path.stem); m.__file__ = str(path); exec(compile(raw, str(path), 'exec'), m.__dict__)
++    return m
++
++
++def replacement(target, before, after):
++    require(target['before'] == pin(before), 'Original foundation EDCT preimage differs')
++    require(target['after']['sha256'] == OLD_AFTER, 'Existing required-core/Thorn postimage changed')
++    require(sha(after) == NEW_AFTER, 'Reviewed restoration postimage changed')
++    return {'path': EDCT, 'before': pin(before), 'after': pin(after),
++            'spans': [{'offset': 0, 'old_hex': before.hex(), 'new_hex': after.hex()}]}
++
++
++def build(inputs, inputs_sha256, output):
++    inputs = Path(inputs).resolve(strict=True); plan_raw = inputs.read_bytes()
++    require(sha(plan_raw) == inputs_sha256, 'Changed input plan')
++    plan = json.loads(plan_raw, object_pairs_hook=unique)
++    fields = {'schema', 'selection', 'selection_sha256', 'external_additions', 'external_additions_sha256',
++              'foundation', 'restoration', 'fx', 'merger', 'beta_builder', 'beta_builder_sha256'}
++    require(set(plan) == fields and plan['schema'] == 'dlva-required-feature-recipe-inputs/1', 'Wrong plan fields/schema')
++    paths = {k: Path(plan[k]).resolve(strict=True) for k in ('selection', 'external_additions', 'foundation', 'restoration', 'fx', *PINS)}
++    output = Path(output).resolve()
++    protected = [paths[k] for k in ('foundation', 'restoration', 'fx')] + [paths[k].parent for k in ('selection', 'external_additions', *PINS)]
++    protected.append(Path(__file__).resolve().parent)
++    require(not output.exists() and all(output != p and p not in output.parents for p in protected), 'New output must be outside input/tool trees')
++    named = {str(inputs): pin(plan_raw)}
++    def read(path, expected=None):
++        raw = path.read_bytes()
++        require(expected is None or (pin(raw) == expected if isinstance(expected, dict) else sha(raw) == expected), 'Changed input: ' + str(path))
++        named[str(path)] = pin(raw); return raw
++    tools = {}
++    for key, expected in PINS.items():
++        read(paths[key], expected); tools[key] = module(paths[key], expected)
++    m, beta = tools['merger'], tools['beta_builder']
++    require(plan['beta_builder_sha256'] == PINS['beta_builder'], 'Wrong beta-builder declaration')
++    base = json.loads(read(paths['foundation'] / 'BUILD-RECEIPT.json', FOUNDATION), object_pairs_hook=unique)
++    _, old_components, old_inputs = m.load_components(paths['selection'], plan['selection_sha256'])
++    for path, raw in old_inputs.items(): read(path, pin(raw))
++    additions_raw = read(paths['external_additions'], plan['external_additions_sha256'])
++    additions = json.loads(additions_raw, object_pairs_hook=unique)
++    require(additions['schema'] == 'dlva-beta-external-additions/1', 'Wrong external asset metadata')
++    restore_receipt = json.loads(read(paths['restoration'] / 'RESTORATION-RECEIPT.json', RESTORE), object_pairs_hook=unique)
++    for name, expected in restore_receipt['files'].items(): read(paths['restoration'] / m.relative_path(name), expected)
++    fx_receipt = json.loads(read(paths['fx'] / 'OUTPUT-RECEIPT.json', FX), object_pairs_hook=unique)
++    for name, expected in fx_receipt['outputs'].items(): read(paths['fx'] / m.relative_path(name), expected)
++    desired = {name: read(paths['restoration'] / 'merged/payload' / name) for name in (EDCT, *TEXTS)}
++    fx_component = json.loads(read(paths['fx'] / 'FX-BYTE-COMPONENT.json'), object_pairs_hook=unique)
++    require(len(fx_component['targets']) == 22 and not {t['path'] for t in fx_component['targets']} & set(desired), 'Wrong/overlapping FX scope')
++    fx_payload, _ = m.compose(paths['foundation'], [(fx_component, {'path': 'required-feature-fx.json'})])
++    desired.update(fx_payload)
++    old_payload, old_report = m.compose(paths['foundation'], old_components)
++    require(sha(old_payload[EDCT]) == OLD_AFTER, 'Old composed required-core/Thorn result changed')
++    components = []; recipe_files = {}; count = 0
++    before = read(paths['foundation'] / EDCT, base['final_manifest'][EDCT])
++    for component, declaration in old_components:
++        changed = copy.deepcopy(component)
++        for i, target in enumerate(changed['targets']):
++            if target['path'] == EDCT:
++                changed['targets'][i] = replacement(target, before, desired[EDCT]); count += 1
++        relative = declaration['path']
++        # Preserve every untouched component's bytes, not just its interpretation.
++        raw = packed(changed) if changed != component else old_inputs[paths['selection'].parent / relative]
++        recipe_files[relative] = raw
++        components.append((changed, {'path': relative, **pin(raw)}))
++    require(count == 1, 'Expected one existing net EDCT target')
++    loc_targets = []
++    for name in TEXTS:
++        raw = read(paths['foundation'] / name, base['final_manifest'][name]); after = desired[name]
++        require(after.startswith(raw), 'Localization does not preserve original prefix')
++        loc_targets.append({'path': name, 'before': pin(raw), 'after': pin(after), 'spans':
++                            [{'offset': len(raw), 'old_hex': '', 'new_hex': after[len(raw):].hex()}]})
++    for relative, component in [('components/required-feature-localization.json',
++                                 {'schema': 'dlva-byte-component/1', 'id': 'required-feature-localization', 'targets': loc_targets}),
++                                ('components/required-feature-fx.json', fx_component)]:
++        require(relative not in recipe_files, 'New component filename collision')
++        raw = packed(component); recipe_files[relative] = raw; components.append((component, {'path': relative, **pin(raw)}))
++    new_payload, new_report = m.compose(paths['foundation'], components)
++    metadata = beta.component_metadata(components, m)
++    beta.validate_target_union(base['final_manifest'], metadata, additions['files'], m)
++    require(set(new_payload) == set(old_payload) | set(desired), 'Unexpected full recipe target set')
++    for name, raw in old_payload.items():
++        if name != EDCT: require(new_payload[name] == raw, 'Existing nonfeature output changed: ' + name)
++    for name, raw in desired.items(): require(new_payload[name] == raw, 'Feature composition differs: ' + name)
++    for name, row in new_report['targets'].items():
++        restored = bytearray(new_payload[name])
++        for span in sorted(row['inverse_spans'], key=lambda x: x['offset'], reverse=True):
++            at = span['offset']; old = bytes.fromhex(span['old_hex']); new = bytes.fromhex(span['new_hex'])
++            require(restored[at:at + len(old)] == old, 'Inverse span mismatch'); restored[at:at + len(old)] = new
++        require(restored == (read(paths['foundation'] / name, row['before']) if row['before'] else b''), 'Inverse failed: ' + name)
++    m.verify_inputs(paths['foundation'], old_report, old_inputs)
++    m.verify_inputs(paths['foundation'], new_report, {})
++    for path, expected in named.items(): require(pin(Path(path).read_bytes()) == expected, 'Input changed before output')
++    selection = {'schema': 'dlva-byte-merge-selection/1', 'components':
++                  [{'path': row['path'], 'sha256': sha(recipe_files[row['path']])} for _, row in components]}
++    recipe_files['beta-selection.json'] = packed(selection); recipe_files['beta-external-additions.json'] = additions_raw
++    report = {'schema': 'dlva-required-feature-beta-recipe/1', 'foundation_receipt_sha256': FOUNDATION,
++        'source_inputs': named, 'prior_components': len(old_components), 'successor_components': len(components),
++        'old_targets': len(old_payload), 'successor_targets': len(new_payload), 'feature_targets': len(desired),
++        'feature_outputs': {name: pin(raw) for name, raw in desired.items()},
++        'prior_nonfeature_outputs_byte_exact': [name for name in old_payload if name != EDCT],
++        'source_only_full_recipe_replayed_in_memory': True, 'all_inverses_restore_original': True,
++        'upstream_beta_target_union_validation': 'PASS', 'external_asset_metadata_byte_exact': True,
++        'external_asset_bytes_verified_here': False, 'full_foundation_tree_verified_here': False,
++        'native_tests': 'not_run', 'installed_changes': False, 'full_build': False,
++        'base_compatibility': 'Net EDCT replacement rebased to original foundation; prior Thorn/core preserved',
++        'holds': ['No native activation or full 6GB build performed',
++                  'Retained beta context is preserved verbatim; admitted lifecycle/London/I-03 controls remain separately required',
++                  'All selected M2EX trait/audio, cache precedence, save/reload and existing release gates remain',
++                  'Shoreline cause remains unresolved; no map/terrain correction proposed']}
++    output.mkdir(parents=True)
++    files = {'recipe/' + name: raw for name, raw in recipe_files.items()}
++    files.update({'feature-payload/' + name: raw for name, raw in desired.items()})
++    files['FEATURE-RECIPE-REVIEW.json'] = packed(report)
++    for name, raw in files.items():
++        path = output / name; path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(raw)
++        require(path.read_bytes() == raw, 'Output readback failed; partial retained')
++    receipt_raw = packed({'schema': 'dlva-feature-beta-recipe-output/1', 'files': {name: pin(raw) for name, raw in files.items()},
++                         'native_tests': 'not_run', 'full_build': False})
++    pending = output / 'RECIPE-RECEIPT.pending.json'; final = output / 'RECIPE-RECEIPT.json'
++    pending.write_bytes(receipt_raw); require(pending.read_bytes() == receipt_raw, 'Receipt readback failed')
++    require(all((output / name).read_bytes() == raw for name, raw in files.items()), 'Output changed during receipt write')
++    pending.rename(final)
++    try:
++        require(final.read_bytes() == receipt_raw and all((output / name).read_bytes() == raw for name, raw in files.items()), 'Final output readback failed')
++    except (OSError, ValueError):
++        if final.exists(): final.rename(output / 'FAILED-RECIPE-RECEIPT.json')
++        raise
++    return report
++
++
++if __name__ == '__main__':
++    p = argparse.ArgumentParser(description=__doc__)
++    p.add_argument('--inputs', type=Path, required=True); p.add_argument('--inputs-sha256', required=True)
++    p.add_argument('--output', type=Path, required=True); args = p.parse_args()
++    try: result = build(args.inputs, args.inputs_sha256, args.output)
++    except (OSError, ValueError, KeyError, TypeError) as error: p.exit(2, str(error) + '\n')
++    print(json.dumps({'components': result['successor_components'], 'targets': result['successor_targets'],
++                      'feature_targets': result['feature_targets'], 'native_tests': 'not_run', 'full_build': False}))
+diff --git a/tests/test_feature_beta_recipe.py b/tests/test_feature_beta_recipe.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_feature_beta_recipe.py
+@@ -0,0 +1,121 @@
++"""Foundation recipe compatibility tests; no engine, map edit or deployment."""
++import importlib.util
++import json
++import os
++from pathlib import Path
++import tempfile
++import unittest
++from unittest.mock import patch
++
++TOOL = Path(__file__).resolve().parents[1] / 'tools/compose_feature_beta_recipe.py'
++SPEC = importlib.util.spec_from_file_location('feature_recipe', TOOL)
++f = importlib.util.module_from_spec(SPEC); SPEC.loader.exec_module(f)
++
++
++@unittest.skipUnless(os.environ.get('DLVA_FEATURE_RECIPE_INPUTS'), 'Explicit private fixture plan missing')
++class RecipeTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.inputs = Path(os.environ['DLVA_FEATURE_RECIPE_INPUTS']); cls.plan = json.loads(cls.inputs.read_bytes())
++        cls.foundation = Path(cls.plan['foundation']); cls.restoration = Path(cls.plan['restoration'])
++        cls.before = (cls.foundation / f.EDCT).read_bytes()
++        cls.after = (cls.restoration / 'merged/payload' / f.EDCT).read_bytes()
++        selection = json.loads(Path(cls.plan['selection']).read_bytes())
++        cls.target = next(t for row in selection['components'] for t in json.loads(
++            (Path(cls.plan['selection']).parent / row['path']).read_bytes())['targets'] if t['path'] == f.EDCT)
++
++    def setUp(self):
++        self.tmp = tempfile.TemporaryDirectory(prefix='dlva-feature-recipe-'); self.addCleanup(self.tmp.cleanup)
++        self.out = Path(self.tmp.name) / 'new-recipe'
++
++    def build(self, plan=None, output=None, expected=None):
++        path = self.inputs
++        if plan is not None:
++            path = Path(self.tmp.name) / 'inputs.json'; path.write_bytes(f.packed(plan))
++        return f.build(path, expected or f.sha(path.read_bytes()), output or self.out)
++
++    def test_net_edct_uses_original_foundation_and_exact_reviewed_postimage(self):
++        target = f.replacement(self.target, self.before, self.after)
++        self.assertEqual(target['before'], f.pin(self.before)); self.assertEqual(target['after'], f.pin(self.after))
++        span = target['spans'][0]
++        self.assertEqual((span['offset'], bytes.fromhex(span['old_hex']), bytes.fromhex(span['new_hex'])),
++                         (0, self.before, self.after))
++
++    def test_changed_original_or_current_core_postimage_rejected(self):
++        with self.assertRaisesRegex(ValueError, 'foundation EDCT'): f.replacement(self.target, self.before[:-1], self.after)
++        changed = self.target | {'after': {'bytes': 1, 'sha256': '0' * 64}}
++        with self.assertRaisesRegex(ValueError, 'core/Thorn'): f.replacement(changed, self.before, self.after)
++
++    def test_changed_restoration_postimage_rejected(self):
++        with self.assertRaisesRegex(ValueError, 'restoration postimage'): f.replacement(self.target, self.before, self.after[:-1])
++
++    def test_actual_recipe_and_only_feature_payloads_with_truthful_limits(self):
++        report = self.build()
++        self.assertEqual((report['prior_components'], report['successor_components']), (8, 10))
++        self.assertEqual((report['old_targets'], report['successor_targets'], report['feature_targets']), (12, 36, 25))
++        self.assertEqual(len(report['prior_nonfeature_outputs_byte_exact']), 11)
++        self.assertFalse(report['full_build']); self.assertEqual(report['native_tests'], 'not_run')
++        self.assertFalse(report['external_asset_bytes_verified_here']); self.assertFalse(report['full_foundation_tree_verified_here'])
++        payload = self.out / 'feature-payload'; names = [p.relative_to(payload).as_posix() for p in payload.rglob('*') if p.is_file()]
++        self.assertEqual(len(names), 25); self.assertFalse(any('/maps/' in name or name.endswith('.exe') for name in names))
++        self.assertEqual((payload / f.EDCT).read_bytes(), self.after)
++        old_selection = json.loads(Path(self.plan['selection']).read_bytes())
++        for item in old_selection['components']:
++            old = (Path(self.plan['selection']).parent / item['path']).read_bytes()
++            new = (self.out / 'recipe' / item['path']).read_bytes()
++            before, after = json.loads(old), json.loads(new)
++            if not any(t['path'] == f.EDCT for t in before['targets']): self.assertEqual(new, old)
++            else:
++                self.assertEqual([t for t in before['targets'] if t['path'] != f.EDCT],
++                                 [t for t in after['targets'] if t['path'] != f.EDCT])
++        self.assertEqual((self.out / 'recipe/beta-external-additions.json').read_bytes(), Path(self.plan['external_additions']).read_bytes())
++        receipt = json.loads((self.out / 'RECIPE-RECEIPT.json').read_bytes())
++        for name, expected in receipt['files'].items(): self.assertEqual(f.pin((self.out / name).read_bytes()), expected)
++
++    def test_changed_plan_or_selection_hash_rejected_before_output(self):
++        with self.assertRaisesRegex(ValueError, 'Changed input plan'): self.build(expected='0' * 64)
++        with self.assertRaisesRegex(ValueError, 'Selection manifest hash'): self.build(plan=self.plan | {'selection_sha256': '0' * 64})
++        self.assertFalse(self.out.exists())
++
++    def test_changed_reviewed_payload_rejected_before_output(self):
++        original = Path.read_bytes; wanted = self.restoration / 'merged/payload' / f.EDCT
++        def altered(path):
++            raw = original(path); return raw[:-1] if path == wanted else raw
++        with patch.object(Path, 'read_bytes', altered), self.assertRaisesRegex(ValueError, 'Changed input'): self.build()
++        self.assertFalse(self.out.exists())
++
++    def test_changed_external_asset_metadata_rejected(self):
++        with self.assertRaisesRegex(ValueError, 'Changed input'): self.build(plan=self.plan | {'external_additions_sha256': '0' * 64})
++        self.assertFalse(self.out.exists())
++
++    def test_existing_or_protected_output_rejected(self):
++        self.out.mkdir()
++        with self.assertRaisesRegex(ValueError, 'New output'): self.build()
++        with self.assertRaisesRegex(ValueError, 'New output'): self.build(output=self.foundation / 'forbidden-feature-recipe')
++
++    def test_truncated_written_trait_payload_cannot_certify_success(self):
++        original = Path.write_bytes
++        def truncate(path, raw): return original(path, raw[:-1] if path.name == 'export_descr_character_traits.txt' else raw)
++        with patch.object(Path, 'write_bytes', truncate), self.assertRaisesRegex(ValueError, 'Output readback'): self.build()
++        self.assertTrue((self.out / 'feature-payload' / f.EDCT).exists())
++        self.assertFalse((self.out / 'RECIPE-RECEIPT.json').exists())
++
++    def test_receipt_truncation_prevents_success(self):
++        original = Path.write_bytes
++        def truncate(path, raw): return original(path, raw[:-1] if path.name == 'RECIPE-RECEIPT.pending.json' else raw)
++        with patch.object(Path, 'write_bytes', truncate), self.assertRaisesRegex(ValueError, 'Receipt readback'): self.build()
++        self.assertFalse((self.out / 'RECIPE-RECEIPT.json').exists())
++
++    def test_postpublication_corruption_quarantines_receipt(self):
++        original = Path.rename
++        def corrupt(path, target):
++            value = original(path, target)
++            if path.name == 'RECIPE-RECEIPT.pending.json':
++                p = self.out / 'feature-payload' / f.EDCT; p.write_bytes(p.read_bytes()[:-1])
++            return value
++        with patch.object(Path, 'rename', corrupt), self.assertRaisesRegex(ValueError, 'Final output'): self.build()
++        self.assertFalse((self.out / 'RECIPE-RECEIPT.json').exists())
++        self.assertTrue((self.out / 'FAILED-RECIPE-RECEIPT.json').exists())
++
++
++if __name__ == '__main__': unittest.main()
+diff --git a/docs/FEATURE-BETA-RECIPE.md b/docs/FEATURE-BETA-RECIPE.md
+new file mode 100644
+--- /dev/null
++++ b/docs/FEATURE-BETA-RECIPE.md
+@@ -0,0 +1,122 @@
++# Required mechanics and FX: original-beta recipe integration
++
++This source producer closes a real baseline mismatch. The reviewed BB loyalty,
++KU sabotage and KU engineering components target an already amended EDCT
++f7fa8a35...2c96b. The retained beta recipe instead builds that amended file from
++foundation EDCT 3ded527b...aeaf. Simply appending those three components to the
++original recipe fails the merger's one-preimage contract. No relaxed validation
++or sequential-offset assumption is appropriate.
++
++The producer replaces the recipe's single net EDCT target with one original-
++foundation-to-final-restoration target. Current core/profile/Thorn behavior is
++carried through the exact reviewed final bytes. The other targets inside that
++startup component remain identical. Seven other old component files are copied
++byte-for-byte. Existing title, scene, map, roster, cfg and context output bytes
++are preserved; the tool does not redesign those systems.
++
++It then adds the two root/English localization appends and the previously reviewed
++22-file FX dependency closure. All four feature areas belong to base refinements;
++there is no player toggle or unsupported fallback dropping one of them.
++
++## Exact inputs
++
++- Source Main ref observed separately: fd8265efb6c470f3bb40b5c726ec745ebc43dc29.
++  This is not a whole-tree/remote-clean claim.
++- Foundation BUILD-RECEIPT:
++  f68466a898a38039d4e1220da4d51bda02cf48c539fc5b8e79590c99836cb4cb.
++- Reviewed three-mechanic aggregate receipt:
++  37ccfaee45ae171483ba7ecb94e39596a4559bce2e5673bd8bf1d57fcd09dffe.
++- Reviewed FX receiver output receipt:
++  6ebc972ad46347c18d45064c3b735ba0622c0c18d55f0419ee847a366cbb2d86.
++- Existing merger:
++  8a9fcd91a55a0abcde33881f6c813a6e37d679d3cbf367e959c3245149628716.
++- Existing beta builder:
++  ada85b5f4bc1a6781feb5d410615c9feb327acf8f00b2b2e2f421a09d2d26a31.
++
++Both admitted source tools are loaded from verified authored Python. Donor native
++programs, sounds, launchers and executables are not executed. The prior mechanics
++and FX output seals are completely read back. This step does not re-extract or
++reattest original donor provenance beyond those retained reviewed artifacts.
++
++## Produce a new source recipe
++
++```text
++python -I -S -B tools/compose_feature_beta_recipe.py --inputs REVIEWED_PLAN.json --inputs-sha256 PLAN_SHA256 --output NEW_EXTERNAL_DIRECTORY
++```
++
++The strict dlva-required-feature-recipe-inputs/1 plan requires selection and its
++SHA256, external_additions and its SHA256, foundation, restoration, fx, merger,
++beta_builder and beta_builder_sha256. All paths are explicit. The concrete local
++plan is retained outside the source patch. No recursive source search, inferred
++provider, gameplay option or native launch is supported.
++
++Output contains:
++
++- recipe/beta-selection.json and ten pinned components;
++- recipe/beta-external-additions.json, exactly the original finite asset metadata;
++- feature-payload/, the 25 actual changed mechanics/text/FX files;
++- FEATURE-RECIPE-REVIEW.json and a readback-verified RECIPE-RECEIPT.json.
++
++Original and successor full recipes are replayed **in memory** against actual
++foundation bytes. The successor has 36 targets: the prior 12 plus two localization
++targets and 22 FX targets. EDCT is replaced within the existing target set. All
++11 prior nonfeature outputs are byte-identical. All 25 feature outputs match the
++reviewed desired bytes, and every inverse reconstructs the original foundation.
++The upstream beta builder's own component metadata/target-union checks pass with
++the unchanged external-additions metadata. Existing map/campaign targets are
++not emitted into feature-payload or edited by this task.
++
++The producer rechecks input bytes and absence/preimages of new targets before
++writing a new output directory. Each emitted file, pending receipt and final
++receipt is read back. Truncation or drift prevents a valid final receipt; a final
++readback failure quarantines it. Partials are retained and an existing directory
++cannot be reused or overwritten. These are ordinary fault checks, not a hostile
++filesystem or authenticated-source guarantee.
++
++## Full build and controls remain separate
++
++This output is a recipe/feature layer, **not** a full 6GB build or installation.
++Only selected foundation targets are physically audited here, not every managed
++foundation file. External provider assets are metadata-preserved, not physically
++requalified. The sole integrator must use the actual full beta builder and its
++explicit providers to construct/read back a separately identified full successor.
++
++The incoming retained recipe still contains its historical 233-byte context
++script. This producer preserves that target verbatim. It is not a replacement
++for the independently admitted lifecycle/London/I-03 controls, and must not be
++activated as though those controls were already composed. The owner must retain
++or explicitly rebase those controls against the new full candidate. This task
++does not duplicate Campaigns/Assets control ownership or rewrite scene/setup.
++
++The final EDCT remains 672 traits / 2098 trigger IDs. Mandatory DLV education and
++title source, accepted royalty repairs, prior trait statistics and held Thorn
++behavior are retained. Native title geography, education/aging, other source
++mechanics and native timing are not newly qualified by byte compatibility.
++
++FX source closure addresses the eight inherited missing-member assertions. It
++does not establish actual sound-bank precedence, heard playback/looping, remove
++shoreline geometry assertions, or certify full combat. No diagnostic is suppressed
++and no cache/bank/executable is changed.
++
++## Tests and native acceptance
++
++Set DLVA_FEATURE_RECIPE_INPUTS to the explicit private plan and run
++`python -I -S -B -m unittest discover -s tests -p test_feature_beta_recipe.py -v`.
++Missing private fixtures skip explicitly. The focused cases cover original/final
++preimage pins, actual complete recipe and upstream target validation, preservation
++of old components/nonfeature targets/assets metadata, source drift, protected
++outputs and payload/receipt corruption.
++
++After owner admission and protected full assembly, native tests must bind the
++new complete candidate and selected M2EX executable. Required observations remain
++BB family/rebel eligibility, sabotage effects/awards/UI/AntiTraits, siege weapon
++field/callback boundaries and engineering progression, audible FX/loop stopping,
++full-process save/reload and an action afterward. Existing lifecycle/context,
++London/revolt, title/Thorn, calendar, shoreline and full-combat gates remain
++distinct. Source tests or old native passes cannot fill them.
++
++Rollback is selection of a preserved full build, or omission/regeneration of
++source components in a fresh build. No save migration, removal of earned traits
++or old-save interchangeability is supplied. Unsupported finance/civil-war, BB
++careers/logistics, GR, CRPFR and WotN systems remain gated; this recipe does not
++silently claim they were restored.

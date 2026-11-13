@@ -1,0 +1,468 @@
+diff --git a/tools/stage_rocss_ruler_cleanup.py b/tools/stage_rocss_ruler_cleanup.py
+new file mode 100644
+--- /dev/null
++++ b/tools/stage_rocss_ruler_cleanup.py
+@@ -0,0 +1,194 @@
++"""Restore the finite RoCSS ruler-loyalty cleanup group in the reviewed recipe.
++
++No realm/faction personality, civil-war controller, map or native runtime writes.
++"""
++import argparse
++import copy
++import hashlib
++import json
++from pathlib import Path
++import re
++from types import ModuleType
++
++HELPER = 'adcd64f528036f54658be8baba2cedc10d36c5ce837452a60a576dbde60e5283'
++MERGER = '8a9fcd91a55a0abcde33881f6c813a6e37d679d3cbf367e959c3245149628716'
++DONOR = 'f4d8f725890400ec14c99e78b23b96c0a4f80cca75dced9d1253016c84f30afa'
++BASE_RECEIPT = 'f68466a898a38039d4e1220da4d51bda02cf48c539fc5b8e79590c99836cb4cb'
++RECIPE_RECEIPT = 'b2a6851a780e5bcbb18ef30e51adc9fff22fc826b1a7ced6c55c08c258f76887'
++OLD_TRAITS = '5eb688661c6d13fc5734bdf6a74c44bff1940e870a608e1e681d1bfceccfec28'
++RULES = {'cleanup_the_king6': 'Near_Loyalty', 'cleanup_the_king7': 'Far_Loyalty',
++         'Cleanup_King_ContentGeneral': 'ContentGeneral', 'Cleanup_King_DiscontentGeneral': 'DiscontentGeneral'}
++TEXTS = ('data/text/export_VnVs.txt', 'data/text/english/export_VnVs.txt')
++
++
++def require(ok, message):
++    if not ok: raise ValueError(message)
++
++
++def sha(raw): return hashlib.sha256(raw).hexdigest()
++
++
++def pin(raw): return {'bytes': len(raw), 'sha256': sha(raw)}
++
++
++def unique(pairs):
++    out = {}
++    for key, value in pairs:
++        require(key not in out, 'Duplicate JSON key: ' + key); out[key] = value
++    return out
++
++
++def packed(value): return (json.dumps(value, indent=2) + '\n').encode()
++
++
++def load(path, expected):
++    raw = path.read_bytes(); require(sha(raw) == expected, 'Changed reviewed helper')
++    m = ModuleType('dlva_' + path.stem); m.__file__ = str(path); exec(compile(raw, str(path), 'exec'), m.__dict__)
++    return m
++
++
++def amend(native, donor, root_text, english_text, h):
++    require(sha(donor) == DONOR, 'Changed RoCSS source')
++    require(native.endswith(b'\n'), 'Native final line boundary missing')
++    before, source = h.parse(native), h.parse(donor)
++    for name in h.PROTECTED_CORE: h.one(before, 'Trigger', name)
++    for name in ('GoodSaboteur', 'BadSaboteur'): h.one(before, 'Trait', name)
++    for name in ('battle_been_building_siege_equipment', 'battle_not_been_building_siege_equipment'):
++        h.one(before, 'Trigger', name)
++    conflicts = []
++    for name, rows in before['Trigger'].items():
++        require(not any(name.casefold() == key.casefold() for key in RULES), 'Cleanup already exists/aliases: ' + name)
++        for row in rows:
++            if any(re.match(r'Affects (?:' + '|'.join(map(re.escape, RULES.values())) + r') -\d+\b', line)
++                   for line in row['code']): conflicts.append(name)
++    require(not conflicts, 'Existing negative loyalty writer needs reconciliation: ' + ', '.join(conflicts))
++    blocks = []; evidence = []
++    for name, trait in RULES.items():
++        block = h.one(source, 'Trigger', name)
++        expected = ['Trigger ' + name, 'WhenToTest CharacterTurnEnd', 'Condition IsFactionLeader',
++                    'and Trait ' + trait + ' > 0', 'Affects ' + trait + ' -1 Chance 100']
++        require(block['code'] == expected, 'Selected RoCSS cleanup semantics changed')
++        lines = block['raw'].splitlines(keepends=True)
++        last = max(i for i, line in enumerate(lines) if h.active(line.decode('ascii')))
++        # Exclude unrelated trailing commented-out authority-system proposals.
++        raw = b''.join(lines[:last + 1]) + b'\r\n\r\n'; blocks.append(raw)
++        evidence.append({'trigger': name, 'trait': trait, 'source_line': block['line'],
++                         'source_code_sha256': sha('\n'.join(expected).encode()), 'emitted_bytes': len(raw),
++                         'source_scope': 'Faction leader only, positive level only, -1 at 100% per callback'})
++    addition = b''.join(blocks); after = native + addition; parsed = h.parse(after)
++    require(parsed['Trait'].keys() == before['Trait'].keys() and set(parsed['Trigger']) - set(before['Trigger']) == set(RULES),
++            'Unexpected native identities')
++    for kind in before:
++        for name, rows in before[kind].items():
++            require([row['raw'] for row in rows] == [row['raw'] for row in parsed[kind][name]], 'Existing native block changed: ' + name)
++    keys = set()
++    for name in RULES.values():
++        block = h.one(parsed, 'Trait', name)
++        require('Characters family' in block['code'], 'Target is not a family trait')
++        for line in block['code']:
++            if line.startswith('AntiTraits '):
++                for other in re.split(r'[\s,]+', line.partition(' ')[2]):
++                    if other: h.one(parsed, 'Trait', other)
++            match = re.fullmatch(r'(?:Level|Description|EffectsDescription|Epithet|GainMessage|LoseMessage)\s+(\S+)', line)
++            if match: keys.add(match[1])
++    for label, text in [('root', root_text), ('English', english_text)]:
++        present = set(re.findall(r'\{([^}\r\n]+)\}', h.decode(text)))
++        require(keys <= present, 'Missing loyalty localization in ' + label)
++    return after, {'schema': 'dlva-rocss-ruler-loyalty-cleanup/1', 'rules': evidence, 'append_bytes': len(addition),
++        'before': pin(native), 'after': pin(after), 'trait_definitions_unchanged': len(before['Trait']),
++        'trigger_identities_before': len(before['Trigger']), 'trigger_identities_after': len(parsed['Trigger']),
++        'all_prior_blocks_byte_exact': True, 'localization_keys': sorted(keys), 'prior_negative_writers': conflicts,
++        'player_choice': False, 'classification': 'Required base role cleanup of existing subject-loyalty traits',
++        'cadence': 'One point per eligible CharacterTurnEnd, not instant trait removal or annual normalization',
++        'native_tests': 'not_run', 'new_trait_stats_assets_text_or_api': False,
++        'limits': ['Existing acquisitions remain unchanged and can still occur between turn-end cleanups',
++                   'Bounded EDCT writer check, not global script/native producer closure',
++                   'Trait removal may change existing morale/security effects; native impact unobserved',
++                   'No Stripped/Locked/civil-war/authority or heir rules copied']}
++
++
++def build(inputs, inputs_sha256, output):
++    inputs = Path(inputs).resolve(strict=True); raw_plan = inputs.read_bytes()
++    require(sha(raw_plan) == inputs_sha256, 'Changed explicit input plan')
++    plan = json.loads(raw_plan, object_pairs_hook=unique)
++    require(set(plan) == {'schema', 'foundation', 'recipe_root', 'rocss_traits', 'trait_helper', 'merger'}
++            and plan['schema'] == 'dlva-rocss-ruler-cleanup-inputs/1', 'Wrong plan fields/schema; no feature toggle')
++    paths = {k: Path(plan[k]).resolve(strict=True) for k in ('foundation', 'recipe_root', 'rocss_traits', 'trait_helper', 'merger')}
++    output = Path(output).resolve(); protected = [paths['foundation'], paths['recipe_root'], Path(__file__).resolve().parent]
++    protected += [paths[k].parent for k in ('rocss_traits', 'trait_helper', 'merger')]
++    require(not output.exists() and all(output != p and p not in output.parents for p in protected), 'Output must be new and outside inputs/tools')
++    named = {str(inputs): pin(raw_plan)}
++    def read(path, expected=None):
++        raw = path.read_bytes()
++        require(expected is None or (pin(raw) == expected if isinstance(expected, dict) else sha(raw) == expected), 'Changed input: ' + str(path))
++        named[str(path)] = pin(raw); return raw
++    read(paths['trait_helper'], HELPER); read(paths['merger'], MERGER)
++    h, m = load(paths['trait_helper'], HELPER), load(paths['merger'], MERGER)
++    base = json.loads(read(paths['foundation'] / 'BUILD-RECEIPT.json', BASE_RECEIPT), object_pairs_hook=unique)
++    root = paths['recipe_root']; sealed = json.loads(read(root / 'RECIPE-RECEIPT.json', RECIPE_RECEIPT), object_pairs_hook=unique)
++    for name, expected in sealed['files'].items(): read(root / m.relative_path(name), expected)
++    native = read(root / 'feature-payload' / h.TARGET, OLD_TRAITS)
++    donor = read(paths['rocss_traits'], DONOR)
++    texts = {name: read(root / 'feature-payload' / name) for name in TEXTS}
++    after, audit = amend(native, donor, texts[TEXTS[0]], texts[TEXTS[1]], h)
++    selection_path = root / 'recipe/beta-selection.json'
++    _, old_components, manifests = m.load_components(selection_path, sha(read(selection_path)))
++    old_payload, old_report = m.compose(paths['foundation'], old_components)
++    require(old_payload[h.TARGET] == native, 'Recipe/feature baseline differs')
++    components = []; files = {}; replaced = 0
++    original = read(paths['foundation'] / h.TARGET, base['final_manifest'][h.TARGET])
++    for component, declaration in old_components:
++        changed = copy.deepcopy(component)
++        for i, target in enumerate(changed['targets']):
++            if target['path'] == h.TARGET:
++                require(target['before'] == pin(original) and target['after'] == pin(native), 'Net EDCT declaration differs')
++                changed['targets'][i] = {'path': h.TARGET, 'before': pin(original), 'after': pin(after), 'spans':
++                    [{'offset': 0, 'old_hex': original.hex(), 'new_hex': after.hex()}]}; replaced += 1
++        rel = declaration['path']; raw = packed(changed) if changed != component else manifests[selection_path.parent / rel]
++        files['recipe/' + rel] = raw; components.append((changed, {'path': rel, **pin(raw)}))
++    require(replaced == 1, 'Expected one net EDCT target')
++    new_payload, new_report = m.compose(paths['foundation'], components)
++    require(new_payload[h.TARGET] == after and new_payload.keys() == old_payload.keys(), 'Unexpected recipe output scope')
++    for name, raw in old_payload.items():
++        if name != h.TARGET: require(new_payload[name] == raw, 'Nontrait recipe output changed: ' + name)
++    for name, row in new_report['targets'].items():
++        restored = bytearray(new_payload[name])
++        for span in sorted(row['inverse_spans'], key=lambda v: v['offset'], reverse=True):
++            at = span['offset']; old = bytes.fromhex(span['old_hex']); new = bytes.fromhex(span['new_hex'])
++            require(restored[at:at + len(old)] == old, 'Inverse preimage mismatch'); restored[at:at + len(old)] = new
++        require(restored == (read(paths['foundation'] / name, row['before']) if row['before'] else b''), 'Inverse restoration differs')
++    m.verify_inputs(paths['foundation'], old_report, manifests); m.verify_inputs(paths['foundation'], new_report, {})
++    files['recipe/beta-selection.json'] = packed({'schema': 'dlva-byte-merge-selection/1', 'components':
++        [{'path': row['path'], 'sha256': sha(files['recipe/' + row['path']])} for _, row in components]})
++    files['recipe/beta-external-additions.json'] = read(root / 'recipe/beta-external-additions.json')
++    files['feature-payload/' + h.TARGET] = after
++    audit.update(source_inputs=named, foundation_receipt_sha256=BASE_RECEIPT, prior_recipe_receipt_sha256=RECIPE_RECEIPT,
++                 components=len(components), recipe_targets=len(new_payload), other_recipe_targets_byte_exact=len(new_payload) - 1,
++                 all_inverses_restore_foundation=True, full_build=False, installed_or_canonical_changes=False,
++                 controls='Prior lifecycle/London/I-03 control gate retained; recipe alone is not activation-ready')
++    for path, expected in named.items(): require(pin(Path(path).read_bytes()) == expected, 'Input changed before output')
++    files['ROCSS-RULER-REVIEW.json'] = packed(audit); output.mkdir(parents=True)
++    for name, raw in files.items():
++        p = output / name; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(raw)
++        require(p.read_bytes() == raw, 'Written output readback failed; partial retained')
++    raw_receipt = packed({'schema': 'dlva-rocss-ruler-output/1', 'files': {name: pin(raw) for name, raw in files.items()},
++                          'native_tests': 'not_run', 'full_build': False})
++    pending = output / 'ROCSS-RECEIPT.pending.json'; final = output / 'ROCSS-RECEIPT.json'
++    pending.write_bytes(raw_receipt); require(pending.read_bytes() == raw_receipt, 'Receipt readback failed')
++    require(all((output / name).read_bytes() == raw for name, raw in files.items()), 'Output changed during receipt write')
++    pending.rename(final)
++    try:
++        require(final.read_bytes() == raw_receipt and all((output / name).read_bytes() == raw for name, raw in files.items()), 'Final output readback failed')
++    except (OSError, ValueError):
++        if final.exists(): final.rename(output / 'FAILED-ROCSS-RECEIPT.json')
++        raise
++    return audit
++
++
++if __name__ == '__main__':
++    p = argparse.ArgumentParser(description=__doc__); p.add_argument('--inputs', type=Path, required=True)
++    p.add_argument('--inputs-sha256', required=True); p.add_argument('--output', type=Path, required=True); a = p.parse_args()
++    try: r = build(a.inputs, a.inputs_sha256, a.output)
++    except (OSError, ValueError, KeyError, TypeError) as e: p.exit(2, str(e) + '\n')
++    print(json.dumps({'new_rules': len(r['rules']), 'traits': r['trait_definitions_unchanged'],
++                      'triggers': r['trigger_identities_after'], 'native_tests': 'not_run', 'full_build': False}))
+diff --git a/tests/test_rocss_ruler_cleanup.py b/tests/test_rocss_ruler_cleanup.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_rocss_ruler_cleanup.py
+@@ -0,0 +1,142 @@
++"""Finite RoCSS source/recipe regressions, never native observations."""
++import importlib.util
++import json
++import os
++from pathlib import Path
++import tempfile
++import unittest
++from unittest.mock import patch
++
++TOOL = Path(__file__).resolve().parents[1] / 'tools/stage_rocss_ruler_cleanup.py'
++SPEC = importlib.util.spec_from_file_location('ruler_cleanup', TOOL)
++r = importlib.util.module_from_spec(SPEC); SPEC.loader.exec_module(r)
++
++
++@unittest.skipUnless(os.environ.get('DLVA_ROCSS_RULER_INPUTS'), 'Explicit private input plan not supplied')
++class RulerCleanupTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.inputs = Path(os.environ['DLVA_ROCSS_RULER_INPUTS']); cls.plan = json.loads(cls.inputs.read_bytes())
++        cls.root = Path(cls.plan['recipe_root']); cls.h = r.load(Path(cls.plan['trait_helper']), r.HELPER)
++        cls.native = (cls.root / 'feature-payload' / cls.h.TARGET).read_bytes()
++        cls.donor = Path(cls.plan['rocss_traits']).read_bytes()
++        cls.texts = [(cls.root / 'feature-payload' / name).read_bytes() for name in r.TEXTS]
++        cls.after, cls.audit = r.amend(cls.native, cls.donor, *cls.texts, cls.h)
++
++    def setUp(self):
++        self.tmp = tempfile.TemporaryDirectory(prefix='dlva-rocss-role-'); self.addCleanup(self.tmp.cleanup)
++        self.out = Path(self.tmp.name) / 'new-layer'
++
++    def amend(self, **changes):
++        return r.amend(**({'native': self.native, 'donor': self.donor, 'root_text': self.texts[0],
++                           'english_text': self.texts[1], 'h': self.h} | changes))
++
++    def build(self, plan=None, output=None, expected=None):
++        path = self.inputs
++        if plan is not None:
++            path = Path(self.tmp.name) / 'plan.json'; path.write_bytes(r.packed(plan))
++        return r.build(path, expected or r.sha(path.read_bytes()), output or self.out)
++
++    def test_exact_source_body_role_scope_positive_guard_and_gradual_removal(self):
++        before, after = self.h.parse(self.native), self.h.parse(self.after); source = self.h.parse(self.donor)
++        for name, trait in r.RULES.items():
++            code = self.h.one(after, 'Trigger', name)['code']
++            self.assertEqual(code, self.h.one(source, 'Trigger', name)['code'])
++            self.assertEqual(code[1:], ['WhenToTest CharacterTurnEnd', 'Condition IsFactionLeader',
++                             'and Trait ' + trait + ' > 0', 'Affects ' + trait + ' -1 Chance 100'])
++        self.assertEqual((len(before['Trait']), len(after['Trait'])), (672, 672))
++        self.assertEqual((len(before['Trigger']), len(after['Trigger'])), (2098, 2102))
++        self.assertFalse(self.audit['player_choice']); self.assertEqual(self.audit['native_tests'], 'not_run')
++
++    def test_all_existing_raw_blocks_and_native_prefix_preserved(self):
++        self.assertTrue(self.after.startswith(self.native)); b, a = self.h.parse(self.native), self.h.parse(self.after)
++        for kind in b:
++            for name, parts in b[kind].items():
++                self.assertEqual([p['raw'] for p in parts], [p['raw'] for p in a[kind][name]])
++
++    def test_no_authority_civil_war_locked_or_heir_rules_imported(self):
++        added = self.after[len(self.native):]
++        for text in [b'Authority_Loss_Over_Time', b'Affects Stripped', b'Affects Locked', b'IsFactionHeir', b'set_counter', b'CharacterIsLocal']:
++            self.assertNotIn(text, added)
++
++    def test_changed_donor_source_rejected(self):
++        with self.assertRaisesRegex(ValueError, 'Changed RoCSS'): self.amend(donor=self.donor + b' ')
++
++    def test_repeated_or_case_aliased_rules_rejected(self):
++        alias = self.after.replace(b'Trigger cleanup_the_king6', b'Trigger CLEANUP_THE_KING6')
++        for raw in (self.after, alias):
++            with self.subTest(size=len(raw)), self.assertRaisesRegex(ValueError, 'already exists/aliases'): self.amend(native=raw)
++
++    def test_other_named_negative_writer_blocks_composition(self):
++        raw = self.native + b'Trigger alternative_cleanup\nWhenToTest CharacterTurnStart\nCondition IsGeneral\nAffects Near_Loyalty -1 Chance 100\n'
++        with self.assertRaisesRegex(ValueError, 'negative loyalty writer'): self.amend(native=raw)
++
++    def test_missing_English_or_root_localization_rejected(self):
++        for change in ({'english_text': b'{unrelated}text\n'}, {'root_text': b'{unrelated}text\n'}):
++            with self.subTest(change=list(change)), self.assertRaisesRegex(ValueError, 'Missing loyalty localization'): self.amend(**change)
++
++    def test_missing_required_education_program_not_silently_accepted(self):
++        raw = self.native.replace(b'Trigger Graduation_Day', b'Trigger omitted_graduation', 1)
++        with self.assertRaisesRegex(ValueError, 'Graduation_Day'): self.amend(native=raw)
++
++    def test_actual_recipe_changes_only_traits_and_preserves_all_other_outputs(self):
++        audit = self.build()
++        self.assertEqual((audit['components'], audit['recipe_targets'], audit['other_recipe_targets_byte_exact']), (10, 36, 35))
++        self.assertFalse(audit['full_build']); self.assertFalse(audit['installed_or_canonical_changes'])
++        self.assertTrue(audit['all_inverses_restore_foundation'])
++        payload = self.out / 'feature-payload'; files = [p.relative_to(payload).as_posix() for p in payload.rglob('*') if p.is_file()]
++        self.assertEqual(files, [self.h.TARGET]); self.assertEqual((payload / self.h.TARGET).read_bytes(), self.after)
++        selection = json.loads((self.root / 'recipe/beta-selection.json').read_bytes())
++        for item in selection['components']:
++            old = (self.root / 'recipe' / item['path']).read_bytes(); new = (self.out / 'recipe' / item['path']).read_bytes()
++            before, after = json.loads(old), json.loads(new)
++            if not any(t['path'] == self.h.TARGET for t in before['targets']): self.assertEqual(old, new)
++            else:
++                self.assertEqual([t for t in before['targets'] if t['path'] != self.h.TARGET],
++                                 [t for t in after['targets'] if t['path'] != self.h.TARGET])
++        receipt = json.loads((self.out / 'ROCSS-RECEIPT.json').read_bytes())
++        for name, expected in receipt['files'].items(): self.assertEqual(r.pin((self.out / name).read_bytes()), expected)
++
++    def test_changed_input_plan_and_optional_toggle_rejected(self):
++        with self.assertRaisesRegex(ValueError, 'Changed explicit input plan'): self.build(expected='0' * 64)
++        with self.assertRaisesRegex(ValueError, 'no feature toggle'): self.build(plan=self.plan | {'enabled': False})
++        self.assertFalse(self.out.exists())
++
++    def test_changed_sealed_recipe_payload_rejected_before_output(self):
++        original = Path.read_bytes; wanted = self.root / 'feature-payload' / self.h.TARGET
++        def altered(path):
++            raw = original(path); return raw[:-1] if path == wanted else raw
++        with patch.object(Path, 'read_bytes', altered), self.assertRaisesRegex(ValueError, 'Changed input'): self.build()
++        self.assertFalse(self.out.exists())
++
++    def test_existing_or_protected_output_rejected(self):
++        self.out.mkdir()
++        with self.assertRaisesRegex(ValueError, 'Output must be new'): self.build()
++        with self.assertRaisesRegex(ValueError, 'Output must be new'): self.build(output=self.root / 'forbidden-new-layer')
++
++    def test_payload_truncation_never_certifies_success(self):
++        original = Path.write_bytes
++        def truncate(path, raw): return original(path, raw[:-1] if path.name == 'export_descr_character_traits.txt' else raw)
++        with patch.object(Path, 'write_bytes', truncate), self.assertRaisesRegex(ValueError, 'Written output readback'): self.build()
++        self.assertTrue((self.out / 'feature-payload' / self.h.TARGET).exists())
++        self.assertFalse((self.out / 'ROCSS-RECEIPT.json').exists())
++
++    def test_receipt_truncation_never_certifies_success(self):
++        original = Path.write_bytes
++        def truncate(path, raw): return original(path, raw[:-1] if path.name == 'ROCSS-RECEIPT.pending.json' else raw)
++        with patch.object(Path, 'write_bytes', truncate), self.assertRaisesRegex(ValueError, 'Receipt readback'): self.build()
++        self.assertFalse((self.out / 'ROCSS-RECEIPT.json').exists())
++
++    def test_postpublication_payload_corruption_quarantines_receipt(self):
++        original = Path.rename
++        def corrupt(path, target):
++            result = original(path, target)
++            if path.name == 'ROCSS-RECEIPT.pending.json':
++                p = self.out / 'feature-payload' / self.h.TARGET; p.write_bytes(p.read_bytes()[:-1])
++            return result
++        with patch.object(Path, 'rename', corrupt), self.assertRaisesRegex(ValueError, 'Final output readback'): self.build()
++        self.assertFalse((self.out / 'ROCSS-RECEIPT.json').exists())
++        self.assertTrue((self.out / 'FAILED-ROCSS-RECEIPT.json').exists())
++
++
++if __name__ == '__main__': unittest.main()
+diff --git a/docs/ROCSS-RULER-CLEANUP.md b/docs/ROCSS-RULER-CLEANUP.md
+new file mode 100644
+--- /dev/null
++++ b/docs/ROCSS-RULER-CLEANUP.md
+@@ -0,0 +1,117 @@
++# RoCSS ruler-loyalty cleanup
++
++This restores four complete RoCSS role-cleanup programs as a required base
++refinement. It is native trait data, with no new player switch, engine API,
++script loader, faction/personality assignment or civil-war controller.
++
++| Existing trait | RoCSS trigger | Conditions / action |
++|---|---|---|
++| Near_Loyalty | cleanup_the_king6 | CharacterTurnEnd; IsFactionLeader; positive level; -1 point at 100% |
++| Far_Loyalty | cleanup_the_king7 | Same scope/action |
++| ContentGeneral | Cleanup_King_ContentGeneral | Same scope/action |
++| DiscontentGeneral | Cleanup_King_DiscontentGeneral | Same scope/action |
++
++The source policy removes subject-loyalty state gradually when the character is a
++faction leader. It does not instantly delete traits, affect ordinary generals or
++heirs who are not leaders, restrict cleanup to the player, or normalize by years.
++Native behavior/ordering remains unobserved. This is restoration of a source
++policy, not proof of a previously observed engine bug.
++
++The four programs begin at lines 19931, 19940, 19949 and 19958 of the supplied
++RoCSS EDCT SHA256 f4d8f725890400ec14c99e78b23b96c0a4f80cca75dced9d1253016c84f30afa.
++Their five active lines each match exactly after native whitespace normalization.
++The unrelated trailing commented authority-system proposal is excluded. The
++actual added native data is 675 bytes. No donor code or executable is executed.
++
++## Scope and side effects
++
++All 672 prior trait definitions/statistics and all existing program bytes remain
++unchanged. Four programs increase trigger identities from 2098 to 2102. DLV
++education, title/Thorn behavior, royal-reference repairs, prior BB/KU mechanics,
++RoCSS fortification loyalty, FX source and the current recipe's other targets
++are preserved.
++
++The trait definitions include more than loyalty: Near/Far tiers can contain troop
++morale and personal-security effects. Removing points may change those existing
++effects when thresholds are crossed. The feature is not merely cosmetic. No
++definition values are changed, but native character impact must be qualified.
++
++Existing positive acquisitions remain intact, including ones that may award
++these traits to a leader. The new code cleans on the source event; it does not
++promise the state can never be reacquired between cleanups. Callback ordering and
++point/level semantics require actual M2EX tests. Save migration/restoration of
++removed points is not supplied.
++
++The adapter rejects existing IDs, case aliases and any explicit negative writer
++to the four targets under another name. This is a bounded EDCT check, not proof
++that every dynamic campaign/native writer is absent. All existing trait,
++AntiTraits and root/English text dependencies are checked. No localization file,
++asset, map coordinate, religious/faction ID or new trait definition is needed.
++
++Other RoCSS cleanup groups are deliberately not copied: Locked already has a
++current ruler cleanup, while Stripped/heir and authority/civil-war programs need
++their broader policy/dependency review. HRE imperial behavior remains separate;
++this does not model interstate loyalty to an emperor or alter AI personalities.
++
++## Recipe integration
++
++The input is the reviewed feature recipe output sealed by
++b2a6851a780e5bcbb18ef30e51adc9fff22fc826b1a7ced6c55c08c258f76887,
++whose final trait input is 5eb688661c6d13fc5734bdf6a74c44bff1940e870a608e1e681d1bfceccfec28.
++The original foundation receipt is
++f68466a898a38039d4e1220da4d51bda02cf48c539fc5b8e79590c99836cb4cb.
++
++The producer uses the reviewed trait helper
++adcd64f528036f54658be8baba2cedc10d36c5ce837452a60a576dbde60e5283
++and merger 8a9fcd91a55a0abcde33881f6c813a6e37d679d3cbf367e959c3245149628716.
++Their authored Python is loaded from exact verified bytes; native donor data is
++parsed only. The full prior 38-file recipe seal is checked before adaptation.
++
++```text
++python -I -S -B tools/stage_rocss_ruler_cleanup.py --inputs REVIEWED_PLAN.json --inputs-sha256 PLAN_SHA256 --output NEW_EXTERNAL_DIRECTORY
++```
++
++The dlva-rocss-ruler-cleanup-inputs/1 plan requires foundation, recipe_root,
++rocss_traits, trait_helper and merger. No feature-enable/disable fields are
++accepted. Paths are explicit; the output must be new and outside inputs/tools.
++
++The single net original-foundation-to-traits target is updated, keeping the
++common-preimage contract. Do not append stale sequential byte offsets. All ten
++components are carried forward; 35 of 36 full-recipe output targets remain
++byte-identical. The entire original/new recipe is replayed in memory, and all
++inverses must restore the foundation. Map/campaign targets are not emitted as
++payloads. Only the changed EDCT is written under feature-payload/; all other data
++remain in the retained base/recipe, including the reviewed FX closure.
++
++Every input and emitted output/receipt is read back. Failures retain partials
++without a valid success receipt; postpublication readback failure quarantines
++the receipt. This is ordinary fault detection, not hostile-host authentication.
++
++## Tests and admission
++
++Set DLVA_ROCSS_RULER_INPUTS to an explicit private plan, then run:
++`python -I -S -B -m unittest discover -s tests -p test_rocss_ruler_cleanup.py -v`.
++Missing fixtures are explicit skips. Fifteen source cases check exact source
++semantics/role/zero guards, untouched old programs, no unrelated authority import,
++duplicate/competing writers, both text dependencies, required education, recipe
++preservation, protected outputs and write-corruption failures.
++
++The sole integrator admits the source and creates/readback-seals a separate full
++candidate using the emitted recipe and explicit existing providers. This output
++is not a full build, install or native pass. It retains the previous recipe's
++233-byte context and its lifecycle/London/I-03 composition gate. Do not activate
++this recipe alone or overwrite a protected test candidate.
++
++Native tests must establish parser acceptance and one callback per intended
++event; leader-only eligibility with subject/heir controls; positive/zero trait
++levels and gradual removal; retained positive-acquisition ordering; actual
++loyalty/morale/security effects; AI/player parity; and full-process save/reload
++followed by another eligible callback. No test API or persistence facility is
++invented. Previous candidate observations do not qualify the changed trait table.
++
++Other title/asset/Thorn, education/aging/calendar, context/recruitment/revolt,
++FX/shoreline and full-combat gates remain. Source rollback selects a preserved
++full build or a fresh recipe without this refinement. It does not restore points
++already removed in a save or guarantee old-save interchangeability. No canonical,
++installed, shared-library, runtime, save, cache, city/castle or registry changes
++are performed by this tool.

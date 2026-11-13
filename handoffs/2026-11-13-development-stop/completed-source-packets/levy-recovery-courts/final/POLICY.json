@@ -1,0 +1,146 @@
+{
+  "schema": "dlva-five-levy-repair-policy/1",
+  "source_status": "EXPERIMENT_SOURCE_ONLY_NATIVE_UNQUALIFIED",
+  "selected_unit_types": [
+    "Native Levy Archers",
+    "Nile Bow Levy",
+    "Sudanese Levy Javelinmen",
+    "Innu Levy Archers",
+    "Nubian Levy Spearmen"
+  ],
+  "building": "core_building",
+  "city_levels": [
+    "wooden_pallisade",
+    "wooden_wall",
+    "stone_wall",
+    "large_stone_wall",
+    "huge_stone_wall"
+  ],
+  "pool": {
+    "keyword": "retrain_pool",
+    "initial": "1",
+    "refill_per_turn": "0.25",
+    "cap": "1",
+    "experience": "0"
+  },
+  "native_activation": false,
+  "new_recruitment_allowed": false,
+  "EE_Peasants_included": false,
+  "units": {
+    "Native Levy Archers": {
+      "definition_sha256": "8217fb8936d17c1ec84bf0f5c2ce6dcb17d5e768249fbc201110ddda4ddac0bc",
+      "factions": [
+        "slave",
+        "mayans"
+      ],
+      "nominal_men": 56,
+      "recruitment_value": 585,
+      "upkeep": 58,
+      "stat_cost_fields": [
+        "1",
+        "585",
+        "58",
+        "65",
+        "50",
+        "230",
+        "4",
+        "50"
+      ]
+    },
+    "Nile Bow Levy": {
+      "definition_sha256": "bf0df514ea0ab835246d08916af4c22b797cef556fc971bcb2c89a3c6ec8190f",
+      "factions": [
+        "slave"
+      ],
+      "nominal_men": 56,
+      "recruitment_value": 600,
+      "upkeep": 60,
+      "stat_cost_fields": [
+        "1",
+        "600",
+        "60",
+        "65",
+        "50",
+        "575",
+        "4",
+        "110"
+      ]
+    },
+    "Sudanese Levy Javelinmen": {
+      "definition_sha256": "2906fd6362f84af2d8135677b2d552bc2318ec6c653e10486cfecc1b425e5def",
+      "factions": [
+        "slave"
+      ],
+      "nominal_men": 56,
+      "recruitment_value": 465,
+      "upkeep": 46,
+      "stat_cost_fields": [
+        "1",
+        "465",
+        "46",
+        "65",
+        "50",
+        "175",
+        "4",
+        "80"
+      ]
+    },
+    "Innu Levy Archers": {
+      "definition_sha256": "a7f37ee1f096882ce45b4cf22c8441c319c388eb7fff43ece5e956fbff70fbc8",
+      "factions": [
+        "dlva_innu"
+      ],
+      "nominal_men": 56,
+      "recruitment_value": 585,
+      "upkeep": 58,
+      "stat_cost_fields": [
+        "1",
+        "585",
+        "58",
+        "65",
+        "50",
+        "230",
+        "4",
+        "50"
+      ]
+    },
+    "Nubian Levy Spearmen": {
+      "definition_sha256": "ee3da44eb30a0469917bae5074a4d6129207a2382ec0093f3002cb14f2fada98",
+      "factions": [
+        "slave"
+      ],
+      "nominal_men": 72,
+      "recruitment_value": 590,
+      "upkeep": 59,
+      "stat_cost_fields": [
+        "1",
+        "590",
+        "59",
+        "85",
+        "65",
+        "330",
+        "4",
+        "100"
+      ]
+    }
+  },
+  "expected_current_companies": {
+    "Native Levy Archers": 537,
+    "Nile Bow Levy": 14,
+    "Sudanese Levy Javelinmen": 70,
+    "Innu Levy Archers": 2,
+    "Nubian Levy Spearmen": 10
+  },
+  "scope_rationale": "Repair existing admitted BASIC companies without granting new recruitment or more starting units. Five exact types only; preserve all ordinary pools, governors, slots, free upkeep, attributes, unit stats, costs, owners and all 503 unit definitions. Use every existing civil core level so upgrading the core does not remove this source route. No castle route is selected.",
+  "budget_policy": "No new starting allocation, treasury debit, free-upkeep change or discount. All eight EDU stat_cost fields remain unchanged. Actual retraining charges, strength/pool fractions and AI use must be measured later.",
+  "cadence": "A provisional nominal 0.25 pool per campaign turn, not a certified annual rate. The current source calendar remains 0.50; target four-turns-per-year is unqualified. Do not silently retime pools or events.",
+  "eligibility": "Explicit source EDU ownership only. A retrain entry still needs an existing eligible unit, held core and native eligibility. Construction/governor predicates are not bypassed. Physical/role qualification remains inherited for the same unit/scene; no new artwork or historical identity is asserted.",
+  "non_effects": [
+    "No commander or bodyguard creation",
+    "No family, ownership, capital, calendar, selection or map change",
+    "No global replenishment script",
+    "No type conversion or equipment-upgrade toggle",
+    "No source library, live build or save edits"
+  ],
+  "engine_gate": "Maintainer documents retrain_pool; protected executable identity is only taken from the sealed plan. Actual keyword support/eligibility/charges/reload have NOT been observed on that engine."
+}

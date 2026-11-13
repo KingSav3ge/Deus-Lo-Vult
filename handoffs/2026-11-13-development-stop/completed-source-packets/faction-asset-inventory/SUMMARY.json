@@ -1,0 +1,58 @@
+{
+  "schema": "dlva-faction-asset-id-dependency-summary/1",
+  "status": "INVENTORY_COMPLETE_NATIVE_MIGRATION_TARGETS_PENDING",
+  "catalogue_ref": "fd8265efb6c470f3bb40b5c726ec745ebc43dc29",
+  "catalogue_path": "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-02\\task\\fp-standard-faction-ids-20261112\\proposal\\config\\faction-id-aliases-v1.json",
+  "catalogue_pin": {
+    "bytes": 976536,
+    "sha256": "4f2bf52bc3efcb5b49881dd7cfbcc079cee3c6f308f5af63547ddd421ecec964"
+  },
+  "catalogue_is_aliases_first_not_final_native_migration": true,
+  "native_keys": 93,
+  "candidate_key_changes": 44,
+  "model_records": 995,
+  "unit_definitions": 503,
+  "provider_references": 16580,
+  "provider_status_counts": {
+    "NO_EXACT_PROVIDER_IN_CAPTURED_INPUTS": 5221,
+    "PROVIDER_LISTED": 11359
+  },
+  "case_variant_reference_count": 3531,
+  "staged_assets_rehashed": 222,
+  "source_files_read": 303,
+  "model_references_missing_from_EDU_graph": [],
+  "target_namespace_overlap_hazards": [
+    {
+      "old_key": "dlva_spain_formed",
+      "candidate": "spain",
+      "candidate_is_another_current_native_key": true
+    },
+    {
+      "old_key": "dlva_timurid_empire",
+      "candidate": "timurids",
+      "candidate_is_another_current_native_key": true
+    },
+    {
+      "old_key": "dlva_russia_formed",
+      "candidate": "russia",
+      "candidate_is_another_current_native_key": true
+    }
+  ],
+  "case_and_format_rules": [
+    "Preserve observed key/path case until Factions specifies exact canonical spellings and engine handling is tested.",
+    "Case-fold joins in this inventory are candidates for review, not evidence of engine case insensitivity.",
+    "BMDB is length-prefixed Latin-1 serialization; faction tag byte lengths must be updated by its parser/writer.",
+    "Banner XML faction spellings include title-case forms; keep those observations distinct from lower-case EDU ownership.",
+    "EDU dictionary/unit/model IDs are separate from faction IDs. Shared texture/model filenames must not be blindly rewritten.",
+    "Implicit UI paths are faction directories plus dictionary filenames, not proof that a fallback or a compiled texture resolves.",
+    "Cycles/overlaps require simultaneous namespace migration and collision checks, not cascading string replacements."
+  ],
+  "exclusions": [
+    "No movie-field write or movie/consumer inventory.",
+    "No scripts, save records, engine binaries, installed target, live logs or protection controls inspected.",
+    "No global native consumer closure, complete rendering graph, historical acceptance or engine-key admissibility claimed.",
+    "No raw model, texture, UI, library or production file rewritten or copied."
+  ],
+  "next_required_input": "Factions final native/display migration map and exact target source pins, with asset-component ownership boundaries. Current project IDs are not final native approval.",
+  "castle_asset_obligation": "Separate request received at task-3/priority-castles-1180-27/ASSETS-REQUEST-THREE-CASTLES.json; reviewed in a distinct packet, not included here."
+}

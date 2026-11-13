@@ -1,0 +1,38 @@
+{
+  "commands": [
+    {
+      "command": [
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "apply",
+        "--no-index",
+        "--check",
+        "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-2\\rocss-ruler-cleanup-20261112\\ROCSS-RULER-CLEANUP.patch"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "apply",
+        "--no-index",
+        "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-2\\rocss-ruler-cleanup-20261112\\ROCSS-RULER-CLEANUP.patch"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "postimages": [
+    "tools/stage_rocss_ruler_cleanup.py",
+    "tests/test_rocss_ruler_cleanup.py",
+    "docs/ROCSS-RULER-CLEANUP.md"
+  ],
+  "patch_bytes": 29802,
+  "patch_sha256": "d790e728fa60ff5b696e63098811d3e59f033da7f53ed7d3c10953f66f65d561"
+}

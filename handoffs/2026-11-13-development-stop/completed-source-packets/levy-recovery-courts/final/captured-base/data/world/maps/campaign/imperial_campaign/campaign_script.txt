@@ -1,0 +1,15 @@
+script
+
+monitor_event PreFactionTurnStart FactionIsLocal
+
+	set_event_counter is_the_ai 0
+	
+end_monitor
+
+monitor_event PreFactionTurnStart not FactionIsLocal
+
+	set_event_counter is_the_ai 1
+	
+end_monitor   
+
+end_script

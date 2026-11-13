@@ -1,0 +1,4203 @@
+diff --git a/tools/campaigns1180_courts/reconcile_1180_courts.py b/tools/campaigns1180_courts/reconcile_1180_courts.py
+new file mode 100644
+--- /dev/null
++++ b/tools/campaigns1180_courts/reconcile_1180_courts.py
+@@ -0,0 +1,135 @@
++"""Join the existing historical research to a pinned campaign without creating actors."""
++from collections import Counter
++import copy
++import hashlib
++import json
++from pathlib import Path
++import re
++import types
++
++
++def meta(raw):
++    return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
++
++
++def need(ok, message):
++    if not ok:
++        raise ValueError(message)
++
++
++def join(contract, decisions, parser, scene, ledger):
++    commands = contract['commands']
++    blocks = parser.faction_blocks(scene)
++    selection = parser.selection(scene)
++    need(len({c['canonical_id'] for c in commands}) == len(commands), 'Duplicate research command')
++    need(set(blocks) == {c['canonical_id'] for c in commands}, 'Campaign/research actor roster differs')
++    safe_ids = decisions['first_safe_correction_set']['catalogue_person_ids']
++    need(len(safe_ids) == len(set(safe_ids)), 'Duplicate safe research identity')
++    people = {p['person_id']: p for p in contract['people']}
++    need(len(people) == len(contract['people']), 'Duplicate research person')
++    need(set(safe_ids) <= set(people), 'Missing safe identity')
++    for person in contract['people']:
++        need(person['engine_actor_ref'] is None and person['native_identity_admitted'] is False,
++             'Unexpected native research binding')
++    for person_id in safe_ids:
++        need(people[person_id]['admission_lane'] == 'SAFE_ADDITIVE_RESEARCH_METADATA', 'Held person entered safe lane')
++    rows = []
++    originals = 0
++    for command in commands:
++        owner = command['canonical_id']
++        need(selection[owner] == command['selection_class'], 'Native selection classification drift')
++        actual_headers = Counter(c['raw'].splitlines()[0].decode('cp1252')
++                                 for c in parser.character_records(blocks[owner]['raw'], blocks[owner]['start']))
++        for header in command['native_character_headers']:
++            need(actual_headers[header['header']] == 1, 'Original faction character header missing/duplicated: ' + owner)
++            need(hashlib.sha256(header['header'].encode()).hexdigest() == header['sha256'], 'Historical header pin differs')
++            originals += 1
++        rows.append({
++            'actor_id': owner, 'display_label': command['display_label'],
++            'native_selection_class': selection[owner],
++            'selection_is_not_major_minor_authority': True,
++            'source_original_headers': copy.deepcopy(command['native_character_headers']),
++            'safe_research_people': [p for p in command['reviewed_person_contexts'] if p in safe_ids],
++            'held_or_other_research_people': [p for p in command['reviewed_person_contexts'] if p not in safe_ids],
++            'native_actor_assignments': [], 'historical_identity_of_source_headers_qualified': False,
++        })
++    need(originals == 65, 'Expected 65 original source character headers')
++    index = {r['region']: r for r in ledger}
++    need(len(index) == len(ledger), 'Duplicate campaign ledger region')
++    seat_rows = []
++    for candidate in contract['seat_candidates']:
++        old = candidate['current_authored_profile_join']['row']
++        current = index.get(old['region'])
++        exact = current is not None and current['owner'] == old['owner'] and current['xy'] == old['city_game_xy']
++        seat_rows.append({'region': old['region'], 'owner': old['owner'], 'xy': old['city_game_xy'],
++                          'current_scene_ledger_fields_exact': exact,
++                          'candidate': copy.deepcopy(candidate), 'capital_assignment': None,
++                          'native_region_ID_inferred': False})
++    safe = [copy.deepcopy(people[p]) for p in safe_ids]
++    return {
++        'schema': 'dlva-1180-campaign-court-research-view/1',
++        'status': 'SOURCE_RESEARCH_VIEW_NOT_NATIVE_ACTOR_OR_REGISTRY_ADMISSION',
++        'opening': copy.deepcopy(contract['opening']),
++        'commands': rows, 'safe_people': safe,
++        'date_decision_lane': copy.deepcopy(decisions['opening_date_decisions']),
++        'evidence_holds': copy.deepcopy(decisions['evidence_holds']),
++        'seat_joins': seat_rows, 'cited_parentage_edges_in_owner_contract': len(contract['parentage_edges']),
++        'parentage_or_family_records_created': 0, 'original_headers_joined': originals,
++        'engine_actor_assignments': [], 'capital_assignments': [], 'native_effects': [],
++        'native_activation': False, 'complete_family_certifications': 0,
++        'research_sources': copy.deepcopy(contract['sources']),
++    }
++
++
++def run(inputs, output):
++    config_path = Path(inputs)
++    held = {config_path: config_path.read_bytes()}
++    cfg = json.loads(held[config_path])
++    need(cfg['schema'] == 'dlva-1180-court-join-inputs/1', 'Unknown court join inputs')
++    def read(pin):
++        path = Path(pin['path']); raw = path.read_bytes()
++        need(meta(raw) == {k: pin[k] for k in ('bytes', 'sha256')}, 'Court input drift: ' + str(path))
++        held[path] = raw
++        return raw
++    docs = {n: read(pin) for n, pin in cfg['inputs'].items()}
++    contract = json.loads(docs['contract'])
++    decisions = json.loads(docs['decisions'])
++    need(decisions['contract_sha256'] == meta(docs['contract'])['sha256'], 'Decision/contract join differs')
++    source = Path(cfg['nominated_authored_source'])
++    for pin in contract['source_pins']:
++        read({'path': str(source / pin['path']), **{k: pin[k] for k in ('bytes', 'sha256')}})
++    parser = types.ModuleType('court_source_parser')
++    exec(compile(docs['parser'], cfg['inputs']['parser']['path'], 'exec'), parser.__dict__)
++    report = join(contract, decisions, parser, docs['scene'], json.loads(docs['ledger']))
++    need(len(report['safe_people']) == 56 and len(report['commands']) == 93, 'Expected exact research view counts')
++    need(len(report['date_decision_lane']) == 7 and len(report['evidence_holds']) == 8, 'Historical holds differ')
++    report['source_binding'] = {'scene': meta(docs['scene']), 'owner_contract': meta(docs['contract']),
++                                'all_ten_nominated_authored_inputs_exact': True,
++                                'source_is_immutable_integration_copy_not_installed_or_current_Main': True}
++    output = Path(output); output.mkdir()
++    def write(name, value):
++        raw = (json.dumps(value, indent=2) + '\n').encode()
++        with (output / name).open('xb') as stream: need(stream.write(raw) == len(raw), 'Short court report write')
++        need((output / name).read_bytes() == raw, 'Court report readback differs')
++        return meta(raw)
++    report_pin = write('COURTS.json', report)
++    for path, raw in held.items(): need(path.read_bytes() == raw, 'Court source changed before publication')
++    write('SOURCE-RECEIPT.json', {
++        'schema': 'dlva-1180-court-join-receipt/1', 'status': 'SOURCE_RECONCILIATION_NATIVE_UNQUALIFIED',
++        'producer': meta(Path(__file__).read_bytes()), 'outputs': {'COURTS.json': report_pin},
++        'inputs': [{'path': str(p), **meta(raw)} for p, raw in sorted(held.items(), key=lambda x: str(x[0]))],
++        'historical_registry_or_native_files_changed': False, 'native_tests': 0})
++    return report
++
++
++if __name__ == '__main__':
++    import argparse
++    ap = argparse.ArgumentParser(description=__doc__)
++    ap.add_argument('--inputs', required=True); ap.add_argument('--output-new', required=True)
++    args = ap.parse_args()
++    result = run(args.inputs, args.output_new)
++    print(json.dumps({'commands': len(result['commands']), 'safe_people': len(result['safe_people']),
++                      'original_headers': result['original_headers_joined'],
++                      'seat_joins_exact': sum(x['current_scene_ledger_fields_exact'] for x in result['seat_joins']),
++                      'date_holds': len(result['date_decision_lane']), 'evidence_holds': len(result['evidence_holds']),
++                      'native_mutations': 0}, indent=2))
+diff --git a/tools/campaigns1180_courts/test_1180_courts.py b/tools/campaigns1180_courts/test_1180_courts.py
+new file mode 100644
+--- /dev/null
++++ b/tools/campaigns1180_courts/test_1180_courts.py
+@@ -0,0 +1,93 @@
++import copy
++import importlib.util
++import json
++from pathlib import Path
++import sys
++import types
++import unittest
++
++HERE = Path(__file__).resolve().parent
++INPUTS = HERE / 'COURT-INPUTS.json'
++if '--inputs' in sys.argv:
++    at = sys.argv.index('--inputs'); INPUTS = Path(sys.argv[at + 1]); del sys.argv[at:at + 2]
++spec = importlib.util.spec_from_file_location('court_join', HERE / 'reconcile_1180_courts.py')
++tool = importlib.util.module_from_spec(spec); spec.loader.exec_module(tool)
++
++
++class CourtJoinTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cfg = json.loads(INPUTS.read_bytes())
++        docs = {}
++        for name, pin in cfg['inputs'].items():
++            raw = Path(pin['path']).read_bytes()
++            assert tool.meta(raw) == {k: pin[k] for k in ('bytes', 'sha256')}
++            docs[name] = raw
++        cls.contract = json.loads(docs['contract']); cls.decisions = json.loads(docs['decisions'])
++        cls.scene = docs['scene']; cls.ledger = json.loads(docs['ledger'])
++        cls.parser = types.ModuleType('test_court_parser')
++        exec(compile(docs['parser'], cfg['inputs']['parser']['path'], 'exec'), cls.parser.__dict__)
++
++    def test_actual_93_commands_65_headers_56_safe_people_and_seven_seats(self):
++        r = tool.join(self.contract, self.decisions, self.parser, self.scene, self.ledger)
++        self.assertEqual((len(r['commands']), r['original_headers_joined'], len(r['safe_people'])), (93, 65, 56))
++        self.assertEqual(sum(s['current_scene_ledger_fields_exact'] for s in r['seat_joins']), 7)
++        self.assertEqual((len(r['date_decision_lane']), len(r['evidence_holds'])), (7, 8))
++        self.assertEqual(r['engine_actor_assignments'], [])
++        self.assertEqual(r['capital_assignments'], [])
++        self.assertEqual(r['parentage_or_family_records_created'], 0)
++
++    def test_native_identity_assignment_rejected(self):
++        c = copy.deepcopy(self.contract); c['people'][0]['engine_actor_ref'] = 'Alan'
++        with self.assertRaises(ValueError): tool.join(c, self.decisions, self.parser, self.scene, self.ledger)
++
++    def test_original_character_state_header_change_rejected(self):
++        changed = self.scene.replace(b'Alan, named character, male, leader, age 35',
++                                     b'Alan, named character, male, leader, age 36', 1)
++        self.assertNotEqual(changed, self.scene)
++        with self.assertRaises(ValueError): tool.join(self.contract, self.decisions, self.parser, changed, self.ledger)
++
++    def test_roster_or_selection_drift_rejected(self):
++        for field in ['canonical_id', 'selection_class']:
++            with self.subTest(field=field), self.assertRaises(ValueError):
++                c = copy.deepcopy(self.contract); c['commands'][0][field] = 'unreviewed'
++                tool.join(c, self.decisions, self.parser, self.scene, self.ledger)
++
++    def test_duplicate_or_held_safe_identity_rejected(self):
++        for duplicate in [True, False]:
++            with self.subTest(duplicate=duplicate), self.assertRaises(ValueError):
++                d = copy.deepcopy(self.decisions)
++                ids = d['first_safe_correction_set']['catalogue_person_ids']
++                held = next(p['person_id'] for p in self.contract['people'] if p['admission_lane'] != 'SAFE_ADDITIVE_RESEARCH_METADATA')
++                ids.append(ids[0] if duplicate else held)
++                tool.join(self.contract, d, self.parser, self.scene, self.ledger)
++
++    def test_seat_drift_becomes_hold_and_never_assigns_capital(self):
++        ledger = copy.deepcopy(self.ledger)
++        candidate = self.contract['seat_candidates'][0]['current_authored_profile_join']['row']
++        next(row for row in ledger if row['region'] == candidate['region'])['xy'][0] += 1
++        r = tool.join(self.contract, self.decisions, self.parser, self.scene, ledger)
++        self.assertEqual(sum(s['current_scene_ledger_fields_exact'] for s in r['seat_joins']), 6)
++        self.assertEqual(r['capital_assignments'], [])
++
++    def test_research_chronology_and_source_qualifiers_preserved(self):
++        r = tool.join(self.contract, self.decisions, self.parser, self.scene, self.ledger)
++        for person in r['safe_people']:
++            source = next(p for p in self.contract['people'] if p['person_id'] == person['person_id'])
++            self.assertEqual(person, source)
++            self.assertIsNone(person['engine_actor_ref'])
++        self.assertEqual(r['date_decision_lane'], self.decisions['opening_date_decisions'])
++        self.assertEqual(r['research_sources'], self.contract['sources'])
++
++    def test_read_only_deterministic_and_no_automatic_family_tree(self):
++        c = copy.deepcopy(self.contract); d = copy.deepcopy(self.decisions)
++        a = tool.join(c, d, self.parser, self.scene, self.ledger)
++        b = tool.join(c, d, self.parser, self.scene, self.ledger)
++        self.assertEqual(a, b)
++        self.assertEqual(c, self.contract); self.assertEqual(d, self.decisions)
++        self.assertEqual(a['complete_family_certifications'], 0)
++        self.assertEqual(a['native_effects'], [])
++
++
++if __name__ == '__main__':
++    unittest.main(verbosity=2)
+diff --git a/campaigns/1180-reviewed-courts/COURTS.json b/campaigns/1180-reviewed-courts/COURTS.json
+new file mode 100644
+--- /dev/null
++++ b/campaigns/1180-reviewed-courts/COURTS.json
+@@ -0,0 +1,3950 @@
++{
++  "schema": "dlva-1180-campaign-court-research-view/1",
++  "status": "SOURCE_RESEARCH_VIEW_NOT_NATIVE_ACTOR_OR_REGISTRY_ADMISSION",
++  "opening": {
++    "year": 1180,
++    "season": "summer",
++    "exact_date": null,
++    "age_review_window": [
++      "1180-06-01",
++      "1180-08-31"
++    ],
++    "window_is_not_official_start": true
++  },
++  "commands": [
++    {
++      "actor_id": "england",
++      "display_label": "England - Kingdom of England",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAlan, named character, male, leader, age 35, x 2330, y 1127",
++          "sha256": "3e8347c4616704fdb429295313881a8aa321fc564288a61aadcbc4e0f2333ae0",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [
++        "henry_ii",
++        "henry_young",
++        "eleanor_aquitaine",
++        "richard_henry_son",
++        "geoffrey_henry_son",
++        "john_henry_son",
++        "william_henry_son",
++        "geoffrey_v_anjou",
++        "matilda_empress",
++        "eleanor_castile",
++        "joan_sicily",
++        "hugh_lacy",
++        "john_courcy",
++        "william_marshal"
++      ],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "france",
++      "display_label": "France - Kingdom of France",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAlain, named character, male, leader, age 35, x 2378, y 1082",
++          "sha256": "a6b699c95aca2170cefcdfc6b5d7621213fad3e73195836bd038901a36316527",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [
++        "adela_champagne"
++      ],
++      "held_or_other_research_people": [
++        "louis_vii",
++        "philip_ii"
++      ],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "hre",
++      "display_label": "Holy Roman Empire",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAdolf, named character, male, leader, age 35, x 2489, y 1046",
++          "sha256": "8dec472dcfb2969f3d4db9f6131844dd70abea06e63eaec2bc8e0f168627a2b6",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [
++        "frederick_barbarossa",
++        "henry_vi",
++        "beatrix_burgundy"
++      ],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "spain",
++      "display_label": "Castile - Kingdom of Castile",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAbel, named character, male, leader, age 35, x 2327, y 969",
++          "sha256": "04f4dbd407bb2e99cca38fa74daf50fb587565ea59ac9e455d588297353ea09c",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [
++        "eleanor_castile",
++        "alfonso_viii",
++        "sancho_iii_castile",
++        "blanca_navarre"
++      ],
++      "held_or_other_research_people": [
++        "sancho_castile_1181"
++      ],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "venice",
++      "display_label": "Venice - Republic of Venice",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAlberto, named character, male, leader, age 35, x 2556, y 1026",
++          "sha256": "bfb83c257dec6cb19465bfe2715325c1bf75acfc827e3500eb426c447566b186",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "sicily",
++      "display_label": "Sicily - Kingdom of Sicily",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAdemaro, named character, male, leader, age 35, x 2625, y 876",
++          "sha256": "511b5356f0213af2ba6da63ea1a16453714f52e61c91edb85e4a4cb9c9fa2ec6",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [
++        "joan_sicily",
++        "william_ii_sicily",
++        "william_i_sicily",
++        "margaret_navarre",
++        "constance_sicily",
++        "tancred_lecce",
++        "margaritus_brindisi"
++      ],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "milan",
++      "display_label": "Lombard League - League of Lombard Communes",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAdelmo, named character, male, leader, age 35, x 2493, y 1023",
++          "sha256": "559938bd2edc95dab47d999ed2ef2aaf3deb42a7f51abb6398a403b4e128274d",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "scotland",
++      "display_label": "Scotland - Kingdom of Scotland",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAmlaib, named character, male, leader, age 35, x 2260, y 1270",
++          "sha256": "9006f57496ec4251efcba5bd4a0b599f94f5cddc771a72499537f1fee921567d",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [
++        "william_scotland",
++        "malcolm_iv",
++        "ermengarde_beaumont"
++      ],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "byzantium",
++      "display_label": "Byzantium - Byzantine Empire",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAdrianos, named character, male, leader, age 35, x 2662, y 951",
++          "sha256": "e415b56b789b217befb23b3aded9af9a0a4ac6e6a8a63b691e3765c12af8fa9f",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [
++        "manuel_i",
++        "alexios_ii",
++        "maria_antioch"
++      ],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "russia",
++      "display_label": "Novgorod - Republic of Novgorod",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAleksandr, named character, male, leader, age 35, x 2682, y 1243",
++          "sha256": "d93a86f08d61d0f460cb7cfec4d5fc2aa3d37e4cfa4921e76d77d9e23db0197d",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "moors",
++      "display_label": "Almohads - Almohad Caliphate",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tA_id, named character, male, leader, age 35, x 2387, y 919",
++          "sha256": "a08e548be41b774c7092e0aeb15d4d72e143f5237e9be812298cb568ab35ddcb",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "turks",
++      "display_label": "Rum - Sultanate of Rum",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAbi, named character, male, leader, age 35, x 2864, y 926",
++          "sha256": "1a7d9eb2963fd91e3f29340ae8e0cb15c18432dd889025d9104ac5f8f815da31",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "egypt",
++      "display_label": "Ayyubids - Ayyubid Sultanate",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAbu_Ahmad, named character, male, leader, age 35, x 2946, y 843",
++          "sha256": "4eef802d8fe2b6262ff4f9aa1a7f8a00f99e3f9c77200ebf0629b01192f1dbed",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [
++        "saladin",
++        "al_afdal_ali",
++        "taqi_umar"
++      ],
++      "held_or_other_research_people": [
++        "najm_ayyub",
++        "turan_shah"
++      ],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "denmark",
++      "display_label": "Denmark - Kingdom of Denmark",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAbel, named character, male, leader, age 35, x 2474, y 1194",
++          "sha256": "5780413b2f575353d0658aee8e27023cb23d5fda60f44aaa15c7cef57d90fbcc",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "portugal",
++      "display_label": "Portugal - Kingdom of Portugal",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAfonso, named character, male, leader, age 35, x 2263, y 954",
++          "sha256": "afc250ec89784efe699fe1409762987875c9be02b0d3d00e326acb0677cf8dd3",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [
++        "afonso_i",
++        "sancho_i_portugal",
++        "dulce_aragon"
++      ],
++      "held_or_other_research_people": [
++        "mafalda_savoy"
++      ],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "poland",
++      "display_label": "Poland - Polish Principalities",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAlbert, named character, male, leader, age 35, x 2529, y 1122",
++          "sha256": "350b301e5f39d886c94d108f8e7af4598fb01f69e1a618ff23cde81b2deefd43",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "hungary",
++      "display_label": "Hungary - Kingdom of Hungary",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAbony, named character, male, leader, age 35, x 2609, y 1053",
++          "sha256": "18b1072a42c73853ca0f0b133e33ab1718d3401b501904f4f956fa0e1b68f4c3",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "papal_states",
++      "display_label": "Papal States",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAlexander_III, named character, male, leader, age 35, x 2559, y 960",
++          "sha256": "6abe00c8695522db2b3d9d57c50602d826dd0deff504fbb63465c95f466bdb55",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "aztecs",
++      "display_label": "Mexica - Mexica Communities",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "mongols",
++      "display_label": "Mongols - Mongol Communities",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "timurids",
++      "display_label": "Georgia - Kingdom of Georgia",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAdarnase, named character, male, leader, age 35, x 2987, y 967",
++          "sha256": "677ed6205d88e603367369d486973ecaa26c3a60c659f4bdfb070803681a34c4",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "slave",
++      "display_label": "Independent Forces",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "flanders",
++      "display_label": "Flanders - County of Flanders",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAdam, named character, male, leader, age 35, x 2412, y 1112",
++          "sha256": "4cea66f4e4073b48c530d0c35eeb1db0b02ff1bfe635e9328377931132decf56",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "kiev",
++      "display_label": "Kyiv - Principality of Kyiv",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "ireland",
++      "display_label": "Ireland - Irish Kingdoms",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAdhamh, named character, male, leader, age 35, x 2238, y 1157",
++          "sha256": "97272edca7052cc1126903b379f48cac45d5655bb358d99c81f28895b93cbda0",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [
++        "hugh_lacy",
++        "john_courcy"
++      ],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "lit",
++      "display_label": "Lithuania - Lithuanian Communities",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAlgimantas, named character, male, leader, age 35, x 2608, y 1151",
++          "sha256": "1b16cd4a63b7f3677c1d522ff1f39f8e534ff9f924825073de7dd7c027f118e8",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "teutons",
++      "display_label": "Teutonic Order",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "elo",
++      "display_label": "Jerusalem - Kingdom of Jerusalem",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAlain, named character, male, leader, age 35, x 2938, y 814",
++          "sha256": "62cd42d8023b56c93af892d94a17aaab052bcaeaf5fb334055f6f84c9cf7a5fc",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [
++        "baldwin_iv",
++        "sibylla_jerusalem",
++        "baldwin_v",
++        "guy_lusignan",
++        "william_montferrat",
++        "amalric_i",
++        "agnes_courtenay",
++        "joscelin_courtenay"
++      ],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "armenia",
++      "display_label": "Cilicia - Armenian Principality of Cilicia",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "hedjaz",
++      "display_label": "Hejaz - Hejazi Communities",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "norway",
++      "display_label": "Norway - Kingdom of Norway",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAnund, named character, male, leader, age 35, x 2395, y 1293",
++          "sha256": "091de1a171e114cebcb5f57889a1c0b72679eb21cdece951f3b60a0cb0fb2bed",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "antioch",
++      "display_label": "Antioch - Principality of Antioch",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAdam, named character, male, leader, age 35, x 2938, y 859",
++          "sha256": "35cdc4b823110ca0d0db15656ff19404d33d83a758fdb8a3aea07305b4171f40",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "apachean",
++      "display_label": "Apachean - Apachean Communities",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "aragon",
++      "display_label": "Aragon - Crown of Aragon",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAlan, named character, male, leader, age 35, x 2418, y 978",
++          "sha256": "d640897a1e8918efb134f65ce17bd688a91285d7fab3ed34cd6b2dfadd8fb958",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [
++        "alfonso_ii_aragon",
++        "sancha_aragon",
++        "peter_ii_aragon",
++        "ramon_berenguer_iv_provence",
++        "guillem_ramon_montcada",
++        "guillem_torroja"
++      ],
++      "held_or_other_research_people": [
++        "ramon_torroja"
++      ],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "barons_alliance",
++      "display_label": "English Barons - Baronial Alliance",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "berbers",
++      "display_label": "Berbers - Berber Communities",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "bulgaria",
++      "display_label": "Bulgaria - Bulgarian Realms",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "chichimeca",
++      "display_label": "Chichimeca - Chichimec Communities",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "cumans",
++      "display_label": "Cumans - Cuman Confederations",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "kalmar_union",
++      "display_label": "Kalmar Union",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "karaman",
++      "display_label": "Karaman - Karamanid Beylik",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "kwarezm",
++      "display_label": "Khwarazm - Khwarazmian State",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "makuria",
++      "display_label": "Makuria - Kingdom of Makuria",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "mayans",
++      "display_label": "Maya - Maya Communities",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAcan, named character, male, leader, age 35, x 1103, y 560",
++          "sha256": "801fda70503ec18954e5aff8dcc682b033958da5af5e52246c4515578f29b249",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "miskito",
++      "display_label": "Miskito - Miskito Communities",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "moscow",
++      "display_label": "Moscow - Principality of Moscow",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "persians",
++      "display_label": "Persia - Persian States",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "tarascans",
++      "display_label": "Pur\u00e9pecha - Pur\u00e9pecha Communities",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "tlaxcalans",
++      "display_label": "Tlaxcala - Tlaxcalan Communities",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "utes",
++      "display_label": "Ute - Ute Communities",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "vladimir",
++      "display_label": "Vladimir-Suzdal - Principality of Vladimir-Suzdal",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "wales",
++      "display_label": "Wales - Welsh Principalities",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAdaf, named character, male, leader, age 35, x 2265, y 1154",
++          "sha256": "2a60ec76a2e6931caaeaa6c73ee45c05b83e2c2f4e0b927a42358f028f23f4f3",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "dlva_spain_formed",
++      "display_label": "Spain - Spanish Composite Monarchy",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "kingdom_of_leon",
++      "display_label": "Leon - Kingdom of Leon",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAfonso, named character, male, leader, age 35, x 2256, y 987",
++          "sha256": "b64e0d51ea950e4b4ca737ca5f8094a0b741d94eeb58c4bbdd5982e8c4aebfa4",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [
++        "fernando_ii_leon",
++        "alfonso_ix",
++        "urraca_portugal",
++        "teresa_traba"
++      ],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "kingdom_of_navarre",
++      "display_label": "Navarre - Kingdom of Navarre",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAbel, named character, male, leader, age 35, x 2354, y 976",
++          "sha256": "764b880a0e3853e740d30082be95fcb37a711693444fb318156e5b5681cca840",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [
++        "sancho_vi",
++        "sancha_navarre",
++        "sancho_vii",
++        "berengaria_navarre"
++      ],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "dlva_timurid_empire",
++      "display_label": "Timurids - Timurid Empire",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "dlva_russia_formed",
++      "display_label": "Russia - Tsardom of Russia",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "dlva_cahokia",
++      "display_label": "Cahokia - Cahokia Polity",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAcacitli, named character, male, leader, age 35, x 1094, y 803",
++          "sha256": "256fd56057bdfbdf891dfca2f6d9243d11ffc4ae24cebd3772960f767203e9d3",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "dlva_caddo",
++      "display_label": "Caddo - Caddo Communities",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAcacitli, named character, male, leader, age 35, x 1045, y 756",
++          "sha256": "66f39cbe7bd2f304ddea19e71220c524cdba69a51be5d68743912dc89a55b2e0",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "dlva_wichita",
++      "display_label": "Wichita - Ancestral Wichita Communities",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAcacitli, named character, male, leader, age 35, x 989, y 772",
++          "sha256": "c94544962b1bc7773a97495738632ec35a9c196cd02f302f86ad909fd11d938f",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "dlva_pawnee",
++      "display_label": "Pawnee - Ancestral Pawnee Communities",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAcacitli, named character, male, leader, age 35, x 984, y 947",
++          "sha256": "ff6f164866910428252b70d883540d78306c966286afed014eed233ac67088ec",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "dlva_pueblo",
++      "display_label": "Pueblo - Ancestral Pueblo Communities",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAcacitli, named character, male, leader, age 35, x 869, y 754",
++          "sha256": "f320e56e2f1d0fa311e3867c7c2ffba45cdf459adc36eed38a4745e307462ef4",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "dlva_haudenosaunee",
++      "display_label": "Iroquoian - Iroquoian Communities",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAcacitli, named character, male, leader, age 35, x 1302, y 978",
++          "sha256": "04dea8f721dbef878b807be62c09ccecb874dd5087766bfcdd657afe16d2ecf8",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "dlva_mikmaq",
++      "display_label": "Mi'kmaq - Mi'kmaq Communities",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAcacitli, named character, male, leader, age 35, x 1450, y 1042",
++          "sha256": "6fc0ab9c28283afd5e828ad3b6b7643e6d44f91e3dc662a56e76a146f2ce2a60",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "dlva_abenaki",
++      "display_label": "Abenaki - Abenaki Communities",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAcacitli, named character, male, leader, age 35, x 1375, y 1003",
++          "sha256": "803db2725a480c0abec72f9ef3d7dcb59ebe74c629abb754507af00aaaf48da3",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "dlva_taino",
++      "display_label": "Ta\u00edno - Ta\u00edno Chiefdoms",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAcacitli, named character, male, leader, age 35, x 1341, y 571",
++          "sha256": "9c00e4fa3286b324455f08113353fa5ecd95c6ac7aa9982641a0bcb99a208bdc",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "dlva_timucua",
++      "display_label": "Timucua - Timucua Communities",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAcacitli, named character, male, leader, age 35, x 1207, y 726",
++          "sha256": "5359082d6cf8ed1c88ff95b115b04d18652482ad999e5c80f8fc85f73bd9839b",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "sweden",
++      "display_label": "Sweden - Kingdom of Sweden",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAbel, named character, male, leader, age 35, x 2490, y 1270",
++          "sha256": "046ddce2e7071fa6437fff7fec6088a92c737b5678345fa0159a036ea43269ed",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "dlva_cree",
++      "display_label": "Cree - Cree Communities",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAcacitli, named character, male, leader, age 35, x 1236, y 1129",
++          "sha256": "07ea064cb2ecbed961244018dbfd06eb29f479b3c04183c4aa51b89c64268ca0",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "dlva_ojibwe",
++      "display_label": "Anishinaabe - Ancestral Anishinaabe Communities",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAcacitli, named character, male, leader, age 35, x 1177, y 1043",
++          "sha256": "1b80204103bbc80722177b06effb9cbfbda874ac6584d26674ef1264427d2de5",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "dlva_algonquin",
++      "display_label": "Ottawa Valley - Ottawa Valley Communities",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAcacitli, named character, male, leader, age 35, x 1309, y 1049",
++          "sha256": "f6a0952b36a744da2dee70c73ff710af97fa4bfebd0fbad4b2d01b92d9fdd59f",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "dlva_innu",
++      "display_label": "Innu - Ancestral Innu Communities",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAcacitli, named character, male, leader, age 35, x 1421, y 1118",
++          "sha256": "805e8a81691959f94c2f34c3041477d4817504ea8249836a6674a4936551b31e",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "dlva_blackfoot",
++      "display_label": "Northern Plains - Northern Plains Communities",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAcacitli, named character, male, leader, age 35, x 826, y 1091",
++          "sha256": "8d0b68085127808a06805d91158953497dcf220ab1e879a0d28d7fa0ecc73d3d",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "dlva_dakota",
++      "display_label": "Upper Mississippi - Upper Mississippi Communities",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAcacitli, named character, male, leader, age 35, x 1069, y 1014",
++          "sha256": "4780e16431e18a66e0a3d18876abf3fb35796080545d7c0a8a84b9c27301c259",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "muisca",
++      "display_label": "Muisca - Muisca Chiefdoms",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAcacitli, named character, male, leader, age 35, x 1321, y 319",
++          "sha256": "77d93fe278859e2081f631e419a8358b1c813240abcf80d455ce6fc6b0174ba0",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "tairona",
++      "display_label": "Tairona - Tairona Chiefdoms",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAcacitli, named character, male, leader, age 35, x 1314, y 411",
++          "sha256": "f22cb983b649bf12e50396650eae66569d3a95d651d6558aaa231c63018c8563",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "zenu",
++      "display_label": "Zen\u00fa - Zen\u00fa Chiefdoms",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAcacitli, named character, male, leader, age 35, x 1254, y 379",
++          "sha256": "676785099900901c7452af0d319893b522e20f04721398801a42b48a6797f340",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "marajoara",
++      "display_label": "Marajo - Marajoara Communities",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAcacitli, named character, male, leader, age 35, x 1691, y 205",
++          "sha256": "c344c82d97192259c10147129a249653447ddd722e616a3c9b9fe68d2cb195b3",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "dlva_ilkhanate",
++      "display_label": "Ilkhanate",
++      "native_selection_class": "nonplayable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "bohemia",
++      "display_label": "Bohemia - Duchy of Bohemia",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAdolf, named character, male, leader, age 35, x 2535, y 1102",
++          "sha256": "9be560a644cc81394cae9cf774961e7ebe8e9a060c3ec23f93ca74c752926ea9",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "serbia",
++      "display_label": "Serbia - Grand Principality of Serbia",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAdrianos, named character, male, leader, age 35, x 2673, y 975",
++          "sha256": "5f82901c175c5906fc29ffadd51339f7eac42663e054202a92f2c15273313a65",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "bosnia",
++      "display_label": "Bosnia - Banate of Bosnia",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAbony, named character, male, leader, age 35, x 2632, y 995",
++          "sha256": "0fce34d7fd416f0d5a3a2d7f12801ca2f456721a267eb09ab4febb92449bfefa",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "brittany",
++      "display_label": "Brittany - Duchy of Brittany",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAlain, named character, male, leader, age 35, x 2328, y 1068",
++          "sha256": "f4c8243d637913d40ebfd0687806e86ebc2fe5c8a68d80c16b5d2673c9cc2857",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [
++        "geoffrey_henry_son"
++      ],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "toulouse",
++      "display_label": "Toulouse - County of Toulouse",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAlain, named character, male, leader, age 35, x 2394, y 991",
++          "sha256": "5b9caa6d1e846afa234ac2cf00dc19a1b31ebbb6d96139ab1a750e81f6f25657",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "genoa",
++      "display_label": "Genoa - Republic of Genoa",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAlberto, named character, male, leader, age 35, x 2495, y 1005",
++          "sha256": "11069eb038c83e7ff9799596143ceb40b16f761e2e9fe956b8192f29eacafadf",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "florence",
++      "display_label": "Florence - Commune of Florence",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAlberto, named character, male, leader, age 35, x 2531, y 993",
++          "sha256": "08fc7bdf07ac0c6057bee58acc3ebaeeef605f7306d1907c571bb24444666740",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "pisa",
++      "display_label": "Pisa - Republic of Pisa",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAlberto, named character, male, leader, age 35, x 2519, y 993",
++          "sha256": "d8d33e66ef9dcf5860e05e3f5b16a275c0c9adcabc5cd7478acb253c21c78f8c",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "siena",
++      "display_label": "Siena - Commune of Siena",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAlberto, named character, male, leader, age 35, x 2535, y 986",
++          "sha256": "e763c0ee3261617551364f3305c06c1c8e80aadcd967771e67d36224a9dbf6bc",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "iceland",
++      "display_label": "Iceland - Icelandic Commonwealth",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAnund, named character, male, leader, age 35, x 1983, y 1333",
++          "sha256": "a5e130e8a9a907da4bebcf60f11a6d5a5bf8a878e56919969c36f7ce1dae8343",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "abbasids",
++      "display_label": "Abbasids - Abbasid Caliphate",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAbu_Ahmad, named character, male, leader, age 35, x 3072, y 810",
++          "sha256": "87cdaeaacc5cfcf03b82c6e18e2065f25aca47ef8fa675e4413ebeb3ccc2f083",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [
++        "al_nasir_abbasid",
++        "al_mustadi"
++      ],
++      "held_or_other_research_people": [
++        "zumurrud"
++      ],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "zengids_aleppo",
++      "display_label": "Aleppo - Zengid State of Aleppo",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAbi, named character, male, leader, age 35, x 2949, y 861",
++          "sha256": "8952a8216affefc56263dbe4dbff6aee68a5b5055200353d44679ddd1a830491",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "zengids_mosul",
++      "display_label": "Mosul - Zengid State of Mosul",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAbi, named character, male, leader, age 35, x 3035, y 863",
++          "sha256": "1d50a23e47550d3c704392b53d3158aa2b591dfff0a5db04e597e68b7b04378f",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    },
++    {
++      "actor_id": "tripoli",
++      "display_label": "Tripoli - County of Tripoli",
++      "native_selection_class": "playable",
++      "selection_is_not_major_minor_authority": true,
++      "source_original_headers": [
++        {
++          "header": "character\tAlain, named character, male, leader, age 35, x 2938, y 838",
++          "sha256": "17177e435a33eb154eb7942d3e3b3b6ff5c03dd7298fc6b1dbbf3f476a3049fb",
++          "historical_identity_admitted": false
++        }
++      ],
++      "safe_research_people": [],
++      "held_or_other_research_people": [],
++      "native_actor_assignments": [],
++      "historical_identity_of_source_headers_qualified": false
++    }
++  ],
++  "safe_people": [
++    {
++      "person_id": "henry_ii",
++      "command_contexts": [
++        "england"
++      ],
++      "observations": [
++        {
++          "batch": "batch01",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/0",
++          "name": "Henry II",
++          "role": "senior king",
++          "life_status": "living",
++          "age_range": [
++            47,
++            47
++          ],
++          "source_ids": [
++            "batch01:H1"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": {
++        "person_id": "henry_ii",
++        "path": "historical-registry/research/genealogy-1180-life-admission-v2/FAMILIES.json",
++        "pointer": "/people/0",
++        "record_sha256": "daa2621f21f071f34f513b2fdd6ce6e6f97066cb338c9c9d57eed6fb804f2795",
++        "resolution": "EXACT_ACCEPTED_ID"
++      },
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "henry_young",
++      "command_contexts": [
++        "england"
++      ],
++      "observations": [
++        {
++          "batch": "batch01",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/1",
++          "name": "Henry the Young King",
++          "role": "crowned junior king; succession candidate, not sole reigning king",
++          "life_status": "living",
++          "age_range": [
++            25,
++            25
++          ],
++          "source_ids": [
++            "batch01:H1"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": {
++        "person_id": "henry_young",
++        "path": "historical-registry/research/genealogy-1180-life-admission-v2/FAMILIES.json",
++        "pointer": "/people/7",
++        "record_sha256": "9bdb521710cbe690e33922b99fbd2ec3237e12b080edd02b0b60ff9ee2af235e",
++        "resolution": "EXACT_ACCEPTED_ID"
++      },
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "eleanor_aquitaine",
++      "command_contexts": [
++        "england"
++      ],
++      "observations": [
++        {
++          "batch": "batch01",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/2",
++          "name": "Eleanor of Aquitaine",
++          "role": "queen and duchess; restricted liberty, not a freely deployed commander",
++          "life_status": "living",
++          "age_range": [
++            55,
++            58
++          ],
++          "source_ids": [
++            "batch01:H2"
++          ],
++          "note": "Birth uncertainty retained; a chosen engine age must be marked as an abstraction."
++        }
++      ],
++      "current_research_identity": {
++        "person_id": "eleanor_aquitaine",
++        "path": "historical-registry/research/genealogy-1180-life-admission-v2/FAMILIES.json",
++        "pointer": "/people/8",
++        "record_sha256": "df73b4a2cfc28e8168c73ad0ca49002558f56add7b59c0d9208d4e5b575690f8",
++        "resolution": "EXACT_ACCEPTED_ID"
++      },
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "richard_henry_son",
++      "command_contexts": [
++        "england"
++      ],
++      "observations": [
++        {
++          "batch": "batch01",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/3",
++          "name": "Richard",
++          "role": "adult royal son; not yet king of England",
++          "life_status": "living",
++          "age_range": [
++            22,
++            22
++          ],
++          "source_ids": [
++            "batch01:H1",
++            "batch01:H2"
++          ],
++          "note": "Age 22 for June-August; turns 23 on 8 September. Exact military host still requires dated evidence."
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "geoffrey_henry_son",
++      "command_contexts": [
++        "brittany",
++        "england"
++      ],
++      "observations": [
++        {
++          "batch": "batch01",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/4",
++          "name": "Geoffrey",
++          "role": "adult royal son; preserve prior 1180 Breton marriage/title hold",
++          "life_status": "living",
++          "age_range": [
++            21,
++            21
++          ],
++          "source_ids": [
++            "batch01:H1"
++          ],
++          "note": "Age 21 for June-August; no duplicate actor across commands. Marriage timing is not newly admitted here."
++        }
++      ],
++      "current_research_identity": {
++        "person_id": "geoffrey_henry_son",
++        "path": "historical-registry/research/genealogy-1180-life-admission-v2/FAMILIES.json",
++        "pointer": "/people/11",
++        "record_sha256": "f6b04a6497627fcc43febef2b479376af1e13993bcc7726a9cb5790415e32fc5",
++        "resolution": "EXACT_ACCEPTED_ID"
++      },
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "john_henry_son",
++      "command_contexts": [
++        "england"
++      ],
++      "observations": [
++        {
++          "batch": "batch01",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/5",
++          "name": "John",
++          "role": "minor royal son; no automatic field command",
++          "life_status": "living",
++          "age_range": [
++            12,
++            13
++          ],
++          "source_ids": [
++            "batch01:H1"
++          ],
++          "note": "1166 versus 1167 birth uncertainty; neither later kingship nor later Irish expedition is an 1180 command placement."
++        }
++      ],
++      "current_research_identity": {
++        "person_id": "john_henry_son",
++        "path": "historical-registry/research/genealogy-1180-life-admission-v2/FAMILIES.json",
++        "pointer": "/people/12",
++        "record_sha256": "e5610c11065cbac2d681134fc7a54281832a855c8f5c2d1b32b141cb3cb43f8f",
++        "resolution": "EXACT_ACCEPTED_ID"
++      },
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "william_henry_son",
++      "command_contexts": [
++        "england"
++      ],
++      "observations": [
++        {
++          "batch": "batch01",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/6",
++          "name": "William, eldest son of Henry II",
++          "role": "deceased child, ancestry only",
++          "life_status": "dead",
++          "age_range": null,
++          "source_ids": [
++            "batch01:H1"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "geoffrey_v_anjou",
++      "command_contexts": [
++        "england"
++      ],
++      "observations": [
++        {
++          "batch": "batch01",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/7",
++          "name": "Geoffrey V of Anjou",
++          "role": "deceased father of Henry II, ancestry only",
++          "life_status": "dead",
++          "age_range": null,
++          "source_ids": [
++            "batch01:H1"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": {
++        "person_id": "geoffrey_v_anjou",
++        "path": "historical-registry/research/genealogy-1180-life-admission-v2/FAMILIES.json",
++        "pointer": "/people/1",
++        "record_sha256": "faf0ec59cc33343247b6102566c2c38b812948e35edced6d5f278128a050b0ef",
++        "resolution": "EXACT_ACCEPTED_ID"
++      },
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "matilda_empress",
++      "command_contexts": [
++        "england"
++      ],
++      "observations": [
++        {
++          "batch": "batch01",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/8",
++          "name": "Empress Matilda",
++          "role": "deceased mother of Henry II, ancestry only",
++          "life_status": "dead",
++          "age_range": null,
++          "source_ids": [
++            "batch01:H1"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": {
++        "person_id": "matilda_empress",
++        "path": "historical-registry/research/genealogy-1180-life-admission-v2/FAMILIES.json",
++        "pointer": "/people/2",
++        "record_sha256": "e15f3630ec23eb8639ade21e2dc23dc5cb1ce87a9216bc98d86ec0c639fb5394",
++        "resolution": "EXACT_ACCEPTED_ID"
++      },
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "eleanor_castile",
++      "command_contexts": [
++        "england",
++        "spain"
++      ],
++      "observations": [
++        {
++          "batch": "batch01",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/9",
++          "name": "Eleanor, queen of Castile",
++          "role": "dynastic link to Alfonso VIII; distinct from her mother",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch01:H1",
++            "batch01:H2"
++          ],
++          "note": ""
++        },
++        {
++          "batch": "batch03",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/1",
++          "name": "Eleanor of England",
++          "role": "queen consort; same person as batch 1",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch03:C01"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "joan_sicily",
++      "command_contexts": [
++        "england",
++        "sicily"
++      ],
++      "observations": [
++        {
++          "batch": "batch01",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/10",
++          "name": "Joan, queen of Sicily",
++          "role": "wife of William II since 1177; not later countess of Toulouse at opening",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch01:H1",
++            "batch01:H2"
++          ],
++          "note": ""
++        },
++        {
++          "batch": "batch02",
++          "path": "FAMILIES-AND-COMMANDERS.json",
++          "pointer": "/people/4",
++          "name": "Joan of England",
++          "role": "queen consort",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch02:B03"
++          ],
++          "note": "Same historical person ID as batch 01; do not spawn a second English/Italian actor."
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "adela_champagne",
++      "command_contexts": [
++        "france"
++      ],
++      "observations": [
++        {
++          "batch": "batch01",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/13",
++          "name": "Adela of Champagne",
++          "role": "mother of Philip II and wife of Louis VII",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch01:F3"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": {
++        "person_id": "adela_champagne",
++        "path": "historical-registry/research/genealogy-1180-life-admission-v2/FAMILIES.json",
++        "pointer": "/people/17",
++        "record_sha256": "8bf4e8418fa6417b2c87a1e995a7789420d260aeb6ab83eb415e47b004602207",
++        "resolution": "EXACT_ACCEPTED_ID"
++      },
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "william_scotland",
++      "command_contexts": [
++        "scotland"
++      ],
++      "observations": [
++        {
++          "batch": "batch01",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/14",
++          "name": "William I",
++          "role": "king of Scots",
++          "life_status": "living",
++          "age_range": [
++            36,
++            38
++          ],
++          "source_ids": [
++            "batch01:S1"
++          ],
++          "note": "Broad circa-1142/1143 birth range; no exact birthday admitted. Existing in-game generic name is not proof of this identity."
++        }
++      ],
++      "current_research_identity": {
++        "person_id": "william_i_scotland",
++        "path": "development/research-scotland-1180-20261109/FAMILIES.json",
++        "pointer": "/people/2",
++        "record_sha256": "4f9a5b1945936090c7ee3cd0f9791e0b9a585ee3ab04fef155db869a75202090",
++        "resolution": "EXPLICIT_SCOTLAND_AUTHORITY_ALIAS_ONLY"
++      },
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "malcolm_iv",
++      "command_contexts": [
++        "scotland"
++      ],
++      "observations": [
++        {
++          "batch": "batch01",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/15",
++          "name": "Malcolm IV",
++          "role": "deceased predecessor and brother of William",
++          "life_status": "dead",
++          "age_range": null,
++          "source_ids": [
++            "batch01:S1"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "ermengarde_beaumont",
++      "command_contexts": [
++        "scotland"
++      ],
++      "observations": [
++        {
++          "batch": "batch01",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/16",
++          "name": "Ermengarde de Beaumont",
++          "role": "future spouse only; not queen consort in 1180",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch01:S2"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "hugh_lacy",
++      "command_contexts": [
++        "england",
++        "ireland"
++      ],
++      "observations": [
++        {
++          "batch": "batch01",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/17",
++          "name": "Hugh de Lacy",
++          "role": "lord of Meath; Dublin custody context",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch01:C1"
++          ],
++          "note": "Do not call king of Ireland. Recall and marriage fall within 1180; no exact summer location admitted."
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "john_courcy",
++      "command_contexts": [
++        "england",
++        "ireland"
++      ],
++      "observations": [
++        {
++          "batch": "batch01",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/18",
++          "name": "John de Courcy",
++          "role": "conqueror and lord in eastern Ulster",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch01:C2"
++          ],
++          "note": "Down is supported as a lordship association, not proof of physical presence at every opening site. Not all Ulster."
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "william_marshal",
++      "command_contexts": [
++        "england"
++      ],
++      "observations": [
++        {
++          "batch": "batch01",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/19",
++          "name": "William Marshal",
++          "role": "household knight of Henry the Young King; commander candidate",
++          "life_status": "living",
++          "age_range": [
++            32,
++            34
++          ],
++          "source_ids": [
++            "batch01:C3"
++          ],
++          "note": "Approximate 1146/47 birth. No 1180 Pembroke earldom, Isabel marriage, royal regency or invented royal descent. No exact site admitted."
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "frederick_barbarossa",
++      "command_contexts": [
++        "hre"
++      ],
++      "observations": [
++        {
++          "batch": "batch02",
++          "path": "FAMILIES-AND-COMMANDERS.json",
++          "pointer": "/people/0",
++          "name": "Frederick I Barbarossa",
++          "role": "senior emperor",
++          "life_status": "living",
++          "age_range": [
++            57,
++            58
++          ],
++          "source_ids": [
++            "batch02:B01"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": {
++        "person_id": "frederick_barbarossa",
++        "path": "historical-registry/research/genealogy-1180-life-admission-v2/FAMILIES.json",
++        "pointer": "/people/20",
++        "record_sha256": "9c82ac04ff3070de42b4e7340fbdd72f4d7721093064a52161ba9875d23780ab",
++        "resolution": "EXACT_ACCEPTED_ID"
++      },
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "henry_vi",
++      "command_contexts": [
++        "hre"
++      ],
++      "observations": [
++        {
++          "batch": "batch02",
++          "path": "FAMILIES-AND-COMMANDERS.json",
++          "pointer": "/people/1",
++          "name": "Henry VI",
++          "role": "junior King of the Romans; succession candidate",
++          "life_status": "living",
++          "age_range": [
++            14,
++            14
++          ],
++          "source_ids": [
++            "batch02:B02"
++          ],
++          "note": "Crowned kingship is not adult command, emperorship, or Sicilian sovereignty."
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "beatrix_burgundy",
++      "command_contexts": [
++        "hre"
++      ],
++      "observations": [
++        {
++          "batch": "batch02",
++          "path": "FAMILIES-AND-COMMANDERS.json",
++          "pointer": "/people/2",
++          "name": "Beatrix of Burgundy",
++          "role": "empress and mother of Henry VI",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch02:B01",
++            "batch02:B02"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "william_ii_sicily",
++      "command_contexts": [
++        "sicily"
++      ],
++      "observations": [
++        {
++          "batch": "batch02",
++          "path": "FAMILIES-AND-COMMANDERS.json",
++          "pointer": "/people/3",
++          "name": "William II",
++          "role": "king",
++          "life_status": "living",
++          "age_range": [
++            26,
++            26
++          ],
++          "source_ids": [
++            "batch02:B03"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "william_i_sicily",
++      "command_contexts": [
++        "sicily"
++      ],
++      "observations": [
++        {
++          "batch": "batch02",
++          "path": "FAMILIES-AND-COMMANDERS.json",
++          "pointer": "/people/5",
++          "name": "William I",
++          "role": "deceased father; ancestry only",
++          "life_status": "dead",
++          "age_range": null,
++          "source_ids": [
++            "batch02:B03"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "margaret_navarre",
++      "command_contexts": [
++        "sicily"
++      ],
++      "observations": [
++        {
++          "batch": "batch02",
++          "path": "FAMILIES-AND-COMMANDERS.json",
++          "pointer": "/people/6",
++          "name": "Margaret of Navarre",
++          "role": "mother; former minority regent",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch02:B03"
++          ],
++          "note": "Do not extend a childhood regency into the adult reign by default."
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "constance_sicily",
++      "command_contexts": [
++        "sicily"
++      ],
++      "observations": [
++        {
++          "batch": "batch02",
++          "path": "FAMILIES-AND-COMMANDERS.json",
++          "pointer": "/people/7",
++          "name": "Constance of Sicily",
++          "role": "living dynastic relative; later succession arrangements held",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch02:B02",
++            "batch02:B03"
++          ],
++          "note": "Not Henry VI's wife in 1180. Formal later heir agreements do not prove an opening heir flag."
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "baldwin_iv",
++      "command_contexts": [
++        "elo"
++      ],
++      "observations": [
++        {
++          "batch": "batch02",
++          "path": "FAMILIES-AND-COMMANDERS.json",
++          "pointer": "/people/11",
++          "name": "Baldwin IV",
++          "role": "reigning king",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch02:B06",
++            "batch02:B07"
++          ],
++          "note": "Do not import later total incapacity or replace him with Guy at opening."
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "sibylla_jerusalem",
++      "command_contexts": [
++        "elo"
++      ],
++      "observations": [
++        {
++          "batch": "batch02",
++          "path": "FAMILIES-AND-COMMANDERS.json",
++          "pointer": "/people/12",
++          "name": "Sibylla",
++          "role": "royal sister and dynastic successor candidate; not yet queen",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch02:B06"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "baldwin_v",
++      "command_contexts": [
++        "elo"
++      ],
++      "observations": [
++        {
++          "batch": "batch02",
++          "path": "FAMILIES-AND-COMMANDERS.json",
++          "pointer": "/people/13",
++          "name": "Baldwin, son of Sibylla",
++          "role": "minor nephew; dynastic candidate, not an opening co-king",
++          "life_status": "living",
++          "age_range": [
++            2,
++            3
++          ],
++          "source_ids": [
++            "batch02:B06"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "guy_lusignan",
++      "command_contexts": [
++        "elo"
++      ],
++      "observations": [
++        {
++          "batch": "batch02",
++          "path": "FAMILIES-AND-COMMANDERS.json",
++          "pointer": "/people/14",
++          "name": "Guy of Lusignan",
++          "role": "Sibylla's 1180 husband; later kingship and regency excluded",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch02:B06"
++          ],
++          "note": "No dated field-command admission or automatic royal genealogy follows from marriage."
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "william_montferrat",
++      "command_contexts": [
++        "elo"
++      ],
++      "observations": [
++        {
++          "batch": "batch02",
++          "path": "FAMILIES-AND-COMMANDERS.json",
++          "pointer": "/people/15",
++          "name": "William of Montferrat",
++          "role": "deceased first husband of Sibylla; father of her son",
++          "life_status": "dead",
++          "age_range": null,
++          "source_ids": [
++            "batch02:B06"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "amalric_i",
++      "command_contexts": [
++        "elo"
++      ],
++      "observations": [
++        {
++          "batch": "batch02",
++          "path": "FAMILIES-AND-COMMANDERS.json",
++          "pointer": "/people/16",
++          "name": "Amalric I",
++          "role": "deceased father of Baldwin IV and Sibylla",
++          "life_status": "dead",
++          "age_range": null,
++          "source_ids": [
++            "batch02:B06"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "agnes_courtenay",
++      "command_contexts": [
++        "elo"
++      ],
++      "observations": [
++        {
++          "batch": "batch02",
++          "path": "FAMILIES-AND-COMMANDERS.json",
++          "pointer": "/people/17",
++          "name": "Agnes of Courtenay",
++          "role": "mother of Baldwin IV and Sibylla",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch02:B06"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "joscelin_courtenay",
++      "command_contexts": [
++        "elo"
++      ],
++      "observations": [
++        {
++          "batch": "batch02",
++          "path": "FAMILIES-AND-COMMANDERS.json",
++          "pointer": "/people/18",
++          "name": "Joscelin of Courtenay",
++          "role": "minister and envoy to Constantinople",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch02:B07"
++          ],
++          "note": "Mission spans the September transition; exact departure day unknown. Not admitted as a settlement commander."
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "tancred_lecce",
++      "command_contexts": [
++        "sicily"
++      ],
++      "observations": [
++        {
++          "batch": "batch02",
++          "path": "FAMILIES-AND-COMMANDERS.json",
++          "pointer": "/people/19",
++          "name": "Tancred of Lecce",
++          "role": "attested naval commander before opening; not yet king",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch02:B03"
++          ],
++          "note": "1174 command is attested; exact summer 1180 office and host are unassigned."
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "margaritus_brindisi",
++      "command_contexts": [
++        "sicily"
++      ],
++      "observations": [
++        {
++          "batch": "batch02",
++          "path": "FAMILIES-AND-COMMANDERS.json",
++          "pointer": "/people/20",
++          "name": "Margaritus of Brindisi",
++          "role": "military-office candidate requiring tighter date evidence",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch02:B03"
++          ],
++          "note": "A title becoming military from 1180 does not date this man's appointment to summer 1180."
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "alfonso_viii",
++      "command_contexts": [
++        "spain"
++      ],
++      "observations": [
++        {
++          "batch": "batch03",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/0",
++          "name": "Alfonso VIII",
++          "role": "king of Castile",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch03:C01"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "sancho_iii_castile",
++      "command_contexts": [
++        "spain"
++      ],
++      "observations": [
++        {
++          "batch": "batch03",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/2",
++          "name": "Sancho III",
++          "role": "deceased father of Alfonso VIII",
++          "life_status": "dead",
++          "age_range": null,
++          "source_ids": [
++            "batch03:C01"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "blanca_navarre",
++      "command_contexts": [
++        "spain"
++      ],
++      "observations": [
++        {
++          "batch": "batch03",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/3",
++          "name": "Blanca of Navarre",
++          "role": "deceased mother of Alfonso VIII",
++          "life_status": "dead",
++          "age_range": null,
++          "source_ids": [
++            "batch03:C01"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "sancho_vi",
++      "command_contexts": [
++        "kingdom_of_navarre"
++      ],
++      "observations": [
++        {
++          "batch": "batch03",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/9",
++          "name": "Sancho VI",
++          "role": "king of Navarre",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch03:C01"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "sancha_navarre",
++      "command_contexts": [
++        "kingdom_of_navarre"
++      ],
++      "observations": [
++        {
++          "batch": "batch03",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/10",
++          "name": "Sancha of Castile, queen of Navarre",
++          "role": "deceased consort, died 1179",
++          "life_status": "dead",
++          "age_range": null,
++          "source_ids": [
++            "batch03:C01"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "sancho_vii",
++      "command_contexts": [
++        "kingdom_of_navarre"
++      ],
++      "observations": [
++        {
++          "batch": "batch03",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/11",
++          "name": "Sancho, future Sancho VII",
++          "role": "adult son and succession candidate; no opening royal title",
++          "life_status": "living",
++          "age_range": [
++            22,
++            23
++          ],
++          "source_ids": [
++            "batch03:C01"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "berengaria_navarre",
++      "command_contexts": [
++        "kingdom_of_navarre"
++      ],
++      "observations": [
++        {
++          "batch": "batch03",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/12",
++          "name": "Berengaria of Navarre",
++          "role": "dynastic daughter; later English marriage held",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch03:C01"
++          ],
++          "note": "Do not copy her lifetime queen-of-England label into 1180."
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "alfonso_ii_aragon",
++      "command_contexts": [
++        "aragon"
++      ],
++      "observations": [
++        {
++          "batch": "batch03",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/13",
++          "name": "Alfonso II of Aragon / Alfons I of Catalonia",
++          "role": "one ruler with different regional numbering",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch03:C01",
++            "batch03:C02"
++          ],
++          "note": "Age held: 1154 versus 1157 birth conflict."
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "sancha_aragon",
++      "command_contexts": [
++        "aragon"
++      ],
++      "observations": [
++        {
++          "batch": "batch03",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/14",
++          "name": "Sancha of Castile, queen of Aragon",
++          "role": "consort; distinct from the deceased Navarre queen",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch03:C01",
++            "batch03:C03"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "peter_ii_aragon",
++      "command_contexts": [
++        "aragon"
++      ],
++      "observations": [
++        {
++          "batch": "batch03",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/15",
++          "name": "Peter, future Peter II of Aragon",
++          "role": "child succession candidate",
++          "life_status": "living",
++          "age_range": [
++            1,
++            3
++          ],
++          "source_ids": [
++            "batch03:C01",
++            "batch03:C03"
++          ],
++          "note": "1177 versus 1178 birth conflict retained; no automatic command or heir flag."
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "ramon_berenguer_iv_provence",
++      "command_contexts": [
++        "aragon"
++      ],
++      "observations": [
++        {
++          "batch": "batch03",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/16",
++          "name": "Ramon Berenguer IV of Provence",
++          "role": "ruler brother with Provence government, 1167-1181",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch03:C02"
++          ],
++          "note": "Not his father, Ramon Berenguer IV of Barcelona. No exact settlement host or separate faction created."
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "guillem_ramon_montcada",
++      "command_contexts": [
++        "aragon"
++      ],
++      "observations": [
++        {
++          "batch": "batch03",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/18",
++          "name": "Guillem Ramon de Montcada, great seneschal",
++          "role": "deceased adviser, died 1173",
++          "life_status": "dead",
++          "age_range": null,
++          "source_ids": [
++            "batch03:C02"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "guillem_torroja",
++      "command_contexts": [
++        "aragon"
++      ],
++      "observations": [
++        {
++          "batch": "batch03",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/19",
++          "name": "Guillem de Torroja",
++          "role": "deceased prelate/adviser, died 1175",
++          "life_status": "dead",
++          "age_range": null,
++          "source_ids": [
++            "batch03:C02"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "afonso_i",
++      "command_contexts": [
++        "portugal"
++      ],
++      "observations": [
++        {
++          "batch": "batch03",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/20",
++          "name": "Afonso I Henriques",
++          "role": "senior reigning king; not replaced by his son in 1180",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch03:C04"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "sancho_i_portugal",
++      "command_contexts": [
++        "portugal"
++      ],
++      "observations": [
++        {
++          "batch": "batch03",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/21",
++          "name": "Sancho, future Sancho I",
++          "role": "adult son and military/political participant",
++          "life_status": "living",
++          "age_range": [
++            25,
++            25
++          ],
++          "source_ids": [
++            "batch03:C04"
++          ],
++          "note": "Later accession is December 1185, not 1180."
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "dulce_aragon",
++      "command_contexts": [
++        "portugal"
++      ],
++      "observations": [
++        {
++          "batch": "batch03",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/23",
++          "name": "Dulce of Aragon",
++          "role": "wife of Sancho from 1174",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch03:C04"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "saladin",
++      "command_contexts": [
++        "egypt"
++      ],
++      "observations": [
++        {
++          "batch": "batch03",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/24",
++          "name": "Saladin",
++          "role": "senior Ayyubid ruler and commander",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch03:C11"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "al_afdal_ali",
++      "command_contexts": [
++        "egypt"
++      ],
++      "observations": [
++        {
++          "batch": "batch03",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/26",
++          "name": "al-Afdal Ali",
++          "role": "young son; later successor position not an opening office",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch03:C12"
++          ],
++          "note": "No exact birth date or age admitted; later offices remain later."
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "taqi_umar",
++      "command_contexts": [
++        "egypt"
++      ],
++      "observations": [
++        {
++          "batch": "batch03",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/28",
++          "name": "Taqi al-Din Umar",
++          "role": "nephew and commander with Hama authority from 1178",
++          "life_status": "living",
++          "age_range": null,
++          "source_ids": [
++            "batch03:C15"
++          ],
++          "note": "Association with Hama is not a physical-presence assertion."
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "al_nasir_abbasid",
++      "command_contexts": [
++        "abbasids"
++      ],
++      "observations": [
++        {
++          "batch": "batch03",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/29",
++          "name": "al-Nasir li-Din Allah",
++          "role": "reigning caliph by summer 1180",
++          "life_status": "living",
++          "age_range": [
++            21,
++            22
++          ],
++          "source_ids": [
++            "batch03:C13"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    },
++    {
++      "person_id": "al_mustadi",
++      "command_contexts": [
++        "abbasids"
++      ],
++      "observations": [
++        {
++          "batch": "batch03",
++          "path": "HISTORICAL-REVIEW.json",
++          "pointer": "/people/30",
++          "name": "al-Mustadi",
++          "role": "deceased predecessor and father of al-Nasir",
++          "life_status": "dead",
++          "age_range": null,
++          "source_ids": [
++            "batch03:C13"
++          ],
++          "note": ""
++        }
++      ],
++      "current_research_identity": null,
++      "native_identity_admitted": false,
++      "opening_date_gate": null,
++      "evidence_grade": "READ_TEXT_OR_EXTRACT",
++      "admission_lane": "SAFE_ADDITIVE_RESEARCH_METADATA",
++      "engine_actor_ref": null
++    }
++  ],
++  "date_decision_lane": [
++    {
++      "person_id": "louis_vii",
++      "boundary": "18 September 1180",
++      "action": "Retain phase condition; do not set life/role unconditionally or select an official day"
++    },
++    {
++      "person_id": "philip_ii",
++      "boundary": "18 September 1180",
++      "action": "Retain phase condition; do not set life/role unconditionally or select an official day"
++    },
++    {
++      "person_id": "manuel_i",
++      "boundary": "24 September 1180",
++      "action": "Retain phase condition; do not set life/role unconditionally or select an official day"
++    },
++    {
++      "person_id": "alexios_ii",
++      "boundary": "24 September 1180",
++      "action": "Retain phase condition; do not set life/role unconditionally or select an official day"
++    },
++    {
++      "person_id": "maria_antioch",
++      "boundary": "24 September 1180",
++      "action": "Retain phase condition; do not set life/role unconditionally or select an official day"
++    },
++    {
++      "person_id": "teresa_traba",
++      "boundary": "year-only 1180 death evidence",
++      "action": "Retain phase condition; do not set life/role unconditionally or select an official day"
++    },
++    {
++      "person_id": "turan_shah",
++      "boundary": "June/July 1180 death variants",
++      "action": "Retain phase condition; do not set life/role unconditionally or select an official day"
++    }
++  ],
++  "evidence_holds": [
++    "sancho_castile_1181",
++    "fernando_ii_leon",
++    "alfonso_ix",
++    "urraca_portugal",
++    "ramon_torroja",
++    "mafalda_savoy",
++    "najm_ayyub",
++    "zumurrud"
++  ],
++  "seat_joins": [
++    {
++      "region": "Palermo_Province",
++      "owner": "sicily",
++      "xy": [
++        2592,
++        895
++      ],
++      "current_scene_ledger_fields_exact": true,
++      "candidate": {
++        "batch": "batch02",
++        "source_path": "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-02\\task\\fp-family-history-batch02-1180-20261110\\SEAT-JOIN-CANDIDATES.json",
++        "pointer": "/rows/0",
++        "record": {
++          "native_key": "sicily",
++          "date": "summer 1180",
++          "historical_seat_classification": "supported administrative and royal seat",
++          "source_ids": [
++            "B03",
++            "B10"
++          ],
++          "join_candidate": {
++            "region": "Palermo_Province",
++            "settlement": "Palermo",
++            "index": 133,
++            "owner": "sicily",
++            "active": true,
++            "city_game_xy": [
++              2592,
++              895
++            ],
++            "current_coordinate_frame": "USER_CROP_3400x1540_GAME_BOTTOM_LEFT"
++          },
++          "index_kind": "captured crosswalk index, not a native engine region ID",
++          "current_map_join_verified": false,
++          "native_assignment_admitted": false,
++          "note": "Retain Palermo candidate; Monreale foundation or royal travel does not displace it."
++        },
++        "current_authored_profile_join": {
++          "path": "profiles/1180-observed/payload/RUNTIME-REGION-CROSSWALK.json",
++          "pointer": "/132",
++          "record_sha256": "e61871ffb46a7b5c4cf73c13bc49cc3c9875415349dd1b6703cb7f9434e6b13f",
++          "candidate_fields_exact": true,
++          "row": {
++            "region": "Palermo_Province",
++            "settlement": "Palermo",
++            "index": 133,
++            "owner": "sicily",
++            "city_game_xy": [
++              2592,
++              895
++            ]
++          },
++          "scope": "Authored source only; transformed builds and installed runtime unverified"
++        },
++        "apply_capital_change": false
++      },
++      "capital_assignment": null,
++      "native_region_ID_inferred": false
++    },
++    {
++      "region": "Constantinople_Province",
++      "owner": "byzantium",
++      "xy": [
++        2806,
++        944
++      ],
++      "current_scene_ledger_fields_exact": true,
++      "candidate": {
++        "batch": "batch02",
++        "source_path": "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-02\\task\\fp-family-history-batch02-1180-20261110\\SEAT-JOIN-CANDIDATES.json",
++        "pointer": "/rows/1",
++        "record": {
++          "native_key": "byzantium",
++          "date": "summer 1180",
++          "historical_seat_classification": "supported imperial city",
++          "source_ids": [
++            "B08",
++            "B07"
++          ],
++          "join_candidate": {
++            "region": "Constantinople_Province",
++            "settlement": "Constantinople",
++            "index": 284,
++            "owner": "byzantium",
++            "active": true,
++            "city_game_xy": [
++              2806,
++              944
++            ],
++            "current_coordinate_frame": "USER_CROP_3400x1540_GAME_BOTTOM_LEFT"
++          },
++          "index_kind": "captured crosswalk index, not a native engine region ID",
++          "current_map_join_verified": false,
++          "native_assignment_admitted": false,
++          "note": "Do not choose a particular palace or temporary imperial host from this city-level evidence."
++        },
++        "current_authored_profile_join": {
++          "path": "profiles/1180-observed/payload/RUNTIME-REGION-CROSSWALK.json",
++          "pointer": "/283",
++          "record_sha256": "6609420ae70ac70086ff67a8ada68925cebe6c60aa05b68b6589d4b0c99543df",
++          "candidate_fields_exact": true,
++          "row": {
++            "region": "Constantinople_Province",
++            "settlement": "Constantinople",
++            "index": 284,
++            "owner": "byzantium",
++            "city_game_xy": [
++              2806,
++              944
++            ]
++          },
++          "scope": "Authored source only; transformed builds and installed runtime unverified"
++        },
++        "apply_capital_change": false
++      },
++      "capital_assignment": null,
++      "native_region_ID_inferred": false
++    },
++    {
++      "region": "Jerusalem_Province",
++      "owner": "elo",
++      "xy": [
++        2945,
++        783
++      ],
++      "current_scene_ledger_fields_exact": true,
++      "candidate": {
++        "batch": "batch02",
++        "source_path": "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-02\\task\\fp-family-history-batch02-1180-20261110\\SEAT-JOIN-CANDIDATES.json",
++        "pointer": "/rows/2",
++        "record": {
++          "native_key": "elo",
++          "date": "summer 1180",
++          "historical_seat_classification": "supported royal-seat city",
++          "source_ids": [
++            "B09"
++          ],
++          "join_candidate": {
++            "region": "Jerusalem_Province",
++            "settlement": "Jerusalem",
++            "index": 403,
++            "owner": "elo",
++            "active": true,
++            "city_game_xy": [
++              2945,
++              783
++            ],
++            "current_coordinate_frame": "USER_CROP_3400x1540_GAME_BOTTOM_LEFT"
++          },
++          "index_kind": "captured crosswalk index, not a native engine region ID",
++          "current_map_join_verified": false,
++          "native_assignment_admitted": false,
++          "note": "Do not import post-1187 Acre capital conventions."
++        },
++        "current_authored_profile_join": {
++          "path": "profiles/1180-observed/payload/RUNTIME-REGION-CROSSWALK.json",
++          "pointer": "/402",
++          "record_sha256": "5718ed4f8ad2b38705b40da27fbf8bb31018415c42763c6e1ca039e73acfde89",
++          "candidate_fields_exact": true,
++          "row": {
++            "region": "Jerusalem_Province",
++            "settlement": "Jerusalem",
++            "index": 403,
++            "owner": "elo",
++            "city_game_xy": [
++              2945,
++              783
++            ]
++          },
++          "scope": "Authored source only; transformed builds and installed runtime unverified"
++        },
++        "apply_capital_change": false
++      },
++      "capital_assignment": null,
++      "native_region_ID_inferred": false
++    },
++    {
++      "region": "Hamburg_Province",
++      "owner": "hre",
++      "xy": [
++        2450,
++        1162
++      ],
++      "current_scene_ledger_fields_exact": true,
++      "candidate": {
++        "batch": "batch02",
++        "source_path": "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-02\\task\\fp-family-history-batch02-1180-20261110\\SEAT-JOIN-CANDIDATES.json",
++        "pointer": "/rows/3",
++        "record": {
++          "native_key": "hre",
++          "date": "summer 1180",
++          "historical_seat_classification": "unjustified historical-capital claim; existing gameplay convention held",
++          "source_ids": [
++            "B01"
++          ],
++          "join_candidate": {
++            "region": "Hamburg_Province",
++            "settlement": "Hamburg",
++            "index": 198,
++            "owner": "hre",
++            "active": true,
++            "city_game_xy": [
++              2450,
++              1162
++            ],
++            "current_coordinate_frame": "USER_CROP_3400x1540_GAME_BOTTOM_LEFT"
++          },
++          "index_kind": "captured crosswalk index, not a native engine region ID",
++          "current_map_join_verified": false,
++          "native_assignment_admitted": false,
++          "note": "No fixed capital is established by the inspected evidence. Do not select Frankfurt merely because of election or Aachen merely because of coronation."
++        },
++        "current_authored_profile_join": {
++          "path": "profiles/1180-observed/payload/RUNTIME-REGION-CROSSWALK.json",
++          "pointer": "/197",
++          "record_sha256": "96820af628ffed9731f3d92337eb6f40b019e3219502ec890221a4a84ce72c45",
++          "candidate_fields_exact": true,
++          "row": {
++            "region": "Hamburg_Province",
++            "settlement": "Hamburg",
++            "index": 198,
++            "owner": "hre",
++            "city_game_xy": [
++              2450,
++              1162
++            ]
++          },
++          "scope": "Authored source only; transformed builds and installed runtime unverified"
++        },
++        "apply_capital_change": false
++      },
++      "capital_assignment": null,
++      "native_region_ID_inferred": false
++    },
++    {
++      "region": "Coimbra_Province",
++      "owner": "portugal",
++      "xy": [
++        2269,
++        931
++      ],
++      "current_scene_ledger_fields_exact": true,
++      "candidate": {
++        "batch": "batch03",
++        "source_path": "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-02\\task\\fp-family-history-batch03-1180-20261110\\SEAT-JOIN-CANDIDATES.json",
++        "pointer": "/rows/0",
++        "record": {
++          "native_key": "portugal",
++          "date": "summer 1180",
++          "source_ids": [
++            "C05"
++          ],
++          "status": "QUALIFIED_SEAT_PROPOSAL",
++          "note": "Municipal indexed text supports royal seat; direct verification missing. Compare existing Lisbon convention without changing it.",
++          "join_candidate": {
++            "region": "Coimbra_Province",
++            "settlement": "Coimbra",
++            "index": 106,
++            "owner": "portugal",
++            "city_game_xy": [
++              2269,
++              931
++            ],
++            "current_coordinate_frame": "USER_CROP_3400x1540_GAME_BOTTOM_LEFT"
++          },
++          "current_map_join_verified": false,
++          "native_assignment_admitted": false
++        },
++        "current_authored_profile_join": {
++          "path": "profiles/1180-observed/payload/RUNTIME-REGION-CROSSWALK.json",
++          "pointer": "/105",
++          "record_sha256": "07ef08b4dd59354650081057642801bdfecb35ed77f26064be1ee63db4f9250b",
++          "candidate_fields_exact": true,
++          "row": {
++            "region": "Coimbra_Province",
++            "settlement": "Coimbra",
++            "index": 106,
++            "owner": "portugal",
++            "city_game_xy": [
++              2269,
++              931
++            ]
++          },
++          "scope": "Authored source only; transformed builds and installed runtime unverified"
++        },
++        "apply_capital_change": false
++      },
++      "capital_assignment": null,
++      "native_region_ID_inferred": false
++    },
++    {
++      "region": "Baghdad_Province",
++      "owner": "abbasids",
++      "xy": [
++        3072,
++        810
++      ],
++      "current_scene_ledger_fields_exact": true,
++      "candidate": {
++        "batch": "batch03",
++        "source_path": "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-02\\task\\fp-family-history-batch03-1180-20261110\\SEAT-JOIN-CANDIDATES.json",
++        "pointer": "/rows/1",
++        "record": {
++          "native_key": "abbasids",
++          "date": "summer 1180",
++          "source_ids": [
++            "C13"
++          ],
++          "status": "SUPPORTED_SEAT_CITY",
++          "note": "Caliphal centre, not all-Islamic territorial authority.",
++          "join_candidate": {
++            "region": "Baghdad_Province",
++            "settlement": "Baghdad",
++            "index": 404,
++            "owner": "abbasids",
++            "city_game_xy": [
++              3072,
++              810
++            ],
++            "current_coordinate_frame": "USER_CROP_3400x1540_GAME_BOTTOM_LEFT"
++          },
++          "current_map_join_verified": false,
++          "native_assignment_admitted": false
++        },
++        "current_authored_profile_join": {
++          "path": "profiles/1180-observed/payload/RUNTIME-REGION-CROSSWALK.json",
++          "pointer": "/403",
++          "record_sha256": "78ec19a7b0a65d86a5bea65b51e560a861241350d3b56b60c01d4e0dc1198bfd",
++          "candidate_fields_exact": true,
++          "row": {
++            "region": "Baghdad_Province",
++            "settlement": "Baghdad",
++            "index": 404,
++            "owner": "abbasids",
++            "city_game_xy": [
++              3072,
++              810
++            ]
++          },
++          "scope": "Authored source only; transformed builds and installed runtime unverified"
++        },
++        "apply_capital_change": false
++      },
++      "capital_assignment": null,
++      "native_region_ID_inferred": false
++    },
++    {
++      "region": "Damascus_Province",
++      "owner": "egypt",
++      "xy": [
++        2952,
++        813
++      ],
++      "current_scene_ledger_fields_exact": true,
++      "candidate": {
++        "batch": "batch03",
++        "source_path": "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-02\\task\\fp-family-history-batch03-1180-20261110\\SEAT-JOIN-CANDIDATES.json",
++        "pointer": "/rows/2",
++        "record": {
++          "native_key": "egypt",
++          "date": "summer 1180",
++          "source_ids": [
++            "C11"
++          ],
++          "status": "SUPPORTED_POWER_CENTRE_NOT_UNIQUE_CAPITAL",
++          "note": "Preserve distinction between Syrian court/power and Egyptian administration. No sole-capital conclusion.",
++          "join_candidate": {
++            "region": "Damascus_Province",
++            "settlement": "Damascus",
++            "index": 397,
++            "owner": "egypt",
++            "city_game_xy": [
++              2952,
++              813
++            ],
++            "current_coordinate_frame": "USER_CROP_3400x1540_GAME_BOTTOM_LEFT"
++          },
++          "current_map_join_verified": false,
++          "native_assignment_admitted": false
++        },
++        "current_authored_profile_join": {
++          "path": "profiles/1180-observed/payload/RUNTIME-REGION-CROSSWALK.json",
++          "pointer": "/396",
++          "record_sha256": "cfcb07a33fb23b50b431bbec275ab99c17174502a4b57704bc36fca1bb0bf35b",
++          "candidate_fields_exact": true,
++          "row": {
++            "region": "Damascus_Province",
++            "settlement": "Damascus",
++            "index": 397,
++            "owner": "egypt",
++            "city_game_xy": [
++              2952,
++              813
++            ]
++          },
++          "scope": "Authored source only; transformed builds and installed runtime unverified"
++        },
++        "apply_capital_change": false
++      },
++      "capital_assignment": null,
++      "native_region_ID_inferred": false
++    }
++  ],
++  "cited_parentage_edges_in_owner_contract": 47,
++  "parentage_or_family_records_created": 0,
++  "original_headers_joined": 65,
++  "engine_actor_assignments": [],
++  "capital_assignments": [],
++  "native_effects": [],
++  "native_activation": false,
++  "complete_family_certifications": 0,
++  "research_sources": {
++    "batch01:H1": {
++      "id": "H1",
++      "title": "The Henry Project, FASG: Henry II",
++      "url": "https://fasg.org/projects/henryproject/data/henry002.htm",
++      "access": "relevant_text_read",
++      "scope": "Edited-chronicle-based genealogy; parentage, children, births and later accessions. John birth year is disputed.",
++      "batch": "batch01"
++    },
++    "batch01:H2": {
++      "id": "H2",
++      "title": "Columbia University, Epistolae: Eleanor of Aquitaine",
++      "url": "https://epistolae.ctl.columbia.edu/woman/24.html",
++      "access": "relevant_text_read",
++      "scope": "Family relationships; birth range 1122/24; imprisonment from 1174.",
++      "batch": "batch01"
++    },
++    "batch01:F1": {
++      "id": "F1",
++      "title": "BnF: Coronation of Philip Augustus",
++      "url": "https://classes.bnf.fr/fouquet/grand/f024.htm",
++      "access": "relevant_text_read",
++      "scope": "Coronation on 1 November 1179; does not prove an independent reign began then.",
++      "batch": "batch01"
++    },
++    "batch01:F2": {
++      "id": "F2",
++      "title": "BnF: Louis VII authority record",
++      "url": "https://catalogue.bnf.fr/ark:/12148/cb119428607",
++      "access": "relevant_text_read",
++      "scope": "Death 18 September 1180.",
++      "batch": "batch01"
++    },
++    "batch01:F3": {
++      "id": "F3",
++      "title": "Columbia University, Epistolae: HenryFrance genealogy",
++      "url": "https://epistolae.ctl.columbia.edu/content/genealogy-henryfrance/",
++      "access": "relevant_text_read",
++      "scope": "Philip is son of Louis VII and Adela, not Eleanor; distinguish Louis VII marriages.",
++      "batch": "batch01"
++    },
++    "batch01:S1": {
++      "id": "S1",
++      "title": "Royal Household: William I",
++      "url": "https://www.royal.uk/william-i-r-1165-1214",
++      "access": "relevant_text_read",
++      "scope": "William succeeds Malcolm IV in 1165; Scottish ruler despite English feudal overlordship. Birth 1143 here; do not erase alternative circa-1142 dating.",
++      "batch": "batch01"
++    },
++    "batch01:S2": {
++      "id": "S2",
++      "title": "Jessica Nelson, The National Archives: Daughters of William and Ermengarde, Boydell & Brewer 2017",
++      "url": "https://www.cambridge.org/core/books/abs/thirteenth-century-england-xvi/daughters-of-william-the-lion-and-queen-ermengarde/319C48EFFBB458F6C6E1A1C7C228C168",
++      "access": "relevant_summary_read",
++      "scope": "Marriage 1186; chapter summary, not full chapter inspected. Do not insert this later marriage or its children into 1180.",
++      "batch": "batch01"
++    },
++    "batch01:C1": {
++      "id": "C1",
++      "title": "David Beresford, Dictionary of Irish Biography: Hugh de Lacy",
++      "url": "https://www.dib.ie/biography/lacy-hugh-de-i-a4630",
++      "access": "relevant_text_read",
++      "scope": "Meath and Dublin roles; 1180 marriage to unnamed daughter of Ruaidri and recall. Exact 1180 sequence unresolved; justiciar title cautioned by author.",
++      "batch": "batch01"
++    },
++    "batch01:C2": {
++      "id": "C2",
++      "title": "David Beresford, Dictionary of Irish Biography: John de Courcy",
++      "url": "https://www.dib.ie/biography/courcy-john-de-a2105",
++      "access": "relevant_text_read",
++      "scope": "Down conquest in 1177; 1180 Affrica marriage; recognition of John by 1185 does not establish exact 1180 subordination.",
++      "batch": "batch01"
++    },
++    "batch01:C3": {
++      "id": "C3",
++      "title": "Richard Abels: William Marshal chronology, author-authorized reproduction",
++      "url": "https://www.medievalgenealogy.org.uk/families/marshal/williammarshal.shtml",
++      "access": "relevant_text_read",
++      "scope": "Young King household service from 1170; land/marriage rewards later. Use only these inspected claims; do not import later chronology wholesale.",
++      "batch": "batch01"
++    },
++    "batch02:B01": {
++      "id": "B01",
++      "title": "Hermann Heimpel, NDB: Frederick I",
++      "url": "https://www.deutsche-biographie.de/gnd118535757.html",
++      "access": "relevant_text_read",
++      "scope": "NDB genealogy and dated reign; do not use undifferentiated lifetime titles as opening titles.",
++      "batch": "batch02"
++    },
++    "batch02:B02": {
++      "id": "B02",
++      "title": "Hans Martin Schaller, NDB: Henry VI",
++      "url": "https://www.deutsche-biographie.de/gnd118548298.html",
++      "access": "relevant_text_read",
++      "scope": "Autumn 1165 birth, parents, 1169 kingship, 1186 marriage; later emperor and Sicilian king are not 1180 titles.",
++      "batch": "batch02"
++    },
++    "batch02:B03": {
++      "id": "B03",
++      "title": "Francesco Panarelli, DBI: William II of Sicily (2003)",
++      "url": "https://www.treccani.it/enciclopedia/guglielmo-ii-d-altavilla-re-di-sicilia_(Dizionario-Biografico)/",
++      "access": "relevant_text_read",
++      "scope": "Family, government, later succession agreements and military office chronology; exact 1180 appointments need separate proof.",
++      "batch": "batch02"
++    },
++    "batch02:B04": {
++      "id": "B04",
++      "title": "Francesco Cognasso: Alexios II (1929)",
++      "url": "https://www.treccani.it/enciclopedia/alessio-ii-comneno-imperatore-di-bisanzio_(Enciclopedia-Italiana)/",
++      "access": "relevant_text_read",
++      "scope": "Parents, junior imperial status from 1171, September succession and subsequent regency; exact birth day not admitted.",
++      "batch": "batch02"
++    },
++    "batch02:B05": {
++      "id": "B05",
++      "title": "Francesco Cognasso: Manuel I (1934)",
++      "url": "https://www.treccani.it/enciclopedia/manuele-i-comneno-imperatore-d-oriente_(Enciclopedia-Italiana)/",
++      "access": "relevant_text_read",
++      "scope": "Death 24 September 1180 and spouse/son relationships; circa-1123 birth conflicts with common modern 1118 dating and is held.",
++      "batch": "batch02"
++    },
++    "batch02:B06": {
++      "id": "B06",
++      "title": "Columbia Epistolae: Sibylla",
++      "url": "https://epistolae.ctl.columbia.edu/woman/25223.html",
++      "access": "relevant_text_read",
++      "scope": "Parentage and marriages; its later Baldwin IV death chronology is contradictory and excluded.",
++      "batch": "batch02"
++    },
++    "batch02:B07": {
++      "id": "B07",
++      "title": "Bernard Hamilton: Prince Reynald's initiative, Cambridge",
++      "url": "https://www.cambridge.org/core/books/abs/leper-king-and-his-heirs/prince-reynalds-initiative/7E0717BA0DEE1F9D061000E95B37AD8B",
++      "access": "relevant_summary_read",
++      "scope": "Late-spring 1180 truce, Joscelin mission and September Byzantine transition. Full chapter not accessed.",
++      "batch": "batch02"
++    },
++    "batch02:B08": {
++      "id": "B08",
++      "title": "Metropolitan Museum: Byzantium, ca.330-1453",
++      "url": "https://www.metmuseum.org/essays/byzantium-ca-330-1453",
++      "access": "relevant_text_read",
++      "scope": "Imperial city and Middle Byzantine palace context; no exact 1180 palace-location assignment.",
++      "batch": "batch02"
++    },
++    "batch02:B09": {
++      "id": "B09",
++      "title": "Tower of David Museum: Citadel of the Kingdom",
++      "url": "https://www.tod.org.il/en/event/the-citadel-of-the-kingdom/",
++      "access": "relevant_text_read",
++      "scope": "Royal Crusader palace/citadel context during the first kingdom, 1099-1187.",
++      "batch": "batch02"
++    },
++    "batch02:B10": {
++      "id": "B10",
++      "title": "UNESCO: Arab-Norman Palermo",
++      "url": "https://whc.unesco.org/en/list/1487/",
++      "access": "relevant_text_read",
++      "scope": "Norman-era palace complex; administrative-seat interpretation also uses B03.",
++      "batch": "batch02"
++    },
++    "batch02:B11": {
++      "id": "B11",
++      "title": "Metropolitan Museum: Jerusalem 1000-1400, catalogue",
++      "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Jerusalem_1000_1400_Every_People_Under_Heaven.pdf",
++      "access": "indexed_relevant_passage_only",
++      "scope": "Search extract gives Baldwin IV 1161-1185; full PDF retrieval failed because of size. No exact death date admitted from this access.",
++      "batch": "batch02"
++    },
++    "batch03:C01": {
++      "id": "C01",
++      "title": "Columbia Epistolae: Burgundy genealogy",
++      "url": "https://epistolae.ctl.columbia.edu/content/genealogy-burgundy/",
++      "access": "relevant_text_read",
++      "scope": "Relationships and lifetime dates only; table contains future marriages and titles.",
++      "batch": "batch03"
++    },
++    "batch03:C02": {
++      "id": "C02",
++      "title": "Gran Enciclopedia Catalana: Alfons I / Alfonso II",
++      "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/alfons-i-de-catalunya",
++      "access": "relevant_text_read",
++      "scope": "Parents, Provence government, pre-opening military activity and dead advisers; 1154 birth conflicts with C01 1157.",
++      "batch": "batch03"
++    },
++    "batch03:C03": {
++      "id": "C03",
++      "title": "Gran Enciclopedia Catalana: Pere I / Peter II",
++      "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/pere-i-de-catalunya-arago",
++      "access": "relevant_text_read",
++      "scope": "Parentage; 1177 birth conflicts with C01 1178. Later reign and marriage are not opening facts.",
++      "batch": "batch03"
++    },
++    "batch03:C04": {
++      "id": "C04",
++      "title": "Porto Editora: Sancho I",
++      "url": "https://www.infopedia.pt/artigos/$d.-sancho-i",
++      "access": "relevant_text_read",
++      "scope": "Parentage, 1154 birth, 1174 marriage, 1170 knighthood and later 1185 accession.",
++      "batch": "batch03"
++    },
++    "batch03:C05": {
++      "id": "C05",
++      "title": "Coimbra Municipal Tourism: Foundation of Nationality",
++      "url": "https://visitecoimbra.pt/en/Thematic-itineraries/foundation-of-nationality/",
++      "access": "indexed_relevant_passage_only",
++      "scope": "Indexed text describes Coimbra as capital from 1131; direct open returned 502. City-seat proposal needs stronger direct verification.",
++      "batch": "batch03"
++    },
++    "batch03:C06": {
++      "id": "C06",
++      "title": "Real Academia de la Historia: Alfonso IX",
++      "url": "https://historia-hispanica.rah.es/biografias/932-alfonso-ix",
++      "access": "indexed_relevant_passage_only",
++      "scope": "Indexed biography identifies Fernando II and Urraca of Portugal as parents; direct page had no readable text.",
++      "batch": "batch03"
++    },
++    "batch03:C07": {
++      "id": "C07",
++      "title": "Real Academia de la Historia: Alfonso birth event",
++      "url": "https://historia-hispanica.rah.es/hechos/1438530-1171-15-viii",
++      "access": "indexed_relevant_passage_only",
++      "scope": "15 August 1171 birth of future Alfonso IX; exact event extract only.",
++      "batch": "batch03"
++    },
++    "batch03:C08": {
++      "id": "C08",
++      "title": "Real Academia de la Historia: Fernando II",
++      "url": "https://historia-hispanica.rah.es/biografias/16454-fernando-ii-de-leon",
++      "access": "indexed_relevant_passage_only",
++      "scope": "Fernando II ruler 1157-1188; Alfonso VII and Berenguela parentage in index. No full-text certification.",
++      "batch": "batch03"
++    },
++    "batch03:C09": {
++      "id": "C09",
++      "title": "Real Academia de la Historia: Teresa Fernandez de Traba",
++      "url": "https://historia-hispanica.rah.es/biografias/43190-teresa-fernandez-de-traba",
++      "access": "indexed_relevant_passage_only",
++      "scope": "Death year 1180 only; precise opening life-state remains unresolved.",
++      "batch": "batch03"
++    },
++    "batch03:C10": {
++      "id": "C10",
++      "title": "Real Academia de la Historia: Sancho of Castile",
++      "url": "https://historia-hispanica.rah.es/biografias/10123-sancho-de-castilla",
++      "access": "indexed_relevant_passage_only",
++      "scope": "Easter 1181 birth, first male child of Alfonso VIII; exclude from living 1180 actors.",
++      "batch": "batch03"
++    },
++    "batch03:C11": {
++      "id": "C11",
++      "title": "Ramazan Sesen, TDV: Saladin",
++      "url": "https://islamansiklopedisi.org.tr/selahaddin-i-eyyubi",
++      "access": "relevant_text_read",
++      "scope": "Sultan, father, military activity and Damascus power; its erroneous Baldwin IV/V parentage is explicitly excluded.",
++      "batch": "batch03"
++    },
++    "batch03:C12": {
++      "id": "C12",
++      "title": "Ramazan Sesen, TDV: al-Afdal Ali",
++      "url": "https://islamansiklopedisi.org.tr/el-melikul-efdal-ali",
++      "access": "relevant_text_read",
++      "scope": "Eldest son; later 1184/1186 appointments not backdated. Birth in this entry is 1171; age not admitted pending reconciliation.",
++      "batch": "batch03"
++    },
++    "batch03:C13": {
++      "id": "C13",
++      "title": "Angelika Hartmann, TDV: al-Nasir",
++      "url": "https://islamansiklopedisi.org.tr/nasir-lidinillah",
++      "access": "relevant_text_read",
++      "scope": "Parents; succession in March 1180; Baghdad centre. Exact conversion-day differences are not resolved.",
++      "batch": "batch03"
++    },
++    "batch03:C14": {
++      "id": "C14",
++      "title": "Cengiz Tomar, TDV: Turan Shah",
++      "url": "https://islamansiklopedisi.org.tr/turan-sah",
++      "access": "relevant_text_read",
++      "scope": "Brother and commander; multiple death datings in June/July 1180 require phase hold.",
++      "batch": "batch03"
++    },
++    "batch03:C15": {
++      "id": "C15",
++      "title": "Angelika Hartmann, TDV: Taqi al-Din Umar",
++      "url": "https://islamansiklopedisi.org.tr/el-melikul-muzaffer",
++      "access": "relevant_text_read",
++      "scope": "Saladin nephew, commander and Hama grant from 1178; no precise opening physical host.",
++      "batch": "batch03"
++    }
++  },
++  "source_binding": {
++    "scene": {
++      "bytes": 532516,
++      "sha256": "b07adb4f1768318eec6387326c135abac9916f75247182698557b94f64297498"
++    },
++    "owner_contract": {
++      "bytes": 193432,
++      "sha256": "855d0bf22301594776e7cc85f8e778347db0b51eb6e1654ef2e6e3183c8a9400"
++    },
++    "all_ten_nominated_authored_inputs_exact": true,
++    "source_is_immutable_integration_copy_not_installed_or_current_Main": true
++  }
++}
+diff --git a/campaigns/1180-reviewed-courts/README.md b/campaigns/1180-reviewed-courts/README.md
+new file mode 100644
+--- /dev/null
++++ b/campaigns/1180-reviewed-courts/README.md
+@@ -0,0 +1,5 @@
++# Reviewed 1180 court source view
++
++COURTS.json consumes the existing Factions research without replacing its registry or native actors. All ten nominated authored inputs match the immutable integration source. The actual all-site scene retains all 93 actors and 65 original headers. Seven seat references match the scene ledger, but no capital is assigned.
++
++The view carries 56 safe metadata entries, seven date decisions, eight evidence holds and the original sources. Every engine actor reference remains null, all native effects are empty and no family record is emitted. It is not a complete-family or historical-world certification. Run the companion reconciler/tests with the pinned COURT-INPUTS.json and a new output directory.

@@ -1,0 +1,52 @@
+{
+  "status": "LOCAL_THREE_TARGET_REPLAY_PASS",
+  "targets": [
+    {
+      "path": "data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+      "before": {
+        "bytes": 532516,
+        "sha256": "b07adb4f1768318eec6387326c135abac9916f75247182698557b94f64297498"
+      },
+      "after": {
+        "bytes": 532516,
+        "sha256": "8b8fdbf93cf5ffcc09f5313f005356eb1cf0c5705a4f08457c5f9e408340318c"
+      },
+      "spans": 2
+    },
+    {
+      "path": "data/world/maps/base/map_regions.tga",
+      "before": {
+        "bytes": 15708018,
+        "sha256": "a162f58aa01184ecbfd5f5751b2ef93aef33cb55998f6fc8b133da672eab6b16"
+      },
+      "after": {
+        "bytes": 15708018,
+        "sha256": "411617c7178f2902503d744585d2e603da745d464da8a2da66c837799924f5e7"
+      },
+      "spans": 3691
+    },
+    {
+      "path": "RUNTIME-REGION-CROSSWALK.json",
+      "before": {
+        "bytes": 1094519,
+        "sha256": "eaf2676f05607c1559674b0a7be116c53ab05c71c45f2c74b4730f82c91dcbac"
+      },
+      "after": {
+        "bytes": 1094593,
+        "sha256": "4a2c07cee2de063992e09821ba5ca2f680f38006df076128d5073d0107727a4b"
+      },
+      "spans": 4
+    }
+  ],
+  "crosswalk_semantic_row_changes": [
+    1235,
+    1302
+  ],
+  "crosswalk_serialization_only_row_ids": [
+    1032,
+    1153
+  ],
+  "basis": "Current-relative BASIC650/towns2, not net-BASE. Generic-merger admission not claimed.",
+  "native_tests": "UNRUN",
+  "canonical_runtime_writes": 0
+}

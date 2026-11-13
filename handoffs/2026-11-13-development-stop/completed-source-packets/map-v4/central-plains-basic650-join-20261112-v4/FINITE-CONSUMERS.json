@@ -1,0 +1,334 @@
+{
+  "scope": [
+    "data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+    "RUNTIME-REGION-CROSSWALK.json",
+    "data/world/maps/base/map_regions.tga",
+    "data/world/maps/campaign/imperial_campaign/campaign_script.txt",
+    "data/world/maps/campaign/imperial_campaign/descr_win_conditions.txt",
+    "data/world/maps/campaign/imperial_campaign/descr_missions.txt",
+    "data/descr_missions.txt",
+    "data/descr_campaign_db.xml",
+    "data/world/maps/base/descr_regions.txt",
+    "data/world/maps/base/descr_terrain.txt",
+    "data/world/maps/base/map_features.tga",
+    "data/world/maps/base/map_trade_routes.tga",
+    "data/world/maps/base/map_heights.hgt",
+    "data/world/maps/base/map_heights.tga",
+    "data/world/maps/base/map_ground_types.tga",
+    "data/world/maps/base/map_roughness.tga",
+    "data/export_descr_buildings.txt",
+    "data/export_descr_unit.txt",
+    "data/text/imperial_campaign_regions_and_settlement_names.txt",
+    "data/text/english/imperial_campaign_regions_and_settlement_names.txt",
+    "data/text/imperial_campaign_regions_and_settlement_names.txt.strings.bin",
+    "data/text/english/imperial_campaign_regions_and_settlement_names.txt.strings.bin",
+    "data/text/imperial_campaign_regions_and_settlement_names.strings.bin"
+  ],
+  "text_reference_hits": {
+    "data/world/maps/campaign/imperial_campaign/campaign_script.txt": [
+      {
+        "line": 33,
+        "keys": [
+          "London"
+        ],
+        "text": "get_counter dlva_init_lon_units garrison_units London"
+      },
+      {
+        "line": 35,
+        "keys": [
+          "London"
+        ],
+        "text": "get_counter dlva_init_lon_pop population London"
+      }
+    ],
+    "data/world/maps/campaign/imperial_campaign/descr_win_conditions.txt": [
+      {
+        "line": 158,
+        "keys": [
+          "London_Province",
+          "London"
+        ],
+        "text": "hold_regions London_Province"
+      },
+      {
+        "line": 160,
+        "keys": [
+          "London_Province",
+          "London"
+        ],
+        "text": "short_campaign hold_regions London_Province"
+      }
+    ],
+    "data/world/maps/base/descr_regions.txt": [
+      {
+        "line": 269,
+        "keys": [
+          "London_Province",
+          "London"
+        ],
+        "text": "London_Province"
+      },
+      {
+        "line": 270,
+        "keys": [
+          "London"
+        ],
+        "text": "\tlegion: LLondon"
+      },
+      {
+        "line": 271,
+        "keys": [
+          "London"
+        ],
+        "text": "\tLondon"
+      },
+      {
+        "line": 12780,
+        "keys": [
+          "Pojoaque_Bikeyand_province"
+        ],
+        "text": "Pojoaque_Bikeyand_province"
+      },
+      {
+        "line": 12781,
+        "keys": [
+          "Hano_Tre_settlement"
+        ],
+        "text": "\tHano_Tre_settlement"
+      },
+      {
+        "line": 13590,
+        "keys": [
+          "Shipaulovi_Bikeyand_province"
+        ],
+        "text": "Shipaulovi_Bikeyand_province"
+      },
+      {
+        "line": 13591,
+        "keys": [
+          "Nantan_Tre_settlement"
+        ],
+        "text": "\tNantan_Tre_settlement"
+      },
+      {
+        "line": 14260,
+        "keys": [
+          "Zuni_Bikeyand_province"
+        ],
+        "text": "Zuni_Bikeyand_province"
+      },
+      {
+        "line": 14261,
+        "keys": [
+          "Comancheria_Tre_settlement"
+        ],
+        "text": "\tComancheria_Tre_settlement"
+      }
+    ],
+    "data/world/maps/base/descr_terrain.txt": [],
+    "data/export_descr_buildings.txt": [
+      {
+        "line": 5,
+        "keys": [
+          "London"
+        ],
+        "text": "hidden_resources sparta rome italy america atlantic explorers_guild swordsmiths_guild woodsmens_guild teutonic_knights_chapter_house knights_of_santiago_chapter_house crusade jihad arguin horde_target no_pirates no_brigands metropolis desert rlondon1 rjerusalem2 rconstantinople3 rbaghdad4 rmekka5 rvenecia6 rparis7 rcordoba8 rfrankfurt9 rmoscow10"
+      },
+      {
+        "line": 8122,
+        "keys": [
+          "London"
+        ],
+        "text": "building london1"
+      },
+      {
+        "line": 8126,
+        "keys": [
+          "London"
+        ],
+        "text": "        tower1 city requires factions { northern_european, southern_european, }  and event_counter governor_present 1  and event_counter wonder 1  and hidden_resource rlondon1"
+      }
+    ],
+    "data/text/imperial_campaign_regions_and_settlement_names.txt": [
+      {
+        "line": 45,
+        "keys": [
+          "London_Province",
+          "London"
+        ],
+        "text": "{London_Province}\t\tHome Counties"
+      },
+      {
+        "line": 240,
+        "keys": [
+          "London"
+        ],
+        "text": "{London}\t\tLONDON"
+      },
+      {
+        "line": 1579,
+        "keys": [
+          "London"
+        ],
+        "text": "{DLVA9_Islands_Line_Islands_Centre}Kiritimati regional centre; modern London/Ronton locator"
+      },
+      {
+        "line": 5564,
+        "keys": [
+          "Pojoaque_Bikeyand_province"
+        ],
+        "text": "{Pojoaque_Bikeyand_province}Pojoaque_Bikeyand_province"
+      },
+      {
+        "line": 5565,
+        "keys": [
+          "Hano_Tre_settlement"
+        ],
+        "text": "{Hano_Tre_settlement}Hano_Tre_settlement"
+      },
+      {
+        "line": 5722,
+        "keys": [
+          "Shipaulovi_Bikeyand_province"
+        ],
+        "text": "{Shipaulovi_Bikeyand_province}Shipaulovi_Bikeyand_province"
+      },
+      {
+        "line": 5723,
+        "keys": [
+          "Nantan_Tre_settlement"
+        ],
+        "text": "{Nantan_Tre_settlement}Nantan_Tre_settlement"
+      },
+      {
+        "line": 5850,
+        "keys": [
+          "Zuni_Bikeyand_province"
+        ],
+        "text": "{Zuni_Bikeyand_province}Zuni_Bikeyand_province"
+      },
+      {
+        "line": 5851,
+        "keys": [
+          "Comancheria_Tre_settlement"
+        ],
+        "text": "{Comancheria_Tre_settlement}Comancheria_Tre_settlement"
+      }
+    ],
+    "data/text/english/imperial_campaign_regions_and_settlement_names.txt": [
+      {
+        "line": 45,
+        "keys": [
+          "London_Province",
+          "London"
+        ],
+        "text": "{London_Province}\t\tHome Counties"
+      },
+      {
+        "line": 240,
+        "keys": [
+          "London"
+        ],
+        "text": "{London}\t\tLONDON"
+      },
+      {
+        "line": 1579,
+        "keys": [
+          "London"
+        ],
+        "text": "{DLVA9_Islands_Line_Islands_Centre}Kiritimati regional centre; modern London/Ronton locator"
+      },
+      {
+        "line": 5564,
+        "keys": [
+          "Pojoaque_Bikeyand_province"
+        ],
+        "text": "{Pojoaque_Bikeyand_province}Pojoaque_Bikeyand_province"
+      },
+      {
+        "line": 5565,
+        "keys": [
+          "Hano_Tre_settlement"
+        ],
+        "text": "{Hano_Tre_settlement}Hano_Tre_settlement"
+      },
+      {
+        "line": 5722,
+        "keys": [
+          "Shipaulovi_Bikeyand_province"
+        ],
+        "text": "{Shipaulovi_Bikeyand_province}Shipaulovi_Bikeyand_province"
+      },
+      {
+        "line": 5723,
+        "keys": [
+          "Nantan_Tre_settlement"
+        ],
+        "text": "{Nantan_Tre_settlement}Nantan_Tre_settlement"
+      },
+      {
+        "line": 5850,
+        "keys": [
+          "Zuni_Bikeyand_province"
+        ],
+        "text": "{Zuni_Bikeyand_province}Zuni_Bikeyand_province"
+      },
+      {
+        "line": 5851,
+        "keys": [
+          "Comancheria_Tre_settlement"
+        ],
+        "text": "{Comancheria_Tre_settlement}Comancheria_Tre_settlement"
+      }
+    ]
+  },
+  "route_neighbourhood_rgb": {
+    "910,792": [
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "918,844": [
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "site_screen": {
+    "pass": true,
+    "reasons": [],
+    "warnings": [],
+    "cardinal_colours": [
+      [
+        207,
+        239,
+        224
+      ]
+    ],
+    "height_support": [
+      1081.674072265625,
+      1081.674072265625,
+      1081.674072265625,
+      1081.674072265625,
+      1081.674072265625
+    ],
+    "ground_rgb": [
+      101,
+      124,
+      0
+    ],
+    "feature_rgb": [
+      0,
+      0,
+      0
+    ],
+    "compiled_native_passability": "UNRUN; static land/marker/feature screen only"
+  },
+  "water_mask_exact": true,
+  "roads_and_access": "No road/route layer or road building changed; route samples do not certify engine roads/path/access.",
+  "missing_scope": "Unmanaged/default engine missions, compiled localization, generated map cache and undeclared consumers remain unqualified; no global scan performed."
+}

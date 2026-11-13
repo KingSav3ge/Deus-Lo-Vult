@@ -1,0 +1,38 @@
+{
+  "commands": [
+    {
+      "command": [
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "apply",
+        "--no-index",
+        "--check",
+        "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-2\\feature-recipe-integration-20261112\\FEATURE-BETA-RECIPE.patch"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "apply",
+        "--no-index",
+        "C:\\Users\\ian_c\\Documents\\Codex\\2026-11-01\\task-2\\feature-recipe-integration-20261112\\FEATURE-BETA-RECIPE.patch"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "postimages": [
+    "tools/compose_feature_beta_recipe.py",
+    "tests/test_feature_beta_recipe.py",
+    "docs/FEATURE-BETA-RECIPE.md"
+  ],
+  "patch_bytes": 27876,
+  "patch_sha256": "436c10833b242a93abd88eba29ca4ce918986de3e521e39973308313bc2e4f9f"
+}
