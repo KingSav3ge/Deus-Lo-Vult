@@ -6,6 +6,13 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-11-13 — Claude — campaigns: 65 playable-faction descriptions, version 2 edits
+Status: claimed
+Baseline: cde69128bc8901c61a4f41e60672cd47dbb0aed2   Branch: claude/playable-descriptions-1180   Head: 59eea7d7f3be25baeeb57183edab8f0f9ce8ad66 before this claim
+Area: apply Ian's five rulings of 2026-11-12 (accept amendments AM-01..03; address the player; British spelling; 1180 references and claim tables for the 12 older descriptions; romanise special characters) as a new version.
+Files claimed: `campaigns/research/1180-playable-descriptions-20261113/v2/**` (new), `tools/build_v2.py`, `tools/test_build_v2.py`, `EDITS-V2.json`, the packet README and this record. `inputs/` and the version 1 outputs stay unchanged.
+Not claimed: native `data/`, identifiers, display names, localization keys, installed builds, saves.
+
 ## 2026-11-13 — Claude — campaigns: 65 playable-faction descriptions, summer 1180 (release)
 Status: released-partial
 Baseline: cde69128bc8901c61a4f41e60672cd47dbb0aed2   Branch: claude/playable-descriptions-1180   Head: branch tip (hash in the pull request and Ian's relayed summary)
