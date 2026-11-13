@@ -19,8 +19,10 @@ def unique(rows,key):
 def campaign_api(root):
  path=root/'tools/review_1180_campaign_content.py';spec=importlib.util.spec_from_file_location('fp_campaign_contract',path);module=importlib.util.module_from_spec(spec);sys.modules[spec.name]=module;spec.loader.exec_module(module);return module
 def load(root):
+ api=campaign_api(root)
+ api.require_legacy_source(root)
  raw={p:(root/p).read_bytes() for p in PATHS}
- return raw,campaign_api(root)
+ return raw,api
 def review(raw,api,baseline,owner_document=None):
  require(re.fullmatch(r'[0-9a-f]{40}',baseline),'invalid baseline commit')
  def j(path):return api.unique_json(raw[path])
@@ -131,8 +133,37 @@ def write_new(path,raw):
  with path.open('xb') as f:require(f.write(raw)==len(raw),'short output write')
  require(path.read_bytes()==raw,'output readback differs')
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument('--baseline-commit',required=True);p.add_argument('--classifications',type=Path);p.add_argument('--classifications-sha256');p.add_argument('--report-new',type=Path);p.add_argument('--markdown-new',type=Path);a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument('--baseline-commit',required=True);p.add_argument('--classifications',type=Path);p.add_argument('--classifications-sha256');p.add_argument('--report-new',type=Path);p.add_argument('--markdown-new',type=Path);p.add_argument('--receiver-source-epoch',choices=('donor_1180_v1_existing93','standard_1180_v2'));p.add_argument('--receiver-evidence-directory',type=Path);p.add_argument('--military-source-epoch',choices=('standard_1180_v2_three_owner_mail_private_v1',));p.add_argument('--military-evidence-directory',type=Path);p.add_argument('--prague-source-epoch',choices=('standard_1180_v2_three_owner_mail_prague17_v1',));p.add_argument('--prague-evidence-directory',type=Path);a=p.parse_args()
  try:
+  require(bool(a.prague_source_epoch)==bool(a.prague_evidence_directory),'Prague epoch/evidence directory must be supplied together')
+  require(not (a.prague_source_epoch and (a.military_source_epoch or a.military_evidence_directory or a.receiver_source_epoch or a.receiver_evidence_directory)),'Cannot combine source epoch modes')
+  if a.prague_source_epoch:
+   require(not a.classifications and not a.classifications_sha256,'Prague source mode does not admit classifications')
+   import receiver_prague_contract_v3 as prague
+   r=prague.review_root(a.root,a.baseline_commit,a.prague_source_epoch,a.prague_evidence_directory)
+   if a.markdown_new:write_new(a.markdown_new,prague.markdown(r).encode())
+   if a.report_new:write_new(a.report_new,(json.dumps(r,indent=2,ensure_ascii=False)+'\n').encode())
+   print(json.dumps({'result':r['result'],'counts':r['counts'],'source_epoch':r['source_epoch'],'native_tests':'UNRUN'}))
+   return 2
+  require(bool(a.military_source_epoch)==bool(a.military_evidence_directory),'military epoch/evidence directory must be supplied together')
+  require(not (a.military_source_epoch and (a.receiver_source_epoch or a.receiver_evidence_directory)),'Cannot combine source epoch modes')
+  if a.military_source_epoch:
+   require(not a.classifications and not a.classifications_sha256,'military source mode does not admit classifications')
+   import receiver_military_contract_v2 as military
+   r=military.review_root(a.root,a.baseline_commit,a.military_source_epoch,a.military_evidence_directory)
+   if a.markdown_new:write_new(a.markdown_new,military.markdown(r).encode())
+   if a.report_new:write_new(a.report_new,(json.dumps(r,indent=2,ensure_ascii=False)+'\n').encode())
+   print(json.dumps({'result':r['result'],'counts':r['counts'],'source_epoch':r['source_epoch'],'native_tests':'UNRUN'}))
+   return 2
+  require(bool(a.receiver_source_epoch)==bool(a.receiver_evidence_directory),'receiver epoch/evidence directory must be supplied together')
+  if a.receiver_source_epoch:
+   require(not a.classifications and not a.classifications_sha256,'receiver source mode does not admit classifications')
+   import receiver_source_contract_v1 as receiver
+   r=receiver.review_root(a.root,a.baseline_commit,a.receiver_source_epoch,a.receiver_evidence_directory)
+   if a.markdown_new:write_new(a.markdown_new,receiver.markdown(r).encode())
+   if a.report_new:write_new(a.report_new,(json.dumps(r,indent=2,ensure_ascii=False)+'\n').encode())
+   print(json.dumps({'result':r['result'],'counts':r['counts'],'source_epoch':r['source_epoch'],'native_tests':'UNRUN'}))
+   return 2
   raw,api=load(a.root);owner=None
   require(bool(a.classifications)==bool(a.classifications_sha256),'classification path/hash must be supplied together')
   if a.classifications:
@@ -143,4 +174,4 @@ def main():
   print(json.dumps({'result':r['result'],'counts':r['counts'],'selection_status':r['selection_review']['status'],'native_tests':'UNRUN'}))
  except (ValueError,KeyError,OSError,TypeError) as e:p.exit(1,'FAIL: '+str(e)+'\n')
  p.exit(2)
-if __name__=='__main__':main()
+if __name__=='__main__':sys.exit(main())

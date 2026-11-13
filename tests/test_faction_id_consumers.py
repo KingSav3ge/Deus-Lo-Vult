@@ -56,6 +56,10 @@ def copy_admitted_source(root):
         target = root / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / relative, target)
+    # This distinct successor fixture explicitly carries the reviewed7b readset.
+    marker = ROOT / 'config/faction-id-receiving-source-7b.json'
+    if marker.exists():
+        shutil.copyfile(marker, root / 'config/faction-id-receiving-source-7b.json')
 
 
 def copy_receiving_source(root):

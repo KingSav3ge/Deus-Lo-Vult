@@ -107,3 +107,11 @@ Pending:37exact original fixture paths (34unique objects/175758426bytes); full f
 Publication: candidate only until GitHub confirms. Private local intake history is retained on its separate local branch; publication ancestry preserves the original submitted PR head without publishing private Library identity records. Coordinator acceptance receipt must state the actual published commit/tree after verification.
 Native: testing is authorized only through one coordinated MSI operator on a nominated verified separate build, with idle/backup/new-save gates. No native candidate is nominated here and no installed byte changed.
 Next: publish the verified safe source subset through reviewed GitHub branch/PR, verify remote main/tree, then synchronize exactly that commit into a new MSI source checkout. Continue remaining fixtures/owner inputs without overwriting originals.
+
+
+## 2026-11-13 — Integration & Release — canonical source36 synchronization preparation
+Status: isolated local review candidate; publication held.
+Scope: accepted source36 authoring bodies, truthful current manifests/README/tests, and exact historical-input relocation.
+Current source: CURRENT-SOURCE-BASELINE.json. The evidence reference7b is not called this checkout HEAD.
+Other five lanes are stopped; unique branches and all earlier claims remain preserved. No later proposal is selected.
+No MSI, runtime, installed, save, cache, cleanup or publication operation is part of this candidate.

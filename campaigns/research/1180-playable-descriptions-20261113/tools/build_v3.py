@@ -21,6 +21,10 @@ US = re.compile(
 )
 ALLOWED_Z = {"maize", "size", "seize", "seized", "prize", "prized"}
 SECOND = re.compile(r"\b(you|your|yours|yourself)\b", re.I)
+# Exact submitted V3 replay inputs. A future revised source needs its own
+# versioned recipe; recording a changed input hash does not admit that input.
+PINNED_INPUTS = {'ASSEMBLED-DESCRIPTIONS.json': {'bytes': 267317, 'sha256': 'fb3d99f3d0e636caf1f0d5bc626c95645d32189a4f224d4d935d67cb1fbdda5d'}, 'EDITS-V3.json': {'bytes': 28349, 'sha256': '0a75fcfb1415eb2c320fede0b36c09a09fa3c89df45b1d6961d9927e0fc00c86'}}
+
 INSTRUCTION = re.compile(
     r"^(Keep|Preserve|Protect|Secure|Guard|Build|Seek|Choose|Support|Maintain|Hold|Cultivate|Consolidate|Strengthen|"
     r"Decide|Make|Work|Care|Give|Honou?r|Foster|Draw|Gather|Respect|Safeguard|Learn|Shape|Guide|Expand|Avoid|Use|Judge|"
@@ -60,12 +64,34 @@ def us_markers(body: str) -> list[str]:
     return sorted({m.lower() for m in US.findall(body)} - ALLOWED_Z)
 
 
+
+EXPECTED_DESCRIPTION_COUNT = 65
+
+
+def checked_actor_ids(rows, expected=None):
+    """Check research-description coverage; never infer native/localization keys."""
+    if not isinstance(rows, list) or len(rows) != EXPECTED_DESCRIPTION_COUNT:
+        raise SystemExit("V3 requires exactly 65 unique description actors")
+    actors = [row.get("actor_id") if isinstance(row, dict) else None for row in rows]
+    if any(not isinstance(actor, str) or not actor for actor in actors) or len(set(actors)) != EXPECTED_DESCRIPTION_COUNT:
+        raise SystemExit("V3 requires exactly 65 unique description actors")
+    result = frozenset(actors)
+    if expected is not None and result != expected:
+        raise SystemExit("V3 output actor coverage differs from the pinned input")
+    return result
+
+
 def build(packet: Path):
     a_bytes = (packet / "ASSEMBLED-DESCRIPTIONS.json").read_bytes()
     e_bytes = (packet / "EDITS-V3.json").read_bytes()
+    for name, raw in (("ASSEMBLED-DESCRIPTIONS.json", a_bytes), ("EDITS-V3.json", e_bytes)):
+        if {"bytes": len(raw), "sha256": sha(raw)} != PINNED_INPUTS[name]:
+            raise SystemExit(f"Pinned V3 replay input differs: {name}")
     assembled = json.loads(a_bytes.decode("utf-8"))
     edits = json.loads(e_bytes.decode("utf-8"))
-    ids = {d["actor_id"] for d in assembled["descriptions"]}
+    if assembled.get("count") != EXPECTED_DESCRIPTION_COUNT:
+        raise SystemExit("V3 declared description count differs from 65")
+    ids = checked_actor_ids(assembled["descriptions"])
     for section in ("amendments", "year_1180", "voice", "claim_tables_existing_twelve"):
         for actor in edits[section]:
             if actor not in ids:
@@ -137,6 +163,7 @@ def build(packet: Path):
                 "v2_body": body,
             }
         )
+    checked_actor_ids(out_rows, ids)
     v2 = {
         "schema": "dlva-1180-playable-descriptions/3",
         "opening": assembled["opening"],

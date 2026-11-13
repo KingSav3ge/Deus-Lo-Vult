@@ -1,0 +1,19 @@
+{
+  "after": {
+    "bytes": 67099,
+    "sha256": "562ed73002e513b1fbaf641e27d24fa72758aa6c05a71adc3a4797a1b4b454f5"
+  },
+  "before": {
+    "bytes": 66473,
+    "sha256": "0c0cc544fad8ba267d586f7b547ae12ee068b803f036f61fe71c1f3913dc72a2"
+  },
+  "changed_function": "main only",
+  "explicit_historical_plan_behavior_retained": true,
+  "first_runner_import_failure_preserved_privately": true,
+  "new_default": "refuse historical default under current canonical metadata; direct users to source-only active-profile export",
+  "no_gameplay_implementation_change": true,
+  "old_library_build_functions_unchanged": true,
+  "path": "tools/build_current_1180.py",
+  "runner_fix": "PYTHONPATH explicitly includes current tools and checkout root; tests/source pins not weakened",
+  "schema": "dlva-authoring-command-routing-derivative/1"
+}

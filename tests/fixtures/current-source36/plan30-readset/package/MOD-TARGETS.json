@@ -1,0 +1,1715 @@
+{
+  "additions": 10,
+  "mod_changes": 38,
+  "new_description_keys": 0,
+  "only_existing_description_values": 24,
+  "replacements": 28,
+  "schema": "dlva-source25-typed-mod-target-manifest/1",
+  "source25_receipt": {
+    "bytes": 1049976,
+    "sha256": "46f64da9beb61a95aa35adc65fb9e019a0883cd477e5d6a6330de70b5c90d0fd"
+  },
+  "source_epoch_after": "standard_1180_v2",
+  "source_epoch_before": "donor_1180_v1_existing93",
+  "source_only_not_runtime_admission": true,
+  "targets": [
+    {
+      "after": {
+        "bytes": 1096482,
+        "sha256": "c7e2069e0f6d347e93c76f9ff519b40c574175e4820d78e08e79315181ea655a"
+      },
+      "base_provider": {
+        "before": {
+          "bytes": 1094519,
+          "sha256": "3285b4c81f22db659f0ad6716b8c8c0c73d7e1e58760a7b2af1ab514807c3d42"
+        },
+        "components": [
+          "world-town-rings-central-plains-current-net"
+        ],
+        "fingerprint": {
+          "bytes": 1094593,
+          "sha256": "4a2c07cee2de063992e09821ba5ca2f680f38006df076128d5073d0107727a4b"
+        },
+        "provider": "selected_component_replay",
+        "reference_postimage": "merge/payload/RUNTIME-REGION-CROSSWALK.json"
+      },
+      "before": {
+        "bytes": 1094593,
+        "sha256": "4a2c07cee2de063992e09821ba5ca2f680f38006df076128d5073d0107727a4b"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 1096482,
+            "sha256": "c7e2069e0f6d347e93c76f9ff519b40c574175e4820d78e08e79315181ea655a"
+          },
+          "before": {
+            "bytes": 1094593,
+            "sha256": "4a2c07cee2de063992e09821ba5ca2f680f38006df076128d5073d0107727a4b"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "RUNTIME-REGION-CROSSWALK.json",
+      "postimage_source": "after-sparse/RUNTIME-REGION-CROSSWALK.json",
+      "type": "source-companion-metadata"
+    },
+    {
+      "after": {
+        "bytes": 128082,
+        "sha256": "b8447a4e6e2a9197c1fe3cdf7835611763233d231785af2b938571f95e6b6a31"
+      },
+      "base_provider": {
+        "fingerprint": {
+          "bytes": 125910,
+          "sha256": "473c64cb8cbae99b91ca5f8811b4d62e8536cb774e9e62fa18f1d67b2f296e68"
+        },
+        "provider": "foundation_f684",
+        "source": "data/descr_banners_new.xml"
+      },
+      "before": {
+        "bytes": 125910,
+        "sha256": "473c64cb8cbae99b91ca5f8811b4d62e8536cb774e9e62fa18f1d67b2f296e68"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 127297,
+            "sha256": "b815b5e1cf0dc3ad77976a29d45f356c400dca24e21393e23ad31fea32c73bac"
+          },
+          "before": {
+            "bytes": 125910,
+            "sha256": "473c64cb8cbae99b91ca5f8811b4d62e8536cb774e9e62fa18f1d67b2f296e68"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        },
+        {
+          "after": {
+            "bytes": 128082,
+            "sha256": "b8447a4e6e2a9197c1fe3cdf7835611763233d231785af2b938571f95e6b6a31"
+          },
+          "before": {
+            "bytes": 127297,
+            "sha256": "b815b5e1cf0dc3ad77976a29d45f356c400dca24e21393e23ad31fea32c73bac"
+          },
+          "component": "integration-three-owner-private-model-banner-ui-mesh",
+          "source_input": "/workspace/three-owner-military-successor-20261113-13/composition-02/components/NATIVE-MODEL-BANNER-UI-MESH.json",
+          "source_pin": {
+            "bytes": 2222630,
+            "sha256": "93f401c71c7bc8bb28908cddb4a4faf9bc9d324b72e44133c8a69b1f46982947"
+          },
+          "stage": "02-three-owner-unit"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/descr_banners_new.xml",
+      "postimage_source": "after-sparse/data/descr_banners_new.xml",
+      "type": "engine-descriptor-or-script"
+    },
+    {
+      "after": {
+        "bytes": 1356144,
+        "sha256": "a828919841cf17171ab001120a84720a107d050424c4f59d6a8f92e735ea10fe"
+      },
+      "base_provider": {
+        "fingerprint": {
+          "bytes": 1352550,
+          "sha256": "97d4aa69e2c59d3251b4f22fc44f258a7edab59c0391efdf93301144bb9055e4"
+        },
+        "provider": "foundation_f684",
+        "source": "data/descr_campaign_ai_db_ex.xml"
+      },
+      "before": {
+        "bytes": 1352550,
+        "sha256": "97d4aa69e2c59d3251b4f22fc44f258a7edab59c0391efdf93301144bb9055e4"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 1356144,
+            "sha256": "a828919841cf17171ab001120a84720a107d050424c4f59d6a8f92e735ea10fe"
+          },
+          "before": {
+            "bytes": 1352550,
+            "sha256": "97d4aa69e2c59d3251b4f22fc44f258a7edab59c0391efdf93301144bb9055e4"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/descr_campaign_ai_db_ex.xml",
+      "postimage_source": "after-sparse/data/descr_campaign_ai_db_ex.xml",
+      "type": "engine-descriptor-or-script"
+    },
+    {
+      "after": {
+        "bytes": 133858,
+        "sha256": "08de962e838d59d840ff7ffbdd4e536d96464c55bc99f8249f321a72f006da88"
+      },
+      "base_provider": {
+        "fingerprint": {
+          "bytes": 131735,
+          "sha256": "008f660b02f5c2ed57890fac000d73e24f574ec6c4450540676bf00fd69dfa2f"
+        },
+        "provider": "foundation_f684",
+        "source": "data/descr_character.txt"
+      },
+      "before": {
+        "bytes": 131735,
+        "sha256": "008f660b02f5c2ed57890fac000d73e24f574ec6c4450540676bf00fd69dfa2f"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 133858,
+            "sha256": "08de962e838d59d840ff7ffbdd4e536d96464c55bc99f8249f321a72f006da88"
+          },
+          "before": {
+            "bytes": 131735,
+            "sha256": "008f660b02f5c2ed57890fac000d73e24f574ec6c4450540676bf00fd69dfa2f"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/descr_character.txt",
+      "postimage_source": "after-sparse/data/descr_character.txt",
+      "type": "engine-descriptor-or-script"
+    },
+    {
+      "after": {
+        "bytes": 145961,
+        "sha256": "7ef89040c7956c076d951fa6ae9d4e16b3926e68fa779505bd147abc569aee70"
+      },
+      "base_provider": {
+        "fingerprint": {
+          "bytes": 142724,
+          "sha256": "3ec06ed72cf60692573cc206fb36edf0a72c0c8a2daf685665f25df5e51f0ffb"
+        },
+        "provider": "foundation_f684",
+        "source": "data/descr_model_strat.txt"
+      },
+      "before": {
+        "bytes": 142724,
+        "sha256": "3ec06ed72cf60692573cc206fb36edf0a72c0c8a2daf685665f25df5e51f0ffb"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 145961,
+            "sha256": "7ef89040c7956c076d951fa6ae9d4e16b3926e68fa779505bd147abc569aee70"
+          },
+          "before": {
+            "bytes": 142724,
+            "sha256": "3ec06ed72cf60692573cc206fb36edf0a72c0c8a2daf685665f25df5e51f0ffb"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/descr_model_strat.txt",
+      "postimage_source": "after-sparse/data/descr_model_strat.txt",
+      "type": "engine-descriptor-or-script"
+    },
+    {
+      "after": {
+        "bytes": 27523,
+        "sha256": "3b0e8cc6acc52543601f422bf4a8bb9cf316987c9510000ceb2c0f2cf8af0610"
+      },
+      "base_provider": {
+        "fingerprint": {
+          "bytes": 27358,
+          "sha256": "430ffbfc9fbc1175bc98582f9168febf470e3373161b40177c3c4cf22271a3dc"
+        },
+        "provider": "foundation_f684",
+        "source": "data/descr_movies_tracks.xml"
+      },
+      "before": {
+        "bytes": 27358,
+        "sha256": "430ffbfc9fbc1175bc98582f9168febf470e3373161b40177c3c4cf22271a3dc"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 27523,
+            "sha256": "3b0e8cc6acc52543601f422bf4a8bb9cf316987c9510000ceb2c0f2cf8af0610"
+          },
+          "before": {
+            "bytes": 27358,
+            "sha256": "430ffbfc9fbc1175bc98582f9168febf470e3373161b40177c3c4cf22271a3dc"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/descr_movies_tracks.xml",
+      "postimage_source": "after-sparse/data/descr_movies_tracks.xml",
+      "type": "engine-descriptor-or-script"
+    },
+    {
+      "after": {
+        "bytes": 336952,
+        "sha256": "0ded65370a5172bf36467500e3c92b44051a502ebbabd910e10a0c1fd9fa680c"
+      },
+      "base_provider": {
+        "fingerprint": {
+          "bytes": 336715,
+          "sha256": "3f724aacfa2cc84bd820eaa8c96833b50de8caa71fc2c58935f647b1d11adece"
+        },
+        "provider": "foundation_f684",
+        "source": "data/descr_names.txt"
+      },
+      "before": {
+        "bytes": 336715,
+        "sha256": "3f724aacfa2cc84bd820eaa8c96833b50de8caa71fc2c58935f647b1d11adece"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 336952,
+            "sha256": "0ded65370a5172bf36467500e3c92b44051a502ebbabd910e10a0c1fd9fa680c"
+          },
+          "before": {
+            "bytes": 336715,
+            "sha256": "3f724aacfa2cc84bd820eaa8c96833b50de8caa71fc2c58935f647b1d11adece"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/descr_names.txt",
+      "postimage_source": "after-sparse/data/descr_names.txt",
+      "type": "engine-descriptor-or-script"
+    },
+    {
+      "after": {
+        "bytes": 13574,
+        "sha256": "8f87ca1d353f4ed4ca0043b10bce36dc27ef0742bcd88614f14696ec432f1db5"
+      },
+      "base_provider": {
+        "fingerprint": {
+          "bytes": 13512,
+          "sha256": "aba668671a8d6dd91bb25efea85ed7268a068290ae546f0cf9a463fe2430c2d4"
+        },
+        "provider": "foundation_f684",
+        "source": "data/descr_offmap_models.txt"
+      },
+      "before": {
+        "bytes": 13512,
+        "sha256": "aba668671a8d6dd91bb25efea85ed7268a068290ae546f0cf9a463fe2430c2d4"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 13574,
+            "sha256": "8f87ca1d353f4ed4ca0043b10bce36dc27ef0742bcd88614f14696ec432f1db5"
+          },
+          "before": {
+            "bytes": 13512,
+            "sha256": "aba668671a8d6dd91bb25efea85ed7268a068290ae546f0cf9a463fe2430c2d4"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/descr_offmap_models.txt",
+      "postimage_source": "after-sparse/data/descr_offmap_models.txt",
+      "type": "engine-descriptor-or-script"
+    },
+    {
+      "after": {
+        "bytes": 82477,
+        "sha256": "ec79fabea38afd9f8c1856bb2e128a6f1c8bd237033354c1ba461d31703b1ec5"
+      },
+      "base_provider": {
+        "before": {
+          "bytes": 82235,
+          "sha256": "0ea6d53a43ee37603c6f2e332cf4ad40ddf10bbc4039179d7493f900a14d6253"
+        },
+        "components": [
+          "troops-four-command-freeze-01"
+        ],
+        "fingerprint": {
+          "bytes": 82238,
+          "sha256": "d1621f1ab7064973b98c03e5a8df5b3534c485fddb1bbf1a2a36c8b2169dfd9f"
+        },
+        "provider": "selected_component_replay",
+        "reference_postimage": "merge/payload/data/descr_sm_factions.txt"
+      },
+      "before": {
+        "bytes": 82238,
+        "sha256": "d1621f1ab7064973b98c03e5a8df5b3534c485fddb1bbf1a2a36c8b2169dfd9f"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 82477,
+            "sha256": "ec79fabea38afd9f8c1856bb2e128a6f1c8bd237033354c1ba461d31703b1ec5"
+          },
+          "before": {
+            "bytes": 82238,
+            "sha256": "d1621f1ab7064973b98c03e5a8df5b3534c485fddb1bbf1a2a36c8b2169dfd9f"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/descr_sm_factions.txt",
+      "postimage_source": "after-sparse/data/descr_sm_factions.txt",
+      "type": "engine-descriptor-or-script"
+    },
+    {
+      "after": {
+        "bytes": 1598,
+        "sha256": "cd1de9c36450af23a967ecc795b2e1e6fb9b89740409c019ba111f844cb7a976"
+      },
+      "base_provider": {
+        "fingerprint": {
+          "bytes": 1359,
+          "sha256": "1025c2b305d661266c28f89d93d071c3d966f4f93af31c0d05605296abfcaa5a"
+        },
+        "provider": "foundation_f684",
+        "source": "data/descr_sounds_accents.txt"
+      },
+      "before": {
+        "bytes": 1359,
+        "sha256": "1025c2b305d661266c28f89d93d071c3d966f4f93af31c0d05605296abfcaa5a"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 1598,
+            "sha256": "cd1de9c36450af23a967ecc795b2e1e6fb9b89740409c019ba111f844cb7a976"
+          },
+          "before": {
+            "bytes": 1359,
+            "sha256": "1025c2b305d661266c28f89d93d071c3d966f4f93af31c0d05605296abfcaa5a"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/descr_sounds_accents.txt",
+      "postimage_source": "after-sparse/data/descr_sounds_accents.txt",
+      "type": "engine-descriptor-or-script"
+    },
+    {
+      "after": {
+        "bytes": 1370,
+        "sha256": "540e313442764ac81b39c0d8133f76f093c6760016f0fb4840689a725ec33466"
+      },
+      "base_provider": {
+        "fingerprint": {
+          "bytes": 1308,
+          "sha256": "5575ce6a2277dd35db0a3aef768911638405bc89222d65d279f46f5913bd8e1b"
+        },
+        "provider": "foundation_f684",
+        "source": "data/descr_sounds_db.xml"
+      },
+      "before": {
+        "bytes": 1308,
+        "sha256": "5575ce6a2277dd35db0a3aef768911638405bc89222d65d279f46f5913bd8e1b"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 1370,
+            "sha256": "540e313442764ac81b39c0d8133f76f093c6760016f0fb4840689a725ec33466"
+          },
+          "before": {
+            "bytes": 1308,
+            "sha256": "5575ce6a2277dd35db0a3aef768911638405bc89222d65d279f46f5913bd8e1b"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/descr_sounds_db.xml",
+      "postimage_source": "after-sparse/data/descr_sounds_db.xml",
+      "type": "engine-descriptor-or-script"
+    },
+    {
+      "after": {
+        "bytes": 741058,
+        "sha256": "ef63270e1232d484e19046c0d0ae3497ef4cec7820b8d90d1ce42ecd7adc8174"
+      },
+      "base_provider": {
+        "before": {
+          "bytes": 938257,
+          "sha256": "20669b5898383ca3fa78c6da8669311a93898c111e9f90e967c60dc849a6179d"
+        },
+        "components": [
+          "narrow-startup-required-core-1180-01",
+          "required-title-case-bindings"
+        ],
+        "fingerprint": {
+          "bytes": 740729,
+          "sha256": "09af83cc795bcb11c02cc06012b99cbd753b387871d8c6d0f0c9521aeee5dd00"
+        },
+        "provider": "selected_component_replay",
+        "reference_postimage": "merge/payload/data/export_descr_ancillaries.txt"
+      },
+      "before": {
+        "bytes": 740729,
+        "sha256": "09af83cc795bcb11c02cc06012b99cbd753b387871d8c6d0f0c9521aeee5dd00"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 741058,
+            "sha256": "ef63270e1232d484e19046c0d0ae3497ef4cec7820b8d90d1ce42ecd7adc8174"
+          },
+          "before": {
+            "bytes": 740729,
+            "sha256": "09af83cc795bcb11c02cc06012b99cbd753b387871d8c6d0f0c9521aeee5dd00"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/export_descr_ancillaries.txt",
+      "postimage_source": "after-sparse/data/export_descr_ancillaries.txt",
+      "type": "engine-descriptor-or-script"
+    },
+    {
+      "after": {
+        "bytes": 515141,
+        "sha256": "a8a7e11445d967114d6ed52a74832ca66d2d8647c38722508edf3abba58da21d"
+      },
+      "base_provider": {
+        "before": {
+          "bytes": 497462,
+          "sha256": "a8323b5f27316d4e77bd7806ac2c5acf0221c5f91053fac0d7bd940a56d25758"
+        },
+        "components": [
+          "troops-four-command-freeze-01"
+        ],
+        "fingerprint": {
+          "bytes": 505952,
+          "sha256": "b9f3f9c110894543917c3705032872b791cda842a2593c9b370ccda8b5bd1919"
+        },
+        "provider": "selected_component_replay",
+        "reference_postimage": "merge/payload/data/export_descr_buildings.txt"
+      },
+      "before": {
+        "bytes": 505952,
+        "sha256": "b9f3f9c110894543917c3705032872b791cda842a2593c9b370ccda8b5bd1919"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 515141,
+            "sha256": "a8a7e11445d967114d6ed52a74832ca66d2d8647c38722508edf3abba58da21d"
+          },
+          "before": {
+            "bytes": 505952,
+            "sha256": "b9f3f9c110894543917c3705032872b791cda842a2593c9b370ccda8b5bd1919"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/export_descr_buildings.txt",
+      "postimage_source": "after-sparse/data/export_descr_buildings.txt",
+      "type": "engine-descriptor-or-script"
+    },
+    {
+      "after": {
+        "bytes": 1082305,
+        "sha256": "51e21dd02b12818f303db51cdb923080e5d5469059dae340ad21eb0628f4aea4"
+      },
+      "base_provider": {
+        "before": {
+          "bytes": 1079022,
+          "sha256": "3ded527b79edd2f0a27914ec9c2176fb6a022a35fba0e57b8eeb53b37c99aeaf"
+        },
+        "components": [
+          "narrow-startup-required-core-1180-01"
+        ],
+        "fingerprint": {
+          "bytes": 1081584,
+          "sha256": "3edaecab89c956a2b5d1f998b54d5564257c5483abd8cb068320bed03f242d8a"
+        },
+        "provider": "selected_component_replay",
+        "reference_postimage": "merge/payload/data/export_descr_character_traits.txt"
+      },
+      "before": {
+        "bytes": 1081584,
+        "sha256": "3edaecab89c956a2b5d1f998b54d5564257c5483abd8cb068320bed03f242d8a"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 1082305,
+            "sha256": "51e21dd02b12818f303db51cdb923080e5d5469059dae340ad21eb0628f4aea4"
+          },
+          "before": {
+            "bytes": 1081584,
+            "sha256": "3edaecab89c956a2b5d1f998b54d5564257c5483abd8cb068320bed03f242d8a"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/export_descr_character_traits.txt",
+      "postimage_source": "after-sparse/data/export_descr_character_traits.txt",
+      "type": "engine-descriptor-or-script"
+    },
+    {
+      "after": {
+        "bytes": 651186,
+        "sha256": "176926d4043a29a256b95c13583ba49d1ea160c5334758821b4235f1442f3a16"
+      },
+      "base_provider": {
+        "before": {
+          "bytes": 636067,
+          "sha256": "aa90eac24e1283325cbf62beef91caa88456a536d8873b51daccb38e6d462391"
+        },
+        "components": [
+          "troops-four-command-freeze-01"
+        ],
+        "fingerprint": {
+          "bytes": 641989,
+          "sha256": "e9cf091460e0a4b332d17e664b3ac7fea5a0932c2b0c03ed7f918ece6e743f3a"
+        },
+        "provider": "selected_component_replay",
+        "reference_postimage": "merge/payload/data/export_descr_unit.txt"
+      },
+      "before": {
+        "bytes": 641989,
+        "sha256": "e9cf091460e0a4b332d17e664b3ac7fea5a0932c2b0c03ed7f918ece6e743f3a"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 649876,
+            "sha256": "fa0ec18831336d112fd0777a0e58b569215748a08b5b35bcfadc3cfd5f594541"
+          },
+          "before": {
+            "bytes": 641989,
+            "sha256": "e9cf091460e0a4b332d17e664b3ac7fea5a0932c2b0c03ed7f918ece6e743f3a"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        },
+        {
+          "after": {
+            "bytes": 651186,
+            "sha256": "176926d4043a29a256b95c13583ba49d1ea160c5334758821b4235f1442f3a16"
+          },
+          "before": {
+            "bytes": 649876,
+            "sha256": "fa0ec18831336d112fd0777a0e58b569215748a08b5b35bcfadc3cfd5f594541"
+          },
+          "component": "campaigns-mail-spearmen-square-standard-v2-three-owner-held",
+          "source_input": "/workspace/three-owner-military-successor-20261113-13/composition-02/components/CAMPAIGNS-THREE-OWNER-EDU.json",
+          "source_pin": {
+            "bytes": 3202,
+            "sha256": "790e6b40429b4b60d5037144d5833ce911181c91f1cf4e73d56f9489bf01d90d"
+          },
+          "stage": "02-three-owner-unit"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/export_descr_unit.txt",
+      "postimage_source": "after-sparse/data/export_descr_unit.txt",
+      "type": "engine-descriptor-or-script"
+    },
+    {
+      "after": {
+        "bytes": 172226,
+        "sha256": "b287f54640a4cafb9b2804c5edeac8ce7e5e4526503178a0e60eb784c0fb897a"
+      },
+      "base_provider": {
+        "fingerprint": {
+          "bytes": 198916,
+          "sha256": "00ff104717d1822094a7fe71e5466b804f3056eddd79600f0201ec53f6a05a95"
+        },
+        "provider": "foundation_f684",
+        "source": "data/text/campaign_descriptions.txt"
+      },
+      "before": {
+        "bytes": 198916,
+        "sha256": "00ff104717d1822094a7fe71e5466b804f3056eddd79600f0201ec53f6a05a95"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 199436,
+            "sha256": "7641609e0e2f9737371df75b896479fc772922dfe1394e622b7fb79f1146ab60"
+          },
+          "before": {
+            "bytes": 198916,
+            "sha256": "00ff104717d1822094a7fe71e5466b804f3056eddd79600f0201ec53f6a05a95"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        },
+        {
+          "after": {
+            "bytes": 172226,
+            "sha256": "b287f54640a4cafb9b2804c5edeac8ce7e5e4526503178a0e60eb784c0fb897a"
+          },
+          "before": {
+            "bytes": 199436,
+            "sha256": "7641609e0e2f9737371df75b896479fc772922dfe1394e622b7fb79f1146ab60"
+          },
+          "component": "curated-v4-existing24-description-bodies-source-only",
+          "source_input": "/workspace/curated-description-cold-composition-20261113-22/run-01/components/EXISTING24.json",
+          "source_pin": {
+            "bytes": 500203,
+            "sha256": "ec42a84bc522ce2b0b3d3ab080834ce75826bf1364f45f793458e3fbf648ac0f"
+          },
+          "stage": "05-existing24-descriptions"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/text/campaign_descriptions.txt",
+      "postimage_source": "after-sparse/data/text/campaign_descriptions.txt",
+      "type": "UTF16LE-native-text"
+    },
+    {
+      "after": {
+        "bytes": 172226,
+        "sha256": "b287f54640a4cafb9b2804c5edeac8ce7e5e4526503178a0e60eb784c0fb897a"
+      },
+      "base_provider": {
+        "fingerprint": {
+          "bytes": 198916,
+          "sha256": "00ff104717d1822094a7fe71e5466b804f3056eddd79600f0201ec53f6a05a95"
+        },
+        "provider": "foundation_f684",
+        "source": "data/text/english/campaign_descriptions.txt"
+      },
+      "before": {
+        "bytes": 198916,
+        "sha256": "00ff104717d1822094a7fe71e5466b804f3056eddd79600f0201ec53f6a05a95"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 199436,
+            "sha256": "7641609e0e2f9737371df75b896479fc772922dfe1394e622b7fb79f1146ab60"
+          },
+          "before": {
+            "bytes": 198916,
+            "sha256": "00ff104717d1822094a7fe71e5466b804f3056eddd79600f0201ec53f6a05a95"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        },
+        {
+          "after": {
+            "bytes": 172226,
+            "sha256": "b287f54640a4cafb9b2804c5edeac8ce7e5e4526503178a0e60eb784c0fb897a"
+          },
+          "before": {
+            "bytes": 199436,
+            "sha256": "7641609e0e2f9737371df75b896479fc772922dfe1394e622b7fb79f1146ab60"
+          },
+          "component": "curated-v4-existing24-description-bodies-source-only",
+          "source_input": "/workspace/curated-description-cold-composition-20261113-22/run-01/components/EXISTING24.json",
+          "source_pin": {
+            "bytes": 500203,
+            "sha256": "ec42a84bc522ce2b0b3d3ab080834ce75826bf1364f45f793458e3fbf648ac0f"
+          },
+          "stage": "05-existing24-descriptions"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/text/english/campaign_descriptions.txt",
+      "postimage_source": "after-sparse/data/text/english/campaign_descriptions.txt",
+      "type": "UTF16LE-native-text"
+    },
+    {
+      "after": {
+        "bytes": 213756,
+        "sha256": "908c724654a055f2caf432ba2f1a30ae10c1e1fd3610f1c8978b17389168aa10"
+      },
+      "base_provider": {
+        "fingerprint": {
+          "bytes": 208280,
+          "sha256": "f753a5bf18052e0c5882a7027792aa0539cb01ccdd88318a6369a409a90ad69b"
+        },
+        "provider": "foundation_f684",
+        "source": "data/text/english/expanded.txt"
+      },
+      "before": {
+        "bytes": 208280,
+        "sha256": "f753a5bf18052e0c5882a7027792aa0539cb01ccdd88318a6369a409a90ad69b"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 213756,
+            "sha256": "908c724654a055f2caf432ba2f1a30ae10c1e1fd3610f1c8978b17389168aa10"
+          },
+          "before": {
+            "bytes": 208280,
+            "sha256": "f753a5bf18052e0c5882a7027792aa0539cb01ccdd88318a6369a409a90ad69b"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/text/english/expanded.txt",
+      "postimage_source": "after-sparse/data/text/english/expanded.txt",
+      "type": "UTF16LE-native-text"
+    },
+    {
+      "after": {
+        "bytes": 585938,
+        "sha256": "c271449cc83ec0ac7d50d9f87fe323b6603c30033038c535da9afae080255349"
+      },
+      "base_provider": {
+        "before": {
+          "bytes": 582286,
+          "sha256": "7cc8c53fd707b956c624a4e9868a2240752fef3a8f423b431f8473f4cbb90145"
+        },
+        "components": [
+          "current-basic650-unit-localization"
+        ],
+        "fingerprint": {
+          "bytes": 585306,
+          "sha256": "2f0dc2c2be15693a3a293812277e01b30c95daa08c437ac94e526c064751a590"
+        },
+        "provider": "selected_component_replay",
+        "reference_postimage": "merge/payload/data/text/english/export_units.txt"
+      },
+      "before": {
+        "bytes": 585306,
+        "sha256": "2f0dc2c2be15693a3a293812277e01b30c95daa08c437ac94e526c064751a590"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 585938,
+            "sha256": "c271449cc83ec0ac7d50d9f87fe323b6603c30033038c535da9afae080255349"
+          },
+          "before": {
+            "bytes": 585306,
+            "sha256": "2f0dc2c2be15693a3a293812277e01b30c95daa08c437ac94e526c064751a590"
+          },
+          "component": "campaigns-mail-spearmen-six-unit-localization",
+          "source_input": "/workspace/three-owner-military-successor-20261113-13/composition-02/components/CAMPAIGNS-UNIT-TEXT.json",
+          "source_pin": {
+            "bytes": 3556,
+            "sha256": "8a06212fcf881d3f5b7cefe7aac1b3cd55525e7c50ff7a939d8ec85b64ef796e"
+          },
+          "stage": "02-three-owner-unit"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/text/english/export_units.txt",
+      "postimage_source": "after-sparse/data/text/english/export_units.txt",
+      "type": "UTF16LE-native-text"
+    },
+    {
+      "after": {
+        "bytes": 213756,
+        "sha256": "908c724654a055f2caf432ba2f1a30ae10c1e1fd3610f1c8978b17389168aa10"
+      },
+      "base_provider": {
+        "fingerprint": {
+          "bytes": 208280,
+          "sha256": "f753a5bf18052e0c5882a7027792aa0539cb01ccdd88318a6369a409a90ad69b"
+        },
+        "provider": "foundation_f684",
+        "source": "data/text/expanded.txt"
+      },
+      "before": {
+        "bytes": 208280,
+        "sha256": "f753a5bf18052e0c5882a7027792aa0539cb01ccdd88318a6369a409a90ad69b"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 213756,
+            "sha256": "908c724654a055f2caf432ba2f1a30ae10c1e1fd3610f1c8978b17389168aa10"
+          },
+          "before": {
+            "bytes": 208280,
+            "sha256": "f753a5bf18052e0c5882a7027792aa0539cb01ccdd88318a6369a409a90ad69b"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/text/expanded.txt",
+      "postimage_source": "after-sparse/data/text/expanded.txt",
+      "type": "UTF16LE-native-text"
+    },
+    {
+      "after": {
+        "bytes": 585938,
+        "sha256": "c271449cc83ec0ac7d50d9f87fe323b6603c30033038c535da9afae080255349"
+      },
+      "base_provider": {
+        "before": {
+          "bytes": 582286,
+          "sha256": "7cc8c53fd707b956c624a4e9868a2240752fef3a8f423b431f8473f4cbb90145"
+        },
+        "components": [
+          "current-basic650-unit-localization"
+        ],
+        "fingerprint": {
+          "bytes": 585306,
+          "sha256": "2f0dc2c2be15693a3a293812277e01b30c95daa08c437ac94e526c064751a590"
+        },
+        "provider": "selected_component_replay",
+        "reference_postimage": "merge/payload/data/text/export_units.txt"
+      },
+      "before": {
+        "bytes": 585306,
+        "sha256": "2f0dc2c2be15693a3a293812277e01b30c95daa08c437ac94e526c064751a590"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 585938,
+            "sha256": "c271449cc83ec0ac7d50d9f87fe323b6603c30033038c535da9afae080255349"
+          },
+          "before": {
+            "bytes": 585306,
+            "sha256": "2f0dc2c2be15693a3a293812277e01b30c95daa08c437ac94e526c064751a590"
+          },
+          "component": "campaigns-mail-spearmen-six-unit-localization",
+          "source_input": "/workspace/three-owner-military-successor-20261113-13/composition-02/components/CAMPAIGNS-UNIT-TEXT.json",
+          "source_pin": {
+            "bytes": 3556,
+            "sha256": "8a06212fcf881d3f5b7cefe7aac1b3cd55525e7c50ff7a939d8ec85b64ef796e"
+          },
+          "stage": "02-three-owner-unit"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/text/export_units.txt",
+      "postimage_source": "after-sparse/data/text/export_units.txt",
+      "type": "UTF16LE-native-text"
+    },
+    {
+      "after": {
+        "bytes": 213964,
+        "sha256": "103aaa688b17b16d114b93ea5f4be968c7334a4b5459d281bfd72d322c7eb193"
+      },
+      "base_provider": null,
+      "before": null,
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 213964,
+            "sha256": "103aaa688b17b16d114b93ea5f4be968c7334a4b5459d281bfd72d322c7eb193"
+          },
+          "before": null,
+          "component": "integration-three-owner-private-model-banner-ui-mesh",
+          "source_input": "/workspace/three-owner-military-successor-20261113-13/composition-02/components/NATIVE-MODEL-BANNER-UI-MESH.json",
+          "source_pin": {
+            "bytes": 2222630,
+            "sha256": "93f401c71c7bc8bb28908cddb4a4faf9bc9d324b72e44133c8a69b1f46982947"
+          },
+          "stage": "02-three-owner-unit"
+        }
+      ],
+      "inverse_restores": "absence",
+      "operation": "add",
+      "path": "data/ui/unit_info/bohemia/DLVA_1180_Mail_Spearmen_Proxy_info.tga",
+      "postimage_source": "after-sparse/data/ui/unit_info/bohemia/DLVA_1180_Mail_Spearmen_Proxy_info.tga",
+      "type": "UI-image-provider"
+    },
+    {
+      "after": {
+        "bytes": 213964,
+        "sha256": "103aaa688b17b16d114b93ea5f4be968c7334a4b5459d281bfd72d322c7eb193"
+      },
+      "base_provider": null,
+      "before": null,
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 213964,
+            "sha256": "103aaa688b17b16d114b93ea5f4be968c7334a4b5459d281bfd72d322c7eb193"
+          },
+          "before": null,
+          "component": "integration-three-owner-private-model-banner-ui-mesh",
+          "source_input": "/workspace/three-owner-military-successor-20261113-13/composition-02/components/NATIVE-MODEL-BANNER-UI-MESH.json",
+          "source_pin": {
+            "bytes": 2222630,
+            "sha256": "93f401c71c7bc8bb28908cddb4a4faf9bc9d324b72e44133c8a69b1f46982947"
+          },
+          "stage": "02-three-owner-unit"
+        }
+      ],
+      "inverse_restores": "absence",
+      "operation": "add",
+      "path": "data/ui/unit_info/holy_roman_empire/DLVA_1180_Mail_Spearmen_Proxy_info.tga",
+      "postimage_source": "after-sparse/data/ui/unit_info/holy_roman_empire/DLVA_1180_Mail_Spearmen_Proxy_info.tga",
+      "type": "UI-image-provider"
+    },
+    {
+      "after": {
+        "bytes": 213964,
+        "sha256": "103aaa688b17b16d114b93ea5f4be968c7334a4b5459d281bfd72d322c7eb193"
+      },
+      "base_provider": null,
+      "before": null,
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 213964,
+            "sha256": "103aaa688b17b16d114b93ea5f4be968c7334a4b5459d281bfd72d322c7eb193"
+          },
+          "before": null,
+          "component": "integration-three-owner-private-model-banner-ui-mesh",
+          "source_input": "/workspace/three-owner-military-successor-20261113-13/composition-02/components/NATIVE-MODEL-BANNER-UI-MESH.json",
+          "source_pin": {
+            "bytes": 2222630,
+            "sha256": "93f401c71c7bc8bb28908cddb4a4faf9bc9d324b72e44133c8a69b1f46982947"
+          },
+          "stage": "02-three-owner-unit"
+        }
+      ],
+      "inverse_restores": "absence",
+      "operation": "add",
+      "path": "data/ui/unit_info/jerusalem/DLVA_1180_Mail_Spearmen_Proxy_info.tga",
+      "postimage_source": "after-sparse/data/ui/unit_info/jerusalem/DLVA_1180_Mail_Spearmen_Proxy_info.tga",
+      "type": "UI-image-provider"
+    },
+    {
+      "after": {
+        "bytes": 12332,
+        "sha256": "50176fb568eedfcdea41c2d1a2ea2ee0cc90b311c31d2e8d84b964d663f0a0d8"
+      },
+      "base_provider": null,
+      "before": null,
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 12332,
+            "sha256": "50176fb568eedfcdea41c2d1a2ea2ee0cc90b311c31d2e8d84b964d663f0a0d8"
+          },
+          "before": null,
+          "component": "integration-three-owner-private-model-banner-ui-mesh",
+          "source_input": "/workspace/three-owner-military-successor-20261113-13/composition-02/components/NATIVE-MODEL-BANNER-UI-MESH.json",
+          "source_pin": {
+            "bytes": 2222630,
+            "sha256": "93f401c71c7bc8bb28908cddb4a4faf9bc9d324b72e44133c8a69b1f46982947"
+          },
+          "stage": "02-three-owner-unit"
+        }
+      ],
+      "inverse_restores": "absence",
+      "operation": "add",
+      "path": "data/ui/units/bohemia/#DLVA_1180_Mail_Spearmen_Proxy.tga",
+      "postimage_source": "after-sparse/data/ui/units/bohemia/#DLVA_1180_Mail_Spearmen_Proxy.tga",
+      "type": "UI-image-provider"
+    },
+    {
+      "after": {
+        "bytes": 12332,
+        "sha256": "50176fb568eedfcdea41c2d1a2ea2ee0cc90b311c31d2e8d84b964d663f0a0d8"
+      },
+      "base_provider": null,
+      "before": null,
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 12332,
+            "sha256": "50176fb568eedfcdea41c2d1a2ea2ee0cc90b311c31d2e8d84b964d663f0a0d8"
+          },
+          "before": null,
+          "component": "integration-three-owner-private-model-banner-ui-mesh",
+          "source_input": "/workspace/three-owner-military-successor-20261113-13/composition-02/components/NATIVE-MODEL-BANNER-UI-MESH.json",
+          "source_pin": {
+            "bytes": 2222630,
+            "sha256": "93f401c71c7bc8bb28908cddb4a4faf9bc9d324b72e44133c8a69b1f46982947"
+          },
+          "stage": "02-three-owner-unit"
+        }
+      ],
+      "inverse_restores": "absence",
+      "operation": "add",
+      "path": "data/ui/units/holy_roman_empire/#DLVA_1180_Mail_Spearmen_Proxy.tga",
+      "postimage_source": "after-sparse/data/ui/units/holy_roman_empire/#DLVA_1180_Mail_Spearmen_Proxy.tga",
+      "type": "UI-image-provider"
+    },
+    {
+      "after": {
+        "bytes": 12332,
+        "sha256": "50176fb568eedfcdea41c2d1a2ea2ee0cc90b311c31d2e8d84b964d663f0a0d8"
+      },
+      "base_provider": null,
+      "before": null,
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 12332,
+            "sha256": "50176fb568eedfcdea41c2d1a2ea2ee0cc90b311c31d2e8d84b964d663f0a0d8"
+          },
+          "before": null,
+          "component": "integration-three-owner-private-model-banner-ui-mesh",
+          "source_input": "/workspace/three-owner-military-successor-20261113-13/composition-02/components/NATIVE-MODEL-BANNER-UI-MESH.json",
+          "source_pin": {
+            "bytes": 2222630,
+            "sha256": "93f401c71c7bc8bb28908cddb4a4faf9bc9d324b72e44133c8a69b1f46982947"
+          },
+          "stage": "02-three-owner-unit"
+        }
+      ],
+      "inverse_restores": "absence",
+      "operation": "add",
+      "path": "data/ui/units/jerusalem/#DLVA_1180_Mail_Spearmen_Proxy.tga",
+      "postimage_source": "after-sparse/data/ui/units/jerusalem/#DLVA_1180_Mail_Spearmen_Proxy.tga",
+      "type": "UI-image-provider"
+    },
+    {
+      "after": {
+        "bytes": 2334972,
+        "sha256": "c9e08d79a2785f45aa606f097d91091ab570bc339e251ed33a8009813b1a3b01"
+      },
+      "base_provider": {
+        "before": {
+          "bytes": 2285459,
+          "sha256": "b7d68930259a7043fab6c20b601e966a577b7a4d392714214303bf091819da9e"
+        },
+        "components": [
+          "troops-four-command-freeze-01"
+        ],
+        "fingerprint": {
+          "bytes": 2309442,
+          "sha256": "7cb4ccffbddbbb496f75631cd41e960a35b1785186ed6aa8ae49ff9dfd9a46dc"
+        },
+        "provider": "selected_component_replay",
+        "reference_postimage": "merge/payload/data/unit_models/battle_models.modeldb"
+      },
+      "before": {
+        "bytes": 2309442,
+        "sha256": "7cb4ccffbddbbb496f75631cd41e960a35b1785186ed6aa8ae49ff9dfd9a46dc"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 2333327,
+            "sha256": "f2c90e606550ec8c49be2447c3bda5f7f7737a37ab968be62eabc26b27ccbd26"
+          },
+          "before": {
+            "bytes": 2309442,
+            "sha256": "7cb4ccffbddbbb496f75631cd41e960a35b1785186ed6aa8ae49ff9dfd9a46dc"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        },
+        {
+          "after": {
+            "bytes": 2334972,
+            "sha256": "c9e08d79a2785f45aa606f097d91091ab570bc339e251ed33a8009813b1a3b01"
+          },
+          "before": {
+            "bytes": 2333327,
+            "sha256": "f2c90e606550ec8c49be2447c3bda5f7f7737a37ab968be62eabc26b27ccbd26"
+          },
+          "component": "integration-three-owner-private-model-banner-ui-mesh",
+          "source_input": "/workspace/three-owner-military-successor-20261113-13/composition-02/components/NATIVE-MODEL-BANNER-UI-MESH.json",
+          "source_pin": {
+            "bytes": 2222630,
+            "sha256": "93f401c71c7bc8bb28908cddb4a4faf9bc9d324b72e44133c8a69b1f46982947"
+          },
+          "stage": "02-three-owner-unit"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/unit_models/battle_models.modeldb",
+      "postimage_source": "after-sparse/data/unit_models/battle_models.modeldb",
+      "type": "battle-model-database"
+    },
+    {
+      "after": {
+        "bytes": 170027,
+        "sha256": "9b035add0440eb21395ae404287be930eb16804c02debb60a8218bd4fe1aece7"
+      },
+      "base_provider": null,
+      "before": null,
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 170027,
+            "sha256": "9b035add0440eb21395ae404287be930eb16804c02debb60a8218bd4fe1aece7"
+          },
+          "before": null,
+          "component": "integration-three-owner-private-model-banner-ui-mesh",
+          "source_input": "/workspace/three-owner-military-successor-20261113-13/composition-02/components/NATIVE-MODEL-BANNER-UI-MESH.json",
+          "source_pin": {
+            "bytes": 2222630,
+            "sha256": "93f401c71c7bc8bb28908cddb4a4faf9bc9d324b72e44133c8a69b1f46982947"
+          },
+          "stage": "02-three-owner-unit"
+        }
+      ],
+      "inverse_restores": "absence",
+      "operation": "add",
+      "path": "data/unit_models/dlva_1180_mail_spear_proxy/sergeant_spearmen_ug2_lod0.mesh",
+      "postimage_source": "after-sparse/data/unit_models/dlva_1180_mail_spear_proxy/sergeant_spearmen_ug2_lod0.mesh",
+      "type": "opaque-private-mesh-provider"
+    },
+    {
+      "after": {
+        "bytes": 110491,
+        "sha256": "24624f0d892a6f0b42bad63d9979691c692d31bd4091dc84c2ffe471c246d4a4"
+      },
+      "base_provider": null,
+      "before": null,
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 110491,
+            "sha256": "24624f0d892a6f0b42bad63d9979691c692d31bd4091dc84c2ffe471c246d4a4"
+          },
+          "before": null,
+          "component": "integration-three-owner-private-model-banner-ui-mesh",
+          "source_input": "/workspace/three-owner-military-successor-20261113-13/composition-02/components/NATIVE-MODEL-BANNER-UI-MESH.json",
+          "source_pin": {
+            "bytes": 2222630,
+            "sha256": "93f401c71c7bc8bb28908cddb4a4faf9bc9d324b72e44133c8a69b1f46982947"
+          },
+          "stage": "02-three-owner-unit"
+        }
+      ],
+      "inverse_restores": "absence",
+      "operation": "add",
+      "path": "data/unit_models/dlva_1180_mail_spear_proxy/sergeant_spearmen_ug2_lod1.mesh",
+      "postimage_source": "after-sparse/data/unit_models/dlva_1180_mail_spear_proxy/sergeant_spearmen_ug2_lod1.mesh",
+      "type": "opaque-private-mesh-provider"
+    },
+    {
+      "after": {
+        "bytes": 83955,
+        "sha256": "38e783ecaa60323dc4e328a0973cb34b48e28b3815337003f370e940c30d3252"
+      },
+      "base_provider": null,
+      "before": null,
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 83955,
+            "sha256": "38e783ecaa60323dc4e328a0973cb34b48e28b3815337003f370e940c30d3252"
+          },
+          "before": null,
+          "component": "integration-three-owner-private-model-banner-ui-mesh",
+          "source_input": "/workspace/three-owner-military-successor-20261113-13/composition-02/components/NATIVE-MODEL-BANNER-UI-MESH.json",
+          "source_pin": {
+            "bytes": 2222630,
+            "sha256": "93f401c71c7bc8bb28908cddb4a4faf9bc9d324b72e44133c8a69b1f46982947"
+          },
+          "stage": "02-three-owner-unit"
+        }
+      ],
+      "inverse_restores": "absence",
+      "operation": "add",
+      "path": "data/unit_models/dlva_1180_mail_spear_proxy/sergeant_spearmen_ug2_lod2.mesh",
+      "postimage_source": "after-sparse/data/unit_models/dlva_1180_mail_spear_proxy/sergeant_spearmen_ug2_lod2.mesh",
+      "type": "opaque-private-mesh-provider"
+    },
+    {
+      "after": {
+        "bytes": 63081,
+        "sha256": "532c3b715eb82ae5d17f0decf4acbcb514e3e859037ed93a48e388cf3cf25f97"
+      },
+      "base_provider": null,
+      "before": null,
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 63081,
+            "sha256": "532c3b715eb82ae5d17f0decf4acbcb514e3e859037ed93a48e388cf3cf25f97"
+          },
+          "before": null,
+          "component": "integration-three-owner-private-model-banner-ui-mesh",
+          "source_input": "/workspace/three-owner-military-successor-20261113-13/composition-02/components/NATIVE-MODEL-BANNER-UI-MESH.json",
+          "source_pin": {
+            "bytes": 2222630,
+            "sha256": "93f401c71c7bc8bb28908cddb4a4faf9bc9d324b72e44133c8a69b1f46982947"
+          },
+          "stage": "02-three-owner-unit"
+        }
+      ],
+      "inverse_restores": "absence",
+      "operation": "add",
+      "path": "data/unit_models/dlva_1180_mail_spear_proxy/sergeant_spearmen_ug2_lod3.mesh",
+      "postimage_source": "after-sparse/data/unit_models/dlva_1180_mail_spear_proxy/sergeant_spearmen_ug2_lod3.mesh",
+      "type": "opaque-private-mesh-provider"
+    },
+    {
+      "after": {
+        "bytes": 473920,
+        "sha256": "f7ef914f8dc8a77733356791dc3a00c5ca4cb22a2c545e73f536896cfa51fc82"
+      },
+      "base_provider": {
+        "fingerprint": {
+          "bytes": 471404,
+          "sha256": "aabd166ff943668975ea5555fa823da5bae3498f91edfcb676b1b5b8385a04bc"
+        },
+        "provider": "foundation_f684",
+        "source": "data/world/maps/base/descr_regions.txt"
+      },
+      "before": {
+        "bytes": 471404,
+        "sha256": "aabd166ff943668975ea5555fa823da5bae3498f91edfcb676b1b5b8385a04bc"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 473920,
+            "sha256": "f7ef914f8dc8a77733356791dc3a00c5ca4cb22a2c545e73f536896cfa51fc82"
+          },
+          "before": {
+            "bytes": 471404,
+            "sha256": "aabd166ff943668975ea5555fa823da5bae3498f91edfcb676b1b5b8385a04bc"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/world/maps/base/descr_regions.txt",
+      "postimage_source": "after-sparse/data/world/maps/base/descr_regions.txt",
+      "type": "engine-descriptor-or-script"
+    },
+    {
+      "after": {
+        "bytes": 72105,
+        "sha256": "42b00ed9584bfc700106b8b9ab49d77ab46eca0740e391d8abeafa57d39a7522"
+      },
+      "base_provider": {
+        "fingerprint": {
+          "bytes": 69842,
+          "sha256": "6cf2e49383a6ab8b459b287d2ca8680ba4e45791d163459c9be0bfa5e6f9ef76"
+        },
+        "provider": "foundation_f684",
+        "source": "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt"
+      },
+      "before": {
+        "bytes": 69842,
+        "sha256": "6cf2e49383a6ab8b459b287d2ca8680ba4e45791d163459c9be0bfa5e6f9ef76"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 72105,
+            "sha256": "42b00ed9584bfc700106b8b9ab49d77ab46eca0740e391d8abeafa57d39a7522"
+          },
+          "before": {
+            "bytes": 69842,
+            "sha256": "6cf2e49383a6ab8b459b287d2ca8680ba4e45791d163459c9be0bfa5e6f9ef76"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt",
+      "postimage_source": "after-sparse/data/world/maps/campaign/Ascendance_Editing/descr_strat.txt",
+      "type": "engine-descriptor-or-script"
+    },
+    {
+      "after": {
+        "bytes": 4134,
+        "sha256": "e8f5abc2226454276d2b7cb7e01a67784698b3cb6550cff9cf3d2e7fe4bbcaa0"
+      },
+      "base_provider": {
+        "before": null,
+        "components": [
+          "current-basic650-henry-three-castles-map-and-lifecycle"
+        ],
+        "fingerprint": {
+          "bytes": 4127,
+          "sha256": "6c2515b212645b4da0fd91393033b3100d84a9b634a69f7fec6aa31cdbee0955"
+        },
+        "provider": "selected_component_replay",
+        "reference_postimage": "merge/payload/data/world/maps/campaign/imperial_campaign/campaign_script.txt"
+      },
+      "before": {
+        "bytes": 4127,
+        "sha256": "6c2515b212645b4da0fd91393033b3100d84a9b634a69f7fec6aa31cdbee0955"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 4134,
+            "sha256": "e8f5abc2226454276d2b7cb7e01a67784698b3cb6550cff9cf3d2e7fe4bbcaa0"
+          },
+          "before": {
+            "bytes": 4127,
+            "sha256": "6c2515b212645b4da0fd91393033b3100d84a9b634a69f7fec6aa31cdbee0955"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/world/maps/campaign/imperial_campaign/campaign_script.txt",
+      "postimage_source": "after-sparse/data/world/maps/campaign/imperial_campaign/campaign_script.txt",
+      "type": "engine-descriptor-or-script"
+    },
+    {
+      "after": {
+        "bytes": 4979,
+        "sha256": "51bb9cda021a978d50984ea3ebf112fdfac5b12110624fd13253ab2ca2530e9b"
+      },
+      "base_provider": {
+        "fingerprint": {
+          "bytes": 4935,
+          "sha256": "a00d02e54e941623b657630e1f8180e73d2ee51663cd7e669089527a8e4bea17"
+        },
+        "provider": "foundation_f684",
+        "source": "data/world/maps/campaign/imperial_campaign/descr_faction_movies.xml"
+      },
+      "before": {
+        "bytes": 4935,
+        "sha256": "a00d02e54e941623b657630e1f8180e73d2ee51663cd7e669089527a8e4bea17"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 4979,
+            "sha256": "51bb9cda021a978d50984ea3ebf112fdfac5b12110624fd13253ab2ca2530e9b"
+          },
+          "before": {
+            "bytes": 4935,
+            "sha256": "a00d02e54e941623b657630e1f8180e73d2ee51663cd7e669089527a8e4bea17"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/world/maps/campaign/imperial_campaign/descr_faction_movies.xml",
+      "postimage_source": "after-sparse/data/world/maps/campaign/imperial_campaign/descr_faction_movies.xml",
+      "type": "engine-descriptor-or-script"
+    },
+    {
+      "after": {
+        "bytes": 536304,
+        "sha256": "4315f0e9a3292c289f0e7c5e7b001eb4cc9487e956cafdcadb5c0a24e41437d7"
+      },
+      "base_provider": {
+        "before": {
+          "bytes": 333089,
+          "sha256": "602170967759d3e269d06ba1bbc77b0d5b288d74cd1b82e5ddf0e477a57cabdf"
+        },
+        "components": [
+          "current-basic650-henry-three-castles-map-and-lifecycle"
+        ],
+        "fingerprint": {
+          "bytes": 532571,
+          "sha256": "00dc0c1aa37936ab1373b5c22acb608cf419c5d63c0d5b1c6704ab7df551eeab"
+        },
+        "provider": "selected_component_replay",
+        "reference_postimage": "merge/payload/data/world/maps/campaign/imperial_campaign/descr_strat.txt"
+      },
+      "before": {
+        "bytes": 532571,
+        "sha256": "00dc0c1aa37936ab1373b5c22acb608cf419c5d63c0d5b1c6704ab7df551eeab"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 536088,
+            "sha256": "ad11b1135eb2c13b35e7be75a661d4835beb5dc7ee79f1be4f6cac27d1b0eed2"
+          },
+          "before": {
+            "bytes": 532571,
+            "sha256": "00dc0c1aa37936ab1373b5c22acb608cf419c5d63c0d5b1c6704ab7df551eeab"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        },
+        {
+          "after": {
+            "bytes": 536086,
+            "sha256": "464145c403335d49fecda0dfa58c658b5384aec3228eb477d66c076670f92c65"
+          },
+          "before": {
+            "bytes": 536088,
+            "sha256": "ad11b1135eb2c13b35e7be75a661d4835beb5dc7ee79f1be4f6cac27d1b0eed2"
+          },
+          "component": "campaigns-prague-tier-standard-v2",
+          "source_input": "/workspace/prague-final-consumer-composition-20261113-21/original-prague-packet/owner-postimages/components/01-TIER-COMPONENT.json",
+          "source_pin": {
+            "bytes": 774,
+            "sha256": "30b497bdb3a6f816791739778994fc0c90609cc71b1c60a69bd5b15344d06759"
+          },
+          "stage": "03-Prague-tier"
+        },
+        {
+          "after": {
+            "bytes": 536304,
+            "sha256": "4315f0e9a3292c289f0e7c5e7b001eb4cc9487e956cafdcadb5c0a24e41437d7"
+          },
+          "before": {
+            "bytes": 536086,
+            "sha256": "464145c403335d49fecda0dfa58c658b5384aec3228eb477d66c076670f92c65"
+          },
+          "component": "campaigns-prague-foot-standard-v2",
+          "source_input": "/workspace/prague-final-consumer-composition-20261113-21/original-prague-packet/owner-postimages/components/02-GARRISON-COMPONENT.json",
+          "source_pin": {
+            "bytes": 1024,
+            "sha256": "cc3b84dbfe6136c38a316e67ece5c765214a98342e28678342b81ca19f04bc34"
+          },
+          "stage": "04-Prague-garrison"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+      "postimage_source": "after-sparse/data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+      "type": "engine-descriptor-or-script"
+    },
+    {
+      "after": {
+        "bytes": 8641,
+        "sha256": "39c9710e139ed50f0094ce854a6b06526934df6a0d67b862538db6f3e53507a0"
+      },
+      "base_provider": {
+        "fingerprint": {
+          "bytes": 8376,
+          "sha256": "6dc35a66ade7910d13fd3b5a599aca6cdc938b5ffba42c0ea4f9ccc27233031b"
+        },
+        "provider": "foundation_f684",
+        "source": "data/world/maps/campaign/imperial_campaign/descr_win_conditions.txt"
+      },
+      "before": {
+        "bytes": 8376,
+        "sha256": "6dc35a66ade7910d13fd3b5a599aca6cdc938b5ffba42c0ea4f9ccc27233031b"
+      },
+      "body_verified_locally": true,
+      "forward_origin_chain": [
+        {
+          "after": {
+            "bytes": 8641,
+            "sha256": "39c9710e139ed50f0094ce854a6b06526934df6a0d67b862538db6f3e53507a0"
+          },
+          "before": {
+            "bytes": 8376,
+            "sha256": "6dc35a66ade7910d13fd3b5a599aca6cdc938b5ffba42c0ea4f9ccc27233031b"
+          },
+          "component": "factions-selected-henry-mapcastles-v2-20261113",
+          "source_input": "/workspace/combined-offline-receiver-20261113-09/inputs/native.json",
+          "source_pin": {
+            "bytes": 2985814,
+            "sha256": "3fd5175ed4a5ed2bc9e30cacb5caf4574e1dfb588567f8ba69b2570acd6afffd"
+          },
+          "stage": "01-native-IDs"
+        }
+      ],
+      "inverse_restores": "exact minimum bytes",
+      "operation": "replace",
+      "path": "data/world/maps/campaign/imperial_campaign/descr_win_conditions.txt",
+      "postimage_source": "after-sparse/data/world/maps/campaign/imperial_campaign/descr_win_conditions.txt",
+      "type": "engine-descriptor-or-script"
+    }
+  ]
+}

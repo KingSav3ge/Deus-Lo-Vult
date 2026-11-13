@@ -1,0 +1,4813 @@
+;
+;	This file contains the character profession attributes, the idea being that a
+;	character has a certain set of skills and a current profession. The character
+;	is represented by his profession: if he is acting as a general, he will get
+;	represented as a general of a strat_model dictated by his combat skills.
+;
+;	This file gets parsed on application startup but is not otherwise referred to.
+;	The data format is thus:
+;
+;	;						indicates a comment ;-)
+;
+;	type					indicates a new character type
+;
+;								must be followed by id name string (phrase)
+;
+;	faction					indicates one or more factions which use the following
+;								strat_model descriptions, valid entries are these:
+;
+;								venice, sicily, milan, denmark,
+;								egypt, scotland, aztecs, mongols, turks, france,
+;								hre, england, portugal, poland, byzantium, moors,
+;								russia, spain, hungary, slave
+;
+;								if a given faction is not present in a given character
+;								type listing, that faction cannot use characters of that
+;								type - so not all factions have access to all character
+;								professions
+;
+;	dictionary				specifies dictionary entry for character type name
+;
+;								note that there is one dictionary entry per type per
+;								faction set, allowing different names for the same
+;								character type - ie a diplomat barabarian could be a
+;								'chieftain', while a southern_european might be a 'legatus'
+;
+;	strat_model			model to represent the character on the strategy map
+;
+;	battle_model			model to represent the character on the battle map (optional)
+;	battle_equip			equipment character has on the battle field must be followed by a  weapon type,
+;							(not missile weapon type) and armour type
+;
+;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+starting_action_points	130	; default value for all characters and pathfinding calculations
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+type			named character
+
+actions			moving_normal, moving_quickmarch, garrison, assault, attack, besiege, entrench, ambush, diplomacy, bribe, exchange, building_fort, building_watchtower
+wage_base		200
+starting_action_points	100
+
+faction			venice
+dictionary		15
+strat_model		venice_heavy_inf
+strat_model		fancy_general					; heir
+strat_model		irish_king					; leader
+battle_model	fancy_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			georgia
+dictionary		2
+strat_model		georgian_general
+strat_model		georgian_heir                                        ; heir
+strat_model		russia_general                                        ; leader
+battle_model	byzantium_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			sicily
+dictionary		15
+strat_model		broken_lancer
+strat_model		norman_heir					; heir
+strat_model		norman_king					; leader
+battle_model	fancy_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			lombard_league
+dictionary		15
+strat_model		broken_lancer
+strat_model		fancy_general					; heir
+strat_model		irish_king					; leader
+battle_model	fancy_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			papal_states
+dictionary		15
+strat_model		fancy_general; default level 0
+strat_model		pope						; level 1, faction leader
+battle_model	fancy_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			denmark
+dictionary		2
+strat_model		gotland_footmen
+strat_model		norwegian_heir				; heir
+strat_model		norwegian_king				; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			ayyubids
+dictionary		2
+strat_model		muslim_swordsmen
+strat_model		middle_eastern_sultan				; heir
+strat_model		sultan_saladin					; leader
+battle_model	Eastern_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			hejaz
+dictionary		2
+strat_model		muslim_swordsmen
+strat_model		middle_eastern_sultan				; heir
+strat_model		sultan_saladin
+battle_model	Eastern_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			scotland
+dictionary		2
+strat_model		highland_noble
+strat_model		scotland_heir				; heir
+strat_model		king_scotland				; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			mexica
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			mongols
+dictionary		2
+strat_model		islamic_general
+strat_model		mongol_infantry
+strat_model		sultan_nur_eldin
+battle_model	Eastern_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			rum
+dictionary		2
+strat_model		janissar
+strat_model		middle_eastern_sultan				; heir
+strat_model		sultan_nur_eldin			; leader
+battle_model	Eastern_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			france
+dictionary		2
+strat_model		noble_knight
+strat_model		northern_general				; heir
+strat_model		france_king				; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			holy_roman_empire
+dictionary		2
+strat_model		imperial_knight
+strat_model		teutonic_general				; heir
+strat_model		hre_king				; leader
+battle_model	teutonic_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			teutonic_order
+dictionary		2
+strat_model		ritterbruder
+strat_model		teutonic_general					; heir
+strat_model		teutonic_grand_master					; leader
+battle_model	teutonic_general_a
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			england
+dictionary		2
+strat_model		english_knight
+strat_model		english_knight_upg1				; heir
+strat_model		edward				; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			portugal
+dictionary		2
+strat_model		noble_knight
+strat_model		n_general				; heir
+strat_model		northern_generic_king				; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			poland
+dictionary		2
+strat_model		polish_noble
+strat_model		polish_knight				; heir
+strat_model		polish_king				; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			byzantine_empire
+dictionary		2
+strat_model		byzantine_heavy_inf
+strat_model		byzantium_general				; heir
+strat_model		andronicus				; leader
+battle_model	byzantine_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			cilicia
+dictionary		2
+strat_model		armenian_cavalry
+strat_model		armenian_general
+strat_model		russia_general
+battle_model	byzantium_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			almohads
+dictionary		2
+strat_model		arab_cavalry_ug2
+strat_model		middle_eastern_sultan				; heir
+strat_model		sultan_saladin	
+battle_model	Eastern_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			novgorod
+dictionary		2
+strat_model		boyar
+strat_model		rus_heir				; heir
+strat_model		rus_king				; leader
+battle_model	novgorod_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			castile
+dictionary		2
+strat_model		broken_lancer
+strat_model		n_general					; heir
+strat_model		northern_generic_king					; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			hungary
+dictionary		2
+strat_model		magyar_general
+strat_model		magyar_heir				; heir
+strat_model		magyar_king				; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			independents
+dictionary		2
+strat_model		crusader_captain
+strat_model		northern_general				; heir
+strat_model		northern_general				; leader
+battle_model	Northern_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			flanders
+dictionary		2
+strat_model		noble_knight
+strat_model		northern_general
+strat_model		france_king
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			kyiv
+dictionary		2
+strat_model		boyar
+strat_model		rus_heir				; heir
+strat_model		rus_king				; leader
+battle_model	kiev_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			ireland
+dictionary		2
+strat_model		highland_noble
+strat_model		scotland_heir				; heir
+strat_model		king_scotland				; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			lithuania
+dictionary		2
+strat_model		lithunian_noble_son
+strat_model		lit_swordsmen					; heir
+strat_model		lit_general					; leader
+battle_model	russia_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			jerusalem
+dictionary		2
+strat_model		noble_knight
+strat_model		teutonic_general					;heir
+strat_model		northern_generic_king					; leader
+battle_model	teutonic_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			norway
+dictionary		2
+strat_model		gotland_footmen
+strat_model		norwegian_heir				; heir
+strat_model		norwegian_king				; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+; DLVA compatibility: abbasids reuses egypt character art.
+faction			abbasids
+dictionary		2
+strat_model		muslim_swordsmen
+strat_model		middle_eastern_sultan				; heir
+strat_model		sultan_saladin					; leader
+battle_model	Eastern_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: antioch reuses england character art.
+faction			antioch
+dictionary		2
+strat_model		english_knight
+strat_model		english_knight_upg1				; heir
+strat_model		edward				; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: apachean reuses aztecs character art.
+faction			apachean
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: aragon reuses england character art.
+faction			aragon
+dictionary		2
+strat_model		english_knight
+strat_model		english_knight_upg1				; heir
+strat_model		edward				; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: barons_alliance reuses england character art.
+faction			barons_alliance
+dictionary		2
+strat_model		english_knight
+strat_model		english_knight_upg1				; heir
+strat_model		edward				; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: berbers reuses egypt character art.
+faction			berbers
+dictionary		2
+strat_model		muslim_swordsmen
+strat_model		middle_eastern_sultan				; heir
+strat_model		sultan_saladin					; leader
+battle_model	Eastern_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: bohemia reuses england character art.
+faction			bohemia
+dictionary		2
+strat_model		english_knight
+strat_model		english_knight_upg1				; heir
+strat_model		edward				; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: bosnia reuses russia character art.
+faction			bosnia
+dictionary		2
+strat_model		boyar
+strat_model		rus_heir				; heir
+strat_model		rus_king				; leader
+battle_model	novgorod_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: brittany reuses england character art.
+faction			brittany
+dictionary		2
+strat_model		english_knight
+strat_model		english_knight_upg1				; heir
+strat_model		edward				; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: bulgaria reuses england character art.
+faction			bulgaria
+dictionary		2
+strat_model		english_knight
+strat_model		english_knight_upg1				; heir
+strat_model		edward				; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: chichimeca reuses aztecs character art.
+faction			chichimeca
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: cumans reuses egypt character art.
+faction			cumans
+dictionary		2
+strat_model		muslim_swordsmen
+strat_model		middle_eastern_sultan				; heir
+strat_model		sultan_saladin					; leader
+battle_model	Eastern_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_abenaki reuses aztecs character art.
+faction			abenaki_communities
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_algonquin reuses aztecs character art.
+faction			ottawa_valley_communities
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_blackfoot reuses aztecs character art.
+faction			northern_plains_communities
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_caddo reuses aztecs character art.
+faction			caddo_communities
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_cahokia reuses aztecs character art.
+faction			cahokia
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_cree reuses aztecs character art.
+faction			cree_communities
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_dakota reuses aztecs character art.
+faction			upper_mississippi_communities
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_haudenosaunee reuses aztecs character art.
+faction			iroquoian_communities
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_ilkhanate reuses egypt character art.
+faction			ilkhanate
+dictionary		2
+strat_model		muslim_swordsmen
+strat_model		middle_eastern_sultan				; heir
+strat_model		sultan_saladin					; leader
+battle_model	Eastern_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_innu reuses aztecs character art.
+faction			ancestral_innu_communities
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_mikmaq reuses aztecs character art.
+faction			mikmaq_communities
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_ojibwe reuses aztecs character art.
+faction			ancestral_anishinaabe_communities
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_pawnee reuses aztecs character art.
+faction			ancestral_pawnee_communities
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_pueblo reuses aztecs character art.
+faction			ancestral_pueblo_communities
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_russia_formed reuses russia character art.
+faction			russia
+dictionary		2
+strat_model		boyar
+strat_model		rus_heir				; heir
+strat_model		rus_king				; leader
+battle_model	novgorod_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_spain_formed reuses england character art.
+faction			spain
+dictionary		2
+strat_model		english_knight
+strat_model		english_knight_upg1				; heir
+strat_model		edward				; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_taino reuses aztecs character art.
+faction			taino_chiefdoms
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_timucua reuses aztecs character art.
+faction			timucua_communities
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_timurid_empire reuses egypt character art.
+faction			timurids
+dictionary		2
+strat_model		muslim_swordsmen
+strat_model		middle_eastern_sultan				; heir
+strat_model		sultan_saladin					; leader
+battle_model	Eastern_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_wichita reuses aztecs character art.
+faction			ancestral_wichita_communities
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: florence reuses spain character art.
+faction			florence
+dictionary		2
+strat_model		broken_lancer
+strat_model		n_general					; heir
+strat_model		northern_generic_king					; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: genoa reuses spain character art.
+faction			genoa
+dictionary		2
+strat_model		broken_lancer
+strat_model		n_general					; heir
+strat_model		northern_generic_king					; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: iceland reuses england character art.
+faction			iceland
+dictionary		2
+strat_model		english_knight
+strat_model		english_knight_upg1				; heir
+strat_model		edward				; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: kalmar_union reuses england character art.
+faction			kalmar_union
+dictionary		2
+strat_model		english_knight
+strat_model		english_knight_upg1				; heir
+strat_model		edward				; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: karaman reuses egypt character art.
+faction			karaman
+dictionary		2
+strat_model		muslim_swordsmen
+strat_model		middle_eastern_sultan				; heir
+strat_model		sultan_saladin					; leader
+battle_model	Eastern_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: kingdom_of_leon reuses spain character art.
+faction			leon
+dictionary		2
+strat_model		broken_lancer
+strat_model		n_general					; heir
+strat_model		northern_generic_king					; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: kingdom_of_navarre reuses spain character art.
+faction			navarre
+dictionary		2
+strat_model		broken_lancer
+strat_model		n_general					; heir
+strat_model		northern_generic_king					; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: kwarezm reuses egypt character art.
+faction			khwarezm
+dictionary		2
+strat_model		muslim_swordsmen
+strat_model		middle_eastern_sultan				; heir
+strat_model		sultan_saladin					; leader
+battle_model	Eastern_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: makuria reuses egypt character art.
+faction			makuria
+dictionary		2
+strat_model		muslim_swordsmen
+strat_model		middle_eastern_sultan				; heir
+strat_model		sultan_saladin					; leader
+battle_model	Eastern_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: marajoara reuses aztecs character art.
+faction			marajoara_chiefdoms
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: mayans reuses aztecs character art.
+faction			mayans
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: miskito reuses aztecs character art.
+faction			miskito
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: moscow reuses russia character art.
+faction			moscow
+dictionary		2
+strat_model		boyar
+strat_model		rus_heir				; heir
+strat_model		rus_king				; leader
+battle_model	novgorod_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: muisca reuses aztecs character art.
+faction			cundiboyacense_communities
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: persians reuses egypt character art.
+faction			persians
+dictionary		2
+strat_model		muslim_swordsmen
+strat_model		middle_eastern_sultan				; heir
+strat_model		sultan_saladin					; leader
+battle_model	Eastern_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: pisa reuses spain character art.
+faction			pisa
+dictionary		2
+strat_model		broken_lancer
+strat_model		n_general					; heir
+strat_model		northern_generic_king					; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: serbia reuses byzantium character art.
+faction			serbia
+dictionary		2
+strat_model		byzantine_heavy_inf
+strat_model		byzantium_general				; heir
+strat_model		andronicus				; leader
+battle_model	byzantine_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: siena reuses spain character art.
+faction			siena
+dictionary		2
+strat_model		broken_lancer
+strat_model		n_general					; heir
+strat_model		northern_generic_king					; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: sweden reuses england character art.
+faction			sweden
+dictionary		2
+strat_model		english_knight
+strat_model		english_knight_upg1				; heir
+strat_model		edward				; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: tairona reuses aztecs character art.
+faction			sierra_nevada_communities
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: tarascans reuses aztecs character art.
+faction			tarascans
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: tlaxcalans reuses aztecs character art.
+faction			tlaxcalans
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: toulouse reuses england character art.
+faction			toulouse
+dictionary		2
+strat_model		english_knight
+strat_model		english_knight_upg1				; heir
+strat_model		edward				; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: tripoli reuses england character art.
+faction			tripoli
+dictionary		2
+strat_model		english_knight
+strat_model		english_knight_upg1				; heir
+strat_model		edward				; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: utes reuses aztecs character art.
+faction			utes
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: vladimir reuses russia character art.
+faction			vladimir
+dictionary		2
+strat_model		boyar
+strat_model		rus_heir				; heir
+strat_model		rus_king				; leader
+battle_model	novgorod_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: wales reuses england character art.
+faction			wales
+dictionary		2
+strat_model		english_knight
+strat_model		english_knight_upg1				; heir
+strat_model		edward				; leader
+battle_model	new_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: zengids_aleppo reuses egypt character art.
+faction			zengids_aleppo
+dictionary		2
+strat_model		muslim_swordsmen
+strat_model		middle_eastern_sultan				; heir
+strat_model		sultan_saladin					; leader
+battle_model	Eastern_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: zengids_mosul reuses egypt character art.
+faction			zengids_mosul
+dictionary		2
+strat_model		muslim_swordsmen
+strat_model		middle_eastern_sultan				; heir
+strat_model		sultan_saladin					; leader
+battle_model	Eastern_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: zenu reuses aztecs character art.
+faction			sinu_san_jorge_chiefdoms
+dictionary		1
+strat_model		aztec_general
+strat_model		aztec_general					; heir
+strat_model		aztec_general					; leader
+battle_model	Aztec_General
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+type			general
+
+actions	moving_normal, moving_quickmarch, garrison, assault, attack, besiege, entrench, ambush, exchange
+wage_base		0
+starting_action_points	120
+
+faction			venice
+dictionary		15
+strat_model		italian_militia
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			sicily
+dictionary		15
+strat_model		italian_militia
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			lombard_league
+dictionary		15
+strat_model		italian_militia
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			papal_states
+dictionary		15
+strat_model		italian_militia
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			denmark
+dictionary		2
+strat_model		huscarl
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			ayyubids
+dictionary		2
+strat_model		nubian_spearmen_ug1
+battle_model	Eastern_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			hejaz
+dictionary		2
+strat_model		nubian_spearmen_ug1
+battle_model	Eastern_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			scotland
+dictionary		2
+strat_model		william_wallace
+battle_model	wallace_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			mexica
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			mongols
+dictionary		2
+strat_model		mongol_archer
+battle_model	Eastern_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			rum
+dictionary		2
+strat_model		me_spear_militia
+battle_model	Eastern_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			france
+dictionary		2
+strat_model		voulge_militia
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			holy_roman_empire
+dictionary		2
+strat_model		feudal_knight
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			teutonic_order
+dictionary		2
+strat_model		teutonic_knight
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			england
+dictionary		2
+strat_model		english_sergeant
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			portugal
+dictionary		2
+strat_model		fancy_captain
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			poland
+dictionary		2
+strat_model		polish_inf
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			byzantine_empire
+dictionary		2
+strat_model		pronoia_infantry
+battle_model	russia_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			cilicia
+dictionary		2
+strat_model		armenian_inf
+battle_model	russia_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			almohads
+dictionary		2
+strat_model		lamtuna_spearmen
+battle_model	Eastern_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			novgorod
+dictionary		2
+strat_model		rus_axemen
+battle_model	kiev_cap
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			castile
+dictionary		2
+strat_model		fancy_captain
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			hungary
+dictionary		2
+strat_model		magyar_cavalry
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			independents
+dictionary		2
+strat_model		crusader_captain
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			georgia
+dictionary		2
+strat_model		georgian_merc
+battle_model	russia_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			flanders
+dictionary		2
+strat_model		crusader_captain
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			kyiv
+dictionary		2
+strat_model		rus_axemen
+battle_model	kiev_cap
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			ireland
+dictionary		2
+strat_model		william_wallace
+battle_model	wallace_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			lithuania
+dictionary		2
+strat_model		lit_axemen
+battle_model	russia_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			jerusalem
+dictionary		2
+strat_model		feudal_knight
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			norway
+dictionary		2
+strat_model		huscarl
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+; DLVA compatibility: abbasids reuses egypt character art.
+faction			abbasids
+dictionary		2
+strat_model		nubian_spearmen_ug1
+battle_model	Eastern_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: antioch reuses england character art.
+faction			antioch
+dictionary		2
+strat_model		english_sergeant
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: apachean reuses aztecs character art.
+faction			apachean
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: aragon reuses england character art.
+faction			aragon
+dictionary		2
+strat_model		english_sergeant
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: barons_alliance reuses england character art.
+faction			barons_alliance
+dictionary		2
+strat_model		english_sergeant
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: berbers reuses egypt character art.
+faction			berbers
+dictionary		2
+strat_model		nubian_spearmen_ug1
+battle_model	Eastern_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: bohemia reuses england character art.
+faction			bohemia
+dictionary		2
+strat_model		english_sergeant
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: bosnia reuses russia character art.
+faction			bosnia
+dictionary		2
+strat_model		rus_axemen
+battle_model	kiev_cap
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: brittany reuses england character art.
+faction			brittany
+dictionary		2
+strat_model		english_sergeant
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: bulgaria reuses england character art.
+faction			bulgaria
+dictionary		2
+strat_model		english_sergeant
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: chichimeca reuses aztecs character art.
+faction			chichimeca
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: cumans reuses egypt character art.
+faction			cumans
+dictionary		2
+strat_model		nubian_spearmen_ug1
+battle_model	Eastern_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_abenaki reuses aztecs character art.
+faction			abenaki_communities
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_algonquin reuses aztecs character art.
+faction			ottawa_valley_communities
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_blackfoot reuses aztecs character art.
+faction			northern_plains_communities
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_caddo reuses aztecs character art.
+faction			caddo_communities
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_cahokia reuses aztecs character art.
+faction			cahokia
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_cree reuses aztecs character art.
+faction			cree_communities
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_dakota reuses aztecs character art.
+faction			upper_mississippi_communities
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_haudenosaunee reuses aztecs character art.
+faction			iroquoian_communities
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_ilkhanate reuses egypt character art.
+faction			ilkhanate
+dictionary		2
+strat_model		nubian_spearmen_ug1
+battle_model	Eastern_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_innu reuses aztecs character art.
+faction			ancestral_innu_communities
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_mikmaq reuses aztecs character art.
+faction			mikmaq_communities
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_ojibwe reuses aztecs character art.
+faction			ancestral_anishinaabe_communities
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_pawnee reuses aztecs character art.
+faction			ancestral_pawnee_communities
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_pueblo reuses aztecs character art.
+faction			ancestral_pueblo_communities
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_russia_formed reuses russia character art.
+faction			russia
+dictionary		2
+strat_model		rus_axemen
+battle_model	kiev_cap
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_spain_formed reuses england character art.
+faction			spain
+dictionary		2
+strat_model		english_sergeant
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_taino reuses aztecs character art.
+faction			taino_chiefdoms
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_timucua reuses aztecs character art.
+faction			timucua_communities
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_timurid_empire reuses egypt character art.
+faction			timurids
+dictionary		2
+strat_model		nubian_spearmen_ug1
+battle_model	Eastern_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: dlva_wichita reuses aztecs character art.
+faction			ancestral_wichita_communities
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: florence reuses spain character art.
+faction			florence
+dictionary		2
+strat_model		fancy_captain
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: genoa reuses spain character art.
+faction			genoa
+dictionary		2
+strat_model		fancy_captain
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: iceland reuses england character art.
+faction			iceland
+dictionary		2
+strat_model		english_sergeant
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: kalmar_union reuses england character art.
+faction			kalmar_union
+dictionary		2
+strat_model		english_sergeant
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: karaman reuses egypt character art.
+faction			karaman
+dictionary		2
+strat_model		nubian_spearmen_ug1
+battle_model	Eastern_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: kingdom_of_leon reuses spain character art.
+faction			leon
+dictionary		2
+strat_model		fancy_captain
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: kingdom_of_navarre reuses spain character art.
+faction			navarre
+dictionary		2
+strat_model		fancy_captain
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: kwarezm reuses egypt character art.
+faction			khwarezm
+dictionary		2
+strat_model		nubian_spearmen_ug1
+battle_model	Eastern_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: makuria reuses egypt character art.
+faction			makuria
+dictionary		2
+strat_model		nubian_spearmen_ug1
+battle_model	Eastern_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: marajoara reuses aztecs character art.
+faction			marajoara_chiefdoms
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: mayans reuses aztecs character art.
+faction			mayans
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: miskito reuses aztecs character art.
+faction			miskito
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: moscow reuses russia character art.
+faction			moscow
+dictionary		2
+strat_model		rus_axemen
+battle_model	kiev_cap
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: muisca reuses aztecs character art.
+faction			cundiboyacense_communities
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: persians reuses egypt character art.
+faction			persians
+dictionary		2
+strat_model		nubian_spearmen_ug1
+battle_model	Eastern_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: pisa reuses spain character art.
+faction			pisa
+dictionary		2
+strat_model		fancy_captain
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: serbia reuses byzantium character art.
+faction			serbia
+dictionary		2
+strat_model		pronoia_infantry
+battle_model	russia_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: siena reuses spain character art.
+faction			siena
+dictionary		2
+strat_model		fancy_captain
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: sweden reuses england character art.
+faction			sweden
+dictionary		2
+strat_model		english_sergeant
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: tairona reuses aztecs character art.
+faction			sierra_nevada_communities
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: tarascans reuses aztecs character art.
+faction			tarascans
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: tlaxcalans reuses aztecs character art.
+faction			tlaxcalans
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: toulouse reuses england character art.
+faction			toulouse
+dictionary		2
+strat_model		english_sergeant
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: tripoli reuses england character art.
+faction			tripoli
+dictionary		2
+strat_model		english_sergeant
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: utes reuses aztecs character art.
+faction			utes
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: vladimir reuses russia character art.
+faction			vladimir
+dictionary		2
+strat_model		rus_axemen
+battle_model	kiev_cap
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: wales reuses england character art.
+faction			wales
+dictionary		2
+strat_model		english_sergeant
+battle_model	teutonic_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: zengids_aleppo reuses egypt character art.
+faction			zengids_aleppo
+dictionary		2
+strat_model		nubian_spearmen_ug1
+battle_model	Eastern_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: zengids_mosul reuses egypt character art.
+faction			zengids_mosul
+dictionary		2
+strat_model		nubian_spearmen_ug1
+battle_model	Eastern_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+; DLVA compatibility: zenu reuses aztecs character art.
+faction			sinu_san_jorge_chiefdoms
+dictionary		1
+strat_model		aztec_captain
+battle_model	Aztec_Captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+type			spy
+
+actions			moving_normal, spying
+wage_base		100
+starting_action_points	160
+
+faction			venice
+dictionary		15
+strat_model		southern_spy
+
+faction			sicily
+dictionary		15
+strat_model		southern_spy
+
+faction			lombard_league
+dictionary		15
+strat_model		southern_spy
+
+faction			papal_states
+dictionary		15
+strat_model		southern_spy
+
+faction			denmark
+dictionary		2
+strat_model		northern_spy
+
+faction			ayyubids
+dictionary		2
+strat_model		islamic_spy
+
+faction			hejaz
+dictionary		2
+strat_model		islamic_spy
+
+faction			scotland
+dictionary		2
+strat_model		northern_spy
+
+faction			mexica
+dictionary		1
+strat_model		meso_spy
+
+faction			mongols
+dictionary		2
+strat_model		islamic_spy
+
+faction			rum
+dictionary		2
+strat_model		islamic_spy
+
+faction			france
+dictionary		2
+strat_model		northern_spy
+
+faction			holy_roman_empire
+dictionary		2
+strat_model		northern_spy
+
+faction			teutonic_order
+dictionary		2
+strat_model		northern_spy
+
+faction			england
+dictionary		2
+strat_model		northern_spy
+
+faction			portugal
+dictionary		2
+strat_model		southern_spy
+
+faction			poland
+dictionary		2
+strat_model		northern_spy
+
+faction			byzantine_empire
+dictionary		2
+strat_model		southern_spy
+
+faction			cilicia
+dictionary		2
+strat_model		southern_spy
+
+faction			almohads
+dictionary		2
+strat_model		islamic_spy
+
+faction			novgorod
+dictionary		2
+strat_model		northern_spy
+
+faction			castile
+dictionary		2
+strat_model		southern_spy
+
+faction			hungary
+dictionary		2
+strat_model		northern_spy
+
+;faction		slave
+;dictionary		2
+;strat_model		northern_spy
+
+faction			georgia
+dictionary		2
+strat_model		northern_spy
+
+faction			flanders
+dictionary		2
+strat_model		northern_spy
+
+faction			kyiv
+dictionary		2
+strat_model		northern_spy
+
+faction			ireland
+dictionary		2
+strat_model		northern_spy
+
+faction			lithuania
+dictionary		2
+strat_model		northern_spy
+
+faction			jerusalem
+dictionary		2
+strat_model		northern_spy
+
+faction			norway
+dictionary		2
+strat_model		northern_spy
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+
+; DLVA compatibility: abbasids reuses egypt character art.
+faction			abbasids
+dictionary		2
+strat_model		islamic_spy
+
+; DLVA compatibility: antioch reuses england character art.
+faction			antioch
+dictionary		2
+strat_model		northern_spy
+
+; DLVA compatibility: apachean reuses aztecs character art.
+faction			apachean
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: aragon reuses england character art.
+faction			aragon
+dictionary		2
+strat_model		northern_spy
+
+; DLVA compatibility: barons_alliance reuses england character art.
+faction			barons_alliance
+dictionary		2
+strat_model		northern_spy
+
+; DLVA compatibility: berbers reuses egypt character art.
+faction			berbers
+dictionary		2
+strat_model		islamic_spy
+
+; DLVA compatibility: bohemia reuses england character art.
+faction			bohemia
+dictionary		2
+strat_model		northern_spy
+
+; DLVA compatibility: bosnia reuses russia character art.
+faction			bosnia
+dictionary		2
+strat_model		northern_spy
+
+; DLVA compatibility: brittany reuses england character art.
+faction			brittany
+dictionary		2
+strat_model		northern_spy
+
+; DLVA compatibility: bulgaria reuses england character art.
+faction			bulgaria
+dictionary		2
+strat_model		northern_spy
+
+; DLVA compatibility: chichimeca reuses aztecs character art.
+faction			chichimeca
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: cumans reuses egypt character art.
+faction			cumans
+dictionary		2
+strat_model		islamic_spy
+
+; DLVA compatibility: dlva_abenaki reuses aztecs character art.
+faction			abenaki_communities
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: dlva_algonquin reuses aztecs character art.
+faction			ottawa_valley_communities
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: dlva_blackfoot reuses aztecs character art.
+faction			northern_plains_communities
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: dlva_caddo reuses aztecs character art.
+faction			caddo_communities
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: dlva_cahokia reuses aztecs character art.
+faction			cahokia
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: dlva_cree reuses aztecs character art.
+faction			cree_communities
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: dlva_dakota reuses aztecs character art.
+faction			upper_mississippi_communities
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: dlva_haudenosaunee reuses aztecs character art.
+faction			iroquoian_communities
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: dlva_ilkhanate reuses egypt character art.
+faction			ilkhanate
+dictionary		2
+strat_model		islamic_spy
+
+; DLVA compatibility: dlva_innu reuses aztecs character art.
+faction			ancestral_innu_communities
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: dlva_mikmaq reuses aztecs character art.
+faction			mikmaq_communities
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: dlva_ojibwe reuses aztecs character art.
+faction			ancestral_anishinaabe_communities
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: dlva_pawnee reuses aztecs character art.
+faction			ancestral_pawnee_communities
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: dlva_pueblo reuses aztecs character art.
+faction			ancestral_pueblo_communities
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: dlva_russia_formed reuses russia character art.
+faction			russia
+dictionary		2
+strat_model		northern_spy
+
+; DLVA compatibility: dlva_spain_formed reuses england character art.
+faction			spain
+dictionary		2
+strat_model		northern_spy
+
+; DLVA compatibility: dlva_taino reuses aztecs character art.
+faction			taino_chiefdoms
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: dlva_timucua reuses aztecs character art.
+faction			timucua_communities
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: dlva_timurid_empire reuses egypt character art.
+faction			timurids
+dictionary		2
+strat_model		islamic_spy
+
+; DLVA compatibility: dlva_wichita reuses aztecs character art.
+faction			ancestral_wichita_communities
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: florence reuses spain character art.
+faction			florence
+dictionary		2
+strat_model		southern_spy
+
+; DLVA compatibility: genoa reuses spain character art.
+faction			genoa
+dictionary		2
+strat_model		southern_spy
+
+; DLVA compatibility: iceland reuses england character art.
+faction			iceland
+dictionary		2
+strat_model		northern_spy
+
+; DLVA compatibility: kalmar_union reuses england character art.
+faction			kalmar_union
+dictionary		2
+strat_model		northern_spy
+
+; DLVA compatibility: karaman reuses egypt character art.
+faction			karaman
+dictionary		2
+strat_model		islamic_spy
+
+; DLVA compatibility: kingdom_of_leon reuses spain character art.
+faction			leon
+dictionary		2
+strat_model		southern_spy
+
+; DLVA compatibility: kingdom_of_navarre reuses spain character art.
+faction			navarre
+dictionary		2
+strat_model		southern_spy
+
+; DLVA compatibility: kwarezm reuses egypt character art.
+faction			khwarezm
+dictionary		2
+strat_model		islamic_spy
+
+; DLVA compatibility: makuria reuses egypt character art.
+faction			makuria
+dictionary		2
+strat_model		islamic_spy
+
+; DLVA compatibility: marajoara reuses aztecs character art.
+faction			marajoara_chiefdoms
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: mayans reuses aztecs character art.
+faction			mayans
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: miskito reuses aztecs character art.
+faction			miskito
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: moscow reuses russia character art.
+faction			moscow
+dictionary		2
+strat_model		northern_spy
+
+; DLVA compatibility: muisca reuses aztecs character art.
+faction			cundiboyacense_communities
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: persians reuses egypt character art.
+faction			persians
+dictionary		2
+strat_model		islamic_spy
+
+; DLVA compatibility: pisa reuses spain character art.
+faction			pisa
+dictionary		2
+strat_model		southern_spy
+
+; DLVA compatibility: serbia reuses byzantium character art.
+faction			serbia
+dictionary		2
+strat_model		southern_spy
+
+; DLVA compatibility: siena reuses spain character art.
+faction			siena
+dictionary		2
+strat_model		southern_spy
+
+; DLVA compatibility: sweden reuses england character art.
+faction			sweden
+dictionary		2
+strat_model		northern_spy
+
+; DLVA compatibility: tairona reuses aztecs character art.
+faction			sierra_nevada_communities
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: tarascans reuses aztecs character art.
+faction			tarascans
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: tlaxcalans reuses aztecs character art.
+faction			tlaxcalans
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: toulouse reuses england character art.
+faction			toulouse
+dictionary		2
+strat_model		northern_spy
+
+; DLVA compatibility: tripoli reuses england character art.
+faction			tripoli
+dictionary		2
+strat_model		northern_spy
+
+; DLVA compatibility: utes reuses aztecs character art.
+faction			utes
+dictionary		1
+strat_model		meso_spy
+
+; DLVA compatibility: vladimir reuses russia character art.
+faction			vladimir
+dictionary		2
+strat_model		northern_spy
+
+; DLVA compatibility: wales reuses england character art.
+faction			wales
+dictionary		2
+strat_model		northern_spy
+
+; DLVA compatibility: zengids_aleppo reuses egypt character art.
+faction			zengids_aleppo
+dictionary		2
+strat_model		islamic_spy
+
+; DLVA compatibility: zengids_mosul reuses egypt character art.
+faction			zengids_mosul
+dictionary		2
+strat_model		islamic_spy
+
+; DLVA compatibility: zenu reuses aztecs character art.
+faction			sinu_san_jorge_chiefdoms
+dictionary		1
+strat_model		meso_spy
+
+type			assassin
+
+actions			moving_normal, assassinate, sabotage
+wage_base		200
+starting_action_points	160
+
+faction			venice
+dictionary		15
+strat_model		southern_assassin
+
+faction			sicily
+dictionary		15
+strat_model		southern_assassin
+
+faction			lombard_league
+dictionary		15
+strat_model		southern_assassin
+
+faction			papal_states
+dictionary		15
+strat_model		southern_assassin
+
+faction			denmark
+dictionary		2
+strat_model		northern_assassin
+
+faction			ayyubids
+dictionary		2
+strat_model		islamic_assassin
+
+faction			hejaz
+dictionary		2
+strat_model		islamic_assassin
+
+faction			scotland
+dictionary		2
+strat_model		northern_assassin
+
+faction			mexica
+dictionary		1
+strat_model		meso_assassin
+
+faction			mongols
+dictionary		2
+strat_model		islamic_assassin
+
+faction			rum
+dictionary		2
+strat_model		islamic_assassin
+
+faction			france
+dictionary		2
+strat_model		northern_assassin
+
+faction			holy_roman_empire
+dictionary		2
+strat_model		northern_assassin
+
+faction			teutonic_order
+dictionary		2
+strat_model		northern_assassin
+
+faction			england
+dictionary		2
+strat_model		northern_assassin
+
+faction			portugal
+dictionary		2
+strat_model		southern_assassin
+
+faction			poland
+dictionary		2
+strat_model		northern_assassin
+
+faction			byzantine_empire
+dictionary		2
+strat_model		southern_assassin
+
+faction			cilicia
+dictionary		2
+strat_model		southern_assassin
+
+faction			almohads
+dictionary		2
+strat_model		islamic_assassin
+
+faction			novgorod
+dictionary		2
+strat_model		northern_assassin
+
+faction			castile
+dictionary		2
+strat_model		southern_assassin
+
+faction			hungary
+dictionary		2
+strat_model		northern_assassin
+
+;faction		slave
+;dictionary		2
+;strat_model		assassin
+
+faction			georgia
+dictionary		2
+strat_model		northern_assassin
+
+faction			flanders
+dictionary		2
+strat_model		northern_assassin
+
+faction			kyiv
+dictionary		2
+strat_model		northern_assassin
+
+faction			ireland
+dictionary		2
+strat_model		northern_assassin
+
+faction			lithuania
+dictionary		2
+strat_model		northern_assassin
+
+faction			jerusalem
+dictionary		2
+strat_model		northern_assassin
+
+faction			norway
+dictionary		2
+strat_model		northern_assassin
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+
+; DLVA compatibility: abbasids reuses egypt character art.
+faction			abbasids
+dictionary		2
+strat_model		islamic_assassin
+
+; DLVA compatibility: antioch reuses england character art.
+faction			antioch
+dictionary		2
+strat_model		northern_assassin
+
+; DLVA compatibility: apachean reuses aztecs character art.
+faction			apachean
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: aragon reuses england character art.
+faction			aragon
+dictionary		2
+strat_model		northern_assassin
+
+; DLVA compatibility: barons_alliance reuses england character art.
+faction			barons_alliance
+dictionary		2
+strat_model		northern_assassin
+
+; DLVA compatibility: berbers reuses egypt character art.
+faction			berbers
+dictionary		2
+strat_model		islamic_assassin
+
+; DLVA compatibility: bohemia reuses england character art.
+faction			bohemia
+dictionary		2
+strat_model		northern_assassin
+
+; DLVA compatibility: bosnia reuses russia character art.
+faction			bosnia
+dictionary		2
+strat_model		northern_assassin
+
+; DLVA compatibility: brittany reuses england character art.
+faction			brittany
+dictionary		2
+strat_model		northern_assassin
+
+; DLVA compatibility: bulgaria reuses england character art.
+faction			bulgaria
+dictionary		2
+strat_model		northern_assassin
+
+; DLVA compatibility: chichimeca reuses aztecs character art.
+faction			chichimeca
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: cumans reuses egypt character art.
+faction			cumans
+dictionary		2
+strat_model		islamic_assassin
+
+; DLVA compatibility: dlva_abenaki reuses aztecs character art.
+faction			abenaki_communities
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: dlva_algonquin reuses aztecs character art.
+faction			ottawa_valley_communities
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: dlva_blackfoot reuses aztecs character art.
+faction			northern_plains_communities
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: dlva_caddo reuses aztecs character art.
+faction			caddo_communities
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: dlva_cahokia reuses aztecs character art.
+faction			cahokia
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: dlva_cree reuses aztecs character art.
+faction			cree_communities
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: dlva_dakota reuses aztecs character art.
+faction			upper_mississippi_communities
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: dlva_haudenosaunee reuses aztecs character art.
+faction			iroquoian_communities
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: dlva_ilkhanate reuses egypt character art.
+faction			ilkhanate
+dictionary		2
+strat_model		islamic_assassin
+
+; DLVA compatibility: dlva_innu reuses aztecs character art.
+faction			ancestral_innu_communities
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: dlva_mikmaq reuses aztecs character art.
+faction			mikmaq_communities
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: dlva_ojibwe reuses aztecs character art.
+faction			ancestral_anishinaabe_communities
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: dlva_pawnee reuses aztecs character art.
+faction			ancestral_pawnee_communities
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: dlva_pueblo reuses aztecs character art.
+faction			ancestral_pueblo_communities
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: dlva_russia_formed reuses russia character art.
+faction			russia
+dictionary		2
+strat_model		northern_assassin
+
+; DLVA compatibility: dlva_spain_formed reuses england character art.
+faction			spain
+dictionary		2
+strat_model		northern_assassin
+
+; DLVA compatibility: dlva_taino reuses aztecs character art.
+faction			taino_chiefdoms
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: dlva_timucua reuses aztecs character art.
+faction			timucua_communities
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: dlva_timurid_empire reuses egypt character art.
+faction			timurids
+dictionary		2
+strat_model		islamic_assassin
+
+; DLVA compatibility: dlva_wichita reuses aztecs character art.
+faction			ancestral_wichita_communities
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: florence reuses spain character art.
+faction			florence
+dictionary		2
+strat_model		southern_assassin
+
+; DLVA compatibility: genoa reuses spain character art.
+faction			genoa
+dictionary		2
+strat_model		southern_assassin
+
+; DLVA compatibility: iceland reuses england character art.
+faction			iceland
+dictionary		2
+strat_model		northern_assassin
+
+; DLVA compatibility: kalmar_union reuses england character art.
+faction			kalmar_union
+dictionary		2
+strat_model		northern_assassin
+
+; DLVA compatibility: karaman reuses egypt character art.
+faction			karaman
+dictionary		2
+strat_model		islamic_assassin
+
+; DLVA compatibility: kingdom_of_leon reuses spain character art.
+faction			leon
+dictionary		2
+strat_model		southern_assassin
+
+; DLVA compatibility: kingdom_of_navarre reuses spain character art.
+faction			navarre
+dictionary		2
+strat_model		southern_assassin
+
+; DLVA compatibility: kwarezm reuses egypt character art.
+faction			khwarezm
+dictionary		2
+strat_model		islamic_assassin
+
+; DLVA compatibility: makuria reuses egypt character art.
+faction			makuria
+dictionary		2
+strat_model		islamic_assassin
+
+; DLVA compatibility: marajoara reuses aztecs character art.
+faction			marajoara_chiefdoms
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: mayans reuses aztecs character art.
+faction			mayans
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: miskito reuses aztecs character art.
+faction			miskito
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: moscow reuses russia character art.
+faction			moscow
+dictionary		2
+strat_model		northern_assassin
+
+; DLVA compatibility: muisca reuses aztecs character art.
+faction			cundiboyacense_communities
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: persians reuses egypt character art.
+faction			persians
+dictionary		2
+strat_model		islamic_assassin
+
+; DLVA compatibility: pisa reuses spain character art.
+faction			pisa
+dictionary		2
+strat_model		southern_assassin
+
+; DLVA compatibility: serbia reuses byzantium character art.
+faction			serbia
+dictionary		2
+strat_model		southern_assassin
+
+; DLVA compatibility: siena reuses spain character art.
+faction			siena
+dictionary		2
+strat_model		southern_assassin
+
+; DLVA compatibility: sweden reuses england character art.
+faction			sweden
+dictionary		2
+strat_model		northern_assassin
+
+; DLVA compatibility: tairona reuses aztecs character art.
+faction			sierra_nevada_communities
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: tarascans reuses aztecs character art.
+faction			tarascans
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: tlaxcalans reuses aztecs character art.
+faction			tlaxcalans
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: toulouse reuses england character art.
+faction			toulouse
+dictionary		2
+strat_model		northern_assassin
+
+; DLVA compatibility: tripoli reuses england character art.
+faction			tripoli
+dictionary		2
+strat_model		northern_assassin
+
+; DLVA compatibility: utes reuses aztecs character art.
+faction			utes
+dictionary		1
+strat_model		meso_assassin
+
+; DLVA compatibility: vladimir reuses russia character art.
+faction			vladimir
+dictionary		2
+strat_model		northern_assassin
+
+; DLVA compatibility: wales reuses england character art.
+faction			wales
+dictionary		2
+strat_model		northern_assassin
+
+; DLVA compatibility: zengids_aleppo reuses egypt character art.
+faction			zengids_aleppo
+dictionary		2
+strat_model		islamic_assassin
+
+; DLVA compatibility: zengids_mosul reuses egypt character art.
+faction			zengids_mosul
+dictionary		2
+strat_model		islamic_assassin
+
+; DLVA compatibility: zenu reuses aztecs character art.
+faction			sinu_san_jorge_chiefdoms
+dictionary		1
+strat_model		meso_assassin
+
+type			diplomat
+
+actions			moving_normal, diplomacy, bribe
+wage_base		50
+starting_action_points	160
+
+faction			venice
+dictionary		15
+strat_model		southern_ambassador
+
+faction			sicily
+dictionary		15
+strat_model		southern_ambassador
+
+faction			lombard_league
+dictionary		15
+strat_model		southern_ambassador
+
+faction			papal_states
+dictionary		15
+strat_model		southern_ambassador
+
+faction			denmark
+dictionary		2
+strat_model		northern_ambassador
+
+faction			ayyubids
+dictionary		2
+strat_model		islamic_ambassador
+
+faction			hejaz
+dictionary		2
+strat_model		islamic_ambassador
+
+faction			scotland
+dictionary		2
+strat_model		northern_ambassador
+
+faction			mexica
+dictionary		1
+strat_model		meso_diplomat
+
+faction			mongols
+dictionary		2
+strat_model		islamic_ambassador
+
+faction			rum
+dictionary		2
+strat_model		islamic_ambassador
+
+faction			france
+dictionary		2
+strat_model		northern_ambassador
+
+faction			holy_roman_empire
+dictionary		2
+strat_model		northern_ambassador
+
+faction			teutonic_order
+dictionary		2
+strat_model		northern_ambassador
+
+faction			england
+dictionary		2
+strat_model		northern_ambassador
+
+faction			portugal
+dictionary		2
+strat_model		southern_ambassador
+
+faction			poland
+dictionary		2
+strat_model		northern_ambassador
+
+faction			byzantine_empire
+dictionary		2
+strat_model		southern_ambassador
+
+faction			cilicia
+dictionary		2
+strat_model		southern_ambassador
+
+faction			almohads
+dictionary		2
+strat_model		islamic_ambassador
+
+faction			novgorod
+dictionary		2
+strat_model		northern_ambassador
+
+faction			castile
+dictionary		2
+strat_model		southern_ambassador
+
+faction			hungary
+dictionary		2
+strat_model		northern_ambassador
+
+;faction		slave
+;dictionary		2
+;strat_model		diplomat
+
+faction			georgia
+dictionary		2
+strat_model		northern_ambassador
+
+faction			flanders
+dictionary		2
+strat_model		northern_ambassador
+
+faction			kyiv
+dictionary		2
+strat_model		northern_ambassador
+
+faction			ireland
+dictionary		2
+strat_model		northern_ambassador
+
+faction			lithuania
+dictionary		2
+strat_model		northern_ambassador
+
+faction			jerusalem
+dictionary		2
+strat_model		northern_ambassador
+
+faction			norway
+dictionary		2
+strat_model		northern_ambassador
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+; DLVA compatibility: abbasids reuses egypt character art.
+faction			abbasids
+dictionary		2
+strat_model		islamic_ambassador
+
+; DLVA compatibility: antioch reuses england character art.
+faction			antioch
+dictionary		2
+strat_model		northern_ambassador
+
+; DLVA compatibility: apachean reuses aztecs character art.
+faction			apachean
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: aragon reuses england character art.
+faction			aragon
+dictionary		2
+strat_model		northern_ambassador
+
+; DLVA compatibility: barons_alliance reuses england character art.
+faction			barons_alliance
+dictionary		2
+strat_model		northern_ambassador
+
+; DLVA compatibility: berbers reuses egypt character art.
+faction			berbers
+dictionary		2
+strat_model		islamic_ambassador
+
+; DLVA compatibility: bohemia reuses england character art.
+faction			bohemia
+dictionary		2
+strat_model		northern_ambassador
+
+; DLVA compatibility: bosnia reuses russia character art.
+faction			bosnia
+dictionary		2
+strat_model		northern_ambassador
+
+; DLVA compatibility: brittany reuses england character art.
+faction			brittany
+dictionary		2
+strat_model		northern_ambassador
+
+; DLVA compatibility: bulgaria reuses england character art.
+faction			bulgaria
+dictionary		2
+strat_model		northern_ambassador
+
+; DLVA compatibility: chichimeca reuses aztecs character art.
+faction			chichimeca
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: cumans reuses egypt character art.
+faction			cumans
+dictionary		2
+strat_model		islamic_ambassador
+
+; DLVA compatibility: dlva_abenaki reuses aztecs character art.
+faction			abenaki_communities
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: dlva_algonquin reuses aztecs character art.
+faction			ottawa_valley_communities
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: dlva_blackfoot reuses aztecs character art.
+faction			northern_plains_communities
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: dlva_caddo reuses aztecs character art.
+faction			caddo_communities
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: dlva_cahokia reuses aztecs character art.
+faction			cahokia
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: dlva_cree reuses aztecs character art.
+faction			cree_communities
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: dlva_dakota reuses aztecs character art.
+faction			upper_mississippi_communities
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: dlva_haudenosaunee reuses aztecs character art.
+faction			iroquoian_communities
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: dlva_ilkhanate reuses egypt character art.
+faction			ilkhanate
+dictionary		2
+strat_model		islamic_ambassador
+
+; DLVA compatibility: dlva_innu reuses aztecs character art.
+faction			ancestral_innu_communities
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: dlva_mikmaq reuses aztecs character art.
+faction			mikmaq_communities
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: dlva_ojibwe reuses aztecs character art.
+faction			ancestral_anishinaabe_communities
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: dlva_pawnee reuses aztecs character art.
+faction			ancestral_pawnee_communities
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: dlva_pueblo reuses aztecs character art.
+faction			ancestral_pueblo_communities
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: dlva_russia_formed reuses russia character art.
+faction			russia
+dictionary		2
+strat_model		northern_ambassador
+
+; DLVA compatibility: dlva_spain_formed reuses england character art.
+faction			spain
+dictionary		2
+strat_model		northern_ambassador
+
+; DLVA compatibility: dlva_taino reuses aztecs character art.
+faction			taino_chiefdoms
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: dlva_timucua reuses aztecs character art.
+faction			timucua_communities
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: dlva_timurid_empire reuses egypt character art.
+faction			timurids
+dictionary		2
+strat_model		islamic_ambassador
+
+; DLVA compatibility: dlva_wichita reuses aztecs character art.
+faction			ancestral_wichita_communities
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: florence reuses spain character art.
+faction			florence
+dictionary		2
+strat_model		southern_ambassador
+
+; DLVA compatibility: genoa reuses spain character art.
+faction			genoa
+dictionary		2
+strat_model		southern_ambassador
+
+; DLVA compatibility: iceland reuses england character art.
+faction			iceland
+dictionary		2
+strat_model		northern_ambassador
+
+; DLVA compatibility: kalmar_union reuses england character art.
+faction			kalmar_union
+dictionary		2
+strat_model		northern_ambassador
+
+; DLVA compatibility: karaman reuses egypt character art.
+faction			karaman
+dictionary		2
+strat_model		islamic_ambassador
+
+; DLVA compatibility: kingdom_of_leon reuses spain character art.
+faction			leon
+dictionary		2
+strat_model		southern_ambassador
+
+; DLVA compatibility: kingdom_of_navarre reuses spain character art.
+faction			navarre
+dictionary		2
+strat_model		southern_ambassador
+
+; DLVA compatibility: kwarezm reuses egypt character art.
+faction			khwarezm
+dictionary		2
+strat_model		islamic_ambassador
+
+; DLVA compatibility: makuria reuses egypt character art.
+faction			makuria
+dictionary		2
+strat_model		islamic_ambassador
+
+; DLVA compatibility: marajoara reuses aztecs character art.
+faction			marajoara_chiefdoms
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: mayans reuses aztecs character art.
+faction			mayans
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: miskito reuses aztecs character art.
+faction			miskito
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: moscow reuses russia character art.
+faction			moscow
+dictionary		2
+strat_model		northern_ambassador
+
+; DLVA compatibility: muisca reuses aztecs character art.
+faction			cundiboyacense_communities
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: persians reuses egypt character art.
+faction			persians
+dictionary		2
+strat_model		islamic_ambassador
+
+; DLVA compatibility: pisa reuses spain character art.
+faction			pisa
+dictionary		2
+strat_model		southern_ambassador
+
+; DLVA compatibility: serbia reuses byzantium character art.
+faction			serbia
+dictionary		2
+strat_model		southern_ambassador
+
+; DLVA compatibility: siena reuses spain character art.
+faction			siena
+dictionary		2
+strat_model		southern_ambassador
+
+; DLVA compatibility: sweden reuses england character art.
+faction			sweden
+dictionary		2
+strat_model		northern_ambassador
+
+; DLVA compatibility: tairona reuses aztecs character art.
+faction			sierra_nevada_communities
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: tarascans reuses aztecs character art.
+faction			tarascans
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: tlaxcalans reuses aztecs character art.
+faction			tlaxcalans
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: toulouse reuses england character art.
+faction			toulouse
+dictionary		2
+strat_model		northern_ambassador
+
+; DLVA compatibility: tripoli reuses england character art.
+faction			tripoli
+dictionary		2
+strat_model		northern_ambassador
+
+; DLVA compatibility: utes reuses aztecs character art.
+faction			utes
+dictionary		1
+strat_model		meso_diplomat
+
+; DLVA compatibility: vladimir reuses russia character art.
+faction			vladimir
+dictionary		2
+strat_model		northern_ambassador
+
+; DLVA compatibility: wales reuses england character art.
+faction			wales
+dictionary		2
+strat_model		northern_ambassador
+
+; DLVA compatibility: zengids_aleppo reuses egypt character art.
+faction			zengids_aleppo
+dictionary		2
+strat_model		islamic_ambassador
+
+; DLVA compatibility: zengids_mosul reuses egypt character art.
+faction			zengids_mosul
+dictionary		2
+strat_model		islamic_ambassador
+
+; DLVA compatibility: zenu reuses aztecs character art.
+faction			sinu_san_jorge_chiefdoms
+dictionary		1
+strat_model		meso_diplomat
+
+type			admiral
+
+actions			moving_normal, quick_sail, blockade, disembark, exchange
+wage_base		50
+starting_action_points	500
+
+faction			venice
+dictionary		15
+strat_model		julii_admiral
+
+faction			sicily
+dictionary		15
+strat_model		brutii_admiral
+
+faction			lombard_league
+dictionary		15
+strat_model		scipii_admiral
+
+faction			papal_states
+dictionary		15
+strat_model		senate_admiral
+
+faction			denmark
+dictionary		2
+strat_model		macedon_admiral
+
+faction			ayyubids
+dictionary		2
+strat_model		egypt_admiral
+
+faction			hejaz
+dictionary		2
+strat_model		numidia_admiral
+
+faction			scotland
+dictionary		2
+strat_model		seleucid_admiral
+
+faction			mexica
+dictionary		1
+strat_model		carthage_admiral
+
+faction			mongols
+dictionary		2
+strat_model		parthia_admiral
+
+faction			rum
+dictionary		2
+strat_model		pontus_admiral
+
+faction			france
+dictionary		2
+strat_model		gaul_admiral
+
+faction			holy_roman_empire
+dictionary		2
+strat_model		german_admiral
+
+faction			teutonic_order
+dictionary		2
+strat_model		german_admiral
+
+faction			england
+dictionary		2
+strat_model		briton_admiral
+
+faction			portugal
+dictionary		2
+strat_model		armenia_admiral
+
+faction			poland
+dictionary		2
+strat_model		dacia_admiral
+
+faction			byzantine_empire
+dictionary		2
+strat_model		greek_cities_admiral
+
+faction			cilicia
+dictionary		2
+strat_model		greek_cities_admiral
+
+faction			almohads
+dictionary		2
+strat_model		numidia_admiral
+
+faction			novgorod
+dictionary		2
+strat_model		scythia_admiral
+
+faction			castile
+dictionary		2
+strat_model		spain_admiral
+
+faction			hungary
+dictionary		2
+strat_model		thrace_admiral
+
+faction			independents
+dictionary		2
+strat_model		slave_admiral
+
+faction			georgia
+dictionary		2
+strat_model		greek_cities_admiral
+
+faction			flanders
+dictionary		2
+strat_model		gaul_admiral
+
+faction			kyiv
+dictionary		2
+strat_model		scythia_admiral
+
+faction			ireland
+dictionary		2
+strat_model		scythia_admiral
+
+faction			lithuania
+dictionary		2
+strat_model		scythia_admiral
+
+faction			jerusalem
+dictionary		2
+strat_model		gaul_admiral
+
+faction			norway
+dictionary		2
+strat_model		macedon_admiral
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+; DLVA compatibility: abbasids reuses egypt character art.
+faction			abbasids
+dictionary		2
+strat_model		egypt_admiral
+
+; DLVA compatibility: antioch reuses england character art.
+faction			antioch
+dictionary		2
+strat_model		briton_admiral
+
+; DLVA compatibility: apachean reuses aztecs character art.
+faction			apachean
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: aragon reuses england character art.
+faction			aragon
+dictionary		2
+strat_model		briton_admiral
+
+; DLVA compatibility: barons_alliance reuses england character art.
+faction			barons_alliance
+dictionary		2
+strat_model		briton_admiral
+
+; DLVA compatibility: berbers reuses egypt character art.
+faction			berbers
+dictionary		2
+strat_model		egypt_admiral
+
+; DLVA compatibility: bohemia reuses england character art.
+faction			bohemia
+dictionary		2
+strat_model		briton_admiral
+
+; DLVA compatibility: bosnia reuses russia character art.
+faction			bosnia
+dictionary		2
+strat_model		scythia_admiral
+
+; DLVA compatibility: brittany reuses england character art.
+faction			brittany
+dictionary		2
+strat_model		briton_admiral
+
+; DLVA compatibility: bulgaria reuses england character art.
+faction			bulgaria
+dictionary		2
+strat_model		briton_admiral
+
+; DLVA compatibility: chichimeca reuses aztecs character art.
+faction			chichimeca
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: cumans reuses egypt character art.
+faction			cumans
+dictionary		2
+strat_model		egypt_admiral
+
+; DLVA compatibility: dlva_abenaki reuses aztecs character art.
+faction			abenaki_communities
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: dlva_algonquin reuses aztecs character art.
+faction			ottawa_valley_communities
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: dlva_blackfoot reuses aztecs character art.
+faction			northern_plains_communities
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: dlva_caddo reuses aztecs character art.
+faction			caddo_communities
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: dlva_cahokia reuses aztecs character art.
+faction			cahokia
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: dlva_cree reuses aztecs character art.
+faction			cree_communities
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: dlva_dakota reuses aztecs character art.
+faction			upper_mississippi_communities
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: dlva_haudenosaunee reuses aztecs character art.
+faction			iroquoian_communities
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: dlva_ilkhanate reuses egypt character art.
+faction			ilkhanate
+dictionary		2
+strat_model		egypt_admiral
+
+; DLVA compatibility: dlva_innu reuses aztecs character art.
+faction			ancestral_innu_communities
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: dlva_mikmaq reuses aztecs character art.
+faction			mikmaq_communities
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: dlva_ojibwe reuses aztecs character art.
+faction			ancestral_anishinaabe_communities
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: dlva_pawnee reuses aztecs character art.
+faction			ancestral_pawnee_communities
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: dlva_pueblo reuses aztecs character art.
+faction			ancestral_pueblo_communities
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: dlva_russia_formed reuses russia character art.
+faction			russia
+dictionary		2
+strat_model		scythia_admiral
+
+; DLVA compatibility: dlva_spain_formed reuses england character art.
+faction			spain
+dictionary		2
+strat_model		briton_admiral
+
+; DLVA compatibility: dlva_taino reuses aztecs character art.
+faction			taino_chiefdoms
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: dlva_timucua reuses aztecs character art.
+faction			timucua_communities
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: dlva_timurid_empire reuses egypt character art.
+faction			timurids
+dictionary		2
+strat_model		egypt_admiral
+
+; DLVA compatibility: dlva_wichita reuses aztecs character art.
+faction			ancestral_wichita_communities
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: florence reuses spain character art.
+faction			florence
+dictionary		2
+strat_model		spain_admiral
+
+; DLVA compatibility: genoa reuses spain character art.
+faction			genoa
+dictionary		2
+strat_model		spain_admiral
+
+; DLVA compatibility: iceland reuses england character art.
+faction			iceland
+dictionary		2
+strat_model		briton_admiral
+
+; DLVA compatibility: kalmar_union reuses england character art.
+faction			kalmar_union
+dictionary		2
+strat_model		briton_admiral
+
+; DLVA compatibility: karaman reuses egypt character art.
+faction			karaman
+dictionary		2
+strat_model		egypt_admiral
+
+; DLVA compatibility: kingdom_of_leon reuses spain character art.
+faction			leon
+dictionary		2
+strat_model		spain_admiral
+
+; DLVA compatibility: kingdom_of_navarre reuses spain character art.
+faction			navarre
+dictionary		2
+strat_model		spain_admiral
+
+; DLVA compatibility: kwarezm reuses egypt character art.
+faction			khwarezm
+dictionary		2
+strat_model		egypt_admiral
+
+; DLVA compatibility: makuria reuses egypt character art.
+faction			makuria
+dictionary		2
+strat_model		egypt_admiral
+
+; DLVA compatibility: marajoara reuses aztecs character art.
+faction			marajoara_chiefdoms
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: mayans reuses aztecs character art.
+faction			mayans
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: miskito reuses aztecs character art.
+faction			miskito
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: moscow reuses russia character art.
+faction			moscow
+dictionary		2
+strat_model		scythia_admiral
+
+; DLVA compatibility: muisca reuses aztecs character art.
+faction			cundiboyacense_communities
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: persians reuses egypt character art.
+faction			persians
+dictionary		2
+strat_model		egypt_admiral
+
+; DLVA compatibility: pisa reuses spain character art.
+faction			pisa
+dictionary		2
+strat_model		spain_admiral
+
+; DLVA compatibility: serbia reuses byzantium character art.
+faction			serbia
+dictionary		2
+strat_model		greek_cities_admiral
+
+; DLVA compatibility: siena reuses spain character art.
+faction			siena
+dictionary		2
+strat_model		spain_admiral
+
+; DLVA compatibility: sweden reuses england character art.
+faction			sweden
+dictionary		2
+strat_model		briton_admiral
+
+; DLVA compatibility: tairona reuses aztecs character art.
+faction			sierra_nevada_communities
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: tarascans reuses aztecs character art.
+faction			tarascans
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: tlaxcalans reuses aztecs character art.
+faction			tlaxcalans
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: toulouse reuses england character art.
+faction			toulouse
+dictionary		2
+strat_model		briton_admiral
+
+; DLVA compatibility: tripoli reuses england character art.
+faction			tripoli
+dictionary		2
+strat_model		briton_admiral
+
+; DLVA compatibility: utes reuses aztecs character art.
+faction			utes
+dictionary		1
+strat_model		carthage_admiral
+
+; DLVA compatibility: vladimir reuses russia character art.
+faction			vladimir
+dictionary		2
+strat_model		scythia_admiral
+
+; DLVA compatibility: wales reuses england character art.
+faction			wales
+dictionary		2
+strat_model		briton_admiral
+
+; DLVA compatibility: zengids_aleppo reuses egypt character art.
+faction			zengids_aleppo
+dictionary		2
+strat_model		egypt_admiral
+
+; DLVA compatibility: zengids_mosul reuses egypt character art.
+faction			zengids_mosul
+dictionary		2
+strat_model		egypt_admiral
+
+; DLVA compatibility: zenu reuses aztecs character art.
+faction			sinu_san_jorge_chiefdoms
+dictionary		1
+strat_model		carthage_admiral
+
+type			princess
+
+actions			moving_normal, diplomacy, bribe, marry
+wage_base		250
+starting_action_points	160
+
+faction			venice
+dictionary		15
+strat_model		southern_princess
+
+faction			sicily
+dictionary		15
+strat_model		southern_princess
+
+faction			lombard_league
+dictionary		15
+strat_model		southern_princess
+
+faction			papal_states
+dictionary		15
+strat_model		southern_princess
+
+faction			denmark
+dictionary		2
+strat_model		northern_princess
+
+faction			ayyubids
+dictionary		2
+strat_model		northern_princess
+
+faction			hejaz
+dictionary		2
+strat_model		northern_princess
+
+faction			scotland
+dictionary		2
+strat_model		northern_princess
+
+faction			mexica
+dictionary		1
+strat_model		princess
+
+faction			mongols
+dictionary		2
+strat_model		princess
+
+faction			rum
+dictionary		2
+strat_model		northern_princess
+
+faction			france
+dictionary		2
+strat_model		northern_princess
+
+faction			holy_roman_empire
+dictionary		2
+strat_model		northern_princess
+
+faction			teutonic_order
+dictionary		2
+strat_model		northern_princess
+
+faction			england
+dictionary		2
+strat_model		northern_princess
+
+faction			portugal
+dictionary		2
+strat_model		southern_princess
+
+faction			poland
+dictionary		2
+strat_model		northern_princess
+
+faction			byzantine_empire
+dictionary		2
+strat_model		southern_princess
+
+faction			cilicia
+dictionary		2
+strat_model		southern_princess
+
+faction			almohads
+dictionary		2
+strat_model		northern_princess
+
+faction			novgorod
+dictionary		2
+strat_model		northern_princess
+
+faction			castile
+dictionary		2
+strat_model		southern_princess
+
+faction			hungary
+dictionary		2
+strat_model		northern_princess
+
+;faction		slave
+;dictionary		2
+;strat_model		princess
+
+faction			georgia
+dictionary		2
+strat_model		northern_princess
+
+faction			flanders
+dictionary		2
+strat_model		northern_princess
+
+faction			kyiv
+dictionary		2
+strat_model		northern_princess
+
+faction			ireland
+dictionary		2
+strat_model		northern_princess
+
+faction			lithuania
+dictionary		2
+strat_model		northern_princess
+
+faction			jerusalem
+dictionary		2
+strat_model		northern_princess
+
+faction			norway
+dictionary		2
+strat_model		northern_princess
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+; DLVA compatibility: abbasids reuses egypt character art.
+faction			abbasids
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: antioch reuses england character art.
+faction			antioch
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: apachean reuses aztecs character art.
+faction			apachean
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: aragon reuses england character art.
+faction			aragon
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: barons_alliance reuses england character art.
+faction			barons_alliance
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: berbers reuses egypt character art.
+faction			berbers
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: bohemia reuses england character art.
+faction			bohemia
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: bosnia reuses russia character art.
+faction			bosnia
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: brittany reuses england character art.
+faction			brittany
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: bulgaria reuses england character art.
+faction			bulgaria
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: chichimeca reuses aztecs character art.
+faction			chichimeca
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: cumans reuses egypt character art.
+faction			cumans
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: dlva_abenaki reuses aztecs character art.
+faction			abenaki_communities
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: dlva_algonquin reuses aztecs character art.
+faction			ottawa_valley_communities
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: dlva_blackfoot reuses aztecs character art.
+faction			northern_plains_communities
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: dlva_caddo reuses aztecs character art.
+faction			caddo_communities
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: dlva_cahokia reuses aztecs character art.
+faction			cahokia
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: dlva_cree reuses aztecs character art.
+faction			cree_communities
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: dlva_dakota reuses aztecs character art.
+faction			upper_mississippi_communities
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: dlva_haudenosaunee reuses aztecs character art.
+faction			iroquoian_communities
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: dlva_ilkhanate reuses egypt character art.
+faction			ilkhanate
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: dlva_innu reuses aztecs character art.
+faction			ancestral_innu_communities
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: dlva_mikmaq reuses aztecs character art.
+faction			mikmaq_communities
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: dlva_ojibwe reuses aztecs character art.
+faction			ancestral_anishinaabe_communities
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: dlva_pawnee reuses aztecs character art.
+faction			ancestral_pawnee_communities
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: dlva_pueblo reuses aztecs character art.
+faction			ancestral_pueblo_communities
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: dlva_russia_formed reuses russia character art.
+faction			russia
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: dlva_spain_formed reuses england character art.
+faction			spain
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: dlva_taino reuses aztecs character art.
+faction			taino_chiefdoms
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: dlva_timucua reuses aztecs character art.
+faction			timucua_communities
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: dlva_timurid_empire reuses egypt character art.
+faction			timurids
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: dlva_wichita reuses aztecs character art.
+faction			ancestral_wichita_communities
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: florence reuses spain character art.
+faction			florence
+dictionary		2
+strat_model		southern_princess
+
+; DLVA compatibility: genoa reuses spain character art.
+faction			genoa
+dictionary		2
+strat_model		southern_princess
+
+; DLVA compatibility: iceland reuses england character art.
+faction			iceland
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: kalmar_union reuses england character art.
+faction			kalmar_union
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: karaman reuses egypt character art.
+faction			karaman
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: kingdom_of_leon reuses spain character art.
+faction			leon
+dictionary		2
+strat_model		southern_princess
+
+; DLVA compatibility: kingdom_of_navarre reuses spain character art.
+faction			navarre
+dictionary		2
+strat_model		southern_princess
+
+; DLVA compatibility: kwarezm reuses egypt character art.
+faction			khwarezm
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: makuria reuses egypt character art.
+faction			makuria
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: marajoara reuses aztecs character art.
+faction			marajoara_chiefdoms
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: mayans reuses aztecs character art.
+faction			mayans
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: miskito reuses aztecs character art.
+faction			miskito
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: moscow reuses russia character art.
+faction			moscow
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: muisca reuses aztecs character art.
+faction			cundiboyacense_communities
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: persians reuses egypt character art.
+faction			persians
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: pisa reuses spain character art.
+faction			pisa
+dictionary		2
+strat_model		southern_princess
+
+; DLVA compatibility: serbia reuses byzantium character art.
+faction			serbia
+dictionary		2
+strat_model		southern_princess
+
+; DLVA compatibility: siena reuses spain character art.
+faction			siena
+dictionary		2
+strat_model		southern_princess
+
+; DLVA compatibility: sweden reuses england character art.
+faction			sweden
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: tairona reuses aztecs character art.
+faction			sierra_nevada_communities
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: tarascans reuses aztecs character art.
+faction			tarascans
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: tlaxcalans reuses aztecs character art.
+faction			tlaxcalans
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: toulouse reuses england character art.
+faction			toulouse
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: tripoli reuses england character art.
+faction			tripoli
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: utes reuses aztecs character art.
+faction			utes
+dictionary		1
+strat_model		princess
+
+; DLVA compatibility: vladimir reuses russia character art.
+faction			vladimir
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: wales reuses england character art.
+faction			wales
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: zengids_aleppo reuses egypt character art.
+faction			zengids_aleppo
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: zengids_mosul reuses egypt character art.
+faction			zengids_mosul
+dictionary		2
+strat_model		northern_princess
+
+; DLVA compatibility: zenu reuses aztecs character art.
+faction			sinu_san_jorge_chiefdoms
+dictionary		1
+strat_model		princess
+
+type			merchant
+
+actions			moving_normal, acquire
+wage_base		0
+starting_action_points	160
+
+faction			venice
+dictionary		15
+strat_model		southern_merchant
+
+faction			sicily
+dictionary		15
+strat_model		southern_merchant
+
+faction			lombard_league
+dictionary		15
+strat_model		southern_merchant
+
+faction			papal_states
+dictionary		15
+strat_model		southern_merchant
+
+faction			denmark
+dictionary		2
+strat_model		northern_merchant
+
+faction			ayyubids
+dictionary		2
+strat_model		islamic_merchant
+
+faction			hejaz
+dictionary		2
+strat_model		islamic_merchant
+
+faction			scotland
+dictionary		2
+strat_model		northern_merchant
+
+faction			mexica
+dictionary		1
+strat_model		meso_merchant
+
+faction			mongols
+dictionary		2
+strat_model		islamic_merchant
+
+faction			rum
+dictionary		2
+strat_model		islamic_merchant
+
+faction			france
+dictionary		2
+strat_model		northern_merchant
+
+faction			holy_roman_empire
+dictionary		2
+strat_model		northern_merchant
+
+faction			teutonic_order
+dictionary		2
+strat_model		northern_merchant
+
+faction			england
+dictionary		2
+strat_model		northern_merchant
+
+faction			portugal
+dictionary		2
+strat_model		southern_merchant
+
+faction			poland
+dictionary		2
+strat_model		northern_merchant
+
+faction			byzantine_empire
+dictionary		2
+strat_model		southern_merchant
+
+faction			cilicia
+dictionary		2
+strat_model		southern_merchant
+
+faction			almohads
+dictionary		2
+strat_model		islamic_merchant
+
+faction			novgorod
+dictionary		2
+strat_model		northern_merchant
+
+faction			castile
+dictionary		2
+strat_model		southern_merchant
+
+faction			hungary
+dictionary		2
+strat_model		northern_merchant
+
+;faction		slave
+;dictionary		2
+;strat_model		merchant
+
+faction			georgia
+dictionary		2
+strat_model		northern_merchant
+
+faction			flanders
+dictionary		2
+strat_model		northern_merchant
+
+faction			kyiv
+dictionary		2
+strat_model		northern_merchant
+
+faction			ireland
+dictionary		2
+strat_model		northern_merchant
+
+faction			lithuania
+dictionary		2
+strat_model		northern_merchant
+
+faction			jerusalem
+dictionary		2
+strat_model		northern_merchant
+
+faction			norway
+dictionary		2
+strat_model		northern_merchant
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+; DLVA compatibility: abbasids reuses egypt character art.
+faction			abbasids
+dictionary		2
+strat_model		islamic_merchant
+
+; DLVA compatibility: antioch reuses england character art.
+faction			antioch
+dictionary		2
+strat_model		northern_merchant
+
+; DLVA compatibility: apachean reuses aztecs character art.
+faction			apachean
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: aragon reuses england character art.
+faction			aragon
+dictionary		2
+strat_model		northern_merchant
+
+; DLVA compatibility: barons_alliance reuses england character art.
+faction			barons_alliance
+dictionary		2
+strat_model		northern_merchant
+
+; DLVA compatibility: berbers reuses egypt character art.
+faction			berbers
+dictionary		2
+strat_model		islamic_merchant
+
+; DLVA compatibility: bohemia reuses england character art.
+faction			bohemia
+dictionary		2
+strat_model		northern_merchant
+
+; DLVA compatibility: bosnia reuses russia character art.
+faction			bosnia
+dictionary		2
+strat_model		northern_merchant
+
+; DLVA compatibility: brittany reuses england character art.
+faction			brittany
+dictionary		2
+strat_model		northern_merchant
+
+; DLVA compatibility: bulgaria reuses england character art.
+faction			bulgaria
+dictionary		2
+strat_model		northern_merchant
+
+; DLVA compatibility: chichimeca reuses aztecs character art.
+faction			chichimeca
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: cumans reuses egypt character art.
+faction			cumans
+dictionary		2
+strat_model		islamic_merchant
+
+; DLVA compatibility: dlva_abenaki reuses aztecs character art.
+faction			abenaki_communities
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: dlva_algonquin reuses aztecs character art.
+faction			ottawa_valley_communities
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: dlva_blackfoot reuses aztecs character art.
+faction			northern_plains_communities
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: dlva_caddo reuses aztecs character art.
+faction			caddo_communities
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: dlva_cahokia reuses aztecs character art.
+faction			cahokia
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: dlva_cree reuses aztecs character art.
+faction			cree_communities
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: dlva_dakota reuses aztecs character art.
+faction			upper_mississippi_communities
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: dlva_haudenosaunee reuses aztecs character art.
+faction			iroquoian_communities
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: dlva_ilkhanate reuses egypt character art.
+faction			ilkhanate
+dictionary		2
+strat_model		islamic_merchant
+
+; DLVA compatibility: dlva_innu reuses aztecs character art.
+faction			ancestral_innu_communities
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: dlva_mikmaq reuses aztecs character art.
+faction			mikmaq_communities
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: dlva_ojibwe reuses aztecs character art.
+faction			ancestral_anishinaabe_communities
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: dlva_pawnee reuses aztecs character art.
+faction			ancestral_pawnee_communities
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: dlva_pueblo reuses aztecs character art.
+faction			ancestral_pueblo_communities
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: dlva_russia_formed reuses russia character art.
+faction			russia
+dictionary		2
+strat_model		northern_merchant
+
+; DLVA compatibility: dlva_spain_formed reuses england character art.
+faction			spain
+dictionary		2
+strat_model		northern_merchant
+
+; DLVA compatibility: dlva_taino reuses aztecs character art.
+faction			taino_chiefdoms
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: dlva_timucua reuses aztecs character art.
+faction			timucua_communities
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: dlva_timurid_empire reuses egypt character art.
+faction			timurids
+dictionary		2
+strat_model		islamic_merchant
+
+; DLVA compatibility: dlva_wichita reuses aztecs character art.
+faction			ancestral_wichita_communities
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: florence reuses spain character art.
+faction			florence
+dictionary		2
+strat_model		southern_merchant
+
+; DLVA compatibility: genoa reuses spain character art.
+faction			genoa
+dictionary		2
+strat_model		southern_merchant
+
+; DLVA compatibility: iceland reuses england character art.
+faction			iceland
+dictionary		2
+strat_model		northern_merchant
+
+; DLVA compatibility: kalmar_union reuses england character art.
+faction			kalmar_union
+dictionary		2
+strat_model		northern_merchant
+
+; DLVA compatibility: karaman reuses egypt character art.
+faction			karaman
+dictionary		2
+strat_model		islamic_merchant
+
+; DLVA compatibility: kingdom_of_leon reuses spain character art.
+faction			leon
+dictionary		2
+strat_model		southern_merchant
+
+; DLVA compatibility: kingdom_of_navarre reuses spain character art.
+faction			navarre
+dictionary		2
+strat_model		southern_merchant
+
+; DLVA compatibility: kwarezm reuses egypt character art.
+faction			khwarezm
+dictionary		2
+strat_model		islamic_merchant
+
+; DLVA compatibility: makuria reuses egypt character art.
+faction			makuria
+dictionary		2
+strat_model		islamic_merchant
+
+; DLVA compatibility: marajoara reuses aztecs character art.
+faction			marajoara_chiefdoms
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: mayans reuses aztecs character art.
+faction			mayans
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: miskito reuses aztecs character art.
+faction			miskito
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: moscow reuses russia character art.
+faction			moscow
+dictionary		2
+strat_model		northern_merchant
+
+; DLVA compatibility: muisca reuses aztecs character art.
+faction			cundiboyacense_communities
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: persians reuses egypt character art.
+faction			persians
+dictionary		2
+strat_model		islamic_merchant
+
+; DLVA compatibility: pisa reuses spain character art.
+faction			pisa
+dictionary		2
+strat_model		southern_merchant
+
+; DLVA compatibility: serbia reuses byzantium character art.
+faction			serbia
+dictionary		2
+strat_model		southern_merchant
+
+; DLVA compatibility: siena reuses spain character art.
+faction			siena
+dictionary		2
+strat_model		southern_merchant
+
+; DLVA compatibility: sweden reuses england character art.
+faction			sweden
+dictionary		2
+strat_model		northern_merchant
+
+; DLVA compatibility: tairona reuses aztecs character art.
+faction			sierra_nevada_communities
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: tarascans reuses aztecs character art.
+faction			tarascans
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: tlaxcalans reuses aztecs character art.
+faction			tlaxcalans
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: toulouse reuses england character art.
+faction			toulouse
+dictionary		2
+strat_model		northern_merchant
+
+; DLVA compatibility: tripoli reuses england character art.
+faction			tripoli
+dictionary		2
+strat_model		northern_merchant
+
+; DLVA compatibility: utes reuses aztecs character art.
+faction			utes
+dictionary		1
+strat_model		meso_merchant
+
+; DLVA compatibility: vladimir reuses russia character art.
+faction			vladimir
+dictionary		2
+strat_model		northern_merchant
+
+; DLVA compatibility: wales reuses england character art.
+faction			wales
+dictionary		2
+strat_model		northern_merchant
+
+; DLVA compatibility: zengids_aleppo reuses egypt character art.
+faction			zengids_aleppo
+dictionary		2
+strat_model		islamic_merchant
+
+; DLVA compatibility: zengids_mosul reuses egypt character art.
+faction			zengids_mosul
+dictionary		2
+strat_model		islamic_merchant
+
+; DLVA compatibility: zenu reuses aztecs character art.
+faction			sinu_san_jorge_chiefdoms
+dictionary		1
+strat_model		meso_merchant
+
+type			priest
+
+actions			moving_normal, denounce
+wage_base		100
+starting_action_points	120
+
+faction			venice
+dictionary		15
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+faction			sicily
+dictionary		15
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+faction			lombard_league
+dictionary		15
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+faction			papal_states
+dictionary		15
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+faction			denmark
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+faction			ayyubids
+dictionary		2
+strat_model		muslim_iman						; default model
+strat_model		muslim_iman						; medium level priest
+strat_model		muslim_iman					; advanced priest
+
+faction			hejaz
+dictionary		2
+strat_model		muslim_iman						; default model
+strat_model		muslim_iman						; medium level priest
+strat_model		muslim_iman					; advanced priest
+
+faction			scotland
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+faction			mexica
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+faction			mongols
+dictionary		2
+strat_model		muslim_iman						; default model
+strat_model		muslim_iman						; medium level priest
+strat_model		muslim_iman					; advanced priest
+
+faction			rum
+dictionary		2
+strat_model		muslim_iman						; default model
+strat_model		muslim_iman						; medium level priest
+strat_model		muslim_iman					; advanced priest
+
+faction			france
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+faction			jerusalem
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+faction			holy_roman_empire
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+faction			teutonic_order
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+faction			england
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+faction			portugal
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+faction			poland
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+faction			flanders
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+faction			byzantine_empire
+dictionary		2
+strat_model		orthodox_priest						; default model
+strat_model		orthodox_bishop						; medium level priest
+strat_model		orthodox_patriarch					; advanced priest
+
+faction			cilicia
+dictionary		2
+strat_model		orthodox_priest						; default model
+strat_model		orthodox_bishop						; medium level priest
+strat_model		orthodox_patriarch					; advanced priest
+
+faction			almohads
+dictionary		2
+strat_model		muslim_iman						; default model
+strat_model		muslim_iman						; medium level priest
+strat_model		muslim_iman					; advanced priest
+
+faction			novgorod
+dictionary		2
+strat_model		orthodox_priest						; default model
+strat_model		orthodox_bishop						; medium level priest
+strat_model		orthodox_patriarch					; advanced priest
+
+faction			castile
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+faction			hungary
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+;faction			slave
+;dictionary		2
+;strat_model		priest						; default model
+;strat_model		bishop						; medium level priest
+;strat_model		cardinal					; advanced priest
+
+faction			georgia
+dictionary		2
+strat_model		orthodox_priest						; default model
+strat_model		orthodox_bishop						; medium level priest
+strat_model		orthodox_patriarch					; advanced priest
+
+faction			kyiv
+dictionary		2
+strat_model		orthodox_priest						; default model
+strat_model		orthodox_bishop						; medium level priest
+strat_model		orthodox_patriarch					; advanced priest
+
+faction			ireland
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+faction			lithuania
+dictionary		2
+strat_model		pagan_priest						; default model
+strat_model		pagan_high_priest						; medium level priest
+strat_model		pagan_high_priest					; advanced priest
+
+faction			norway
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+; DLVA compatibility: abbasids reuses egypt character art.
+faction			abbasids
+dictionary		2
+strat_model		muslim_iman						; default model
+strat_model		muslim_iman						; medium level priest
+strat_model		muslim_iman					; advanced priest
+
+; DLVA compatibility: antioch reuses england character art.
+faction			antioch
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+; DLVA compatibility: apachean reuses aztecs character art.
+faction			apachean
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: aragon reuses england character art.
+faction			aragon
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+; DLVA compatibility: barons_alliance reuses england character art.
+faction			barons_alliance
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+; DLVA compatibility: berbers reuses egypt character art.
+faction			berbers
+dictionary		2
+strat_model		muslim_iman						; default model
+strat_model		muslim_iman						; medium level priest
+strat_model		muslim_iman					; advanced priest
+
+; DLVA compatibility: bohemia reuses england character art.
+faction			bohemia
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+; DLVA compatibility: bosnia reuses russia character art.
+faction			bosnia
+dictionary		2
+strat_model		orthodox_priest						; default model
+strat_model		orthodox_bishop						; medium level priest
+strat_model		orthodox_patriarch					; advanced priest
+
+; DLVA compatibility: brittany reuses england character art.
+faction			brittany
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+; DLVA compatibility: bulgaria reuses england character art.
+faction			bulgaria
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+; DLVA compatibility: chichimeca reuses aztecs character art.
+faction			chichimeca
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: cumans reuses egypt character art.
+faction			cumans
+dictionary		2
+strat_model		muslim_iman						; default model
+strat_model		muslim_iman						; medium level priest
+strat_model		muslim_iman					; advanced priest
+
+; DLVA compatibility: dlva_abenaki reuses aztecs character art.
+faction			abenaki_communities
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: dlva_algonquin reuses aztecs character art.
+faction			ottawa_valley_communities
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: dlva_blackfoot reuses aztecs character art.
+faction			northern_plains_communities
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: dlva_caddo reuses aztecs character art.
+faction			caddo_communities
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: dlva_cahokia reuses aztecs character art.
+faction			cahokia
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: dlva_cree reuses aztecs character art.
+faction			cree_communities
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: dlva_dakota reuses aztecs character art.
+faction			upper_mississippi_communities
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: dlva_haudenosaunee reuses aztecs character art.
+faction			iroquoian_communities
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: dlva_ilkhanate reuses egypt character art.
+faction			ilkhanate
+dictionary		2
+strat_model		muslim_iman						; default model
+strat_model		muslim_iman						; medium level priest
+strat_model		muslim_iman					; advanced priest
+
+; DLVA compatibility: dlva_innu reuses aztecs character art.
+faction			ancestral_innu_communities
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: dlva_mikmaq reuses aztecs character art.
+faction			mikmaq_communities
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: dlva_ojibwe reuses aztecs character art.
+faction			ancestral_anishinaabe_communities
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: dlva_pawnee reuses aztecs character art.
+faction			ancestral_pawnee_communities
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: dlva_pueblo reuses aztecs character art.
+faction			ancestral_pueblo_communities
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: dlva_russia_formed reuses russia character art.
+faction			russia
+dictionary		2
+strat_model		orthodox_priest						; default model
+strat_model		orthodox_bishop						; medium level priest
+strat_model		orthodox_patriarch					; advanced priest
+
+; DLVA compatibility: dlva_spain_formed reuses england character art.
+faction			spain
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+; DLVA compatibility: dlva_taino reuses aztecs character art.
+faction			taino_chiefdoms
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: dlva_timucua reuses aztecs character art.
+faction			timucua_communities
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: dlva_timurid_empire reuses egypt character art.
+faction			timurids
+dictionary		2
+strat_model		muslim_iman						; default model
+strat_model		muslim_iman						; medium level priest
+strat_model		muslim_iman					; advanced priest
+
+; DLVA compatibility: dlva_wichita reuses aztecs character art.
+faction			ancestral_wichita_communities
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: florence reuses spain character art.
+faction			florence
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+; DLVA compatibility: genoa reuses spain character art.
+faction			genoa
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+; DLVA compatibility: iceland reuses england character art.
+faction			iceland
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+; DLVA compatibility: kalmar_union reuses england character art.
+faction			kalmar_union
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+; DLVA compatibility: karaman reuses egypt character art.
+faction			karaman
+dictionary		2
+strat_model		muslim_iman						; default model
+strat_model		muslim_iman						; medium level priest
+strat_model		muslim_iman					; advanced priest
+
+; DLVA compatibility: kingdom_of_leon reuses spain character art.
+faction			leon
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+; DLVA compatibility: kingdom_of_navarre reuses spain character art.
+faction			navarre
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+; DLVA compatibility: kwarezm reuses egypt character art.
+faction			khwarezm
+dictionary		2
+strat_model		muslim_iman						; default model
+strat_model		muslim_iman						; medium level priest
+strat_model		muslim_iman					; advanced priest
+
+; DLVA compatibility: makuria reuses egypt character art.
+faction			makuria
+dictionary		2
+strat_model		muslim_iman						; default model
+strat_model		muslim_iman						; medium level priest
+strat_model		muslim_iman					; advanced priest
+
+; DLVA compatibility: marajoara reuses aztecs character art.
+faction			marajoara_chiefdoms
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: mayans reuses aztecs character art.
+faction			mayans
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: miskito reuses aztecs character art.
+faction			miskito
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: moscow reuses russia character art.
+faction			moscow
+dictionary		2
+strat_model		orthodox_priest						; default model
+strat_model		orthodox_bishop						; medium level priest
+strat_model		orthodox_patriarch					; advanced priest
+
+; DLVA compatibility: muisca reuses aztecs character art.
+faction			cundiboyacense_communities
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: persians reuses egypt character art.
+faction			persians
+dictionary		2
+strat_model		muslim_iman						; default model
+strat_model		muslim_iman						; medium level priest
+strat_model		muslim_iman					; advanced priest
+
+; DLVA compatibility: pisa reuses spain character art.
+faction			pisa
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+; DLVA compatibility: serbia reuses byzantium character art.
+faction			serbia
+dictionary		2
+strat_model		orthodox_priest						; default model
+strat_model		orthodox_bishop						; medium level priest
+strat_model		orthodox_patriarch					; advanced priest
+
+; DLVA compatibility: siena reuses spain character art.
+faction			siena
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+; DLVA compatibility: sweden reuses england character art.
+faction			sweden
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+; DLVA compatibility: tairona reuses aztecs character art.
+faction			sierra_nevada_communities
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: tarascans reuses aztecs character art.
+faction			tarascans
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: tlaxcalans reuses aztecs character art.
+faction			tlaxcalans
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: toulouse reuses england character art.
+faction			toulouse
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+; DLVA compatibility: tripoli reuses england character art.
+faction			tripoli
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+; DLVA compatibility: utes reuses aztecs character art.
+faction			utes
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+; DLVA compatibility: vladimir reuses russia character art.
+faction			vladimir
+dictionary		2
+strat_model		orthodox_priest						; default model
+strat_model		orthodox_bishop						; medium level priest
+strat_model		orthodox_patriarch					; advanced priest
+
+; DLVA compatibility: wales reuses england character art.
+faction			wales
+dictionary		2
+strat_model		catholic_priest						; default model
+strat_model		catholic_bishop						; medium level priest
+strat_model		catholic_cardinal					; advanced priest
+
+; DLVA compatibility: zengids_aleppo reuses egypt character art.
+faction			zengids_aleppo
+dictionary		2
+strat_model		muslim_iman						; default model
+strat_model		muslim_iman						; medium level priest
+strat_model		muslim_iman					; advanced priest
+
+; DLVA compatibility: zengids_mosul reuses egypt character art.
+faction			zengids_mosul
+dictionary		2
+strat_model		muslim_iman						; default model
+strat_model		muslim_iman						; medium level priest
+strat_model		muslim_iman					; advanced priest
+
+; DLVA compatibility: zenu reuses aztecs character art.
+faction			sinu_san_jorge_chiefdoms
+dictionary		1
+strat_model		meso_priest						; default model
+strat_model		meso_priest						; medium level priest
+strat_model		meso_priest					; advanced priest
+
+type			heretic
+
+actions			moving_normal
+wage_base		0
+starting_action_points	110
+
+faction			independents
+dictionary		2
+strat_model		heretic
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+type			witch
+
+actions			moving_normal
+wage_base		0
+starting_action_points	110
+
+faction			independents
+dictionary		2
+strat_model		witch
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+type			inquisitor
+
+actions			moving_normal, denounce
+wage_base		0
+starting_action_points	110
+
+faction			papal_states
+dictionary		15
+strat_model		inquisitor
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+

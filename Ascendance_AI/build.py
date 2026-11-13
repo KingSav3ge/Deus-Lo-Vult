@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build an isolated campaign-AI overlay. Python 3.9+, standard library only."""
+import importlib.util
 import argparse
 import copy
 import hashlib
@@ -112,7 +113,7 @@ def rule(parent, title, low=None, high=None, **attitude):
 def exact(**kwargs):
     return kwargs, kwargs.copy()
 
-def personality(root, key, p, assignments, profiles):
+def personality(root, key, p, assignments, profiles, rebel_faction='slave'):
     # Labels do not inherit: clone a complete native label, retain its defensive rules.
     template = STYLE_TEMPLATES[p['style']]
     label = copy.deepcopy(root.find(f"faction_ai_label[@name='{template}']"))
@@ -170,9 +171,9 @@ def personality(root, key, p, assignments, profiles):
     rule(invasion, 'Neutral distant factions are not elective land targets.',
          *exact(is_neighbour='false'), **stop)
     rule(invasion, 'Limited neighbouring rebel expansion, only with adequate strength.',
-         dict(target_faction='slave', frontline_balance=str(p['strength_required']), military_balance='1.0'),
-         dict(target_faction='slave', num_enemies=str(p['max_existing_enemies'])),
-         invade='invade_buildup', invade_priority=str(p['invasion_priority']-40)) if 'slave' in assignments else None
+         dict(target_faction=rebel_faction, frontline_balance=str(p['strength_required']), military_balance='1.0'),
+         dict(target_faction=rebel_faction, num_enemies=str(p['max_existing_enemies'])),
+         invade='invade_buildup', invade_priority=str(p['invasion_priority']-40)) if rebel_faction in assignments else None
     rule(invasion, 'Consolidate during the opening turns.', high=dict(turn_number=str(p['opening_turns'])), **stop)
     rule(invasion, 'Avoid opening an additional front at the personality limit.',
          low=dict(num_enemies=str(p['max_existing_enemies']+1)), **stop)
@@ -189,7 +190,7 @@ def personality(root, key, p, assignments, profiles):
 FACTION = re.compile(r'(?m)^([ \t]*faction[ \t]+)([A-Za-z0-9_]+)([^\r\n]*)')
 AI = re.compile(r'(?m)^[ \t]*ai_label[ \t]+[^\r\n]*')
 
-def build(strat_path, database_path, output, mapping_path=None):
+def build(strat_path, database_path, output, mapping_path=None, native_catalogue_path=None, database_input_epoch=None):
     raw = strat_path.read_bytes()
     # latin-1 round trip preserves every non-ASCII byte in existing campaign data.
     text = raw.decode('latin-1')
@@ -200,9 +201,34 @@ def build(strat_path, database_path, output, mapping_path=None):
     roster = [m.group(2) for m in matches]
     if len(roster) != len(set(roster)):
         raise ValueError('Duplicate campaign faction declarations')
+    if native_catalogue_path is None and database_input_epoch is not None:
+        raise ValueError('Database input epoch requires an explicit native faction catalogue')
+    native_contract = None
+    rebel_faction = 'slave'
+    native_mapping = {}
+    if native_catalogue_path is not None:
+        if database_input_epoch not in ('donor_1180_v1', 'standard_1180_v2'):
+            raise ValueError('Native v2 AI requires explicit database input epoch')
+        catalogue_raw = Path(native_catalogue_path).read_bytes()
+        if (len(catalogue_raw), hashlib.sha256(catalogue_raw).hexdigest()) != (109243, '20266ba0b8e97a9864c4020db0fa783cb3490bac76a46bc40b97ee215eea438e'):
+            raise ValueError('Native faction catalogue authority differs')
+        catalogue = read_json_object(Path(native_catalogue_path), 'Native faction catalogue')
+        spec = importlib.util.spec_from_file_location('dlva_ai_native_ids', HERE.parent / 'tools/faction_ids_v2.py')
+        ids = importlib.util.module_from_spec(spec); spec.loader.exec_module(ids)
+        by_old, by_new, _, _ = ids.validate_catalogue(catalogue)
+        if set(roster) != set(by_new):
+            raise ValueError('Native v2 roster differs or contains mixed epochs')
+        rebel_faction = by_old['slave']['native_id']
+        native_mapping = catalogue['mapping']
+        native_contract = dict(roster_epoch=catalogue['native_epoch_after'], database_input_epoch=database_input_epoch, output_epoch=catalogue['native_epoch_after'], catalogue_sha256=hashlib.sha256(catalogue_raw).hexdigest(),
+                               catalogue_bytes=len(catalogue_raw), rebel_native_id=rebel_faction, native_admission=False)
+    elif {'castile', 'novgorod', 'georgia', 'independents'} <= set(roster):
+        raise ValueError('Migrated native roster requires an explicit native faction catalogue')
     profiles = read_json_object(HERE / 'personalities.json', 'Personalities')
     aliases = validate_profile_references(profiles)
     overrides = read_json_object(mapping_path, 'Mapping') if mapping_path else {}
+    if native_contract is not None and set(overrides) != set(roster) - {rebel_faction}:
+        raise ValueError('Native v2 requires complete explicit non-rebel actor-to-profile mapping')
     for faction, key in overrides.items():
         if faction not in roster:
             raise ValueError('Mapping faction absent from campaign: ' + faction)
@@ -225,6 +251,13 @@ def build(strat_path, database_path, output, mapping_path=None):
         assignments[faction] = max(candidates)[1] if candidates else base_key
     parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
     root = ET.parse(database_path, parser=parser).getroot()
+    if native_contract is not None and database_input_epoch == 'donor_1180_v1':
+        # Native target identities change once; profile labels and families do not.
+        for element in root.iter():
+            for attribute in ('target_faction', 'faction', 'Faction'):
+                value = element.get(attribute)
+                if value in native_mapping:
+                    element.set(attribute, native_mapping[value])
     names = {e.get('name') for e in root.findall('faction_ai_label')}
     if not {'default', 'papal_faction', 'slave_faction'} <= names:
         raise ValueError('Base database lacks required native labels')
@@ -236,7 +269,7 @@ def build(strat_path, database_path, output, mapping_path=None):
     families = {profiles[k]['family'] for k in active.values()}
     available = {k for k,v in profiles.items() if v['family'] in families}
     for key in sorted(available):
-        personality(root, key, profiles[key], assignments, profiles)
+        personality(root, key, profiles[key], assignments, profiles, rebel_faction)
     # Unknown factions keep their original labels. Missing labels fail rather than silently falling back.
     generated = {e.get('name') for e in root.findall('faction_ai_label')}
     chunks = [text[:matches[0].start()]]
@@ -245,7 +278,7 @@ def build(strat_path, database_path, output, mapping_path=None):
         block = text[m.start():end]
         faction = m.group(2)
         old = AI.search(block)
-        new_label = 'asc_'+active[faction] if faction in active else ('slave_faction' if faction=='slave' else None)
+        new_label = 'asc_'+active[faction] if faction in active else ('slave_faction' if faction==rebel_faction else None)
         if new_label:
             if old:
                 block = block[:old.start()] + 'ai_label\t\t' + new_label + block[old.end():]
@@ -276,9 +309,11 @@ def build(strat_path, database_path, output, mapping_path=None):
                   available_personality_labels=['asc_'+k for k in sorted(available)],
                   campaign_sha256=hashlib.sha256(raw).hexdigest(),
                   database_sha256=hashlib.sha256(database_path.read_bytes()).hexdigest(),
-                  assignments={f: ('asc_'+k if k else ('slave_faction' if f=='slave' else 'unchanged')) for f,k in assignments.items()},
-                  unmapped=[f for f,k in assignments.items() if not k and f!='slave'],
+                  assignments={f: ('asc_'+k if k else ('slave_faction' if f==rebel_faction else 'unchanged')) for f,k in assignments.items()},
+                  unmapped=[f for f,k in assignments.items() if not k and f!=rebel_faction],
                   note='Staged files only. Copy descr_strat.txt into the SAME source campaign folder; data XML into mod/data. Start a new campaign.')
+    if native_contract is not None:
+        report['native_identity_contract'] = native_contract
     (output / 'build_report.json').write_text(json.dumps(report,indent=2)+'\n')
     return report
 
@@ -288,13 +323,15 @@ if __name__ == '__main__':
     ap.add_argument('--database', type=Path, default=HERE/'source'/'descr_campaign_ai_db_ex.xml')
     ap.add_argument('--output', type=Path, required=True, help='Separate staging folder; sources are never overwritten')
     ap.add_argument('--mapping', type=Path, help='JSON object: actual faction ID -> personality key')
+    ap.add_argument('--native-faction-catalogue', type=Path, help='Explicit verified v2 catalogue; requires full migrated roster and complete mapping')
+    ap.add_argument('--database-input-epoch', choices=('donor_1180_v1', 'standard_1180_v2'), help='Required with native catalogue; prevents cascading an already migrated AI database')
     args=ap.parse_args()
     # Refuse to stage over either source, including the source's parent folder.
     destinations=[args.output/'descr_strat.txt', args.output/'data'/'descr_campaign_ai_db_ex.xml']
     if any(d.resolve() in {args.strat.resolve(), args.database.resolve()} for d in destinations):
         ap.error('Output must be separate from source files')
     try:
-        report=build(args.strat,args.database,args.output,args.mapping)
+        report=build(args.strat,args.database,args.output,args.mapping,args.native_faction_catalogue,args.database_input_epoch)
     except (ValueError, ET.ParseError, OSError) as e:
         ap.exit(1,str(e)+'\n')
     print(json.dumps(report,indent=2))

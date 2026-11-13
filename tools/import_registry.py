@@ -22,8 +22,18 @@ FACTION_CATALOGUE='config/faction-id-aliases-v1.json'
 FACTION_CATALOGUE_PIN={'bytes':976536,'sha256':'4f2bf52bc3efcb5b49881dd7cfbcc079cee3c6f308f5af63547ddd421ecec964'}
 FACTION_CONTEXT='declared_1180_catalogue_v1'
 
+
+def _native_v2_api():
+ spec=importlib.util.spec_from_file_location('dlva_native_authoring_v2',Path(__file__).with_name('faction_authoring_v2.py'))
+ module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
+
+def _require_legacy_receiver(repo):
+ if (Path(repo)/'data/descr_sm_factions.txt').exists():_native_v2_api().require_legacy_receiver(repo)
+
 def bound_faction_ids(binding,repo):
  """Admit only the reviewed catalogue and explicit authoring namespace/context."""
+ if type(binding) is dict and binding.get('schema')=='dlva-native-authoring-binding/1':
+  return _native_v2_api().bind(binding,repo)
  if type(binding) is not dict or set(binding)!={'namespace','context','catalogue'}:
   raise ValueError('Faction ID binding requires namespace, context and catalogue')
  if binding['namespace'] not in ('project','native') or binding['context']!=FACTION_CONTEXT:
@@ -32,6 +42,7 @@ def bound_faction_ids(binding,repo):
  if (type(binding['catalogue']) is not dict or binding['catalogue']!=expected
      or type(binding['catalogue'].get('bytes')) is not int):
   raise ValueError('Faction ID catalogue binding differs from the admitted source')
+ _require_legacy_receiver(repo)
  root=Path(repo).resolve();raw=(root/FACTION_CATALOGUE).read_bytes()
  if {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}!=FACTION_CATALOGUE_PIN:
   raise ValueError('Faction ID catalogue bytes differ from the admitted source')
@@ -50,6 +61,8 @@ def bound_faction_ids(binding,repo):
 
 def native_authoring_ids(values,binding,repo):
  """Resolve a finite authoring list; serialized output always retains native IDs."""
+ if type(binding) is dict and binding.get('schema')=='dlva-native-authoring-binding/1':
+  return _native_v2_api().native_authoring_ids(values,binding,repo)
  ids=bound_faction_ids(binding,repo)
  if type(values) is not list or not values or any(type(value) is not str for value in values):
   raise ValueError('Authoring faction IDs must be a nonempty list of strings')
@@ -147,11 +160,15 @@ def reviewed_links(path,data,editor_ids,repo=None):
   return result
  records=json.loads(path.read_text(),object_pairs_hook=pairs);binding=None
  if type(records) is dict:
-  if set(records)!={'schema','faction_ids','links'} or records['schema']!='dlva-editor-reference-links/2' or type(records['links']) is not list:
+  if set(records)!={'schema','faction_ids','links'} or records['schema'] not in ('dlva-editor-reference-links/2','dlva-editor-reference-links/3') or type(records['links']) is not list:
    raise ValueError('Unsupported editor reference-link envelope')
-  binding=records['faction_ids'];records=records['links']
+  binding=records['faction_ids']
+  is_v2=type(binding) is dict and binding.get('schema')=='dlva-native-authoring-binding/1'
+  if (records['schema']=='dlva-editor-reference-links/3')!=is_v2:raise ValueError('Reference envelope version and native epoch binding differ')
+  records=records['links']
   bound_faction_ids(binding,repo or Path(__file__).resolve().parents[1])
  if type(records) is not list:raise ValueError('Reference links must be a list or versioned envelope')
+ if binding is None:_require_legacy_receiver(repo or Path(__file__).resolve().parents[1])
  out={};ids={r['id'] for r in data['Master registry']};sources={r['source_id'] for r in data['Sources']}
  for row in records:
   if binding is not None:

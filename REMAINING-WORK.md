@@ -1,3 +1,4 @@
-# Current review limits
-
-Read `WORLD-REDRAW-V3-README.md` and current V3 offline reports. Campaign bookmarks, researched political frontiers, event systems, religion/guild runtime, movement, campaign starts, end turns and save/reload need separate testing. New locator names do not assert founding dates, uniform religion or ownership. Earlier tests describe their respective baselines.
+Current source: CURRENT-SOURCE-BASELINE.json and README.md.
+This is source-only authoring, not a complete runtime or an installation.
+Historical instructions are preserved under reports/history/pre-source36-sync-20261113/source36-retained-inputs/.
+No native readiness or existing-save compatibility is claimed.

@@ -3,6 +3,8 @@ import hashlib
 import importlib.util
 import json
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -79,6 +81,73 @@ class BuildV3Tests(unittest.TestCase):
             (p / "EDITS-V3.json").write_text(json.dumps(e, ensure_ascii=False), "utf-8")
             with self.assertRaises(SystemExit):
                 mod.build(p)
+
+
+    def changed_packet(self, root, *, duplicate=False, change_body=False, whitespace=False):
+        raw = (PACKET / "ASSEMBLED-DESCRIPTIONS.json").read_bytes()
+        data = json.loads(raw)
+        if duplicate:
+            data["descriptions"].append(data["descriptions"][0])
+        if change_body:
+            next(d for d in data["descriptions"] if d["actor_id"] == "aragon")["body"] += " 1180."
+        if duplicate or change_body:
+            raw = json.dumps(data, ensure_ascii=False).encode("utf-8")
+        (root / "ASSEMBLED-DESCRIPTIONS.json").write_bytes(raw)
+        edits = (PACKET / "EDITS-V3.json").read_bytes()
+        (root / "EDITS-V3.json").write_bytes(edits + (b"\n" if whitespace else b""))
+
+    def test_duplicate_actor_cannot_become_a_passing_sixty_sixth_description(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t); self.changed_packet(p, duplicate=True)
+            with self.assertRaisesRegex(SystemExit, "Pinned V3 replay input differs: ASSEMBLED"):
+                mod.build(p)
+
+    def test_structurally_valid_changed_prose_cannot_self_admit(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t); self.changed_packet(p, change_body=True)
+            with self.assertRaisesRegex(SystemExit, "Pinned V3 replay input differs: ASSEMBLED"):
+                mod.build(p)
+
+    def test_semantically_identical_changed_edit_bytes_are_not_the_pinned_recipe(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t); self.changed_packet(p, whitespace=True)
+            with self.assertRaisesRegex(SystemExit, "Pinned V3 replay input differs: EDITS"):
+                mod.build(p)
+
+    def test_changed_source_metadata_is_rejected(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t); self.changed_packet(p)
+            raw = (p / "ASSEMBLED-DESCRIPTIONS.json").read_bytes()
+            (p / "ASSEMBLED-DESCRIPTIONS.json").write_bytes(raw + b"\n")
+            with self.assertRaisesRegex(SystemExit, "Pinned V3 replay input differs: ASSEMBLED"):
+                mod.build(p)
+
+    def test_cli_refusal_does_not_create_output_or_change_inputs(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t); self.changed_packet(p, duplicate=True)
+            before = {name: (p / name).read_bytes() for name in mod.PINNED_INPUTS}
+            output = p / "output-must-not-exist"
+            result = subprocess.run([sys.executable, "-I", "-B", str(HERE / "build_v3.py"),
+                                     "--packet", str(p), "--output-new", str(output)], capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(b"Pinned V3 replay input differs", result.stderr)
+            self.assertFalse(output.exists())
+            self.assertEqual(before, {name: (p / name).read_bytes() for name in before})
+
+
+    def test_explicit_actor_guard_refuses_duplicate_and_missing_records(self):
+        for rows in [self.v3["descriptions"] + [self.v3["descriptions"][0]],
+                     self.v3["descriptions"][:-1],
+                     self.v3["descriptions"][:-1] + [self.v3["descriptions"][0]]]:
+            with self.assertRaisesRegex(SystemExit, "exactly 65 unique"):
+                mod.checked_actor_ids(rows)
+
+    def test_equal_count_actor_replacement_cannot_change_pinned_coverage(self):
+        rows = [dict(row) for row in self.v3["descriptions"]]
+        rows[0]["actor_id"] = "unadmitted_test_actor"
+        expected = mod.checked_actor_ids(self.v3["descriptions"])
+        with self.assertRaisesRegex(SystemExit, "coverage differs"):
+            mod.checked_actor_ids(rows, expected)
 
 
 if __name__ == "__main__":

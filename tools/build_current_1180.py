@@ -995,6 +995,14 @@ def parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
+    current_meta = args.repo_root / "CURRENT-SOURCE-BASELINE.json"
+    if args.plan is None and current_meta.is_file():
+        metadata = json.loads(current_meta.read_text(encoding="utf-8"))
+        if metadata.get("schema") == "dlva-canonical-authoring-source/1":
+            print(json.dumps({"status": "REFUSED_LEGACY_DEFAULT_FOR_CURRENT_AUTHORING",
+                "reason": "Use tools/export_current_authoring_source.py for the selected current authoring profile; an explicit historical --plan is required for this legacy replay builder.",
+                "writes": 0, "native_activation": False}))
+            return 2
     plan_path = args.plan or args.repo_root / "profiles" / "1180-observed" / "BUILD-INPUTS.json"
     try:
         region_policy(args, {"repository": args.repo_root, "original_donor_backup": args.donor_backup, "reviewed_recovery": args.reviewed_recovery})
