@@ -22,7 +22,9 @@ class OwnerEntrypoint61(unittest.TestCase):
         c=json.loads((ROOT/'references/OWNER-COMPONENT60.json').read_bytes())
         for t in c['targets']:
             p=ROOT/('authoring/current-source36/'+t['path'] if t['path'].startswith('data/')else t['path'])
-            raw=api.restore_owner60_before(p.read_bytes(),t);self.assertEqual(api.pin(raw),t['before'])
+            body=p.read_bytes()
+            if api.reserved_dispatch(api.load(ROOT)[1]):body=api.reserved_before_body(ROOT,t['path'],body)
+            raw=api.restore_owner60_before(body,t);self.assertEqual(api.pin(raw),t['before'])
     def test_changed_postimage_refuses(self):
         t=json.loads((ROOT/'references/OWNER-COMPONENT60.json').read_bytes())['targets'][0]
         p=ROOT/('authoring/current-source36/'+t['path'] if t['path'].startswith('data/')else t['path'])

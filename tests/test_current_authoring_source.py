@@ -44,6 +44,7 @@ class CurrentSourceTests(unittest.TestCase):
             successor=json.loads((ROOT/'config/1180-owner-context-public-v1.json').read_bytes())
             self.assertEqual(current['actual_source_inputs'],successor['before_source_inputs'])
             current=successor
+        if api.reserved_dispatch(metadata):current=json.loads((ROOT/'config/1180-reserved-native-current-owner-v2.json').read_bytes())
         for n,p in current['actual_source_inputs'].items():self.assertEqual({k:m['files'][n][k] for k in ['bytes','sha256']},p)
     def test_public_opening_date_has_no_private_locator_or_native_binding(self):
         v=json.loads((ROOT/'config/dlva-1180-opening-reference.json').read_bytes());self.assertEqual(v['historical_opening_reference'],'1180-06-14');self.assertNotIn('chatgpt.com',v['decision_source']);self.assertIsNone(v['native_binding']['global_turn_origin'])
@@ -64,6 +65,7 @@ class CurrentSourceTests(unittest.TestCase):
         m=json.loads((ROOT/'reports/source36-sync/AUTHORING-INPUTS.json').read_bytes());scene=m['files'][api.SCENE]
         _,metadata,_=api.load(ROOT)
         expected='9d8abcdda65b9242aa9e8742cddcaba9b6596988fb5b92f42ae57798b0851dc5' if api.owner_dispatch(metadata) else '4315f0e9a3292c289f0e7c5e7b001eb4cc9487e956cafdcadb5c0a24e41437d7'
+        if api.reserved_dispatch(metadata):expected=json.loads((ROOT/'config/1180-reserved-native-current-owner-v2.json').read_bytes())['actual_source_inputs'][api.SCENE]['sha256']
         self.assertEqual(scene['sha256'],expected)
     def test_build_entrypoint_is_source_only(self):
         m=json.loads((ROOT/'CURRENT-SOURCE-BASELINE.json').read_bytes());self.assertIn('export_current_authoring_source.py',m['current_source_build_entrypoint']);self.assertFalse(m['full_engine_runtime_verified'])

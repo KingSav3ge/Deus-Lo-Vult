@@ -17,19 +17,29 @@ def main():
             'test_runtime_economy_math.py','test_1180_opening_reference.py','test_current_authoring_source.py']
         _,metadata,_=current_authoring.load(root)
         if current_authoring.owner_dispatch(metadata):cohorts.extend(['test_current_owner_context_entrypoint61.py','test_public_owner_proof.py'])
-        results=[]
+        results=[];projection=current_authoring.reserved_dispatch(metadata)
         for pattern in cohorts:
             argv=[sys.executable,'-B','-m','unittest','discover','-s',str(root/'tests'),'-p',pattern,'-v']
-            run=subprocess.run(argv,env=env,capture_output=True,text=True)
+            use_env=env;scope='CURRENT_SELECTED_SOURCE'
+            if projection and pattern=='test_public_owner_proof.py':
+                control=current_authoring.reserved_owner_canonical_control(root,view,Path(temp)/'public-owner-control')
+                use_env=env.copy();use_env['DLVA_CURRENT_ROOT']=str(control)
+                use_env['GIT_DIR']=subprocess.check_output(['git','-C',str(root),'rev-parse','--absolute-git-dir'],text=True).strip()
+                use_env['GIT_WORK_TREE']=str(control);scope='EXACT_BEFORE_RESERVED_PROJECTION_CONTROL'
+            run=subprocess.run(argv,env=use_env,capture_output=True,text=True)
             sys.stdout.write(run.stdout);sys.stderr.write(run.stderr)
-            results.append({'cohort':pattern,'exit_code':run.returncode})
+            results.append({'cohort':pattern,'exit_code':run.returncode,'scope':scope})
         if current_authoring.owner_dispatch(metadata):
             fixtures=current_authoring.owner60_fixture(root,view,Path(temp)/'owner-test-proof')
             argv=[sys.executable,'-B',str(root/'tests/test_receiver_owner_context_public_v1.py'),
                 '--fixtures',str(fixtures),'--owner-evidence',str(root/current_authoring.OWNER60['evidence_directory'])]
             run=subprocess.run(argv,env=env,capture_output=True,text=True)
             sys.stdout.write(run.stdout);sys.stderr.write(run.stderr)
-            results.append({'cohort':'test_receiver_owner_context_public_v1.py','exit_code':run.returncode})
-        print(json.dumps({'cohorts':results,'native_tests':'NOT_RUN','legacy_tests_not_relabelled_current':True}));return 0 if all(r['exit_code']==0 for r in results) else 1
+            results.append({'cohort':'test_receiver_owner_context_public_v1.py','exit_code':run.returncode,'scope':'EXACT_BEFORE_RESERVED_PROJECTION_CONTROL'if projection else'CURRENT_SELECTED_SOURCE'})
+    # Release the large gameplay view before independent projected-source diagnostics.
+    if projection:
+        run=subprocess.run([sys.executable,'-B','-m','unittest','discover','-s',str(root/'tests'),'-p','test_reserved_native_current_owner_v2.py','-v'],env=env,capture_output=True,text=True)
+        sys.stdout.write(run.stdout);sys.stderr.write(run.stderr);results.append({'cohort':'test_reserved_native_current_owner_v2.py','exit_code':run.returncode,'scope':'CURRENT_SELECTED_SOURCE'})
+    print(json.dumps({'cohorts':results,'native_tests':'NOT_RUN','legacy_tests_not_relabelled_current':True}));return 0 if all(r['exit_code']==0 for r in results) else 1
 
 if __name__=='__main__':raise SystemExit(main())

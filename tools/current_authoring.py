@@ -1,6 +1,6 @@
 """Resolve the single selected authoring profile; never fall back to root data."""
 from pathlib import Path,PurePosixPath
-import hashlib,json,re,shutil,subprocess,sys,tempfile
+import hashlib,importlib.util,json,re,shutil,subprocess,sys,tempfile
 
 ID='dlva-authoring-source36-sync-20261113'
 PROFILE='authoring/current-source36'
@@ -12,8 +12,24 @@ OWNER60={'schema':'dlva-current-public-owner-context-dispatch/1',
     'evidence_directory':'validation/current-source36/owner-context-public-v1'}
 OWNER60_RESULT='SOURCE_AND_OWNER_PLACEMENT_CONTEXT_VALID_BETA_HELD'
 
+PROJECTION={'schema':'dlva-current-reserved-native-owner-dispatch/2',
+    'source_epoch':'standard_1180_v2_reserved_slave_tunis622_kairouan620_v1',
+    'baseline':'f21dd08c6cd26425c4db1f2045b8294295611ea6',
+    'contract':'config/1180-reserved-native-current-owner-v2.json'}
+PROJECTION_RESULT='RESERVED_NATIVE_OWNER_CONTEXT_VALID_BETA_HELD'
+def reserved_dispatch(metadata):
+    value=metadata.get('reserved_native_projection')
+    if value is None:
+        require(metadata.get('native_source_result')!=PROJECTION_RESULT,'Missing explicit reserved-native dispatch')
+    else:
+        require(value==PROJECTION and metadata.get('owner_context60')==OWNER60 and metadata.get('native_source_result')==PROJECTION_RESULT,'Wrong reserved-native dispatch/result')
+    return value
+
 def owner_dispatch(metadata):
     value=metadata.get('owner_context60')
+    if metadata.get('reserved_native_projection') is not None:
+        require(value is not None,'Missing explicit successor owner dispatch');reserved_dispatch(metadata);return value
+    reserved_dispatch(metadata)
     if value is None:
         require(metadata['native_source_result']=='SOURCE_AND_PLACEMENT_CONTEXT_VALID_BETA_HELD','Missing explicit successor owner dispatch')
     else:
@@ -103,10 +119,37 @@ def restore_owner60_before(raw,target):
     require(pin(raw)==target['before'],'Temporary predecessor inverse differs')
     return raw
 
+def reserved_api(root):
+    p=path(Path(root).resolve(),'tools/reserved_native_current_owner_v2.py')
+    spec=importlib.util.spec_from_file_location('selected_reserved_owner_api',p)
+    api=importlib.util.module_from_spec(spec);spec.loader.exec_module(api);return api
+
+def reserved_before_body(root,logical,raw):
+    api=reserved_api(root);c=api.contract(root)
+    for t in api.component(root,c)['targets']:
+        if t['path']==logical:return api.transform(raw,t,True)
+    return raw
+
+def reserved_owner_canonical_control(root,view,destination):
+    # Finite inverse proof fixture only; never selected source or build input.
+    root=Path(root).resolve();view=Path(view).resolve();destination=Path(destination).resolve()
+    require(not destination.exists()and root not in destination.parents and destination not in root.parents,'Fresh disjoint owner control required')
+    api=reserved_api(root)
+    with tempfile.TemporaryDirectory(prefix='dlva-owner-control-')as tmp:
+        logical=api.before_projection(view,Path(tmp)/'logical')
+        destination.mkdir(parents=True)
+        for p in logical.rglob('*'):
+            require(not p.is_symlink(),'Owner control symlink refused')
+            if p.is_file():
+                n=p.relative_to(logical).as_posix();physical=PROFILE+'/'+n if n.startswith('data/')else n
+                q=destination/physical;q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(p.read_bytes())
+    return destination
+
 def owner60_fixture(root,view,destination):
     """Build temporary proof views only; frozen old contracts are never repinned."""
     root,metadata,_=load(root);require(owner_dispatch(metadata)==OWNER60,'Successor mode required')
     view=Path(view);destination=Path(destination);require(not destination.exists(),'Fresh owner proof views required')
+    if reserved_dispatch(metadata):view=reserved_api(root).before_projection(view,destination.with_name(destination.name+'-namespace-before'))
     c=json.loads((view/'config/1180-owner-context-public-v1.json').read_bytes())
     component=json.loads((view/c['coupled_component']['path']).read_bytes())
     require(pin((view/c['coupled_component']['path']).read_bytes())==c['coupled_component']['pin'],'Owner component proof pin differs')
@@ -129,7 +172,11 @@ def verify(root,owner=True):
     if owner:
         with tempfile.TemporaryDirectory(prefix='dlva-current-source-') as temp:
             view=materialize_view(root,Path(temp)/'view')
-            if owner_dispatch(metadata):
+            if reserved_dispatch(metadata):
+                gate=reserved_api(root).review(view)
+                require(gate['result']==PROJECTION_RESULT and gate['beta_qualified']is False,'Reserved owner source admission broadened')
+                argv=None
+            elif owner_dispatch(metadata):
                 fixtures=owner60_fixture(root,view,Path(temp)/'owner-proof')
                 argv=[sys.executable,'-B',str(view/'tools/review_1180_owner_context60.py'),'--root',str(view),
                     '--predecessor-root',str(fixtures/'before'),'--protected-main-root',str(root),
@@ -141,9 +188,10 @@ def verify(root,owner=True):
                     '--baseline-commit',metadata['evidence_reference_commit'],'--prague-source-epoch',metadata['prague_source_epoch'],
                     '--prague-evidence-directory',str(root/metadata['prague_owner_evidence'])]
                 expected_result='SOURCE_AND_PLACEMENT_CONTEXT_VALID_BETA_HELD'
-            run=subprocess.run(argv,capture_output=True,text=True)
-            require(run.returncode==2,'Selected owner consumer failed: '+run.stderr)
-            gate=json.loads(run.stdout);require(gate['result']==expected_result,'Owner/source admission broadened')
+            if argv is not None:
+                run=subprocess.run(argv,capture_output=True,text=True)
+                require(run.returncode==2,'Selected owner consumer failed: '+run.stderr)
+                gate=json.loads(run.stdout);require(gate['result']==expected_result,'Owner/source admission broadened')
     head=None
     if (root/'.git').exists():
         try:head=subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True,stderr=subprocess.DEVNULL).strip()

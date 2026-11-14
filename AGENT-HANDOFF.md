@@ -6,6 +6,11 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-11-14 — Codex — held joined reserved-native/current-owner source70
+Status: isolated source candidate; independent admission and native results held.
+Parent: `967fe114577bce38e9c3ae3c8eb44f7f1b10c787` metadata-only review iteration; public native baseline `f21dd08c6cd26425c4db1f2045b8294295611ea6`. Branch: `codex/startup-reserved-native-current-owner-20261114-70`.
+Scope: exact 20-target reserved-native projection, public reproducible contract/reader/proof, current entrypoint/manifests and diagnostics. Preserve the published two-city ownership, all original guards/evidence and PR26 importer/descriptions. Native geometry, placements, stats, date and optional content remain exact. Source67 and its two known malformed-probe failures are preserved separately. New diagnostics use the actual native declaration grammar and retain direct old-consumer refusals. The full selected source is checked; sparse inverse controls only reproduce unchanged old owner/Prague evidence and cannot qualify a current source. No MSI, runtime staging, native test, install, main merge or private artifact publication.
+
 ## 2026-11-14T21:58Z — Codex — PR28 current-source metadata repair (release)
 Status: released-complete for isolated source review; not published
 Baseline: `f21dd08c6cd26425c4db1f2045b8294295611ea6`. Branch: `codex/main-handoff-metadata-repair-20261114-68`.
