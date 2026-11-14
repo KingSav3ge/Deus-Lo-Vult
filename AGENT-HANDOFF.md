@@ -6,6 +6,15 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-11-14T21:58Z — Codex — PR28 current-source metadata repair (release)
+Status: released-complete for isolated source review; not published
+Baseline: `f21dd08c6cd26425c4db1f2045b8294295611ea6`. Branch: `codex/main-handoff-metadata-repair-20261114-68`.
+Claim and changed paths: this additive handoff entry, `reports/source36-sync/AUTHORING-INPUTS.json`, and `PACKAGE-CONTENTS.json`; Integration is the sole manifest writer.
+
+PR28 changed this handoff without refreshing its selected-source pin. The original verifier refusal is retained as failure evidence. Refresh the exact handoff pin and explicitly inventory the two unchanged files under `reports/claude-review-20261113/` as historical review evidence. They concern `7b02538`; the JSON retains its embedded historical `ede2166` identity. Neither report qualifies this current source or runtime. Their historical faction-count inference is not adopted as a current engine-capacity claim. No report wording or old evidence is rewritten.
+
+Validation commands: `python -B tools/verify_current.py --root .`, `python -B tools/run_current_source_tests.py --root .`, and the separate importer cohort. The sealed receiving handoff records actual results and any compiler skip; this entry does not promote a historical PASS. All 412 selected data files, owner/Prague evidence, descriptions, importer, tools, tests, metadata semantics, and the held source result remain unchanged. Source67 startup work stays separate at its old baseline, pending an explicit current-owner-context rejoin. No LFS object, game/runtime change, MSI action, installation, or merge is part of this repair.
+
 ## 2026-11-13T11:20Z — Claude — independent review: source synchronization branch and overnight native evidence (release)
 Status: released-complete
 Baseline: 7b02538bc09df8cfa0f101d2ae77b183cbf6a31f   Branch: claude/review-source-sync-20261113   Head: branch tip (hash in Ian's relayed summary)
