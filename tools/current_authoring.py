@@ -6,6 +6,19 @@ ID='dlva-authoring-source36-sync-20261113'
 PROFILE='authoring/current-source36'
 MANIFEST='reports/source36-sync/AUTHORING-INPUTS.json'
 SCENE='data/world/maps/campaign/imperial_campaign/descr_strat.txt'
+OWNER60={'schema':'dlva-current-public-owner-context-dispatch/1',
+    'baseline':'5f8056a797512476a7f3072f6a153f4356fb8b42',
+    'source_epoch':'standard_1180_v2_three_owner_mail_prague_tunis622_kairouan620_context_v1',
+    'evidence_directory':'validation/current-source36/owner-context-public-v1'}
+OWNER60_RESULT='SOURCE_AND_OWNER_PLACEMENT_CONTEXT_VALID_BETA_HELD'
+
+def owner_dispatch(metadata):
+    value=metadata.get('owner_context60')
+    if value is None:
+        require(metadata['native_source_result']=='SOURCE_AND_PLACEMENT_CONTEXT_VALID_BETA_HELD','Missing explicit successor owner dispatch')
+    else:
+        require(value==OWNER60 and metadata['native_source_result']==OWNER60_RESULT,'Wrong successor owner dispatch/result')
+    return value
 
 def require(ok,why):
     if not ok:raise ValueError(why)
@@ -24,6 +37,7 @@ def load(root):
     require(metadata['schema']=='dlva-canonical-authoring-source/1' and metadata['checkpoint_id']==ID,'Wrong current source checkpoint')
     require(metadata['active_native_authoring_root']==PROFILE,'Wrong or missing selected source profile')
     require(metadata['native_qualified'] is False and metadata['full_native_input_tree'] is False,'Source qualification broadened')
+    owner_dispatch(metadata)
     manifest=json.loads((root/MANIFEST).read_bytes());require(manifest['checkpoint_id']==ID,'Mixed source manifest')
     for n in ['CURRENT-BUILD.json','repository-manifest.json','manifest-standalone.json']:
         other=json.loads((root/n).read_bytes());require(other==metadata,'Current metadata disagreement: '+n)
@@ -76,6 +90,36 @@ def materialize_view(root,destination):
         target=destination/n;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
     return destination
 
+def restore_owner60_before(raw,target):
+    """Exact inverse for a labelled temporary predecessor; never an original provider."""
+    require(pin(raw)==target['after'],'Wrong successor postimage for predecessor proof')
+    delta=0;inverse=[]
+    for row in sorted(target['spans'],key=lambda r:r['offset']):
+        old,new=bytes.fromhex(row['old_hex']),bytes.fromhex(row['new_hex'])
+        at=row['offset']+delta
+        require(raw[at:at+len(new)]==new,'Successor inverse atom differs')
+        inverse.append((at,new,old));delta+=len(new)-len(old)
+    for at,old,new in reversed(inverse):raw=raw[:at]+new+raw[at+len(old):]
+    require(pin(raw)==target['before'],'Temporary predecessor inverse differs')
+    return raw
+
+def owner60_fixture(root,view,destination):
+    """Build temporary proof views only; frozen old contracts are never repinned."""
+    root,metadata,_=load(root);require(owner_dispatch(metadata)==OWNER60,'Successor mode required')
+    view=Path(view);destination=Path(destination);require(not destination.exists(),'Fresh owner proof views required')
+    c=json.loads((view/'config/1180-owner-context-public-v1.json').read_bytes())
+    component=json.loads((view/c['coupled_component']['path']).read_bytes())
+    require(pin((view/c['coupled_component']['path']).read_bytes())==c['coupled_component']['pin'],'Owner component proof pin differs')
+    require(len(component['targets'])==2 and {t['path'] for t in component['targets']}=={SCENE,'RUNTIME-REGION-CROSSWALK.json'},'Owner inverse target scope differs')
+    destination.mkdir();before=destination/'before';shutil.copytree(view,before)
+    for t in component['targets']:
+        p=before/t['path'];p.write_bytes(restore_owner60_before(p.read_bytes(),t))
+    # Preserve the old helper/contract files for explicit refusal tests on this postimage.
+    shutil.copytree(view,destination/'after')
+    for name in c['protected_main']:
+        p=destination/'main'/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes((root/name).read_bytes())
+    return destination
+
 def verify(root,owner=True):
     root=Path(root).resolve();metadata,manifest,payload,counts=inspect(root)
     expected=json.loads((root/'PACKAGE-CONTENTS.json').read_bytes())
@@ -85,12 +129,21 @@ def verify(root,owner=True):
     if owner:
         with tempfile.TemporaryDirectory(prefix='dlva-current-source-') as temp:
             view=materialize_view(root,Path(temp)/'view')
-            argv=[sys.executable,'-B',str(view/'tools/review_1180_faction_acceptance.py'),'--root',str(view),
-                '--baseline-commit',metadata['evidence_reference_commit'],'--prague-source-epoch',metadata['prague_source_epoch'],
-                '--prague-evidence-directory',str(root/metadata['prague_owner_evidence'])]
+            if owner_dispatch(metadata):
+                fixtures=owner60_fixture(root,view,Path(temp)/'owner-proof')
+                argv=[sys.executable,'-B',str(view/'tools/review_1180_owner_context60.py'),'--root',str(view),
+                    '--predecessor-root',str(fixtures/'before'),'--protected-main-root',str(root),
+                    '--owner-evidence-directory',str(root/OWNER60['evidence_directory']),
+                    '--baseline-commit',OWNER60['baseline'],'--owner-source-epoch',OWNER60['source_epoch']]
+                expected_result=OWNER60_RESULT
+            else:
+                argv=[sys.executable,'-B',str(view/'tools/review_1180_faction_acceptance.py'),'--root',str(view),
+                    '--baseline-commit',metadata['evidence_reference_commit'],'--prague-source-epoch',metadata['prague_source_epoch'],
+                    '--prague-evidence-directory',str(root/metadata['prague_owner_evidence'])]
+                expected_result='SOURCE_AND_PLACEMENT_CONTEXT_VALID_BETA_HELD'
             run=subprocess.run(argv,capture_output=True,text=True)
             require(run.returncode==2,'Selected owner consumer failed: '+run.stderr)
-            gate=json.loads(run.stdout);require(gate['result']=='SOURCE_AND_PLACEMENT_CONTEXT_VALID_BETA_HELD','Owner/source admission broadened')
+            gate=json.loads(run.stdout);require(gate['result']==expected_result,'Owner/source admission broadened')
     head=None
     if (root/'.git').exists():
         try:head=subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True,stderr=subprocess.DEVNULL).strip()

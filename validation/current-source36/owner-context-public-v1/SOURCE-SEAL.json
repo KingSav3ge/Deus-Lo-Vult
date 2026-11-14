@@ -1,0 +1,21 @@
+{
+  "schema": "dlva-public-owner-proof-seal/1",
+  "files": {
+    "INPUTS.json": {
+      "bytes": 31730,
+      "sha256": "bc769f8a7c16bbdb3de485375bffb42bb26a3369adaed1360aa0223e0ae6f6a0"
+    },
+    "OWNER-CONTEXT.json": {
+      "bytes": 539356,
+      "sha256": "b3e998e32d2e512dabb857383cecfe33d92b9db56b321ce12f10c7184a3e5449"
+    },
+    "INTERFACE.json": {
+      "bytes": 10082,
+      "sha256": "88c5df4af00d424672b48f57465a7a194ba8fa84f6e9db27e50c54ecb16e286d"
+    }
+  },
+  "rebuild_entrypoint": "python -B tools/rebuild_public_owner_proof.py --root . --output-new ABSENT_EXTERNAL_DIRECTORY",
+  "source_only": true,
+  "native_qualified": false,
+  "publication_approved": false
+}

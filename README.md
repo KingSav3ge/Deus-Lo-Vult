@@ -30,7 +30,7 @@ Prior current manifests are preserved under `reports/history/pre-source36-sync-2
 and native successes retain their original identities. Other old profiles,
 downloads, reports and research remain unselected history; cleanup is held.
 
-The current 25-input source gate remains `SOURCE_AND_PLACEMENT_CONTEXT_VALID_BETA_HELD`.
+The preserved predecessor 25-input source gate remains `SOURCE_AND_PLACEMENT_CONTEXT_VALID_BETA_HELD`.
 Source36's 39 new checks have 38 passes and one explicit missing pinned standalone
 Squirrel-compiler skip; its inherited 24 gameplay checks pass. No live driver,
 money/clock/timer/aging/save rewrite follows from the pure model. June 14, 1180
@@ -52,3 +52,9 @@ The current scene and roster are under `authoring/current-source36/data/`; the
 current crosswalk is `RUNTIME-REGION-CROSSWALK.json`. `CURRENT-REGION-CROSSWALK.json`
 is a retained legacy input. Current commands refuse missing/mixed profile data
 and never use legacy root data as a fallback.
+
+## Held two-city ownership continuation61
+
+This detached source selects the exact Tunis622/Kairouan620 ownership union and the separately reviewed owner_context60 dispatch on main5f8056a7. The current verifier returns SOURCE_AND_OWNER_PLACEMENT_CONTEXT_VALID_BETA_HELD, never native/beta approval. The old Prague reader/contracts/evidence remain unchanged and still refuse the changed tuple. The entrypoint builds a labelled temporary predecessor via exact inverse only to replay that original proof. Current importer and both main description bodies are unchanged. The same verify/export/current-test commands above resolve this one selected held profile; no root-data fallback.
+
+No source49, runtime, install, native, save, publication or additional coverage selection is implied. The new public proof is rebuilt from pinned repository bodies with `python -B tools/rebuild_public_owner_proof.py --root . --output-new ABSENT_EXTERNAL_DIRECTORY`. Its four generated files are under `validation/current-source36/owner-context-public-v1/`. This is a new source-fact proof, not a redacted old review or native approval. Independent review and exact publication approval remain required.
