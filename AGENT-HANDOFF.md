@@ -147,3 +147,15 @@ Not verified: Windows; compiled strings.bin; in-game display; any native test. D
 Open issues: the six rewritten factions are nonplayable and dormant in 1180, so their text is not currently shown; `tests.test_faction_id_consumers` has 16 pre-existing failures on main (not caused here, not investigated); 41 playable descriptions still lack destination keys.
 Next step for the next agent: Integration & Release reviews and merges or rejects; if merged, rerun the Windows cohort on the MSI receiver.
 For Codex to record in Forge: "PR #25 importer finding" fixed on this branch; "65 descriptions" France rebound to v3 in source36; six dormant-faction descriptions replaced (offline only).
+
+## 2026-11-14 UTC - Codex - detached joined source61
+Released for independent source-only review. Main5f8056a7 baseline, two-city ownership plus explicit owner_context60 current dispatch/manifests. Old strict Prague controls and importer/descriptions preserved. No active-source/runtime/native/publication action; external source61 receipt records exact tests and full file-map binding.
+
+## 2026-11-14 — Codex — public owner-proof review candidate
+Status: released-complete for detached source-only review; BETA_HELD
+Baseline: 5f8056a797512476a7f3072f6a153f4356fb8b42
+Branch: codex/source61-public-proof-20261114-63
+Changed: exact Tunis622/Kairouan620 owner semantics plus public, repository-relative proof generation and its explicit consumer/manifests/tests. Original strict Prague contracts/evidence, importer and both campaign-description bodies remain unchanged. No private envelope, local-input locator, producer logs, unpublished field parser or donor payload is included in this delta.
+Checks: run the documented current verifier/cohorts and public-proof regeneration on this exact reviewed head; external receipts retain actual outcomes.
+Not verified: Windows, native startup, runtime assembly, engine behavior and saves. No publication or source admission follows from source tests.
+Next: independently review exact diff/provenance and regenerated output; obtain specific publication approval before any remote mutation.

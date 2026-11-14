@@ -6237,6 +6237,34 @@ settlement
 
 
 
+settlement
+{
+	level village
+	region Kairouan_Province
+	year_founded 0
+	population 400
+	plan_set default_set
+	faction_creator almohads
+	building
+	{
+		type core_building wooden_pallisade
+	}
+}
+
+settlement
+{
+	level village
+	region Tunis_Province
+	year_founded 0
+	population 400
+	plan_set default_set
+	faction_creator almohads
+	building
+	{
+		type core_building wooden_pallisade
+	}
+}
+
 character	A_id, named character, male, leader, age 35, x 2387, y 919
 army
 unit		ME Bodyguard				exp 1 armour 0 weapon_lvl 0
@@ -6346,6 +6374,14 @@ army
 unit		ME Peasants		exp 0 armour 0 weapon_lvl 0
 
 character	Darras, general, male, age 20, x 2337, y 912
+army
+unit		ME Peasants		exp 0 armour 0 weapon_lvl 0
+
+character	sub_faction almohads, Asad, general, male, age 20, x 2556, y 851
+army
+unit		ME Peasants		exp 0 armour 0 weapon_lvl 0
+
+character	sub_faction almohads, Asbat, general, male, age 20, x 2550, y 871
 army
 unit		ME Peasants		exp 0 armour 0 weapon_lvl 0
 
@@ -11623,35 +11659,7 @@ settlement
 settlement
 {
 	level village
-	region Kairouan_Province
-	year_founded 0
-	population 400
-	plan_set default_set
-	faction_creator almohads
-	building
-	{
-		type core_building wooden_pallisade
-	}
-}
-
-settlement
-{
-	level village
 	region Mahdia_Province
-	year_founded 0
-	population 400
-	plan_set default_set
-	faction_creator almohads
-	building
-	{
-		type core_building wooden_pallisade
-	}
-}
-
-settlement
-{
-	level village
-	region Tunis_Province
 	year_founded 0
 	population 400
 	plan_set default_set
@@ -25184,15 +25192,7 @@ character	sub_faction almohads, Amr, general, male, age 20, x 2569, y 835
 army
 unit		ME Peasants		exp 0 armour 0 weapon_lvl 0
 
-character	sub_faction almohads, Asad, general, male, age 20, x 2556, y 851
-army
-unit		ME Peasants		exp 0 armour 0 weapon_lvl 0
-
 character	sub_faction almohads, Asbag, general, male, age 20, x 2570, y 848
-army
-unit		ME Peasants		exp 0 armour 0 weapon_lvl 0
-
-character	sub_faction almohads, Asbat, general, male, age 20, x 2550, y 871
 army
 unit		ME Peasants		exp 0 armour 0 weapon_lvl 0
 

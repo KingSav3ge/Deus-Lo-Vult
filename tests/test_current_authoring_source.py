@@ -39,6 +39,11 @@ class CurrentSourceTests(unittest.TestCase):
     def test_public_contracts_keep_same25_native_pins(self):
         current=json.loads((ROOT/'config/1180-prague17-receiver-source-contract-v3.json').read_bytes())
         m=json.loads((ROOT/api.MANIFEST).read_bytes())
+        _,metadata,_=api.load(ROOT)
+        if api.owner_dispatch(metadata):
+            successor=json.loads((ROOT/'config/1180-owner-context-public-v1.json').read_bytes())
+            self.assertEqual(current['actual_source_inputs'],successor['before_source_inputs'])
+            current=successor
         for n,p in current['actual_source_inputs'].items():self.assertEqual({k:m['files'][n][k] for k in ['bytes','sha256']},p)
     def test_public_opening_date_has_no_private_locator_or_native_binding(self):
         v=json.loads((ROOT/'config/dlva-1180-opening-reference.json').read_bytes());self.assertEqual(v['historical_opening_reference'],'1180-06-14');self.assertNotIn('chatgpt.com',v['decision_source']);self.assertIsNone(v['native_binding']['global_turn_origin'])
@@ -57,7 +62,9 @@ class CurrentSourceTests(unittest.TestCase):
             with self.assertRaises(ValueError):reader.read_verified_report(f,pin)
     def test_selected_profile_has_no_unselected_source38_scene(self):
         m=json.loads((ROOT/'reports/source36-sync/AUTHORING-INPUTS.json').read_bytes());scene=m['files'][api.SCENE]
-        self.assertEqual(scene['sha256'],'4315f0e9a3292c289f0e7c5e7b001eb4cc9487e956cafdcadb5c0a24e41437d7')
+        _,metadata,_=api.load(ROOT)
+        expected='9d8abcdda65b9242aa9e8742cddcaba9b6596988fb5b92f42ae57798b0851dc5' if api.owner_dispatch(metadata) else '4315f0e9a3292c289f0e7c5e7b001eb4cc9487e956cafdcadb5c0a24e41437d7'
+        self.assertEqual(scene['sha256'],expected)
     def test_build_entrypoint_is_source_only(self):
         m=json.loads((ROOT/'CURRENT-SOURCE-BASELINE.json').read_bytes());self.assertIn('export_current_authoring_source.py',m['current_source_build_entrypoint']);self.assertFalse(m['full_engine_runtime_verified'])
     def test_old_named_current_builder_cannot_default_to_legacy_profile(self):
