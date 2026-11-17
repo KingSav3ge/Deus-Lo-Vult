@@ -1,0 +1,92 @@
+{
+  "expected_map_replay": {
+    "changed_rows_each_map": 2,
+    "derived_after": {
+      "bytes": 6031240778,
+      "files": 19070,
+      "sha256": "cf81d72ae698a8366137dbac8aae9b3481eb37490f2c16b0d2b02a80e2f6f6a9"
+    },
+    "derived_before": {
+      "bytes": 6031240694,
+      "files": 19070,
+      "sha256": "4b57ca481ec45d143a3f7904b96541f621c60ce1acb4ff1863ddbb54e6603aaa"
+    },
+    "exact_inverse_both_maps": true,
+    "full_after": {
+      "bytes": 6031275966,
+      "files": 19074,
+      "sha256": "0095efbfb96f57ba7540403ae7117775009fb3be811a1a85e827eed58f3ab64d"
+    },
+    "full_before": {
+      "bytes": 6031275882,
+      "files": 19074,
+      "sha256": "01e2b1f50a9a25ae4342364af06f4818b95738094bd68dc57681352b04d84fe3"
+    },
+    "historical_status_flags_preserved": "Old held helper dispositions not retagged; only exact expected file-map rows used",
+    "input_bytes": 3629805,
+    "input_role": "Already-authorized authored Source70 expected export metadata; not an actual installed receipt",
+    "input_sha256": "04f52bb4925a23378760c63545b0bff8155e920fd181e3797efd412c6b55112c",
+    "no_second_game_copy_or_asset_body_materialized": true,
+    "non_target_rows_unchanged": true
+  },
+  "native_stages": "ALL_NOT_RUN",
+  "physical_steps": "ALL_NOT_RUN",
+  "publication_or_execution_authorized": false,
+  "retained_packager_source_read_only_pin": {
+    "bytes": 33828,
+    "sha256": "5537c7b393bbd23b492cb415f5406d75619c1eba2dde797f9ef621368147040d",
+    "used_or_rebound": false
+  },
+  "review_base": {
+    "commit": "e96e82b0108e099df3657edbe6884262c062cf0a",
+    "tree": "a49255f28b92663b9fbf606d27cf36aa2b9becbb"
+  },
+  "schema": "dlva-alpha09-alpha10-local-offline-receipt/1",
+  "source_patch": {
+    "after": {
+      "data/text/english/imperial_campaign_regions_and_settlement_names.txt": {
+        "bytes": 488162,
+        "sha256": "337ee8d41b944c7f2d7d692107545eb3c22705db0ce3f74a467415f98e253080"
+      },
+      "data/text/imperial_campaign_regions_and_settlement_names.txt": {
+        "bytes": 488750,
+        "sha256": "041722ba2f5180ff623d2aa45241bfaddc43f3073bfc8f414d0990356dfbae37"
+      }
+    },
+    "before": {
+      "data/text/english/imperial_campaign_regions_and_settlement_names.txt": {
+        "bytes": 488120,
+        "sha256": "f4129d4b8a0b01ab1cac2ee5b4e3be327e794ac3241e5e99b9bac33cb6faec0e"
+      },
+      "data/text/imperial_campaign_regions_and_settlement_names.txt": {
+        "bytes": 488708,
+        "sha256": "73acc459a574a790c1495e9a11230dedbad598c76b9c20bcb6efc6ba1aa018bd"
+      }
+    },
+    "control_pins_checked": 8,
+    "deployment_method_qualified": false,
+    "execution_authorized": false,
+    "native_stages": "ALL_NOT_RUN",
+    "net_bytes": 84,
+    "physical_installed_readback": "NOT_RUN",
+    "review_base": {
+      "commit": "e96e82b0108e099df3657edbe6884262c062cf0a",
+      "tree": "a49255f28b92663b9fbf606d27cf36aa2b9becbb"
+    },
+    "schema": "dlva-alpha09-alpha10-offline-source-proof/1",
+    "status": "PASS_EXACT_TWO_FILE_PATCH_AND_INVERSE_ONLY",
+    "targets": 2
+  },
+  "source_sync": "Existing Alpha08 parity reported by Root; Alpha09 combined sync not performed",
+  "two_file_raw_temporary_payload_estimate": {
+    "after_bytes": 976912,
+    "before_bytes": 976828,
+    "scope": "Only two complete default-stream preimage backups plus postimages, excluding journal, ADS, filesystem allocation and reserve; not a free-space floor or physical method approval"
+  },
+  "unit_tests": {
+    "errors": 0,
+    "failures": 0,
+    "passed": 17,
+    "skips": 0
+  }
+}

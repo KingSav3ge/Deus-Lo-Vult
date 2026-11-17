@@ -20,6 +20,7 @@ def main():
         if current_authoring.alpha06_dispatch(metadata):cohorts.extend(['test_selectable_factions.py','test_alpha06_iteration.py','test_registry_import_alpha06.py'])
         if current_authoring.review_iteration_dispatch(metadata):cohorts.append('test_alpha07_receiving_preflight.py')
         if metadata.get('review_iteration')==current_authoring.REVIEW08:cohorts.extend(['test_alpha08_receiving_handoff.py','test_preview_duplicate_port_receipt.py'])
+        if metadata.get('review_iteration')==current_authoring.REVIEW09:cohorts.extend(['test_alpha09_review.py','test_preview_duplicate_port_receipt.py'])
         results=[];projection=current_authoring.reserved_dispatch(metadata)
         for pattern in cohorts:
             argv=[sys.executable,'-B','-m','unittest','discover','-s',str(root/'tests'),'-p',pattern,'-v']
@@ -55,7 +56,7 @@ def main():
             run=subprocess.run(argv,env=env,capture_output=True,text=True)
             sys.stdout.write(run.stdout);sys.stderr.write(run.stderr)
             results.append({'cohort':name,'exit_code':run.returncode,'scope':'EXACT_SOURCE70_REGISTRY_CONTROL'if name=='source70_registry_control'else'ALPHA06_SOURCE_ONLY_UNCHANGED_SOURCE70_CORE_READSET'})
-    if metadata.get('review_iteration')==current_authoring.REVIEW08:
+    if metadata.get('review_iteration') in (current_authoring.REVIEW08,current_authoring.REVIEW09):
         preview_env=env.copy();preview_env['DLVA_ALPHA08_SOURCE_ROOT']=str(root)
         for name,folder,pattern in [
             ('alpha08_campaigns_preview','validation/alpha08-jerusalem-prose-preview-v1','test_guard.py'),
@@ -66,6 +67,18 @@ def main():
             run=subprocess.run(argv,env=preview_env,capture_output=True,text=True)
             sys.stdout.write(run.stdout);sys.stderr.write(run.stderr)
             results.append({'cohort':name,'exit_code':run.returncode,'scope':'INACTIVE_OFFLINE_PREVIEW_NOT_NATIVE_ADMISSION'})
+    if metadata.get('review_iteration')==current_authoring.REVIEW09:
+        preview_env=env.copy();preview_env.update(DLVA_ALPHA09_SOURCE_ROOT=str(root),DLVA_REVIEW_ROOT=str(root))
+        for name,folder,pattern in [
+            ('alpha09_integration_two_table_proof','integration/alpha09-alpha10-candidate-v1','test_proof.py'),
+            ('alpha09_campaigns_held_chronology','validation/alpha09-novgorod-chronology-v1','test_chronology.py'),
+            ('alpha09_factions_held_succession','validation/alpha09-mosul-succession-v1','test_mosul_succession.py')]:
+            run=subprocess.run([sys.executable,'-I','-S','-B','-m','unittest','discover','-s',str(root/folder),'-p',pattern,'-v'],env=preview_env,capture_output=True,text=True)
+            sys.stdout.write(run.stdout);sys.stderr.write(run.stderr)
+            results.append({'cohort':name,'exit_code':run.returncode,'scope':'ALPHA09_OFFLINE_ONLY_NATIVE_NOT_RUN'})
+        run=subprocess.run([sys.executable,'-I','-S','-B',str(root/'validation/systems-alpha10-milestone-qa-v1/check_blank_template.py')],env=preview_env,capture_output=True,text=True)
+        sys.stdout.write(run.stdout);sys.stderr.write(run.stderr)
+        results.append({'cohort':'alpha09_systems_blank_template','exit_code':run.returncode,'scope':'BLANK_DATA_ONLY_NOT_NATIVE_ACCEPTANCE'})
     print(json.dumps({'cohorts':results,'native_tests':'NOT_RUN','legacy_tests_not_relabelled_current':True}));return 0 if all(r['exit_code']==0 for r in results) else 1
 
 if __name__=='__main__':raise SystemExit(main())

@@ -1,0 +1,310 @@
+{
+  "schema": "dlva-alpha10-human-milestone-worksheet/1",
+  "document_kind": "BLANK_TEMPLATE_NOT_NATIVE_EVIDENCE",
+  "authored_cycle": "Alpha 0.9",
+  "intended_milestone": "Alpha 1.0",
+  "source_reference": {
+    "commit": "e96e82b0108e099df3657edbe6884262c062cf0a",
+    "tree": "a49255f28b92663b9fbf606d27cf36aa2b9becbb",
+    "branch": "codex/alpha08-source-sync-20261117",
+    "role": "Authoring reference only; not the future nominated tested candidate"
+  },
+  "reference_inputs": {
+    "CURRENT-BUILD.json": {
+      "bytes": 78418,
+      "sha256": "3c42b4a06f104717adbd9fb328db691a866ef38b599f1053813b80a8cfc65b48"
+    },
+    "authoring/current-source36/data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+      "bytes": 536290,
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    },
+    "config/dlva-coordination.json": {
+      "bytes": 876,
+      "sha256": "231f00acb328c6ab2ac5681bbac64913ce2e34d8f3e7cc6fdba1470e996d6d64"
+    },
+    "docs/ALPHA06-INPLACE-TEST-AUTHORITY.md": {
+      "bytes": 946,
+      "sha256": "f6b79ada86fd7327b15ac4b82db02ced57ead11cc80e7f0e6a80f76d0af9508f"
+    },
+    "preview/systems/fixed-quarter-calendar-v1/CONTRACT.json": {
+      "bytes": 2597,
+      "sha256": "b0b624411db1b6a6992d3e93f15637e69041675e95b689b4210f1bc7ef183817"
+    },
+    "reports/alpha06/ALPHA05-BASELINE.json": {
+      "bytes": 3722,
+      "sha256": "2d52fbc8ef424912fa7e3465d7ad3afc94946635755608b7ff1da1c8bd8ad609"
+    },
+    "reports/systems-alpha06-halfpoint-qa-20261116/ALPHA05-USER-OBSERVATION.json": {
+      "bytes": 1967,
+      "sha256": "d7c4ef105ef8985de59cd041a63e082f17e7daf58ad5a8bbd96155b8b83712ea"
+    },
+    "reports/systems-alpha06-halfpoint-qa-20261116/EVIDENCE-TEMPLATE.json": {
+      "bytes": 8615,
+      "sha256": "f8d5dfc2f7fa342cda130efb0d716baaa106a039badeaef667da96a5c545d103"
+    },
+    "reports/systems-alpha06-halfpoint-qa-20261116/PROTOCOL.md": {
+      "bytes": 8126,
+      "sha256": "841bf4e82f78bdd4c99a7b298e4c36505de19f52a20a1a5d0e1fd6ca05cc9004"
+    }
+  },
+  "overall_status": "NOT_RUN",
+  "allowed_stage_outcomes": [
+    "NOT_RUN",
+    "OBSERVED_PASS",
+    "FAIL",
+    "BLOCKED_SAFETY",
+    "INCONCLUSIVE"
+  ],
+  "run_id": null,
+  "run_authority": {
+    "integration_nomination_ref": null,
+    "Ian_operator_handover_ref": null,
+    "sole_operator": null,
+    "approved_receiver_ref": null,
+    "observation_budget_ref": null
+  },
+  "candidate": {
+    "build_id": null,
+    "source_commit": null,
+    "source_tree": null,
+    "mod_artifact_pin_ref": null,
+    "physical_provider_readback_ref": null,
+    "engine_absolute_path": null,
+    "engine_bytes": null,
+    "engine_sha256": null,
+    "engine_reported_version": null,
+    "engine_version_evidence_ref": null,
+    "engine_DLL_binding_ref": null,
+    "launcher_absolute_path": null,
+    "launcher_pin_ref": null,
+    "working_directory": null,
+    "launch_arguments_verbatim": null,
+    "resolved_config_path": null,
+    "config_pin_ref": null,
+    "effective_config_chain_ref": null,
+    "effective_mod_root": null,
+    "same_build_recheck_before_reload_ref": null
+  },
+  "save_safety": {
+    "approved_protection_scope_ref": null,
+    "before_state_ref": null,
+    "after_state_ref": null,
+    "manual_save_root": null,
+    "effective_autosave_policy": null,
+    "autosave_policy_evidence_ref": null,
+    "permitted_auto_and_script_save_routes_ref": null,
+    "permitted_other_QA_outputs_ref": null,
+    "existing_cache_state_ref": null,
+    "save_name_pair_collision_check_ref": null,
+    "engine_accepts_save_names_ref": null,
+    "protected_current_game_and_unrelated_saves_unchanged": null,
+    "no_force_quit_or_cache_removal": null,
+    "permitted_outputs_accounted_for": null
+  },
+  "save_name_example": "A10_YYYYMMDDTHHMMSSZ_NN_S0 and A10_YYYYMMDDTHHMMSSZ_NN_S1; verify engine acceptance and absence, shorten uniquely if necessary",
+  "reload_target": "S1",
+  "end_turn_requests": 1,
+  "saves": {
+    "S0": {
+      "name": null,
+      "absolute_path": null,
+      "bytes": null,
+      "sha256": null,
+      "created_at_utc": null,
+      "collision_check_ref": null,
+      "inside_approved_root": null,
+      "write_completed": null,
+      "state_ref": null
+    },
+    "S1": {
+      "name": null,
+      "absolute_path": null,
+      "bytes": null,
+      "sha256": null,
+      "created_at_utc": null,
+      "collision_check_ref": null,
+      "inside_approved_root": null,
+      "write_completed": null,
+      "state_ref": null
+    }
+  },
+  "states": {
+    "initial_S0": {
+      "faction_internal_id": null,
+      "year_season_verbatim": null,
+      "visible_turn_if_available": null,
+      "visible_turn_availability": null,
+      "treasury_verbatim": null,
+      "settlement_or_unit_witness": null,
+      "evidence_ref": null
+    },
+    "post_turn_S1": {
+      "faction_internal_id": null,
+      "year_season_verbatim": null,
+      "visible_turn_if_available": null,
+      "visible_turn_availability": null,
+      "treasury_verbatim": null,
+      "settlement_or_unit_witness": null,
+      "evidence_ref": null
+    },
+    "reloaded_S1": {
+      "faction_internal_id": null,
+      "year_season_verbatim": null,
+      "visible_turn_if_available": null,
+      "visible_turn_availability": null,
+      "treasury_verbatim": null,
+      "settlement_or_unit_witness": null,
+      "evidence_ref": null
+    }
+  },
+  "stages": [
+    {
+      "id": "menu",
+      "accept_if": [
+        "fresh process on nominated tuple",
+        "interactive menu",
+        "current process/launch evidence"
+      ],
+      "outcome": "NOT_RUN",
+      "observed_by": null,
+      "at_utc": null,
+      "same_build_ref": null,
+      "observation": null,
+      "evidence_refs": []
+    },
+    {
+      "id": "fresh_england",
+      "accept_if": [
+        "new imperial_campaign, faction england",
+        "free player control",
+        "initial state recorded, displayed clock matches reviewed candidate"
+      ],
+      "outcome": "NOT_RUN",
+      "observed_by": null,
+      "at_utc": null,
+      "same_build_ref": null,
+      "observation": null,
+      "evidence_refs": []
+    },
+    {
+      "id": "save_S0",
+      "accept_if": [
+        "unique engine-accepted ASCII name",
+        "normal completed write inside approved save root",
+        "actual path, bytes/hash and initial-state reference"
+      ],
+      "outcome": "NOT_RUN",
+      "observed_by": null,
+      "at_utc": null,
+      "same_build_ref": null,
+      "observation": null,
+      "evidence_refs": []
+    },
+    {
+      "id": "end_turn",
+      "accept_if": [
+        "one end-turn request",
+        "one complete cycle and returned England control",
+        "post-turn state and normal prompt choices recorded"
+      ],
+      "outcome": "NOT_RUN",
+      "observed_by": null,
+      "at_utc": null,
+      "same_build_ref": null,
+      "observation": null,
+      "evidence_refs": []
+    },
+    {
+      "id": "save_S1",
+      "accept_if": [
+        "different unique name from S0",
+        "normal completed contained write",
+        "actual path, bytes/hash and post-turn-state reference"
+      ],
+      "outcome": "NOT_RUN",
+      "observed_by": null,
+      "at_utc": null,
+      "same_build_ref": null,
+      "observation": null,
+      "evidence_refs": []
+    },
+    {
+      "id": "reload_S1",
+      "accept_if": [
+        "normal prior exit and observed termination",
+        "fresh process with same-build recheck",
+        "exact S1 path/pin and restored post-turn state match; reload advances no turn"
+      ],
+      "outcome": "NOT_RUN",
+      "observed_by": null,
+      "at_utc": null,
+      "same_build_ref": null,
+      "observation": null,
+      "evidence_refs": []
+    },
+    {
+      "id": "closure",
+      "accept_if": [
+        "normal final exit and observed termination",
+        "after protection readback matches approved scope",
+        "only permitted outputs accounted for; both test saves preserved"
+      ],
+      "outcome": "NOT_RUN",
+      "observed_by": null,
+      "at_utc": null,
+      "same_build_ref": null,
+      "observation": null,
+      "evidence_refs": []
+    }
+  ],
+  "clock_expectation": {
+    "native_start": "1180 summer",
+    "timescale": "0.50",
+    "expected_initial_display": "Summer 1180 on the unchanged reviewed scene; record actual text verbatim",
+    "scene_source_lines": [
+      102,
+      104
+    ],
+    "selected_native_epoch": "Alpha 0.6",
+    "retained_reference": "1180-06-14",
+    "april_preview_selected": false,
+    "april_preview_role": "Inactive offline April14 Julian to July1/Oct1/Jan1/Apr1 adapter, no native rate or date adoption",
+    "after_one_cycle": "Record actual label; unchanged Summer alone proves neither completion nor a stuck turn",
+    "unknowns": [
+      "native turn origin/API",
+      "actual year/season progression",
+      "four native turns per year",
+      "age, recruitment and construction conversion",
+      "native clock/save event delivery"
+    ]
+  },
+  "prior_alpha05": {
+    "classification": "OWNER_REPORTED_PRIOR_PASS_NOT_CURRENT_RESULT",
+    "commit": "7a50fc21cf8b380b25a79ffa12e784ce2d4e4ad1",
+    "record": "reports/alpha06/ALPHA05-BASELINE.json",
+    "reported_scope": "menu, fresh England, save, end turn, reload",
+    "detail_limit": "No independently reconstructed same-build engine/path/save receipt here; no prior result is copied to Alpha1.0"
+  },
+  "evidence_index": [],
+  "errors_and_warnings": [],
+  "stop_or_missing_evidence": [],
+  "final_review": {
+    "status": "NOT_RUN",
+    "reviewer": null,
+    "at_utc": null,
+    "all_seven_steps_same_build": null,
+    "exact_S1_identity_and_state_match": null,
+    "protection_and_closure_complete": null,
+    "current_errors_warnings_disposition_ref": null
+  },
+  "source_checks_grant_native_acceptance": false,
+  "not_qualified_by_this_smoke": [
+    "battles or all factions",
+    "long campaigns",
+    "cold map compilation",
+    "four-turn calendar or age/timer balance",
+    "all autosave/script-save routes",
+    "existing-user-save compatibility"
+  ],
+  "no_execution_or_install_authorized_by_this_template": true
+}

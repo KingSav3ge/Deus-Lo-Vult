@@ -1,82 +1,104 @@
 {
+  "additional_post_turn_save_is_user_requirement": false,
   "admission": "HELD_INDEPENDENT_FULL_SOURCE_VALIDATION_AND_ROOT_APPROVAL",
-  "base_commit": "72db2b1d42fb2113d8364f89bd89389d7325e8aa",
-  "base_tree": "4a6d801637bd3961323cbef44b5e2d145d9fe51c",
-  "calendar_and_prose": "Inactive April14 fixed-quarter arithmetic and Jerusalem prose previews; active Summer1180/timescale0.50 and both selected descriptions remain exact",
+  "base_commit": "e96e82b0108e099df3657edbe6884262c062cf0a",
+  "base_tree": "a49255f28b92663b9fbf606d27cf36aa2b9becbb",
   "delivery": "SOURCE_SYNC_ONLY_NO_INTERMEDIATE_GAME_INSTALL",
-  "historical_preflight": "Unchanged Alpha07 preflight checks its exact named baseline; it is not retagged to this candidate",
-  "integration_files": {
-    "integration/alpha08-receiving-handoff-v1/ISOLATION-PROBE.json": {
-      "bytes": 5305,
-      "sha256": "9268cbd8e0726d10ee521d6328c54f2556936017449125987e54bb5b8d1deccf"
-    },
-    "integration/alpha08-receiving-handoff-v1/PROVENANCE.json": {
-      "bytes": 2001,
-      "sha256": "d9da3f1b35bd86f2d631ad307c5bffa5ea970edd27dd467e98f83b6de66528ec"
-    },
-    "integration/alpha08-receiving-handoff-v1/RUNBOOK.md": {
-      "bytes": 9148,
-      "sha256": "690a72e3a846716b3093174ecd08a2118c38ef9b3d13124c70eb2d9ae0aa8ff3"
-    },
-    "integration/alpha08-receiving-handoff-v1/handoff_v1.py": {
-      "bytes": 8618,
-      "sha256": "76d6ec811aeef57653fd069ebb0c57b15213ed40a7935b302d23d488d700d11f"
-    },
-    "integration/alpha08-receiving-handoff-v1/test_handoff_v1.py": {
-      "bytes": 7954,
-      "sha256": "4aec250cd914bf2707c00503a370f88aa2118ee3bacc16c0ef6d91838e5f764a"
+  "historical_controls": "All Alpha08 code/transport controls preserved; its six current-context assertions run against its exact named before context; prior guards remain byte-exact",
+  "integration_document_only_changes": {
+    "integration/alpha09-alpha10-candidate-v1/PLAN.md": {
+      "after": {
+        "bytes": 8972,
+        "sha256": "363a12d6f9459c597db98d2e077b8b5aca8753c9ec676c122efbdd4a399a8cdb"
+      },
+      "before": {
+        "bytes": 8645,
+        "sha256": "71ba73df3d51532cd7db53df0fc34ef96963a83e72de704b95b5e5d92fe9119f"
+      },
+      "reason": "Explicit coordinator clarification: optional second save is traceability, not an added user milestone"
     }
   },
-  "iteration": "Alpha 0.8",
+  "integration_files": {
+    "integration/alpha09-alpha10-candidate-v1/CONTRACT.json": {
+      "bytes": 3730,
+      "sha256": "f16993aded707146b0bf4ad7992e4d5c1c4f38ec0af0d54e3a024761c9cdc3db"
+    },
+    "integration/alpha09-alpha10-candidate-v1/OFFLINE-RECEIPT.json": {
+      "bytes": 3531,
+      "sha256": "3e9fa69be6c55439fc02ff82372878663fb986aa5a7ea8fd6ddf3a2be46073b2"
+    },
+    "integration/alpha09-alpha10-candidate-v1/PLAN.md": {
+      "bytes": 8972,
+      "sha256": "363a12d6f9459c597db98d2e077b8b5aca8753c9ec676c122efbdd4a399a8cdb"
+    },
+    "integration/alpha09-alpha10-candidate-v1/proof.py": {
+      "bytes": 5793,
+      "sha256": "101f698139d0e14527027d1cb0e6e02fa1c50d2c5c740c716221fa6b42e628b9"
+    },
+    "integration/alpha09-alpha10-candidate-v1/test_proof.py": {
+      "bytes": 5055,
+      "sha256": "b7603c347a484e1574d1b255b4276002c2f167cd60936551a2bfb51d89ce2f55"
+    }
+  },
+  "iteration": "Alpha 0.9",
   "lane_receipts": {
     "Assets": {
-      "path": "reports/alpha08/receipts/assets-v1.json",
+      "path": "reports/alpha09/receipts/assets-v1.json",
       "pin": {
-        "bytes": 1208,
-        "sha256": "b4969d0dd78effe44d08239c7603ca83a3fbbb76b38ddf1c4c3b737dd092434b"
+        "bytes": 1498,
+        "sha256": "a9267e4f0545fb445a4fbbe61ed470d2f23901ae34a9a53bfe9c075ff878c21a"
       }
     },
     "Campaigns": {
-      "path": "reports/alpha08/receipts/campaigns-v1.json",
+      "path": "reports/alpha09/receipts/campaigns-v1.json",
       "pin": {
-        "bytes": 1412,
-        "sha256": "aa87c5a9319789b34194474ac79e631ab0c487cdec71b2f917cd79c50b58066c"
+        "bytes": 2127,
+        "sha256": "6cf9e0fbe4dea859dbbfc0cc315d67babafaa465284e646446723b17344674d1"
       }
     },
     "Factions": {
-      "path": "reports/alpha08/receipts/factions-v1.json",
+      "path": "reports/alpha09/receipts/factions-v1.json",
       "pin": {
-        "bytes": 1473,
-        "sha256": "ded275ca59839c91f224d277edc8165db936a68016b716259d5845ae4dac8c9e"
+        "bytes": 1422,
+        "sha256": "27d08c3c324ca09266f84a87d3267d5ce91742fc7540dcd37ee4ebc8aea0cfca"
       }
     },
     "Map": {
-      "path": "reports/alpha08/receipts/map-v1.json",
+      "path": "reports/alpha09/receipts/map-v1.json",
       "pin": {
-        "bytes": 1596,
-        "sha256": "d12b48d9bcff4ef8e1b07470377c2d998731f782792bb4bcb1aa889a23c7de13"
+        "bytes": 1268,
+        "sha256": "d4d4041566c70fa498fc22058484b3a209263d1f01bdcb55379c377b31ff02c7"
       }
     },
     "Systems": {
-      "path": "reports/alpha08/receipts/systems-v1.json",
+      "path": "reports/alpha09/receipts/systems-v1.json",
       "pin": {
-        "bytes": 1351,
-        "sha256": "c11ecf885a726c2e4a15bfe0b45399d94d021439a1e5a3d6cc9726f2ef794f03"
+        "bytes": 1455,
+        "sha256": "5439cd43ee45582fa18b8fbc888754fd32c4b4713d519e047d3e271ec1a46a79"
       }
     }
   },
   "native_binding": "8e36d82b3a4da3d71e6ad51aafe259e51468e6246e4cae46eb71773b7af0ece5",
-  "native_runtime_semantics": "No real sound provider attribution, port engine-host proof, household actor/name/family/heir binding or native timer delivery established",
-  "native_tests": "NOT_RUN_FOR_ALPHA08",
+  "native_milestones": [
+    "launch",
+    "fresh_campaign",
+    "save",
+    "end_turn",
+    "reload_identified_save"
+  ],
+  "native_tests": "NOT_RUN_FOR_ALPHA09",
   "next_cycle_open": false,
-  "outcome": "RECEIVING_HANDOFF_AND_FIVE_INACTIVE_PREVIEWS",
+  "outcome": "ASSEMBLY_ROLLBACK_CONTRACT_AND_FIVE_HELD_RECEIPTS",
+  "physical_readiness": "No deployable updater admitted; fresh complete installed before/readback, streams/protection, capacity, exact engine/config and later action authority still required",
   "provider_map_pin": {
     "bytes": 20526,
     "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7"
   },
   "publication_authorized": false,
   "runtime_change_selected": false,
-  "schema": "dlva-alpha08-combined-source-review/1",
+  "runtime_delta": "Only retained Alpha06 two distinct Wasteland table appends (84 bytes total) projected over Source70; no new native data or provider change in Alpha09",
+  "save_template_interpretation": "Original Systems seven-row blank template is source evidence only; optional S1 traceability never adds a sixth owner capability",
+  "schema": "dlva-alpha09-combined-source-review/1",
   "selected_native_epoch": "Alpha 0.6",
   "source_only": true
 }

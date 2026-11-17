@@ -1,0 +1,36 @@
+{
+  "base_commit": "e96e82b0108e099df3657edbe6884262c062cf0a",
+  "base_tree": "a49255f28b92663b9fbf606d27cf36aa2b9becbb",
+  "files": {
+    "validation/assets-audio-smoke-v1/WORKSHEET.md": {
+      "bytes": 9324,
+      "sha256": "d3142174fc653f91d0e868b87e06effa72b99aec62bddc3bac10c5fe9c6546d1"
+    }
+  },
+  "kind": "BLANK_AUDIO_WORKSHEET",
+  "lane": "Assets",
+  "limitations": "No actual provider, closed current error/log destination or audio result; 0.8 attribution hold retained",
+  "native_tests": "NOT_RUN_BY_THIS_ITEM",
+  "original_patch": {
+    "bytes": 9711,
+    "sha256": "dd11d5bff8bfd97d0ef73e32f8761870fec3518fa576ddfc1884c56ac4d63d3f"
+  },
+  "receiving_checks": "Single exact text reviewed and patch/inverse verified; no unit or native tests claimed",
+  "receiving_document_only_changes": {
+    "validation/assets-audio-smoke-v1/WORKSHEET.md": {
+      "after": {
+        "bytes": 9324,
+        "sha256": "d3142174fc653f91d0e868b87e06effa72b99aec62bddc3bac10c5fe9c6546d1"
+      },
+      "before": {
+        "bytes": 9352,
+        "sha256": "d6793d8c7c34c103fa96f81571e416a60d5cfdd8302e5da36ec6334ec6cc2b4d"
+      },
+      "reason": "Remove producer-local workspace/checkout provenance from the selected source document; original handoff preserved outside candidate; implementation unchanged"
+    }
+  },
+  "runtime_change_selected": false,
+  "schema": "dlva-alpha09-exact-lane-receiving/1",
+  "selected_outcome": "HELD_REFERENCE_OR_INACTIVE_PREVIEW_ONLY",
+  "transport_format": "gzip"
+}

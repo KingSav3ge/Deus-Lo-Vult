@@ -1,3 +1,17 @@
+# Current development review: Alpha 0.9
+
+Alpha 1.0 preparation only: exact two-table Wasteland assembly/rollback proof,
+blank Map/Assets/Systems evidence worksheets, inactive Novgorod chronology and
+held Mosul succession audit. All 414 native bodies, 40 provider routes and the
+Summer1180/timescale0.50 epoch remain byte-exact. No event, actor, calendar,
+audio, geometry or installed update is admitted. The five owner capabilities
+remain launch, fresh campaign, save, end turn and reload of the identified save;
+an extra post-turn save is traceability only. Source sync, physical deployment
+method/release and native QA remain separate, with full independent source
+validation and Root approval held. No intermediate game installation or new
+game copy. See integration/alpha09-alpha10-candidate-v1/PLAN.md and the exact
+CURRENT-REVIEW-ITERATION.json. Earlier sections below are historical records.
+
 # Current development review: Alpha 0.8
 
 `CURRENT-REVIEW-ITERATION.json` selects an exact receiving handoff/runbook and

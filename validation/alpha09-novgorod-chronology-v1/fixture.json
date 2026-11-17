@@ -1,0 +1,101 @@
+{
+  "schema": "dlva-novgorod-chronology-preview/1",
+  "base_commit": "e96e82b0108e099df3657edbe6884262c062cf0a",
+  "base_tree": "a49255f28b92663b9fbf606d27cf36aa2b9becbb",
+  "calendar": "historical_Julian_label_no_conversion",
+  "opening": "1180-04-14",
+  "status": "OFFLINE_REVIEW_ONLY",
+  "opening_context": "Mstislav Rostislavich; historical design, not a binding of the scene placeholder",
+  "events": [
+    {
+      "id": "mstislav_death",
+      "historical_date": "1180-06-14",
+      "played_turn": 1,
+      "interval_index": 0,
+      "office": "prince",
+      "kind": "death",
+      "person": "Mstislav Rostislavich"
+    },
+    {
+      "id": "vladimir_seating",
+      "historical_date": "1180-08-17",
+      "played_turn": 2,
+      "interval_index": 1,
+      "office": "prince",
+      "kind": "invited_seating",
+      "person": "Vladimir Sviatoslavich"
+    }
+  ],
+  "invitation": {
+    "sequence": [
+      "mstislav_death",
+      "novgorod_invitation_to_svyatoslav_for_son",
+      "vladimir_seating"
+    ],
+    "historical_date": null,
+    "inherited_heir": false
+  },
+  "intervening_authority": {
+    "appointed_caretaker": null,
+    "continuous_incumbency_claim": false
+  },
+  "civic_turnover": {
+    "office": "posadnik",
+    "from": "Zavid",
+    "to": "Mikhalko Stepanich",
+    "historical_date": null,
+    "played_turn": null,
+    "independent_of_princely_succession": true
+  },
+  "native": {
+    "actor_binding": null,
+    "slot_binding": null,
+    "runtime_event_delivery": false,
+    "execute": false
+  },
+  "source_scene_placeholder": {
+    "faction": "novgorod",
+    "name": "Aleksandr",
+    "age": 35,
+    "historical_identity": null,
+    "exact_header": "character\tAleksandr, named character, male, leader, age 35, x 2682, y 1243"
+  },
+  "inputs": {
+    "preview/systems/fixed-quarter-calendar-v1/fixed_quarter_calendar.py": {
+      "bytes": 4776,
+      "sha256": "68f5ff89f148aa505567e374817283e01fa0fd8a93865044c8fbdf5192c7930a"
+    },
+    "preview/systems/fixed-quarter-calendar-v1/CONTRACT.json": {
+      "bytes": 2597,
+      "sha256": "b0b624411db1b6a6992d3e93f15637e69041675e95b689b4210f1bc7ef183817"
+    },
+    "authoring/current-source36/data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+      "bytes": 536290,
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    },
+    "authoring/current-source36/data/world/maps/campaign/Ascendance_Editing/descr_strat.txt": {
+      "bytes": 72091,
+      "sha256": "0de1582081d44153ef80f0810cfb8c85d402b32ec18a52b7cd0d7cbaea539fa8"
+    },
+    "config/dlva-1180-opening-reference.json": {
+      "bytes": 869,
+      "sha256": "2368daeb1ca7f36593e242bfbb8372b4643933d11798d83225b8e914576d5d08"
+    }
+  },
+  "evidence": {
+    "requested_pdf": "https://m.bigenc.ru/vault/18fe1418f64aebc14ef364a4bddcee89.pdf",
+    "locator": "older recension, annal 6688, folio 43",
+    "requested_pdf_read": false,
+    "requested_pdf_access": "web open 502; executor tunnel 403; zero PDF bytes received",
+    "read_transcription": "https://saintsofiavnovg.ru/Первая-летопись-ст-извода-2/",
+    "read_locator": "older recension (Synodal list), annal 6688, between folio markers 43 and 43 verso",
+    "supports": "death day; invitation to Svyatoslav for his son; seating day; separate undated Zavid to Mikhalko posadnik turnover",
+    "facsimile_collation_complete": false
+  },
+  "limitations": [
+    "Historical days remain interior dates, not Jul1/Oct1 substitutions.",
+    "Turn numbers are one-based played intervals; Systems adapted indices are zero-based.",
+    "No illness date, invitation date, exact civic day, intervening caretaker or inherited heir is asserted.",
+    "No native callback, historical actor binding, effect delivery or save persistence is implemented."
+  ]
+}

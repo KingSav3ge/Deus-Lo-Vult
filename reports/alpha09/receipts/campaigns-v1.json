@@ -1,0 +1,48 @@
+{
+  "base_commit": "e96e82b0108e099df3657edbe6884262c062cf0a",
+  "base_tree": "a49255f28b92663b9fbf606d27cf36aa2b9becbb",
+  "files": {
+    "validation/alpha09-novgorod-chronology-v1/HANDOFF.md": {
+      "bytes": 3400,
+      "sha256": "4df9d409d270ae506633f73f584c6dbdc35a382b06c9445e6c4d12a1b77db088"
+    },
+    "validation/alpha09-novgorod-chronology-v1/chronology.py": {
+      "bytes": 2899,
+      "sha256": "df0a997fe1e76835f1a2a6c1b571dd763be365b2b45549c7ddd5f75f1c1b0667"
+    },
+    "validation/alpha09-novgorod-chronology-v1/fixture.json": {
+      "bytes": 3793,
+      "sha256": "048f7bcb2df0a6f56a57906fa9a03cf8931ab2e32befb2e3a1f85bb7bd20bd98"
+    },
+    "validation/alpha09-novgorod-chronology-v1/test_chronology.py": {
+      "bytes": 4211,
+      "sha256": "cbd9768888f0370367be8208dfef1366c610aa8e6aac5ab1cff62f3880633fda"
+    }
+  },
+  "kind": "INACTIVE_NOVGOROD_CHRONOLOGY_PREVIEW",
+  "lane": "Campaigns",
+  "limitations": "June14 death in played turn1, Aug17 invited seating in turn2, undated civic turnover; no actor binding/event; requested PDF not read, manuscript collation remains held",
+  "native_tests": "NOT_RUN_BY_THIS_ITEM",
+  "original_patch": {
+    "bytes": 15620,
+    "sha256": "7d08902f01d30c434dcdc9be8d28075a01a7234e6cc8c63bb84f24b633380372"
+  },
+  "receiving_checks": "Independent 14 tests passed and five selected source pins matched; patch/inverse exact",
+  "receiving_document_only_changes": {
+    "validation/alpha09-novgorod-chronology-v1/HANDOFF.md": {
+      "after": {
+        "bytes": 3400,
+        "sha256": "4df9d409d270ae506633f73f584c6dbdc35a382b06c9445e6c4d12a1b77db088"
+      },
+      "before": {
+        "bytes": 3480,
+        "sha256": "f549aca4d65be6ee6b9d0b5c15a4ebf8c56140d14953b168e3d0497b7dca8dd9"
+      },
+      "reason": "Remove producer-local workspace/checkout provenance from the selected source document; original handoff preserved outside candidate; implementation unchanged"
+    }
+  },
+  "runtime_change_selected": false,
+  "schema": "dlva-alpha09-exact-lane-receiving/1",
+  "selected_outcome": "HELD_REFERENCE_OR_INACTIVE_PREVIEW_ONLY",
+  "transport_format": "gzip"
+}

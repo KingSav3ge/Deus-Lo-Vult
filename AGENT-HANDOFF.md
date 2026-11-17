@@ -226,3 +226,15 @@ Alpha06 native bodies, runtime provider routes, historical guards, importer and
 both descriptions remain byte-exact. No native attribution or adoption follows.
 Full independent combined verification and Root approval are held. Source sync
 only; no intermediate installation, launch, save/cache changes or next cycle.
+
+## Alpha 0.9 source-only Alpha 1.0 preparation - Integration
+Exact base e96e82b0108e099df3657edbe6884262c062cf0a / a49255f28b92663b9fbf606d27cf36aa2b9becbb.
+One Integration item: exact retained two-table expected patch/inverse and later
+assembly/rollback contract. Five lane handoffs received as inactive evidence or
+previews. Two producer-local documentation locators replaced with path-relative
+provenance; original packet pins and exact documentary deltas are in receipts.
+No implementation bytes were redacted or reconstructed. Original seven-row QA
+template is inactive; optional extra save is traceability, and the requested
+identified save must actually reload. Historical guards and all native/provider
+pins remain exact. No deployable updater or native authority follows. Await
+independent full review and Root approval; no intermediate install/next cycle.

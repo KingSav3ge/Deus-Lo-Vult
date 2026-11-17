@@ -1,0 +1,136 @@
+{
+  "schema": "dlva-held-mosul-succession-fixture/1",
+  "base_commit": "e96e82b0108e099df3657edbe6884262c062cf0a",
+  "base_tree": "a49255f28b92663b9fbf606d27cf36aa2b9becbb",
+  "branch": "codex/alpha08-source-sync-20261117",
+  "selected_native_epoch": "Alpha 0.6",
+  "native_input_pins": {
+    "scene": {
+      "bytes": 536290,
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    },
+    "crosswalk": {
+      "bytes": 1096498,
+      "sha256": "2ff14bfaf732423d78d0412df0fca894049aa1274f654e8a6745570bf5db5283"
+    },
+    "regions": {
+      "bytes": 473920,
+      "sha256": "f7ef914f8dc8a77733356791dc3a00c5ca4cb22a2c545e73f536896cfa51fc82"
+    }
+  },
+  "crosswalk_git_blob_sha": "4b94ac29085d95d07db34fd410cd937cc9ea97d8",
+  "mosul": {
+    "native_owner": "zengids_mosul",
+    "section_pin": {
+      "bytes": 703,
+      "sha256": "cc37f0136f54a670b2c763ccf2c4e82ed52f3bdebf9b0c22a5e7a3ac1fa0af2e"
+    },
+    "actors": [
+      {
+        "header": "character\tAbi, named character, male, leader, age 35, x 3035, y 863",
+        "byte_offset": 535528,
+        "line": 31003,
+        "header_pin": {
+          "bytes": 67,
+          "sha256": "1d50a23e47550d3c704392b53d3158aa2b591dfff0a5db04e597e68b7b04378f"
+        },
+        "record_pin": {
+          "bytes": 124,
+          "sha256": "25474a12ce47f7a8d23f0cb3771c38a91cc38a24327e2752be47194d26758cac"
+        }
+      },
+      {
+        "header": "character\tAli, general, male, age 20, x 3060, y 848",
+        "byte_offset": 535652,
+        "line": 31007,
+        "header_pin": {
+          "bytes": 51,
+          "sha256": "8350131db74b9e4a9feeeb94573a2ffd61ec08d8f4e8dba85695e83a63d6730b"
+        },
+        "record_pin": {
+          "bytes": 105,
+          "sha256": "2bddc8e0ee53f25c5b9cc05e2e7a4f22d6b12b922ef4572daeef7e2d9d26f967"
+        }
+      }
+    ],
+    "historical_equivalence_of_Abi": null,
+    "actor_or_flag_change": null
+  },
+  "cizre": {
+    "source_index": 419,
+    "region": "Cizre_Province",
+    "scene_native_owner": "slave",
+    "scene_creator": "mongols",
+    "base_faction_field": "mongols",
+    "crosswalk_owner": "",
+    "scene_settlement_pin": {
+      "bytes": 185,
+      "sha256": "5cd438151078cd195a12e1063dedce2b76943e9747b4614b752e78622db889c2"
+    },
+    "selected_historical_owner": null,
+    "grant_possession_date": null
+  },
+  "historical_roles": {
+    "Sayf al-Din Ghazi II": {
+      "role": "incumbent Mosul ruler until reported death",
+      "death_hijri": "3 Safar 576 AH",
+      "death_source_date": "1180-06-29",
+      "date_source": "TDV",
+      "source_actor_binding": null
+    },
+    "Izz al-Din Masud": {
+      "relationship_to_Ghazi_II": "brother",
+      "life_stage": "adult",
+      "role": "succeeds to Mosul rulership after Ghazi II",
+      "numeric_age": null,
+      "source_actor_binding": null
+    },
+    "Mujahid al-Din Qaymaz": {
+      "role": "administrator and manager of state affairs; care of the sons",
+      "is_dynastic_successor_to_Mosul": false,
+      "source_actor_binding": null
+    },
+    "Muizz al-Din Sanjar Shah": {
+      "relationship_to_Ghazi_II": "son",
+      "reported_age_at_final_illness_arrangement": 12,
+      "opening_age": null,
+      "role": "separate reported grant of Jazirat Ibn Umar / Cizre and its castles",
+      "is_selected_successor_to_Mosul": false,
+      "source_actor_binding": null,
+      "exact_possession_date": null
+    }
+  },
+  "sources": {
+    "IBN576": {
+      "url": "https://islamweb.net/ar/library/content/126/3136/",
+      "locator": "al-Kamil, year576AH, p446 death of Sayf al-Din and succession of his brother; final-illness arrangement and concluding administration passage",
+      "access": "Web reader failed; direct public HTTPS returned200 and chapter text was actually read",
+      "raw_html_pin": {
+        "bytes": 758330,
+        "sha256": "34e9580f5e1e40f188ee43dce187148dd445e9ee564783b587b57edd295e23fc"
+      },
+      "scope": "No independent manuscript collation or Gregorian conversion"
+    },
+    "TDV": {
+      "url": "https://islamansiklopedisi.org.tr/seyfeddin-gazi-ii",
+      "author": "Gulay Ogun Bezer",
+      "locator": "2009, volume37 pp31-32; final chronology and preceding1176 appointments paragraphs",
+      "access": "Readable institutional specialist article",
+      "scope": "Published June29 date used as supplied; no exact Cizre possession date inferred"
+    }
+  },
+  "historical_transition_not_engine_event": true,
+  "historical_to_native_actor_map": null,
+  "native_heir_payload": null,
+  "native_family_payload": null,
+  "ownership_component": null,
+  "status": "HELD_AUDIT_FIXTURE_NOT_IMPLEMENTATION",
+  "limits": {
+    "create_actor": false,
+    "repurpose_actor": false,
+    "reflag_actor": false,
+    "assign_ownership": false,
+    "native_day_conversion": false,
+    "native_result_claim": false
+  }
+}

@@ -26,10 +26,11 @@ def review07_dispatch(metadata):
     return value
 
 REVIEW08={'schema': 'dlva-source-review-iteration/2', 'label': 'Alpha 0.8', 'base': '72db2b1d42fb2113d8364f89bd89389d7325e8aa', 'base_tree': '4a6d801637bd3961323cbef44b5e2d145d9fe51c', 'index': 'CURRENT-REVIEW-ITERATION.json', 'source_only': True, 'selected_native_epoch': 'Alpha 0.6'}
+REVIEW09={'schema': 'dlva-source-review-iteration/3', 'label': 'Alpha 0.9', 'base': 'e96e82b0108e099df3657edbe6884262c062cf0a', 'base_tree': 'a49255f28b92663b9fbf606d27cf36aa2b9becbb', 'index': 'CURRENT-REVIEW-ITERATION.json', 'source_only': True, 'selected_native_epoch': 'Alpha 0.6'}
 def review_iteration_dispatch(metadata):
     value=metadata.get('review_iteration')
     if value is None or value==REVIEW07:return review07_dispatch(metadata)
-    require(value==REVIEW08,'Wrong source review iteration successor dispatch')
+    require(value in (REVIEW08,REVIEW09),'Wrong source review iteration successor dispatch')
     return value
 
 def alpha06_dispatch(metadata):
@@ -135,6 +136,10 @@ def inspect(root):
             require(receipt['lane']==lane and receipt['base_commit']==REVIEW07['base']and receipt['base_tree']==REVIEW07['base_tree']and receipt['selected_outcome']=='EVIDENCE_ONLY_HOLDS_RETAINED'and receipt['source_paths_changed']==[]and receipt['runtime_change_selected']is False and receipt['native_tests']=='NOT_RUN_BY_THIS_ITEM','Review receipt scope/context differs')
     if metadata.get('review_iteration')==REVIEW08:
         spec=importlib.util.spec_from_file_location('selected_alpha08_review',root/'tools/alpha08_review.py')
+        extension=importlib.util.module_from_spec(spec);spec.loader.exec_module(extension)
+        extension.review(metadata,payload)
+    if metadata.get('review_iteration')==REVIEW09:
+        spec=importlib.util.spec_from_file_location('selected_alpha09_review',root/'tools/alpha09_review.py')
         extension=importlib.util.module_from_spec(spec);spec.loader.exec_module(extension)
         extension.review(metadata,payload)
     return metadata,manifest,payload,counts
