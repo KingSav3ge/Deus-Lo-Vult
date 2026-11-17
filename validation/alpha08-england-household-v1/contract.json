@@ -1,0 +1,210 @@
+{
+  "schema": "dlva-england-two-person-identity-name-contract/1",
+  "base_commit": "72db2b1d42fb2113d8364f89bd89389d7325e8aa",
+  "base_tree": "4a6d801637bd3961323cbef44b5e2d145d9fe51c",
+  "branch": "codex/alpha07-source-sync-20261117",
+  "selected_native_epoch": "Alpha 0.6",
+  "historical_design_only": "1180-04-14",
+  "input_pins": {
+    "scene": {
+      "bytes": 536290,
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    },
+    "pool": {
+      "bytes": 336945,
+      "sha256": "aaa206f0b33063e330add9310e57f66097238ea8ba2dbf42f35ec64301852c0e"
+    },
+    "root_dictionary": {
+      "bytes": 618554,
+      "sha256": "8448a077609696c80354882476df4665de43098d6fa4fe8d82ecf4c196dbd83d"
+    },
+    "english_dictionary": {
+      "bytes": 618554,
+      "sha256": "8448a077609696c80354882476df4665de43098d6fa4fe8d82ecf4c196dbd83d"
+    }
+  },
+  "existing_leader": {
+    "name": "Henry of_Normandy",
+    "kind": "named character",
+    "leader": true,
+    "heir": false,
+    "age": 47,
+    "xy": [
+      2330,
+      1127
+    ],
+    "header": "character\tHenry of_Normandy, named character, male, leader, age 47, x 2330, y 1127",
+    "source_line": 2787,
+    "byte_offset": 39594,
+    "record_pin": {
+      "bytes": 437,
+      "sha256": "5ff165bc0a4ab40a5d746bfe0164e9654ba90d24befc9387ee93935d67590de8"
+    },
+    "header_pin": {
+      "bytes": 82,
+      "sha256": "1efa2e4e3f65702fd0375684a6b55d34b6c69ffeb5835439690dc8d361ec75b8"
+    },
+    "unit_records": 7
+  },
+  "prior_unbound_henrys": [
+    {
+      "name": "Henry",
+      "kind": "general",
+      "leader": false,
+      "heir": false,
+      "age": 30,
+      "xy": [
+        2342,
+        1146
+      ],
+      "header": "character\tHenry, general, male, age 30, x 2342, y 1146",
+      "source_line": 2809,
+      "byte_offset": 40349,
+      "record_pin": {
+        "bytes": 105,
+        "sha256": "43b5d96dd4b005629949f97b0ac3bbcf3a66f540feca08ab7fc0ac7da7d4482f"
+      },
+      "header_pin": {
+        "bytes": 54,
+        "sha256": "ae939d2b863a6cc3c35787ecb53e418b1e55dc86238470d6bb3bcfa3ca19dc5c"
+      },
+      "unit_records": 1
+    },
+    {
+      "name": "Henry",
+      "kind": "general",
+      "leader": false,
+      "heir": false,
+      "age": 30,
+      "xy": [
+        2277,
+        1184
+      ],
+      "header": "character\tHenry, general, male, age 30, x 2277, y 1184",
+      "source_line": 2834,
+      "byte_offset": 41026,
+      "record_pin": {
+        "bytes": 105,
+        "sha256": "d139cec211a2caa6885f795d8a185cac2bb54291fde774b11c72e130b7d8640a"
+      },
+      "header_pin": {
+        "bytes": 54,
+        "sha256": "a97029e11d05181875534e7ce9659e2ee97a5968e928d8907f7d4e9a585528da"
+      },
+      "unit_records": 1
+    },
+    {
+      "name": "Henry",
+      "kind": "general",
+      "leader": false,
+      "heir": false,
+      "age": 30,
+      "xy": [
+        2358,
+        1091
+      ],
+      "header": "character\tHenry, general, male, age 30, x 2358, y 1091",
+      "source_line": 2858,
+      "byte_offset": 41657,
+      "record_pin": {
+        "bytes": 149,
+        "sha256": "707244037a07379e61e01ff8a36e7161655cb77d090f41a918726b88f1233aab"
+      },
+      "header_pin": {
+        "bytes": 54,
+        "sha256": "61d5051ebebad57cdf405529ef2b682450142bf87f288402093c4d8bd803a078"
+      },
+      "unit_records": 2
+    }
+  ],
+  "legacy_dictionary_witness": {
+    "Henry": {
+      "occurrences": 9,
+      "distinct_values": [
+        "Henry"
+      ],
+      "lines": [
+        5270,
+        5271,
+        14023,
+        14024,
+        14025,
+        14026,
+        14027,
+        14028,
+        14029
+      ]
+    },
+    "of_Normandy": {
+      "occurrences": 2,
+      "distinct_values": [
+        "of Normandy"
+      ],
+      "lines": [
+        8323,
+        8324
+      ]
+    },
+    "Plantagenet": {
+      "occurrences": 2,
+      "distinct_values": [
+        "Plantagenet"
+      ],
+      "lines": [
+        9262,
+        9263
+      ]
+    }
+  },
+  "people": [
+    {
+      "claim_id": "ENG-01",
+      "historical_person": "Henry II",
+      "role": "senior reigning king",
+      "age_on_design_day": 47,
+      "observed_native_name": "Henry of_Normandy",
+      "approved_new_native_name": null,
+      "source_actor_binding": "EXISTING_REVIEWED_LEADER_CONTEXT_ONLY",
+      "new_native_heir_flag": null
+    },
+    {
+      "claim_id": "ENG-02",
+      "historical_person": "Henry the Young King",
+      "role": "historically crowned junior king; intended successor context, not the senior monarch",
+      "age_on_design_day": 25,
+      "observed_native_name": null,
+      "candidate_native_name_for_preview_only": "Henry Plantagenet",
+      "candidate_convention": "Prior unadmitted diagnostic disambiguator using existing tokens; not certified contemporary surname usage or a selected production name",
+      "approved_new_native_name": null,
+      "source_actor_binding": null,
+      "new_native_heir_flag": null
+    }
+  ],
+  "historical_father_son_context": {
+    "parent_claim": "ENG-01",
+    "child_claim": "ENG-02",
+    "native_relative_line": null,
+    "scope": "Historical relationship metadata only; no third household actor or serialized graph is proposed"
+  },
+  "target_status": "HELD_NO_NATIVE_CHANGE",
+  "provider_rules": {
+    "pool_is_effective_localization": false,
+    "legacy_witness_is_current_provider": false,
+    "repeated_identical_keys_prove_engine_precedence": false,
+    "dictionary_paths_expected_for_future_receiving": [
+      "data/text/names.txt",
+      "data/text/english/names.txt"
+    ],
+    "missing_current_evidence": "Exact effective names text/cache provider pins and launch-language/precedence contract; no new transfer or native test requested here"
+  },
+  "limits": {
+    "native_scene_change": false,
+    "native_name_change": false,
+    "placeholder_repurpose": false,
+    "heir_flag_admission": false,
+    "family_serialization": false,
+    "historical_location_selected": false,
+    "bodyguard_or_wage_change": false,
+    "runtime_qualification": false
+  }
+}

@@ -1,3 +1,14 @@
+# Current development review: Alpha 0.8
+
+`CURRENT-REVIEW-ITERATION.json` selects an exact receiving handoff/runbook and
+five inactive offline previews. All 414 selected native bodies and the 40-route
+provider map remain Alpha 0.6, byte-exact. Jerusalem prose, the April14 fixed
+quarters, junior-Henry household, real sound attribution and actual port mode
+are held. No intermediate game installation is requested. Full source review,
+Root approval and coordinated source sync precede any later cycle. This is
+not native qualification. See `integration/alpha08-receiving-handoff-v1/RUNBOOK.md`.
+The following Alpha07 section is retained historical checkpoint documentation.
+
 # Current development review: Alpha 0.7
 
 `CURRENT-REVIEW-ITERATION.json` selects the receiving preflight and five

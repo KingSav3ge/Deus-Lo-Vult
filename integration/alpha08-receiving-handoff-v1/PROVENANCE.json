@@ -1,0 +1,48 @@
+{
+  "git": {
+    "distribution_witness": "Existing executor tool; no dpkg owner for this path; no signed build attestation claimed",
+    "sha256": "8a2ae22e7898e163330a96319b541f92ed6f90fc87576414f72c5a89aa1dc352",
+    "version": "2.52.0"
+  },
+  "git_lfs": {
+    "actual_binary_md5": "ab8fc92e630301275b77fbba353deec2",
+    "binary_package_record_match": true,
+    "binary_sha256": "95795bacd7040d12e1d510309ea8abfe8d3007ff60b7d996af0df19298096fb8",
+    "package": "git-lfs",
+    "package_db_binary_md5": "ab8fc92e630301275b77fbba353deec2",
+    "package_homepage": "https://git-lfs.github.com/",
+    "package_status": "install ok installed",
+    "package_version": "3.6.1-1+deb13u1",
+    "platform": "linux amd64",
+    "reported_go_version": "1.24.4",
+    "trust_limit": "Local package database witness, not independent upstream binary/signature authentication",
+    "version": "3.6.1",
+    "whole_package_verify": "Documentation/manpage omissions reported; not treated as whole-package clean"
+  },
+  "no_tool_install_upgrade_download_or_auth_change": true,
+  "official_documentation": [
+    "https://github.com/git-lfs/git-lfs/blob/v3.6.1/docs/man/git-lfs-install.adoc",
+    "https://github.com/git-lfs/git-lfs/blob/v3.6.1/docs/man/git-lfs-config.adoc"
+  ],
+  "schema": "dlva-alpha08-git-lfs-provenance/1",
+  "scope": "Cloud tool/config and synthetic-isolation evidence; not source/native admission",
+  "source_config_observation": {
+    "effective_hooks_path_override": null,
+    "effective_lfs_storage_override": null,
+    "filters": {
+      "filter.lfs.clean": "git-lfs clean -- %f",
+      "filter.lfs.process": "git-lfs filter-process",
+      "filter.lfs.required": "true",
+      "filter.lfs.smudge": "git-lfs smudge -- %f"
+    },
+    "origin_role": "source-repository Git config",
+    "scope": "local"
+  },
+  "synthetic_proof": {
+    "path": "ISOLATION-PROBE.json",
+    "pin": {
+      "bytes": 5305,
+      "sha256": "9268cbd8e0726d10ee521d6328c54f2556936017449125987e54bb5b8d1deccf"
+    }
+  }
+}

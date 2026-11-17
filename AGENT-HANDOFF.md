@@ -216,3 +216,13 @@ remain exact. Calendar evidence agrees on July14 versus July1 alternatives;
 neither is a native selection. No sound/map/family patch, publication, MSI,
 installation, save/cache change, native QA or Alpha 0.8. All receipt custody and
 remaining gates are explicit in CURRENT-REVIEW-ITERATION.json.
+
+## Alpha 0.8 combined inactive source review - Integration
+Exact base: 72db2b1d42fb2113d8364f89bd89389d7325e8aa / 4a6d801637bd3961323cbef44b5e2d145d9fe51c.
+One Integration item: exact minimal receiving transport/runbook, actual stock LFS
+configuration/provenance and disposable synthetic metadata proof. Five exact
+lane implementations received and replayed as inactive offline previews. All
+Alpha06 native bodies, runtime provider routes, historical guards, importer and
+both descriptions remain byte-exact. No native attribution or adoption follows.
+Full independent combined verification and Root approval are held. Source sync
+only; no intermediate installation, launch, save/cache changes or next cycle.

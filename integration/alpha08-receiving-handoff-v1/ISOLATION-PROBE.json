@@ -1,0 +1,237 @@
+{
+  "candidate_source_modified": false,
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "init",
+        "--quiet",
+        "--template=ISOLATED_EMPTY_TEMPLATE"
+      ],
+      "changed_existing_hooks": [],
+      "created_hooks": [],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "--local",
+        "filter.lfs.clean",
+        "git-lfs clean -- %f"
+      ],
+      "changed_existing_hooks": [],
+      "created_hooks": [],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "--local",
+        "filter.lfs.smudge",
+        "git-lfs smudge -- %f"
+      ],
+      "changed_existing_hooks": [],
+      "created_hooks": [],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "--local",
+        "filter.lfs.process",
+        "git-lfs filter-process"
+      ],
+      "changed_existing_hooks": [],
+      "created_hooks": [],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "--local",
+        "filter.lfs.required",
+        "true"
+      ],
+      "changed_existing_hooks": [],
+      "created_hooks": [],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        ".gitattributes",
+        "sample.fixture"
+      ],
+      "changed_existing_hooks": [],
+      "created_hooks": [
+        "post-checkout",
+        "post-commit",
+        "post-merge",
+        "pre-push"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "git",
+        "commit",
+        "--quiet",
+        "-m",
+        "Synthetic Git LFS local proof"
+      ],
+      "changed_existing_hooks": [],
+      "created_hooks": [],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "changed_existing_hooks": [],
+      "created_hooks": [],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "git",
+        "lfs",
+        "install",
+        "--local"
+      ],
+      "changed_existing_hooks": [],
+      "created_hooks": [],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "git",
+        "lfs",
+        "env"
+      ],
+      "changed_existing_hooks": [],
+      "created_hooks": [],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--absolute-git-dir"
+      ],
+      "changed_existing_hooks": [],
+      "created_hooks": [],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--git-common-dir"
+      ],
+      "changed_existing_hooks": [],
+      "created_hooks": [],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "--show-scope",
+        "--show-origin",
+        "--get-regexp",
+        "^(filter\\.lfs\\.(clean|smudge|process|required)|core\\.hookspath|lfs\\.storage)$"
+      ],
+      "changed_existing_hooks": [],
+      "created_hooks": [],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "git",
+        "--version"
+      ],
+      "changed_existing_hooks": [],
+      "created_hooks": [],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "git",
+        "lfs",
+        "version"
+      ],
+      "changed_existing_hooks": [],
+      "created_hooks": [],
+      "rc": 0
+    }
+  ],
+  "effective_filter_config": [
+    "filter.lfs.clean git-lfs clean -- %f",
+    "filter.lfs.smudge git-lfs smudge -- %f",
+    "filter.lfs.process git-lfs filter-process",
+    "filter.lfs.required true"
+  ],
+  "git_version": "git version 2.52.0",
+  "gitdir_and_lfs_paths_inside_synthetic_job": true,
+  "gitdir_equals_common_dir": true,
+  "hooks_after_clean": {
+    "post-checkout": {
+      "bytes": 360,
+      "sha256": "8d606e58cce98604696a4abcf3ae1ebde6f9f31ac72bb0d44e2444cc39f26030"
+    },
+    "post-commit": {
+      "bytes": 356,
+      "sha256": "f3eb4d1f62924c09d481a0563a84b158c66eb2feb3431cfdb3e6760aab4d661d"
+    },
+    "post-merge": {
+      "bytes": 354,
+      "sha256": "cecb594e8fa65831654fc95e96db9f1249e09c52810c6fbb2b428280aac22158"
+    },
+    "pre-push": {
+      "bytes": 350,
+      "sha256": "a52d0510d0f8c75e27852156ec6f7791f0d8ed65fc58fcc368dd1de0a60a1d74"
+    }
+  },
+  "hooks_after_explicit_install": {
+    "post-checkout": {
+      "bytes": 360,
+      "sha256": "8d606e58cce98604696a4abcf3ae1ebde6f9f31ac72bb0d44e2444cc39f26030"
+    },
+    "post-commit": {
+      "bytes": 356,
+      "sha256": "f3eb4d1f62924c09d481a0563a84b158c66eb2feb3431cfdb3e6760aab4d661d"
+    },
+    "post-merge": {
+      "bytes": 354,
+      "sha256": "cecb594e8fa65831654fc95e96db9f1249e09c52810c6fbb2b428280aac22158"
+    },
+    "pre-push": {
+      "bytes": 350,
+      "sha256": "a52d0510d0f8c75e27852156ec6f7791f0d8ed65fc58fcc368dd1de0a60a1d74"
+    }
+  },
+  "hooks_match_existing_standard_source_hooks": true,
+  "isolated_global_unchanged": true,
+  "lfs_paths": {
+    "LocalGitDir": "receiver/.git",
+    "LocalGitStorageDir": "receiver/.git",
+    "LocalMediaDir": "receiver/.git/lfs/objects",
+    "LocalWorkingDir": "receiver",
+    "TempDir": "receiver/.git/lfs/tmp"
+  },
+  "lfs_version": "git-lfs/3.6.1 (GitHub; linux amd64; go 1.24.4)",
+  "network_commands": 0,
+  "new_game_or_donor_bodies": false,
+  "schema": "dlva-alpha08-stock-lfs-isolation-proof/1",
+  "scope": "SYNTHETIC_LOCAL_REPOSITORY_ONLY_NO_CANDIDATE_VERIFICATION",
+  "source_git_config_and_hooks_unchanged": true,
+  "status_porcelain": ""
+}

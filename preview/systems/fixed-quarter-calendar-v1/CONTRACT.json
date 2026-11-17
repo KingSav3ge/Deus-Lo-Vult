@@ -1,0 +1,62 @@
+{
+  "active_source_changes": [],
+  "base_commit": "72db2b1d42fb2113d8364f89bd89389d7325e8aa",
+  "base_tree": "4a6d801637bd3961323cbef44b5e2d145d9fe51c",
+  "boundaries": {
+    "0": "1180-04-14",
+    "1": "1180-07-01",
+    "2": "1180-10-01",
+    "3": "1181-01-01",
+    "4": "1181-04-01"
+  },
+  "calendar": "historical_Julian_label_no_conversion",
+  "existing_june_reference": "Retained byte-exact as a historical control; preview does not alter or replace its module, config or checkpoint schema.",
+  "future_engine_gates": [
+    "Exact global native turn source and measured campaign origin",
+    "Completion/callback semantics, separate from date subtraction",
+    "Same-build season/display and save/reload qualification",
+    "Separately reviewed timer/age/economy adaptation decisions"
+  ],
+  "index_semantics": {
+    "adapted_turn_index_0": "Opening context; no elapsed interval added",
+    "native_turn_index": "Explicit caller-supplied observation, not authenticated",
+    "native_turn_origin": "Required explicit argument, never defaulted",
+    "native_turn_progression_implemented": false,
+    "projection": "adapted_turn_index = native_turn_index - native_turn_origin"
+  },
+  "initial_window_julian_days": 78,
+  "interior_date_lookup": "index_containing_date labels an interval; index_at_boundary strictly refuses interior dates such as July14",
+  "julian_leap_rule": "year divisible by 4, including Julian century years",
+  "namespace": "preview/systems/fixed-quarter-calendar-v1",
+  "native_effects": {
+    "clock_write": false,
+    "economy_application": false,
+    "event_delivery": false,
+    "execute": false,
+    "save_persistence": false,
+    "season_write": false,
+    "timer_or_age_conversion": false
+  },
+  "opening": "1180-04-14",
+  "opening_phase_reference": "Summer 1180",
+  "outcome": "OFFLINE_FIXED_QUARTER_DATE_ADAPTER_ONLY",
+  "runtime_integration": "NOT_IMPLEMENTED_NOT_QUALIFIED",
+  "schema": "dlva-systems-fixed-quarter-preview-contract/1",
+  "subsequent_day": 1,
+  "subsequent_months": [
+    1,
+    4,
+    7,
+    10
+  ],
+  "supported_labels": {
+    "last_boundary_date": "9999-10-01",
+    "last_boundary_index": 35278,
+    "last_complete_window_index": 35277,
+    "last_quarter_lookup_only": "9999-10-01 through 9999-12-31; full window/projection refuses because next boundary exceeds label range",
+    "maximum_year": 9999,
+    "minimum_year": 1
+  },
+  "timer_balance_rule": "78 civil days is descriptive only. No annual flow proration, queue scaling, aging or recruitment/construction conversion follows.",
+  "window_convention": "start_inclusive_end_exclusive"
+}

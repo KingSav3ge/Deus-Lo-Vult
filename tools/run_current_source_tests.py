@@ -18,7 +18,8 @@ def main():
         _,metadata,_=current_authoring.load(root)
         if current_authoring.owner_dispatch(metadata):cohorts.extend(['test_current_owner_context_entrypoint61.py','test_public_owner_proof.py'])
         if current_authoring.alpha06_dispatch(metadata):cohorts.extend(['test_selectable_factions.py','test_alpha06_iteration.py','test_registry_import_alpha06.py'])
-        if current_authoring.review07_dispatch(metadata):cohorts.append('test_alpha07_receiving_preflight.py')
+        if current_authoring.review_iteration_dispatch(metadata):cohorts.append('test_alpha07_receiving_preflight.py')
+        if metadata.get('review_iteration')==current_authoring.REVIEW08:cohorts.extend(['test_alpha08_receiving_handoff.py','test_preview_duplicate_port_receipt.py'])
         results=[];projection=current_authoring.reserved_dispatch(metadata)
         for pattern in cohorts:
             argv=[sys.executable,'-B','-m','unittest','discover','-s',str(root/'tests'),'-p',pattern,'-v']
@@ -54,6 +55,17 @@ def main():
             run=subprocess.run(argv,env=env,capture_output=True,text=True)
             sys.stdout.write(run.stdout);sys.stderr.write(run.stderr)
             results.append({'cohort':name,'exit_code':run.returncode,'scope':'EXACT_SOURCE70_REGISTRY_CONTROL'if name=='source70_registry_control'else'ALPHA06_SOURCE_ONLY_UNCHANGED_SOURCE70_CORE_READSET'})
+    if metadata.get('review_iteration')==current_authoring.REVIEW08:
+        preview_env=env.copy();preview_env['DLVA_ALPHA08_SOURCE_ROOT']=str(root)
+        for name,folder,pattern in [
+            ('alpha08_campaigns_preview','validation/alpha08-jerusalem-prose-preview-v1','test_guard.py'),
+            ('alpha08_assets_synthetic','validation/assets-prebattle-provider-intake-v1','test_prebattle_intake.py'),
+            ('alpha08_factions_held_preview','validation/alpha08-england-household-v1','test_household_preview.py'),
+            ('alpha08_systems_inactive_calendar','preview/systems/fixed-quarter-calendar-v1','test_fixed_quarter_calendar.py')]:
+            argv=[sys.executable,'-I','-S','-B','-m','unittest','discover','-s',str(root/folder),'-p',pattern,'-v']
+            run=subprocess.run(argv,env=preview_env,capture_output=True,text=True)
+            sys.stdout.write(run.stdout);sys.stderr.write(run.stderr)
+            results.append({'cohort':name,'exit_code':run.returncode,'scope':'INACTIVE_OFFLINE_PREVIEW_NOT_NATIVE_ADMISSION'})
     print(json.dumps({'cohorts':results,'native_tests':'NOT_RUN','legacy_tests_not_relabelled_current':True}));return 0 if all(r['exit_code']==0 for r in results) else 1
 
 if __name__=='__main__':raise SystemExit(main())

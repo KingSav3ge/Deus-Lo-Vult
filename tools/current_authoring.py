@@ -25,6 +25,13 @@ def review07_dispatch(metadata):
     require(value is None or value==REVIEW07,'Wrong source review iteration dispatch')
     return value
 
+REVIEW08={'schema': 'dlva-source-review-iteration/2', 'label': 'Alpha 0.8', 'base': '72db2b1d42fb2113d8364f89bd89389d7325e8aa', 'base_tree': '4a6d801637bd3961323cbef44b5e2d145d9fe51c', 'index': 'CURRENT-REVIEW-ITERATION.json', 'source_only': True, 'selected_native_epoch': 'Alpha 0.6'}
+def review_iteration_dispatch(metadata):
+    value=metadata.get('review_iteration')
+    if value is None or value==REVIEW07:return review07_dispatch(metadata)
+    require(value==REVIEW08,'Wrong source review iteration successor dispatch')
+    return value
+
 def alpha06_dispatch(metadata):
     value=metadata.get('alpha06_integration')
     if value is None:
@@ -68,7 +75,7 @@ def load(root):
     require(metadata['native_qualified'] is False and metadata['full_native_input_tree'] is False,'Source qualification broadened')
     owner_dispatch(metadata)
     alpha06=alpha06_dispatch(metadata)
-    review07=review07_dispatch(metadata)
+    review07=review_iteration_dispatch(metadata)
     require((root/'CURRENT-REVIEW-ITERATION.json').is_file()==bool(review07),'Missing/mixed review iteration index')
     require((root/'CURRENT-ITERATION.json').is_file()==alpha06,'Missing/mixed current iteration contract')
     manifest=json.loads((root/MANIFEST).read_bytes());require(manifest['checkpoint_id']==ID,'Mixed source manifest')
@@ -116,7 +123,7 @@ def inspect(root):
     if alpha06_dispatch(metadata):
         spec=importlib.util.spec_from_file_location('selected_alpha06_extension',root/'tools/alpha06_iteration.py');extension=importlib.util.module_from_spec(spec);spec.loader.exec_module(extension)
         extension.review(metadata,manifest,payload,target_map)
-    if review07_dispatch(metadata):
+    if metadata.get('review_iteration')==REVIEW07:
         review=json.loads(payload['CURRENT-REVIEW-ITERATION.json'])
         require(review['schema']=='dlva-alpha07-combined-evidence-review/1'and review['iteration']=='Alpha 0.7'and review['base_commit']==REVIEW07['base']and review['base_tree']==REVIEW07['base_tree'],'Wrong review index context')
         require(review['source_only']is True and review['selected_native_epoch']=='Alpha 0.6'and review['outcome']=='SOURCE_PREFLIGHT_AND_FIVE_EVIDENCE_RECEIPTS_ONLY'and review['runtime_change_selected']is False and review['publication_authorized']is False and review['alpha08_open']is False,'Review authority broadened')
@@ -126,6 +133,10 @@ def inspect(root):
             require(pin(payload[row['path']])==row['pin'],'Review receipt pin differs')
             receipt=json.loads(payload[row['path']])
             require(receipt['lane']==lane and receipt['base_commit']==REVIEW07['base']and receipt['base_tree']==REVIEW07['base_tree']and receipt['selected_outcome']=='EVIDENCE_ONLY_HOLDS_RETAINED'and receipt['source_paths_changed']==[]and receipt['runtime_change_selected']is False and receipt['native_tests']=='NOT_RUN_BY_THIS_ITEM','Review receipt scope/context differs')
+    if metadata.get('review_iteration')==REVIEW08:
+        spec=importlib.util.spec_from_file_location('selected_alpha08_review',root/'tools/alpha08_review.py')
+        extension=importlib.util.module_from_spec(spec);spec.loader.exec_module(extension)
+        extension.review(metadata,payload)
     return metadata,manifest,payload,counts
 
 def materialize_view(root,destination):
