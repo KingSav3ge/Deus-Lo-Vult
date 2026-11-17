@@ -205,3 +205,14 @@ No push/deployment/native result is claimed. Review/test and coordinated
 private-Git/cloud/local source readbacks are pending; do not open next cycle.
 Installed test updates use an exact in-place delta under the sole MSI operator
 after source review and normal game exit; see current in-place authority note.
+
+## Alpha 0.7 combined evidence review - Integration
+Status: isolated review; full candidate validation and Root approval held.
+Baseline: 104282c23f50d43f35bf9962264fcb2863e9383c / 2cf638b429b7390dd2faadab6bb19cd1cb6bbaac.
+One item: exact-base/history/hydration/capacity preflight and five concise
+Root-verified lane receipts. Current native epoch Alpha 0.6, all native bodies,
+runtime provider map, historical proof/registry guards and importer/descriptions
+remain exact. Calendar evidence agrees on July14 versus July1 alternatives;
+neither is a native selection. No sound/map/family patch, publication, MSI,
+installation, save/cache change, native QA or Alpha 0.8. All receipt custody and
+remaining gates are explicit in CURRENT-REVIEW-ITERATION.json.

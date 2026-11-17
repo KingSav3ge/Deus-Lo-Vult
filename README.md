@@ -1,3 +1,14 @@
+# Current development review: Alpha 0.7
+
+`CURRENT-REVIEW-ITERATION.json` selects the receiving preflight and five
+Root-verified evidence-only lane receipts. The selected native authoring epoch
+remains Alpha 0.6: all 414 native bodies and the 40-route provider map are exact.
+The current verifier reports both labels. No April date, family, sound or port
+change is adopted. This review is not published, synced or native-qualified.
+See `integration/alpha07-receiving-preflight-v1/README.md` for fail-closed
+preflight, full source validation and the combined admission gate. No install,
+launch or Alpha 0.8 follows before Root's exact combined review and sync.
+
 # Current review iteration: Alpha 0.6
 
 See CURRENT-ITERATION.json and docs/ALPHA06-INPLACE-TEST-AUTHORITY.md.

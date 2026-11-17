@@ -18,6 +18,7 @@ def main():
         _,metadata,_=current_authoring.load(root)
         if current_authoring.owner_dispatch(metadata):cohorts.extend(['test_current_owner_context_entrypoint61.py','test_public_owner_proof.py'])
         if current_authoring.alpha06_dispatch(metadata):cohorts.extend(['test_selectable_factions.py','test_alpha06_iteration.py','test_registry_import_alpha06.py'])
+        if current_authoring.review07_dispatch(metadata):cohorts.append('test_alpha07_receiving_preflight.py')
         results=[];projection=current_authoring.reserved_dispatch(metadata)
         for pattern in cohorts:
             argv=[sys.executable,'-B','-m','unittest','discover','-s',str(root/'tests'),'-p',pattern,'-v']

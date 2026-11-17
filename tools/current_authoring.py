@@ -19,6 +19,12 @@ PROJECTION={'schema':'dlva-current-reserved-native-owner-dispatch/2',
 PROJECTION_RESULT='RESERVED_NATIVE_OWNER_CONTEXT_VALID_BETA_HELD'
 
 ALPHA06={'baseline': '7a50fc21cf8b380b25a79ffa12e784ce2d4e4ad1', 'contract': 'CURRENT-ITERATION.json', 'label': 'Alpha 0.6', 'schema': 'dlva-alpha06-source-dispatch/1'}
+REVIEW07={'schema': 'dlva-source-review-iteration/1', 'label': 'Alpha 0.7', 'base': '104282c23f50d43f35bf9962264fcb2863e9383c', 'base_tree': '2cf638b429b7390dd2faadab6bb19cd1cb6bbaac', 'index': 'CURRENT-REVIEW-ITERATION.json', 'source_only': True, 'selected_native_epoch': 'Alpha 0.6'}
+def review07_dispatch(metadata):
+    value=metadata.get('review_iteration')
+    require(value is None or value==REVIEW07,'Wrong source review iteration dispatch')
+    return value
+
 def alpha06_dispatch(metadata):
     value=metadata.get('alpha06_integration')
     if value is None:
@@ -62,6 +68,8 @@ def load(root):
     require(metadata['native_qualified'] is False and metadata['full_native_input_tree'] is False,'Source qualification broadened')
     owner_dispatch(metadata)
     alpha06=alpha06_dispatch(metadata)
+    review07=review07_dispatch(metadata)
+    require((root/'CURRENT-REVIEW-ITERATION.json').is_file()==bool(review07),'Missing/mixed review iteration index')
     require((root/'CURRENT-ITERATION.json').is_file()==alpha06,'Missing/mixed current iteration contract')
     manifest=json.loads((root/MANIFEST).read_bytes());require(manifest['checkpoint_id']==ID,'Mixed source manifest')
     for n in ['CURRENT-BUILD.json','repository-manifest.json','manifest-standalone.json']:
@@ -108,6 +116,16 @@ def inspect(root):
     if alpha06_dispatch(metadata):
         spec=importlib.util.spec_from_file_location('selected_alpha06_extension',root/'tools/alpha06_iteration.py');extension=importlib.util.module_from_spec(spec);spec.loader.exec_module(extension)
         extension.review(metadata,manifest,payload,target_map)
+    if review07_dispatch(metadata):
+        review=json.loads(payload['CURRENT-REVIEW-ITERATION.json'])
+        require(review['schema']=='dlva-alpha07-combined-evidence-review/1'and review['iteration']=='Alpha 0.7'and review['base_commit']==REVIEW07['base']and review['base_tree']==REVIEW07['base_tree'],'Wrong review index context')
+        require(review['source_only']is True and review['selected_native_epoch']=='Alpha 0.6'and review['outcome']=='SOURCE_PREFLIGHT_AND_FIVE_EVIDENCE_RECEIPTS_ONLY'and review['runtime_change_selected']is False and review['publication_authorized']is False and review['alpha08_open']is False,'Review authority broadened')
+        require(review['native_binding']==hashlib.sha256(canonical(expected)).hexdigest()and review['provider_map_pin']==pin(payload['reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json']),'Review changed native/provider binding')
+        require(set(review['lane_receipts'])=={'Map','Assets','Factions','Campaigns','Systems'},'Incomplete five-lane receipt set')
+        for lane,row in review['lane_receipts'].items():
+            require(pin(payload[row['path']])==row['pin'],'Review receipt pin differs')
+            receipt=json.loads(payload[row['path']])
+            require(receipt['lane']==lane and receipt['base_commit']==REVIEW07['base']and receipt['base_tree']==REVIEW07['base_tree']and receipt['selected_outcome']=='EVIDENCE_ONLY_HOLDS_RETAINED'and receipt['source_paths_changed']==[]and receipt['runtime_change_selected']is False and receipt['native_tests']=='NOT_RUN_BY_THIS_ITEM','Review receipt scope/context differs')
     return metadata,manifest,payload,counts
 
 def materialize_view(root,destination):
@@ -213,5 +231,5 @@ def verify(root,owner=True):
         'evidence_reference_commit':metadata['evidence_reference_commit'],'logical_source_files':len(payload),
         'logical_source_bytes':sum(len(b) for b in payload.values()),'input_manifest_sha256':pin((root/MANIFEST).read_bytes())['sha256'],
         'logical_body_binding_sha256':hashlib.sha256(canonical({n:pin(b) for n,b in payload.items()})).hexdigest(),
-        'active_native_authoring_root':PROFILE,'active_data_files':len(metadata['active_authoring_data']),'iteration_label':metadata.get('iteration_label',metadata['checkpoint_id']),'legacy_root_data_used':False,
+        'active_native_authoring_root':PROFILE,'active_data_files':len(metadata['active_authoring_data']),'iteration_label':metadata.get('iteration_label',metadata['checkpoint_id']),'review_iteration_label':(metadata.get('review_iteration')or{}).get('label'),'legacy_root_data_used':False,
         'counts':counts,'owner_gate':gate,'full_runtime_verified':False,'native_qualified':False,'publication_ready':False}

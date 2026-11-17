@@ -1,0 +1,62 @@
+{
+  "admission": "HELD_COMPLETE_CANDIDATE_VALIDATION_AND_ROOT_APPROVAL",
+  "alpha08_open": false,
+  "base_commit": "104282c23f50d43f35bf9962264fcb2863e9383c",
+  "base_tree": "2cf638b429b7390dd2faadab6bb19cd1cb6bbaac",
+  "calendar_reconciliation": "Both lanes find July14 under month-anchor arithmetic versus July1 fixed-quarter boundaries; no selection or native implementation.",
+  "integration": {
+    "base_contract": "integration/alpha07-receiving-preflight-v1/BASE-CONTRACT.json",
+    "documentation": "integration/alpha07-receiving-preflight-v1/README.md",
+    "tool": "integration/alpha07-receiving-preflight-v1/receiving_preflight.py"
+  },
+  "iteration": "Alpha 0.7",
+  "lane_receipts": {
+    "Assets": {
+      "path": "reports/alpha07/receipts/assets-v1.json",
+      "pin": {
+        "bytes": 974,
+        "sha256": "3d41a10675835ee8f5e4451a11d07f68513711e0bd2ca01f6cb65a64d99d2103"
+      }
+    },
+    "Campaigns": {
+      "path": "reports/alpha07/receipts/campaigns-v1.json",
+      "pin": {
+        "bytes": 989,
+        "sha256": "4f19d3bbc874eb9d284c9668733d1dc377eb40a0564c19efec1f0507278871dc"
+      }
+    },
+    "Factions": {
+      "path": "reports/alpha07/receipts/factions-v1.json",
+      "pin": {
+        "bytes": 931,
+        "sha256": "02403be8b5127646707d3fd1728bed58332b2622ed3e90fa398f0b0a29208dcf"
+      }
+    },
+    "Map": {
+      "path": "reports/alpha07/receipts/map-v1.json",
+      "pin": {
+        "bytes": 908,
+        "sha256": "f4933eb546a818f27c622e22f7bc5eec905bafbf289a1eed093c432ea5a94d6c"
+      }
+    },
+    "Systems": {
+      "path": "reports/alpha07/receipts/systems-v1.json",
+      "pin": {
+        "bytes": 923,
+        "sha256": "97c480776713292b9a51e6f19fd50908a9f1ace181c65b6a840ca6ad8f6b21f3"
+      }
+    }
+  },
+  "native_binding": "8e36d82b3a4da3d71e6ad51aafe259e51468e6246e4cae46eb71773b7af0ece5",
+  "native_tests": "NOT_RUN_FOR_ALPHA07",
+  "outcome": "SOURCE_PREFLIGHT_AND_FIVE_EVIDENCE_RECEIPTS_ONLY",
+  "provider_map_pin": {
+    "bytes": 20526,
+    "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7"
+  },
+  "publication_authorized": false,
+  "runtime_change_selected": false,
+  "schema": "dlva-alpha07-combined-evidence-review/1",
+  "selected_native_epoch": "Alpha 0.6",
+  "source_only": true
+}
