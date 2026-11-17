@@ -1,3 +1,10 @@
+# Current review iteration: Alpha 0.6
+
+See CURRENT-ITERATION.json and docs/ALPHA06-INPLACE-TEST-AUTHORITY.md.
+The existing local test receives verified changed files in place; no new local
+checkout or full mod copy is required. Source/runtime/native qualifications stay
+separate. The Source70 authoring history below is retained.
+
 # Deus Lo Vult: Ascendance — current authoring source
 
 The current source checkpoint is **dlva-authoring-source36-sync-20261113**.
@@ -64,3 +71,24 @@ No source49, runtime, install, native, save, publication or additional coverage 
 This held iteration preserves the published Tunis/Kairouan ownership and PR26 importer/description bytes while projecting the public Independents actor to the literal `slave` engine slot. Current source commands require an explicit versioned dispatcher and return `RESERVED_NATIVE_OWNER_CONTEXT_VALID_BETA_HELD`. All old owner/Prague contracts remain exact; they are replayed only on a labelled inverse control, and refuse the direct projected tuple. Frozen public-owner tests are reported separately as before-projection controls. The actual selected source is verified in full; inverse controls are not build inputs or current-source acceptance.
 
 Rebuild source proof with `python -B tools/rebuild_reserved_current_owner_proof.py --root . --output-new ABSENT_EXTERNAL_FILE`. No new ownership, date, settlement, actor, unit statistic, art or optional feature is selected. Historical June references remain at their exact earlier pins; the separate April design has not been implemented here. Startup, engine interpretation, map, campaign/turn/save behavior and installation remain unqualified.
+
+
+## Current Alpha 0.6 review candidate
+
+CURRENT-ITERATION.json selects the six-stream source iteration on Source70. It
+adds two distinct Wasteland table suffixes, Factions and England offline guards,
+the half-point QA protocol, an attributed Alpha 0.5 baseline and the held Assets
+sound finding. It is source-only and not deployed or native-qualified.
+
+Use `python -B tools/verify_current.py --root .` and
+`python -B tools/run_current_source_tests.py --root .` on the complete receiver.
+The current source profile has 414 selected data files and 40 declared provider
+routes; 39 routes change foundation body bytes, with one retained script no-op.
+The Source70 412/38 branch and all historical guards remain explicit controls.
+
+Verified updates are delivered as an in-place changed-file delta to the existing
+local test folder; no new local checkout/mod copy is required. Read
+docs/ALPHA06-INPLACE-TEST-AUTHORITY.md before applying any future test update.
+Current game, saves and map cache are preserved. The proposed April narrative
+fixture does not alter the archived Summer 1180 / 0.50 native scene or June
+reference. Every half-point uses the same-build full smoke protocol.

@@ -1,0 +1,89 @@
+{
+  "schema": "dlva-alpha-baseline/1",
+  "iteration": "Alpha 0.5",
+  "version_tenths": 5,
+  "classification": "USER_TESTED_ALPHA_NOT_BETA",
+  "source": {
+    "commit": "7a50fc21cf8b380b25a79ffa12e784ce2d4e4ad1",
+    "tree": "883075fcfd153a52954a289e1615e03aa20c51ac",
+    "parent": "967fe114577bce38e9c3ae3c8eb44f7f1b10c787",
+    "ref": "codex/startup-reserved-native-current-owner-20261114-70",
+    "cloud_head_tree_clean_verified": true,
+    "active_data_root": "authoring/current-source36/data",
+    "active_data_files": 412,
+    "native_scene_fixture": "Summer 1180; timescale 0.50",
+    "historical_design_reference": "April 14, 1180; not implemented by this receipt",
+    "historical_records_rewritten": false
+  },
+  "identities": {
+    "foundation_body_map": {
+      "files": 19064,
+      "bytes": 6030157519,
+      "sha256": "cbf2aa68768f2746712abb548034432e08b7259c9e159950a8db4303d9fe3db1",
+      "role": "EXPECTED_FOUNDATION_DEFAULT_STREAM_MAP"
+    },
+    "full_mod_body_map": {
+      "files": 19074,
+      "bytes": 6031275882,
+      "sha256": "01e2b1f50a9a25ae4342364af06f4818b95738094bd68dc57681352b04d84fe3",
+      "role": "EXPECTED_FULL_MOD_PROJECTION"
+    },
+    "derived_mod_export_body_map": {
+      "files": 19070,
+      "bytes": 6031240694,
+      "sha256": "4b57ca481ec45d143a3f7904b96541f621c60ce1acb4ff1863ddbb54e6603aaa",
+      "role": "DERIVED_MOD_ONLY_DEFAULT_STREAM_MAP_NOT_WHOLE_RUNTIME_OR_ZIP_HASH",
+      "installed_association": "COORDINATOR_REPORTED_NOT_PHYSICALLY_READ_BACK_HERE"
+    },
+    "whole_runtime_body_map": null,
+    "distributed_archive_sha256": null,
+    "binding_algorithm": "SHA256(UTF8 json.dumps(relative_path_to_bytes_sha256_map, sort_keys=True, separators=(',', ':'))); excludes directory, ADS, engine and ZIP identities"
+  },
+  "engine_platform": {
+    "engine_name": "M2EX.exe",
+    "engine_sha256_prefix": "891b2436",
+    "engine_sha256": null,
+    "engine_bytes": null,
+    "engine_version": null,
+    "engine_build": null,
+    "dependent_dll_inventory_binding": null,
+    "reported_host": "MSI Windows / Steam",
+    "os_build": null,
+    "architecture": null,
+    "source": "Coordinator pin prefix; owner reported installing newest version including DLLs before successful run",
+    "prior_intended_M2EX_1_5_3_is_not_actual_version_evidence": true
+  },
+  "qa": {
+    "observation_class": "OWNER_REPORTED_SAME_SESSION",
+    "observed_at_utc": "2026-11-16T23:23:02.648824Z",
+    "owner_statement": "Made it to main menu, started an england game. Saved and am reloading. Ended a turn and reloaded successfully again.",
+    "campaign": "England",
+    "launch_menu": "OWNER_REPORTED_PASS",
+    "fresh_campaign": "OWNER_REPORTED_PASS",
+    "save": "OWNER_REPORTED_PASS",
+    "end_turn": "OWNER_REPORTED_PASS",
+    "reload": "OWNER_REPORTED_PASS",
+    "same_sealed_runtime_and_engine_tuple_independently_verified_here": false,
+    "cold_cache_absence_independently_verified_here": false,
+    "broader_faction_battle_long_campaign_qualification": "UNKNOWN",
+    "not_a_beta_playability_claim": true
+  },
+  "reported_followups": [
+    {
+      "issue": "Duplicate-port warnings",
+      "attribution": "Coordinator summary: same run continued, built map cache and reached menu",
+      "cause_or_fix_proven_here": false
+    },
+    {
+      "issue": "Wasteland region-name warning",
+      "attribution": "Coordinator summary; not independently inspected in this task",
+      "cause_or_fix_proven_here": false
+    }
+  ],
+  "preservation": {
+    "physical_steam_mod_folder_name": "Deus_Lo_Vult_Ascendance_Beta_1180",
+    "rename_allowed": false,
+    "installed_build_current_game_saves_map_cache": "UNTOUCHED",
+    "previous_sealed_beta_labels": "HISTORICAL_RECORDS_PRESERVED"
+  }
+}

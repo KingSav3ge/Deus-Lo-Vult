@@ -191,3 +191,17 @@ Changed: exact Tunis622/Kairouan620 owner semantics plus public, repository-rela
 Checks: run the documented current verifier/cohorts and public-proof regeneration on this exact reviewed head; external receipts retain actual outcomes.
 Not verified: Windows, native startup, runtime assembly, engine behavior and saves. No publication or source admission follows from source tests.
 Next: independently review exact diff/provenance and regenerated output; obtain specific publication approval before any remote mutation.
+
+
+## Alpha 0.6 combined review — Integration
+
+One task per six lanes: Map's provider-preserving Wasteland append; Factions'
+selectable/native guard; Campaigns' unchanged England chronology/accounting
+fixture; Assets' held prebattle-sound finding; Systems' half-point QA protocol;
+Integration's baseline/receipt/sync contract. CURRENT-ITERATION.json is the
+iteration index. Only two runtime tables change, by 42 appended bytes each.
+No actors, scene, ownership, date, geometry, engine, save or cache change.
+No push/deployment/native result is claimed. Review/test and coordinated
+private-Git/cloud/local source readbacks are pending; do not open next cycle.
+Installed test updates use an exact in-place delta under the sole MSI operator
+after source review and normal game exit; see current in-place authority note.

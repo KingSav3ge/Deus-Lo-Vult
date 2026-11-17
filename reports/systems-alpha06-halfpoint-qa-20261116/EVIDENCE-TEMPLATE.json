@@ -1,0 +1,301 @@
+{
+  "schema": "dlva-half-point-native-qa-evidence/1",
+  "document_kind": "BLANK_TEMPLATE_NOT_NATIVE_EVIDENCE",
+  "authored_in_cycle": "Alpha 0.6",
+  "reference_baseline_only": {
+    "label": "Alpha 0.5",
+    "source_head": "7a50fc21cf8b380b25a79ffa12e784ce2d4e4ad1",
+    "scope": "Reported prior milestone; never substitute this identity/results for the candidate under test."
+  },
+  "run_id": null,
+  "milestone_version_under_test": null,
+  "overall_status": "NOT_RUN",
+  "allowed_stage_outcomes": [
+    "NOT_RUN",
+    "OBSERVED_PASS",
+    "FAIL",
+    "BLOCKED_SAFETY",
+    "INCONCLUSIVE"
+  ],
+  "release": {
+    "root_release_ref": null,
+    "sole_operator": null,
+    "Ian_handover_observed_at_utc": null,
+    "approved_receiver_ref": null,
+    "observation_budget_ref": null
+  },
+  "candidate": {
+    "build_id": null,
+    "source_head": null,
+    "source_tree": null,
+    "mod_artifact_pin": {
+      "bytes": null,
+      "sha256": null
+    },
+    "selected_provider_binding_ref": null,
+    "physical_readback_ref": null,
+    "engine": {
+      "absolute_path": null,
+      "file_pin": {
+        "bytes": null,
+        "sha256": null
+      },
+      "reported_version": null,
+      "version_evidence_ref": null
+    },
+    "launcher": {
+      "absolute_path": null,
+      "file_pin": {
+        "bytes": null,
+        "sha256": null
+      },
+      "working_directory": null,
+      "arguments": [],
+      "resolved_config_path": null,
+      "config_pin": {
+        "bytes": null,
+        "sha256": null
+      },
+      "effective_config_chain_ref": null,
+      "resolved_mod_root": null
+    },
+    "same_build_recheck_refs": []
+  },
+  "save_safety": {
+    "protected_current_Alpha05_scope_ref": null,
+    "pre_run_fence_ref": null,
+    "post_run_fence_ref": null,
+    "approved_qa_manual_save_root": null,
+    "autosave": {
+      "effective_policy": null,
+      "policy_evidence_ref": null,
+      "approved_output_roots": [],
+      "routing_qualified_for_this_run": null,
+      "observed_outputs": []
+    },
+    "existing_cache_inventory_ref": null,
+    "current_Alpha05_cache_untouched": null,
+    "qa_receiver_cache_state_ref": null,
+    "cold_compilation_qualified": false,
+    "no_existing_save_overwritten": null,
+    "current_Steam_folder_name_unchanged": null,
+    "current_installed_Alpha05_untouched": null,
+    "current_game_untouched": null
+  },
+  "states": {
+    "initial": {
+      "faction_internal_id": null,
+      "year_season_verbatim": null,
+      "visible_turn_if_available": null,
+      "visible_turn_availability": "NOT_OBSERVED",
+      "treasury_verbatim": null,
+      "one_additional_visible_witness": null,
+      "evidence_refs": []
+    },
+    "post_turn": {
+      "faction_internal_id": null,
+      "year_season_verbatim": null,
+      "visible_turn_if_available": null,
+      "visible_turn_availability": "NOT_OBSERVED",
+      "treasury_verbatim": null,
+      "one_additional_visible_witness": null,
+      "evidence_refs": []
+    },
+    "reloaded_S1": {
+      "faction_internal_id": null,
+      "year_season_verbatim": null,
+      "visible_turn_if_available": null,
+      "visible_turn_availability": "NOT_OBSERVED",
+      "treasury_verbatim": null,
+      "one_additional_visible_witness": null,
+      "evidence_refs": []
+    }
+  },
+  "saves": {
+    "S0": {
+      "id": "S0",
+      "name": null,
+      "absolute_path": null,
+      "created_at_utc": null,
+      "preexisting_name_collision_check_ref": null,
+      "inside_approved_qa_save_root": null,
+      "write_completed": null,
+      "file_pin": {
+        "bytes": null,
+        "sha256": null
+      },
+      "state_ref": null,
+      "evidence_refs": []
+    },
+    "S1": {
+      "id": "S1",
+      "name": null,
+      "absolute_path": null,
+      "created_at_utc": null,
+      "preexisting_name_collision_check_ref": null,
+      "inside_approved_qa_save_root": null,
+      "write_completed": null,
+      "file_pin": {
+        "bytes": null,
+        "sha256": null
+      },
+      "state_ref": null,
+      "evidence_refs": []
+    }
+  },
+  "stages": [
+    {
+      "id": "launch",
+      "purpose": "Fresh native process and interactive menu",
+      "facts": {
+        "process_id": null,
+        "actual_engine_pin_ref": null,
+        "actual_launch_context_ref": null,
+        "interactive_menu_observed": null
+      },
+      "outcome": "NOT_RUN",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "observed_by": null,
+      "candidate_identity_ref": null,
+      "evidence_refs": [],
+      "notes": null
+    },
+    {
+      "id": "fresh_campaign",
+      "purpose": "New 1180 campaign, correct receiver/faction and free player control",
+      "facts": {
+        "fresh_start_not_loaded_save": null,
+        "scene_internal_id": null,
+        "faction_internal_id": null,
+        "faction_display_name": null,
+        "initial_state_ref": null,
+        "free_player_control_observed": null
+      },
+      "outcome": "NOT_RUN",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "observed_by": null,
+      "candidate_identity_ref": null,
+      "evidence_refs": [],
+      "notes": null
+    },
+    {
+      "id": "save_S0",
+      "purpose": "Unique pre-turn manual save, actual contained output",
+      "facts": {
+        "save_id": "S0",
+        "write_completed": null,
+        "actual_destination_confirmed": null
+      },
+      "outcome": "NOT_RUN",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "observed_by": null,
+      "candidate_identity_ref": null,
+      "evidence_refs": [],
+      "notes": null
+    },
+    {
+      "id": "end_turn",
+      "purpose": "Exactly one completed campaign round with player control returned",
+      "facts": {
+        "expected_completed_rounds": 1,
+        "observed_completed_rounds": null,
+        "before_state_ref": null,
+        "after_state_ref": null,
+        "control_returned": null,
+        "prompts_and_choices": []
+      },
+      "outcome": "NOT_RUN",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "observed_by": null,
+      "candidate_identity_ref": null,
+      "evidence_refs": [],
+      "notes": null
+    },
+    {
+      "id": "save_S1",
+      "purpose": "Distinct unique post-turn manual save",
+      "facts": {
+        "save_id": "S1",
+        "write_completed": null,
+        "actual_destination_confirmed": null
+      },
+      "outcome": "NOT_RUN",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "observed_by": null,
+      "candidate_identity_ref": null,
+      "evidence_refs": [],
+      "notes": null
+    },
+    {
+      "id": "reload_S1",
+      "purpose": "Normal exit, same-build fresh process and exact S1 reload",
+      "facts": {
+        "normal_exit_before_restart_observed": null,
+        "restart_process_id": null,
+        "same_build_recheck_ref": null,
+        "selected_save_id": "S1",
+        "actual_path_matches_S1": null,
+        "save_pin_before_reload_ref": null,
+        "save_pin_after_reload_ref": null,
+        "restored_state_ref": null,
+        "matches_S1_state": null,
+        "reload_did_not_advance_round": null
+      },
+      "outcome": "NOT_RUN",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "observed_by": null,
+      "candidate_identity_ref": null,
+      "evidence_refs": [],
+      "notes": null
+    },
+    {
+      "id": "closure",
+      "purpose": "Normal final exit and current approved protection scope unchanged",
+      "facts": {
+        "normal_exit_observed": null,
+        "process_termination_observed": null,
+        "protected_scope_unchanged": null,
+        "qa_outputs_accounted_for": null
+      },
+      "outcome": "NOT_RUN",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "observed_by": null,
+      "candidate_identity_ref": null,
+      "evidence_refs": [],
+      "notes": null
+    }
+  ],
+  "evidence_index": [],
+  "errors_and_warnings": [],
+  "permitted_qa_generated_outputs": [],
+  "unresolved_or_missing_evidence": [],
+  "scope_not_qualified_by_this_smoke": [
+    "all factions",
+    "movement and battles",
+    "long campaigns",
+    "cold map compilation",
+    "four-turn calendar/aging",
+    "economy or education timer semantics",
+    "minimap exploration masking",
+    "existing-user-save compatibility",
+    "all possible autosave/script-save routes"
+  ],
+  "final_review": {
+    "status": "NOT_RUN",
+    "same_build_all_required_steps": null,
+    "all_required_steps_observed": null,
+    "S1_identity_and_state_matched": null,
+    "protected_scope_intact": null,
+    "error_warning_disposition_ref": null,
+    "reviewer": null,
+    "reviewed_at_utc": null,
+    "no_automatic_qualification": true
+  }
+}

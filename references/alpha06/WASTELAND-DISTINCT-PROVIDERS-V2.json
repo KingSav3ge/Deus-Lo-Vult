@@ -1,0 +1,71 @@
+{
+  "schema": "dlva-alpha06-wasteland-distinct-provider-component/2",
+  "cycle": "Alpha 0.6",
+  "status": "DETACHED_REVIEW_ONLY_NOT_ADMITTED",
+  "base_commit": "7a50fc21cf8b380b25a79ffa12e784ce2d4e4ad1",
+  "predecessor_recipe_sha256": "862e227d9918d3ebe71d02341b31b244a0ecf991ba0962baf70cfbe10ffc8d4a",
+  "predecessor_unchanged": true,
+  "append": {
+    "bytes": 42,
+    "sha256": "00229ce3144ff97cc14548185aaaf6d87ba528ec94e0987c8914583c4c61f9b0",
+    "hex": "7b00570061007300740065006c0061006e0064007d00570061007300740065006c0061006e0064000a00"
+  },
+  "targets": [
+    {
+      "runtime_target": "data/text/imperial_campaign_regions_and_settlement_names.txt",
+      "before": {
+        "bytes": 488708,
+        "sha256": "73acc459a574a790c1495e9a11230dedbad598c76b9c20bcb6efc6ba1aa018bd"
+      },
+      "after": {
+        "bytes": 488750,
+        "sha256": "041722ba2f5180ff623d2aa45241bfaddc43f3073bfc8f414d0990356dfbae37"
+      },
+      "source_witness_only": "profiles/1180-observed/payload/data/text/imperial_campaign_regions_and_settlement_names.txt",
+      "forward": {
+        "operation": "append_exact_bytes",
+        "offset": 488708
+      },
+      "inverse": {
+        "operation": "remove_exact_suffix",
+        "offset": 488708
+      },
+      "root_source_or_live_receiver_mutated": false
+    },
+    {
+      "runtime_target": "data/text/english/imperial_campaign_regions_and_settlement_names.txt",
+      "before": {
+        "bytes": 488120,
+        "sha256": "f4129d4b8a0b01ab1cac2ee5b4e3be327e794ac3241e5e99b9bac33cb6faec0e"
+      },
+      "after": {
+        "bytes": 488162,
+        "sha256": "337ee8d41b944c7f2d7d692107545eb3c22705db0ce3f74a467415f98e253080"
+      },
+      "source_witness_only": "runtime-overlay/files/data/text/english/imperial_campaign_regions_and_settlement_names.txt",
+      "forward": {
+        "operation": "append_exact_bytes",
+        "offset": 488120
+      },
+      "inverse": {
+        "operation": "remove_exact_suffix",
+        "offset": 488120
+      },
+      "root_source_or_live_receiver_mutated": false
+    }
+  ],
+  "projection_scope": "Map-only two-file successor of exact Projection71; not final six-lane Alpha 0.6",
+  "expected_full_mod_binding": {
+    "files": 19074,
+    "bytes": 6031275966,
+    "sha256": "0095efbfb96f57ba7540403ae7117775009fb3be811a1a85e827eed58f3ab64d"
+  },
+  "expected_derived_export_binding": {
+    "files": 19070,
+    "bytes": 6031240778,
+    "sha256": "cf81d72ae698a8366137dbac8aae9b3481eb37490f2c16b0d2b02a80e2f6f6a9"
+  },
+  "provider_precedence": "NOT_ESTABLISHED",
+  "runtime_readback": "NOT_RUN",
+  "native_validation": "NOT_RUN"
+}

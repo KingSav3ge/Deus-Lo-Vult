@@ -17,6 +17,7 @@ def main():
             'test_runtime_economy_math.py','test_1180_opening_reference.py','test_current_authoring_source.py']
         _,metadata,_=current_authoring.load(root)
         if current_authoring.owner_dispatch(metadata):cohorts.extend(['test_current_owner_context_entrypoint61.py','test_public_owner_proof.py'])
+        if current_authoring.alpha06_dispatch(metadata):cohorts.extend(['test_selectable_factions.py','test_alpha06_iteration.py'])
         results=[];projection=current_authoring.reserved_dispatch(metadata)
         for pattern in cohorts:
             argv=[sys.executable,'-B','-m','unittest','discover','-s',str(root/'tests'),'-p',pattern,'-v']
@@ -40,6 +41,17 @@ def main():
     if projection:
         run=subprocess.run([sys.executable,'-B','-m','unittest','discover','-s',str(root/'tests'),'-p','test_reserved_native_current_owner_v2.py','-v'],env=env,capture_output=True,text=True)
         sys.stdout.write(run.stdout);sys.stderr.write(run.stderr);results.append({'cohort':'test_reserved_native_current_owner_v2.py','exit_code':run.returncode,'scope':'CURRENT_SELECTED_SOURCE'})
+    if current_authoring.alpha06_dispatch(metadata):
+        actual_descriptor=root/current_authoring.PROFILE/'data/descr_sm_factions.txt'
+        actual_scene=root/current_authoring.PROFILE/current_authoring.SCENE
+        campaign=root/'validation/alpha06-england-opening-v1'
+        commands=[('alpha06_england_synthetic',[sys.executable,'-B','-m','unittest','discover','-s',str(campaign),'-p','test_england_fixture.py','-v']),
+            ('alpha06_england_unchanged_readset',[sys.executable,'-B',str(campaign/'england_fixture.py'),'--source-root',str(root)]),
+            ('alpha06_actual_selectable_inputs',[sys.executable,'-B',str(root/'tools/verify_selectable_factions.py'),'--descriptor',str(actual_descriptor),'--scene',str(actual_scene)])]
+        for name,argv in commands:
+            run=subprocess.run(argv,env=env,capture_output=True,text=True)
+            sys.stdout.write(run.stdout);sys.stderr.write(run.stderr)
+            results.append({'cohort':name,'exit_code':run.returncode,'scope':'ALPHA06_SOURCE_ONLY_UNCHANGED_SOURCE70_CORE_READSET'})
     print(json.dumps({'cohorts':results,'native_tests':'NOT_RUN','legacy_tests_not_relabelled_current':True}));return 0 if all(r['exit_code']==0 for r in results) else 1
 
 if __name__=='__main__':raise SystemExit(main())

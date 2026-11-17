@@ -17,6 +17,13 @@ PROJECTION={'schema':'dlva-current-reserved-native-owner-dispatch/2',
     'baseline':'f21dd08c6cd26425c4db1f2045b8294295611ea6',
     'contract':'config/1180-reserved-native-current-owner-v2.json'}
 PROJECTION_RESULT='RESERVED_NATIVE_OWNER_CONTEXT_VALID_BETA_HELD'
+
+ALPHA06={'baseline': '7a50fc21cf8b380b25a79ffa12e784ce2d4e4ad1', 'contract': 'CURRENT-ITERATION.json', 'label': 'Alpha 0.6', 'schema': 'dlva-alpha06-source-dispatch/1'}
+def alpha06_dispatch(metadata):
+    value=metadata.get('alpha06_integration')
+    if value is None:
+        require(metadata.get('iteration_label')!='Alpha 0.6','Missing Alpha06 dispatch');return False
+    require(value==ALPHA06 and metadata.get('iteration_label')=='Alpha 0.6','Wrong Alpha06 dispatch');return True
 def reserved_dispatch(metadata):
     value=metadata.get('reserved_native_projection')
     if value is None:
@@ -54,11 +61,14 @@ def load(root):
     require(metadata['active_native_authoring_root']==PROFILE,'Wrong or missing selected source profile')
     require(metadata['native_qualified'] is False and metadata['full_native_input_tree'] is False,'Source qualification broadened')
     owner_dispatch(metadata)
+    alpha06=alpha06_dispatch(metadata)
+    require((root/'CURRENT-ITERATION.json').is_file()==alpha06,'Missing/mixed current iteration contract')
     manifest=json.loads((root/MANIFEST).read_bytes());require(manifest['checkpoint_id']==ID,'Mixed source manifest')
     for n in ['CURRENT-BUILD.json','repository-manifest.json','manifest-standalone.json']:
         other=json.loads((root/n).read_bytes());require(other==metadata,'Current metadata disagreement: '+n)
     coord=json.loads((root/'config/dlva-coordination.json').read_bytes())
     require(coord['checkpoint_id']==ID and coord['source_of_truth']=='CURRENT-SOURCE-BASELINE.json','Wrong current source entrypoint')
+    require(coord.get('alpha06_iteration_source')==('CURRENT-ITERATION.json' if alpha06 else None),'Mixed iteration/source coordination')
     return root,metadata,manifest
 
 def resolve(root,logical,record):
@@ -73,7 +83,7 @@ def inspect(root):
     root,metadata,manifest=load(root);files=manifest['files'];logical=set(files)
     require(len({n.casefold() for n in logical})==len(logical),'Casefold logical source collision')
     data_names={n for n in files if n.startswith('data/')}
-    expected=metadata['active_authoring_data'];require(data_names==set(expected) and len(data_names)==412,'Selected authoring data path set differs')
+    expected=metadata['active_authoring_data'];require(data_names==set(expected) and len(data_names)==(414 if alpha06_dispatch(metadata) else 412),'Selected authoring data path set differs')
     actual=set()
     for p in path(root,PROFILE+'/data').rglob('*'):
         require(not p.is_symlink(),'Symlink in selected profile')
@@ -91,10 +101,13 @@ def inspect(root):
     require(counts=={'character_headers':1616,'unit_records':1628,'settlements':1613},'Wrong selected scene counts')
     require(b'Manouil Komnenos' not in scene,'Unselected source38 scene mixed into source36')
     target_map=json.loads(payload['reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json'])
-    require(len(target_map['targets'])==38 and target_map['new_full_runtime_assembled'] is False,'Wrong runtime target-map scope')
+    require(len(target_map['targets'])==(40 if alpha06_dispatch(metadata) else 38) and target_map['new_full_runtime_assembled'] is False,'Wrong runtime target-map scope')
     for row in target_map['targets']:
         logical=row['runtime_target_path']
         require(manifest['files'][logical]['repository_path']==row['canonical_authoring_path'] and pin(payload[logical])==row['after'],'Current build target/profile disagreement: '+logical)
+    if alpha06_dispatch(metadata):
+        spec=importlib.util.spec_from_file_location('selected_alpha06_extension',root/'tools/alpha06_iteration.py');extension=importlib.util.module_from_spec(spec);spec.loader.exec_module(extension)
+        extension.review(metadata,manifest,payload,target_map)
     return metadata,manifest,payload,counts
 
 def materialize_view(root,destination):
@@ -200,5 +213,5 @@ def verify(root,owner=True):
         'evidence_reference_commit':metadata['evidence_reference_commit'],'logical_source_files':len(payload),
         'logical_source_bytes':sum(len(b) for b in payload.values()),'input_manifest_sha256':pin((root/MANIFEST).read_bytes())['sha256'],
         'logical_body_binding_sha256':hashlib.sha256(canonical({n:pin(b) for n,b in payload.items()})).hexdigest(),
-        'active_native_authoring_root':PROFILE,'active_data_files':412,'legacy_root_data_used':False,
+        'active_native_authoring_root':PROFILE,'active_data_files':len(metadata['active_authoring_data']),'iteration_label':metadata.get('iteration_label','Source70 source checkpoint'),'legacy_root_data_used':False,
         'counts':counts,'owner_gate':gate,'full_runtime_verified':False,'native_qualified':False,'publication_ready':False}

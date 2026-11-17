@@ -1,0 +1,69 @@
+{
+  "base_commit": "7a50fc21cf8b380b25a79ffa12e784ce2d4e4ad1",
+  "coordinated_sync": "Review exact commit/tree and private ref; read back same source on cloud/private Git/existing local source, then sole operator applies only changed runtime files to existing local test; no new local checkout",
+  "installed_alpha05_changed_here": false,
+  "iteration": "Alpha 0.6",
+  "native_delta": [
+    {
+      "after": {
+        "bytes": 488750,
+        "sha256": "041722ba2f5180ff623d2aa45241bfaddc43f3073bfc8f414d0990356dfbae37"
+      },
+      "before": {
+        "bytes": 488708,
+        "sha256": "73acc459a574a790c1495e9a11230dedbad598c76b9c20bcb6efc6ba1aa018bd"
+      },
+      "forward": {
+        "offset": 488708,
+        "operation": "append_exact_bytes"
+      },
+      "inverse": {
+        "offset": 488708,
+        "operation": "remove_exact_suffix"
+      },
+      "root_source_or_live_receiver_mutated": false,
+      "runtime_target": "data/text/imperial_campaign_regions_and_settlement_names.txt",
+      "source_witness_only": "profiles/1180-observed/payload/data/text/imperial_campaign_regions_and_settlement_names.txt"
+    },
+    {
+      "after": {
+        "bytes": 488162,
+        "sha256": "337ee8d41b944c7f2d7d692107545eb3c22705db0ce3f74a467415f98e253080"
+      },
+      "before": {
+        "bytes": 488120,
+        "sha256": "f4129d4b8a0b01ab1cac2ee5b4e3be327e794ac3241e5e99b9bac33cb6faec0e"
+      },
+      "forward": {
+        "offset": 488120,
+        "operation": "append_exact_bytes"
+      },
+      "inverse": {
+        "offset": 488120,
+        "operation": "remove_exact_suffix"
+      },
+      "root_source_or_live_receiver_mutated": false,
+      "runtime_target": "data/text/english/imperial_campaign_regions_and_settlement_names.txt",
+      "source_witness_only": "runtime-overlay/files/data/text/english/imperial_campaign_regions_and_settlement_names.txt"
+    }
+  ],
+  "next_cycle_open": false,
+  "proposal_only": [
+    "milan prebattle sound correction",
+    "Young King actor/heir binding",
+    "April14 engine date/quarter implementation",
+    "broader optional historical/art/ownership work"
+  ],
+  "saves_or_cache_changed_here": false,
+  "schema": "dlva-alpha06-six-lane-selection/1",
+  "source_and_native_tests_separate": true,
+  "status": "ISOLATED_REVIEW_CANDIDATE_ONLY",
+  "tasks": {
+    "Assets": "Pinned sound finding only; no runtime patch selected",
+    "Campaigns": "Seven original offline England fixture/chronology files; no campaign/date/actor edit",
+    "Factions": "Six original validator/fixture files and one disclosed portable provenance derivative; no selector or roster change",
+    "Integration": "Explicit 414/40 successor dispatch, authoritative source/manifest wiring, baseline and in-place update/sync contract",
+    "Map": "Two distinct provider-preserving Wasteland suffixes selected in review source",
+    "Systems": "Original protocol/blank template/attributed Alpha05 observation; dated proof/local ledger omitted"
+  }
+}

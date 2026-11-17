@@ -1,0 +1,79 @@
+{
+  "append_atom": {
+    "bytes": 42,
+    "hex": "7b00570061007300740065006c0061006e0064007d00570061007300740065006c0061006e0064000a00",
+    "sha256": "00229ce3144ff97cc14548185aaaf6d87ba528ec94e0987c8914583c4c61f9b0"
+  },
+  "bindings_are": "Expected default-stream mod file maps, not actual full runtime or engine receipts",
+  "changed_default_stream_bytes": 84,
+  "delivery": "Existing installed local test folder in place; no new local checkout or whole-mod copy",
+  "expected_after_mod_body_binding": "cf81d72ae698a8366137dbac8aae9b3481eb37490f2c16b0d2b02a80e2f6f6a9",
+  "expected_before_mod_body_binding": "4b57ca481ec45d143a3f7904b96541f621c60ce1acb4ff1863ddbb54e6603aaa",
+  "native_qa": "NOT_RUN_FOR_ALPHA06; follow affected localization observation and standing half-point smoke cadence",
+  "new_runtime_files": 0,
+  "next_cycle_open": false,
+  "operator": "Root-coordinated sole MSI operator",
+  "postconditions": [
+    "Both exact AFTER pins; every other intended mod body-map row unchanged",
+    "Existing named streams and protected user/config/cache state retained under local evidence",
+    "Record actual source/mod/engine identity locally; no native result inferred"
+  ],
+  "preconditions": [
+    "Complete source review and required checks, plus exact source/iteration authorization",
+    "Normal current game exit observed; never interrupt it to apply",
+    "Resolve existing local test folder once; exact case/path/regular-file identity, no links/reparse/ambiguous aliases",
+    "Verify both exact BEFORE bodies before either write; refuse any drift or already-applied/mixed state",
+    "Retain saves, map cache, cfg, engine and every non-target path; do not clear or replace named streams",
+    "Use an approved two-file update method with bounded temporary state and exact partial-failure accounting, not a whole-mod copy"
+  ],
+  "receiver_absolute_path": null,
+  "removed_runtime_files": 0,
+  "rollback": "For each touched file require exact AFTER pin, remove only the exact 42-byte suffix and verify exact BEFORE; refuse drift, retain partial evidence, no automatic retry",
+  "schema": "dlva-alpha06-existing-test-update-contract/1",
+  "source_base": "7a50fc21cf8b380b25a79ffa12e784ce2d4e4ad1",
+  "status": "REVIEW_ONLY_NOT_EXECUTED",
+  "targets": [
+    {
+      "after": {
+        "bytes": 488750,
+        "sha256": "041722ba2f5180ff623d2aa45241bfaddc43f3073bfc8f414d0990356dfbae37"
+      },
+      "before": {
+        "bytes": 488708,
+        "sha256": "73acc459a574a790c1495e9a11230dedbad598c76b9c20bcb6efc6ba1aa018bd"
+      },
+      "forward": {
+        "offset": 488708,
+        "operation": "append_exact_bytes"
+      },
+      "inverse": {
+        "offset": 488708,
+        "operation": "remove_exact_suffix"
+      },
+      "root_source_or_live_receiver_mutated": false,
+      "runtime_target": "data/text/imperial_campaign_regions_and_settlement_names.txt",
+      "source_witness_only": "profiles/1180-observed/payload/data/text/imperial_campaign_regions_and_settlement_names.txt"
+    },
+    {
+      "after": {
+        "bytes": 488162,
+        "sha256": "337ee8d41b944c7f2d7d692107545eb3c22705db0ce3f74a467415f98e253080"
+      },
+      "before": {
+        "bytes": 488120,
+        "sha256": "f4129d4b8a0b01ab1cac2ee5b4e3be327e794ac3241e5e99b9bac33cb6faec0e"
+      },
+      "forward": {
+        "offset": 488120,
+        "operation": "append_exact_bytes"
+      },
+      "inverse": {
+        "offset": 488120,
+        "operation": "remove_exact_suffix"
+      },
+      "root_source_or_live_receiver_mutated": false,
+      "runtime_target": "data/text/english/imperial_campaign_regions_and_settlement_names.txt",
+      "source_witness_only": "runtime-overlay/files/data/text/english/imperial_campaign_regions_and_settlement_names.txt"
+    }
+  ]
+}
