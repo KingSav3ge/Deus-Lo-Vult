@@ -1,0 +1,159 @@
+{
+  "schema": "dlva-alpha11-salzburg-konrad-historical-receipt/1",
+  "status": "DOCUMENTARY_RECEIPT_REVIEWED_NO_NATIVE_BINDING",
+  "review_base": {
+    "branch": "codex/alpha10-source-sync-20261117",
+    "commit": "01d804f193709a27fc9eb9ed46504951448547c1",
+    "tree": "03b9f76f07cc7681a87153aa68b48288a5824464"
+  },
+  "opening_context": {
+    "planned_design_month": "1180-04",
+    "day": null,
+    "engine_calendar_change": false,
+    "note": "Task-specific planned April context. Historical June references and native Summer1180/0.50 remain unchanged."
+  },
+  "person": {
+    "evidence_label": "Konrad III von Wittelsbach, Archbishop of Salzburg",
+    "same_person_mainz_label": "Konrad I von Wittelsbach",
+    "registry_import_or_native_alias": false
+  },
+  "claims": [
+    {
+      "id": "K1",
+      "finding": "Salzburg identifies the prelate as Cardinal/Archbishop Konrad III of Wittelsbach.",
+      "sources": [
+        "GRAZ"
+      ],
+      "status": "SUPPORTED_INSTITUTIONAL_IDENTIFICATION"
+    },
+    {
+      "id": "K2",
+      "finding": "Salzburg tenure: 1177-08-09 to November 1183. April 1180 lies within that interval.",
+      "sources": [
+        "GRAZ",
+        "MAINZ"
+      ],
+      "status": "SUPPORTED_TERM;APRIL_HOLDER_IS_INTERVAL_INFERENCE"
+    },
+    {
+      "id": "K3",
+      "finding": "The Salzburg prelate is the same Konrad I who resigned Mainz in August 1177 and returned there in November 1183. The two ordinals refer to offices.",
+      "sources": [
+        "GRAZ",
+        "MAINZ"
+      ],
+      "status": "SUPPORTED_IDENTITY;NO_SIMULTANEOUS_MAINZ_RULE_INFERRED"
+    },
+    {
+      "id": "K4",
+      "finding": "He was brother of Otto, count palatine of Wittelsbach, subsequently Duke Otto I of Bavaria.",
+      "sources": [
+        "MAINZ",
+        "NDB"
+      ],
+      "status": "SUPPORTED_KINSHIP_NOT_ENGINE_FAMILY_REGISTRATION"
+    },
+    {
+      "id": "K5",
+      "finding": "Otto received Bavaria at Altenburg on 1180-09-16, after the planned April opening. His ducal title is prospective in that context.",
+      "sources": [
+        "NDB"
+      ],
+      "status": "SUPPORTED_DATED_DISTINCTION_NOT_OWNERSHIP_SELECTION"
+    }
+  ],
+  "seal_witness": {
+    "object": "o:epis.sa-26",
+    "catalogue_date": "1177-09-20",
+    "repository": "Bayerisches Hauptstaatsarchiv, Muenchen",
+    "shelfmark": "Kloster St. Zeno, Urk.15",
+    "role": "Earlier dated seal witness, not an April 1180 document or an opening-day presence proof."
+  },
+  "active_source_join": {
+    "seat_region_id": null,
+    "scene_actor": null,
+    "native_faction": null,
+    "name_provider": null,
+    "status": "UNRESOLVED_NOT_EVALUATED_IN_THIS_ITEM",
+    "historical_identity_alone_authorizes_actor_or_owner_change": false
+  },
+  "preservation": {
+    "source_input_pins": {
+      "CURRENT-SOURCE-BASELINE.json": {
+        "bytes": 78428,
+        "sha256": "cfb5b44438688b9e648977725af41a1926e70f820aa070824d2101d6b21dcaf9"
+      },
+      "reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json": {
+        "bytes": 20526,
+        "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7"
+      },
+      "config/dlva-coordination.json": {
+        "bytes": 876,
+        "sha256": "231f00acb328c6ab2ac5681bbac64913ce2e34d8f3e7cc6fdba1470e996d6d64"
+      },
+      "AGENT-HANDOFF.md": {
+        "bytes": 33109,
+        "sha256": "cdda388458e63c27b8c0fdca24687991f2d4ec505103258588eeb3c0385c8890"
+      }
+    },
+    "selected_native_entries": 414,
+    "native_metadata_canonical_sha256": "8e36d82b3a4da3d71e6ad51aafe259e51468e6246e4cae46eb71773b7af0ece5",
+    "provider_routes": 40,
+    "provider_rows_canonical_sha256": "3dabfa3b5042d6f3e6e310158acc71b5f832541634e84b28805a45a7db33d752",
+    "canonicalization": "UTF-8/ASCII json.dumps(value,sort_keys=True,separators=(comma,colon),ensure_ascii=True); active_authoring_data object and targets array, respectively.",
+    "native_body_reads_or_rewrites": 0,
+    "basis": "Add-only two-document proposal outside live source; pinned metadata preserved. No fresh hydration or 414-body rehash claimed."
+  },
+  "sources": [
+    {
+      "id": "GRAZ",
+      "url": "https://gams.uni-graz.at/archive/objects/o%3Aepis.sa-26/methods/sdef%3ALIDO/get?context=context%3Aepis.Salzburg.KonradIII1177&mode=object",
+      "raw_response_pin": {
+        "bytes": 14080,
+        "sha256": "9f66e1217f3fe360e04722568d74e95821f8c2ec66e9c08b9f8565584b16c62e"
+      },
+      "retrieved_utc": "2026-11-17T13:21:56.444322+00:00",
+      "read_locator": "Object o:epis.sa-26: title, Datierung, Metadaten/Siegelfuehrer, Urkunde, literature.",
+      "kind": "institutional specialist catalogue of a primary seal",
+      "raw_body_in_patch": false
+    },
+    {
+      "id": "MAINZ",
+      "url": "https://bistummainz.de/kunst-gebaeude-geschichte/kirchengeschichte/bischofsviten/viten-mainzer-erz-bischoefe/mainzer-erzbischoefe-1198-bis-1381/47-1183-1200-konrad-i.-von-wittelsbach-2.-amtsperiode/",
+      "raw_response_pin": {
+        "bytes": 33357,
+        "sha256": "a7ed64dc00582f0666d4365344ad58b9b3c5baea40199528472f29ec8952751e"
+      },
+      "retrieved_utc": "2026-11-17T13:23:06.356426+00:00",
+      "read_locator": "Chronology table; paragraphs on 1177 resignation/election, March 1179 council, November 1183 return; authors Ortner/Juergensmeier, Gatz 2001 pp.397-398.",
+      "kind": "institutional specialist biography",
+      "raw_body_in_patch": false
+    },
+    {
+      "id": "NDB",
+      "url": "https://www.deutsche-biographie.de/downloadPDF?url=sfz74098.pdf",
+      "raw_response_pin": {
+        "bytes": 72606,
+        "sha256": "a0ac4a35bcc067d95ea6e16ec58107bdc714e3d11bd1fc6bf34618e818989e28"
+      },
+      "retrieved_utc": "2026-11-17T13:25:07.031607+00:00",
+      "read_locator": "Ludwig Holzfurtner, Otto I. von Wittelsbach, NDB19 (1998), pp.672-673; PDF pp.1-2, Genealogie and Leben. Read NDB, not the appended older ADB article.",
+      "kind": "institutional specialist biography",
+      "raw_body_in_patch": false
+    }
+  ],
+  "scope": {
+    "new_documents": 2,
+    "native_changes": 0,
+    "provider_changes": 0,
+    "registry_or_roster_changes": 0,
+    "actor_or_family_changes": 0,
+    "ownership_or_playability_changes": 0,
+    "description_prose_changes": 0,
+    "personality_or_AI_changes": 0,
+    "date_or_calendar_changes": 0,
+    "native_tests": "NOT_RUN",
+    "publication_or_installation": false
+  },
+  "next_one_item_roadmap": "Only after Integration opens the next cycle: inspect the exact selected Salzburg seat/resident/name-provider joins as one read-only item; retain null if equivalence is not established. No appointment or ownership decision follows."
+}

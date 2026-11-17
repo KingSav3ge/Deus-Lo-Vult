@@ -1,0 +1,184 @@
+{
+  "schema": "dlva.assets.alpha11.speech-reference-audit/1",
+  "base": {
+    "branch": "codex/alpha10-source-sync-20261117",
+    "commit": "01d804f193709a27fc9eb9ed46504951448547c1",
+    "tree": "03b9f76f07cc7681a87153aa68b48288a5824464"
+  },
+  "outcome": "BOUNDED_METADATA_CROSS_REFERENCE_COMPLETE_ACTUAL_BANK_ATTRIBUTION_HELD",
+  "context": {
+    "historical_issue": "Alpha 0.5 reported prebattle descriptor faction-selector rejection involving milan",
+    "Alpha10_five_step_pass": "COORDINATOR_REPORTED_ONE_VERIFIED_M2EX_SESSION_NOT_OBSERVED_BY_THIS_ITEM",
+    "Alpha10_warning_reproduction": "NOT_ASSESSED_DO_NOT_INFER",
+    "source_metadata_native_result_fields": "Historical as checked in; not rewritten to report the later native pass"
+  },
+  "selected_invariants": {
+    "native_inputs": 414,
+    "native_binding": "8e36d82b3a4da3d71e6ad51aafe259e51468e6246e4cae46eb71773b7af0ece5",
+    "provider_routes": 40,
+    "provider_map": {
+      "bytes": 20526,
+      "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7"
+    },
+    "changed_native_paths": [],
+    "changed_provider_rows": []
+  },
+  "cross_reference": [
+    {
+      "priority": 1,
+      "reference": "data/export_descr_sounds_prebattle.txt",
+      "expected_historical_body": {
+        "bytes": 397724,
+        "sha256": "8c01bea7b3f3c7a3d265c08cc7b49f3bd5103325418ed0745a837aca5ec20f47"
+      },
+      "why": "Integrated hold names this parser input. Inspect the exact typed selector and any bank/sample references only when approved source evidence is available. No body or syntax parsed here."
+    },
+    {
+      "priority": 2,
+      "reference": "data/descr_sounds_prebattle.txt",
+      "expected_historical_body": {
+        "bytes": 661,
+        "sha256": "b3fa5c72fa76b7ff4a2783031d579c158506ed8c3015c490a0e310706314dbb1"
+      },
+      "why": "Small inherited wrapper candidate for the reported include rejection. The include chain is reported, not independently read here."
+    },
+    {
+      "priority": 3,
+      "references": [
+        "data/sounds/Voice1.dat",
+        "data/sounds/Voice1.idx",
+        "data/sounds/Voice2.dat",
+        "data/sounds/Voice2.idx",
+        "data/sounds/Voice3.dat",
+        "data/sounds/Voice3.idx"
+      ],
+      "why": "Existing historical speech-bank file-name candidates only. Inspect a particular pair only after an exact approved descriptor/index reference joins it; none is selected as the owner of milan. No pack opening or extraction authorized."
+    }
+  ],
+  "historical_provider_metadata": {
+    "provenance": "Previously receipted Steam-source metadata capture; not active Alpha0.5/1.0 read resolution",
+    "receipt_member": "capture/PROVIDERS.json",
+    "receipt_pin": {
+      "bytes": 29885043,
+      "sha256": "6b95ec7f26bb70a8dfb2193682538350a00b330225bcd57c3dea34f13edddce4"
+    },
+    "transfer_manifest_sha256": "4eb0891eb8da237768d9a90522223a39f3e6e89aa4400f4f9d1f94fd77f4a7c9",
+    "candidate_file_pins": {
+      "data/descr_sounds_prebattle.txt": {
+        "bytes": 661,
+        "sha256": "b3fa5c72fa76b7ff4a2783031d579c158506ed8c3015c490a0e310706314dbb1"
+      },
+      "data/export_descr_sounds_prebattle.txt": {
+        "bytes": 397724,
+        "sha256": "8c01bea7b3f3c7a3d265c08cc7b49f3bd5103325418ed0745a837aca5ec20f47"
+      },
+      "data/sounds/Voice1.dat": {
+        "bytes": 708145494,
+        "sha256": "cb43e23706252f7bad2d8c6d098c193d2505d7f075d0306b5c3ec60781824664"
+      },
+      "data/sounds/Voice1.idx": {
+        "bytes": 998148,
+        "sha256": "dce233c0eab36eb5309923031584fa700d1ae0a9e58054c7b09c2be864b34737"
+      },
+      "data/sounds/Voice2.dat": {
+        "bytes": 77993152,
+        "sha256": "c00e56c67460e49f71564a5ddf3c0c9690260fe64473d8197024a88b9fa654e0"
+      },
+      "data/sounds/Voice2.idx": {
+        "bytes": 92606,
+        "sha256": "4d2512d3b0c4bda72b136d52e3fad1857dadb64043eaa2007ba827492fb281d8"
+      },
+      "data/sounds/Voice3.dat": {
+        "bytes": 370767812,
+        "sha256": "5db6d8e27459608858e75e3a3ec3aefc026ee155916d2d3c01df23224c406217"
+      },
+      "data/sounds/Voice3.idx": {
+        "bytes": 957964,
+        "sha256": "5b0e78a72933c81cc1b2c359343e3027d96d7387655a7dec66f3d454924e5608"
+      }
+    },
+    "provider_bodies_accessed": false,
+    "sound_bank_index_contents_read": false
+  },
+  "identity_constraint": {
+    "accepted_legacy_actor_key": "milan",
+    "accepted_current_actor_key": "lombard_league",
+    "authority": "config/faction-native-standard-v2.json",
+    "scope": "Existing actor contract only; not a speech-bank alias, sample name, or instruction to replace audio tokens.",
+    "new_identity_or_replacement_selected": false
+  },
+  "finite_negative_scope": {
+    "checked_Git_body_basenames": [
+      "descr_sounds_prebattle.txt",
+      "export_descr_sounds_prebattle.txt",
+      "voice1.dat",
+      "voice1.idx",
+      "voice2.dat",
+      "voice2.idx",
+      "voice3.dat",
+      "voice3.idx"
+    ],
+    "exact_Git_tree_hits": [],
+    "selected_profile_and_route_hits": [],
+    "not_a_global_or_packed_absence_proof": true
+  },
+  "not_inferred": {
+    "which_bank_contains_milan": null,
+    "whether_milan_is_a_sample_bank_or_selector_in_actual_bytes": null,
+    "active_loose_vs_packed_precedence": null,
+    "actual_runtime_provider": null,
+    "fallback_or_repair": null,
+    "Alpha10_audio_or_prebattle_observation": null
+  },
+  "next_one_item_roadmap": "After Integration routes an already-authorized exact inherited descriptor/reference and same-run closed resolution metadata, perform one typed descriptor-to-bank join with the unchanged 0.8 intake criteria. Do not search/extract packs or start that task now.",
+  "dependencies": [
+    "Exact approved descriptor/reference context; historical metadata pins alone are insufficient.",
+    "Same-run closed log/excerpt and source/runtime/engine/resolution receipt for effective consumption; no new receipt obtained here."
+  ],
+  "checks": {
+    "exact_base_branch_commit_tree": "PASS",
+    "metadata_Git_blob_pins": 6,
+    "native_map_414_binding_and_40_route_pin": "PASS",
+    "historical_metadata_receipt_and_8_named_rows": "PASS",
+    "finite_body_name_profile_route_cross_reference": "PASS",
+    "old_holds_retained": "PASS",
+    "JSON_parse_roundtrip": "PASS",
+    "unit_tests": 0,
+    "native_tests": 0,
+    "game_sound_archive_or_index_reads": 0
+  },
+  "input_pins": {
+    "CURRENT-REVIEW-ITERATION.json": {
+      "bytes": 3451,
+      "sha256": "7a9f884577881a3a103ad0ead3b8ec08694c0d87c7e021459acf1206b41e27fc",
+      "git_blob": "54d81401d0aa3b875b14275d6f69634713427276"
+    },
+    "CURRENT-SOURCE-BASELINE.json": {
+      "bytes": 78428,
+      "sha256": "cfb5b44438688b9e648977725af41a1926e70f820aa070824d2101d6b21dcaf9",
+      "git_blob": "88b7515b8c3d589a8d3f2e10f7957158c8246196"
+    },
+    "config/faction-native-standard-v2.json": {
+      "bytes": 109243,
+      "sha256": "20266ba0b8e97a9864c4020db0fa783cb3490bac76a46bc40b97ee215eea438e",
+      "git_blob": "1cc26c22a8b6a78cd7015c9d2d885ef2e8080ed4"
+    },
+    "reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json": {
+      "bytes": 20526,
+      "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7",
+      "git_blob": "c15396c0bde1de2beca6301948fccb854860f5f0"
+    },
+    "reports/alpha06/ASSETS-PREBATTLE-SOUND-HOLD.json": {
+      "bytes": 928,
+      "sha256": "f2e37cfaca229d6993eaec9669efdb6c4d991a5b633f571d9a1502d6274a9282",
+      "git_blob": "bff1b5e32111bffec9ab840a4b84265728e32c7c"
+    },
+    "reports/alpha10/receipts/assets-v1.json": {
+      "bytes": 1534,
+      "sha256": "bc92f98eeaafcf7e72a2bb38855eadd8984e5bf9d50e8ba7ddc31323b24934a9",
+      "git_blob": "4e3834a1a1bf8dbff154ba0bcb001c4c62fcb28e"
+    }
+  },
+  "rollback": "Add-only evidence receipt; non-selection or exact removal of that one new source receipt. No native/runtime rollback, reset, binary changes or old-report rewrites.",
+  "authority": "Integration-only composition; no main/shared publication, push/upload, release, Actions, Windows/Steam/save/cache/session access or next task."
+}
