@@ -1,0 +1,146 @@
+{
+  "schema": "dlva-alpha10-factions-wasteland-scope/1",
+  "review_base": {
+    "commit": "2d20676e20f20d507ce82625e42cc7b79613b60a",
+    "tree": "213e8d80dbca9ca111170e2c86c791e9b7d77b31"
+  },
+  "selected_native_epoch": "Alpha 0.6",
+  "metadata": {
+    "config/1180-reserved-native-current-owner-v2.json": {
+      "bytes": 80095,
+      "sha256": "d3ebde307e5f44cd1caeba4044029dff716f2a8330c9bdef79a9120fd44010aa"
+    },
+    "integration/alpha09-alpha10-candidate-v1/CONTRACT.json": {
+      "bytes": 3730,
+      "sha256": "f16993aded707146b0bf4ad7992e4d5c1c4f38ec0af0d54e3a024761c9cdc3db"
+    },
+    "integration/alpha09-alpha10-candidate-v1/PLAN.md": {
+      "bytes": 8972,
+      "sha256": "363a12d6f9459c597db98d2e077b8b5aca8753c9ec676c122efbdd4a399a8cdb"
+    },
+    "references/alpha06/ALPHA05-PROVIDER-TARGETS.json": {
+      "bytes": 19181,
+      "sha256": "dd35bd8e37d94efd681d85c476a4ecc16ba1a5d8c01db16d26a75694c07a36db"
+    },
+    "references/alpha06/WASTELAND-DISTINCT-PROVIDERS-V2.json": {
+      "bytes": 2615,
+      "sha256": "4c34fa0fdceb4c4e0f0864be83fe8d4af41067efbe4f3ef06787d601b0e01370"
+    },
+    "reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json": {
+      "bytes": 20526,
+      "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7"
+    },
+    "tests/test_selectable_factions.py": {
+      "bytes": 13845,
+      "sha256": "a0bb64e80bf0b052518de45d27ebd783351b2fdaff6bd0a5a23aac448131e2b9"
+    },
+    "tools/verify_selectable_factions.py": {
+      "bytes": 9804,
+      "sha256": "1b1ed6bd3503fb35080102d6a28cff6c30c18dcc8a9e426979db1a5364941a38"
+    },
+    "validation/systems-alpha10-milestone-qa-v1/WORKSHEET.md": {
+      "bytes": 7481,
+      "sha256": "dc9e80dd06769686a410fa42aab6b56416689f3af4ed4754ab436eee461a15db"
+    },
+    "validation/selectable-factions-source70-v1/contract.json": {
+      "bytes": 5953,
+      "sha256": "c6767b5ba9e561149ee71bccc3256090594a42d9d30acb820783ffe3a3a7f7da"
+    }
+  },
+  "protected": {
+    "data/descr_sm_factions.txt": {
+      "bytes": 82470,
+      "sha256": "438c9523b3b3d6d3cb3a5a9eb27188bdb85db8bafdd8b6d815ccb69f5c3c1fa4"
+    },
+    "data/text/english/expanded.txt": {
+      "bytes": 213280,
+      "sha256": "aa71fbc0915a07ab1b3cb061312bc40d02dbd170a5be4c2c8972087935fdcda2"
+    },
+    "data/text/expanded.txt": {
+      "bytes": 213280,
+      "sha256": "aa71fbc0915a07ab1b3cb061312bc40d02dbd170a5be4c2c8972087935fdcda2"
+    },
+    "data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+      "bytes": 536290,
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    }
+  },
+  "allowed_runtime_delta": [
+    {
+      "runtime_target": "data/text/imperial_campaign_regions_and_settlement_names.txt",
+      "before": {
+        "bytes": 488708,
+        "sha256": "73acc459a574a790c1495e9a11230dedbad598c76b9c20bcb6efc6ba1aa018bd"
+      },
+      "after": {
+        "bytes": 488750,
+        "sha256": "041722ba2f5180ff623d2aa45241bfaddc43f3073bfc8f414d0990356dfbae37"
+      },
+      "source_witness_only": "profiles/1180-observed/payload/data/text/imperial_campaign_regions_and_settlement_names.txt",
+      "forward": {
+        "operation": "append_exact_bytes",
+        "offset": 488708
+      },
+      "inverse": {
+        "operation": "remove_exact_suffix",
+        "offset": 488708
+      },
+      "root_source_or_live_receiver_mutated": false
+    },
+    {
+      "runtime_target": "data/text/english/imperial_campaign_regions_and_settlement_names.txt",
+      "before": {
+        "bytes": 488120,
+        "sha256": "f4129d4b8a0b01ab1cac2ee5b4e3be327e794ac3241e5e99b9bac33cb6faec0e"
+      },
+      "after": {
+        "bytes": 488162,
+        "sha256": "337ee8d41b944c7f2d7d692107545eb3c22705db0ce3f74a467415f98e253080"
+      },
+      "source_witness_only": "runtime-overlay/files/data/text/english/imperial_campaign_regions_and_settlement_names.txt",
+      "forward": {
+        "operation": "append_exact_bytes",
+        "offset": 488120
+      },
+      "inverse": {
+        "operation": "remove_exact_suffix",
+        "offset": 488120
+      },
+      "root_source_or_live_receiver_mutated": false
+    }
+  ],
+  "append_hex": "7b00570061007300740065006c0061006e0064007d00570061007300740065006c0061006e0064000a00",
+  "england": {
+    "section": {
+      "bytes": 7110,
+      "sha256": "3bd400dbdc7108b558825ada2f25dcb10c5e98ed191e297c4cd52ab926a45a00"
+    },
+    "actors": 21,
+    "unit_records": 29,
+    "leader_header": "character\tHenry of_Normandy, named character, male, leader, age 47, x 2330, y 1127",
+    "explicit_heirs": 0,
+    "offmap_family_records": 0,
+    "relative_records": 0
+  },
+  "reserved": {
+    "public": "independents",
+    "engine": "slave",
+    "caption": "Independent Sovereignties"
+  },
+  "runtime_scope": {
+    "changed_files": 2,
+    "engine_changes": 0,
+    "net_bytes": 84,
+    "new_files": 0,
+    "removed_files": 0,
+    "save_or_cache_changes": 0,
+    "scene_or_date_or_actor_or_sound_or_geometry_changes": 0
+  },
+  "limits": [
+    "Field-scoped source audit, not whole-root admission or physical runtime readback.",
+    "Review-base labels do not assert a receiving Git HEAD; exact readset pins are mandatory.",
+    "No chronology, household, heir, prose, actor, roster or political redesign.",
+    "All launch/campaign/save/end-turn/reload milestones NOT_RUN by this component.",
+    "Integration alone composes; source sync, installation, native qualification and publication remain separate."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "dlva-alpha10-offline-updater-receipt/1",
+  "base_commit": "2d20676e20f20d507ce82625e42cc7b79613b60a",
+  "base_tree": "213e8d80dbca9ca111170e2c86c791e9b7d77b31",
+  "tests": {
+    "passed": 40,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "scope": "SYNTHETIC_TRANSACTION_AND_REFUSAL_MODEL"
+  },
+  "windows_tests": "NOT_AVAILABLE_NOT_RUN",
+  "production_journal": "ORIGINAL_WINDOWS_SOURCE_PRESENT_NOT_EXECUTED_NOT_QUALIFIED",
+  "physical_context_adapter": "TARGET_PARENT_ADS_PRIMITIVES_PRESENT_NO_LOCAL_CONTEXT_CALLER_RELEASED",
+  "actual_inputs_opened": 0,
+  "game_or_user_data_access": false,
+  "native_result": "NOT_RUN",
+  "status": "BOUNDED_CORE_AND_WINDOWS_SOURCE_REVIEWABLE_DEPLOYMENT_HELD",
+  "files": {
+    "CONTRACT.json": {
+      "bytes": 4519,
+      "sha256": "5d6d182342969bc931a83f3af4481664354d32878c744379d3a8c661e57ace82"
+    },
+    "README.md": {
+      "bytes": 4951,
+      "sha256": "a98b0c9610e94bbd7271d6e97347651f919d00db508e03935a5b81f1dbf5e62c"
+    },
+    "updater.py": {
+      "bytes": 26170,
+      "sha256": "43308e8048e611f9ea2ae20e017a315ab9410037bd8992866095803515f20ec1"
+    },
+    "test_updater.py": {
+      "bytes": 15512,
+      "sha256": "e5c2c8e7eb549add1c27e54c06f4e383dfa23549fe158d0a46c53d13a75d2677"
+    }
+  },
+  "initial_development_failure": "One unittest import syntax error corrected before final 40/40 replay; no actual input or source action occurred"
+}

@@ -1,0 +1,44 @@
+{
+  "base_commit": "2d20676e20f20d507ce82625e42cc7b79613b60a",
+  "base_tree": "213e8d80dbca9ca111170e2c86c791e9b7d77b31",
+  "files": {
+    "tests/test_wasteland_localization_qa.py": {
+      "bytes": 4690,
+      "sha256": "3656767e2ca5d88741da5bc1b83d7495d44c717aa92dfc890aabe9cb6c2b92d8"
+    },
+    "tools/check_wasteland_localization_qa.py": {
+      "bytes": 6246,
+      "sha256": "4ff9035dedc54a77cf9bc4f21391fdedb6353d069dc65a4d45c011b2f4fd8709"
+    },
+    "validation/alpha10-wasteland-qa-v1/README.md": {
+      "bytes": 3288,
+      "sha256": "3e0f7304ed28c6cc40bdeac1f9d011d545c2e55317f13a7d1176ee034ea9e615"
+    }
+  },
+  "lane": "Map",
+  "native_tests": "NOT_RUN_BY_THIS_ITEM",
+  "original_patch": {
+    "bytes": 15028,
+    "sha256": "32326caae2afd62812626e022687d5ee6d94a8dfcad00edebd15e06894ee2b17"
+  },
+  "receiving_changes": {
+    "tests/test_wasteland_localization_qa.py": {
+      "after": {
+        "bytes": 4690,
+        "sha256": "3656767e2ca5d88741da5bc1b83d7495d44c717aa92dfc890aabe9cb6c2b92d8"
+      },
+      "before": {
+        "bytes": 4720,
+        "path": "tests/test_wasteland_localization_qa.py",
+        "sha256": "58daee1b17f5971260ef1fde6269dc8ee9f5641dd8cbaf7174cf8e086b42b770"
+      },
+      "path": "tests/test_wasteland_localization_qa.py",
+      "reason": "Remove concrete producer cloud locator; no witness/native/runtime behavior altered"
+    }
+  },
+  "receiving_checks": "20 exact/synthetic tests passed; case-sensitive labels and two independent prefixes proved; compiled lookup/loader precedence/visual result unproven.",
+  "runtime_change_selected": false,
+  "schema": "dlva-alpha10-exact-lane-receiving/1",
+  "selected_outcome": "OFFLINE_ONLY_PHYSICAL_AND_NATIVE_HELD",
+  "tests_passed": 20
+}

@@ -238,3 +238,16 @@ template is inactive; optional extra save is traceability, and the requested
 identified save must actually reload. Historical guards and all native/provider
 pins remain exact. No deployable updater or native authority follows. Await
 independent full review and Root approval; no intermediate install/next cycle.
+
+## Alpha 1.0 source candidate - Integration, runtime held
+Exact base2d20676e20f20d507ce82625e42cc7b79613b60a/tree213e8d80dbca9ca111170e2c86c791e9b7d77b31.
+All five exact transports verified;original handoffs preserved. Three locator-only receiving derivatives plus a narrow Campaigns successor
+metadata reader/test;original input pins and implementation preimages retained.
+No donor/native body transfer.
+40 updater model tests plus20Map/14Campaigns/18Systems/11Factions new tests.
+Original Windows handle/volume/stream/ACL and durable-journal source is present
+but unexecuted and unqualified. No real local-context caller is released;all real
+CLI modes refuse before input I/O. Keep original file IDs;no rename/replacement.
+Mixed pair or short-write drift stops without retry;inverse is separate authority.
+Same single pre-turn save must reload;later end-turn state persistence is not claimed.
+Source gate and Root review pending;no push,physical update,native QA or next cycle.

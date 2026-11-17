@@ -1,3 +1,18 @@
+# Alpha 1.0 source candidate - installation held
+
+Five source witnesses/blank cards and an original two-stream updater candidate.
+Only the retained two Wasteland appends are prospective runtime scope; all414
+native inputs/40 provider routes remain unchanged in this source iteration.
+Synthetic transaction tests do not qualify the unexecuted Windows handle/ADS/ACL
+or disk-journal implementation. All real modes refuse before input I/O;no real
+local-context caller is released. Full independent source acceptance and Root
+approval remain held, followed by separate three-way source sync,Windows fixture
+qualification,receiving bindings and action-time deployment/native releases.
+One pre-turn save reload proves its saved state,not later-turn persistence.
+No game copy,install,launch,Steam/cache/save change or next cycle is authorized.
+See integration/alpha10-wasteland-update-v1/README.md and CURRENT-REVIEW-ITERATION.json.
+Earlier entries below are historical records.
+
 # Current development review: Alpha 0.9
 
 Alpha 1.0 preparation only: exact two-table Wasteland assembly/rollback proof,

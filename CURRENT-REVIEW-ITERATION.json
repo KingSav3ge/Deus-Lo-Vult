@@ -1,80 +1,66 @@
 {
   "additional_post_turn_save_is_user_requirement": false,
-  "admission": "HELD_INDEPENDENT_FULL_SOURCE_VALIDATION_AND_ROOT_APPROVAL",
-  "base_commit": "e96e82b0108e099df3657edbe6884262c062cf0a",
-  "base_tree": "a49255f28b92663b9fbf606d27cf36aa2b9becbb",
-  "delivery": "SOURCE_SYNC_ONLY_NO_INTERMEDIATE_GAME_INSTALL",
-  "historical_controls": "All Alpha08 code/transport controls preserved; its six current-context assertions run against its exact named before context; prior guards remain byte-exact",
-  "integration_document_only_changes": {
-    "integration/alpha09-alpha10-candidate-v1/PLAN.md": {
-      "after": {
-        "bytes": 8972,
-        "sha256": "363a12d6f9459c597db98d2e077b8b5aca8753c9ec676c122efbdd4a399a8cdb"
-      },
-      "before": {
-        "bytes": 8645,
-        "sha256": "71ba73df3d51532cd7db53df0fc34ef96963a83e72de704b95b5e5d92fe9119f"
-      },
-      "reason": "Explicit coordinator clarification: optional second save is traceability, not an added user milestone"
-    }
-  },
+  "admission": "HELD_INDEPENDENT_FULL_SOURCE_ACCEPTANCE_AND_ROOT_APPROVAL",
+  "base_commit": "2d20676e20f20d507ce82625e42cc7b79613b60a",
+  "base_tree": "213e8d80dbca9ca111170e2c86c791e9b7d77b31",
+  "historical_controls": "All09/08 bodies retained;current-context assertions routed to their exact named prior baselines.",
   "integration_files": {
-    "integration/alpha09-alpha10-candidate-v1/CONTRACT.json": {
-      "bytes": 3730,
-      "sha256": "f16993aded707146b0bf4ad7992e4d5c1c4f38ec0af0d54e3a024761c9cdc3db"
+    "integration/alpha10-wasteland-update-v1/CONTRACT.json": {
+      "bytes": 4519,
+      "sha256": "5d6d182342969bc931a83f3af4481664354d32878c744379d3a8c661e57ace82"
     },
-    "integration/alpha09-alpha10-candidate-v1/OFFLINE-RECEIPT.json": {
-      "bytes": 3531,
-      "sha256": "3e9fa69be6c55439fc02ff82372878663fb986aa5a7ea8fd6ddf3a2be46073b2"
+    "integration/alpha10-wasteland-update-v1/OFFLINE-RECEIPT.json": {
+      "bytes": 1421,
+      "sha256": "a12e78c86ba1bae4459779def25d421a82eb8d2ed6eac7a81daa391af1523a47"
     },
-    "integration/alpha09-alpha10-candidate-v1/PLAN.md": {
-      "bytes": 8972,
-      "sha256": "363a12d6f9459c597db98d2e077b8b5aca8753c9ec676c122efbdd4a399a8cdb"
+    "integration/alpha10-wasteland-update-v1/README.md": {
+      "bytes": 4951,
+      "sha256": "a98b0c9610e94bbd7271d6e97347651f919d00db508e03935a5b81f1dbf5e62c"
     },
-    "integration/alpha09-alpha10-candidate-v1/proof.py": {
-      "bytes": 5793,
-      "sha256": "101f698139d0e14527027d1cb0e6e02fa1c50d2c5c740c716221fa6b42e628b9"
+    "integration/alpha10-wasteland-update-v1/test_updater.py": {
+      "bytes": 15512,
+      "sha256": "e5c2c8e7eb549add1c27e54c06f4e383dfa23549fe158d0a46c53d13a75d2677"
     },
-    "integration/alpha09-alpha10-candidate-v1/test_proof.py": {
-      "bytes": 5055,
-      "sha256": "b7603c347a484e1574d1b255b4276002c2f167cd60936551a2bfb51d89ce2f55"
+    "integration/alpha10-wasteland-update-v1/updater.py": {
+      "bytes": 26170,
+      "sha256": "43308e8048e611f9ea2ae20e017a315ab9410037bd8992866095803515f20ec1"
     }
   },
-  "iteration": "Alpha 0.9",
+  "iteration": "Alpha 1.0 candidate",
   "lane_receipts": {
     "Assets": {
-      "path": "reports/alpha09/receipts/assets-v1.json",
+      "path": "reports/alpha10/receipts/assets-v1.json",
       "pin": {
-        "bytes": 1498,
-        "sha256": "a9267e4f0545fb445a4fbbe61ed470d2f23901ae34a9a53bfe9c075ff878c21a"
+        "bytes": 1534,
+        "sha256": "bc92f98eeaafcf7e72a2bb38855eadd8984e5bf9d50e8ba7ddc31323b24934a9"
       }
     },
     "Campaigns": {
-      "path": "reports/alpha09/receipts/campaigns-v1.json",
+      "path": "reports/alpha10/receipts/campaigns-v1.json",
       "pin": {
-        "bytes": 2127,
-        "sha256": "6cf9e0fbe4dea859dbbfc0cc315d67babafaa465284e646446723b17344674d1"
+        "bytes": 3305,
+        "sha256": "12380461c3ba923fc1bc3f86dba68dc6095a4bd48bd17c61014affae8f68d1d0"
       }
     },
     "Factions": {
-      "path": "reports/alpha09/receipts/factions-v1.json",
+      "path": "reports/alpha10/receipts/factions-v1.json",
       "pin": {
-        "bytes": 1422,
-        "sha256": "27d08c3c324ca09266f84a87d3267d5ce91742fc7540dcd37ee4ebc8aea0cfca"
+        "bytes": 1289,
+        "sha256": "b787f2e00abeedbab975068c90e6edaff17d05d5377f88f7e63eedb578f2bf93"
       }
     },
     "Map": {
-      "path": "reports/alpha09/receipts/map-v1.json",
+      "path": "reports/alpha10/receipts/map-v1.json",
       "pin": {
-        "bytes": 1268,
-        "sha256": "d4d4041566c70fa498fc22058484b3a209263d1f01bdcb55379c377b31ff02c7"
+        "bytes": 1731,
+        "sha256": "5b8bdf107df8bb203a2cebffaf0c5f3470ea9a64c332f1c238aca694b3626a4e"
       }
     },
     "Systems": {
-      "path": "reports/alpha09/receipts/systems-v1.json",
+      "path": "reports/alpha10/receipts/systems-v1.json",
       "pin": {
-        "bytes": 1455,
-        "sha256": "5439cd43ee45582fa18b8fbc888754fd32c4b4713d519e047d3e271ec1a46a79"
+        "bytes": 1375,
+        "sha256": "740c2963153a3b4c16ad464b56572027bffd61f9eb9c7cdc72ab76a5e25f531b"
       }
     }
   },
@@ -86,19 +72,19 @@
     "end_turn",
     "reload_identified_save"
   ],
-  "native_tests": "NOT_RUN_FOR_ALPHA09",
+  "native_tests": "NOT_RUN_FOR_ALPHA10",
   "next_cycle_open": false,
-  "outcome": "ASSEMBLY_ROLLBACK_CONTRACT_AND_FIVE_HELD_RECEIPTS",
-  "physical_readiness": "No deployable updater admitted; fresh complete installed before/readback, streams/protection, capacity, exact engine/config and later action authority still required",
+  "outcome": "FIVE_SOURCE_WITNESSES_AND_HELD_TWO_STREAM_UPDATER_SOURCE",
+  "physical_enabled": false,
+  "physical_readiness": "Unqualified original Windows source;real local-context caller,independent Windows fixtures,exact placement/current bindings and action-time authorization absent. No command released.",
   "provider_map_pin": {
     "bytes": 20526,
     "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7"
   },
   "publication_authorized": false,
   "runtime_change_selected": false,
-  "runtime_delta": "Only retained Alpha06 two distinct Wasteland table appends (84 bytes total) projected over Source70; no new native data or provider change in Alpha09",
-  "save_template_interpretation": "Original Systems seven-row blank template is source evidence only; optional S1 traceability never adds a sixth owner capability",
-  "schema": "dlva-alpha09-combined-source-review/1",
+  "runtime_delta": "Only previously retained two distinct42-byte Wasteland appends projected; no new native data or route changes.",
+  "schema": "dlva-alpha10-combined-source-review/1",
   "selected_native_epoch": "Alpha 0.6",
   "source_only": true
 }

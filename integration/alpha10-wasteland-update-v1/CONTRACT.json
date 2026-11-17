@@ -1,0 +1,109 @@
+{
+  "schema": "dlva-alpha10-held-two-stream-updater/1",
+  "base_commit": "2d20676e20f20d507ce82625e42cc7b79613b60a",
+  "base_tree": "213e8d80dbca9ca111170e2c86c791e9b7d77b31",
+  "source_only": true,
+  "selected_native_epoch": "Alpha 0.6",
+  "runtime_changes_in_this_source_iteration": 0,
+  "targets": [
+    {
+      "path": "data/text/imperial_campaign_regions_and_settlement_names.txt",
+      "before": {
+        "bytes": 488708,
+        "sha256": "73acc459a574a790c1495e9a11230dedbad598c76b9c20bcb6efc6ba1aa018bd"
+      },
+      "after": {
+        "bytes": 488750,
+        "sha256": "041722ba2f5180ff623d2aa45241bfaddc43f3073bfc8f414d0990356dfbae37"
+      }
+    },
+    {
+      "path": "data/text/english/imperial_campaign_regions_and_settlement_names.txt",
+      "before": {
+        "bytes": 488120,
+        "sha256": "f4129d4b8a0b01ab1cac2ee5b4e3be327e794ac3241e5e99b9bac33cb6faec0e"
+      },
+      "after": {
+        "bytes": 488162,
+        "sha256": "337ee8d41b944c7f2d7d692107545eb3c22705db0ce3f74a467415f98e253080"
+      }
+    }
+  ],
+  "append": {
+    "bytes": 42,
+    "sha256": "00229ce3144ff97cc14548185aaaf6d87ba528ec94e0987c8914583c4c61f9b0",
+    "hex": "7b00570061007300740065006c0061006e0064007d00570061007300740065006c0061006e0064000a00"
+  },
+  "physical_enabled": false,
+  "real_cli_modes": "REFUSED_BEFORE_INPUT_IO",
+  "tested": "TRANSACTION_MODEL_AND_LEXICAL_METADATA_REFUSALS_ONLY",
+  "windows_status": "NOT_AVAILABLE_NOT_RUN_UNQUALIFIED",
+  "production_journal": "ORIGINAL_WINDOWS_JOURNAL_SOURCE_PRESENT_UNEXECUTED_NOT_QUALIFIED",
+  "windows_handle_closure": "ORIGINAL_TARGET_PARENT_ADS_HANDLE_SOURCE_PRESENT_UNEXECUTED_NOT_QUALIFIED",
+  "rollback": "Separate explicit inverse of exact journaled AFTER target(s); any DRIFT anywhere refuses. No automatic retry or recovery.",
+  "metadata": {
+    "preserved": [
+      "original volume serial",
+      "original file ID",
+      "creation time",
+      "single link",
+      "attributes",
+      "owner/group/DACL",
+      "exact named-stream names and body pins"
+    ],
+    "raw_integer_fields": [
+      "attributes",
+      "birthtime_ns",
+      "bytes",
+      "dev",
+      "ino",
+      "links",
+      "mtime_ns"
+    ],
+    "mtime": "Observed and allowed to change; never silently restored or assumed unchanged",
+    "SACL": "Not captured; privilege is not requested and SACL preservation is not proven",
+    "file_replacement": "Forbidden; in-place default-stream append only",
+    "sharing": "Separate per-stream locks required, not supplied by a default-stream lock alone"
+  },
+  "journal_order": [
+    "Complete BEFORE/BEFORE preflight without writes",
+    "Fresh approved outside-mod journal and both durable preimages",
+    "Recheck both targets and metadata",
+    "Durable STARTED before each single append call",
+    "42-byte write and flush; no short-write loop",
+    "Exact AFTER body and metadata readback",
+    "Durable COMPLETED",
+    "Fresh independent complete readback; separate deployment and native releases"
+  ],
+  "bounded_payload_bytes": {
+    "preimages": 976828,
+    "postimages": 976912,
+    "total": 1953740
+  },
+  "storage_policy": "Existing capacity/device/stream fences remain; this payload estimate is not a floor waiver. Journal/allocation/reserve and fresh action-time free space are still unbound.",
+  "local_bindings": {
+    "reviewed_final_candidate_commit_tree": null,
+    "source_three_way_parity": null,
+    "approved_windows_interpreter_and_dependency_pins": null,
+    "current_C_volume_guid_serial_NTFS_stream_ACL_capabilities": null,
+    "fresh_capacity_and_approved_job_budget": null,
+    "complete_installed_before_map_membership_receipt": null,
+    "complete_target_and_protection_raw_stream_ACL_receipts": null,
+    "approved_ancestry_file_identity_and_stream_lock_closure": null,
+    "normal_game_exit_and_quiescent_process_evidence": null,
+    "fresh_disjoint_journal_path_and_all_protected_roots": null,
+    "action_time_update_authorization": null,
+    "fresh_independent_after_readback": null,
+    "separate_inverse_authorization": null,
+    "separate_native_test_release": null
+  },
+  "non_native_milestones": [
+    "launch",
+    "fresh_campaign",
+    "one_identified_pre_turn_save",
+    "end_turn",
+    "reload_same_identified_save"
+  ],
+  "reload_meaning": "Reloading the pre-turn save proves its recorded saved state; it does not prove later turn persistence.",
+  "physical_invocation": "NO_REAL_CONTEXT_LOADER_OR_CALLER_RELEASED; authenticated full local closure and action-time handoff remain absent"
+}

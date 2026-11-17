@@ -1,0 +1,226 @@
+{
+  "schema": "dlva.assets.alpha10.launch-audio-hold/1",
+  "base": {
+    "branch": "codex/alpha09-source-sync-20261117",
+    "commit": "2d20676e20f20d507ce82625e42cc7b79613b60a",
+    "tree": "213e8d80dbca9ca111170e2c86c791e9b7d77b31"
+  },
+  "outcome": "PASS_EXPECTED_AUDIO_PROVIDER_PRESERVATION_LAUNCH_AND_ATTRIBUTION_HELD",
+  "source_only": true,
+  "selected_native_epoch": "Alpha 0.6",
+  "native_binding": "8e36d82b3a4da3d71e6ad51aafe259e51468e6246e4cae46eb71773b7af0ece5",
+  "delta": {
+    "targets": [
+      {
+        "runtime_target": "data/text/imperial_campaign_regions_and_settlement_names.txt",
+        "before": {
+          "bytes": 488708,
+          "sha256": "73acc459a574a790c1495e9a11230dedbad598c76b9c20bcb6efc6ba1aa018bd"
+        },
+        "after": {
+          "bytes": 488750,
+          "sha256": "041722ba2f5180ff623d2aa45241bfaddc43f3073bfc8f414d0990356dfbae37"
+        },
+        "source_witness_only": "profiles/1180-observed/payload/data/text/imperial_campaign_regions_and_settlement_names.txt",
+        "forward": {
+          "operation": "append_exact_bytes",
+          "offset": 488708
+        },
+        "inverse": {
+          "operation": "remove_exact_suffix",
+          "offset": 488708
+        },
+        "root_source_or_live_receiver_mutated": false
+      },
+      {
+        "runtime_target": "data/text/english/imperial_campaign_regions_and_settlement_names.txt",
+        "before": {
+          "bytes": 488120,
+          "sha256": "f4129d4b8a0b01ab1cac2ee5b4e3be327e794ac3241e5e99b9bac33cb6faec0e"
+        },
+        "after": {
+          "bytes": 488162,
+          "sha256": "337ee8d41b944c7f2d7d692107545eb3c22705db0ce3f74a467415f98e253080"
+        },
+        "source_witness_only": "runtime-overlay/files/data/text/english/imperial_campaign_regions_and_settlement_names.txt",
+        "forward": {
+          "operation": "append_exact_bytes",
+          "offset": 488120
+        },
+        "inverse": {
+          "operation": "remove_exact_suffix",
+          "offset": 488120
+        },
+        "root_source_or_live_receiver_mutated": false
+      }
+    ],
+    "append": {
+      "bytes": 42,
+      "sha256": "00229ce3144ff97cc14548185aaaf6d87ba528ec94e0987c8914583c4c61f9b0",
+      "hex": "7b00570061007300740065006c0061006e0064007d00570061007300740065006c0061006e0064000a00"
+    },
+    "full_expected_map_before": {
+      "bytes": 6031275882,
+      "files": 19074,
+      "sha256": "01e2b1f50a9a25ae4342364af06f4818b95738094bd68dc57681352b04d84fe3"
+    },
+    "full_expected_map_after": {
+      "bytes": 6031275966,
+      "files": 19074,
+      "sha256": "0095efbfb96f57ba7540403ae7117775009fb3be811a1a85e827eed58f3ab64d"
+    },
+    "changed_rows": 2,
+    "other_rows_unchanged": 19072,
+    "selected_explicit_audio_rows_unchanged": 25,
+    "audio_subset_binding": "e432875f5f83768070c10d50a3c67a3b9f826c7d94ea3151509d83a9add23e61",
+    "expected_map_inverse": "EXACT",
+    "all_412_prior_selected_native_pins_unchanged": true,
+    "scope": "Independent complete EXPECTED-map metadata replay; actual text-prefix/body proof retains its original attributed receipt, not rerun here; no physical readback."
+  },
+  "engine": {
+    "earlier_exact_source_witness": {
+      "path": "docs/references/M2EX-source-constraints.json",
+      "docs_commit": "7cd24b52abc2c7df58f7e8b1453e7e7aaa930185",
+      "body": {
+        "bytes": 43486720,
+        "sha256": "4a4e204658a80067be9af737e4357a67b9109dc284f0c8df78acc12163cd408d"
+      },
+      "executable_version_and_release_channel": "NOT_VERIFIED",
+      "current_stack_association": false
+    },
+    "historical_Steam_capture": {
+      "receipt_pin": {
+        "bytes": 29885043,
+        "sha256": "6b95ec7f26bb70a8dfb2193682538350a00b330225bcd57c3dea34f13edddce4"
+      },
+      "capture_root": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Medieval II Total War",
+      "root_exe_dll_rows": 34,
+      "canonical_rows_sha256": "bd21e52102be13c644f47ce5e4410e0d9bb91c9f8d21969616f6d9aac241d8e1",
+      "illustrative_exact_file_witnesses": {
+        "M2EX.exe": {
+          "bytes": 43486720,
+          "sha256": "4a4e204658a80067be9af737e4357a67b9109dc284f0c8df78acc12163cd408d"
+        },
+        "mss64.dll": {
+          "bytes": 575488,
+          "sha256": "260e127610beb8492371d4707a1302eb0dde53418bca05beadd459e0d3625a51"
+        },
+        "binkw64.dll": {
+          "bytes": 310784,
+          "sha256": "c1ceba681a174c15661d58fcaf85826c44d6904d87ef52b5301e1e96b74207c4"
+        }
+      },
+      "versioned_dependency_or_loaded_module_closure_proven": false,
+      "not_a_required_install_list": true
+    },
+    "reported_Alpha05": {
+      "engine_name": "M2EX.exe",
+      "engine_sha256_prefix": "891b2436",
+      "engine_sha256": null,
+      "engine_bytes": null,
+      "engine_version": null,
+      "engine_build": null,
+      "dependent_dll_inventory_binding": null,
+      "reported_host": "MSI Windows / Steam",
+      "os_build": null,
+      "architecture": null,
+      "source": "Coordinator pin prefix; owner reported installing newest version including DLLs before successful run",
+      "prior_intended_M2EX_1_5_3_is_not_actual_version_evidence": true
+    },
+    "actual_receiving_Alpha10": {
+      "engine_full_pin": null,
+      "version_build": null,
+      "selected_DLL_binding": null,
+      "loaded_module_closure": null,
+      "effective_launcher_config": null,
+      "measured_here": false
+    },
+    "disposition": "No versioned exact current M2EX/DLL witness supplied. Old 4a4e bytes/docs and intended 1.5.3 are not the later reported 891b2436-prefix stack. Require the existing approved complete engine/DLL/config tuple before separately authorized receiving; no replacement, binary copy or launch authorized."
+  },
+  "audio_hold": {
+    "repair_selected": false,
+    "actual_prebattle_provider_attribution": "HELD",
+    "effective_fallback": "UNPROVEN",
+    "native_audio": "OPTIONAL_OBSERVATION_WITHIN_AUTHORIZED_FIVE_CAPABILITIES_NOT_A_NEW_PASS_REQUIREMENT",
+    "battle_required": false,
+    "five_capabilities": [
+      "launch",
+      "fresh_campaign",
+      "save",
+      "end_turn",
+      "reload_identified_save"
+    ],
+    "extra_save_required": false,
+    "worksheet": "validation/assets-audio-smoke-v1/WORKSHEET.md",
+    "worksheet_scope_note": "Current PLAN clarification controls optional S0/S1 traceability; no added mandatory second save.",
+    "intake": "validation/assets-prebattle-provider-intake-v1/prebattle_intake.py",
+    "do_not_repin_old_intake_contract": true,
+    "criteria": "Root-reviewed exact body/selector span + closed log/excerpt hash/range + same-run source/runtime/full engine tuple + effective provider read trace; synthetic/historical/declaration-only evidence cannot establish current consumption.",
+    "warning_triage": "Menu/campaign progress and audible music/SFX are separate; preserve reported continued-without-sound context, no assumed speech-only effect or repair. No warning is not a speech test. Root reviews actual failures/known issues."
+  },
+  "checks": {
+    "metadata_git_blob_checks": 9,
+    "complete_expected_map_forward_inverse": "PASS",
+    "Wasteland_atom_42_bytes_sha": "PASS",
+    "audio_provider_metadata_preservation": "PASS",
+    "full_source_unit_tests_run": 0,
+    "native_tests": 0,
+    "binaries_or_DLL_bodies_read": 0,
+    "source_or_runtime_changes": []
+  },
+  "input_pins": {
+    "CURRENT-REVIEW-ITERATION.json": {
+      "bytes": 4211,
+      "sha256": "43e8e0ac09b00a63500911f0b29ad756186dcdedf1ce7e2cf7096468c4122cb2",
+      "git_blob": "936ff0f07330b44a171b8f2bb80d64feab468703"
+    },
+    "CURRENT-SOURCE-BASELINE.json": {
+      "bytes": 78418,
+      "sha256": "6b3e733d6feadc108faf03f203fa7a49fa85f1cf5544004afe015d1debd5a203",
+      "git_blob": "df11148363281ed5ab9ba7a21b20963d43d00735"
+    },
+    "reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json": {
+      "bytes": 20526,
+      "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7",
+      "git_blob": "c15396c0bde1de2beca6301948fccb854860f5f0"
+    },
+    "reports/alpha06/ALPHA05-BASELINE.json": {
+      "bytes": 3722,
+      "sha256": "2d52fbc8ef424912fa7e3465d7ad3afc94946635755608b7ff1da1c8bd8ad609",
+      "git_blob": "86f06d88ba0c9b9d724a7befc115e61b071facd8"
+    },
+    "references/alpha06/WASTELAND-DISTINCT-PROVIDERS-V2.json": {
+      "bytes": 2615,
+      "sha256": "4c34fa0fdceb4c4e0f0864be83fe8d4af41067efbe4f3ef06787d601b0e01370",
+      "git_blob": "87158846e83b7eab568884ebc176cff449f1040d"
+    },
+    "integration/alpha09-alpha10-candidate-v1/CONTRACT.json": {
+      "bytes": 3730,
+      "sha256": "f16993aded707146b0bf4ad7992e4d5c1c4f38ec0af0d54e3a024761c9cdc3db",
+      "git_blob": "62fd89a0d46917aa838a2c12abbb34b828367299"
+    },
+    "integration/alpha09-alpha10-candidate-v1/OFFLINE-RECEIPT.json": {
+      "bytes": 3531,
+      "sha256": "3e9fa69be6c55439fc02ff82372878663fb986aa5a7ea8fd6ddf3a2be46073b2",
+      "git_blob": "65db57a6a97a55f346eae14fb67de05576bb274c"
+    },
+    "integration/alpha09-alpha10-candidate-v1/PLAN.md": {
+      "bytes": 8972,
+      "sha256": "363a12d6f9459c597db98d2e077b8b5aca8753c9ec676c122efbdd4a399a8cdb",
+      "git_blob": "4106118f60c07c34c6e44fce4f1223da618933d3"
+    },
+    "docs/references/M2EX-source-constraints.json": {
+      "bytes": 903,
+      "sha256": "afed949df3fb255b97447d9da99221bc78b5c4adf5d12d182c31b0307dac1680",
+      "git_blob": "42949a0a4a4bba61dc125917760cda98377bf8f1"
+    }
+  },
+  "external_metadata_input": {
+    "bytes": 3475940,
+    "sha256": "a9935323a0d97396ac4bc80b52e79c79a6a8ff057af5035ad8a9e4d0cc5a60fb",
+    "role": "EXISTING_EXPECTED_PROVIDER_METADATA_ONLY",
+    "locator": "MACHINE_LOCAL_EXPECTED_REFERENCE_NOT_TRANSFERRED"
+  },
+  "rollback": "No source/runtime patch. Non-select this detached receipt; no reverse install, reset or removal of old work.",
+  "authority": "Integration alone composes; no MSI/Steam/cache/saves, native result, upload/push or next-cycle work."
+}

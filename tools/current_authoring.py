@@ -27,10 +27,11 @@ def review07_dispatch(metadata):
 
 REVIEW08={'schema': 'dlva-source-review-iteration/2', 'label': 'Alpha 0.8', 'base': '72db2b1d42fb2113d8364f89bd89389d7325e8aa', 'base_tree': '4a6d801637bd3961323cbef44b5e2d145d9fe51c', 'index': 'CURRENT-REVIEW-ITERATION.json', 'source_only': True, 'selected_native_epoch': 'Alpha 0.6'}
 REVIEW09={'schema': 'dlva-source-review-iteration/3', 'label': 'Alpha 0.9', 'base': 'e96e82b0108e099df3657edbe6884262c062cf0a', 'base_tree': 'a49255f28b92663b9fbf606d27cf36aa2b9becbb', 'index': 'CURRENT-REVIEW-ITERATION.json', 'source_only': True, 'selected_native_epoch': 'Alpha 0.6'}
+REVIEW10={'schema': 'dlva-source-review-iteration/4', 'label': 'Alpha 1.0 candidate', 'base': '2d20676e20f20d507ce82625e42cc7b79613b60a', 'base_tree': '213e8d80dbca9ca111170e2c86c791e9b7d77b31', 'index': 'CURRENT-REVIEW-ITERATION.json', 'source_only': True, 'selected_native_epoch': 'Alpha 0.6'}
 def review_iteration_dispatch(metadata):
     value=metadata.get('review_iteration')
     if value is None or value==REVIEW07:return review07_dispatch(metadata)
-    require(value in (REVIEW08,REVIEW09),'Wrong source review iteration successor dispatch')
+    require(value in (REVIEW08,REVIEW09,REVIEW10),'Wrong source review iteration successor dispatch')
     return value
 
 def alpha06_dispatch(metadata):
@@ -140,6 +141,10 @@ def inspect(root):
         extension.review(metadata,payload)
     if metadata.get('review_iteration')==REVIEW09:
         spec=importlib.util.spec_from_file_location('selected_alpha09_review',root/'tools/alpha09_review.py')
+        extension=importlib.util.module_from_spec(spec);spec.loader.exec_module(extension)
+        extension.review(metadata,payload)
+    if metadata.get('review_iteration')==REVIEW10:
+        spec=importlib.util.spec_from_file_location('selected_alpha10_review',root/'tools/alpha10_review.py')
         extension=importlib.util.module_from_spec(spec);spec.loader.exec_module(extension)
         extension.review(metadata,payload)
     return metadata,manifest,payload,counts

@@ -1,0 +1,74 @@
+{
+  "base_commit": "2d20676e20f20d507ce82625e42cc7b79613b60a",
+  "base_tree": "213e8d80dbca9ca111170e2c86c791e9b7d77b31",
+  "files": {
+    "validation/alpha10-england-regression-v1/CONTRACT.json": {
+      "bytes": 6545,
+      "sha256": "fdbd1387b092aad3db5703502190b6ada4d2e063f39f1279231371a7c8db8b73"
+    },
+    "validation/alpha10-england-regression-v1/HANDOFF.md": {
+      "bytes": 4478,
+      "sha256": "f8ba7ae4b1ddb28950f69b82ee284ac89d22285c2b7f526ed688bdbb55052251"
+    },
+    "validation/alpha10-england-regression-v1/test_witness.py": {
+      "bytes": 5740,
+      "sha256": "6f9780c4f1dd007b689e291a3d612b1847c285f89712acb571021081f47c3604"
+    },
+    "validation/alpha10-england-regression-v1/witness.py": {
+      "bytes": 6566,
+      "sha256": "bd580d3b0f090384efbdb08377393c21a9d270a4792bdd109afab59bc830446e"
+    }
+  },
+  "lane": "Campaigns",
+  "native_tests": "NOT_RUN_BY_THIS_ITEM",
+  "original_patch": {
+    "bytes": 22109,
+    "sha256": "95805912044f88210e13b73bb64454db33890e1d8edfb68b2755b52b48ff6e1f"
+  },
+  "receiving_changes": {
+    "validation/alpha10-england-regression-v1/HANDOFF.md": {
+      "after": {
+        "bytes": 4478,
+        "sha256": "f8ba7ae4b1ddb28950f69b82ee284ac89d22285c2b7f526ed688bdbb55052251"
+      },
+      "before": {
+        "bytes": 4492,
+        "path": "validation/alpha10-england-regression-v1/HANDOFF.md",
+        "sha256": "4cf60b625ad40fd26a9aa082ee9d578a88e7412441ee54e8b3e42d7b3f02ac0e"
+      },
+      "path": "validation/alpha10-england-regression-v1/HANDOFF.md",
+      "reason": "Remove concrete producer cloud locator; no witness/native/runtime behavior altered"
+    },
+    "validation/alpha10-england-regression-v1/test_witness.py": {
+      "after": {
+        "bytes": 5740,
+        "sha256": "6f9780c4f1dd007b689e291a3d612b1847c285f89712acb571021081f47c3604"
+      },
+      "before": {
+        "bytes": 4725,
+        "path": "validation/alpha10-england-regression-v1/test_witness.py",
+        "sha256": "19b6fc382bd92ea405c6fac2dfd64bf62e783198af0351dea0198dc17d6fe390"
+      },
+      "path": "validation/alpha10-england-regression-v1/test_witness.py",
+      "reason": "Explicit current-successor metadata check retains byte-exact Alpha09 historical pin; only exact Alpha10 dispatch differs; one new refusal/positive test"
+    },
+    "validation/alpha10-england-regression-v1/witness.py": {
+      "after": {
+        "bytes": 6566,
+        "sha256": "bd580d3b0f090384efbdb08377393c21a9d270a4792bdd109afab59bc830446e"
+      },
+      "before": {
+        "bytes": 5037,
+        "path": "validation/alpha10-england-regression-v1/witness.py",
+        "sha256": "5935703a8d8fa8a20cd6e0520c62d1108a698886c0dc986d3473536823264e5b"
+      },
+      "path": "validation/alpha10-england-regression-v1/witness.py",
+      "reason": "Explicit current-successor metadata check retains byte-exact Alpha09 historical pin; only exact Alpha10 dispatch differs; one new refusal/positive test"
+    }
+  },
+  "receiving_checks": "13 original plus one exact successor-control test passed;Summer1180/.50,21holdings/21actors/29companies and London source witness;April inactive; no native claim.",
+  "runtime_change_selected": false,
+  "schema": "dlva-alpha10-exact-lane-receiving/1",
+  "selected_outcome": "OFFLINE_ONLY_PHYSICAL_AND_NATIVE_HELD",
+  "tests_passed": 14
+}
