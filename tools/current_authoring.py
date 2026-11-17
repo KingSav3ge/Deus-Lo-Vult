@@ -213,5 +213,5 @@ def verify(root,owner=True):
         'evidence_reference_commit':metadata['evidence_reference_commit'],'logical_source_files':len(payload),
         'logical_source_bytes':sum(len(b) for b in payload.values()),'input_manifest_sha256':pin((root/MANIFEST).read_bytes())['sha256'],
         'logical_body_binding_sha256':hashlib.sha256(canonical({n:pin(b) for n,b in payload.items()})).hexdigest(),
-        'active_native_authoring_root':PROFILE,'active_data_files':len(metadata['active_authoring_data']),'iteration_label':metadata.get('iteration_label','Source70 source checkpoint'),'legacy_root_data_used':False,
+        'active_native_authoring_root':PROFILE,'active_data_files':len(metadata['active_authoring_data']),'iteration_label':metadata.get('iteration_label',metadata['checkpoint_id']),'legacy_root_data_used':False,
         'counts':counts,'owner_gate':gate,'full_runtime_verified':False,'native_qualified':False,'publication_ready':False}
