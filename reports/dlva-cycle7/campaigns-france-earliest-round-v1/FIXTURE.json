@@ -1,0 +1,298 @@
+{
+  "schema": "dlva-campaigns-france-first-round-notices/1",
+  "status": "OFFLINE_REVIEW_ONLY",
+  "baseline": {
+    "ref": "refs/heads/codex/alpha16-source-sync-20261120",
+    "commit": "de45ca94d7b2b15ad77f666c119bdca0afd01485",
+    "tree": "04100170c940475b0d85a3493ee30259d67ccbca"
+  },
+  "source_pins": {
+    "preview/systems/fixed-quarter-calendar-v1/fixed_quarter_calendar.py": {
+      "bytes": 4776,
+      "sha256": "68f5ff89f148aa505567e374817283e01fa0fd8a93865044c8fbdf5192c7930a"
+    },
+    "preview/systems/fixed-quarter-calendar-v1/CONTRACT.json": {
+      "bytes": 2597,
+      "sha256": "b0b624411db1b6a6992d3e93f15637e69041675e95b689b4210f1bc7ef183817"
+    },
+    "reports/dlva-cycle6/campaigns-france-succession-v1/FIXTURE.json": {
+      "bytes": 7056,
+      "sha256": "3414665d8ef1f25a2a6f988a04c90c8924607544766e5fdc04d40bc28c04a953"
+    },
+    "CURRENT-SOURCE-BASELINE.json": {
+      "bytes": 78428,
+      "sha256": "cfb5b44438688b9e648977725af41a1926e70f820aa070824d2101d6b21dcaf9"
+    },
+    "reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json": {
+      "bytes": 20526,
+      "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7"
+    }
+  },
+  "opening": {
+    "date": "1180-04-14",
+    "calendar": "Julian",
+    "label": "Spring 1180",
+    "louis_vii_alive": true,
+    "philip_ii_already_crowned": "1179-11-01"
+  },
+  "review": {
+    "played_round": 1,
+    "boundary": "1180-07-01",
+    "requires_completed_round": true,
+    "requires_return_of_control": true,
+    "automatic_catch_up": false,
+    "deduplication_key": [
+      "campaign_run_id",
+      "event_id"
+    ]
+  },
+  "sources": {
+    "gislebert": {
+      "url": "https://commissionroyalehistoire.be/pdf/H1GislebertDeMons/gislebertDeMons_slim.pdf",
+      "edition": "Léon Vanderkindere, 1904, §§94–95, printed pp. 129–131 (PDF pp. 185–187)",
+      "scan_pin": {
+        "bytes": 28191548,
+        "sha256": "52f0a8e05aa2e240e1af5776310435f5b4ccbd399ef70aee7e2dcbdd46ec59e1"
+      },
+      "scope": "§94 covers Bapaume, the Ascension rite at Saint-Denis and the senior king Louis. §95 discusses exchanges with Henry. Vanderkindere identifies the 28 June treaty in a note."
+    },
+    "viard": {
+      "url": "https://fr.wikisource.org/wiki/Les_Grandes_Chroniques_de_France/VI/Philippe_II_Auguste",
+      "scope": "Chapter V and notes 52 and 54 distinguish the Saint-Denis date, Arrouaise blessing and Bapaume celebrations."
+    },
+    "caro": {
+      "url": "https://caro.huma-num.fr/corpus/France/Philippe_2/7a",
+      "scope": "Critical edition, act no. 7. Original lost. The apparatus and closing clause date the renewal to 28 June between Trie and Gisors. Text names Philip II and Henry II and cites the prior pact of Louis VII and Henry II."
+    },
+    "ivry_1177": {
+      "url": "https://elfinspell.com/Hoveden35.html",
+      "scope": "Roger of Hoveden, 1177 annal, Riley translation vol. I pp. 463–466, locates and dates the earlier accord at Ivry."
+    }
+  },
+  "events": [
+    {
+      "id": "france.bapaume_wedding_celebrations",
+      "historical_day": "1180-04-28",
+      "places": [
+        "Bapaume",
+        "Arrouaise (Tronc-Bérenger)"
+      ],
+      "participants": [
+        "philip_ii_of_france",
+        "isabelle_of_hainaut"
+      ],
+      "confirmations": [
+        "arrouaise_marriage_blessing_confirmed",
+        "bapaume_wedding_celebrations_confirmed"
+      ],
+      "sources": [
+        "gislebert",
+        "viard"
+      ],
+      "notice": {
+        "title": "Wedding Celebrations at Bapaume",
+        "body": "Philip II and Isabelle of Hainaut celebrated their wedding at Bapaume on 28 April. Their marriage was blessed at nearby Arrouaise."
+      }
+    },
+    {
+      "id": "france.saint_denis_consecration_second_crown",
+      "historical_day": "1180-05-29",
+      "places": [
+        "Saint-Denis"
+      ],
+      "participants": [
+        "philip_ii_of_france",
+        "isabelle_of_hainaut"
+      ],
+      "confirmations": [
+        "arrouaise_marriage_blessing_confirmed",
+        "isabelle_consecrated_and_crowned_queen_at_saint_denis_confirmed",
+        "philip_second_crown_at_saint_denis_confirmed"
+      ],
+      "sources": [
+        "gislebert",
+        "viard"
+      ],
+      "notice": {
+        "title": "The Royal Crowns at Saint-Denis",
+        "body": "On 29 May Isabelle was consecrated and crowned queen at Saint-Denis. Philip wore the royal crown again alongside her."
+      }
+    },
+    {
+      "id": "france.trie_gisors_ivry_renewal",
+      "historical_day": "1180-06-28",
+      "places": [
+        "Between Trie and Gisors"
+      ],
+      "participants": [
+        "philip_ii_of_france",
+        "henry_ii_of_england"
+      ],
+      "confirmations": [
+        "ivry_pact_of_1177_confirmed",
+        "philip_ii_and_henry_ii_renewal_between_trie_and_gisors_confirmed",
+        "louis_vii_alive_on_1180_06_28_confirmed"
+      ],
+      "sources": [
+        "caro",
+        "ivry_1177",
+        "gislebert"
+      ],
+      "notice": {
+        "title": "The Ivry Pact Renewed",
+        "body": "On 28 June Philip II and Henry II renewed the 1177 Ivry pact between Trie and Gisors. Louis VII, who made the earlier pact with Henry, was still alive."
+      }
+    }
+  ],
+  "september_compatibility": {
+    "death_event": "france.louis_vii_death",
+    "sole_kingship_event": "france.philip_ii_sole_kingship",
+    "death_candidates": [
+      "1180-09-18",
+      "1180-09-19"
+    ],
+    "earliest_review": "1180-10-01",
+    "requires_spring_notice_delivery": false
+  },
+  "controls": {
+    "run_id": "france-april-review-001",
+    "bookmark": "april-14-1180-julian-preview",
+    "valid_participants": [
+      "philip_ii_of_france",
+      "isabelle_of_hainaut",
+      "henry_ii_of_england"
+    ],
+    "valid_confirmations": [
+      "arrouaise_marriage_blessing_confirmed",
+      "bapaume_wedding_celebrations_confirmed",
+      "isabelle_consecrated_and_crowned_queen_at_saint_denis_confirmed",
+      "philip_second_crown_at_saint_denis_confirmed",
+      "ivry_pact_of_1177_confirmed",
+      "philip_ii_and_henry_ii_renewal_between_trie_and_gisors_confirmed",
+      "louis_vii_alive_on_1180_06_28_confirmed"
+    ],
+    "cases": [
+      {
+        "name": "before_first_round",
+        "round": 0,
+        "expected": []
+      },
+      {
+        "name": "incomplete_first_round",
+        "whole_round_complete": false,
+        "expected": []
+      },
+      {
+        "name": "no_return_of_control",
+        "free_control_returned": false,
+        "expected": []
+      },
+      {
+        "name": "frozen_summer_bookmark",
+        "bookmark": "summer-1180-live",
+        "expected": []
+      },
+      {
+        "name": "september_round_is_not_a_catch_up",
+        "round": 2,
+        "expected": []
+      },
+      {
+        "name": "all_confirmed",
+        "expected": [
+          "france.bapaume_wedding_celebrations",
+          "france.saint_denis_consecration_second_crown",
+          "france.trie_gisors_ivry_renewal"
+        ]
+      },
+      {
+        "name": "isabelle_unavailable",
+        "omit_participants": [
+          "isabelle_of_hainaut"
+        ],
+        "expected": [
+          "france.trie_gisors_ivry_renewal"
+        ]
+      },
+      {
+        "name": "henry_unavailable",
+        "omit_participants": [
+          "henry_ii_of_england"
+        ],
+        "expected": [
+          "france.bapaume_wedding_celebrations",
+          "france.saint_denis_consecration_second_crown"
+        ]
+      },
+      {
+        "name": "louis_survival_unconfirmed",
+        "omit_confirmations": [
+          "louis_vii_alive_on_1180_06_28_confirmed"
+        ],
+        "expected": [
+          "france.bapaume_wedding_celebrations",
+          "france.saint_denis_consecration_second_crown"
+        ]
+      },
+      {
+        "name": "bapaume_unconfirmed_but_rites_confirmed",
+        "omit_confirmations": [
+          "bapaume_wedding_celebrations_confirmed"
+        ],
+        "expected": [
+          "france.saint_denis_consecration_second_crown",
+          "france.trie_gisors_ivry_renewal"
+        ]
+      },
+      {
+        "name": "blessing_unconfirmed",
+        "omit_confirmations": [
+          "arrouaise_marriage_blessing_confirmed"
+        ],
+        "expected": [
+          "france.trie_gisors_ivry_renewal"
+        ]
+      },
+      {
+        "name": "second_crown_unconfirmed",
+        "omit_confirmations": [
+          "philip_second_crown_at_saint_denis_confirmed"
+        ],
+        "expected": [
+          "france.bapaume_wedding_celebrations",
+          "france.trie_gisors_ivry_renewal"
+        ]
+      },
+      {
+        "name": "renewal_unconfirmed",
+        "omit_confirmations": [
+          "philip_ii_and_henry_ii_renewal_between_trie_and_gisors_confirmed"
+        ],
+        "expected": [
+          "france.bapaume_wedding_celebrations",
+          "france.saint_denis_consecration_second_crown"
+        ]
+      },
+      {
+        "name": "all_participants_unavailable",
+        "omit_participants": [
+          "philip_ii_of_france",
+          "isabelle_of_hainaut",
+          "henry_ii_of_england"
+        ],
+        "expected": []
+      }
+    ]
+  },
+  "native": {
+    "execute": false,
+    "writes": [],
+    "actor_bindings": null,
+    "clock_binding": null,
+    "message_route": null,
+    "save_persistence": null,
+    "marriage_or_crown_effect": null,
+    "diplomatic_effect": null,
+    "territory_effect": null
+  }
+}

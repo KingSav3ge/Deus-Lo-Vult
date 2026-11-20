@@ -1,0 +1,319 @@
+{
+  "schema": "dlva-conditional-claims-evidence/1",
+  "base": {
+    "ref": "codex/alpha16-source-sync-20261120",
+    "commit": "de45ca94d7b2b15ad77f666c119bdca0afd01485",
+    "tree": "04100170c940475b0d85a3493ee30259d67ccbca"
+  },
+  "authority": {
+    "gislebert": {
+      "kind": "chronicle_with_critical_notes",
+      "locator": "Vanderkindere (1904), §§94–95, printed pp. 129–131; PDF pages 185–187; §94 p. 130 notes 2–3",
+      "file": "gislebert.pdf",
+      "bytes": 28191548,
+      "sha256": "52f0a8e05aa2e240e1af5776310435f5b4ccbd399ef70aee7e2dcbdd46ec59e1",
+      "url": "https://commissionroyalehistoire.be/pdf/H1GislebertDeMons/gislebertDeMons_slim.pdf#page=186"
+    },
+    "arras": {
+      "kind": "charter_copy_critical_edition",
+      "locator": "Diplomata Belgica 8260, late 1180 to 25 March 1181, dated 1181 in the document",
+      "file": "arras.html",
+      "bytes": 24116,
+      "sha256": "d3f5a910a49953bc32ff0a8b58c2d2357882b20e3306c78a62bae3309ca42b36",
+      "url": "https://www.diplomata-belgica.be/charter_details_en.php?dibe_id=8260"
+    },
+    "bapaume": {
+      "kind": "original_charter_critical_edition",
+      "locator": "Diplomata Belgica 6263, 1192, August an editorial estimate",
+      "file": "bapaume.html",
+      "bytes": 22687,
+      "sha256": "c82716a360b6ea17590561ba3dbbb87a182815a90e8cf9a887091a8b55b35800",
+      "url": "https://www.diplomata-belgica.be/charter_details_en.php?dibe_id=6263"
+    },
+    "gisors": {
+      "kind": "treaty_charter_critical_edition",
+      "locator": "CARo, Delaborde–Berger I, no. 7, 28 June 1180, between Trie and Gisors; original lost, edition from copies B/C/D",
+      "file": "gisors.html",
+      "bytes": 21667,
+      "sha256": "d27cc703e196e2b439e09ef2cb34c625f5107779a6e95c25bbd3c566a6a80a4c",
+      "url": "https://caro.huma-num.fr/corpus/France/Philippe_2/7a"
+    },
+    "peronne": {
+      "kind": "later_treaty_charter_critical_edition",
+      "locator": "CARo, Delaborde et al. II, no. 621, January 1200 (editorial day 2)",
+      "file": "peronne.html",
+      "bytes": 26291,
+      "sha256": "d3105e775208f485876f5f2ec7450c1a8b8dc929ae00308bd6962b5f5d6c21b1",
+      "url": "https://caro.huma-num.fr/corpus/France/Philippe_2/621a"
+    }
+  },
+  "claims": {
+    "artois": {
+      "evidence_class": "reported_contingent_marriage_claim",
+      "beneficiary_context": "Isabelle of Hainaut’s marriage and her line, with the king of France the prospective recipient in Gislebert’s account",
+      "effective_after": "death_of_philip_of_alsace_count_of_flanders",
+      "chronicle_core_examples": [
+        "Arras",
+        "Saint-Omer",
+        "Aire",
+        "Hesdin"
+      ],
+      "boundary_wording": "extra Fossatum (Neuf-Fossé in the editor’s note); Lys context and precise reach remain held",
+      "reversion_cases": [
+        "isabelle_dies_without_heir_of_body",
+        "her_issue_dies_without_heir_of_body"
+      ],
+      "reversion_context": "Count of Hainaut and his heirs in the chronicle; no engine owner selected",
+      "marriage_instrument": "unverified; the Hildesheim formulary text is excluded on Vanderkindere’s editorial assessment",
+      "source_keys": [
+        "gislebert",
+        "arras",
+        "bapaume"
+      ],
+      "peronne_policy": "separate 1200 settlement. Its places, exceptions and reversion of Prince Louis’s line supply no 1180 terms"
+    },
+    "gisors": {
+      "evidence_class": "peace_renewal_with_limited_exceptions_and_arbitration",
+      "exceptions": [
+        "disputed_auvergne_right",
+        "chateau_raoul_fief",
+        "small_divided_berry_fiefs_on_encroachment"
+      ],
+      "berry_condition": "Some divided small fiefs on alleged encroachment by the kings’ men; no whole Berry province",
+      "procedure": "Try agreement between the kings; otherwise designated bishops and barons inquire into rights and report. The treaty gives the procedure and no recorded award.",
+      "source_keys": [
+        "gisors",
+        "gislebert"
+      ],
+      "award": null
+    }
+  },
+  "native": {
+    "transfer": null,
+    "region_map": null,
+    "faction_binding": null,
+    "vassalage": null,
+    "alliance": null,
+    "activation": false
+  },
+  "cases": [
+    {
+      "id": "artois_at_marriage",
+      "claim": "artois",
+      "request": "review",
+      "proof": "gislebert",
+      "count_dead": false,
+      "reversion": "unconfirmed",
+      "expect": "hold_count_death"
+    },
+    {
+      "id": "artois_death_unknown",
+      "claim": "artois",
+      "request": "review",
+      "proof": "gislebert",
+      "count_dead": null,
+      "reversion": "unconfirmed",
+      "expect": "hold_count_death"
+    },
+    {
+      "id": "artois_after_count_death",
+      "claim": "artois",
+      "request": "review",
+      "proof": "gislebert",
+      "count_dead": true,
+      "reversion": "unconfirmed",
+      "expect": "review_contingent_claim_only"
+    },
+    {
+      "id": "artois_isabelle_reversion",
+      "claim": "artois",
+      "request": "review",
+      "proof": "gislebert",
+      "count_dead": true,
+      "reversion": "isabelle_dies_without_heir_of_body",
+      "expect": "review_reversion_only"
+    },
+    {
+      "id": "artois_issue_reversion",
+      "claim": "artois",
+      "request": "review",
+      "proof": "gislebert",
+      "count_dead": true,
+      "reversion": "her_issue_dies_without_heir_of_body",
+      "expect": "review_reversion_only"
+    },
+    {
+      "id": "formulary_as_charter",
+      "claim": "artois",
+      "request": "review",
+      "proof": "hildesheim_formulary",
+      "count_dead": true,
+      "reversion": "unconfirmed",
+      "expect": "refuse_instrument"
+    },
+    {
+      "id": "peronne_as_1180_grant",
+      "claim": "artois",
+      "request": "review",
+      "proof": "peronne",
+      "count_dead": true,
+      "reversion": "unconfirmed",
+      "expect": "refuse_later_settlement"
+    },
+    {
+      "id": "local_charter_as_grant",
+      "claim": "artois",
+      "request": "review",
+      "proof": "bapaume",
+      "count_dead": true,
+      "reversion": "unconfirmed",
+      "expect": "refuse_instrument"
+    },
+    {
+      "id": "early_transfer",
+      "claim": "artois",
+      "request": "transfer",
+      "proof": "gislebert",
+      "count_dead": false,
+      "reversion": "unconfirmed",
+      "expect": "refuse_native_effect"
+    },
+    {
+      "id": "post_death_still_no_owner",
+      "claim": "artois",
+      "request": "transfer",
+      "proof": "gislebert",
+      "count_dead": true,
+      "reversion": "unconfirmed",
+      "expect": "refuse_native_effect"
+    },
+    {
+      "id": "lys_as_polygon",
+      "claim": "artois",
+      "request": "region_map",
+      "proof": "gislebert",
+      "count_dead": true,
+      "reversion": "unconfirmed",
+      "expect": "refuse_native_effect"
+    },
+    {
+      "id": "artois_faction_slot",
+      "claim": "artois",
+      "request": "faction_binding",
+      "proof": "gislebert",
+      "count_dead": true,
+      "reversion": "unconfirmed",
+      "expect": "refuse_native_effect"
+    },
+    {
+      "id": "auvergne_referral",
+      "claim": "gisors",
+      "request": "review",
+      "proof": "gisors",
+      "subject": "disputed_auvergne_right",
+      "kings_agreed": false,
+      "encroachment": null,
+      "expect": "review_arbitration_procedure_only"
+    },
+    {
+      "id": "chateau_raoul_referral",
+      "claim": "gisors",
+      "request": "review",
+      "proof": "gisors",
+      "subject": "chateau_raoul_fief",
+      "kings_agreed": false,
+      "encroachment": null,
+      "expect": "review_arbitration_procedure_only"
+    },
+    {
+      "id": "berry_limited_referral",
+      "claim": "gisors",
+      "request": "review",
+      "proof": "gisors",
+      "subject": "small_divided_berry_fiefs_on_encroachment",
+      "kings_agreed": false,
+      "encroachment": true,
+      "expect": "review_arbitration_procedure_only"
+    },
+    {
+      "id": "berry_without_condition",
+      "claim": "gisors",
+      "request": "review",
+      "proof": "gisors",
+      "subject": "small_divided_berry_fiefs_on_encroachment",
+      "kings_agreed": false,
+      "encroachment": null,
+      "expect": "hold_berry_condition"
+    },
+    {
+      "id": "whole_berry",
+      "claim": "gisors",
+      "request": "review",
+      "proof": "gisors",
+      "subject": "berry_province",
+      "kings_agreed": false,
+      "encroachment": true,
+      "expect": "refuse_unlisted_subject"
+    },
+    {
+      "id": "no_arbitration_yet",
+      "claim": "gisors",
+      "request": "review",
+      "proof": "gisors",
+      "subject": "chateau_raoul_fief",
+      "kings_agreed": null,
+      "encroachment": null,
+      "expect": "hold_agreement_status"
+    },
+    {
+      "id": "agreement_branch",
+      "claim": "gisors",
+      "request": "review",
+      "proof": "gisors",
+      "subject": "chateau_raoul_fief",
+      "kings_agreed": true,
+      "encroachment": null,
+      "expect": "review_agreement_context_only"
+    },
+    {
+      "id": "arbiter_promoted_to_award",
+      "claim": "gisors",
+      "request": "award",
+      "proof": "gisors",
+      "subject": "disputed_auvergne_right",
+      "kings_agreed": false,
+      "encroachment": null,
+      "expect": "refuse_award"
+    },
+    {
+      "id": "chronicle_as_award_source",
+      "claim": "gisors",
+      "request": "review",
+      "proof": "gislebert",
+      "subject": "disputed_auvergne_right",
+      "kings_agreed": false,
+      "encroachment": null,
+      "expect": "refuse_instrument"
+    },
+    {
+      "id": "generic_england_vassal",
+      "claim": "gisors",
+      "request": "vassalage",
+      "proof": "gisors",
+      "subject": "chateau_raoul_fief",
+      "kings_agreed": false,
+      "encroachment": null,
+      "expect": "refuse_native_effect"
+    },
+    {
+      "id": "global_alliance_write",
+      "claim": "gisors",
+      "request": "alliance",
+      "proof": "gisors",
+      "subject": "chateau_raoul_fief",
+      "kings_agreed": false,
+      "encroachment": null,
+      "expect": "refuse_native_effect"
+    }
+  ]
+}

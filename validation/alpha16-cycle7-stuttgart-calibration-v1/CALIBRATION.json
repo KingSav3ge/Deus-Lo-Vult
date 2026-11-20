@@ -1,0 +1,585 @@
+{
+  "schema": "dlva-stuttgart-offline-calibration/1",
+  "source": {
+    "commit": "de45ca94d7b2b15ad77f666c119bdca0afd01485",
+    "tree": "04100170c940475b0d85a3493ee30259d67ccbca",
+    "ref": "refs/heads/codex/alpha16-source-sync-20261120"
+  },
+  "status": "HELD_EXACT_REGION_AND_HEIGHT_READBACK",
+  "native_status": "NOT_RUN",
+  "inputs": {
+    "A_hgt": {
+      "effective_path": "data/world/maps/base/map_heights.hgt",
+      "bytes": 83815532,
+      "sha256": "511ad7797945ef16fe4f440e44d09af7a9d93cea9d2373e0fb9a23542f3962f8",
+      "word_le_hex": "008c0244",
+      "local_body": "not located"
+    },
+    "C_hgt": {
+      "effective_path": "data/world/maps/base/map_heights.hgt",
+      "bytes": 83815532,
+      "sha256": "013945ceb089b45707cf80af71cda1ff78efdd9141384ef789ecdb302fda9782",
+      "word_le_hex": "b671f243",
+      "local_body": "not located"
+    },
+    "common_regions_tga": {
+      "effective_path": "data/world/maps/base/map_regions.tga",
+      "bytes": 15708018,
+      "sha256": "eed30b49f4492f9afbdf032c7d2034bc0a955d015d6fd52ec5fdbf1637c9fa14",
+      "local_body": "not located"
+    },
+    "common_features_tga": {
+      "effective_path": "data/world/maps/base/map_features.tga",
+      "bytes": 15708018,
+      "sha256": "d6964d2bc92323e607d3c8ef971953f536edbe283b96822fe5e38f5302cca676",
+      "local_body": "exact body verified and sampled"
+    },
+    "common_heights_tga": {
+      "effective_path": "data/world/maps/base/map_heights.tga",
+      "bytes": 62861661,
+      "sha256": "7ccb989aee87553242568b56745fc33a1bec495c4398357d8cdcbc350128bde4",
+      "local_body": "not located"
+    }
+  },
+  "git_evidence": [
+    {
+      "path": "integration/cycle6-stuttgart-height-receiver-v1/MANIFEST.json",
+      "bytes": 3343,
+      "sha256": "a38fe175febd67c79bc118f66868721cd491be94dc1b8edcca77322227740dc7"
+    },
+    {
+      "path": "validation/alpha14-cycle5-interior-height-v1/interior-witness.json",
+      "bytes": 1637,
+      "sha256": "9c216afe31b3f4e7b542c8211f034418803d2a5a271bfa820d8c93303b95060a"
+    },
+    {
+      "path": "tools/build_current_1180_terrain_component.py",
+      "bytes": 18628,
+      "sha256": "09c803bd467f3755137fbb68da16db8f727fdd5c52dd21ed09d63b1128574d37"
+    },
+    {
+      "path": "CURRENT-REGION-CROSSWALK.json",
+      "bytes": 921976,
+      "sha256": "3ecc54d6367739494505a544fddb0c6a2629223f7efd2f849d4d81a55fa3a8fd",
+      "scope": "IDs and expected ordinary color leads only; legacy positions deliberately excluded"
+    }
+  ],
+  "mapping": {
+    "logical_dimensions": [3400, 1540],
+    "hgt_dimensions": [6801, 3081],
+    "hgt_format": "eight-byte little-endian width/height header and little-endian IEEE 754 float32",
+    "tga_format": "type 2 RGB24 descriptor 0, BGR payload, raw bottom-origin",
+    "bottom_y": "raw logical tile (x,y); HGT centre (2*x+1,2*y+1)",
+    "flipped_y": "raw logical tile (x,1539-y); HGT centre (2*x+1,2*(1539-y)+1)",
+    "hgt_offset": "8+4*(6801*v+u), where (u,v) are raw HGT coordinates",
+    "tga_offset": "18+3*(3400*row+x), where row is raw bottom-up row",
+    "top_view_note": "Raw-to-display row conversion is a representation of the same node, distinct from the flipped raw-row hypothesis."
+  },
+  "anchor_origin": "Prior MSI runtime region/marker coordinates reported against active regions eed30b49. The Alpha 1.1 Channel review records London, Canterbury and Rouen separately. Region labels and RGB leads are recovered from pinned source; no legacy coordinates used.",
+  "feature_window_format": "75 bytes RGB in raw rows increasing from dy=-2 to +2, within row dx=-2 to +2",
+  "anchors": [
+    {
+      "site": "London",
+      "native_region": "London_Province",
+      "region_id": 25,
+      "legacy_region_rgb_expected_to_recheck": [232, 41, 46],
+      "role": "control",
+      "settlement": {
+        "expected_marker_rgb": [0, 0, 0],
+        "logical_xy": [2330, 1127],
+        "bottom_y": {
+          "raw_tile_xy": [2330, 1127],
+          "raw_hgt_xy": [4661, 2255],
+          "hgt_byte_offset": 61363672,
+          "shared_feature_window": {
+            "size": [5, 5],
+            "sha256_rgb_bottom_to_top_xy": "9adb3d1d6507a73c94696783371856df0ebea7f1785baa330604f56ed07ba02c",
+            "nonblack_pixel_count": 5
+          }
+        },
+        "flipped_y": {
+          "raw_tile_xy": [2330, 412],
+          "raw_hgt_xy": [4661, 825],
+          "hgt_byte_offset": 22461952,
+          "shared_feature_window": {
+            "size": [5, 5],
+            "sha256_rgb_bottom_to_top_xy": "367467f43d580c3c07040a78c7890ae4262dad4778878f9a49d5f652c81689a5",
+            "nonblack_pixel_count": 0
+          }
+        }
+      },
+      "port": {
+        "expected_marker_rgb": [255, 255, 255],
+        "logical_xy": [2347, 1124],
+        "bottom_y": {
+          "raw_tile_xy": [2347, 1124],
+          "raw_hgt_xy": [4695, 2249],
+          "hgt_byte_offset": 61200584,
+          "shared_feature_window": {
+            "size": [5, 5],
+            "sha256_rgb_bottom_to_top_xy": "367467f43d580c3c07040a78c7890ae4262dad4778878f9a49d5f652c81689a5",
+            "nonblack_pixel_count": 0
+          }
+        },
+        "flipped_y": {
+          "raw_tile_xy": [2347, 415],
+          "raw_hgt_xy": [4695, 831],
+          "hgt_byte_offset": 22625312,
+          "shared_feature_window": {
+            "size": [5, 5],
+            "sha256_rgb_bottom_to_top_xy": "367467f43d580c3c07040a78c7890ae4262dad4778878f9a49d5f652c81689a5",
+            "nonblack_pixel_count": 0
+          }
+        }
+      },
+      "height": {"status": "PENDING_EXACT_A_AND_C_READBACK", "A_C_expected_equal_at_both_hypotheses": true}
+    },
+    {
+      "site": "Canterbury",
+      "native_region": "Kent_Province",
+      "region_id": 28,
+      "legacy_region_rgb_expected_to_recheck": [163, 165, 16],
+      "role": "control",
+      "settlement": {
+        "expected_marker_rgb": [0, 0, 0],
+        "logical_xy": [2357, 1116],
+        "bottom_y": {
+          "raw_tile_xy": [2357, 1116],
+          "raw_hgt_xy": [4715, 2233],
+          "hgt_byte_offset": 60765400,
+          "shared_feature_window": {
+            "size": [5, 5],
+            "sha256_rgb_bottom_to_top_xy": "367467f43d580c3c07040a78c7890ae4262dad4778878f9a49d5f652c81689a5",
+            "nonblack_pixel_count": 0
+          }
+        },
+        "flipped_y": {
+          "raw_tile_xy": [2357, 423],
+          "raw_hgt_xy": [4715, 847],
+          "hgt_byte_offset": 23060656,
+          "shared_feature_window": {
+            "size": [5, 5],
+            "sha256_rgb_bottom_to_top_xy": "367467f43d580c3c07040a78c7890ae4262dad4778878f9a49d5f652c81689a5",
+            "nonblack_pixel_count": 0
+          }
+        }
+      },
+      "port": {
+        "expected_marker_rgb": [255, 255, 255],
+        "logical_xy": [2357, 1112],
+        "bottom_y": {
+          "raw_tile_xy": [2357, 1112],
+          "raw_hgt_xy": [4715, 2225],
+          "hgt_byte_offset": 60547768,
+          "shared_feature_window": {
+            "size": [5, 5],
+            "sha256_rgb_bottom_to_top_xy": "367467f43d580c3c07040a78c7890ae4262dad4778878f9a49d5f652c81689a5",
+            "nonblack_pixel_count": 0
+          }
+        },
+        "flipped_y": {
+          "raw_tile_xy": [2357, 427],
+          "raw_hgt_xy": [4715, 855],
+          "hgt_byte_offset": 23278288,
+          "shared_feature_window": {
+            "size": [5, 5],
+            "sha256_rgb_bottom_to_top_xy": "367467f43d580c3c07040a78c7890ae4262dad4778878f9a49d5f652c81689a5",
+            "nonblack_pixel_count": 0
+          }
+        }
+      },
+      "height": {"status": "PENDING_EXACT_A_AND_C_READBACK", "A_C_expected_equal_at_both_hypotheses": true}
+    },
+    {
+      "site": "Rouen",
+      "native_region": "Normandy_Province",
+      "region_id": 55,
+      "legacy_region_rgb_expected_to_recheck": [135, 218, 69],
+      "role": "control",
+      "settlement": {
+        "expected_marker_rgb": [0, 0, 0],
+        "logical_xy": [2358, 1091],
+        "bottom_y": {
+          "raw_tile_xy": [2358, 1091],
+          "raw_hgt_xy": [4717, 2183],
+          "hgt_byte_offset": 59405208,
+          "shared_feature_window": {
+            "size": [5, 5],
+            "sha256_rgb_bottom_to_top_xy": "6bfe56d47efe525246ddff9cc0e3ddf9595632ce53517d11270c22ae3d4a4d4c",
+            "nonblack_pixel_count": 7
+          }
+        },
+        "flipped_y": {
+          "raw_tile_xy": [2358, 448],
+          "raw_hgt_xy": [4717, 897],
+          "hgt_byte_offset": 24420864,
+          "shared_feature_window": {
+            "size": [5, 5],
+            "sha256_rgb_bottom_to_top_xy": "367467f43d580c3c07040a78c7890ae4262dad4778878f9a49d5f652c81689a5",
+            "nonblack_pixel_count": 0
+          }
+        }
+      },
+      "port": {
+        "expected_marker_rgb": [255, 255, 255],
+        "logical_xy": [2347, 1092],
+        "bottom_y": {
+          "raw_tile_xy": [2347, 1092],
+          "raw_hgt_xy": [4695, 2185],
+          "hgt_byte_offset": 59459528,
+          "shared_feature_window": {
+            "size": [5, 5],
+            "sha256_rgb_bottom_to_top_xy": "13d54606415db271bcc2b39afacf4ae23098c539976ed1727b3d586ed7fa409b",
+            "nonblack_pixel_count": 1
+          }
+        },
+        "flipped_y": {
+          "raw_tile_xy": [2347, 447],
+          "raw_hgt_xy": [4695, 895],
+          "hgt_byte_offset": 24366368,
+          "shared_feature_window": {
+            "size": [5, 5],
+            "sha256_rgb_bottom_to_top_xy": "367467f43d580c3c07040a78c7890ae4262dad4778878f9a49d5f652c81689a5",
+            "nonblack_pixel_count": 0
+          }
+        }
+      },
+      "height": {"status": "PENDING_EXACT_A_AND_C_READBACK", "A_C_expected_equal_at_both_hypotheses": true}
+    },
+    {
+      "site": "York",
+      "native_region": "Yorkshire_Province",
+      "region_id": 14,
+      "legacy_region_rgb_expected_to_recheck": [232, 41, 198],
+      "role": "control",
+      "settlement": {
+        "expected_marker_rgb": [0, 0, 0],
+        "logical_xy": [2302, 1168],
+        "bottom_y": {
+          "raw_tile_xy": [2302, 1168],
+          "raw_hgt_xy": [4605, 2337],
+          "hgt_byte_offset": 63594176,
+          "shared_feature_window": {
+            "size": [5, 5],
+            "sha256_rgb_bottom_to_top_xy": "367467f43d580c3c07040a78c7890ae4262dad4778878f9a49d5f652c81689a5",
+            "nonblack_pixel_count": 0
+          }
+        },
+        "flipped_y": {
+          "raw_tile_xy": [2302, 371],
+          "raw_hgt_xy": [4605, 743],
+          "hgt_byte_offset": 20231000,
+          "shared_feature_window": {
+            "size": [5, 5],
+            "sha256_rgb_bottom_to_top_xy": "367467f43d580c3c07040a78c7890ae4262dad4778878f9a49d5f652c81689a5",
+            "nonblack_pixel_count": 0
+          }
+        }
+      },
+      "port": {
+        "expected_marker_rgb": [255, 255, 255],
+        "logical_xy": [2299, 1179],
+        "bottom_y": {
+          "raw_tile_xy": [2299, 1179],
+          "raw_hgt_xy": [4599, 2359],
+          "hgt_byte_offset": 64192640,
+          "shared_feature_window": {
+            "size": [5, 5],
+            "sha256_rgb_bottom_to_top_xy": "367467f43d580c3c07040a78c7890ae4262dad4778878f9a49d5f652c81689a5",
+            "nonblack_pixel_count": 0
+          }
+        },
+        "flipped_y": {
+          "raw_tile_xy": [2299, 360],
+          "raw_hgt_xy": [4599, 721],
+          "hgt_byte_offset": 19632488,
+          "shared_feature_window": {
+            "size": [5, 5],
+            "sha256_rgb_bottom_to_top_xy": "367467f43d580c3c07040a78c7890ae4262dad4778878f9a49d5f652c81689a5",
+            "nonblack_pixel_count": 0
+          }
+        }
+      },
+      "height": {"status": "PENDING_EXACT_A_AND_C_READBACK", "A_C_expected_equal_at_both_hypotheses": true}
+    },
+    {
+      "site": "Exeter",
+      "native_region": "Devon_Province",
+      "region_id": 20,
+      "legacy_region_rgb_expected_to_recheck": [27, 73, 45],
+      "role": "held_out",
+      "settlement": {
+        "expected_marker_rgb": [0, 0, 0],
+        "logical_xy": [2289, 1112],
+        "bottom_y": {
+          "raw_tile_xy": [2289, 1112],
+          "raw_hgt_xy": [4579, 2225],
+          "hgt_byte_offset": 60547224,
+          "shared_feature_window": {
+            "size": [5, 5],
+            "sha256_rgb_bottom_to_top_xy": "367467f43d580c3c07040a78c7890ae4262dad4778878f9a49d5f652c81689a5",
+            "nonblack_pixel_count": 0
+          }
+        },
+        "flipped_y": {
+          "raw_tile_xy": [2289, 427],
+          "raw_hgt_xy": [4579, 855],
+          "hgt_byte_offset": 23277744,
+          "shared_feature_window": {
+            "size": [5, 5],
+            "sha256_rgb_bottom_to_top_xy": "2eb3bfa4ff93c7b72b89e723f667e0223726adf9546a172979c12dd0299b668c",
+            "nonblack_pixel_count": 7
+          }
+        }
+      },
+      "port": {
+        "expected_marker_rgb": [255, 255, 255],
+        "logical_xy": [2290, 1109],
+        "bottom_y": {
+          "raw_tile_xy": [2290, 1109],
+          "raw_hgt_xy": [4581, 2219],
+          "hgt_byte_offset": 60384008,
+          "shared_feature_window": {
+            "size": [5, 5],
+            "sha256_rgb_bottom_to_top_xy": "367467f43d580c3c07040a78c7890ae4262dad4778878f9a49d5f652c81689a5",
+            "nonblack_pixel_count": 0
+          }
+        },
+        "flipped_y": {
+          "raw_tile_xy": [2290, 430],
+          "raw_hgt_xy": [4581, 861],
+          "hgt_byte_offset": 23440976,
+          "shared_feature_window": {
+            "size": [5, 5],
+            "sha256_rgb_bottom_to_top_xy": "16cf2a00ebdf056f648c615966406c69e2784a0ec781f1d4e2d82c249ca7bcbd",
+            "nonblack_pixel_count": 5
+          }
+        }
+      },
+      "height": {"status": "PENDING_EXACT_A_AND_C_READBACK", "A_C_expected_equal_at_both_hypotheses": true}
+    },
+    {
+      "site": "Norwich",
+      "native_region": "Norfolk_Province",
+      "region_id": 26,
+      "legacy_region_rgb_expected_to_recheck": [226, 234, 142],
+      "role": "held_out",
+      "settlement": {
+        "expected_marker_rgb": [0, 0, 0],
+        "logical_xy": [2342, 1146],
+        "bottom_y": {
+          "raw_tile_xy": [2342, 1146],
+          "raw_hgt_xy": [4685, 2293],
+          "hgt_byte_offset": 62397520,
+          "shared_feature_window": {
+            "size": [5, 5],
+            "sha256_rgb_bottom_to_top_xy": "367467f43d580c3c07040a78c7890ae4262dad4778878f9a49d5f652c81689a5",
+            "nonblack_pixel_count": 0
+          }
+        },
+        "flipped_y": {
+          "raw_tile_xy": [2342, 393],
+          "raw_hgt_xy": [4685, 787],
+          "hgt_byte_offset": 21428296,
+          "shared_feature_window": {
+            "size": [5, 5],
+            "sha256_rgb_bottom_to_top_xy": "367467f43d580c3c07040a78c7890ae4262dad4778878f9a49d5f652c81689a5",
+            "nonblack_pixel_count": 0
+          }
+        }
+      },
+      "port": {
+        "expected_marker_rgb": [255, 255, 255],
+        "logical_xy": [2347, 1146],
+        "bottom_y": {
+          "raw_tile_xy": [2347, 1146],
+          "raw_hgt_xy": [4695, 2293],
+          "hgt_byte_offset": 62397560,
+          "shared_feature_window": {
+            "size": [5, 5],
+            "sha256_rgb_bottom_to_top_xy": "367467f43d580c3c07040a78c7890ae4262dad4778878f9a49d5f652c81689a5",
+            "nonblack_pixel_count": 0
+          }
+        },
+        "flipped_y": {
+          "raw_tile_xy": [2347, 393],
+          "raw_hgt_xy": [4695, 787],
+          "hgt_byte_offset": 21428336,
+          "shared_feature_window": {
+            "size": [5, 5],
+            "sha256_rgb_bottom_to_top_xy": "3ba5898228dbacd2138b383e2006467fa268c43656f946e6fc3d7d9ab9c838d3",
+            "nonblack_pixel_count": 3
+          }
+        }
+      },
+      "height": {"status": "PENDING_EXACT_A_AND_C_READBACK", "A_C_expected_equal_at_both_hypotheses": true}
+    }
+  ],
+  "water_approaches": [
+    {
+      "site": "Canterbury",
+      "expected_rgb": [41, 140, 233],
+      "expected_hgt_sign": "nonpositive",
+      "logical_xy": [2355, 1112],
+      "bottom_y": {"raw_tile_xy": [2355, 1112], "raw_hgt_xy": [4711, 2225], "hgt_byte_offset": 60547752},
+      "flipped_y": {"raw_tile_xy": [2355, 427], "raw_hgt_xy": [4711, 855], "hgt_byte_offset": 23278272}
+    },
+    {
+      "site": "Canterbury",
+      "expected_rgb": [41, 140, 233],
+      "expected_hgt_sign": "nonpositive",
+      "logical_xy": [2356, 1112],
+      "bottom_y": {"raw_tile_xy": [2356, 1112], "raw_hgt_xy": [4713, 2225], "hgt_byte_offset": 60547760},
+      "flipped_y": {"raw_tile_xy": [2356, 427], "raw_hgt_xy": [4713, 855], "hgt_byte_offset": 23278280}
+    },
+    {
+      "site": "Rouen",
+      "expected_rgb": [41, 140, 233],
+      "expected_hgt_sign": "nonpositive",
+      "logical_xy": [2345, 1092],
+      "bottom_y": {"raw_tile_xy": [2345, 1092], "raw_hgt_xy": [4691, 2185], "hgt_byte_offset": 59459512},
+      "flipped_y": {"raw_tile_xy": [2345, 447], "raw_hgt_xy": [4691, 895], "hgt_byte_offset": 24366352}
+    },
+    {
+      "site": "Rouen",
+      "expected_rgb": [41, 140, 233],
+      "expected_hgt_sign": "nonpositive",
+      "logical_xy": [2346, 1092],
+      "bottom_y": {"raw_tile_xy": [2346, 1092], "raw_hgt_xy": [4693, 2185], "hgt_byte_offset": 59459520},
+      "flipped_y": {"raw_tile_xy": [2346, 447], "raw_hgt_xy": [4693, 895], "hgt_byte_offset": 24366360}
+    }
+  ],
+  "control_rules": {
+    "training_sites": 4,
+    "held_out_sites": 2,
+    "minimum_distinct_finite_training_hgt_values": 4,
+    "training_height_pool_order": "London, Canterbury, Rouen, York; settlement then port at each site; then listed water approaches",
+    "expected_occupied_hgt_sign": "positive",
+    "required_a_c_word_equality": "Every sampled non-probe node under either hypothesis must be byte-equal; the full-file delta has exactly the specified probe word.",
+    "height_orientation_discriminator": "Use the frozen authored positive-land/nonpositive-water signature. Hold if both row hypotheses fit or neither fits. Require contradictory alternate-hypothesis signs at both training approach sites.",
+    "held_out_rule": "Exeter and Norwich are fixed before comparison; validate their marker windows and the selected hypothesis against exact data without refitting."
+  },
+  "probe": {
+    "region": "Stuttgart_Province",
+    "region_id": 185,
+    "reported_ordinary_rgb": [102, 48, 116],
+    "logical_xy": [2500, 1085],
+    "bottom_y": {
+      "raw_tile_xy": [2500, 1085],
+      "raw_hgt_xy": [5001, 2171],
+      "hgt_byte_offset": 59079896,
+      "shared_feature_window": {
+        "size": [5, 5],
+        "sha256_rgb_bottom_to_top_xy": "367467f43d580c3c07040a78c7890ae4262dad4778878f9a49d5f652c81689a5",
+        "nonblack_pixel_count": 0
+      }
+    },
+    "flipped_y": {
+      "raw_tile_xy": [2500, 454],
+      "raw_hgt_xy": [5001, 909],
+      "hgt_byte_offset": 24748448,
+      "shared_feature_window": {
+        "size": [5, 5],
+        "sha256_rgb_bottom_to_top_xy": "367467f43d580c3c07040a78c7890ae4262dad4778878f9a49d5f652c81689a5",
+        "nonblack_pixel_count": 0
+      }
+    },
+    "hgt_change": {"after_hex": "b671f243", "before_hex": "008c0244", "offset": 59079896},
+    "candidate_hash_scope": "Reported exact in-memory single-word reconstruction from A and inverse. C physical readback pending.",
+    "nearby_high_grid_controls": [
+      {
+        "delta_xy": [-1, -1],
+        "raw_hgt_xy": [5000, 2170],
+        "hgt_byte_offset": 59052688,
+        "reported_A_le_hex": "b671f243",
+        "expected_C_le_hex_from_single_word_scope": "b671f243",
+        "C_physical_readback": null
+      },
+      {
+        "delta_xy": [0, -1],
+        "raw_hgt_xy": [5001, 2170],
+        "hgt_byte_offset": 59052692,
+        "reported_A_le_hex": "b671f243",
+        "expected_C_le_hex_from_single_word_scope": "b671f243",
+        "C_physical_readback": null
+      },
+      {
+        "delta_xy": [1, -1],
+        "raw_hgt_xy": [5002, 2170],
+        "hgt_byte_offset": 59052696,
+        "reported_A_le_hex": "b671f243",
+        "expected_C_le_hex_from_single_word_scope": "b671f243",
+        "C_physical_readback": null
+      },
+      {
+        "delta_xy": [-1, 0],
+        "raw_hgt_xy": [5000, 2171],
+        "hgt_byte_offset": 59079892,
+        "reported_A_le_hex": "b671f243",
+        "expected_C_le_hex_from_single_word_scope": "b671f243",
+        "C_physical_readback": null
+      },
+      {
+        "delta_xy": [1, 0],
+        "raw_hgt_xy": [5002, 2171],
+        "hgt_byte_offset": 59079900,
+        "reported_A_le_hex": "b671f243",
+        "expected_C_le_hex_from_single_word_scope": "b671f243",
+        "C_physical_readback": null
+      },
+      {
+        "delta_xy": [-1, 1],
+        "raw_hgt_xy": [5000, 2172],
+        "hgt_byte_offset": 59107096,
+        "reported_A_le_hex": "b671f243",
+        "expected_C_le_hex_from_single_word_scope": "b671f243",
+        "C_physical_readback": null
+      },
+      {
+        "delta_xy": [0, 1],
+        "raw_hgt_xy": [5001, 2172],
+        "hgt_byte_offset": 59107100,
+        "reported_A_le_hex": "b671f243",
+        "expected_C_le_hex_from_single_word_scope": "b671f243",
+        "C_physical_readback": null
+      },
+      {
+        "delta_xy": [1, 1],
+        "raw_hgt_xy": [5002, 2172],
+        "hgt_byte_offset": 59107104,
+        "reported_A_le_hex": "b671f243",
+        "expected_C_le_hex_from_single_word_scope": "b671f243",
+        "C_physical_readback": null
+      }
+    ],
+    "neighboring_odd_odd_negative_controls": [
+      {
+        "logical_xy": [2499, 1085],
+        "bottom_y": {"raw_tile_xy": [2499, 1085], "raw_hgt_xy": [4999, 2171], "hgt_byte_offset": 59079888},
+        "flipped_y": {"raw_tile_xy": [2499, 454], "raw_hgt_xy": [4999, 909], "hgt_byte_offset": 24748440}
+      },
+      {
+        "logical_xy": [2501, 1085],
+        "bottom_y": {"raw_tile_xy": [2501, 1085], "raw_hgt_xy": [5003, 2171], "hgt_byte_offset": 59079904},
+        "flipped_y": {"raw_tile_xy": [2501, 454], "raw_hgt_xy": [5003, 909], "hgt_byte_offset": 24748456}
+      },
+      {
+        "logical_xy": [2500, 1084],
+        "bottom_y": {"raw_tile_xy": [2500, 1084], "raw_hgt_xy": [5001, 2169], "hgt_byte_offset": 59025488},
+        "flipped_y": {"raw_tile_xy": [2500, 455], "raw_hgt_xy": [5001, 911], "hgt_byte_offset": 24802856}
+      },
+      {
+        "logical_xy": [2500, 1086],
+        "bottom_y": {"raw_tile_xy": [2500, 1086], "raw_hgt_xy": [5001, 2173], "hgt_byte_offset": 59134304},
+        "flipped_y": {"raw_tile_xy": [2500, 453], "raw_hgt_xy": [5001, 907], "hgt_byte_offset": 24694040}
+      }
+    ],
+    "neighboring_odd_odd_status": "A/C equality expected; both hypotheses pending exact raw words."
+  },
+  "analysis_limits": [
+    "Controls are preselected; exact region marker windows and A/C float32 words must still be captured.",
+    "The exact shared feature windows expose row asymmetry and do not determine engine height registration.",
+    "Byte equality is a negative control. It cannot identify an origin by itself.",
+    "Source-only calibration does not establish native access, interpolation, units, runtime height response or TGA precedence."
+  ]
+}
