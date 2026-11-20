@@ -1,0 +1,57 @@
+{
+  "schema": "dlva-cold-round-reload-static/1",
+  "positive": {
+    "scope": "SYNTHETIC_ONLY",
+    "native": "NOT_RUN",
+    "fresh": {"pid": 101, "started": 1001, "build": "synthetic-alpha13", "context": "synthetic-disposable-stage"},
+    "resumed": {"pid": 102, "started": 1003, "build": "synthetic-alpha13", "context": "synthetic-disposable-stage"},
+    "opening": {"raw_turn": 41, "epoch": "synthetic-campaign-a", "observations": [["callback", "NewTurnStart", null], ["free_control", "operator", true]]},
+    "before_save": [
+      ["end_turn_request", "operator", null],
+      ["callback", "NewTurnStart", null],
+      ["raw_turn", "get_counter:turn", 42],
+      ["free_control", "operator", true],
+      ["script_write", "set_counter", ["dlva_c4_cold_round_s", 1]],
+      ["event_write", "set_event_counter", ["dlva_c4_cold_round_e", 2]],
+      ["marker", "fixture", "dlva_c4_cold_round_once"]
+    ],
+    "save": {"name": "dlva_c4_cold_round_post_1.sav", "sha256": "432609a0716c7d3a3ba8f85f3a51e8d1b3d5f37011d2b8c05cd1746850e0e6d0", "epoch": "synthetic-campaign-a", "raw_turn": 42},
+    "exit": {"status": "NORMAL_EXIT_OBSERVED", "observed_at": 1002},
+    "restore": {
+      "selected_save": {"name": "dlva_c4_cold_round_post_1.sav", "sha256": "432609a0716c7d3a3ba8f85f3a51e8d1b3d5f37011d2b8c05cd1746850e0e6d0", "epoch": "synthetic-campaign-a", "raw_turn": 42},
+      "pre_writer_observations": [
+        ["callback", "GameReloaded", null],
+        ["epoch", "fixture", "synthetic-campaign-a"],
+        ["raw_turn", "get_counter:turn", 42],
+        ["script_read", "I_CompareCounter", ["dlva_c4_cold_round_s", 1]],
+        ["event_read", "I_EventCounter", ["dlva_c4_cold_round_e", 2]],
+        ["free_control", "operator", true]
+      ]
+    },
+    "after_load": [
+      ["end_turn_request", "operator", null],
+      ["callback", "NewTurnStart", null],
+      ["raw_turn", "get_counter:turn", 43],
+      ["free_control", "operator", true]
+    ]
+  },
+  "negative": [
+    {"name": "opening marker would count early", "refusal": "OPENING_CONTROL", "path": ["opening", "observations", 2], "op": "insert", "value": ["marker", "fixture", "dlva_c4_cold_round_once"]},
+    {"name": "faction end substituted for world callback", "refusal": "FIRST_ROUND_WITNESS", "path": ["before_save", 1], "op": "replace", "value": ["callback", "FactionTurnEnd", null]},
+    {"name": "world callback without returned control", "refusal": "FIRST_ROUND_WITNESS", "path": ["before_save", 3], "op": "remove"},
+    {"name": "duplicate global callback", "refusal": "FIRST_ROUND_WITNESS", "path": ["before_save", 2], "op": "insert", "value": ["callback", "NewTurnStart", null]},
+    {"name": "same process resumed", "refusal": "PROCESS_IDENTITY", "path": ["resumed", "started"], "op": "replace", "value": 1001},
+    {"name": "different build", "refusal": "PROCESS_IDENTITY", "path": ["resumed", "build"], "op": "replace", "value": "other-build"},
+    {"name": "wrong named save", "refusal": "CHECKPOINT_IDENTITY", "path": ["restore", "selected_save", "name"], "op": "replace", "value": "dlva_c4_cold_round_other.sav"},
+    {"name": "stale bytes at the same save name", "refusal": "CHECKPOINT_IDENTITY", "path": ["restore", "selected_save", "sha256"], "op": "replace", "value": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"},
+    {"name": "different world epoch", "refusal": "PRE_WRITER_RESTORE", "path": ["restore", "pre_writer_observations", 1, 2], "op": "replace", "value": "other-world"},
+    {"name": "load advanced the raw turn", "refusal": "PRE_WRITER_RESTORE", "path": ["restore", "pre_writer_observations", 2, 2], "op": "replace", "value": 43},
+    {"name": "initializer ran before the reads", "refusal": "PRE_WRITER_RESTORE", "path": ["restore", "pre_writer_observations", 3], "op": "insert", "value": ["script_write", "set_counter", ["dlva_c4_cold_round_s", 1]]},
+    {"name": "SCRIPT counter evidence uses EVENT predicate", "refusal": "PRE_WRITER_RESTORE", "path": ["restore", "pre_writer_observations", 3, 1], "op": "replace", "value": "I_EventCounter"},
+    {"name": "EVENT counter failed to restore", "refusal": "PRE_WRITER_RESTORE", "path": ["restore", "pre_writer_observations", 4, 2, 1], "op": "replace", "value": 0},
+    {"name": "second round repeated the once marker", "refusal": "SECOND_ROUND_OR_DUPLICATE_MARKER", "path": ["after_load", 4], "op": "insert", "value": ["marker", "fixture", "dlva_c4_cold_round_once"]},
+    {"name": "relaunch before a normal exit", "refusal": "PROCESS_IDENTITY", "path": ["exit", "observed_at"], "op": "replace", "value": 1004},
+    {"name": "reload notification without a typed latch read", "refusal": "PRE_WRITER_RESTORE", "path": ["restore", "pre_writer_observations", 4], "op": "remove"},
+    {"name": "post-reload turn did not advance", "refusal": "SECOND_ROUND_OR_DUPLICATE_MARKER", "path": ["after_load", 2, 2], "op": "replace", "value": 42}
+  ]
+}

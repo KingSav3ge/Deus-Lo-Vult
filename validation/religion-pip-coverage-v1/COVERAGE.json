@@ -1,0 +1,326 @@
+{
+  "schema": "dlva.assets.religion-pip-coverage/1",
+  "status": "OFFLINE_PROVIDER_COVERAGE_COMPLETE",
+  "authoring_base": {
+    "commit": "15c717beca42acafc4f2a7b1f1126d73d89587dd",
+    "tree": "7b040f183e1e13959ffb4ef2cbceb5252ef4d768"
+  },
+  "inputs": {
+    "data/descr_religions.txt": {
+      "bytes": 857,
+      "sha256": "2d240628e6b481615c136ee266c76bf6eea9780c2698c10997b1b9c066b1c8d9"
+    },
+    "reports/dlva-cycle1/DLVA-FIVE-INHERITED-RELIGION-PIPS-EVIDENCE.json": {
+      "bytes": 3067,
+      "sha256": "70c40e129a3fdc5c5296cbd5c736569a402e0cf9167888746dd59961baa79433"
+    },
+    "reports/dlva-cycle3/assets-packed-pips/PACK-MEMBERSHIP.json": {
+      "bytes": 5454,
+      "sha256": "ed231668c200c329e1706c6bdfc3a408d05b33e502bcf1a33053f7d9d7152f40"
+    },
+    "integration/reconciliation-v2/religion-art/ART-RECEIPT.json": {
+      "bytes": 2334,
+      "sha256": "dc948fbed1b032a804d0017e337f921aedf480b23551737862f609a0d90a0c0d"
+    },
+    "projection-B/EXPECTED-MOD-FILE-MAP71.json": {
+      "bytes": 3475940,
+      "sha256": "a9935323a0d97396ac4bc80b52e79c79a6a8ff057af5035ad8a9e4d0cc5a60fb"
+    },
+    "capture/PROVIDERS.json": {
+      "bytes": 29885043,
+      "sha256": "6b95ec7f26bb70a8dfb2193682538350a00b330225bcd57c3dea34f13edddce4"
+    }
+  },
+  "inherited_game_pack": {
+    "path": "packs/data_2.pack",
+    "bytes": 908785574,
+    "sha256": "669371f2fdc0acde15786fe32f2194745a53508b36a8ce450a2f450ae92c43bb",
+    "staged_copy_matches_active_game_pack_sha256": true
+  },
+  "provider_evidence_scope": {
+    "packed": "Staged A index and member readback reported by MSI producer",
+    "authored": "Selected Git LFS pointers and art receipt, Projection71 B, historical composed-mod capture"
+  },
+  "rows": [
+    {
+      "religion": "catholic",
+      "descriptor_literal": "ui/pips/pip_catholic.tga",
+      "lookup_path": "data/ui/pips/pip_catholic.tga",
+      "provider": {
+        "layer": "game_pack",
+        "body": {
+          "bytes": 1068,
+          "sha256": "33cb78ccfc901db263181993b399de54b46a36b22590d15b142a1567ae44240b"
+        },
+        "pack_path": "packs/data_2.pack",
+        "index_record_pin": {
+          "bytes": 48,
+          "sha256": "a5f52401188f3befbe9c39ac1b9f19015aeac3f683b588c45e49d5f1e3dafa6e"
+        },
+        "record_ordinal_zero_based": 8993,
+        "record_offset": 969192,
+        "member_offset": 900319644,
+        "mod_loose_in_projection_and_historical_capture": "ABSENT",
+        "staged_mod_and_game_loose": "ABSENT",
+        "historical_game_loose_pin_matches": true
+      },
+      "effective_runtime_provider": "UNVERIFIED"
+    },
+    {
+      "religion": "orthodox",
+      "descriptor_literal": "ui/pips/pip_orthodox.tga",
+      "lookup_path": "data/ui/pips/pip_orthodox.tga",
+      "provider": {
+        "layer": "game_pack",
+        "body": {
+          "bytes": 1068,
+          "sha256": "0f290853eb7705e13fde2bdf2dda2e1d7fe366d9cf889894280a89f2382102da"
+        },
+        "pack_path": "packs/data_2.pack",
+        "index_record_pin": {
+          "bytes": 48,
+          "sha256": "fe3d2e3e104a9e9f4c9658f4d230ecc3619a2c922548f8f86dedcf18898cd36f"
+        },
+        "record_ordinal_zero_based": 9019,
+        "record_offset": 970504,
+        "member_offset": 900347412,
+        "mod_loose_in_projection_and_historical_capture": "ABSENT",
+        "staged_mod_and_game_loose": "ABSENT",
+        "historical_game_loose_pin_matches": true
+      },
+      "effective_runtime_provider": "UNVERIFIED"
+    },
+    {
+      "religion": "islam",
+      "descriptor_literal": "ui/pips/pip_islam.tga",
+      "lookup_path": "data/ui/pips/pip_islam.tga",
+      "provider": {
+        "layer": "game_pack",
+        "body": {
+          "bytes": 1068,
+          "sha256": "b8ec6f5627fc0a9df0e787aa3fb3fb304e25fc9e6232c870354fe20c8647f237"
+        },
+        "pack_path": "packs/data_2.pack",
+        "index_record_pin": {
+          "bytes": 44,
+          "sha256": "afa89ed4d7ee0f73b38ce727ca1232724d0efd5deb4cdfc1ac0369613dae9cd8"
+        },
+        "record_ordinal_zero_based": 9015,
+        "record_offset": 970316,
+        "member_offset": 900343140,
+        "mod_loose_in_projection_and_historical_capture": "ABSENT",
+        "staged_mod_and_game_loose": "ABSENT",
+        "historical_game_loose_pin_matches": true
+      },
+      "effective_runtime_provider": "UNVERIFIED"
+    },
+    {
+      "religion": "judaism",
+      "descriptor_literal": "ui/pips/pip_judaism.tga",
+      "lookup_path": "data/ui/pips/pip_judaism.tga",
+      "provider": {
+        "layer": "authored_mod_loose",
+        "body": {
+          "bytes": 812,
+          "sha256": "a1fa7afed80a5a6ee1ddc8ac00dcd605e414720454043d14f89443f910ac277e"
+        },
+        "lfs_pointer_path": "data/ui/pips/pip_judaism.tga",
+        "lfs_pointer_pin": {
+          "bytes": 128,
+          "sha256": "b3ff91b5664571be24932fa1349283a428ad55a517ee3c00e7d9782c7ecd910e"
+        },
+        "mod_loose_in_projection_and_historical_capture": "PIN_MATCH",
+        "historical_game_loose": "ABSENT_IN_CAPTURE",
+        "game_pack_membership_for_authored_path": "NOT_TESTED"
+      },
+      "effective_runtime_provider": "UNVERIFIED"
+    },
+    {
+      "religion": "pagan",
+      "descriptor_literal": "ui/pips/pip_pagan.tga",
+      "lookup_path": "data/ui/pips/pip_pagan.tga",
+      "provider": {
+        "layer": "game_pack",
+        "body": {
+          "bytes": 1068,
+          "sha256": "b4e9048758362d7a51ff4b10111dcf9fd95589522ee481360676716c7405592e"
+        },
+        "pack_path": "packs/data_2.pack",
+        "index_record_pin": {
+          "bytes": 44,
+          "sha256": "2d0db08e830d057ed26f6472d44a82aacc74aa5e90d76e854988d0186266d752"
+        },
+        "record_ordinal_zero_based": 9020,
+        "record_offset": 970552,
+        "member_offset": 900348480,
+        "mod_loose_in_projection_and_historical_capture": "ABSENT",
+        "staged_mod_and_game_loose": "ABSENT",
+        "historical_game_loose_pin_matches": true
+      },
+      "effective_runtime_provider": "UNVERIFIED"
+    },
+    {
+      "religion": "heretic",
+      "descriptor_literal": "ui/pips/pip_heretic.tga",
+      "lookup_path": "data/ui/pips/pip_heretic.tga",
+      "provider": {
+        "layer": "game_pack",
+        "body": {
+          "bytes": 1068,
+          "sha256": "0434798908f761c47a66f1b675cce32e8c16914082d26f93022338ed31a34d82"
+        },
+        "pack_path": "packs/data_2.pack",
+        "index_record_pin": {
+          "bytes": 48,
+          "sha256": "0c3e04d4144e18d5e6ae8ffa57bdc9edfd94ea45cd7cdfd5cf2c2d4680520883"
+        },
+        "record_ordinal_zero_based": 9014,
+        "record_offset": 970268,
+        "member_offset": 900342072,
+        "mod_loose_in_projection_and_historical_capture": "ABSENT",
+        "staged_mod_and_game_loose": "ABSENT",
+        "historical_game_loose_pin_matches": true
+      },
+      "effective_runtime_provider": "UNVERIFIED"
+    },
+    {
+      "religion": "shia",
+      "descriptor_literal": "ui/pips/pip_shia.tga",
+      "lookup_path": "data/ui/pips/pip_shia.tga",
+      "provider": {
+        "layer": "authored_mod_loose",
+        "body": {
+          "bytes": 812,
+          "sha256": "c68f2685ac2966ad0da6fc171aee01802841fa0983aa99a3de1b974d9d0ffe88"
+        },
+        "lfs_pointer_path": "data/ui/pips/pip_shia.tga",
+        "lfs_pointer_pin": {
+          "bytes": 128,
+          "sha256": "c9929f6b8051d10439ca87ae6903ad399a19930ed273e2488680557251cf0fb9"
+        },
+        "mod_loose_in_projection_and_historical_capture": "PIN_MATCH",
+        "historical_game_loose": "ABSENT_IN_CAPTURE",
+        "game_pack_membership_for_authored_path": "NOT_TESTED"
+      },
+      "effective_runtime_provider": "UNVERIFIED"
+    },
+    {
+      "religion": "oriental",
+      "descriptor_literal": "ui/pips/pip_oriental.tga",
+      "lookup_path": "data/ui/pips/pip_oriental.tga",
+      "provider": {
+        "layer": "authored_mod_loose",
+        "body": {
+          "bytes": 812,
+          "sha256": "57fce44deae65a260be8b2c0dbfa89c1dd196558913e327a26dad63e4befa456"
+        },
+        "lfs_pointer_path": "data/ui/pips/pip_oriental.tga",
+        "lfs_pointer_pin": {
+          "bytes": 128,
+          "sha256": "b8ea3f1044fb5516ce1dec654d53abc24a927a4bd5f967c105ce6bb59e503ecb"
+        },
+        "mod_loose_in_projection_and_historical_capture": "PIN_MATCH",
+        "historical_game_loose": "ABSENT_IN_CAPTURE",
+        "game_pack_membership_for_authored_path": "NOT_TESTED"
+      },
+      "effective_runtime_provider": "UNVERIFIED"
+    },
+    {
+      "religion": "tengriism",
+      "descriptor_literal": "ui/pips/pip_tengriism.tga",
+      "lookup_path": "data/ui/pips/pip_tengriism.tga",
+      "provider": {
+        "layer": "authored_mod_loose",
+        "body": {
+          "bytes": 812,
+          "sha256": "f0fd485b6d61f3d3e6062433374909a3b8d9faa82cd8311267832bc7c1b4a3c2"
+        },
+        "lfs_pointer_path": "data/ui/pips/pip_tengriism.tga",
+        "lfs_pointer_pin": {
+          "bytes": 128,
+          "sha256": "3b1a42183d8e01f49c00f5902ca0408b434e9f453548e0f01a16ceadf2e9d172"
+        },
+        "mod_loose_in_projection_and_historical_capture": "PIN_MATCH",
+        "historical_game_loose": "ABSENT_IN_CAPTURE",
+        "game_pack_membership_for_authored_path": "NOT_TESTED"
+      },
+      "effective_runtime_provider": "UNVERIFIED"
+    },
+    {
+      "religion": "spirit",
+      "descriptor_literal": "ui/pips/pip_spirit.tga",
+      "lookup_path": "data/ui/pips/pip_spirit.tga",
+      "provider": {
+        "layer": "authored_mod_loose",
+        "body": {
+          "bytes": 812,
+          "sha256": "febd11ef4e0d65027dc2741f3e969a809cb7c4e7eeed3234369580ba2a30d8ae"
+        },
+        "lfs_pointer_path": "data/ui/pips/pip_spirit.tga",
+        "lfs_pointer_pin": {
+          "bytes": 128,
+          "sha256": "532f72622e3f3f524b51adc7b445203a6ceca4fbf441526bddcc6e2b03c4010b"
+        },
+        "mod_loose_in_projection_and_historical_capture": "PIN_MATCH",
+        "historical_game_loose": "ABSENT_IN_CAPTURE",
+        "game_pack_membership_for_authored_path": "NOT_TESTED"
+      },
+      "effective_runtime_provider": "UNVERIFIED"
+    },
+    {
+      "religion": "sun",
+      "descriptor_literal": "ui/pips/pip_sun.tga",
+      "lookup_path": "data/ui/pips/pip_sun.tga",
+      "provider": {
+        "layer": "authored_mod_loose",
+        "body": {
+          "bytes": 812,
+          "sha256": "cfa8eeec7a3625e0c4f517a340cbdbc01a2e0ea53139fff8c109437177c4b76f"
+        },
+        "lfs_pointer_path": "data/ui/pips/pip_sun.tga",
+        "lfs_pointer_pin": {
+          "bytes": 128,
+          "sha256": "ad8ca34fd6630157ace27dcebc396a59966f0d817b43ea100121f91ba9f1da2a"
+        },
+        "mod_loose_in_projection_and_historical_capture": "PIN_MATCH",
+        "historical_game_loose": "ABSENT_IN_CAPTURE",
+        "game_pack_membership_for_authored_path": "NOT_TESTED"
+      },
+      "effective_runtime_provider": "UNVERIFIED"
+    },
+    {
+      "religion": "protestant",
+      "descriptor_literal": "ui/pips/pip_protestant.tga",
+      "lookup_path": "data/ui/pips/pip_protestant.tga",
+      "provider": {
+        "layer": "authored_mod_loose",
+        "body": {
+          "bytes": 812,
+          "sha256": "42942cbb174eea01710af69fe6c458b34d6762e6226014bf506012308925a280"
+        },
+        "lfs_pointer_path": "data/ui/pips/pip_protestant.tga",
+        "lfs_pointer_pin": {
+          "bytes": 128,
+          "sha256": "ba6d8c6a8e7e3d4a4b2e7ae6847b69df4eeeafec2ae75ccdb61b71743fbe00af"
+        },
+        "mod_loose_in_projection_and_historical_capture": "PIN_MATCH",
+        "historical_game_loose": "ABSENT_IN_CAPTURE",
+        "game_pack_membership_for_authored_path": "NOT_TESTED"
+      },
+      "effective_runtime_provider": "UNVERIFIED"
+    }
+  ],
+  "coverage": {
+    "descriptor_paths": 12,
+    "game_pack": 5,
+    "authored_mod_loose": 7
+  },
+  "live_context": {
+    "receiver_sha256": null,
+    "config_sha256": null,
+    "pack_priority_and_loose_override": "UNVERIFIED",
+    "engine_lookup": "NOT_RUN",
+    "rendering": "UNOBSERVED",
+    "activation": "HELD"
+  }
+}

@@ -1,0 +1,366 @@
+{
+  "schema": "dlva-campaigns-byzantine-transition-fixture/1",
+  "status": "OFFLINE_DEPENDENCY_REVIEW_ONLY",
+  "baseline": {
+    "commit": "15c717beca42acafc4f2a7b1f1126d73d89587dd",
+    "tree": "7b040f183e1e13959ffb4ef2cbceb5252ef4d768",
+    "ref": "refs/heads/codex/alpha13-source-sync-20261120"
+  },
+  "analysis_mode": "historical comparison and synthetic review only",
+  "research": {
+    "cambridge_summary": {
+      "url": "https://www.cambridge.org/core/books/abs/leper-king-and-his-heirs/prince-reynalds-initiative/7E0717BA0DEE1F9D061000E95B37AD8B",
+      "doi": "10.1017/CBO9781107050662.012",
+      "access": "Publisher summary inspected, not full chapter",
+      "supports": [
+        "Manuel’s death on 24 September 1180 as printed",
+        "succession of his minor son Alexios II",
+        "regency of Maria of Antioch assisted by Manuel’s nephew, the protosebastos Alexios"
+      ]
+    },
+    "prior_chronology": {
+      "library_id": "libfile_8f89f454fa7c819189ebe5aa7e05d434",
+      "version": 0,
+      "archive": {
+        "bytes": 5742,
+        "sha256": "0ede77669c8aef1a0424222f4ab6e0c404eceb30df699d95acd329f90d1b89ff"
+      },
+      "member": "OPENING_AND_TRANSITIONS.json",
+      "member_pin": {
+        "bytes": 3256,
+        "sha256": "6e7bab3903c1116e5489e26fc10ff2100b1562bbe1f160acd3204ecc260d9490"
+      },
+      "scope": "Use the chronology’s Byzantine claims. Its older 13 April opening label is superseded."
+    }
+  },
+  "git_input_pins": {
+    "preview/systems/fixed-quarter-calendar-v1/fixed_quarter_calendar.py": {
+      "bytes": 4776,
+      "sha256": "68f5ff89f148aa505567e374817283e01fa0fd8a93865044c8fbdf5192c7930a"
+    },
+    "preview/systems/fixed-quarter-calendar-v1/CONTRACT.json": {
+      "bytes": 2597,
+      "sha256": "b0b624411db1b6a6992d3e93f15637e69041675e95b689b4210f1bc7ef183817"
+    },
+    "reports/dlva-cycle1/DLVA-Byzantine-Household-Dependency-20261120.json": {
+      "bytes": 17588,
+      "sha256": "9b0a3a0f4097bbc7fcef08c6ab2a1ddef72e8aac659fedc538416bb773de270d"
+    },
+    "authoring/current-source36/data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+      "bytes": 536290,
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    },
+    "RUNTIME-REGION-CROSSWALK.json": {
+      "bytes": 1096498,
+      "sha256": "2ff14bfaf732423d78d0412df0fca894049aa1274f654e8a6745570bf5db5283"
+    },
+    "CURRENT-SOURCE-BASELINE.json": {
+      "bytes": 78428,
+      "sha256": "cfb5b44438688b9e648977725af41a1926e70f820aa070824d2101d6b21dcaf9"
+    },
+    "reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json": {
+      "bytes": 20526,
+      "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7"
+    }
+  },
+  "april_design": {
+    "opening": "1180-04-14",
+    "date_convention": "Julian",
+    "display_design": "Spring 1180",
+    "historical_senior_emperor": "manuel_i_komnenos",
+    "manuel_alive": true,
+    "alexios_april_age": null,
+    "alexios_april_junior_title": null,
+    "post_manuel_regency_at_opening": false
+  },
+  "frozen_scene": {
+    "start_date": "1180 summer",
+    "timescale": "0.50",
+    "faction": "byzantine_empire",
+    "leader_placeholder": "Adrianos",
+    "placeholder_line": 1581,
+    "placeholder_host": "Durres_Province",
+    "placeholder_xy": [
+      2662,
+      951
+    ],
+    "separate_adult_general": "Aleksios",
+    "separate_adult_general_xy": [
+      2689,
+      944
+    ],
+    "family_records": 0,
+    "relative_records": 0,
+    "explicit_heirs": 0
+  },
+  "people": {
+    "manuel_i_komnenos": {
+      "historical_role": "senior emperor at opening",
+      "native_handle": null
+    },
+    "alexios_ii_komnenos": {
+      "historical_role": "son of Manuel and Maria; minor successor",
+      "native_handle": null
+    },
+    "maria_of_antioch": {
+      "historical_role": "mother of Alexios II; regent after Manuel",
+      "native_handle": null
+    },
+    "alexios_komnenos_protosebastos": {
+      "historical_role": "Manuel’s nephew; assists the regency",
+      "native_handle": null
+    }
+  },
+  "transitions": [
+    {
+      "id": "byzantium.manuel_i_death",
+      "historical": {
+        "date": "1180-09-24",
+        "precision": "day_as_printed"
+      },
+      "after_confirmed": [],
+      "predicate": "manuel_death_on_compatible_branch_confirmed",
+      "proposal": {
+        "mode": "completed_quarter_review",
+        "earliest_played_round": 2,
+        "candidate_review_boundary": "1180-10-01"
+      },
+      "historical_participants": {
+        "deceased": "manuel_i_komnenos"
+      }
+    },
+    {
+      "id": "byzantium.alexios_ii_succession",
+      "historical": {
+        "date": null,
+        "precision": "after_manuel_death"
+      },
+      "after_confirmed": [
+        "byzantium.manuel_i_death"
+      ],
+      "predicate": "minor_alexios_ii_succession_confirmed",
+      "proposal": {
+        "mode": "confirmation_only",
+        "earliest_played_round": null,
+        "candidate_review_boundary": null
+      },
+      "historical_participants": {
+        "predecessor": "manuel_i_komnenos",
+        "minor_successor": "alexios_ii_komnenos"
+      }
+    },
+    {
+      "id": "byzantium.maria_of_antioch_regency",
+      "historical": {
+        "date": null,
+        "precision": "post_manuel_minority_government"
+      },
+      "after_confirmed": [
+        "byzantium.alexios_ii_succession"
+      ],
+      "predicate": "maria_regency_and_distinct_protosebastos_role_confirmed",
+      "proposal": {
+        "mode": "confirmation_only",
+        "earliest_played_round": null,
+        "candidate_review_boundary": null
+      },
+      "historical_participants": {
+        "minor_emperor": "alexios_ii_komnenos",
+        "regent": "maria_of_antioch",
+        "distinct_adviser": "alexios_komnenos_protosebastos"
+      }
+    }
+  ],
+  "proposal_rules": {
+    "scope": "Synthetic confirmation can permit review only. A quarter boundary alone supplies no event, warrant or effect.",
+    "unknown": "HOLD",
+    "incompatible": "SUPPRESS",
+    "late_confirmation": "A later compatible round may qualify for review; the historical date is retained.",
+    "regency_dependency": "Require succession and the named regime to be confirmed before reviewing the regency. This is dependency order, not a claim of a separate day or an interregnum."
+  },
+  "date_sensitivity": [
+    {
+      "kind": "reported_historical_day",
+      "range_inclusive": [
+        "1180-09-24",
+        "1180-09-24"
+      ],
+      "expect_review_boundary": "1180-10-01"
+    },
+    {
+      "kind": "synthetic_september_only_precision",
+      "range_inclusive": [
+        "1180-09-01",
+        "1180-09-30"
+      ],
+      "expect_review_boundary": "1180-10-01"
+    },
+    {
+      "kind": "synthetic_cross_quarter_uncertainty",
+      "range_inclusive": [
+        "1180-09-30",
+        "1180-10-01"
+      ],
+      "expect_review_boundary": null
+    },
+    {
+      "kind": "unknown_day",
+      "range_inclusive": null,
+      "expect_review_boundary": null
+    }
+  ],
+  "scenario_gate_order": [
+    "manuel_death_on_compatible_branch_confirmed",
+    "minor_alexios_ii_succession_confirmed",
+    "maria_regency_and_distinct_protosebastos_role_confirmed"
+  ],
+  "scenarios": [
+    {
+      "name": "opening_manuel_alive",
+      "completed_rounds": 0,
+      "compatible": true,
+      "facts": [
+        null,
+        null,
+        null
+      ],
+      "expect": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ]
+    },
+    {
+      "name": "premature_confirmations_cannot_advance_april_quarter",
+      "completed_rounds": 1,
+      "compatible": true,
+      "facts": [
+        true,
+        true,
+        true
+      ],
+      "expect": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ]
+    },
+    {
+      "name": "boundary_alone_does_not_confirm_death",
+      "completed_rounds": 2,
+      "compatible": true,
+      "facts": [
+        null,
+        true,
+        true
+      ],
+      "expect": [
+        "HOLD",
+        "HOLD",
+        "HOLD"
+      ]
+    },
+    {
+      "name": "death_confirmed_successor_pending",
+      "completed_rounds": 2,
+      "compatible": true,
+      "facts": [
+        true,
+        null,
+        true
+      ],
+      "expect": [
+        "ELIGIBLE_FOR_REVIEW",
+        "HOLD",
+        "HOLD"
+      ]
+    },
+    {
+      "name": "succession_confirmed_regency_pending",
+      "completed_rounds": 2,
+      "compatible": true,
+      "facts": [
+        true,
+        true,
+        null
+      ],
+      "expect": [
+        "ELIGIBLE_FOR_REVIEW",
+        "ELIGIBLE_FOR_REVIEW",
+        "HOLD"
+      ]
+    },
+    {
+      "name": "distinct_confirmations_can_be_reviewed_in_one_round",
+      "completed_rounds": 2,
+      "compatible": true,
+      "facts": [
+        true,
+        true,
+        true
+      ],
+      "expect": [
+        "ELIGIBLE_FOR_REVIEW",
+        "ELIGIBLE_FOR_REVIEW",
+        "ELIGIBLE_FOR_REVIEW"
+      ]
+    },
+    {
+      "name": "late_compatible_confirmation",
+      "completed_rounds": 3,
+      "compatible": true,
+      "facts": [
+        true,
+        true,
+        true
+      ],
+      "expect": [
+        "ELIGIBLE_FOR_REVIEW",
+        "ELIGIBLE_FOR_REVIEW",
+        "ELIGIBLE_FOR_REVIEW"
+      ]
+    },
+    {
+      "name": "alternate_death_or_displaced_ruler",
+      "completed_rounds": 2,
+      "compatible": false,
+      "facts": [
+        true,
+        true,
+        true
+      ],
+      "expect": [
+        "SUPPRESS",
+        "SUPPRESS",
+        "SUPPRESS"
+      ]
+    },
+    {
+      "name": "incompatible_minor_successor",
+      "completed_rounds": 2,
+      "compatible": true,
+      "facts": [
+        true,
+        false,
+        true
+      ],
+      "expect": [
+        "ELIGIBLE_FOR_REVIEW",
+        "SUPPRESS",
+        "SUPPRESS"
+      ]
+    }
+  ],
+  "native": {
+    "opening_actor_assignment": null,
+    "minor_family_slot": null,
+    "minor_succession_eligibility": null,
+    "regency_representation": null,
+    "global_callback_and_origin": null,
+    "death_command": null,
+    "localization_and_message_sink": null,
+    "persistence_and_deduplication": null,
+    "execute": false,
+    "writes": []
+  }
+}

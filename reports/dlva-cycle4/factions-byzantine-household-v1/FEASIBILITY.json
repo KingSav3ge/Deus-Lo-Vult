@@ -1,0 +1,236 @@
+{
+  "schema": "dlva-byzantine-three-person-feasibility/1",
+  "base": {
+    "commit": "15c717beca42acafc4f2a7b1f1126d73d89587dd",
+    "tree": "7b040f183e1e13959ffb4ef2cbceb5252ef4d768"
+  },
+  "readset": {
+    "manifest": {
+      "path": "CURRENT-SOURCE-BASELINE.json",
+      "bytes": 78428,
+      "sha256": "cfb5b44438688b9e648977725af41a1926e70f820aa070824d2101d6b21dcaf9"
+    },
+    "providers": {
+      "path": "reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json",
+      "bytes": 20526,
+      "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7"
+    },
+    "scene": {
+      "path": "authoring/current-source36/data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+      "bytes": 536290,
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    },
+    "script": {
+      "path": "authoring/current-source36/data/world/maps/campaign/imperial_campaign/campaign_script.txt",
+      "bytes": 4127,
+      "sha256": "6c2515b212645b4da0fd91393033b3100d84a9b634a69f7fec6aa31cdbee0955"
+    },
+    "pool": {
+      "path": "authoring/current-source36/data/descr_names.txt",
+      "bytes": 336945,
+      "sha256": "aaa206f0b33063e330add9310e57f66097238ea8ba2dbf42f35ec64301852c0e"
+    },
+    "factions": {
+      "path": "authoring/current-source36/data/descr_sm_factions.txt",
+      "bytes": 82470,
+      "sha256": "438c9523b3b3d6d3cb3a5a9eb27188bdb85db8bafdd8b6d815ccb69f5c3c1fa4"
+    },
+    "retained_names": {
+      "path": null,
+      "bytes": 618554,
+      "sha256": "8448a077609696c80354882476df4665de43098d6fa4fe8d82ecf4c196dbd83d"
+    },
+    "donor": {
+      "path": null,
+      "bytes": 69639,
+      "sha256": "04225f58efc01d04b77f3f35975b79517188f781ed711737bfbdd5cfa5b343bc"
+    }
+  },
+  "design_opening": "1180-04-14 Julian",
+  "source_opening": "Summer 1180 / timescale 0.50",
+  "historical_transition": {
+    "death_of_manuel": "1180-09-24",
+    "afterward": "Alexios II under minority government"
+  },
+  "mapping": [
+    {
+      "role": "incumbent",
+      "person_id": "manuel_i_komnenos",
+      "historical_name": "Manuel I Komnenos",
+      "spring_role": "Senior emperor",
+      "candidate_tokens": [
+        "Manouil",
+        "Komnenos"
+      ],
+      "preview_age": 61,
+      "source_carrier": {
+        "owner": "byzantine_empire",
+        "name": "Adrianos",
+        "leader": true,
+        "heir": false,
+        "line": 1581,
+        "byte_offset": 18930,
+        "header": {
+          "bytes": 72,
+          "sha256": "e415b56b789b217befb23b3aded9af9a0a4ac6e6a8a63b691e3765c12af8fa9f"
+        }
+      },
+      "native_actor_id": null
+    },
+    {
+      "role": "historical_heir",
+      "person_id": "alexios_ii_komnenos",
+      "historical_name": "Alexios II Komnenos",
+      "spring_role": "Minor junior co-emperor and designated successor",
+      "candidate_tokens": [
+        "Aleksios",
+        "Komnenos"
+      ],
+      "preview_age": 10,
+      "alternative_age": 11,
+      "source_carrier": null,
+      "native_actor_id": null
+    },
+    {
+      "role": "later_regent",
+      "person_id": "maria_of_antioch",
+      "historical_name": "Maria of Antioch",
+      "spring_role": "Empress consort and mother. Regency follows Manuel\u2019s death.",
+      "candidate_tokens": [
+        "Maria"
+      ],
+      "preview_age_convention": 35,
+      "source_carrier": null,
+      "native_actor_id": null
+    }
+  ],
+  "household_edges": [
+    [
+      "manuel_i_komnenos",
+      "spouse",
+      "maria_of_antioch"
+    ],
+    [
+      "manuel_i_komnenos",
+      "father",
+      "alexios_ii_komnenos"
+    ],
+    [
+      "maria_of_antioch",
+      "mother",
+      "alexios_ii_komnenos"
+    ]
+  ],
+  "preimage_actors": {
+    "byzantine": 73,
+    "leaders": 1,
+    "heirs": 0,
+    "family_records": 0,
+    "relative_records": 0
+  },
+  "rejected_name_only_matches": [
+    {
+      "owner": "serbia",
+      "name": "Adrianos",
+      "leader": true,
+      "heir": false,
+      "line": 30515,
+      "byte_offset": 528371,
+      "header": {
+        "bytes": 72,
+        "sha256": "5f82901c175c5906fc29ffadd51339f7eac42663e054202a92f2c15273313a65"
+      }
+    },
+    {
+      "owner": "byzantine_empire",
+      "name": "Aleksios",
+      "leader": false,
+      "heir": false,
+      "line": 1593,
+      "byte_offset": 19299,
+      "header": {
+        "bytes": 56,
+        "sha256": "c82e79f7ebcf83588528ee6bcb171f1276121574cb6bd5e62cba2783c929544d"
+      }
+    }
+  ],
+  "carrier_only_replay": {
+    "scene_after": {
+      "bytes": 536298,
+      "sha256": "05923d70db2c455d5b973ba5fc5a87b7862d032773112f26aacfaeb6f1287f22"
+    },
+    "header_after": {
+      "bytes": 80,
+      "sha256": "e28ee79c320414f4c172de5c22499c6b34b52b927b3f6c1205ec63d7cac88c42"
+    },
+    "inverse_exact": true
+  },
+  "tokens": {
+    "greek_pool_counts": {
+      "Manouil": 1,
+      "Komnenos": 1,
+      "Aleksios": 5,
+      "Alexios": 0,
+      "Maria": 1,
+      "of_Antioch": 0
+    },
+    "retained_caption_rows": {
+      "Manouil": {
+        "count": 1,
+        "values": [
+          "Manouil"
+        ]
+      },
+      "Komnenos": {
+        "count": 1,
+        "values": [
+          "Komnenos"
+        ]
+      },
+      "Aleksios": {
+        "count": 1,
+        "values": [
+          "Aleksios"
+        ]
+      },
+      "Alexios": {
+        "count": 4,
+        "values": [
+          "Alexios"
+        ]
+      },
+      "Maria": {
+        "count": 15,
+        "values": [
+          "Maria",
+          "Mar\u00eda",
+          "M\u00e1ria"
+        ]
+      },
+      "of_Antioch": {
+        "count": 0,
+        "values": []
+      }
+    },
+    "effective_caption_route": null
+  },
+  "selected_script_direct_token_hits": 0,
+  "reference_norway": {
+    "block": {
+      "bytes": 2355,
+      "sha256": "be86d97e904fe0d79e50d6611d50eab897211a4a8d255f04b20bb3ba7567956b"
+    },
+    "living_unflagged_as_heir_minor": true,
+    "native_successor_support": null
+  },
+  "held": {
+    "incumbent": "Integration must select and bind the exact carrier postimage before it can target a native actor.",
+    "historical_heir": "Need distinct child record plus native evidence for minor eligibility and persistence. The existing adult is a separate actor.",
+    "later_regent": "Need effective caption resolution, separate spouse record, and an engine-qualified regency contract.",
+    "transition": "Need event-target and native succession proof after household display and persistence are qualified."
+  },
+  "family_component": null,
+  "native_succession": null,
+  "event_component": null,
+  "active_edits": 0
+}
