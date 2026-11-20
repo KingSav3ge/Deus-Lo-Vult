@@ -1,0 +1,1290 @@
+{
+  "schema": "dlva-sion-swisstopo-footprint/1",
+  "evidence_class": "Modern spatially aggregated diagnostic on the conditional game frame",
+  "grid": "One high-node influence comparison cell (side one high-node step) on working Robinson plane, centred on the nearest A node for Sion; centred on separately supplied geographic public floor coordinate for comparison. Equal weights on midpoints of equal projected subcells, not physical equal area. This is a comparison kernel, not the historic build filter or engine interpolation.",
+  "projected_step_m": 3027.108134921339,
+  "orientation": "Raw HGT x east and y north. Grids sample x increasing, y increasing, bottom up.",
+  "primary_dem": "https://www.swisstopo.admin.ch/en/height-model-swissalti3d",
+  "stac_catalogue": "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swissalti3d",
+  "dem_sampling": "Direct official COG PixelIsArea, 2 m centre registered LV95/LN02, four bilinear taps from hashed latest published tiles in bounded tile sets. Point heights remain finite and positive. Summaries use linear plotting-position percentiles p*(N-1).",
+  "sample_receipt_serialization": "Compact UTF-8 JSON array of [LV95_east rounded to 6 decimals, LV95_north rounded to 6 decimals, LN02 height rounded to 8 decimals], no trailing LF, in documented sample order.",
+  "unique_2m_taps_read": 14760,
+  "stac_pages": {
+    "Sion_north_nearest_A": [
+      {
+        "url": "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swissalti3d/items?bbox=7.36053093%2C46.42931866%2C7.46469427%2C46.50131109&limit=100",
+        "bytes": 282930,
+        "sha256": "d484f27b4768db7a25e785354154f86c57a4c2d3cf727b36c7ceb7c15f81ce71"
+      },
+      {
+        "url": "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swissalti3d/items?bbox=7.36053093%2C46.42931866%2C7.46469427%2C46.50131109&cursor=cD1zd2lzc2FsdGkzZF8yMDI1XzI1OTQtMTE0MQ%3D%3D&limit=100",
+        "bytes": 249089,
+        "sha256": "1684460ba5edd11b655ac881333d645c8759e081c1cc995391c19a6c46db9d77"
+      }
+    ],
+    "valley_floor_geographic_reference": [
+      {
+        "url": "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swissalti3d/items?bbox=7.33496331%2C46.20440735%2C7.39976439%2C46.24043114&limit=100",
+        "bytes": 203703,
+        "sha256": "416fccfbd8681e6427a38bee0bf949f90c799ec714662439bd52493f09d59e8a"
+      }
+    ]
+  },
+  "tile_pins": [
+    {
+      "key_LV95_km": [
+        2592,
+        1117
+      ],
+      "item": "swissalti3d_2024_2592-1117",
+      "year": 2024,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2024_2592-1117/swissalti3d_2024_2592-1117_2_2056_5728.tif",
+      "provider_multihash": "1220140ab8713fc826b63d0cccbbed737c5f22ac7d2011d8aa62e9f858b94a13ba3c",
+      "bytes": 1215297,
+      "sha256": "140ab8713fc826b63d0cccbbed737c5f22ac7d2011d8aa62e9f858b94a13ba3c"
+    },
+    {
+      "key_LV95_km": [
+        2592,
+        1118
+      ],
+      "item": "swissalti3d_2024_2592-1118",
+      "year": 2024,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2024_2592-1118/swissalti3d_2024_2592-1118_2_2056_5728.tif",
+      "provider_multihash": "12200b8423401dd538015c77385803f5cb21479f8a55a964f2abd0f326cfba81a770",
+      "bytes": 963072,
+      "sha256": "0b8423401dd538015c77385803f5cb21479f8a55a964f2abd0f326cfba81a770"
+    },
+    {
+      "key_LV95_km": [
+        2593,
+        1117
+      ],
+      "item": "swissalti3d_2024_2593-1117",
+      "year": 2024,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2024_2593-1117/swissalti3d_2024_2593-1117_2_2056_5728.tif",
+      "provider_multihash": "122072818f16fe34d303c5717e8103c1093ff2d89e8efc989a37f9bf16ae19e29a85",
+      "bytes": 1212852,
+      "sha256": "72818f16fe34d303c5717e8103c1093ff2d89e8efc989a37f9bf16ae19e29a85"
+    },
+    {
+      "key_LV95_km": [
+        2593,
+        1118
+      ],
+      "item": "swissalti3d_2024_2593-1118",
+      "year": 2024,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2024_2593-1118/swissalti3d_2024_2593-1118_2_2056_5728.tif",
+      "provider_multihash": "12206c92311372a80826d6aeaa8ac6c8edcf25edbfa4316f4717fa0149f2fa8e259f",
+      "bytes": 1104812,
+      "sha256": "6c92311372a80826d6aeaa8ac6c8edcf25edbfa4316f4717fa0149f2fa8e259f"
+    },
+    {
+      "key_LV95_km": [
+        2593,
+        1119
+      ],
+      "item": "swissalti3d_2024_2593-1119",
+      "year": 2024,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2024_2593-1119/swissalti3d_2024_2593-1119_2_2056_5728.tif",
+      "provider_multihash": "1220c0413c3a4ec6112233cb1500716425a393f972e136bf6deeab90c50b6c78f847",
+      "bytes": 997942,
+      "sha256": "c0413c3a4ec6112233cb1500716425a393f972e136bf6deeab90c50b6c78f847"
+    },
+    {
+      "key_LV95_km": [
+        2593,
+        1120
+      ],
+      "item": "swissalti3d_2024_2593-1120",
+      "year": 2024,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2024_2593-1120/swissalti3d_2024_2593-1120_2_2056_5728.tif",
+      "provider_multihash": "12206e6e1bf3555d9825fe41753b67262d160026b35a959a882e1f3dd69327595bf2",
+      "bytes": 1118590,
+      "sha256": "6e6e1bf3555d9825fe41753b67262d160026b35a959a882e1f3dd69327595bf2"
+    },
+    {
+      "key_LV95_km": [
+        2594,
+        1117
+      ],
+      "item": "swissalti3d_2024_2594-1117",
+      "year": 2024,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2024_2594-1117/swissalti3d_2024_2594-1117_2_2056_5728.tif",
+      "provider_multihash": "1220565074a17b519e2c206ef630d398e21915afac2a43248152ed01aa4a2e1c81d8",
+      "bytes": 1153085,
+      "sha256": "565074a17b519e2c206ef630d398e21915afac2a43248152ed01aa4a2e1c81d8"
+    },
+    {
+      "key_LV95_km": [
+        2594,
+        1118
+      ],
+      "item": "swissalti3d_2024_2594-1118",
+      "year": 2024,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2024_2594-1118/swissalti3d_2024_2594-1118_2_2056_5728.tif",
+      "provider_multihash": "122062f26ff5b8cdad0e4e949592f53dc5d7849c9875429cc413b556ad774c9f8597",
+      "bytes": 1168080,
+      "sha256": "62f26ff5b8cdad0e4e949592f53dc5d7849c9875429cc413b556ad774c9f8597"
+    },
+    {
+      "key_LV95_km": [
+        2594,
+        1119
+      ],
+      "item": "swissalti3d_2024_2594-1119",
+      "year": 2024,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2024_2594-1119/swissalti3d_2024_2594-1119_2_2056_5728.tif",
+      "provider_multihash": "12209ae2c4190aadb7bfede4329c3ee4627ad9ccdaf12175196461b984de34d5bd8f",
+      "bytes": 1015376,
+      "sha256": "9ae2c4190aadb7bfede4329c3ee4627ad9ccdaf12175196461b984de34d5bd8f"
+    },
+    {
+      "key_LV95_km": [
+        2594,
+        1120
+      ],
+      "item": "swissalti3d_2024_2594-1120",
+      "year": 2024,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2024_2594-1120/swissalti3d_2024_2594-1120_2_2056_5728.tif",
+      "provider_multihash": "12202c6e1eae7a3da6c50470ae1bce8c1a6adee530ff19d5fd1c614e53bc230f0c94",
+      "bytes": 1131251,
+      "sha256": "2c6e1eae7a3da6c50470ae1bce8c1a6adee530ff19d5fd1c614e53bc230f0c94"
+    },
+    {
+      "key_LV95_km": [
+        2594,
+        1142
+      ],
+      "item": "swissalti3d_2025_2594-1142",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2594-1142/swissalti3d_2025_2594-1142_2_2056_5728.tif",
+      "provider_multihash": "12208156c129659bf628b680cf773759c7bf762ae4eeb93e2fd9aa4c908fc747804a",
+      "bytes": 1172331,
+      "sha256": "8156c129659bf628b680cf773759c7bf762ae4eeb93e2fd9aa4c908fc747804a"
+    },
+    {
+      "key_LV95_km": [
+        2594,
+        1143
+      ],
+      "item": "swissalti3d_2025_2594-1143",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2594-1143/swissalti3d_2025_2594-1143_2_2056_5728.tif",
+      "provider_multihash": "12201c88c0cac950a4d8b54fc08062ddaf3d5e22a35da1247545230e3d1263676d4f",
+      "bytes": 1231097,
+      "sha256": "1c88c0cac950a4d8b54fc08062ddaf3d5e22a35da1247545230e3d1263676d4f"
+    },
+    {
+      "key_LV95_km": [
+        2594,
+        1144
+      ],
+      "item": "swissalti3d_2025_2594-1144",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2594-1144/swissalti3d_2025_2594-1144_2_2056_5728.tif",
+      "provider_multihash": "1220d9ff703c93557a3c1911f2b176d781b356cc9d9738a9ee35b80af62ed3031cb8",
+      "bytes": 1237684,
+      "sha256": "d9ff703c93557a3c1911f2b176d781b356cc9d9738a9ee35b80af62ed3031cb8"
+    },
+    {
+      "key_LV95_km": [
+        2594,
+        1145
+      ],
+      "item": "swissalti3d_2025_2594-1145",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2594-1145/swissalti3d_2025_2594-1145_2_2056_5728.tif",
+      "provider_multihash": "1220cb704f7818046b8320b814258f24562fba003f1bc2af9261edbf7d02b454298c",
+      "bytes": 1234496,
+      "sha256": "cb704f7818046b8320b814258f24562fba003f1bc2af9261edbf7d02b454298c"
+    },
+    {
+      "key_LV95_km": [
+        2595,
+        1117
+      ],
+      "item": "swissalti3d_2024_2595-1117",
+      "year": 2024,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2024_2595-1117/swissalti3d_2024_2595-1117_2_2056_5728.tif",
+      "provider_multihash": "12202eb3c190541fbaa05aa9fb220a99c4d31dd5e612c401e8f9d3b89e3c33f6e569",
+      "bytes": 1115963,
+      "sha256": "2eb3c190541fbaa05aa9fb220a99c4d31dd5e612c401e8f9d3b89e3c33f6e569"
+    },
+    {
+      "key_LV95_km": [
+        2595,
+        1118
+      ],
+      "item": "swissalti3d_2024_2595-1118",
+      "year": 2024,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2024_2595-1118/swissalti3d_2024_2595-1118_2_2056_5728.tif",
+      "provider_multihash": "12201ea724f0a23d84580c8279947e1f11e2cd08fa1862f0347dcd68d425eab53f49",
+      "bytes": 1204155,
+      "sha256": "1ea724f0a23d84580c8279947e1f11e2cd08fa1862f0347dcd68d425eab53f49"
+    },
+    {
+      "key_LV95_km": [
+        2595,
+        1119
+      ],
+      "item": "swissalti3d_2024_2595-1119",
+      "year": 2024,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2024_2595-1119/swissalti3d_2024_2595-1119_2_2056_5728.tif",
+      "provider_multihash": "12204d69ae54391909a4e1f111e2a30c367eb844f82c898302b0a8cda00231f2e3a8",
+      "bytes": 1028886,
+      "sha256": "4d69ae54391909a4e1f111e2a30c367eb844f82c898302b0a8cda00231f2e3a8"
+    },
+    {
+      "key_LV95_km": [
+        2595,
+        1120
+      ],
+      "item": "swissalti3d_2024_2595-1120",
+      "year": 2024,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2024_2595-1120/swissalti3d_2024_2595-1120_2_2056_5728.tif",
+      "provider_multihash": "12208b328b5b7a6061960bba0b4791495ebfa2f6db0835bfd276d11d4a362f76779e",
+      "bytes": 1016304,
+      "sha256": "8b328b5b7a6061960bba0b4791495ebfa2f6db0835bfd276d11d4a362f76779e"
+    },
+    {
+      "key_LV95_km": [
+        2595,
+        1142
+      ],
+      "item": "swissalti3d_2025_2595-1142",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2595-1142/swissalti3d_2025_2595-1142_2_2056_5728.tif",
+      "provider_multihash": "12207e977f5b836eef984e81fb473758481c9e28f065903cac6113889e32d403e0ec",
+      "bytes": 1193133,
+      "sha256": "7e977f5b836eef984e81fb473758481c9e28f065903cac6113889e32d403e0ec"
+    },
+    {
+      "key_LV95_km": [
+        2595,
+        1143
+      ],
+      "item": "swissalti3d_2025_2595-1143",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2595-1143/swissalti3d_2025_2595-1143_2_2056_5728.tif",
+      "provider_multihash": "1220fab85c5eaceb17b6019d26f07735e0e50c83c400f09af802eb1d183a2c79f752",
+      "bytes": 1238274,
+      "sha256": "fab85c5eaceb17b6019d26f07735e0e50c83c400f09af802eb1d183a2c79f752"
+    },
+    {
+      "key_LV95_km": [
+        2595,
+        1144
+      ],
+      "item": "swissalti3d_2025_2595-1144",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2595-1144/swissalti3d_2025_2595-1144_2_2056_5728.tif",
+      "provider_multihash": "1220f17de465118d6f6d53114e55822cc0e6ab8b1b59432e7130fd3c4aa6209937dc",
+      "bytes": 1256220,
+      "sha256": "f17de465118d6f6d53114e55822cc0e6ab8b1b59432e7130fd3c4aa6209937dc"
+    },
+    {
+      "key_LV95_km": [
+        2595,
+        1145
+      ],
+      "item": "swissalti3d_2025_2595-1145",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2595-1145/swissalti3d_2025_2595-1145_2_2056_5728.tif",
+      "provider_multihash": "122081985feb27e16d3f4b9c423f7aa2605405ce6459c67ef08f8e1cc1bea0aadc65",
+      "bytes": 1222977,
+      "sha256": "81985feb27e16d3f4b9c423f7aa2605405ce6459c67ef08f8e1cc1bea0aadc65"
+    },
+    {
+      "key_LV95_km": [
+        2595,
+        1146
+      ],
+      "item": "swissalti3d_2025_2595-1146",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2595-1146/swissalti3d_2025_2595-1146_2_2056_5728.tif",
+      "provider_multihash": "122099f2e489484efade95654c3e94d59d8b419425021493399c404126391b7aba8a",
+      "bytes": 1140900,
+      "sha256": "99f2e489484efade95654c3e94d59d8b419425021493399c404126391b7aba8a"
+    },
+    {
+      "key_LV95_km": [
+        2595,
+        1147
+      ],
+      "item": "swissalti3d_2025_2595-1147",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2595-1147/swissalti3d_2025_2595-1147_2_2056_5728.tif",
+      "provider_multihash": "1220b71bdfc7d368a40088d2d3d16694d2adb7b5b10c05000e5bb301ac026105e9bd",
+      "bytes": 1079011,
+      "sha256": "b71bdfc7d368a40088d2d3d16694d2adb7b5b10c05000e5bb301ac026105e9bd"
+    },
+    {
+      "key_LV95_km": [
+        2595,
+        1148
+      ],
+      "item": "swissalti3d_2025_2595-1148",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2595-1148/swissalti3d_2025_2595-1148_2_2056_5728.tif",
+      "provider_multihash": "1220bd64271d8594ba871567e2b32769ee7236cbd628afa4de16095db90f3194a909",
+      "bytes": 1160891,
+      "sha256": "bd64271d8594ba871567e2b32769ee7236cbd628afa4de16095db90f3194a909"
+    },
+    {
+      "key_LV95_km": [
+        2595,
+        1149
+      ],
+      "item": "swissalti3d_2025_2595-1149",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2595-1149/swissalti3d_2025_2595-1149_2_2056_5728.tif",
+      "provider_multihash": "1220daf62746b6ce641fc9eaf43e81f8fc4155b869342ab74c760ce8434f069359c2",
+      "bytes": 1205096,
+      "sha256": "daf62746b6ce641fc9eaf43e81f8fc4155b869342ab74c760ce8434f069359c2"
+    },
+    {
+      "key_LV95_km": [
+        2596,
+        1119
+      ],
+      "item": "swissalti3d_2024_2596-1119",
+      "year": 2024,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2024_2596-1119/swissalti3d_2024_2596-1119_2_2056_5728.tif",
+      "provider_multihash": "1220825f043343e1e3ad4e3a8d4dabd099db40969516f2c7c3137e86bd429d5f7c03",
+      "bytes": 1106704,
+      "sha256": "825f043343e1e3ad4e3a8d4dabd099db40969516f2c7c3137e86bd429d5f7c03"
+    },
+    {
+      "key_LV95_km": [
+        2596,
+        1120
+      ],
+      "item": "swissalti3d_2024_2596-1120",
+      "year": 2024,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2024_2596-1120/swissalti3d_2024_2596-1120_2_2056_5728.tif",
+      "provider_multihash": "12205e8e34401ee5aa63c96f229f52a8068b395ea16991ff43ac4dbbf243d3689408",
+      "bytes": 1000729,
+      "sha256": "5e8e34401ee5aa63c96f229f52a8068b395ea16991ff43ac4dbbf243d3689408"
+    },
+    {
+      "key_LV95_km": [
+        2596,
+        1142
+      ],
+      "item": "swissalti3d_2025_2596-1142",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2596-1142/swissalti3d_2025_2596-1142_2_2056_5728.tif",
+      "provider_multihash": "1220c23ff12067585fb7c1d13d7f0649b8de3b46d14d947bb90f569dd1022298f9b8",
+      "bytes": 1197513,
+      "sha256": "c23ff12067585fb7c1d13d7f0649b8de3b46d14d947bb90f569dd1022298f9b8"
+    },
+    {
+      "key_LV95_km": [
+        2596,
+        1143
+      ],
+      "item": "swissalti3d_2025_2596-1143",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2596-1143/swissalti3d_2025_2596-1143_2_2056_5728.tif",
+      "provider_multihash": "1220d152748b6998d71a3ce0cf2c5b299934fdf706b4b3dba79590fe5d7e01d9e348",
+      "bytes": 1232985,
+      "sha256": "d152748b6998d71a3ce0cf2c5b299934fdf706b4b3dba79590fe5d7e01d9e348"
+    },
+    {
+      "key_LV95_km": [
+        2596,
+        1144
+      ],
+      "item": "swissalti3d_2025_2596-1144",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2596-1144/swissalti3d_2025_2596-1144_2_2056_5728.tif",
+      "provider_multihash": "12208107edcca91553e09e47f0bec8b7ddd82af73dd46102183ade647d4586142019",
+      "bytes": 1220868,
+      "sha256": "8107edcca91553e09e47f0bec8b7ddd82af73dd46102183ade647d4586142019"
+    },
+    {
+      "key_LV95_km": [
+        2596,
+        1145
+      ],
+      "item": "swissalti3d_2025_2596-1145",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2596-1145/swissalti3d_2025_2596-1145_2_2056_5728.tif",
+      "provider_multihash": "1220985bf7bf301545ff97160705c5d02c29e00dcd050c81d2be0282488e59335565",
+      "bytes": 1193825,
+      "sha256": "985bf7bf301545ff97160705c5d02c29e00dcd050c81d2be0282488e59335565"
+    },
+    {
+      "key_LV95_km": [
+        2596,
+        1146
+      ],
+      "item": "swissalti3d_2025_2596-1146",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2596-1146/swissalti3d_2025_2596-1146_2_2056_5728.tif",
+      "provider_multihash": "1220e0266ef96001fb8e5e68fc10dd30c5fa66b35b5f2fe19ce9bdf39ca3037fa222",
+      "bytes": 1209122,
+      "sha256": "e0266ef96001fb8e5e68fc10dd30c5fa66b35b5f2fe19ce9bdf39ca3037fa222"
+    },
+    {
+      "key_LV95_km": [
+        2596,
+        1147
+      ],
+      "item": "swissalti3d_2025_2596-1147",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2596-1147/swissalti3d_2025_2596-1147_2_2056_5728.tif",
+      "provider_multihash": "12209ec98a008ad47ff39439237f656966ec298b5bce30ba64dc32cb653ee79b8a69",
+      "bytes": 1179540,
+      "sha256": "9ec98a008ad47ff39439237f656966ec298b5bce30ba64dc32cb653ee79b8a69"
+    },
+    {
+      "key_LV95_km": [
+        2596,
+        1148
+      ],
+      "item": "swissalti3d_2025_2596-1148",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2596-1148/swissalti3d_2025_2596-1148_2_2056_5728.tif",
+      "provider_multihash": "1220e934c38249f259c133d01301073c84ff2e1d96f3e2bf5018299a98d96135c84c",
+      "bytes": 1165331,
+      "sha256": "e934c38249f259c133d01301073c84ff2e1d96f3e2bf5018299a98d96135c84c"
+    },
+    {
+      "key_LV95_km": [
+        2596,
+        1149
+      ],
+      "item": "swissalti3d_2025_2596-1149",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2596-1149/swissalti3d_2025_2596-1149_2_2056_5728.tif",
+      "provider_multihash": "12209812a71f57c8d27e1a79c1226b33fce775887c0668bd39200d362d03601522c7",
+      "bytes": 1182419,
+      "sha256": "9812a71f57c8d27e1a79c1226b33fce775887c0668bd39200d362d03601522c7"
+    },
+    {
+      "key_LV95_km": [
+        2597,
+        1142
+      ],
+      "item": "swissalti3d_2025_2597-1142",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2597-1142/swissalti3d_2025_2597-1142_2_2056_5728.tif",
+      "provider_multihash": "122026179d990e8ec0eb69591257c6c9c8277b5030242a149877c2376a2226e66f1c",
+      "bytes": 1146896,
+      "sha256": "26179d990e8ec0eb69591257c6c9c8277b5030242a149877c2376a2226e66f1c"
+    },
+    {
+      "key_LV95_km": [
+        2597,
+        1143
+      ],
+      "item": "swissalti3d_2025_2597-1143",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2597-1143/swissalti3d_2025_2597-1143_2_2056_5728.tif",
+      "provider_multihash": "122036c78316ddbf86344b54ee98de86b6ce7d8382bbdbcdb7a6f331a5c2ab53c636",
+      "bytes": 1168516,
+      "sha256": "36c78316ddbf86344b54ee98de86b6ce7d8382bbdbcdb7a6f331a5c2ab53c636"
+    },
+    {
+      "key_LV95_km": [
+        2597,
+        1144
+      ],
+      "item": "swissalti3d_2025_2597-1144",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2597-1144/swissalti3d_2025_2597-1144_2_2056_5728.tif",
+      "provider_multihash": "1220585dd11f569fcdea53dc1dd1279f536ba2f982b829bcedd2c28e18766f65017f",
+      "bytes": 1224276,
+      "sha256": "585dd11f569fcdea53dc1dd1279f536ba2f982b829bcedd2c28e18766f65017f"
+    },
+    {
+      "key_LV95_km": [
+        2597,
+        1145
+      ],
+      "item": "swissalti3d_2025_2597-1145",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2597-1145/swissalti3d_2025_2597-1145_2_2056_5728.tif",
+      "provider_multihash": "1220f92217d7ad6cb2e8f47ebced61fca82e9b2e774ad865748f5d77978fb7633839",
+      "bytes": 1228564,
+      "sha256": "f92217d7ad6cb2e8f47ebced61fca82e9b2e774ad865748f5d77978fb7633839"
+    },
+    {
+      "key_LV95_km": [
+        2597,
+        1146
+      ],
+      "item": "swissalti3d_2025_2597-1146",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2597-1146/swissalti3d_2025_2597-1146_2_2056_5728.tif",
+      "provider_multihash": "1220988f148c53578b8d9125f0cd13d0cc56ad0cfffe5f94c170f87096866cb563d2",
+      "bytes": 1164237,
+      "sha256": "988f148c53578b8d9125f0cd13d0cc56ad0cfffe5f94c170f87096866cb563d2"
+    },
+    {
+      "key_LV95_km": [
+        2597,
+        1147
+      ],
+      "item": "swissalti3d_2025_2597-1147",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2597-1147/swissalti3d_2025_2597-1147_2_2056_5728.tif",
+      "provider_multihash": "12206d0f350210385600c5b0268b4f79fbed7629d1aab7bdcc33b19b5db1c2ccac3d",
+      "bytes": 1172999,
+      "sha256": "6d0f350210385600c5b0268b4f79fbed7629d1aab7bdcc33b19b5db1c2ccac3d"
+    },
+    {
+      "key_LV95_km": [
+        2597,
+        1148
+      ],
+      "item": "swissalti3d_2025_2597-1148",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2597-1148/swissalti3d_2025_2597-1148_2_2056_5728.tif",
+      "provider_multihash": "12207b9dd644358aff908720959c44357f8c5f401fc6b2763460996289502c53a32a",
+      "bytes": 1156148,
+      "sha256": "7b9dd644358aff908720959c44357f8c5f401fc6b2763460996289502c53a32a"
+    },
+    {
+      "key_LV95_km": [
+        2597,
+        1149
+      ],
+      "item": "swissalti3d_2025_2597-1149",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2597-1149/swissalti3d_2025_2597-1149_2_2056_5728.tif",
+      "provider_multihash": "12201ed7df6998019bafb378aa76e0644a91327669b01e85fa9fa9ae6725a45b6d0f",
+      "bytes": 1146098,
+      "sha256": "1ed7df6998019bafb378aa76e0644a91327669b01e85fa9fa9ae6725a45b6d0f"
+    },
+    {
+      "key_LV95_km": [
+        2598,
+        1142
+      ],
+      "item": "swissalti3d_2025_2598-1142",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2598-1142/swissalti3d_2025_2598-1142_2_2056_5728.tif",
+      "provider_multihash": "12205a930ca2b757d3c9a9c46a4454d206c1b2d4af6bf5a48182c5de8dd807767249",
+      "bytes": 1172004,
+      "sha256": "5a930ca2b757d3c9a9c46a4454d206c1b2d4af6bf5a48182c5de8dd807767249"
+    },
+    {
+      "key_LV95_km": [
+        2598,
+        1143
+      ],
+      "item": "swissalti3d_2025_2598-1143",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2598-1143/swissalti3d_2025_2598-1143_2_2056_5728.tif",
+      "provider_multihash": "12206a10d7d34843b065947c9e7652990f23c8dd0579cc6f867ff694ac1f79bed2a0",
+      "bytes": 1134506,
+      "sha256": "6a10d7d34843b065947c9e7652990f23c8dd0579cc6f867ff694ac1f79bed2a0"
+    },
+    {
+      "key_LV95_km": [
+        2598,
+        1144
+      ],
+      "item": "swissalti3d_2025_2598-1144",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2598-1144/swissalti3d_2025_2598-1144_2_2056_5728.tif",
+      "provider_multihash": "12200b0ce55f78e05af8b45a0a45b5c033198e30018f8d4286a0a50f60c07e073f93",
+      "bytes": 1177372,
+      "sha256": "0b0ce55f78e05af8b45a0a45b5c033198e30018f8d4286a0a50f60c07e073f93"
+    },
+    {
+      "key_LV95_km": [
+        2598,
+        1145
+      ],
+      "item": "swissalti3d_2025_2598-1145",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2598-1145/swissalti3d_2025_2598-1145_2_2056_5728.tif",
+      "provider_multihash": "1220d0ca88982544cdd0de210f82ea0b4442868ef1a556c7edeb84c28b0316dab017",
+      "bytes": 1232499,
+      "sha256": "d0ca88982544cdd0de210f82ea0b4442868ef1a556c7edeb84c28b0316dab017"
+    },
+    {
+      "key_LV95_km": [
+        2598,
+        1146
+      ],
+      "item": "swissalti3d_2025_2598-1146",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2598-1146/swissalti3d_2025_2598-1146_2_2056_5728.tif",
+      "provider_multihash": "1220a7c5ce5172125915df780a26f23b3f03ab0fc73d966d8ff9cec42bb99306c307",
+      "bytes": 1268081,
+      "sha256": "a7c5ce5172125915df780a26f23b3f03ab0fc73d966d8ff9cec42bb99306c307"
+    },
+    {
+      "key_LV95_km": [
+        2598,
+        1147
+      ],
+      "item": "swissalti3d_2025_2598-1147",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2598-1147/swissalti3d_2025_2598-1147_2_2056_5728.tif",
+      "provider_multihash": "1220b758374c18517fd32a5a3c489a9f19deacec873520ea0be9e10b500a07751416",
+      "bytes": 1244721,
+      "sha256": "b758374c18517fd32a5a3c489a9f19deacec873520ea0be9e10b500a07751416"
+    },
+    {
+      "key_LV95_km": [
+        2598,
+        1148
+      ],
+      "item": "swissalti3d_2025_2598-1148",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2598-1148/swissalti3d_2025_2598-1148_2_2056_5728.tif",
+      "provider_multihash": "122019bf5982e60cbd4fad1903a609988f3d696844c41163a1347dfc8eaa59b4259b",
+      "bytes": 1166845,
+      "sha256": "19bf5982e60cbd4fad1903a609988f3d696844c41163a1347dfc8eaa59b4259b"
+    },
+    {
+      "key_LV95_km": [
+        2598,
+        1149
+      ],
+      "item": "swissalti3d_2025_2598-1149",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2598-1149/swissalti3d_2025_2598-1149_2_2056_5728.tif",
+      "provider_multihash": "12209c63596d633169f88fe59c2b526a8013f730ec7943fe6a6f0a1352482919d871",
+      "bytes": 1081241,
+      "sha256": "9c63596d633169f88fe59c2b526a8013f730ec7943fe6a6f0a1352482919d871"
+    },
+    {
+      "key_LV95_km": [
+        2599,
+        1142
+      ],
+      "item": "swissalti3d_2025_2599-1142",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2599-1142/swissalti3d_2025_2599-1142_2_2056_5728.tif",
+      "provider_multihash": "1220d9991505499bfe09683fd754b5b1aae6a52094d2112e09555aa5d0f08cbcfeff",
+      "bytes": 1226855,
+      "sha256": "d9991505499bfe09683fd754b5b1aae6a52094d2112e09555aa5d0f08cbcfeff"
+    },
+    {
+      "key_LV95_km": [
+        2599,
+        1143
+      ],
+      "item": "swissalti3d_2025_2599-1143",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2599-1143/swissalti3d_2025_2599-1143_2_2056_5728.tif",
+      "provider_multihash": "1220dabb5808d80136bf7eac00bc164e3923467661ec74f8323abd983733920d9e13",
+      "bytes": 1177165,
+      "sha256": "dabb5808d80136bf7eac00bc164e3923467661ec74f8323abd983733920d9e13"
+    },
+    {
+      "key_LV95_km": [
+        2599,
+        1144
+      ],
+      "item": "swissalti3d_2025_2599-1144",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2599-1144/swissalti3d_2025_2599-1144_2_2056_5728.tif",
+      "provider_multihash": "1220f8fa5ff7706dad2befc004a5fb07bab3382b95aa548e09ba5d1b6687ab20c7ba",
+      "bytes": 1169367,
+      "sha256": "f8fa5ff7706dad2befc004a5fb07bab3382b95aa548e09ba5d1b6687ab20c7ba"
+    },
+    {
+      "key_LV95_km": [
+        2599,
+        1145
+      ],
+      "item": "swissalti3d_2025_2599-1145",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2599-1145/swissalti3d_2025_2599-1145_2_2056_5728.tif",
+      "provider_multihash": "12208826033c8b1020c56762077aac43c01314fbc71cc3445b8247919937f1f90caf",
+      "bytes": 1124585,
+      "sha256": "8826033c8b1020c56762077aac43c01314fbc71cc3445b8247919937f1f90caf"
+    },
+    {
+      "key_LV95_km": [
+        2599,
+        1146
+      ],
+      "item": "swissalti3d_2025_2599-1146",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2599-1146/swissalti3d_2025_2599-1146_2_2056_5728.tif",
+      "provider_multihash": "122019b04d85b5be0649387c1faad0a1d4cf4995c2dbabf8f13605442c3701e51af6",
+      "bytes": 1078133,
+      "sha256": "19b04d85b5be0649387c1faad0a1d4cf4995c2dbabf8f13605442c3701e51af6"
+    },
+    {
+      "key_LV95_km": [
+        2599,
+        1147
+      ],
+      "item": "swissalti3d_2025_2599-1147",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2599-1147/swissalti3d_2025_2599-1147_2_2056_5728.tif",
+      "provider_multihash": "122076f51a00793902ee83d8b95bdf8e984bba9acb79a5c6bec95a15ae52d3c0b40b",
+      "bytes": 1108669,
+      "sha256": "76f51a00793902ee83d8b95bdf8e984bba9acb79a5c6bec95a15ae52d3c0b40b"
+    },
+    {
+      "key_LV95_km": [
+        2599,
+        1148
+      ],
+      "item": "swissalti3d_2025_2599-1148",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2599-1148/swissalti3d_2025_2599-1148_2_2056_5728.tif",
+      "provider_multihash": "1220a6ecb5734d94bd2ad21291984d2a9a0e52f4f106d2527b82404b457dc306e0b6",
+      "bytes": 1190149,
+      "sha256": "a6ecb5734d94bd2ad21291984d2a9a0e52f4f106d2527b82404b457dc306e0b6"
+    },
+    {
+      "key_LV95_km": [
+        2599,
+        1149
+      ],
+      "item": "swissalti3d_2025_2599-1149",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2599-1149/swissalti3d_2025_2599-1149_2_2056_5728.tif",
+      "provider_multihash": "12206a4190cd8b1c2ba47cfdea4023963c84a9d7d7b3eed3a9755e7f4aa21ad6af66",
+      "bytes": 1224921,
+      "sha256": "6a4190cd8b1c2ba47cfdea4023963c84a9d7d7b3eed3a9755e7f4aa21ad6af66"
+    },
+    {
+      "key_LV95_km": [
+        2600,
+        1144
+      ],
+      "item": "swissalti3d_2025_2600-1144",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2600-1144/swissalti3d_2025_2600-1144_2_2056_5728.tif",
+      "provider_multihash": "1220c0408aa59cb58f0433f9ecef07c12ef740bf5746c1480dc3d1456fb6e62c9876",
+      "bytes": 964437,
+      "sha256": "c0408aa59cb58f0433f9ecef07c12ef740bf5746c1480dc3d1456fb6e62c9876"
+    },
+    {
+      "key_LV95_km": [
+        2600,
+        1145
+      ],
+      "item": "swissalti3d_2025_2600-1145",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2600-1145/swissalti3d_2025_2600-1145_2_2056_5728.tif",
+      "provider_multihash": "122026f643de184f4c78ef2565f4ab2078af9c8e2efa1155c3dff5bc27855da98048",
+      "bytes": 1101904,
+      "sha256": "26f643de184f4c78ef2565f4ab2078af9c8e2efa1155c3dff5bc27855da98048"
+    },
+    {
+      "key_LV95_km": [
+        2600,
+        1146
+      ],
+      "item": "swissalti3d_2025_2600-1146",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2600-1146/swissalti3d_2025_2600-1146_2_2056_5728.tif",
+      "provider_multihash": "1220e652cfc0c30f82712547501c618905d0d38d6e98bb1c2c54c5109041afd80492",
+      "bytes": 1184861,
+      "sha256": "e652cfc0c30f82712547501c618905d0d38d6e98bb1c2c54c5109041afd80492"
+    },
+    {
+      "key_LV95_km": [
+        2600,
+        1147
+      ],
+      "item": "swissalti3d_2025_2600-1147",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2600-1147/swissalti3d_2025_2600-1147_2_2056_5728.tif",
+      "provider_multihash": "122046a9263897de55c82a78e2211a779422d866822a291f0aa57359df10dc54280d",
+      "bytes": 1236445,
+      "sha256": "46a9263897de55c82a78e2211a779422d866822a291f0aa57359df10dc54280d"
+    },
+    {
+      "key_LV95_km": [
+        2600,
+        1148
+      ],
+      "item": "swissalti3d_2025_2600-1148",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2600-1148/swissalti3d_2025_2600-1148_2_2056_5728.tif",
+      "provider_multihash": "1220d1120f9c1e8dc5e363941acc557d7c0f987b91abdf42c110a1dceed1c2d2cd56",
+      "bytes": 1209933,
+      "sha256": "d1120f9c1e8dc5e363941acc557d7c0f987b91abdf42c110a1dceed1c2d2cd56"
+    },
+    {
+      "key_LV95_km": [
+        2600,
+        1149
+      ],
+      "item": "swissalti3d_2025_2600-1149",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2600-1149/swissalti3d_2025_2600-1149_2_2056_5728.tif",
+      "provider_multihash": "12207ebf0da59ef03fef0ae7eea03d1d378b0baa18cc42fc12d2a549215985b38161",
+      "bytes": 1178783,
+      "sha256": "7ebf0da59ef03fef0ae7eea03d1d378b0baa18cc42fc12d2a549215985b38161"
+    },
+    {
+      "key_LV95_km": [
+        2601,
+        1147
+      ],
+      "item": "swissalti3d_2025_2601-1147",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2601-1147/swissalti3d_2025_2601-1147_2_2056_5728.tif",
+      "provider_multihash": "1220f61356d69347a3c267bc0dd1b9173355eedd69f23955fa9af2d39f8fecb5614f",
+      "bytes": 1223292,
+      "sha256": "f61356d69347a3c267bc0dd1b9173355eedd69f23955fa9af2d39f8fecb5614f"
+    },
+    {
+      "key_LV95_km": [
+        2601,
+        1148
+      ],
+      "item": "swissalti3d_2025_2601-1148",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2601-1148/swissalti3d_2025_2601-1148_2_2056_5728.tif",
+      "provider_multihash": "1220b3d8ae370120355717d0d0894cbf4e26b2d48b74398b110a116f7f3ecb2409f7",
+      "bytes": 1171876,
+      "sha256": "b3d8ae370120355717d0d0894cbf4e26b2d48b74398b110a116f7f3ecb2409f7"
+    },
+    {
+      "key_LV95_km": [
+        2601,
+        1149
+      ],
+      "item": "swissalti3d_2025_2601-1149",
+      "year": 2025,
+      "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2025_2601-1149/swissalti3d_2025_2601-1149_2_2056_5728.tif",
+      "provider_multihash": "12203b842a10d335efb031d271486340fe33282d1f7b0387966960937b7687b8f011",
+      "bytes": 1226761,
+      "sha256": "3b842a10d335efb031d271486340fe33282d1f7b0387966960937b7687b8f011"
+    }
+  ],
+  "footprints": {
+    "Sion_north_nearest_A": [
+      {
+        "centre_A_continuous_raw_xy": [
+          4924.5,
+          2080.5
+        ],
+        "midpoints_per_axis": 9,
+        "samples": 81,
+        "shift_from_nominal_high_nodes": [
+          -0.5,
+          -0.5
+        ],
+        "elevations_m_LN02": {
+          "min": 1588.7404,
+          "p10": 1716.0487,
+          "p50": 1931.0839,
+          "p90": 2155.0317,
+          "max": 2293.77,
+          "mean": 1922.0662
+        },
+        "sample_list_json_sha256": "783801e74fce794419a88f3757c8c0b24000e14be0c39d16daedf8471d8ddba5"
+      },
+      {
+        "centre_A_continuous_raw_xy": [
+          4924.5,
+          2080.5
+        ],
+        "midpoints_per_axis": 17,
+        "samples": 289,
+        "shift_from_nominal_high_nodes": [
+          -0.5,
+          -0.5
+        ],
+        "elevations_m_LN02": {
+          "min": 1565.821,
+          "p10": 1700.2731,
+          "p50": 1917.5901,
+          "p90": 2162.4455,
+          "max": 2347.6277,
+          "mean": 1922.9466
+        },
+        "sample_list_json_sha256": "4dd6e9ff1731d41d8142090675ebb40a4ecddd3aa7a295b2d48551ac9457fe80"
+      },
+      {
+        "centre_A_continuous_raw_xy": [
+          4925,
+          2080.5
+        ],
+        "midpoints_per_axis": 9,
+        "samples": 81,
+        "shift_from_nominal_high_nodes": [
+          0,
+          -0.5
+        ],
+        "elevations_m_LN02": {
+          "min": 1217.4221,
+          "p10": 1453.6769,
+          "p50": 1759.7672,
+          "p90": 2059.9255,
+          "max": 2288.4944,
+          "mean": 1749.4668
+        },
+        "sample_list_json_sha256": "1175d64bc43f318a2b14f77e529126fb5e34937ba2943b52c261c7b4b539a33f"
+      },
+      {
+        "centre_A_continuous_raw_xy": [
+          4925,
+          2080.5
+        ],
+        "midpoints_per_axis": 17,
+        "samples": 289,
+        "shift_from_nominal_high_nodes": [
+          0,
+          -0.5
+        ],
+        "elevations_m_LN02": {
+          "min": 1184.3612,
+          "p10": 1417.8015,
+          "p50": 1755.1471,
+          "p90": 2060.266,
+          "max": 2332.1669,
+          "mean": 1748.3483
+        },
+        "sample_list_json_sha256": "2cd72588a4369c8cb2c66b54f741d65438a71f5aa568ac4840c241c75329421a"
+      },
+      {
+        "centre_A_continuous_raw_xy": [
+          4925.5,
+          2080.5
+        ],
+        "midpoints_per_axis": 9,
+        "samples": 81,
+        "shift_from_nominal_high_nodes": [
+          0.5,
+          -0.5
+        ],
+        "elevations_m_LN02": {
+          "min": 1057.858,
+          "p10": 1117.438,
+          "p50": 1478.3983,
+          "p90": 1726.07,
+          "max": 1950.9699,
+          "mean": 1453.6281
+        },
+        "sample_list_json_sha256": "65e83a705225ff59d1f0e22fdaf631b27552dcfcde91af6ec524575fef0d375c"
+      },
+      {
+        "centre_A_continuous_raw_xy": [
+          4925.5,
+          2080.5
+        ],
+        "midpoints_per_axis": 17,
+        "samples": 289,
+        "shift_from_nominal_high_nodes": [
+          0.5,
+          -0.5
+        ],
+        "elevations_m_LN02": {
+          "min": 1055.792,
+          "p10": 1107.9946,
+          "p50": 1485.2893,
+          "p90": 1728.3352,
+          "max": 1986.8636,
+          "mean": 1452.9683
+        },
+        "sample_list_json_sha256": "0174b6e2b6619751fcb0e4e9cd2f380b1c4c51d2f012986c053594e332e85bee"
+      },
+      {
+        "centre_A_continuous_raw_xy": [
+          4924.5,
+          2081
+        ],
+        "midpoints_per_axis": 9,
+        "samples": 81,
+        "shift_from_nominal_high_nodes": [
+          -0.5,
+          0
+        ],
+        "elevations_m_LN02": {
+          "min": 1589.4134,
+          "p10": 1651.2232,
+          "p50": 1830.5112,
+          "p90": 2105.0633,
+          "max": 2323.4659,
+          "mean": 1869.1169
+        },
+        "sample_list_json_sha256": "dd82af9ecdc6c08a56709ca428465f8d23f8f9bd9dedc9407ccce7144bc1c66c"
+      },
+      {
+        "centre_A_continuous_raw_xy": [
+          4924.5,
+          2081
+        ],
+        "midpoints_per_axis": 17,
+        "samples": 289,
+        "shift_from_nominal_high_nodes": [
+          -0.5,
+          0
+        ],
+        "elevations_m_LN02": {
+          "min": 1569.183,
+          "p10": 1657.0754,
+          "p50": 1849.3595,
+          "p90": 2106.3559,
+          "max": 2359.6113,
+          "mean": 1868.0707
+        },
+        "sample_list_json_sha256": "1d2daaae7421f12add7a190ad4b3a89adb0848158cee5dd42718254594a9839f"
+      },
+      {
+        "centre_A_continuous_raw_xy": [
+          4925,
+          2081
+        ],
+        "midpoints_per_axis": 9,
+        "samples": 81,
+        "shift_from_nominal_high_nodes": [
+          0,
+          0
+        ],
+        "elevations_m_LN02": {
+          "min": 1024.8178,
+          "p10": 1195.3081,
+          "p50": 1672.084,
+          "p90": 1975.4271,
+          "max": 2201.6133,
+          "mean": 1619.5878
+        },
+        "sample_list_json_sha256": "1349915de11f2b94ec48afc890c95f18aa0ff91dfb565d072449d6403e3fbfe2"
+      },
+      {
+        "centre_A_continuous_raw_xy": [
+          4925,
+          2081
+        ],
+        "midpoints_per_axis": 17,
+        "samples": 289,
+        "shift_from_nominal_high_nodes": [
+          0,
+          0
+        ],
+        "elevations_m_LN02": {
+          "min": 1023.1977,
+          "p10": 1200.4449,
+          "p50": 1658.9312,
+          "p90": 1969.0348,
+          "max": 2360.1338,
+          "mean": 1621.7269
+        },
+        "sample_list_json_sha256": "7a71ebfe5bb3cd069d9c041106ab95ece9b8aecb6c52a103cbc582562d998c09"
+      },
+      {
+        "centre_A_continuous_raw_xy": [
+          4925.5,
+          2081
+        ],
+        "midpoints_per_axis": 9,
+        "samples": 81,
+        "shift_from_nominal_high_nodes": [
+          0.5,
+          0
+        ],
+        "elevations_m_LN02": {
+          "min": 1025.3387,
+          "p10": 1065.0764,
+          "p50": 1242.896,
+          "p90": 1600.5132,
+          "max": 1927.8492,
+          "mean": 1287.9621
+        },
+        "sample_list_json_sha256": "bb390941b9c3364c21a43006229b9379537889d4abec73b150518754a0622e08"
+      },
+      {
+        "centre_A_continuous_raw_xy": [
+          4925.5,
+          2081
+        ],
+        "midpoints_per_axis": 17,
+        "samples": 289,
+        "shift_from_nominal_high_nodes": [
+          0.5,
+          0
+        ],
+        "elevations_m_LN02": {
+          "min": 1024.3373,
+          "p10": 1054.8794,
+          "p50": 1241.3385,
+          "p90": 1605.9901,
+          "max": 1961.1247,
+          "mean": 1290.6576
+        },
+        "sample_list_json_sha256": "b97cc5a1fcc782157d229c9390b51c8296d8cc13cb37f36a1cbee7ed217539aa"
+      },
+      {
+        "centre_A_continuous_raw_xy": [
+          4924.5,
+          2081.5
+        ],
+        "midpoints_per_axis": 9,
+        "samples": 81,
+        "shift_from_nominal_high_nodes": [
+          -0.5,
+          0.5
+        ],
+        "elevations_m_LN02": {
+          "min": 1013.9571,
+          "p10": 1380.9335,
+          "p50": 1655.1612,
+          "p90": 1894.8925,
+          "max": 2092.3854,
+          "mean": 1641.8638
+        },
+        "sample_list_json_sha256": "28091559a7bb00762a08567492e00071c2a45c0f436c8a25149560fe667186d1"
+      },
+      {
+        "centre_A_continuous_raw_xy": [
+          4924.5,
+          2081.5
+        ],
+        "midpoints_per_axis": 17,
+        "samples": 289,
+        "shift_from_nominal_high_nodes": [
+          -0.5,
+          0.5
+        ],
+        "elevations_m_LN02": {
+          "min": 1010.266,
+          "p10": 1384.0197,
+          "p50": 1647.6454,
+          "p90": 1875.4694,
+          "max": 2186.2475,
+          "mean": 1641.0331
+        },
+        "sample_list_json_sha256": "1a5ecb709b881a4b44d86d77e4a115e155780ffcf859f15d1fbdbac95237c974"
+      },
+      {
+        "centre_A_continuous_raw_xy": [
+          4925,
+          2081.5
+        ],
+        "midpoints_per_axis": 9,
+        "samples": 81,
+        "shift_from_nominal_high_nodes": [
+          0,
+          0.5
+        ],
+        "elevations_m_LN02": {
+          "min": 1010.5715,
+          "p10": 1026.3983,
+          "p50": 1427.9332,
+          "p90": 1753.8116,
+          "max": 1953.5754,
+          "mean": 1408.504
+        },
+        "sample_list_json_sha256": "61364603b40d8286d3ee79ccf9a097cc30658c3a6aafc52d3659c07349c4f08e"
+      },
+      {
+        "centre_A_continuous_raw_xy": [
+          4925,
+          2081.5
+        ],
+        "midpoints_per_axis": 17,
+        "samples": 289,
+        "shift_from_nominal_high_nodes": [
+          0,
+          0.5
+        ],
+        "elevations_m_LN02": {
+          "min": 1013.7637,
+          "p10": 1025.6645,
+          "p50": 1408.7388,
+          "p90": 1763.7857,
+          "max": 1982.2458,
+          "mean": 1409.3529
+        },
+        "sample_list_json_sha256": "3e689efa968d3cebc262b8a4f07f7e0772114f0f9d278ed8a4715e6f7b5662fc"
+      },
+      {
+        "centre_A_continuous_raw_xy": [
+          4925.5,
+          2081.5
+        ],
+        "midpoints_per_axis": 9,
+        "samples": 81,
+        "shift_from_nominal_high_nodes": [
+          0.5,
+          0.5
+        ],
+        "elevations_m_LN02": {
+          "min": 1015.6011,
+          "p10": 1030.6474,
+          "p50": 1234.9813,
+          "p90": 1660.6854,
+          "max": 1889.0798,
+          "mean": 1297.723
+        },
+        "sample_list_json_sha256": "b8fc1cf6d03ff1182844ae80be9ec48a02cfbc25c03660afc105283203b4a84a"
+      },
+      {
+        "centre_A_continuous_raw_xy": [
+          4925.5,
+          2081.5
+        ],
+        "midpoints_per_axis": 17,
+        "samples": 289,
+        "shift_from_nominal_high_nodes": [
+          0.5,
+          0.5
+        ],
+        "elevations_m_LN02": {
+          "min": 1013.6076,
+          "p10": 1029.5891,
+          "p50": 1241.6014,
+          "p90": 1653.762,
+          "max": 1895.8522,
+          "mean": 1297.0015
+        },
+        "sample_list_json_sha256": "1c7f12798c70b78e3e2cb842e71cccee67c325ec52a1bfc65b298c448f7795d5"
+      }
+    ],
+    "valley_floor_geographic_reference": [
+      {
+        "centre_A_continuous_raw_xy": [
+          4926.600000135636,
+          2072.7500003674377
+        ],
+        "midpoints_per_axis": 9,
+        "samples": 81,
+        "shift_from_nominal_high_nodes": [
+          0.0,
+          0.0
+        ],
+        "elevations_m_LN02": {
+          "min": 482.6597,
+          "p10": 485.9789,
+          "p50": 496.6995,
+          "p90": 763.1901,
+          "max": 1043.0234,
+          "mean": 563.8858
+        },
+        "sample_list_json_sha256": "598720ef91102cdb0eeba8274b1146d0eeb5660ccfbf946f6cdbc806e9961771"
+      },
+      {
+        "centre_A_continuous_raw_xy": [
+          4926.600000135636,
+          2072.7500003674377
+        ],
+        "midpoints_per_axis": 17,
+        "samples": 289,
+        "shift_from_nominal_high_nodes": [
+          0.0,
+          0.0
+        ],
+        "elevations_m_LN02": {
+          "min": 481.2219,
+          "p10": 486.0772,
+          "p50": 496.9482,
+          "p90": 766.8876,
+          "max": 1055.2342,
+          "mean": 564.5252
+        },
+        "sample_list_json_sha256": "dc78502d0b72dcc97dedc2bce33bdfddb3fef8f212b81994fe4222ba34b7141d"
+      }
+    ]
+  },
+  "uncertainty": "Shifted cells at the nine discrete offsets model sensitivity. They do not bound continuous spatial error, represent Vintage DEM or reproduce historic resampling. Relative relief is the decision metric; modern point/footprint absolute heights cannot prescribe raw map values."
+}

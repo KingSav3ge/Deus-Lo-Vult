@@ -1,0 +1,73 @@
+{
+  "schema": "dlva-alpha115-sion-north-readback-closure/1",
+  "base": {
+    "commit": "cd7596b9970b496ceeccb1f8bb3002aa677b1b45",
+    "tree": "9473ba810fa02cdfc4cc487f23bca285cb4ec74d"
+  },
+  "status": "MSI_RECEIVER_READBACK_CLOSED_FROM_COORDINATOR_ATTESTATION",
+  "cycle15": {
+    "preregistration": {
+      "bytes": 5324,
+      "sha256": "daaf28a5f644cbd8a3c563ca8550889bc9fa2887403eaa9dae586ea137851766"
+    },
+    "control_evidence": {
+      "bytes": 4962,
+      "sha256": "0f6bf2a1e9a132bab1c69e379f705fc7c107c4121c705b7c4362008095324c81"
+    },
+    "modern_point_dem": {
+      "bytes": 20471,
+      "sha256": "f0e3484657d96e08d2270e8f0b7c1750ca6050bf091cf25c4745cc88e243fa72"
+    }
+  },
+  "local_readback": {
+    "coordinator_receipt_sha256": "a5b0462808555eb9b8191698c7ce3b87cc3485cab22ce8b2b2e980d82514cb9f",
+    "attribution": "Benni Cycle 16 coordinator handoff. Raw receipt and height grids were not transferred to this workspace.",
+    "a_5x5_raw_bottom_inclusive": [
+      4923,
+      2079,
+      4927,
+      2083
+    ],
+    "r12_5x5_raw_bottom_inclusive": [
+      5059,
+      2297,
+      5063,
+      2301
+    ],
+    "matched_nodes": 25,
+    "requested_nodes": 25,
+    "reported_match": "Exact A/V4/R12 equality and pre-resize model replay on all 25 nodes; positive, nonflat window.",
+    "a_centre_raw_bottom": [
+      4925,
+      2081
+    ],
+    "r12_centre_raw_bottom": [
+      5061,
+      2299
+    ],
+    "centre_hgt_le_float32_hex": "db7eba44",
+    "centre_encoded_value": 1491.9642333984375,
+    "reported_distance_to_nearest_authored_sion_centre_high_nodes": 6,
+    "cloud_independent_replay_of_exact_source_binaries": false,
+    "a_hgt_sha256": "511ad7797945ef16fe4f440e44d09af7a9d93cea9d2373e0fb9a23542f3962f8",
+    "r12_hgt_sha256": "cca24fa5e8a319e5e1178c18555044495655c1c0b988e22db6c346e19dd73fc4",
+    "v4_hgt_sha256": "e7496142e740f45420297df5fd1e42a9e26b74898021c79b73250133b487afba",
+    "archive_pre_resize_hgt_sha256": "4f20d04466116dd137acba9884dcf7ba98bdd6571bcaf66922809f0b7ebcaad2",
+    "related_mask_evidence": "Cycle 15 checked exact common feature pixels and two archived region masks. The new report does not transmit the current region raster words."
+  },
+  "derived_evidence": {
+    "DEM-FOOTPRINT.json": {
+      "bytes": 47033,
+      "sha256": "43798404a0e971df37a5f70927809a9b7534dc82762d9948e74828bfe267731b"
+    },
+    "FRAME-CONTROLS.json": {
+      "bytes": 6721,
+      "sha256": "9c7957e291128b39f9ca68c9c15bcf9d46ac9ce23949029a961a0747de1e1667"
+    }
+  },
+  "terrain_decision": "Retain the frozen north reference as a locally corroborated relative relief control; no replacement height is inferred.",
+  "south_exact_rounding": "HELD_UNCHANGED",
+  "absolute_georegistration": "CONDITIONAL",
+  "native": "NOT_RUN",
+  "selected_geometry_edit": "NONE"
+}

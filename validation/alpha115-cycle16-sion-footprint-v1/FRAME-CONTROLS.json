@@ -1,0 +1,323 @@
+{
+  "status": "CONDITIONAL_COORDINATE_LOOKUP_ONLY",
+  "inputs": {
+    "projection_sha256": "91930c4453ce83ce23076bd32f57bfebb841d5e42901aa78537d2570cb4a4a3a",
+    "crop_reference_sha256": "f68b90f6fe2bb892912a23915f467adeb6d59bdb49032817efaf4479230a528d"
+  },
+  "executor": {
+    "pyproj": "3.7.2",
+    "PROJ": "9.5.1"
+  },
+  "method": {
+    "proj_string": "+proj=robin +lon_0=-60 +R=6371008.8 +units=m +over",
+    "projected_step_per_high_node_m": 3027.108134921339,
+    "a_from_r12_native_bottom_subtract": [
+      136,
+      218
+    ],
+    "a_from_r12_image_top_subtract": [
+      136,
+      170
+    ],
+    "a_image_last_row": 3080,
+    "r12_image_last_row": 3468,
+    "orientation": "Inputs are WGS84 longitude then latitude; height HGT raw x east and y north, A top y=3080-raw y; region TGA raw tile x,y has associated centre high node (2x+1,2y+1).",
+    "uncertainty": "The radii are what-if sensitivity only, in high nodes per axis. Nominal lookup and readout windows are not independently validated geographic positions. No Delta-local tie, runtime actor/ownership mapping, or native passability measurement."
+  },
+  "sion_model_self_check": {
+    "label_as_supplied": "Sion north",
+    "wgs84_lon_lat": [
+      7.4126042437950845,
+      46.465325444712974
+    ],
+    "pre_resize_continuous_image_top": [
+      5954.201320709693,
+      1375.269480696463
+    ],
+    "r12_continuous_raw_bottom": [
+      5061.071122603239,
+      2299.0209414080064
+    ],
+    "a_continuous_raw_bottom": [
+      4925.071122603239,
+      2081.0209414080064
+    ],
+    "a_continuous_image_top": [
+      4925.071122603239,
+      998.9790585919936
+    ],
+    "a_nearest_raw_bottom": [
+      4925,
+      2081
+    ],
+    "r12_nearest_raw_bottom": [
+      5061,
+      2299
+    ],
+    "a_nearest_image_top": [
+      4925,
+      999
+    ],
+    "region_tile_containing_point_raw_bottom": [
+      2462,
+      1040
+    ],
+    "rounding_margin_high_nodes_min_axis": 0.42887739676098136,
+    "sensitivity_only_nearest_a_high_nodes": {
+      "0.25": [
+        [
+          4925
+        ],
+        [
+          2081
+        ]
+      ],
+      "0.5": [
+        [
+          4925,
+          4926
+        ],
+        [
+          2081,
+          2082
+        ]
+      ],
+      "2": [
+        [
+          4923,
+          4924,
+          4925,
+          4926,
+          4927
+        ],
+        [
+          2079,
+          2080,
+          2081,
+          2082,
+          2083
+        ]
+      ]
+    },
+    "approx_local_metres_per_a_high_node_ew_ns": [
+      2773.802777184501,
+      3347.240249517723
+    ],
+    "readback_a_5x5_raw_bottom_inclusive": [
+      4923,
+      2079,
+      4927,
+      2083
+    ],
+    "readback_r12_5x5_raw_bottom_inclusive": [
+      5059,
+      2297,
+      5063,
+      2301
+    ],
+    "readback_region_features_5x5_raw_bottom_inclusive": [
+      2460,
+      1038,
+      2464,
+      1042
+    ]
+  },
+  "delta": [
+    {
+      "label_as_supplied": "Ashmun",
+      "wgs84_lon_lat": [
+        31.6666667,
+        31.0966667
+      ],
+      "pre_resize_continuous_image_top": [
+        6973.963761349422,
+        2009.208083406369
+      ],
+      "r12_continuous_raw_bottom": [
+        5927.869197147009,
+        1760.1731291045865
+      ],
+      "a_continuous_raw_bottom": [
+        5791.869197147009,
+        1542.1731291045865
+      ],
+      "a_continuous_image_top": [
+        5791.869197147009,
+        1537.8268708954135
+      ],
+      "a_nearest_raw_bottom": [
+        5792,
+        1542
+      ],
+      "r12_nearest_raw_bottom": [
+        5928,
+        1760
+      ],
+      "a_nearest_image_top": [
+        5792,
+        1538
+      ],
+      "region_tile_containing_point_raw_bottom": [
+        2895,
+        771
+      ],
+      "rounding_margin_high_nodes_min_axis": 0.3268708954135491,
+      "sensitivity_only_nearest_a_high_nodes": {
+        "0.25": [
+          [
+            5792
+          ],
+          [
+            1542
+          ]
+        ],
+        "0.5": [
+          [
+            5791,
+            5792
+          ],
+          [
+            1542,
+            1543
+          ]
+        ],
+        "2": [
+          [
+            5790,
+            5791,
+            5792,
+            5793,
+            5794
+          ],
+          [
+            1540,
+            1541,
+            1542,
+            1543,
+            1544
+          ]
+        ]
+      },
+      "approx_local_metres_per_a_high_node_ew_ns": [
+        3199.3752922581525,
+        3250.88022456954
+      ],
+      "readback_a_5x5_raw_bottom_inclusive": [
+        5790,
+        1540,
+        5794,
+        1544
+      ],
+      "readback_r12_5x5_raw_bottom_inclusive": [
+        5926,
+        1758,
+        5930,
+        1762
+      ],
+      "readback_region_features_5x5_raw_bottom_inclusive": [
+        2893,
+        769,
+        2897,
+        773
+      ]
+    },
+    {
+      "label_as_supplied": "Mansura",
+      "wgs84_lon_lat": [
+        31.3805556,
+        31.0363889
+      ],
+      "pre_resize_continuous_image_top": [
+        6964.580082419979,
+        2011.711606421198
+      ],
+      "r12_continuous_raw_bottom": [
+        5919.893070056982,
+        1758.0451345419817
+      ],
+      "a_continuous_raw_bottom": [
+        5783.893070056982,
+        1540.0451345419817
+      ],
+      "a_continuous_image_top": [
+        5783.893070056982,
+        1539.9548654580183
+      ],
+      "a_nearest_raw_bottom": [
+        5784,
+        1540
+      ],
+      "r12_nearest_raw_bottom": [
+        5920,
+        1758
+      ],
+      "a_nearest_image_top": [
+        5784,
+        1540
+      ],
+      "region_tile_containing_point_raw_bottom": [
+        2891,
+        770
+      ],
+      "rounding_margin_high_nodes_min_axis": 0.3930700569817418,
+      "sensitivity_only_nearest_a_high_nodes": {
+        "0.25": [
+          [
+            5784
+          ],
+          [
+            1540
+          ]
+        ],
+        "0.5": [
+          [
+            5783,
+            5784
+          ],
+          [
+            1540,
+            1541
+          ]
+        ],
+        "2": [
+          [
+            5782,
+            5783,
+            5784,
+            5785,
+            5786
+          ],
+          [
+            1538,
+            1539,
+            1540,
+            1541,
+            1542
+          ]
+        ]
+      },
+      "approx_local_metres_per_a_high_node_ew_ns": [
+        3200.740737324862,
+        3249.5881470501527
+      ],
+      "readback_a_5x5_raw_bottom_inclusive": [
+        5782,
+        1538,
+        5786,
+        1542
+      ],
+      "readback_r12_5x5_raw_bottom_inclusive": [
+        5918,
+        1756,
+        5922,
+        1760
+      ],
+      "readback_region_features_5x5_raw_bottom_inclusive": [
+        2889,
+        768,
+        2893,
+        772
+      ]
+    }
+  ]
+}

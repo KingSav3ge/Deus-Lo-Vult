@@ -1,0 +1,1175 @@
+{
+  "schema": "dlva-cycle16-caucasus-jazira-opening/1",
+  "status": "HELD_EVIDENCE_ONLY",
+  "baseline": {
+    "commit": "cd7596b9970b496ceeccb1f8bb3002aa677b1b45",
+    "tree": "9473ba810fa02cdfc4cc487f23bca285cb4ec74d"
+  },
+  "base_ref": "refs/heads/codex/alpha115-source-sync-20261120",
+  "design_opening": "1180-04-14 Julian",
+  "opening_native": {
+    "date": "1180 summer",
+    "timescale": "0.50"
+  },
+  "records_processed": {
+    "this_docket": 10,
+    "prior_unique": 107
+  },
+  "native_operations": [],
+  "native_tests": "NOT_RUN",
+  "inputs": {
+    "CURRENT-SOURCE-BASELINE.json": {
+      "bytes": 78428,
+      "sha256": "cfb5b44438688b9e648977725af41a1926e70f820aa070824d2101d6b21dcaf9"
+    },
+    "RUNTIME-REGION-CROSSWALK.json": {
+      "bytes": 1096498,
+      "sha256": "2ff14bfaf732423d78d0412df0fca894049aa1274f654e8a6745570bf5db5283"
+    },
+    "reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json": {
+      "bytes": 20526,
+      "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7"
+    },
+    "tools/validate_settlement_cores.py": {
+      "bytes": 9794,
+      "sha256": "8bc56101712bb1e774e495e8348bce4e922c72c59b73126b4e08125e3e4da587"
+    },
+    "preview/systems/fixed-quarter-calendar-v1/CONTRACT.json": {
+      "bytes": 2597,
+      "sha256": "b0b624411db1b6a6992d3e93f15637e69041675e95b689b4210f1bc7ef183817"
+    },
+    "reports/dlva-cycle11/factions-regional-sweep-v1/SWEEP.json": {
+      "bytes": 23116,
+      "sha256": "a1eb3dab29b19f1b6dfca46087f78b5552418b64f807f51d17fcfd8f3139d3fd"
+    },
+    "reports/dlva-cycle12/campaigns-western-opening-sweep-v1/SOURCE.json": {
+      "bytes": 5858,
+      "sha256": "954b0a43da13a94963a4ce484df9c45bacf690eca0d82ce9ef8b31a5cd36c0b5"
+    },
+    "reports/dlva-cycle13/factions-low-countries-marches-v1/REVIEW.json": {
+      "bytes": 31228,
+      "sha256": "820b7e2a5b011257b832a843e0d6b591ba3dd8fcd03e51ffa363f9054c4b81ce"
+    },
+    "reports/dlva-cycle13/campaigns-angouleme-bearn-opening-v1/EVIDENCE.json": {
+      "bytes": 7023,
+      "sha256": "3f6ad2bd4a3af86f7bd282a7abd2a3737df5d6a6b0a7303d412b4740ed5dc5ec"
+    },
+    "reports/dlva-cycle14/factions-iberian-frontiers-v1/REVIEW.json": {
+      "bytes": 34224,
+      "sha256": "6aaf0291aba026afb34bf883e550d6615cfda51cf62905ed78413d2ae202dd7f"
+    },
+    "reports/dlva-cycle14/campaigns-maghreb-opening-docket-v1/DOCKET.json": {
+      "bytes": 29213,
+      "sha256": "4f2e706e1d13c0beeaaefd12f258d5f8936ee75054df58fecdbb5835f53ebd51"
+    },
+    "authoring/current-source36/data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+      "bytes": 536290,
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    },
+    "authoring/current-source36/data/world/maps/campaign/Ascendance_Editing/descr_strat.txt": {
+      "bytes": 72091,
+      "sha256": "0de1582081d44153ef80f0810cfb8c85d402b32ec18a52b7cd0d7cbaea539fa8"
+    },
+    "authoring/current-source36/data/text/imperial_campaign_regions_and_settlement_names.txt": {
+      "bytes": 488750,
+      "sha256": "041722ba2f5180ff623d2aa45241bfaddc43f3073bfc8f414d0990356dfbae37"
+    },
+    "authoring/current-source36/data/text/english/imperial_campaign_regions_and_settlement_names.txt": {
+      "bytes": 488162,
+      "sha256": "337ee8d41b944c7f2d7d692107545eb3c22705db0ce3f74a467415f98e253080"
+    },
+    "authoring/current-source36/data/world/maps/base/descr_regions.txt": {
+      "bytes": 473920,
+      "sha256": "f7ef914f8dc8a77733356791dc3a00c5ca4cb22a2c545e73f536896cfa51fc82"
+    },
+    "authoring/current-source36/data/export_descr_unit.txt": {
+      "bytes": 649744,
+      "sha256": "b25671361fb1ce4e47ab93911b29a0ea512747f135a1a64585f23ecccf188c16"
+    },
+    "authoring/current-source36/data/descr_sm_factions.txt": {
+      "bytes": 82470,
+      "sha256": "438c9523b3b3d6d3cb3a5a9eb27188bdb85db8bafdd8b6d815ccb69f5c3c1fa4"
+    },
+    "CURRENT-BUILD.json": {
+      "bytes": 78428,
+      "sha256": "cfb5b44438688b9e648977725af41a1926e70f820aa070824d2101d6b21dcaf9"
+    },
+    "reports/dlva-cycle15/campaigns-egypt-levant-opening-v1/DOCKET.json": {
+      "bytes": 53408,
+      "sha256": "edcc0b5d97056d29092705a0fa2e96ccfb22438471501be558caabf3d1f1975b"
+    },
+    "reports/dlva-cycle15/factions-anatolia-cilicia-v1/REVIEW.json": {
+      "bytes": 55926,
+      "sha256": "f53751366c5989006e90211508cba12b1444c9b74156d124e2f99d6d9100d3cf"
+    },
+    "reports/dlva-cycle15/campaigns-egypt-levant-opening-v1/verify.py": {
+      "bytes": 12972,
+      "sha256": "cce944a176ab8a1abc7253b3e5b36fc730ffaaecb0cfd8a2df6c9dd2461c807f"
+    }
+  },
+  "references": {
+    "KARTLIS": {
+      "locator": "Kartlis Tskhovreba, A History of Georgia, Georgian National Academy/Artanuji English ed. (2014). Histories and Eulogies pp. 235–239 and its biographical notes, and The Life of Tamar pp. 287–288.",
+      "url": "https://archive.org/download/kartliscxovreba_201409/Kartlis%20Cxovreba%202012%20Eng.pdf"
+    },
+    "AKHALTSIKHE": {
+      "locator": "Georgian Encyclopedia, Georgian National Academy of Sciences, Akhaltsikhe, historical paragraphs.",
+      "url": "https://georgianencyclopedia.ge/index.php/en/form_eng/569"
+    },
+    "DERBENT": {
+      "locator": "UNESCO World Heritage Centre, Citadel, Ancient City and Fortress Buildings of Derbent, Description.",
+      "url": "https://whc.unesco.org/en/list/1070/"
+    },
+    "MINORSKY": {
+      "locator": "Vladimir Minorsky, History of Shirvan and al-Bab, preface to the revised Russian edition, pp. 13–14.",
+      "url": "https://www.vostlit.info/Texts/rus13/Sirvan_Derbend/vved.phtml?id=1891"
+    },
+    "BAKU_ICOMOS": {
+      "locator": "ICOMOS advisory evaluation, Baku (Azerbaijan), no. 958, History and Description, printed pp. 28–29.",
+      "url": "https://whc.unesco.org/document/154692"
+    },
+    "EREVAN": {
+      "locator": "Kettenhofen, Bournoutian and Hewsen, Encyclopaedia Iranica, Erevan, i. Ancient and Medieval.",
+      "url": "https://www.iranicaonline.org/articles/erevan-1/"
+    },
+    "DVIN": {
+      "locator": "Encyclopaedia Iranica, Dvin, opening locality and medieval political chronology.",
+      "url": "https://www.iranicaonline.org/articles/dvin/"
+    },
+    "ILDEGOZIDS": {
+      "locator": "Kenneth Allin Luther, Encyclopaedia Iranica, Atabakan-e Adarbayjan, Ildegoz and Muhammad Jahan Pahlavan sections. Gosh p. 487 for the earlier seat is cited via Luther. Cambridge's accessible Dowsett extract supplies editorial apparatus.",
+      "url": "https://www.iranicaonline.org/articles/atabakan-e-adarbayjan/"
+    },
+    "NAKHCHIVAN": {
+      "locator": "Presidential Library of Azerbaijan, Atabeyler Architectural Complex, readings of Yusuf ibn Kuseyr and Momine Khatun inscriptions.",
+      "url": "https://unesco.preslib.az/en/page/2lYXgjL4Dz"
+    },
+    "ATHIR_571": {
+      "locator": "Ibn al-Athir, al-Kamil, tr. D. S. Richards, part 2, AH 571, Shahrazur rebellion, Arabic locator [438].",
+      "url": "https://dokumen.pub/the-chronicle-of-ibn-al-athr-for-the-crusading-period-from-al-kmil-fl-tarkh-part-2-the-years-541-589-1146-1193-the-age-of-nur-al-din-and-saladin-2-reprintnbsped-9780754640783-9780754669517.html"
+    },
+    "ATHIR_576": {
+      "locator": "Ibn al-Athir, al-Kamil, tr. D. S. Richards, part 2, AH 576, death of Sayf al-Din, pp. 270–271.",
+      "url": "https://dokumen.pub/the-chronicle-of-ibn-al-athr-for-the-crusading-period-from-al-kmil-fl-tarkh-part-2-the-years-541-589-1146-1193-the-age-of-nur-al-din-and-saladin-2-reprintnbsped-9780754640783-9780754669517.html"
+    },
+    "ATHIR_579": {
+      "locator": "Ibn al-Athir, al-Kamil, tr. D. S. Richards, part 2, AH 579, arrest of Qaymaz, [500]–[501], pp. 296–297.",
+      "url": "https://dokumen.pub/the-chronicle-of-ibn-al-athr-for-the-crusading-period-from-al-kmil-fl-tarkh-part-2-the-years-541-589-1146-1193-the-age-of-nur-al-din-and-saladin-2-reprintnbsped-9780754640783-9780754669517.html"
+    },
+    "GHAZI_TDV": {
+      "locator": "Gülay Öğün Bezer, TDV İslâm Ansiklopedisi, Seyfeddin Gazi II, 3 Safar 576 / 29 June 1180 and succession.",
+      "url": "https://islamansiklopedisi.org.tr/seyfeddin-gazi-ii"
+    },
+    "BEGTEGINIDS": {
+      "locator": "Coşkun Alptekin, TDV İslâm Ansiklopedisi, Begteginliler, Ali Küçük’s death, Yusuf and ruler table.",
+      "url": "https://islamansiklopedisi.org.tr/begteginliler"
+    },
+    "KIRKUK": {
+      "locator": "Ahmet Gündüz, TDV İslâm Ansiklopedisi, Kerkük, early variants and Begteginid then Abbasid attribution.",
+      "url": "https://islamansiklopedisi.org.tr/kerkuk"
+    }
+  },
+  "historical_rows": [
+    {
+      "id": 368,
+      "status": "RETAIN_GEORGIAN_CARRIER_REVIEW_DYNASTY",
+      "authority": "Georgian crown, Giorgi III senior and Tamar already crowned by him in the academy edition's 1178 chronology. The chronicler places Giorgi at nearby Geguti and records the Kutaisi archbishop's ceremonial place at Tamar's subsequent enthronement.",
+      "limit": "Geguti is a separate place. Neither passage locates a dated April court in Kutaisi or identifies Adarnase as either ruler.",
+      "receiving_gate": "Review Georgia's title and family/leadership mapping and preserve Adarnase and Aghlumi unless a separate retained-actor change is reviewed.",
+      "refs": [
+        "KARTLIS"
+      ]
+    },
+    {
+      "id": 372,
+      "status": "RETAIN_GEORGIAN_CARRIER_REVIEW_COURT",
+      "authority": "Tbilisi appears in the late-1170s royal narrative. Tamar is reported at its Isani palace at news of Giorgi III's death in 1184.",
+      "limit": "The later residence does not fix an April itinerary. Tamar's joint royal status predates her 1184 accession as sole ruler.",
+      "receiving_gate": "Court context candidate only. Preserve Andria and ordinary foot and keep historical court, first site and engine capital separate.",
+      "refs": [
+        "KARTLIS"
+      ]
+    },
+    {
+      "id": 375,
+      "status": "RETAIN_GEORGIAN_CARRIER_LOCAL_HOLD",
+      "authority": "Academy gazetteer places Akhaltsikhe in Samtskhe and dates its earliest mentions to the twelfth century. Its specific Jaqeli control account concerns the later thirteenth century.",
+      "limit": "The regional Georgian setting is plausible. No dated local custodian or independent Samtskhe atabegate at this seat is established.",
+      "receiving_gate": "Hold any Jaqeli or separate carrier and preserve Avtandil and ordinary foot.",
+      "refs": [
+        "AKHALTSIKHE",
+        "KARTLIS"
+      ]
+    },
+    {
+      "id": 376,
+      "status": "HOLD_DATED_AUTHORITY",
+      "authority": "The Caspian walled passage and city are independently identified. Minorsky's primary chronicle basis is late-eleventh-century material.",
+      "limit": "Sasanian fabric and earlier dynasties do not identify the 1180 castellan or prove matched rule with Baku.",
+      "receiving_gate": "Require dated local custody and retention of Derya, Rum sub-faction, ordinary foot and the recorded port point.",
+      "refs": [
+        "DERBENT",
+        "MINORSKY"
+      ]
+    },
+    {
+      "id": 377,
+      "status": "SHIRVAN_SEAT_RESEARCH_READY_OWNER_HELD",
+      "authority": "ICOMOS places Baku within Shirvan and describes a twelfth-century reconstruction inscription at the Maiden Tower. The surviving Shirvanshah palace is fifteenth-century.",
+      "limit": "Shirvan court affiliation is the stronger historical direction. The inscription does not fix a precise opening incumbent, capital or April boundaries.",
+      "receiving_gate": "Review a distinct Shirvan representation with Ekmel, his Rum sub-faction, ordinary foot and the port retained pending separate decisions.",
+      "refs": [
+        "BAKU_ICOMOS",
+        "ILDEGOZIDS"
+      ]
+    },
+    {
+      "id": 378,
+      "status": "HOLD_LOCAL_AUTHORITY",
+      "authority": "The medieval Erevan entry and Dvin entry identify different sites. Georgian intervention at Dvin preceded further shifts in regional authority.",
+      "limit": "A campaign caption of Kingdom of Armenia is a display string. Earlier Dvin campaigns and later Georgian/Zak'arid power do not prove local April rule.",
+      "receiving_gate": "Seek a Yerevan-specific opening witness before a representation change. Preserve Fadlullah, Rum sub-faction and ordinary foot.",
+      "refs": [
+        "EREVAN",
+        "DVIN",
+        "ILDEGOZIDS"
+      ]
+    },
+    {
+      "id": 381,
+      "status": "ILDEGOZID_SEAT_RESEARCH_READY_OWNER_HELD",
+      "authority": "Ildegoz's earlier Nakhchivan lordship and his family's local base are attested through Luther's references. At opening Muhammad Jahan Pahlavan exercised atabeg power under the nominal Seljuq sultan Tughril. The local 1162 funerary inscription precedes the later Momine Khatun monument completed in 1186.",
+      "limit": "None establishes which governor was present in April, or the region's polygon. The regional Seljuq title is separate from local atabeg power and from Rum.",
+      "receiving_gate": "Represent the atabegate relationship in design before proposing a carrier. Preserve Hajji, Rum sub-faction and ordinary foot.",
+      "refs": [
+        "ILDEGOZIDS",
+        "NAKHCHIVAN"
+      ]
+    },
+    {
+      "id": 406,
+      "status": "RETAIN_MOSUL_CARRIER_SUCCESSION_REVIEW",
+      "authority": "Sayf al-Din Ghazi II was alive and chronically ill at opening. Ibn al-Athir dates his death to 3 Safar 576 (29 June 1180 Julian in Richards). His brother Izz al-Din Mas'ud succeeded, while Qaymaz retained effective power.",
+      "limit": "Sanjar Shah's grant at Jazirat Ibn Umar is a different title and seat. Abi is the source's named leader and has no historical actor binding.",
+      "receiving_gate": "Earliest proposed offline review is the first boundary, 1 July. Require exact actor and succession contracts and independent notice persistence before any implementation.",
+      "refs": [
+        "ATHIR_576",
+        "GHAZI_TDV"
+      ]
+    },
+    {
+      "id": 407,
+      "status": "BEGTEGINID_SEAT_RESEARCH_READY_OWNER_HELD",
+      "authority": "Zayn al-Din Yusuf ibn Ali was Erbil's Begteginid holder after his father's death. Qaymaz, earlier his deputy and atabeg, became the Mosul ruler's deputy by AH 571 and held effective power in both contexts.",
+      "limit": "The AH 579 rupture documents later changes. A local title with shared effective authority is insufficient for a direct Mosul or Ayyubid owner.",
+      "receiving_gate": "Review Erbil separately from the Mosul succession. Preserve Abadai, the Mongols sub-faction and its ordinary foot pending a retained-actor/army treatment.",
+      "refs": [
+        "ATHIR_571",
+        "ATHIR_576",
+        "ATHIR_579",
+        "BEGTEGINIDS"
+      ]
+    },
+    {
+      "id": 415,
+      "status": "HOLD_MOSUL_OWNER_LOCAL_EVIDENCE_GAP",
+      "authority": "The Kirkuk gazetteer attributes an earlier phase to the Begteginids before Abbasid rule without an exact 1180 date. The chronicle separately names Shahrazur and Daquqa.",
+      "limit": "Neither neighboring place stands for this seat. The gazetteer raises a specific question for the current direct Mosul carrier, not a dated contrary ownership proof.",
+      "receiving_gate": "Hold Kirkuk's owner pending a dated seat-identity witness. Preserve Ali, ordinary foot and the existing source port coordinate without a historical port claim.",
+      "refs": [
+        "KIRKUK",
+        "ATHIR_571",
+        "ATHIR_579"
+      ]
+    }
+  ],
+  "source": {
+    "prior_ids": [
+      1,
+      3,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      24,
+      25,
+      26,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      64,
+      69,
+      71,
+      72,
+      73,
+      77,
+      82,
+      83,
+      87,
+      91,
+      98,
+      99,
+      100,
+      102,
+      105,
+      108,
+      109,
+      111,
+      118,
+      119,
+      181,
+      182,
+      190,
+      191,
+      192,
+      329,
+      331,
+      333,
+      335,
+      336,
+      337,
+      340,
+      352,
+      353,
+      355,
+      358,
+      364,
+      366,
+      389,
+      391,
+      392,
+      393,
+      394,
+      397,
+      399,
+      401,
+      403,
+      565,
+      566,
+      569,
+      572,
+      627,
+      628,
+      642,
+      645,
+      649,
+      650,
+      669,
+      730,
+      768,
+      842
+    ],
+    "rows": [
+      {
+        "id": 368,
+        "region": "Kutaisi_Province",
+        "seat": "Kutaisi",
+        "caption_mirrors": [
+          "Kutaisi_Province",
+          "Kutaisi"
+        ],
+        "point": [
+          2987,
+          967
+        ],
+        "ports": [],
+        "crosswalk_owner": "georgia",
+        "base_creator": "novgorod",
+        "scenes": {
+          "imperial_campaign": {
+            "owner": "georgia",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "georgia",
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 28834,
+            "block": {
+              "bytes": 189,
+              "sha256": "a0ff3f4ec1afdeff9127fc2ca103821bc39bb9344992bef9fa010fb9a1d51f76"
+            },
+            "residents": [
+              {
+                "name": "Adarnase",
+                "type": "named character",
+                "is_leader": true,
+                "age": 35,
+                "owning_section": "georgia",
+                "explicit_sub_faction": null,
+                "line": 28935,
+                "record": {
+                  "bytes": 123,
+                  "sha256": "ee6fb60a47b4133a8341d9c7f10a3ad1d32d2d09c02354f07cd9deed597e9d48"
+                },
+                "companies_type_exp_armour_weapon": [
+                  [
+                    "Aghlumi",
+                    1,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "owner": "georgia",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "georgia",
+            "buildings": [],
+            "line": 4096,
+            "block": {
+              "bytes": 134,
+              "sha256": "acc456b7903ae5439b31b60202e7e7bf914c558c54e68c39f146fa5dbcb5aa1c"
+            },
+            "residents": []
+          }
+        }
+      },
+      {
+        "id": 372,
+        "region": "Tbilisi_Province",
+        "seat": "Tbilisi",
+        "caption_mirrors": [
+          "Kingdom of Georgia",
+          "TBILISI"
+        ],
+        "point": [
+          3020,
+          958
+        ],
+        "ports": [],
+        "crosswalk_owner": "georgia",
+        "base_creator": "novgorod",
+        "scenes": {
+          "imperial_campaign": {
+            "owner": "georgia",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "georgia",
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 28884,
+            "block": {
+              "bytes": 189,
+              "sha256": "7f044723f981b123b611201d6b6ecb71667732deea53c43126f544e04a836dfe"
+            },
+            "residents": [
+              {
+                "name": "Andria",
+                "type": "general",
+                "is_leader": false,
+                "age": 20,
+                "owning_section": "georgia",
+                "explicit_sub_faction": null,
+                "line": 28947,
+                "record": {
+                  "bytes": 107,
+                  "sha256": "ac3b34bd347bbe6b87666376b08343b326a143d810076af1c98f150e78906b95"
+                },
+                "companies_type_exp_armour_weapon": [
+                  [
+                    "EE Peasants",
+                    0,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "owner": "georgia",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "georgia",
+            "buildings": [],
+            "line": 4127,
+            "block": {
+              "bytes": 134,
+              "sha256": "b551b65ed55bd315f8f291e4887bfe1c93e75c05c1e17e082f9cd855fc4bf8a7"
+            },
+            "residents": []
+          }
+        }
+      },
+      {
+        "id": 375,
+        "region": "Akhaltsikhe_Province",
+        "seat": "Akhaltsikhe",
+        "caption_mirrors": [
+          "Akhaltsikhe_Province",
+          "Akhaltsikhe"
+        ],
+        "point": [
+          3003,
+          953
+        ],
+        "ports": [],
+        "crosswalk_owner": "georgia",
+        "base_creator": "novgorod",
+        "scenes": {
+          "imperial_campaign": {
+            "owner": "georgia",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "georgia",
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 28916,
+            "block": {
+              "bytes": 193,
+              "sha256": "67fd86366dd63a2877ff6e6c3bacd674caf4882fd8987c47d24d55d8e37afdf4"
+            },
+            "residents": [
+              {
+                "name": "Avtandil",
+                "type": "general",
+                "is_leader": false,
+                "age": 20,
+                "owning_section": "georgia",
+                "explicit_sub_faction": null,
+                "line": 28955,
+                "record": {
+                  "bytes": 109,
+                  "sha256": "3b66242cfb35a0537510b6bfb16506dd5fbc0cf60f8fe4ccf27f5351e66af54a"
+                },
+                "companies_type_exp_armour_weapon": [
+                  [
+                    "EE Peasants",
+                    0,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "owner": "georgia",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "georgia",
+            "buildings": [],
+            "line": 4147,
+            "block": {
+              "bytes": 138,
+              "sha256": "8627974140c83c4c1963551881f8bc3f6a0d35972d8ec09857b573ad7d4d62b9"
+            },
+            "residents": []
+          }
+        }
+      },
+      {
+        "id": 376,
+        "region": "Derbent_Province",
+        "seat": "Derbent",
+        "caption_mirrors": [
+          "Derbent_Province",
+          "Derbent"
+        ],
+        "point": [
+          3064,
+          967
+        ],
+        "ports": [
+          [
+            3070,
+            962
+          ]
+        ],
+        "crosswalk_owner": "",
+        "base_creator": "rum",
+        "scenes": {
+          "imperial_campaign": {
+            "owner": "slave",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "rum",
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 8551,
+            "block": {
+              "bytes": 183,
+              "sha256": "d89d8d76c64f688b52e4804b22ed0b75964b9b35221da302efc3eba6991b618f"
+            },
+            "residents": [
+              {
+                "name": "Derya",
+                "type": "general",
+                "is_leader": false,
+                "age": 20,
+                "owning_section": "slave",
+                "explicit_sub_faction": "rum",
+                "line": 24307,
+                "record": {
+                  "bytes": 123,
+                  "sha256": "d14159527a1e652fa2fddbd5c092265e32c16abb86ddf07bcc5bcf0ddcf3601f"
+                },
+                "companies_type_exp_armour_weapon": [
+                  [
+                    "ME Peasants",
+                    0,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": null
+        }
+      },
+      {
+        "id": 377,
+        "region": "Baku_Province",
+        "seat": "Baku",
+        "caption_mirrors": [
+          "Baku_Province",
+          "Baku"
+        ],
+        "point": [
+          3103,
+          935
+        ],
+        "ports": [
+          [
+            3105,
+            937
+          ]
+        ],
+        "crosswalk_owner": "",
+        "base_creator": "rum",
+        "scenes": {
+          "imperial_campaign": {
+            "owner": "slave",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "rum",
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 8565,
+            "block": {
+              "bytes": 180,
+              "sha256": "fd992c9736bae0b29580d8067a5490b32d67cf928dddeee2e063bb45e260ed13"
+            },
+            "residents": [
+              {
+                "name": "Ekmel",
+                "type": "general",
+                "is_leader": false,
+                "age": 20,
+                "owning_section": "slave",
+                "explicit_sub_faction": "rum",
+                "line": 24311,
+                "record": {
+                  "bytes": 123,
+                  "sha256": "f05e10224ab2b232e01c00f55a41a39f7650205201a4bb491bf4eab5a261dcd8"
+                },
+                "companies_type_exp_armour_weapon": [
+                  [
+                    "ME Peasants",
+                    0,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": null
+        }
+      },
+      {
+        "id": 378,
+        "region": "Yerevan_Province",
+        "seat": "Yerevan",
+        "caption_mirrors": [
+          "Kingdom of Armenia",
+          "Yerevan"
+        ],
+        "point": [
+          3028,
+          930
+        ],
+        "ports": [],
+        "crosswalk_owner": "",
+        "base_creator": "rum",
+        "scenes": {
+          "imperial_campaign": {
+            "owner": "slave",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "rum",
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 8579,
+            "block": {
+              "bytes": 183,
+              "sha256": "be70509f38ef2a6d96324b13eb11601d325e91ccdf9faeaacb8136e7ca4d5cad"
+            },
+            "residents": [
+              {
+                "name": "Fadlullah",
+                "type": "general",
+                "is_leader": false,
+                "age": 20,
+                "owning_section": "slave",
+                "explicit_sub_faction": "rum",
+                "line": 24315,
+                "record": {
+                  "bytes": 127,
+                  "sha256": "338464d434d8f1e746170d035488aa5ff7c5a0646baa5e23fbf3da15aeff7a9f"
+                },
+                "companies_type_exp_armour_weapon": [
+                  [
+                    "ME Peasants",
+                    0,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": null
+        }
+      },
+      {
+        "id": 381,
+        "region": "Nakhchivan_Province",
+        "seat": "Nakhchivan",
+        "caption_mirrors": [
+          "Nakhchivan_Province",
+          "Nakhchivan"
+        ],
+        "point": [
+          3050,
+          909
+        ],
+        "ports": [],
+        "crosswalk_owner": "",
+        "base_creator": "rum",
+        "scenes": {
+          "imperial_campaign": {
+            "owner": "slave",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "rum",
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 8621,
+            "block": {
+              "bytes": 186,
+              "sha256": "b332dd78b17cc69acbab2316ca31ef134dc24a600b37b6abc79bb73cf45b6d66"
+            },
+            "residents": [
+              {
+                "name": "Hajji",
+                "type": "general",
+                "is_leader": false,
+                "age": 20,
+                "owning_section": "slave",
+                "explicit_sub_faction": "rum",
+                "line": 24327,
+                "record": {
+                  "bytes": 123,
+                  "sha256": "b941ac0f4473040aaceb4378de9c660a4453eff9767bd3730b4e35d13e1fc2fb"
+                },
+                "companies_type_exp_armour_weapon": [
+                  [
+                    "ME Peasants",
+                    0,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": null
+        }
+      },
+      {
+        "id": 406,
+        "region": "Mosul_Province",
+        "seat": "Mosul",
+        "caption_mirrors": [
+          "Ancient Nineveh",
+          "MOSUL"
+        ],
+        "point": [
+          3035,
+          863
+        ],
+        "ports": [],
+        "crosswalk_owner": "zengids_mosul",
+        "base_creator": "mongols",
+        "scenes": {
+          "imperial_campaign": {
+            "owner": "zengids_mosul",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "zengids_mosul",
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 30967,
+            "block": {
+              "bytes": 193,
+              "sha256": "5b474ac666ba10e6add5582e6ae786830d8c39e35f7dd47c8aed82c24f77d5c2"
+            },
+            "residents": [
+              {
+                "name": "Abi",
+                "type": "named character",
+                "is_leader": true,
+                "age": 35,
+                "owning_section": "zengids_mosul",
+                "explicit_sub_faction": null,
+                "line": 31003,
+                "record": {
+                  "bytes": 123,
+                  "sha256": "73790e8da6f61a1a70fe10f86d3dce987885e62ab56d26ddaa49bb9e6f594534"
+                },
+                "companies_type_exp_armour_weapon": [
+                  [
+                    "ME Bodyguard",
+                    1,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "owner": "zengids_mosul",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "zengids_mosul",
+            "buildings": [],
+            "line": 5246,
+            "block": {
+              "bytes": 138,
+              "sha256": "7b12c5a3b9af0ea4ef7a5f6cb692d463a74da7f1c6ce14fefee773204c0cdb00"
+            },
+            "residents": []
+          }
+        }
+      },
+      {
+        "id": 407,
+        "region": "Erbil_Province",
+        "seat": "Erbil",
+        "caption_mirrors": [
+          "Erbil_Province",
+          "Erbil"
+        ],
+        "point": [
+          3050,
+          860
+        ],
+        "ports": [],
+        "crosswalk_owner": "",
+        "base_creator": "mongols",
+        "scenes": {
+          "imperial_campaign": {
+            "owner": "slave",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "mongols",
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 8789,
+            "block": {
+              "bytes": 185,
+              "sha256": "1bb3706bd64e5fa3706ad55e59786d844d48e9fd9b048fef14734136848da4a6"
+            },
+            "residents": [
+              {
+                "name": "Abadai",
+                "type": "general",
+                "is_leader": false,
+                "age": 20,
+                "owning_section": "slave",
+                "explicit_sub_faction": "mongols",
+                "line": 24375,
+                "record": {
+                  "bytes": 128,
+                  "sha256": "de8f20006292a02f8fc45af4b11c63c1dba2971a4bd46ebf2c1c9be67e1b1180"
+                },
+                "companies_type_exp_armour_weapon": [
+                  [
+                    "ME Peasants",
+                    0,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": null
+        }
+      },
+      {
+        "id": 415,
+        "region": "Kirkuk_Province",
+        "seat": "Kirkuk",
+        "caption_mirrors": [
+          "Kirkuk_Province",
+          "Kirkuk"
+        ],
+        "point": [
+          3060,
+          848
+        ],
+        "ports": [
+          [
+            3050,
+            827
+          ]
+        ],
+        "crosswalk_owner": "zengids_mosul",
+        "base_creator": "mongols",
+        "scenes": {
+          "imperial_campaign": {
+            "owner": "zengids_mosul",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "zengids_mosul",
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 30984,
+            "block": {
+              "bytes": 194,
+              "sha256": "500f4025778f0a03546232a876605d79b9385a8d79f4b3f54813d668aba2174f"
+            },
+            "residents": [
+              {
+                "name": "Ali",
+                "type": "general",
+                "is_leader": false,
+                "age": 20,
+                "owning_section": "zengids_mosul",
+                "explicit_sub_faction": null,
+                "line": 31007,
+                "record": {
+                  "bytes": 104,
+                  "sha256": "a0650f0b66195b6dc436f8c583b2bc9dae29f02fd939709e3c40166dc7df785b"
+                },
+                "companies_type_exp_armour_weapon": [
+                  [
+                    "ME Peasants",
+                    0,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "owner": "zengids_mosul",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "zengids_mosul",
+            "buildings": [],
+            "line": 5257,
+            "block": {
+              "bytes": 139,
+              "sha256": "c5ecb1d24315c325e953edc6710b177a68664b41496f1dcb90bb4de970f31ebf"
+            },
+            "residents": []
+          }
+        }
+      }
+    ],
+    "unit_definitions": {
+      "Aghlumi": {
+        "definition": {
+          "bytes": 1224,
+          "sha256": "21bcac89c22bcc56c9652a307d63897f152e868343bf12d99fcc613bd15f309b"
+        },
+        "category": "cavalry",
+        "attributes": "sea_faring, hide_forest, very_hardy, can_withdraw, general_unit, can_formed_charge",
+        "men": 16,
+        "purchase_value": 2344,
+        "upkeep": 234,
+        "owners": [
+          "georgia",
+          "slave"
+        ]
+      },
+      "EE Peasants": {
+        "definition": {
+          "bytes": 1275,
+          "sha256": "8e9a250c458b4599641f090954bd942545fd06616244364e00384f87c3fbfb54"
+        },
+        "category": "infantry",
+        "attributes": "sea_faring, hide_forest, can_withdraw, is_peasant, peasant, stakes",
+        "men": 80,
+        "purchase_value": 590,
+        "upkeep": 59,
+        "owners": [
+          "poland",
+          "novgorod",
+          "kyiv",
+          "hungary",
+          "slave",
+          "lithuania",
+          "georgia",
+          "bosnia"
+        ]
+      },
+      "ME Bodyguard": {
+        "definition": {
+          "bytes": 1737,
+          "sha256": "1eab05dbe0d7442b639afd8a19ebd62d20dd4a6b564a414eabb29cf2c4c01b54"
+        },
+        "category": "cavalry",
+        "attributes": "sea_faring, hide_forest, very_hardy, can_withdraw, general_unit, can_formed_charge",
+        "men": 16,
+        "purchase_value": 1560,
+        "upkeep": 156,
+        "owners": [
+          "almohads",
+          "ayyubids",
+          "rum",
+          "hejaz",
+          "slave",
+          "abbasids",
+          "berbers",
+          "cumans",
+          "ilkhanate",
+          "timurids",
+          "karaman",
+          "khwarezm",
+          "makuria",
+          "persians",
+          "zengids_aleppo",
+          "zengids_mosul"
+        ]
+      },
+      "ME Peasants": {
+        "definition": {
+          "bytes": 1242,
+          "sha256": "1617d9a7a10a91f1fc7fe88f19ca0b256d90462f6d92e495aa6e2e0c4d138787"
+        },
+        "category": "infantry",
+        "attributes": "sea_faring, hide_forest, can_withdraw, is_peasant, peasant, free_upkeep_unit",
+        "men": 80,
+        "purchase_value": 590,
+        "upkeep": 59,
+        "owners": [
+          "almohads",
+          "ayyubids",
+          "rum",
+          "mongols",
+          "slave",
+          "abbasids",
+          "zengids_aleppo",
+          "zengids_mosul"
+        ]
+      }
+    },
+    "stock_totals": {
+      "men": 672,
+      "purchase_value": 8624,
+      "upkeep": 862,
+      "ordinary_foot_companies": 8,
+      "general_unit_companies": 2
+    },
+    "literal_regional_carrier_key_matches": []
+  }
+}

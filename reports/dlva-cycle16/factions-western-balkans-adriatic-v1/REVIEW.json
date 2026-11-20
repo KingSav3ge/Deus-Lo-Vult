@@ -1,0 +1,1687 @@
+{
+  "schema": "dlva-factions-western-balkans-adriatic/1",
+  "status": "HELD_EVIDENCE_ONLY_HEIGHT_FIRST",
+  "base": {
+    "commit": "cd7596b9970b496ceeccb1f8bb3002aa677b1b45",
+    "tree": "9473ba810fa02cdfc4cc487f23bca285cb4ec74d",
+    "ref": "codex/alpha115-source-sync-20261120"
+  },
+  "historical_design_opening": "1180-04-14 Julian (offline only)",
+  "separate_historical_reference": "1180-06-14",
+  "native_scene_opening": "1180 summer",
+  "coverage": {
+    "active_total": 1618,
+    "prior_disjoint_ids": 107,
+    "balkans_adriatic_ids": 15,
+    "distinct_ids_across_eight_batches": 122,
+    "outside_batches": 1496
+  },
+  "inputs": {
+    "CURRENT-BUILD.json": {
+      "bytes": 78428,
+      "sha256": "cfb5b44438688b9e648977725af41a1926e70f820aa070824d2101d6b21dcaf9"
+    },
+    "RUNTIME-REGION-CROSSWALK.json": {
+      "bytes": 1096498,
+      "sha256": "2ff14bfaf732423d78d0412df0fca894049aa1274f654e8a6745570bf5db5283"
+    },
+    "authoring/current-source36/data/descr_sm_factions.txt": {
+      "bytes": 82470,
+      "sha256": "438c9523b3b3d6d3cb3a5a9eb27188bdb85db8bafdd8b6d815ccb69f5c3c1fa4"
+    },
+    "authoring/current-source36/data/world/maps/base/descr_regions.txt": {
+      "bytes": 473920,
+      "sha256": "f7ef914f8dc8a77733356791dc3a00c5ca4cb22a2c545e73f536896cfa51fc82"
+    },
+    "authoring/current-source36/data/world/maps/campaign/Ascendance_Editing/descr_strat.txt": {
+      "bytes": 72091,
+      "sha256": "0de1582081d44153ef80f0810cfb8c85d402b32ec18a52b7cd0d7cbaea539fa8"
+    },
+    "authoring/current-source36/data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+      "bytes": 536290,
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    },
+    "reports/dlva-cycle11/factions-regional-sweep-v1/SWEEP.json": {
+      "bytes": 23116,
+      "sha256": "a1eb3dab29b19f1b6dfca46087f78b5552418b64f807f51d17fcfd8f3139d3fd"
+    },
+    "reports/dlva-cycle12/campaigns-western-opening-sweep-v1/SOURCE.json": {
+      "bytes": 5858,
+      "sha256": "954b0a43da13a94963a4ce484df9c45bacf690eca0d82ce9ef8b31a5cd36c0b5"
+    },
+    "reports/dlva-cycle13/factions-low-countries-marches-v1/REVIEW.json": {
+      "bytes": 31228,
+      "sha256": "820b7e2a5b011257b832a843e0d6b591ba3dd8fcd03e51ffa363f9054c4b81ce"
+    },
+    "reports/dlva-cycle14/campaigns-maghreb-opening-docket-v1/DOCKET.json": {
+      "bytes": 29213,
+      "sha256": "4f2e706e1d13c0beeaaefd12f258d5f8936ee75054df58fecdbb5835f53ebd51"
+    },
+    "reports/dlva-cycle14/factions-iberian-frontiers-v1/REVIEW.json": {
+      "bytes": 34224,
+      "sha256": "6aaf0291aba026afb34bf883e550d6615cfda51cf62905ed78413d2ae202dd7f"
+    },
+    "reports/dlva-cycle15/campaigns-egypt-levant-opening-v1/DOCKET.json": {
+      "bytes": 53408,
+      "sha256": "edcc0b5d97056d29092705a0fa2e96ccfb22438471501be558caabf3d1f1975b"
+    },
+    "reports/dlva-cycle15/factions-anatolia-cilicia-v1/REVIEW.json": {
+      "bytes": 55926,
+      "sha256": "f53751366c5989006e90211508cba12b1444c9b74156d124e2f99d6d9100d3cf"
+    },
+    "reports/dlva-cycle15/factions-anatolia-cilicia-v1/verify.py": {
+      "bytes": 14544,
+      "sha256": "3ea5dd8a2bd2669d00e2785e01a5d1953c3a6d07b84f509bfc9b19568728cd80"
+    },
+    "tools/validate_settlement_cores.py": {
+      "bytes": 9794,
+      "sha256": "8bc56101712bb1e774e495e8348bce4e922c72c59b73126b4e08125e3e4da587"
+    }
+  },
+  "faction_source_availability": {
+    "byzantine_empire": {
+      "line": 280,
+      "qualifier": null,
+      "scenes": {
+        "imperial": {
+          "selector": "playable",
+          "holdings": 73,
+          "dead_until_resurrected": false
+        },
+        "editing": {
+          "selector": "playable",
+          "holdings": 73,
+          "dead_until_resurrected": false
+        }
+      }
+    },
+    "venice": {
+      "line": 144,
+      "qualifier": null,
+      "scenes": {
+        "imperial": {
+          "selector": "playable",
+          "holdings": 11,
+          "dead_until_resurrected": false
+        },
+        "editing": {
+          "selector": "playable",
+          "holdings": 11,
+          "dead_until_resurrected": false
+        }
+      }
+    },
+    "hungary": {
+      "line": 555,
+      "qualifier": null,
+      "scenes": {
+        "imperial": {
+          "selector": "playable",
+          "holdings": 19,
+          "dead_until_resurrected": false
+        },
+        "editing": {
+          "selector": "playable",
+          "holdings": 19,
+          "dead_until_resurrected": false
+        }
+      }
+    },
+    "serbia": {
+      "line": 2122,
+      "qualifier": null,
+      "scenes": {
+        "imperial": {
+          "selector": "playable",
+          "holdings": 2,
+          "dead_until_resurrected": false
+        },
+        "editing": {
+          "selector": "playable",
+          "holdings": 2,
+          "dead_until_resurrected": false
+        }
+      }
+    },
+    "bosnia": {
+      "line": 2141,
+      "qualifier": null,
+      "scenes": {
+        "imperial": {
+          "selector": "playable",
+          "holdings": 2,
+          "dead_until_resurrected": false
+        },
+        "editing": {
+          "selector": "playable",
+          "holdings": 2,
+          "dead_until_resurrected": false
+        }
+      }
+    },
+    "sicily": {
+      "line": 178,
+      "qualifier": null,
+      "scenes": {
+        "imperial": {
+          "selector": "playable",
+          "holdings": 23,
+          "dead_until_resurrected": false
+        },
+        "editing": {
+          "selector": "playable",
+          "holdings": 23,
+          "dead_until_resurrected": false
+        }
+      }
+    },
+    "slave": {
+      "line": 696,
+      "qualifier": null,
+      "scenes": {
+        "imperial": {
+          "selector": "nonplayable",
+          "holdings": 1152,
+          "dead_until_resurrected": false
+        },
+        "editing": {
+          "selector": "nonplayable",
+          "holdings": 0,
+          "dead_until_resurrected": false
+        }
+      }
+    }
+  },
+  "sources": {
+    "CH_DEATH": {
+      "url": "https://www.mercaba.es/bizancio/anales_bizantinos_de_coniates.pdf#page=160",
+      "read": "Choniates, Magoulias translation, printed p. 124 near end of Manuel's reign. The translator supplies 24 September 1180 in brackets. The chronicle places the death after the last episodes of the reign."
+    },
+    "CH_1185": {
+      "url": "https://www.mercaba.es/bizancio/anales_bizantinos_de_coniates.pdf#page=199",
+      "read": "Choniates, Magoulias translation, narrative of the Sicilian offensive and subsequent siege. The translator supplies 24 June 1185 for Epidamnos (Dyrrachion) and 24 August 1185 for Thessalonica."
+    },
+    "CH_CORFU": {
+      "url": "https://www.mercaba.es/bizancio/anales_bizantinos_de_coniates.pdf#page=87",
+      "read": "Choniates, Magoulias translation, printed pp. 51–52. Read the surrender of the Sicilian garrison and restoration of a Byzantine garrison to Kerkyra in Manuel's reign."
+    },
+    "CURTA": {
+      "url": "https://archive.org/stream/1curtaFSoutheasternEuropeInTheMiddleAges5001250/1curta_f_southeastern_europe_in_the_middle_ages_500_1250_djvu.txt",
+      "read": "Florin Curta, The Second Byzantine Century, pp. 338–344 and Cambridge chronology. Read the 1155 duke at Valona, Dyrrachion's imperial officials, local communal continuity at Kotor and disputed Raskan advances. Read the pre-1180 Zadar sequence and the 1180 charter witness list including the bishop of Senj."
+    },
+    "FINE": {
+      "url": "https://djvu.online/file/FhZcs6yQEYkUt",
+      "read": "John V. A. Fine, The Late Medieval Balkans, opening chapter, especially pp. 19–26. Read the recovery of parts of Dalmatia after Manuel's death (1181 in this chronology), post-opening campaigns around Niš and Skopje, Ohrid's status, and the later Norman campaign including Corfu."
+    },
+    "SZ": {
+      "url": "https://www.academia.edu/2638773/Remarks_on_Government_of_Dalmatia_in_the_Twelfth_Century_A_Terminological_Analysis",
+      "read": "Gábor Szeberényi, pp. 37–40. Read the published analysis with Codex Diplomaticus II nos. 163 and 165 and excerpts in its footnotes. No. 163 is Manuel's March 1180 letter to Rogerius. The author places the duke's court at Split and limits the real reach of the ducal title. The original facsimile was not independently collated."
+    },
+    "ZAG": {
+      "url": "https://www.enciklopedija.hr/clanak/zagreb",
+      "read": "Hrvatska enciklopedija, historical section. Read Ladislaus's foundation of the see around 1091–1094, its attestation in the 1134 charter, ecclesiastical subordination to Esztergom and later distinct Gradec privileges."
+    },
+    "ZAD": {
+      "url": "https://www.enciklopedija.hr/clanak/zadar",
+      "read": "Hrvatska enciklopedija, historical section. Read the passage on Zadar accepting Béla III's authority in 1180 without giving the month or day."
+    },
+    "SEN": {
+      "url": "https://www.enciklopedija.hr/clanak/senj",
+      "read": "Hrvatska enciklopedija, historical paragraph. Read the episcopal seat from 1169 and the attribution of a Templar grant to Andrew II in 1209."
+    },
+    "DOB": {
+      "url": "https://hrcak.srce.hr/en/clanak/27764",
+      "read": "Lelja Dobronić, Templars in Senj, author abstract. Read the attribution of the grant of Senj and St George to Béla III in 1184 and its papal confirmation. The distinct date and grant attribution were not resolved by charter collation."
+    },
+    "KRI": {
+      "url": "https://www.academia.edu/36805912/NALAZI_NOVCA_IZ_CRKAVA_SV_ANE_I_SV_MIHAILA_U_KOTORU_1982_2000",
+      "read": "Milica Križanac, pp. 56–57. Read the description of Kotor's Byzantine association as nominal and the autonomous commune, and the attribution of Nemanja's takeover to 1185. The coins do not themselves date a jurisdictional transfer."
+    },
+    "SCU": {
+      "url": "https://albanianhistory.org/texts20_1/AH1916_2.html",
+      "read": "Konstantin Jireček, Scutari and the Surrounding Region in the Middle Ages, translated by Robert Elsie. Read the account of Komnenian recovery under Manuel, the subsequent Nemanja takeover and Venetian tenure much later. A specialist reconstruction, not a charter naming an April governor."
+    },
+    "RAS": {
+      "url": "https://whc.unesco.org/en/list/096/",
+      "read": "UNESCO heritage summary for the medieval town of Ras and associated monuments. Read the named seat and Djurdjevi Stupovi foundation dated 1170–71. Its compressed dynastic chronology is not used to date Nemanja's accession."
+    },
+    "KUL": {
+      "url": "https://muzejbosanskogkraljevstva.ba/en/ban-kulin-2/",
+      "read": "Museum of the Bosnian Kingdom, Ban Kulin. Read the conventional 1180–1204 bracket, the stated problem of dating the reign and the dated Ragusan agreement of 29 August 1189. The latter provides a secure terminus for the title."
+    },
+    "VRH": {
+      "url": "https://www.ktabkbih.net/hr/pod-povecalom/povijesne-cinjenice-o-osnutku-i-razvoju-grada-sarajeva/124341",
+      "read": "Mato K. article on Sarajevo referencing the 1244 royal confirmation of a 1239 grant associated with Vrhbosna, and reviewing disputes over settlement type and location. Opened article only. Do not infer a capital in April 1180 from these later documents."
+    },
+    "OHR": {
+      "url": "https://www.poa-info.org/cont.php?d=20180927.html&l=en&p=churchhistory&r=library",
+      "read": "Angeliki Delicari, 1000 years of the founding of the Ohrid Archbishopric. Read the account of autocephaly under the emperor, the older administrative distinction from Skopje, and the transmission of the sigils. Ecclesiastical boundaries are not political borders."
+    },
+    "NEV": {
+      "url": "https://www.cambridge.org/core/books/abs/guide-to-byzantine-historical-writing/eustathios-of-thessaloniki/CE9E73C8290ADB7ABD56064F7B80736A",
+      "read": "Leonora Neville, Eustathios of Thessaloniki, publisher summary. Confirms the eyewitness bishop and the 1185 Norman sack. Supports the nature of that later evidence."
+    }
+  },
+  "rows": [
+    {
+      "id": 255,
+      "current": {
+        "marker_actors": {
+          "imperial": [
+            {
+              "name": "Baltazar",
+              "owner_section": "hungary",
+              "sub_faction": null,
+              "role": "general",
+              "leader": false,
+              "point": [
+                2588,
+                1026
+              ],
+              "units": [
+                {
+                  "type": "EE Peasants",
+                  "experience": 0,
+                  "armour": 0,
+                  "weapon": 0
+                }
+              ],
+              "line": 4790,
+              "header": {
+                "bytes": 57,
+                "sha256": "173b770b02c9c136353516e549d4eb8d46db3ecfb2748464c1eccfe36680fe78"
+              },
+              "actor_and_army": {
+                "bytes": 110,
+                "sha256": "533c49e8a849c43df45f96b3582e732aa4412266bfeb400abebc34b6e0d96887"
+              }
+            }
+          ],
+          "editing": []
+        },
+        "historical_candidate_actor_witness": null,
+        "id": 255,
+        "region": "Zagreb_Province",
+        "settlement": "Zagreb",
+        "point": [
+          2588,
+          1026
+        ],
+        "crosswalk_owner": "hungary",
+        "frontiers_certified": false,
+        "base_creator": "hungary",
+        "definition_line": 2855,
+        "definition_ordinal": 255,
+        "scenes": {
+          "imperial": {
+            "owner_section": "hungary",
+            "creator": "hungary",
+            "block_line": 4565,
+            "block": {
+              "bytes": 188,
+              "sha256": "2096d6e93e61a333f0d168a36b6f4c94d3712d223a49be5b2767d760a6a44526"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 19
+          },
+          "editing": {
+            "owner_section": "hungary",
+            "creator": "hungary",
+            "block_line": 2391,
+            "block": {
+              "bytes": 133,
+              "sha256": "beb453ae11f01de70ab0bdc11ff20d09d4c915d1aa3f93d82232f6fbae5d4c3c"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 19
+          }
+        }
+      },
+      "decision": "RETAIN_SEAT_SCOPE",
+      "historical_carrier": null,
+      "historical": {
+        "authority": "Hungarian crown in Slavonia with a local bishopric",
+        "date_evidence": "1091–1094 foundation, attested in 1134",
+        "confidence": "high at the seat",
+        "finding": "Keep crown-level Hungary. Episcopal jurisdiction and the later distinction between Gradec and Kaptol make a single urban footprint an abstraction.",
+        "sources": [
+          "ZAG"
+        ]
+      },
+      "native_operation": null
+    },
+    {
+      "id": 256,
+      "current": {
+        "marker_actors": {
+          "imperial": [
+            {
+              "name": "Andrea",
+              "owner_section": "venice",
+              "sub_faction": null,
+              "role": "general",
+              "leader": false,
+              "point": [
+                2606,
+                989
+              ],
+              "units": [
+                {
+                  "type": "Peasants",
+                  "experience": 0,
+                  "armour": 0,
+                  "weapon": 0
+                }
+              ],
+              "line": 29339,
+              "header": {
+                "bytes": 54,
+                "sha256": "283fbe3c0b42630d3c2950e0ecc76a90bdbc4fd938aed635922689ee9a05faf4"
+              },
+              "actor_and_army": {
+                "bytes": 104,
+                "sha256": "80c418077cd050a3a18789e098a3aa433967bbe342046ba40e3157b92a92cfeb"
+              }
+            }
+          ],
+          "editing": []
+        },
+        "historical_candidate_actor_witness": {
+          "section": "byzantine_empire",
+          "same_name_actors": []
+        },
+        "id": 256,
+        "region": "Split_Province",
+        "settlement": "Split",
+        "point": [
+          2606,
+          989
+        ],
+        "crosswalk_owner": "venice",
+        "frontiers_certified": false,
+        "base_creator": "venice",
+        "definition_line": 2866,
+        "definition_ordinal": 256,
+        "scenes": {
+          "imperial": {
+            "owner_section": "venice",
+            "creator": "venice",
+            "block_line": 29193,
+            "block": {
+              "bytes": 186,
+              "sha256": "e7e34d39e68ddbe90571af9927e81a4fbf555b411dccc0e4ea28b70d7bc16cf7"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 11
+          },
+          "editing": {
+            "owner_section": "venice",
+            "creator": "venice",
+            "block_line": 4287,
+            "block": {
+              "bytes": 131,
+              "sha256": "c4ee571ff24cf8adda4dfad6510822f9e853a891a00ac69a2715b5dd252f25f8"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 11
+          }
+        }
+      },
+      "decision": "HOLD_CARRIER_REVIEW",
+      "historical_carrier": "byzantine_empire",
+      "historical": {
+        "authority": "Manuel I through the Byzantine ducal court at Split, alongside city and church institutions",
+        "date_evidence": "March 1180 imperial letter, during Manuel's lifetime",
+        "confidence": "high at the seat",
+        "finding": "The March witness and imperial enforcement provide a direct opening-date mismatch with the Venetian scene owner. The duke's wider titulature does not assign the whole coast. Béla's recovery belongs to the later succession window.",
+        "sources": [
+          "SZ",
+          "CURTA",
+          "CH_DEATH",
+          "FINE"
+        ]
+      },
+      "native_operation": null
+    },
+    {
+      "id": 257,
+      "current": {
+        "marker_actors": {
+          "imperial": [
+            {
+              "name": "Aluysio",
+              "owner_section": "venice",
+              "sub_faction": null,
+              "role": "general",
+              "leader": false,
+              "point": [
+                2586,
+                999
+              ],
+              "units": [
+                {
+                  "type": "Peasants",
+                  "experience": 0,
+                  "armour": 0,
+                  "weapon": 0
+                }
+              ],
+              "line": 29335,
+              "header": {
+                "bytes": 55,
+                "sha256": "f6a84ed4bdc64c515f470191833e86b289dac25d7a6f520e2d3c31918edcccef"
+              },
+              "actor_and_army": {
+                "bytes": 105,
+                "sha256": "0658479102707aafc0fc8d782b3abe1fbb27dc32dcac82f162edf33015d7b97a"
+              }
+            }
+          ],
+          "editing": []
+        },
+        "historical_candidate_actor_witness": null,
+        "id": 257,
+        "region": "Zadar_Province",
+        "settlement": "Zadar",
+        "point": [
+          2586,
+          999
+        ],
+        "crosswalk_owner": "venice",
+        "frontiers_certified": false,
+        "base_creator": "venice",
+        "definition_line": 2877,
+        "definition_ordinal": 257,
+        "scenes": {
+          "imperial": {
+            "owner_section": "venice",
+            "creator": "venice",
+            "block_line": 29173,
+            "block": {
+              "bytes": 186,
+              "sha256": "99f576ff6147892e557b8897f80abc922c75db9a626775cc0de2741d21ffc11c"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 11
+          },
+          "editing": {
+            "owner_section": "venice",
+            "creator": "venice",
+            "block_line": 4275,
+            "block": {
+              "bytes": 131,
+              "sha256": "70b42bfb2ca79b3b725cce45893d9721c6772f10e6dd1beafcb9bcb91f9ae342"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 11
+          }
+        }
+      },
+      "decision": "HOLD_LOCAL_AUTHORITY",
+      "historical_carrier": null,
+      "historical": {
+        "authority": "Venetian authority before a locally supported Hungarian turn, opening timing unresolved",
+        "date_evidence": "Venetian by 1174 in Curta, Béla accepted in 1180 without a month in the local chronology",
+        "confidence": "high for the reversal, unresolved for April",
+        "finding": "Keep the exact preimage for review. The source for the 1180 local shift is not dated closely enough to transfer Zadar or to certify Venetian possession on 14 April. A Dalmatian-wide 1181 chronology cannot date this municipality.",
+        "sources": [
+          "CURTA",
+          "ZAD",
+          "SZ"
+        ]
+      },
+      "native_operation": null
+    },
+    {
+      "id": 258,
+      "current": {
+        "marker_actors": {
+          "imperial": [
+            {
+              "name": "Antonio",
+              "owner_section": "venice",
+              "sub_faction": null,
+              "role": "general",
+              "leader": false,
+              "point": [
+                2582,
+                1004
+              ],
+              "units": [
+                {
+                  "type": "Peasants",
+                  "experience": 0,
+                  "armour": 0,
+                  "weapon": 0
+                }
+              ],
+              "line": 29351,
+              "header": {
+                "bytes": 56,
+                "sha256": "f6e2bb2f9ba2be0de3be9b652465502bd8cd7a6af7d1c194660283dfde28cd1f"
+              },
+              "actor_and_army": {
+                "bytes": 106,
+                "sha256": "069ce082a895d5367bea0f53c7f41431ae2c91b0ffd50577ae54fe33d8112b2f"
+              }
+            }
+          ],
+          "editing": []
+        },
+        "historical_candidate_actor_witness": null,
+        "id": 258,
+        "region": "Senj_Province",
+        "settlement": "Senj",
+        "point": [
+          2582,
+          1004
+        ],
+        "crosswalk_owner": "venice",
+        "frontiers_certified": false,
+        "base_creator": "hungary",
+        "definition_line": 2888,
+        "definition_ordinal": 258,
+        "scenes": {
+          "imperial": {
+            "owner_section": "venice",
+            "creator": "venice",
+            "block_line": 29257,
+            "block": {
+              "bytes": 185,
+              "sha256": "ae249e2b39a8d21f9ab78ddb602d9daa20b8684c2c0db2d97f25a22bfa214118"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 11
+          },
+          "editing": {
+            "owner_section": "venice",
+            "creator": "venice",
+            "block_line": 4327,
+            "block": {
+              "bytes": 130,
+              "sha256": "46a755fa6dcf42a3adb2138bb1cb8ce9ac10bfb72eb655fc007ac4e48bf2603c"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 11
+          }
+        }
+      },
+      "decision": "HOLD_LOCAL_AUTHORITY",
+      "historical_carrier": null,
+      "historical": {
+        "authority": "Episcopal seat at Senj, temporal authority at opening unresolved",
+        "date_evidence": "bishopric 1169, bishop in an 1180 witness list, later royal grants dated 1184 or 1209 in different accounts",
+        "confidence": "high for bishopric, insufficient for temporal custody",
+        "finding": "The base creator Hungary and the scene Venice owner are conflicting design signals. Neither the bishop nor the later Templar grants settles the opening lay authority or licenses a transfer.",
+        "sources": [
+          "SEN",
+          "DOB",
+          "CURTA"
+        ]
+      },
+      "native_operation": null
+    },
+    {
+      "id": 261,
+      "current": {
+        "marker_actors": {
+          "imperial": [
+            {
+              "name": "Baiamonte",
+              "owner_section": "venice",
+              "sub_faction": null,
+              "role": "general",
+              "leader": false,
+              "point": [
+                2652,
+                965
+              ],
+              "units": [
+                {
+                  "type": "Peasants",
+                  "experience": 0,
+                  "armour": 0,
+                  "weapon": 0
+                }
+              ],
+              "line": 29359,
+              "header": {
+                "bytes": 57,
+                "sha256": "e698975d1fb323c3c4d8e2499c67773da563bb3afa29b16f81730b32c97ecc63"
+              },
+              "actor_and_army": {
+                "bytes": 107,
+                "sha256": "58be240c6c9a51347af5cd96a16748eb82113288d1aa241f41fd650997eb50ac"
+              }
+            }
+          ],
+          "editing": []
+        },
+        "historical_candidate_actor_witness": {
+          "section": "byzantine_empire",
+          "same_name_actors": []
+        },
+        "id": 261,
+        "region": "Kotor_Province",
+        "settlement": "Kotor",
+        "point": [
+          2652,
+          965
+        ],
+        "crosswalk_owner": "venice",
+        "frontiers_certified": false,
+        "base_creator": "venice",
+        "definition_line": 2921,
+        "definition_ordinal": 261,
+        "scenes": {
+          "imperial": {
+            "owner_section": "venice",
+            "creator": "venice",
+            "block_line": 29289,
+            "block": {
+              "bytes": 186,
+              "sha256": "51d10eb207c655f617ad4e0cccc47daec230f2d8672e6bf2eec6b2b1f9b4eb1c"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 11
+          },
+          "editing": {
+            "owner_section": "venice",
+            "creator": "venice",
+            "block_line": 4347,
+            "block": {
+              "bytes": 131,
+              "sha256": "9b2581b712e0f1b9c53ea42a8a1a18a13544925fbda539b496b1b6cf8e7a798b"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 11
+          }
+        }
+      },
+      "decision": "HOLD_CARRIER_REVIEW",
+      "historical_carrier": "byzantine_empire",
+      "historical": {
+        "authority": "Communal Kotor in the Byzantine orbit with episodic Raskan intervention",
+        "date_evidence": "1166 attack or late-1160s seizure in Curta; renewed attack placed in 1181 by Curta, takeover dated 1185 by Križanac",
+        "confidence": "moderate for opening imperial association; local possession and transition day unresolved",
+        "finding": "Review a Byzantine carrier at the level of external authority only. The divergent chronologies permit neither a specific transfer day nor a claim that the commune's institutions were displaced. Venetian opening authority is unsupported here.",
+        "sources": [
+          "CURTA",
+          "KRI",
+          "CH_DEATH"
+        ]
+      },
+      "native_operation": null
+    },
+    {
+      "id": 262,
+      "current": {
+        "marker_actors": {
+          "imperial": [
+            {
+              "name": "Baldasera",
+              "owner_section": "venice",
+              "sub_faction": null,
+              "role": "general",
+              "leader": false,
+              "point": [
+                2659,
+                963
+              ],
+              "units": [
+                {
+                  "type": "Peasants",
+                  "experience": 0,
+                  "armour": 0,
+                  "weapon": 0
+                }
+              ],
+              "line": 29363,
+              "header": {
+                "bytes": 57,
+                "sha256": "981d1902ca3e51cc6bf38aa224f9dfad7dbd476c90ee9dedc76622b2cc194110"
+              },
+              "actor_and_army": {
+                "bytes": 107,
+                "sha256": "86c508d3254115b70a46bbc420c76428238c6ab0044ad1b92f9c62d71f9d20db"
+              }
+            }
+          ],
+          "editing": []
+        },
+        "historical_candidate_actor_witness": {
+          "section": "byzantine_empire",
+          "same_name_actors": []
+        },
+        "id": 262,
+        "region": "Shkoder_Province",
+        "settlement": "Shkoder",
+        "point": [
+          2659,
+          963
+        ],
+        "crosswalk_owner": "venice",
+        "frontiers_certified": false,
+        "base_creator": "venice",
+        "definition_line": 2932,
+        "definition_ordinal": 262,
+        "scenes": {
+          "imperial": {
+            "owner_section": "venice",
+            "creator": "venice",
+            "block_line": 29305,
+            "block": {
+              "bytes": 188,
+              "sha256": "5e009bc8f795cec777a2c0c9681f7a02d086ea7f33a8fa0c70322dfc8c2936a8"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 11
+          },
+          "editing": {
+            "owner_section": "venice",
+            "creator": "venice",
+            "block_line": 4357,
+            "block": {
+              "bytes": 133,
+              "sha256": "8f6f8e32d0239fc495136653d30d672b9ffd268d23d1b4121e16979dd1fd5abf"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 11
+          }
+        }
+      },
+      "decision": "HOLD_CARRIER_REVIEW",
+      "historical_carrier": "byzantine_empire",
+      "historical": {
+        "authority": "Byzantine coastal recovery under Manuel, surviving local institutions uncertain",
+        "date_evidence": "Manuel's reign before 24 September 1180, Serbian takeover placed after Manuel's death",
+        "confidence": "moderate continuity at the fortified seat",
+        "finding": "Review the Byzantine carrier at Shkodër/Scutari. The regional chronology supports pre-succession continuity, while day-level seat custody and local governor remain unproved. Later Venetian Scutari is a separate phase.",
+        "sources": [
+          "SCU",
+          "CURTA",
+          "CH_DEATH"
+        ]
+      },
+      "native_operation": null
+    },
+    {
+      "id": 263,
+      "current": {
+        "marker_actors": {
+          "imperial": [
+            {
+              "name": "Adrianos",
+              "owner_section": "byzantine_empire",
+              "sub_faction": null,
+              "role": "named character",
+              "leader": true,
+              "point": [
+                2662,
+                951
+              ],
+              "units": [
+                {
+                  "type": "Greek Bodyguard",
+                  "experience": 1,
+                  "armour": 0,
+                  "weapon": 0
+                }
+              ],
+              "line": 1581,
+              "header": {
+                "bytes": 72,
+                "sha256": "e415b56b789b217befb23b3aded9af9a0a4ac6e6a8a63b691e3765c12af8fa9f"
+              },
+              "actor_and_army": {
+                "bytes": 131,
+                "sha256": "c9283866a4803a362198d1f266428437012670ccf9954b9133eaba7e35983a3e"
+              }
+            }
+          ],
+          "editing": []
+        },
+        "historical_candidate_actor_witness": null,
+        "id": 263,
+        "region": "Durres_Province",
+        "settlement": "Durres",
+        "point": [
+          2662,
+          951
+        ],
+        "crosswalk_owner": "byzantine_empire",
+        "frontiers_certified": false,
+        "base_creator": "sicily",
+        "definition_line": 2943,
+        "definition_ordinal": 263,
+        "scenes": {
+          "imperial": {
+            "owner_section": "byzantine_empire",
+            "creator": "byzantine_empire",
+            "block_line": 829,
+            "block": {
+              "bytes": 197,
+              "sha256": "0ee6624b1d1bda54f68ce694d90a6e1ce8be88bddd228db7e7e9c9c0ab20be9e"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 73
+          },
+          "editing": {
+            "owner_section": "byzantine_empire",
+            "creator": "byzantine_empire",
+            "block_line": 558,
+            "block": {
+              "bytes": 142,
+              "sha256": "5ede657a25ace030ced087ef94c8921308991ec902bc1b165b8d0744260b967c"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 73
+          }
+        }
+      },
+      "decision": "RETAIN_SEAT_SCOPE",
+      "historical_carrier": null,
+      "historical": {
+        "authority": "Byzantine provincial headquarters at Dyrrachion",
+        "date_evidence": "Manuel's reign and the distinct fall to the Sicilian offensive on 24 June 1185",
+        "confidence": "high at the seat",
+        "finding": "Keep the Byzantine seat. A Sicilian base creator is consistent with a different historical phase but establishes no April ownership. The in-game leader marker is not one of the attested 1185 commanders or evidence of a 1180 governor.",
+        "sources": [
+          "CURTA",
+          "CH_1185"
+        ]
+      },
+      "native_operation": null
+    },
+    {
+      "id": 265,
+      "current": {
+        "marker_actors": {
+          "imperial": [
+            {
+              "name": "Adrianos",
+              "owner_section": "serbia",
+              "sub_faction": null,
+              "role": "named character",
+              "leader": true,
+              "point": [
+                2673,
+                975
+              ],
+              "units": [
+                {
+                  "type": "Greek Bodyguard",
+                  "experience": 1,
+                  "armour": 0,
+                  "weapon": 0
+                }
+              ],
+              "line": 30515,
+              "header": {
+                "bytes": 72,
+                "sha256": "5f82901c175c5906fc29ffadd51339f7eac42663e054202a92f2c15273313a65"
+              },
+              "actor_and_army": {
+                "bytes": 131,
+                "sha256": "b57872c80af38d07e635e6f98513d35c2d2669f675c4660dff67617b5d91eb45"
+              }
+            }
+          ],
+          "editing": []
+        },
+        "historical_candidate_actor_witness": null,
+        "id": 265,
+        "region": "Ras_Province",
+        "settlement": "Ras",
+        "point": [
+          2673,
+          975
+        ],
+        "crosswalk_owner": "serbia",
+        "frontiers_certified": false,
+        "base_creator": "byzantine_empire",
+        "definition_line": 2965,
+        "definition_ordinal": 265,
+        "scenes": {
+          "imperial": {
+            "owner_section": "serbia",
+            "creator": "serbia",
+            "block_line": 30479,
+            "block": {
+              "bytes": 198,
+              "sha256": "0ea124d41c8c72004fed15b901e0a5d0e01f2812b721568aab25a32dbfaef694"
+            },
+            "seat_kind": "castle",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 2
+          },
+          "editing": {
+            "owner_section": "serbia",
+            "creator": "serbia",
+            "block_line": 4974,
+            "block": {
+              "bytes": 129,
+              "sha256": "b0370b279eaaa565b4bef56c0a0d6701faca49fbc77b39ccb9bdc7d654a76ee4"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 2
+          }
+        }
+      },
+      "decision": "RETAIN_SEAT_SCOPE",
+      "historical_carrier": null,
+      "historical": {
+        "authority": "Raška's Nemanjić seat under Nemanja with Byzantine overlordship/personal supremacy in Manuel's lifetime",
+        "date_evidence": "1170–1171 monastery foundation; submission in 1172; post-September 1180 expansion",
+        "confidence": "high for Raška's seat, moderate for representing overlordship in a single owner field",
+        "finding": "Keep the Serbian local-polity carrier for the capital seat. Distinguish local rule from Manuel's overlordship and from later independent expansion. The generic leader token supplies no historical identity bind.",
+        "sources": [
+          "RAS",
+          "CURTA",
+          "FINE",
+          "CH_DEATH"
+        ]
+      },
+      "native_operation": null
+    },
+    {
+      "id": 266,
+      "current": {
+        "marker_actors": {
+          "imperial": [
+            {
+              "name": "Abony",
+              "owner_section": "bosnia",
+              "sub_faction": null,
+              "role": "named character",
+              "leader": true,
+              "point": [
+                2632,
+                995
+              ],
+              "units": [
+                {
+                  "type": "EE Bodyguard",
+                  "experience": 1,
+                  "armour": 0,
+                  "weapon": 0
+                }
+              ],
+              "line": 30562,
+              "header": {
+                "bytes": 69,
+                "sha256": "0fce34d7fd416f0d5a3a2d7f12801ca2f456721a267eb09ab4febb92449bfefa"
+              },
+              "actor_and_army": {
+                "bytes": 125,
+                "sha256": "0cb66e2940c65d748d5ddc2c6576b7d59a78370bd8d832cbb42a19446c73d5a9"
+              }
+            }
+          ],
+          "editing": []
+        },
+        "historical_candidate_actor_witness": null,
+        "id": 266,
+        "region": "Sarajevo_Province",
+        "settlement": "Sarajevo",
+        "point": [
+          2632,
+          995
+        ],
+        "crosswalk_owner": "bosnia",
+        "frontiers_certified": false,
+        "base_creator": "hungary",
+        "definition_line": 2976,
+        "definition_ordinal": 266,
+        "scenes": {
+          "imperial": {
+            "owner_section": "bosnia",
+            "creator": "hungary",
+            "block_line": 30526,
+            "block": {
+              "bytes": 190,
+              "sha256": "2a27183c104dd95abe7404287440db5acc836d90d0786b3d010223acd00dc768"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 2
+          },
+          "editing": {
+            "owner_section": "bosnia",
+            "creator": "hungary",
+            "block_line": 5000,
+            "block": {
+              "bytes": 135,
+              "sha256": "eece811ab152f64bcde28f39ad1d380958fcca315bd06c90c56181c964c97b7f"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 2
+          }
+        }
+      },
+      "decision": "HOLD_LOCAL_AUTHORITY",
+      "historical_carrier": null,
+      "historical": {
+        "authority": "Bosnian banate as regional context; Sarajevo/Vrhbosna seat and exact April relationship unresolved",
+        "date_evidence": "conventional Kulin start in 1180 with no verified opening day; secure 29 August 1189 charter; later Vrhbosna documentation",
+        "confidence": "moderate for regional context, low for urban seat and exact April authority",
+        "finding": "Keep the current source state held. The dated charter attests Kulin later and neither places his court at this April marker nor identifies Abony. The Hungarian creator fields do not arbitrate Bosnian local authority or Byzantine and Hungarian claims.",
+        "sources": [
+          "KUL",
+          "FINE",
+          "VRH"
+        ]
+      },
+      "native_operation": null
+    },
+    {
+      "id": 268,
+      "current": {
+        "marker_actors": {
+          "imperial": [
+            {
+              "name": "Dositheos",
+              "owner_section": "byzantine_empire",
+              "sub_faction": null,
+              "role": "general",
+              "leader": false,
+              "point": [
+                2684,
+                986
+              ],
+              "units": [
+                {
+                  "type": "Southern Peasants",
+                  "experience": 0,
+                  "armour": 0,
+                  "weapon": 0
+                }
+              ],
+              "line": 1725,
+              "header": {
+                "bytes": 57,
+                "sha256": "44a9557843e8d96b8446f4e3c38a4ca17a548756a370716c6acb1979aee707ea"
+              },
+              "actor_and_army": {
+                "bytes": 116,
+                "sha256": "af5bcaf1dc9a3e39d1845065f61a02a31aa0bc1c4884823491ff9ffaaf895a97"
+              }
+            }
+          ],
+          "editing": []
+        },
+        "historical_candidate_actor_witness": null,
+        "id": 268,
+        "region": "Nis_Province",
+        "settlement": "Nis",
+        "point": [
+          2684,
+          986
+        ],
+        "crosswalk_owner": "byzantine_empire",
+        "frontiers_certified": false,
+        "base_creator": "byzantine_empire",
+        "definition_line": 3002,
+        "definition_ordinal": 268,
+        "scenes": {
+          "imperial": {
+            "owner_section": "byzantine_empire",
+            "creator": "byzantine_empire",
+            "block_line": 948,
+            "block": {
+              "bytes": 194,
+              "sha256": "74c3deef40792fc5fa201559118c29d15e508fd82e8c4ff8e3f2f9d3e099d097"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 73
+          },
+          "editing": {
+            "owner_section": "byzantine_empire",
+            "creator": "byzantine_empire",
+            "block_line": 635,
+            "block": {
+              "bytes": 139,
+              "sha256": "0560d55a208c4b87a3be109008fdd8ca91a9f3378b7cac7836d1b2fafa11a53a"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 73
+          }
+        }
+      },
+      "decision": "RETAIN_SEAT_SCOPE",
+      "historical_carrier": null,
+      "historical": {
+        "authority": "Byzantine Morava corridor strongpoint",
+        "date_evidence": "imperial command in 1153; later 1180s changes; Nemanja demonstrably at Niš by 1188",
+        "confidence": "high continuity at the seat",
+        "finding": "Keep Byzantine opening authority. The later Serbian court and the Hungarian campaigns are succession-window evidence, with the detailed transfer chain disputed.",
+        "sources": [
+          "CURTA",
+          "FINE"
+        ]
+      },
+      "native_operation": null
+    },
+    {
+      "id": 286,
+      "current": {
+        "marker_actors": {
+          "imperial": [
+            {
+              "name": "Aleksandros",
+              "owner_section": "byzantine_empire",
+              "sub_faction": null,
+              "role": "general",
+              "leader": false,
+              "point": [
+                2685,
+                963
+              ],
+              "units": [
+                {
+                  "type": "Southern Peasants",
+                  "experience": 0,
+                  "armour": 0,
+                  "weapon": 0
+                }
+              ],
+              "line": 1589,
+              "header": {
+                "bytes": 59,
+                "sha256": "f73e00f52d241a18ce972d847671817c495f367aa7aa7c273c442bc704392a1c"
+              },
+              "actor_and_army": {
+                "bytes": 118,
+                "sha256": "2b7cb73e4d7971519351bad90b3dd56c5f97cc834e0550b2a27644c7832a9b22"
+              }
+            }
+          ],
+          "editing": []
+        },
+        "historical_candidate_actor_witness": null,
+        "id": 286,
+        "region": "Skopje_Province",
+        "settlement": "Skopje",
+        "point": [
+          2685,
+          963
+        ],
+        "crosswalk_owner": "byzantine_empire",
+        "frontiers_certified": false,
+        "base_creator": "byzantine_empire",
+        "definition_line": 3204,
+        "definition_ordinal": 286,
+        "scenes": {
+          "imperial": {
+            "owner_section": "byzantine_empire",
+            "creator": "byzantine_empire",
+            "block_line": 305,
+            "block": {
+              "bytes": 197,
+              "sha256": "94b4027a3113ed85d63179c3d18b306ede2984ac9fae3897d199e71cbeba654a"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 73
+          },
+          "editing": {
+            "owner_section": "byzantine_empire",
+            "creator": "byzantine_empire",
+            "block_line": 218,
+            "block": {
+              "bytes": 142,
+              "sha256": "99a78e6ac4ecd8ae79973d12e5bbf97f99dbd9372415febd77c8b914348fce48"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 73
+          }
+        }
+      },
+      "decision": "RETAIN_SEAT_SCOPE",
+      "historical_carrier": null,
+      "historical": {
+        "authority": "Byzantine Vardar seat before Nemanja's later gains",
+        "date_evidence": "earlier Byzantine administration; later Serbian seizure in the 1180–1190 interval and Byzantine recovery in the 1190 settlement in Fine",
+        "confidence": "medium-high opening continuity, exact conquest date unresolved",
+        "finding": "Keep the Byzantine seat. The date range for the later campaign does not justify assigning Skopje to Serbia at the opening or making the game field a statement about all of the Vardar valley.",
+        "sources": [
+          "OHR",
+          "FINE"
+        ]
+      },
+      "native_operation": null
+    },
+    {
+      "id": 287,
+      "current": {
+        "marker_actors": {
+          "imperial": [
+            {
+              "name": "Aleksios",
+              "owner_section": "byzantine_empire",
+              "sub_faction": null,
+              "role": "general",
+              "leader": false,
+              "point": [
+                2689,
+                944
+              ],
+              "units": [
+                {
+                  "type": "Southern Peasants",
+                  "experience": 0,
+                  "armour": 0,
+                  "weapon": 0
+                }
+              ],
+              "line": 1593,
+              "header": {
+                "bytes": 56,
+                "sha256": "c82e79f7ebcf83588528ee6bcb171f1276121574cb6bd5e62cba2783c929544d"
+              },
+              "actor_and_army": {
+                "bytes": 115,
+                "sha256": "6d089ca43ed1658928148b17e072a68fd53588e9437f62e69ee908d948df5d49"
+              }
+            }
+          ],
+          "editing": []
+        },
+        "historical_candidate_actor_witness": null,
+        "id": 287,
+        "region": "Ohrid_Province",
+        "settlement": "Ohrid",
+        "point": [
+          2689,
+          944
+        ],
+        "crosswalk_owner": "byzantine_empire",
+        "frontiers_certified": false,
+        "base_creator": "byzantine_empire",
+        "definition_line": 3215,
+        "definition_ordinal": 287,
+        "scenes": {
+          "imperial": {
+            "owner_section": "byzantine_empire",
+            "creator": "byzantine_empire",
+            "block_line": 328,
+            "block": {
+              "bytes": 196,
+              "sha256": "3f935694f84c198ba79625e52a89f36f7d372fe8123ca508c90b3927d6fff8b4"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 73
+          },
+          "editing": {
+            "owner_section": "byzantine_empire",
+            "creator": "byzantine_empire",
+            "block_line": 233,
+            "block": {
+              "bytes": 141,
+              "sha256": "16d816d03fd40ae14a6d55bd926401e42a54ea342f835c97c5fcd73952d08758"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 73
+          }
+        }
+      },
+      "decision": "RETAIN_SEAT_SCOPE",
+      "historical_carrier": null,
+      "historical": {
+        "authority": "Byzantine-held town with autocephalous Archbishopric of Ohrid",
+        "date_evidence": "Basil II's earlier institution; city remains Byzantine after the Asen revolt in the later 1180s",
+        "confidence": "high continuity at the seat",
+        "finding": "Keep Byzantine secular authority at Ohrid. The diocese spans multiple political spheres and is not a secular border or portable faction claim.",
+        "sources": [
+          "OHR",
+          "FINE"
+        ]
+      },
+      "native_operation": null
+    },
+    {
+      "id": 290,
+      "current": {
+        "marker_actors": {
+          "imperial": [
+            {
+              "name": "Grigorios",
+              "owner_section": "byzantine_empire",
+              "sub_faction": null,
+              "role": "general",
+              "leader": false,
+              "point": [
+                2722,
+                936
+              ],
+              "units": [
+                {
+                  "type": "Southern Peasants",
+                  "experience": 0,
+                  "armour": 0,
+                  "weapon": 0
+                }
+              ],
+              "line": 1793,
+              "header": {
+                "bytes": 57,
+                "sha256": "55f25c33de97bcf0e471ac7c3ac7212f351bf77a34d1706297f82c4a40b3efe0"
+              },
+              "actor_and_army": {
+                "bytes": 116,
+                "sha256": "4779623d72c75a506d4a93ae3dc222ee73e8ac26c5d4d831717a7bcf8dfe3596"
+              }
+            }
+          ],
+          "editing": []
+        },
+        "historical_candidate_actor_witness": null,
+        "id": 290,
+        "region": "Thessalonica_Province",
+        "settlement": "Thessalonica",
+        "point": [
+          2722,
+          936
+        ],
+        "crosswalk_owner": "byzantine_empire",
+        "frontiers_certified": false,
+        "base_creator": "byzantine_empire",
+        "definition_line": 3248,
+        "definition_ordinal": 290,
+        "scenes": {
+          "imperial": {
+            "owner_section": "byzantine_empire",
+            "creator": "byzantine_empire",
+            "block_line": 1233,
+            "block": {
+              "bytes": 203,
+              "sha256": "2c4e9be1b082c65262e3fcc4c94fdba9a936d2ee1a63260b48d02d5b8a5a0739"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 73
+          },
+          "editing": {
+            "owner_section": "byzantine_empire",
+            "creator": "byzantine_empire",
+            "block_line": 815,
+            "block": {
+              "bytes": 148,
+              "sha256": "9408c19025d1d8a75ffd4e6fe3bcc35e75f9d3aef016743abd64c9b7583404e3"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 73
+          }
+        }
+      },
+      "decision": "RETAIN_SEAT_SCOPE",
+      "historical_carrier": null,
+      "historical": {
+        "authority": "Byzantine Thessalonica before the Sicilian expedition",
+        "date_evidence": "secure Byzantine continuity into the 1185 siege, capture 24 August 1185 in Choniates edition",
+        "confidence": "high at the seat",
+        "finding": "Keep Byzantine ownership. Neither the temporary Sicilian occupation nor post-1204 Thessalonican formations belong in April 1180.",
+        "sources": [
+          "CH_1185",
+          "NEV",
+          "FINE"
+        ]
+      },
+      "native_operation": null
+    },
+    {
+      "id": 301,
+      "current": {
+        "marker_actors": {
+          "imperial": [
+            {
+              "name": "Alfonso",
+              "owner_section": "slave",
+              "sub_faction": "sicily",
+              "role": "general",
+              "leader": false,
+              "point": [
+                2668,
+                936
+              ],
+              "units": [
+                {
+                  "type": "Southern Peasants",
+                  "experience": 0,
+                  "armour": 0,
+                  "weapon": 0
+                }
+              ],
+              "line": 24235,
+              "header": {
+                "bytes": 75,
+                "sha256": "c63bfde062eb56d18120ed59c7a8e4c30b6779858ece11f6088f8a1e74df8122"
+              },
+              "actor_and_army": {
+                "bytes": 134,
+                "sha256": "f0474d09bc4350b65ef43650337975257b1f8d2c7fa4cfe4f8539871cfa8e40a"
+              }
+            }
+          ],
+          "editing": []
+        },
+        "historical_candidate_actor_witness": {
+          "section": "byzantine_empire",
+          "same_name_actors": []
+        },
+        "id": 301,
+        "region": "Vlore_Province",
+        "settlement": "Vlore",
+        "point": [
+          2668,
+          936
+        ],
+        "crosswalk_owner": "",
+        "frontiers_certified": false,
+        "base_creator": "sicily",
+        "definition_line": 3369,
+        "definition_ordinal": 301,
+        "scenes": {
+          "imperial": {
+            "owner_section": "slave",
+            "creator": "sicily",
+            "block_line": 8295,
+            "block": {
+              "bytes": 184,
+              "sha256": "ffdc83c2776ce633061994d4b7546099ea14d932c06df6e5742ba22700c1cd49"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "nonplayable",
+            "owner_scene_holding_count": 1152
+          },
+          "editing": null
+        }
+      },
+      "decision": "HOLD_CARRIER_REVIEW",
+      "historical_carrier": "byzantine_empire",
+      "historical": {
+        "authority": "Byzantine Valona at the named port is the best opening hypothesis",
+        "date_evidence": "imperial duke in 1155; named Venetian trade activity by around 1200",
+        "confidence": "moderate continuity, no exact opening officeholder",
+        "finding": "Review Byzantine authority at the port. The Sicilian creator/sub-faction and earlier Norman operations do not establish April Sicilian sovereignty. Editing has no corresponding settlement registration. Keep Alfonso and his stack at the current marker pending identity and provider review.",
+        "sources": [
+          "CURTA"
+        ]
+      },
+      "native_operation": null
+    },
+    {
+      "id": 302,
+      "current": {
+        "marker_actors": {
+          "imperial": [
+            {
+              "name": "Ammonios",
+              "owner_section": "byzantine_empire",
+              "sub_faction": null,
+              "role": "general",
+              "leader": false,
+              "point": [
+                2678,
+                920
+              ],
+              "units": [
+                {
+                  "type": "Southern Peasants",
+                  "experience": 0,
+                  "armour": 0,
+                  "weapon": 0
+                }
+              ],
+              "line": 1605,
+              "header": {
+                "bytes": 56,
+                "sha256": "8e9343b59a935b5c955454b33e2fda2a191fba663656b6c40e7d3cd878a3f889"
+              },
+              "actor_and_army": {
+                "bytes": 115,
+                "sha256": "81ed7251acbd32d87e42375baf8fc6f122c8eb178bd051871727a0938d014c17"
+              }
+            }
+          ],
+          "editing": []
+        },
+        "historical_candidate_actor_witness": null,
+        "id": 302,
+        "region": "Corfu_Province",
+        "settlement": "Corfu",
+        "point": [
+          2678,
+          920
+        ],
+        "crosswalk_owner": "byzantine_empire",
+        "frontiers_certified": false,
+        "base_creator": "venice",
+        "definition_line": 3380,
+        "definition_ordinal": 302,
+        "scenes": {
+          "imperial": {
+            "owner_section": "byzantine_empire",
+            "creator": "byzantine_empire",
+            "block_line": 388,
+            "block": {
+              "bytes": 196,
+              "sha256": "7fb635ee209abc61931f8b08970f9beb85a2a14cdc6c2d8d4ae7c32a25415177"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 73
+          },
+          "editing": {
+            "owner_section": "byzantine_empire",
+            "creator": "byzantine_empire",
+            "block_line": 272,
+            "block": {
+              "bytes": 141,
+              "sha256": "b34fdeabb4d0b1bebf37f500e567c490db5d9880847ccc7dadfebba8f2e0b4d8"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 73
+          }
+        }
+      },
+      "decision": "RETAIN_SEAT_SCOPE",
+      "historical_carrier": null,
+      "historical": {
+        "authority": "Byzantine Kerkyra after reconquest from Roger II's forces",
+        "date_evidence": "Manuel's recovery in 1149; separate Sicilian occupation in the 1185 campaign",
+        "confidence": "high continuity at the seat",
+        "finding": "Keep Byzantine control at the named seat. Earlier Venetian military aid or the Venetian creator field is distinct from governing authority.",
+        "sources": [
+          "CH_CORFU",
+          "FINE",
+          "CH_1185"
+        ]
+      },
+      "native_operation": null
+    }
+  ],
+  "native_changes": [],
+  "native_test": "NOT_RUN"
+}
