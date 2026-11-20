@@ -1,0 +1,90 @@
+{
+  "schema": "dlva-campaigns-opening-gate/1",
+  "alpha19": {
+    "commit": "08261b98738dd7fb27c71dc66146891896e8f9cc",
+    "tree": "305b76f457577bbed283fee27ccebec7a437ad9b"
+  },
+  "alpha10": {
+    "commit": "01d804f193709a27fc9eb9ed46504951448547c1",
+    "tree": "03b9f76f07cc7681a87153aa68b48288a5824464"
+  },
+  "design": {
+    "date": "1180-04-14",
+    "calendar": "Julian",
+    "status": "OFFLINE_PREVIEW_ONLY",
+    "first_boundary": "1180-07-01"
+  },
+  "haddington": {
+    "date": "1180-03-30",
+    "status": "OPENING_CONTEXT_ONLY"
+  },
+  "selected_native_source": {
+    "campaign": "imperial_campaign",
+    "opening": "Summer 1180",
+    "time_scale": "0.50",
+    "engine_opening_day": null
+  },
+  "native_qualification_this_gate": "NOT_RUN",
+  "inputs": {
+    "calendar": {
+      "commit": "08261b98738dd7fb27c71dc66146891896e8f9cc",
+      "path": "preview/systems/fixed-quarter-calendar-v1/fixed_quarter_calendar.py",
+      "bytes": 4776,
+      "sha256": "68f5ff89f148aa505567e374817283e01fa0fd8a93865044c8fbdf5192c7930a"
+    },
+    "calendar_contract": {
+      "commit": "08261b98738dd7fb27c71dc66146891896e8f9cc",
+      "path": "preview/systems/fixed-quarter-calendar-v1/CONTRACT.json",
+      "bytes": 2597,
+      "sha256": "b0b624411db1b6a6992d3e93f15637e69041675e95b689b4210f1bc7ef183817"
+    },
+    "calendar_tests": {
+      "commit": "08261b98738dd7fb27c71dc66146891896e8f9cc",
+      "path": "preview/systems/fixed-quarter-calendar-v1/test_fixed_quarter_calendar.py",
+      "bytes": 9875,
+      "sha256": "051596d4120d1e5e84db60fe109dc3084437aedea5a31d8fc1520343889cab05"
+    },
+    "haddington": {
+      "commit": "08261b98738dd7fb27c71dc66146891896e8f9cc",
+      "path": "reports/dlva-cycle9/campaigns-scotland-haddington-v1/OPENING.json",
+      "bytes": 4599,
+      "sha256": "80382650998ce8b73ab1b3ecda80e48d9699dba681afc943823c1a196cfe3821"
+    },
+    "june_control": {
+      "commit": "08261b98738dd7fb27c71dc66146891896e8f9cc",
+      "path": "config/dlva-1180-opening-reference.json",
+      "bytes": 869,
+      "sha256": "2368daeb1ca7f36593e242bfbb8372b4643933d11798d83225b8e914576d5d08"
+    },
+    "baseline": {
+      "commit": "08261b98738dd7fb27c71dc66146891896e8f9cc",
+      "path": "CURRENT-SOURCE-BASELINE.json",
+      "bytes": 78428,
+      "sha256": "cfb5b44438688b9e648977725af41a1926e70f820aa070824d2101d6b21dcaf9"
+    },
+    "provider_map": {
+      "commit": "08261b98738dd7fb27c71dc66146891896e8f9cc",
+      "path": "reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json",
+      "bytes": 20526,
+      "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7"
+    },
+    "current_scene": {
+      "commit": "08261b98738dd7fb27c71dc66146891896e8f9cc",
+      "path": "authoring/current-source36/data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+      "bytes": 536290,
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    },
+    "tested_scene": {
+      "commit": "01d804f193709a27fc9eb9ed46504951448547c1",
+      "path": "authoring/current-source36/data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+      "bytes": 536290,
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    }
+  },
+  "prior_native_receipt": {
+    "commit": "4c4bcb54bbc465da6b67d4a7dbd8eb199e62763a",
+    "path": "reports/alpha11/FREEZE-CHECKPOINT.md",
+    "bytes": 4565,
+    "sha256": "a837702a363250e7c5043385fbd5cdae55e2d245f47fc16a945f5c1ecb741b88"
+  }
+}

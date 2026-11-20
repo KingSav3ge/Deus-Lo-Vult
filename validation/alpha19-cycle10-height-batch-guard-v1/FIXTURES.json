@@ -1,0 +1,63 @@
+{
+  "scope": "Synthetic physical bytes only. The two named cases reuse MSI centre words and incident class counts; all surrounding heights and illustrative RGBs are synthetic.",
+  "logical_dimensions": [5, 5],
+  "fixtures": [
+    {
+      "id": "no_op",
+      "raw_bottom_xy": [5, 5],
+      "before_hex": "0000a041",
+      "after_hex": "0000a041",
+      "surrounding_a_and_candidate_hex": "0000a041",
+      "sea_tiles_raw_bottom_xy": [],
+      "expected_status": "NO_OP",
+      "required_reasons": []
+    },
+    {
+      "id": "inland_gradient_pass",
+      "raw_bottom_xy": [5, 5],
+      "before_hex": "0000f041",
+      "after_hex": "0000a041",
+      "surrounding_a_and_candidate_hex": "0000a041",
+      "sea_tiles_raw_bottom_xy": [],
+      "expected_status": "PASS",
+      "required_reasons": []
+    },
+    {
+      "id": "salalah_coast_proxy",
+      "raw_bottom_xy": [4, 4],
+      "before_hex": "203c22c4",
+      "after_hex": "1b56b245",
+      "surrounding_a_and_candidate_hex": "203c22c4",
+      "sea_tiles_raw_bottom_xy": [[1, 1], [2, 1], [1, 2]],
+      "expected_status": "REJECT",
+      "required_reasons": ["UNAPPROVED_SIGN_FLIP", "AUTHORED_WATER_OR_COAST", "COAST_BRIDGE_RISK"],
+      "msi_observed": {
+        "raw_bottom_xy": [6552, 1034],
+        "hgt_byte_offset": 28155152,
+        "incident_land_tiles": 1,
+        "incident_sea_tiles": 3,
+        "A_word_le_hex": "203c22c4",
+        "full_R_word_le_hex": "1b56b245"
+      }
+    },
+    {
+      "id": "huallaga_basin_proxy",
+      "raw_bottom_xy": [5, 4],
+      "before_hex": "6d859e45",
+      "after_hex": "6dcb5f43",
+      "surrounding_a_and_candidate_hex": "6d859e45",
+      "sea_tiles_raw_bottom_xy": [],
+      "expected_status": "REJECT",
+      "required_reasons": ["EDGE_STEP_INCREASE", "BELOW_BASELINE_STENCIL_MIN"],
+      "msi_observed": {
+        "raw_bottom_xy": [2519, 114],
+        "hgt_byte_offset": 3111340,
+        "incident_land_tiles": 2,
+        "incident_sea_tiles": 0,
+        "incident_land_relationship": "same district",
+        "A_word_le_hex": "6d859e45",
+        "full_R_word_le_hex": "6dcb5f43"
+      }
+    }
+  ]
+}
