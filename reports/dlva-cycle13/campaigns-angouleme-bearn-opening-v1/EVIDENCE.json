@@ -1,0 +1,170 @@
+{
+  "schema": "dlva-campaigns-angouleme-bearn-opening-evidence/1",
+  "baseline": {
+    "ref": "refs/heads/codex/alpha112-source-sync-20261120",
+    "commit": "2680a7bd04a8f8e53c16a2bc352f2f71a015b2d3",
+    "tree": "094bc3ef0eed888ea6a351678b02c3e861271148"
+  },
+  "opening": {
+    "design_day": "1180-04-14",
+    "calendar": "Julian",
+    "selected_scene": "start_date 1180 summer",
+    "native_preview_admitted": false
+  },
+  "inherited_readset_count": 10,
+  "selected_input_pins": {
+    "reports/dlva-cycle12/campaigns-western-opening-sweep-v1/HANDOFF.md": {
+      "bytes": 9836,
+      "sha256": "f76b817bff8e858cb4c9679341b67e97f09c4a2567c8e1539e0c88d2941af61a"
+    },
+    "reports/dlva-cycle12/campaigns-western-opening-sweep-v1/SOURCE.json": {
+      "bytes": 5858,
+      "sha256": "954b0a43da13a94963a4ce484df9c45bacf690eca0d82ce9ef8b31a5cd36c0b5"
+    },
+    "reports/dlva-cycle12/campaigns-western-opening-sweep-v1/verify.py": {
+      "bytes": 6478,
+      "sha256": "70282637c5a8fd0131b1d805ff0a23f4622988c43d55bf8d6aa64e8206da22b2"
+    },
+    "preview/systems/fixed-quarter-calendar-v1/CONTRACT.json": {
+      "bytes": 2597,
+      "sha256": "b0b624411db1b6a6992d3e93f15637e69041675e95b689b4210f1bc7ef183817"
+    },
+    "authoring/current-source36/data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+      "bytes": 536290,
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    },
+    "RUNTIME-REGION-CROSSWALK.json": {
+      "bytes": 1096498,
+      "sha256": "2ff14bfaf732423d78d0412df0fca894049aa1274f654e8a6745570bf5db5283"
+    }
+  },
+  "rows": [
+    {
+      "source_row": {
+        "stable_id": 73,
+        "region": "Angoumois_Province",
+        "seat": "Angouleme",
+        "current_caption": "Angoumois_Province",
+        "current_seat_caption": "Angouleme",
+        "scene_and_crosswalk_owner": "france",
+        "base_definition_creator": "france",
+        "native_definition_ordinal": 73,
+        "settlement_source_span": {
+          "bytes": 190,
+          "sha256": "87a72e9d78071a4a2aef4aeb250ffca03de5d748e92b6bc5147b1b13a1821679"
+        }
+      },
+      "opening_ownership_review": "HOLD",
+      "superior_authority": {
+        "witness": "gesta",
+        "date": "after Pentecost 1179",
+        "scope": "Richard obtained surrender of Angoulême and Montignac during the campaign."
+      },
+      "local_authority": {
+        "witness": "baignes",
+        "date": "1178–1181 editorial bracket",
+        "scope": "Count Wlgrin remitted specific dues from his hall at Angoulême."
+      },
+      "remaining": "Contemporary seat and fortress custody at the opening; separate province-wide evidence.",
+      "later_event_research": {
+        "witness": "vigeois",
+        "historical_date_julian": "1181-06-29",
+        "scope": "Wlgrin's death and ensuing dispute",
+        "status": "historical evidence only, no trigger or actor binding"
+      }
+    },
+    {
+      "source_row": {
+        "stable_id": 83,
+        "region": "Bearn_Province",
+        "seat": "Pau",
+        "current_caption": "Bearn_Province",
+        "current_seat_caption": "Pau",
+        "scene_and_crosswalk_owner": "england",
+        "base_definition_creator": "france",
+        "native_definition_ordinal": 83,
+        "settlement_source_span": {
+          "bytes": 187,
+          "sha256": "4e48b36db900a56e981088b7cc9b8981277538c7769f91c7ace7e00b42c5237e"
+        }
+      },
+      "opening_ownership_review": "HOLD",
+      "superior_authority": {
+        "witness": "marca",
+        "date": "1170-04-30 Julian",
+        "scope": "Marie of Béarn's Jaca homage to Alfonso II for specific inherited interests with reciprocal obligations."
+      },
+      "local_authority": {
+        "witness": "marca",
+        "date": "February 1177; 1178; Pau act undated",
+        "scope": "Local viscountal rule, a dated wardship witness, and a court gathering at the castle of Pau."
+      },
+      "remaining": "No directly inspected 1179–1181 Pau custody record; no opening wardship endpoint; no territory-wide authority inference.",
+      "later_homage": {
+        "witness": "marca",
+        "narrative_year": 1181,
+        "instrument_spanish_era": 1225,
+        "instrument_incarnation_year": 1186,
+        "era_converted_year": 1187,
+        "status": "later context, excluded from opening"
+      }
+    }
+  ],
+  "public_reference_access": {
+    "gesta": {
+      "locator": "Anonymous, Gesta regis Henrici Secundi, ed. Stubbs (1867), vol. I pp. 212–213; pp. 120–121 earlier episode",
+      "access": "digitized edition OCR read",
+      "url": "https://archive.org/download/anon77_zxcvbnm4_GRHS/GRHS_djvu.txt",
+      "consulted_copy": {
+        "bytes": 1032020,
+        "sha256": "fa586b287e1eb36359df8e34daaf51272ac50c25f01692c0168b232ed8b9a06f"
+      }
+    },
+    "baignes": {
+      "locator": "Cholet, Baignes cartulary (1868), act DVIII pp. 208–209",
+      "access": "digitized edition OCR read",
+      "url": "https://archive.org/download/cartulairedelab02abbgoog/cartulairedelab02abbgoog_djvu.txt",
+      "consulted_copy": {
+        "bytes": 954706,
+        "sha256": "152cee2bb7109bf9107492d927e71cbdcebf03460bb95e98c62a68b725690e79"
+      }
+    },
+    "vigeois": {
+      "locator": "Geoffroy de Vigeois, RHGF XII, ch. 72 pp. 448–449",
+      "access": "readable partial Latin transcription, complete relevant clause",
+      "url": "https://www.guyenne.fr/ArchivesPerigord/Varia1/Documents/Gaufredi_Vosiensis1.htm"
+    },
+    "marca": {
+      "locator": "Marca, Histoire de Béarn (1640), book VI pp. 470–472; ch. VII pp. 489–490; ch. VIII pp. 490–493",
+      "access": "printed Latin instruments and excerpts, OCR and scan layout",
+      "url": "https://archive.org/download/bub_gb_kHwwrKp4JkAC/bub_gb_kHwwrKp4JkAC_djvu.txt",
+      "consulted_copy": {
+        "bytes": 3889146,
+        "sha256": "1fdede35db913f958559a8ea22559179eccaefd1e1f6a3a1fa47922948e298d8"
+      },
+      "checked_printed_pages": {
+        "489": {
+          "url": "https://archive.org/details/bub_gb_kHwwrKp4JkAC/page/n503/mode/2up",
+          "bytes": 575737,
+          "sha256": "1c8753eaa84de320568c75e05cab8e46517f260068a36a256211e6777ed4218f"
+        },
+        "490": {
+          "url": "https://archive.org/details/bub_gb_kHwwrKp4JkAC/page/n504/mode/2up",
+          "bytes": 530101,
+          "sha256": "db0f38c70a897339ee3c0536c992cb592bb87efcd09e9e0456de2585476a2d2f"
+        },
+        "493": {
+          "url": "https://archive.org/details/bub_gb_kHwwrKp4JkAC/page/n507/mode/2up",
+          "bytes": 522816,
+          "sha256": "1ccb24b4675949f02d19dcec924991a4ab608a6862e32fe80dfd50177595b26f"
+        }
+      }
+    },
+    "shideler": {
+      "locator": "Shideler, The Montcadas, ch. 5 pp. 132–133 nn. 76–78",
+      "access": "readable scholarly citation and interpretation, no underlying 1180 Gabarret document inspected",
+      "url": "https://www.academia.edu/69773358/A_Medieval_Catalan_Noble_Family_The_Montcadas_1000_1230"
+    }
+  },
+  "proposed_native_mutations": []
+}

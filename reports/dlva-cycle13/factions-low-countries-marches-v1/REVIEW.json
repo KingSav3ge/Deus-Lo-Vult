@@ -1,0 +1,817 @@
+{
+  "schema": "dlva-factions-low-countries-marches/1",
+  "base": {
+    "commit": "2680a7bd04a8f8e53c16a2bc352f2f71a015b2d3",
+    "tree": "094bc3ef0eed888ea6a351678b02c3e861271148",
+    "ref": "codex/alpha112-source-sync-20261120"
+  },
+  "status": "HELD_EVIDENCE_ONLY_HEIGHT_FIRST",
+  "inputs": {
+    "CURRENT-BUILD.json": {
+      "bytes": 78428,
+      "sha256": "cfb5b44438688b9e648977725af41a1926e70f820aa070824d2101d6b21dcaf9"
+    },
+    "RUNTIME-REGION-CROSSWALK.json": {
+      "bytes": 1096498,
+      "sha256": "2ff14bfaf732423d78d0412df0fca894049aa1274f654e8a6745570bf5db5283"
+    },
+    "authoring/current-source36/data/descr_sm_factions.txt": {
+      "bytes": 82470,
+      "sha256": "438c9523b3b3d6d3cb3a5a9eb27188bdb85db8bafdd8b6d815ccb69f5c3c1fa4"
+    },
+    "authoring/current-source36/data/world/maps/base/descr_regions.txt": {
+      "bytes": 473920,
+      "sha256": "f7ef914f8dc8a77733356791dc3a00c5ca4cb22a2c545e73f536896cfa51fc82"
+    },
+    "authoring/current-source36/data/world/maps/campaign/Ascendance_Editing/descr_strat.txt": {
+      "bytes": 72091,
+      "sha256": "0de1582081d44153ef80f0810cfb8c85d402b32ec18a52b7cd0d7cbaea539fa8"
+    },
+    "authoring/current-source36/data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+      "bytes": 536290,
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    },
+    "reports/dlva-cycle11/factions-regional-sweep-v1/SWEEP.json": {
+      "bytes": 23116,
+      "sha256": "a1eb3dab29b19f1b6dfca46087f78b5552418b64f807f51d17fcfd8f3139d3fd"
+    },
+    "reports/dlva-cycle12/campaigns-western-opening-sweep-v1/SOURCE.json": {
+      "bytes": 5858,
+      "sha256": "954b0a43da13a94963a4ce484df9c45bacf690eca0d82ce9ef8b31a5cd36c0b5"
+    },
+    "tools/validate_settlement_cores.py": {
+      "bytes": 9794,
+      "sha256": "8bc56101712bb1e774e495e8348bce4e922c72c59b73126b4e08125e3e4da587"
+    }
+  },
+  "coverage": {
+    "active_total": 1618,
+    "first_partition": 41,
+    "western_france_partition": 8,
+    "new_partition": 12,
+    "distinct_in_three_partitions": 61,
+    "remaining_outside_three_partitions": 1557
+  },
+  "dedicated_literal_keys_absent": [
+    "brabant",
+    "champagne",
+    "groningen",
+    "hainaut",
+    "liege",
+    "metz",
+    "nijmegen",
+    "tournai",
+    "trier",
+    "utrecht"
+  ],
+  "sources": {
+    "LI": {
+      "url": "https://www.diplomata-belgica.be/charter_details_en.php?dibe_id=2536",
+      "read": "DiBe 2536, 1176, catalogue regest and date. Rudolf of Zähringen confirms donations as bishop of Liège. Recorded as a copy."
+    },
+    "LI2": {
+      "url": "https://www.diplomata-belgica.be/charter_details_en.php?dibe_id=2540",
+      "read": "DiBe 2540, 1182. The bishop records a quitclaim for Clermont-lez-Walcourt. It provides later continuity and circumscribed rights."
+    },
+    "BR": {
+      "url": "https://www.persee.fr/doc/bcrh_0001-415x_1977_num_143_1_1417",
+      "read": "Van Caenegem and Milis, critical edition of Philip of Alsace's Grote Keure for Ghent and Bruges, 1165–1177, pp. 207–257. Read the edition's introductory dating and scope."
+    },
+    "HA": {
+      "url": "https://www.diplomata-belgica.be/charter_details_fr.php?dibe_id=12340",
+      "read": "DiBe 12340, November 1180, catalogue regest. Baldwin V acts in his own title as count of Hainaut and confirms a donation to Aulne. Confirmation is after both opening reference dates."
+    },
+    "HA2": {
+      "url": "https://www.diplomata-belgica.be/charter_details_fr.php?dibe_id=3022",
+      "read": "DiBe 3022, Aniche and Valenciennes. Distinct roles for Baldwin V and Philip of Alsace. The catalogue prefers March 1180, as written, and records a March 1181 new-style alternative. Treat the attestation as supporting distinct roles without using it to anchor an exact opening-day change."
+    },
+    "AN": {
+      "url": "https://www.diplomata-belgica.be/charter_details_en.php?dibe_id=3661",
+      "read": "DiBe 3661, Brussels, preferred editorial dating 1179. Godfrey of Louvain gives Brussels, its castle and other holdings to Henry for Matilda's dower, under an agreement with Philip of Flanders. Read the Latin grant and catalogue. It does not name Antwerp."
+    },
+    "RE": {
+      "url": "https://caro.huma-num.fr/corpus/France/Philippe_2/47a",
+      "read": "CARo Philippe II no. 47, 1182. Philip calls Guillaume his uncle and archbishop of Reims, and confirms a specific grant at Boissy. Read the edition; original lost. Corroborates separate roles without a complete urban tenure proof."
+    },
+    "RE2": {
+      "url": "https://academic.oup.com/histres/article/97/275/1/7334468",
+      "read": "Specialist article on the 1179 coronation of Philip Augustus. Read accessible search excerpt for the pre-opening co-kingship context; full open timed out or redirected. The article is corroboration only."
+    },
+    "ME": {
+      "url": "https://www.deutsche-biographie.de/ppn102468230.html",
+      "read": "Neue Deutsche Biographie entry Bertram, read full relevant biographical paragraph. Places Bertram as bishop of Metz no later than January 1180 with Barbarossa's support, and separately describes municipal administration. Attempted Telma charter 141651 returned 403 and was not used."
+    },
+    "TR": {
+      "url": "https://www.deutsche-biographie.de/sfz1299.html#adbcontent",
+      "read": "ADB Arnold I, read appointment in 1169 and death in 1183, and the account of his relations with Frederick I. Cites the Gesta Treverorum; the underlying edition was not independently collated."
+    },
+    "GR": {
+      "url": "https://www.deverhalenvangroningen.nl/alle-verhalen/groninger-ijkpunt-5-de-villa-gruoninga-het-begin-van-stad",
+      "read": "Local public-history interpretation and photograph locator RHC Groninger Archieven 1759-93. Henry III's 1040 grant to Utrecht is cited for Groningen and its rights. D H III 45 p. 55 was located in the edition index, but the full text was not collated and exact 1180 exercise remains open."
+    },
+    "UT": {
+      "url": "https://hetutrechtsarchief.nl/over-ons/nieuws/stadsdag-2-juni",
+      "read": "Utrecht municipal archive description of the surviving 1122 civic and toll privileges under Henry V. Read the institutional description; the companion PDF was unavailable. The privilege evidence is earlier than 1180."
+    },
+    "NI": {
+      "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/395952",
+      "read": "Dutch national monuments archaeology register, relevant paragraphs on early Roman occupation and the Staufen castle completed under Frederick Barbarossa in 1166. This is physical/site evidence, not a comprehensive ownership charter."
+    },
+    "NI2": {
+      "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/31192",
+      "read": "Valkhof monument record, relevant surviving structures and medieval phases, supporting the site distinction."
+    },
+    "TO": {
+      "url": "https://caro.huma-num.fr/corpus/France/Philippe_2/224a",
+      "read": "CARo Philippe II no. 224, January to April 1188. Read the grant of commune to Tournai's burgesses and its reference to pre-existing customs. Earliest edition transmission noted is a 1204 copy; original lost. The grant itself is later."
+    },
+    "TO2": {
+      "url": "https://connaitrelawallonie.wallonie.be/histoire-et-symboles/histoire/atlas-historique/tournai-et-le-tournaisis-1188-1513",
+      "read": "Walloon historical atlas maps the later development from 1188. Useful as a control against backdating the later arrangement."
+    }
+  },
+  "rows": [
+    {
+      "id": 50,
+      "claim": "Bishop Rudolf of Zähringen exercised distinct episcopal authority at Liège.",
+      "confidence": "high for episcopal office and documented jurisdiction; no polygon confidence",
+      "decision": "HOLD_AUTHORITY_CONFLICT",
+      "correction": "Replace the assumption of Flemish comital rule in review notes with Liège episcopal authority in the imperial sphere. A distinct native or umbrella representation requires a later decision.",
+      "sources": [
+        "LI",
+        "LI2"
+      ],
+      "current": {
+        "id": 50,
+        "region": "Liege_Province",
+        "settlement": "Liege",
+        "point": [
+          2412,
+          1112
+        ],
+        "crosswalk_owner": "flanders",
+        "frontiers_certified": false,
+        "base_creator": "holy_roman_empire",
+        "definition_line": 556,
+        "definition_ordinal": 50,
+        "scenes": {
+          "imperial": {
+            "owner_section": "flanders",
+            "creator": "flanders",
+            "block_line": 2962,
+            "block": {
+              "bytes": 188,
+              "sha256": "3e6a3a567e58caa8da3cba4315f4c72fb4ecf6179231d5d95af49149497f24d4"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 8
+          },
+          "editing": {
+            "owner_section": "flanders",
+            "creator": "flanders",
+            "block_line": 1579,
+            "block": {
+              "bytes": 133,
+              "sha256": "2e9bbf44edaf35a7bd3d3a840dfec302338854473190337e0cca6d3611ff3c6c"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 8
+          }
+        }
+      },
+      "native_change": null,
+      "proposed_native_owner": null
+    },
+    {
+      "id": 51,
+      "claim": "Philip of Alsace exercised comital legal authority at Bruges alongside urban institutions.",
+      "confidence": "high at the city and for the granted law; boundary uncertified",
+      "decision": "RETAIN_AT_CURRENT_SCOPE",
+      "correction": "Retain the Flemish carrier and annotate the distinct civic jurisdiction shown by the Grote Keure.",
+      "sources": [
+        "BR"
+      ],
+      "current": {
+        "id": 51,
+        "region": "Flanders_Province",
+        "settlement": "Bruges",
+        "point": [
+          2377,
+          1122
+        ],
+        "crosswalk_owner": "flanders",
+        "frontiers_certified": false,
+        "base_creator": "france",
+        "definition_line": 567,
+        "definition_ordinal": 51,
+        "scenes": {
+          "imperial": {
+            "owner_section": "flanders",
+            "creator": "flanders",
+            "block_line": 2882,
+            "block": {
+              "bytes": 191,
+              "sha256": "6d44411fb15b329fd5cb776d1f59c17a24304db44c5fc0ddf8dd7501e702b0fd"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 8
+          },
+          "editing": {
+            "owner_section": "flanders",
+            "creator": "flanders",
+            "block_line": 1529,
+            "block": {
+              "bytes": 136,
+              "sha256": "ac30b74a345697601a9b7ef08bd796f258ba3bcf7a3bda5e57e3d55ca912bbca"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 8
+          }
+        }
+      },
+      "native_change": null,
+      "proposed_native_owner": null
+    },
+    {
+      "id": 52,
+      "claim": "Baldwin V's Hainaut and Philip of Alsace's Flanders were distinct comital authorities in 1180.",
+      "confidence": "high for distinct titles and documented functions; near-year records postdate opening",
+      "decision": "HOLD_AUTHORITY_CONFLICT",
+      "correction": "Record Hainaut separately in historical review. Resolve the gameplay aggregate without treating dynastic ties or the later succession as a shared opening owner.",
+      "sources": [
+        "HA",
+        "HA2"
+      ],
+      "current": {
+        "id": 52,
+        "region": "Hainaut_Province",
+        "settlement": "Mons",
+        "point": [
+          2391,
+          1108
+        ],
+        "crosswalk_owner": "flanders",
+        "frontiers_certified": false,
+        "base_creator": "holy_roman_empire",
+        "definition_line": 578,
+        "definition_ordinal": 52,
+        "scenes": {
+          "imperial": {
+            "owner_section": "flanders",
+            "creator": "flanders",
+            "block_line": 2930,
+            "block": {
+              "bytes": 190,
+              "sha256": "98b54542af9d9737e0c11879e6aa39e82dd37afc52e041348b34a16fb5a18ee2"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 8
+          },
+          "editing": {
+            "owner_section": "flanders",
+            "creator": "flanders",
+            "block_line": 1559,
+            "block": {
+              "bytes": 135,
+              "sha256": "005244e9d7f6be2619f6a0c8dc01ab8b55fb3d99258b7ebc082645ac0a7c46da"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 8
+          }
+        }
+      },
+      "native_change": null,
+      "proposed_native_owner": null
+    },
+    {
+      "id": 53,
+      "claim": "The dower convention distinguishes Brabant/Louvain dynastic authority from Flanders. Its specified grants do not bind Antwerp.",
+      "confidence": "high for distinct principals; indirect for Antwerp and insufficient for the mask",
+      "decision": "HOLD_LOCAL_TENURE",
+      "correction": "Qualify the Antwerp/Brabant seat with direct margravial, urban or other local acts before selecting any change.",
+      "sources": [
+        "AN"
+      ],
+      "current": {
+        "id": 53,
+        "region": "Brabant_Province",
+        "settlement": "Antwerp",
+        "point": [
+          2393,
+          1122
+        ],
+        "crosswalk_owner": "flanders",
+        "frontiers_certified": false,
+        "base_creator": "holy_roman_empire",
+        "definition_line": 589,
+        "definition_ordinal": 53,
+        "scenes": {
+          "imperial": {
+            "owner_section": "flanders",
+            "creator": "flanders",
+            "block_line": 2898,
+            "block": {
+              "bytes": 190,
+              "sha256": "b99ff98f1596e688842590d7a95b67ab73ade57f2ae35dbe8d83737144179ab6"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 8
+          },
+          "editing": {
+            "owner_section": "flanders",
+            "creator": "flanders",
+            "block_line": 1539,
+            "block": {
+              "bytes": 135,
+              "sha256": "3d6822376ea751257fbc558ad04f0d08c28da8ae4d4485d1448594b5ad4cecec"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 8
+          }
+        }
+      },
+      "native_change": null,
+      "proposed_native_owner": null
+    },
+    {
+      "id": 54,
+      "claim": "Reims has a distinct archiepiscopal authority in the Capetian sphere. The act confirming Guillaume's grant concerns a particular holding.",
+      "confidence": "high for the office/sphere; medium for relating the evidence to local 1180 temporal limits",
+      "decision": "HOLD_AUTHORITY_CONFLICT",
+      "correction": "Separate Reims from an assumed Flemish comital claim and from the wider County of Champagne. Establish urban and archiepiscopal rights before choosing a playable aggregate.",
+      "sources": [
+        "RE",
+        "RE2"
+      ],
+      "current": {
+        "id": 54,
+        "region": "Champagne_Province",
+        "settlement": "Reims",
+        "point": [
+          2399,
+          1088
+        ],
+        "crosswalk_owner": "flanders",
+        "frontiers_certified": false,
+        "base_creator": "france",
+        "definition_line": 600,
+        "definition_ordinal": 54,
+        "scenes": {
+          "imperial": {
+            "owner_section": "flanders",
+            "creator": "flanders",
+            "block_line": 2914,
+            "block": {
+              "bytes": 192,
+              "sha256": "c170efb64ce5a4caef777d13c08c68199d1d79352aa3db0cbf78267677c180c3"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 8
+          },
+          "editing": {
+            "owner_section": "flanders",
+            "creator": "flanders",
+            "block_line": 1549,
+            "block": {
+              "bytes": 137,
+              "sha256": "61719feb6cc33cecf7fe232e9daa396d46005557061f54bc36d4bfd196087cc5"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 8
+          }
+        }
+      },
+      "native_change": null,
+      "proposed_native_owner": null
+    },
+    {
+      "id": 181,
+      "claim": "Bishop Bertram is attested at Metz by the opening; imperial backing and local civic administration are separate.",
+      "confidence": "high for documented office chronology in specialist reference; local boundaries unproved",
+      "decision": "RETAIN_AT_CURRENT_SCOPE",
+      "correction": "Retain the imperial umbrella as an aggregate and annotate episcopal/local administration.",
+      "sources": [
+        "ME"
+      ],
+      "current": {
+        "id": 181,
+        "region": "Metz_Province",
+        "settlement": "Metz",
+        "point": [
+          2429,
+          1086
+        ],
+        "crosswalk_owner": "holy_roman_empire",
+        "frontiers_certified": false,
+        "base_creator": "holy_roman_empire",
+        "definition_line": 2029,
+        "definition_ordinal": 181,
+        "scenes": {
+          "imperial": {
+            "owner_section": "holy_roman_empire",
+            "creator": "holy_roman_empire",
+            "block_line": 3706,
+            "block": {
+              "bytes": 196,
+              "sha256": "d928878c40590ace30d196d67194a98578c00c18fabc841963544c93cd25a737"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 47
+          },
+          "editing": {
+            "owner_section": "holy_roman_empire",
+            "creator": "holy_roman_empire",
+            "block_line": 1972,
+            "block": {
+              "bytes": 141,
+              "sha256": "19e040ead1be6e6a650b1665d71b0c6cc743ccd90c3ea66c09d5bcbff228f394"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 47
+          }
+        }
+      },
+      "native_change": null,
+      "proposed_native_owner": null
+    },
+    {
+      "id": 182,
+      "claim": "Archbishop Arnold I held the Trier see from 1169 to 1183 and was associated with Frederick I.",
+      "confidence": "high for incumbent and broad imperial sphere; no polygon confidence",
+      "decision": "RETAIN_AT_CURRENT_SCOPE",
+      "correction": "Retain the imperial umbrella and annotate separate archiepiscopal tenure.",
+      "sources": [
+        "TR"
+      ],
+      "current": {
+        "id": 182,
+        "region": "Trier_Province",
+        "settlement": "Trier",
+        "point": [
+          2436,
+          1088
+        ],
+        "crosswalk_owner": "holy_roman_empire",
+        "frontiers_certified": false,
+        "base_creator": "holy_roman_empire",
+        "definition_line": 2040,
+        "definition_ordinal": 182,
+        "scenes": {
+          "imperial": {
+            "owner_section": "holy_roman_empire",
+            "creator": "holy_roman_empire",
+            "block_line": 3690,
+            "block": {
+              "bytes": 197,
+              "sha256": "c6ead53e928739ff8ce99e4f97e759e42ab5cdb5146ac781fde8347411759aeb"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 47
+          },
+          "editing": {
+            "owner_section": "holy_roman_empire",
+            "creator": "holy_roman_empire",
+            "block_line": 1962,
+            "block": {
+              "bytes": 142,
+              "sha256": "c40018863e3a978975a0e90a26381053496c67324cbcefacb7f4d91c74a8c02c"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 47
+          }
+        }
+      },
+      "native_change": null,
+      "proposed_native_owner": null
+    },
+    {
+      "id": 190,
+      "claim": "Groningen has an earlier documented Utrecht ecclesiastical claim. The exact exercise of the rights at 1180 is unresolved.",
+      "confidence": "high for the existence of the 1040 grant; low for opening exercise or entire district",
+      "decision": "HOLD_LOCAL_TENURE",
+      "correction": "Flag the Flemish carrier for review and obtain nearer-opening evidence on episcopal, prefectural and local authority. No inferred Utrecht or imperial transfer.",
+      "sources": [
+        "GR"
+      ],
+      "current": {
+        "id": 190,
+        "region": "Groningen_Province",
+        "settlement": "Groningen",
+        "point": [
+          2408,
+          1155
+        ],
+        "crosswalk_owner": "flanders",
+        "frontiers_certified": false,
+        "base_creator": "holy_roman_empire",
+        "definition_line": 2128,
+        "definition_ordinal": 190,
+        "scenes": {
+          "imperial": {
+            "owner_section": "flanders",
+            "creator": "flanders",
+            "block_line": 2994,
+            "block": {
+              "bytes": 192,
+              "sha256": "7daa3c9520e6b680a8d4f8b085cba9cd4e012b9074da8e1383ef9247043332c7"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 8
+          },
+          "editing": {
+            "owner_section": "flanders",
+            "creator": "flanders",
+            "block_line": 1599,
+            "block": {
+              "bytes": 137,
+              "sha256": "6c318707822b8ec564602209ed808db1ccf2c795220c14f3793d940ddaaa1310"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 8
+          }
+        }
+      },
+      "native_change": null,
+      "proposed_native_owner": null
+    },
+    {
+      "id": 191,
+      "claim": "Utrecht contains local episcopal and civic authorities within the imperial sphere.",
+      "confidence": "high for earlier civic privilege under imperial authority; medium for precise 1180 balance",
+      "decision": "RETAIN_AT_CURRENT_SCOPE",
+      "correction": "Retain the imperial umbrella and keep bishop and town rights distinct. No inference to all Utrecht claims elsewhere.",
+      "sources": [
+        "UT"
+      ],
+      "current": {
+        "id": 191,
+        "region": "Utrecht_Province",
+        "settlement": "Utrecht",
+        "point": [
+          2396,
+          1136
+        ],
+        "crosswalk_owner": "holy_roman_empire",
+        "frontiers_certified": false,
+        "base_creator": "holy_roman_empire",
+        "definition_line": 2139,
+        "definition_ordinal": 191,
+        "scenes": {
+          "imperial": {
+            "owner_section": "holy_roman_empire",
+            "creator": "holy_roman_empire",
+            "block_line": 3898,
+            "block": {
+              "bytes": 199,
+              "sha256": "748ffcf60ea86e55d317076ded4fac7016799ee145d7de924dbc41518a9c30bc"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 47
+          },
+          "editing": {
+            "owner_section": "holy_roman_empire",
+            "creator": "holy_roman_empire",
+            "block_line": 2092,
+            "block": {
+              "bytes": 144,
+              "sha256": "531d5495490da743d05363371d3140fd1ee70b6cef09158a33734bd5477ad974"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 47
+          }
+        }
+      },
+      "native_change": null,
+      "proposed_native_owner": null
+    },
+    {
+      "id": 192,
+      "claim": "The Nijmegen Valkhof is a pre-opening Staufen royal/imperial seat.",
+      "confidence": "high for the dated castle; local liberties and mask extent unresolved",
+      "decision": "RETAIN_AT_CURRENT_SCOPE",
+      "correction": "Retain the imperial seat carrier. Keep separate from the Roman-name alias and later Gelre arrangements.",
+      "sources": [
+        "NI",
+        "NI2"
+      ],
+      "current": {
+        "id": 192,
+        "region": "Nijmegen_Province",
+        "settlement": "Nijmegen",
+        "point": [
+          2441,
+          1124
+        ],
+        "crosswalk_owner": "holy_roman_empire",
+        "frontiers_certified": false,
+        "base_creator": "holy_roman_empire",
+        "definition_line": 2150,
+        "definition_ordinal": 192,
+        "scenes": {
+          "imperial": {
+            "owner_section": "holy_roman_empire",
+            "creator": "holy_roman_empire",
+            "block_line": 3882,
+            "block": {
+              "bytes": 200,
+              "sha256": "f1e3a7e22439fec95cbac5d708a4a70a010df8fdea38ca85b527b09667de1400"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 47
+          },
+          "editing": {
+            "owner_section": "holy_roman_empire",
+            "creator": "holy_roman_empire",
+            "block_line": 2082,
+            "block": {
+              "bytes": 145,
+              "sha256": "f14194c1a8fc5294335cedff5d378cfc36e386a230db30d7422ea300990578bf"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 47
+          }
+        }
+      },
+      "native_change": null,
+      "proposed_native_owner": null
+    },
+    {
+      "id": 768,
+      "claim": "The 1188 Capetian commune charter shows a later intervention and recalls older customs. It cannot resolve the whole opening settlement or its bishop and civic rights.",
+      "confidence": "high for the later act; low for an exclusive April 1180 claimant",
+      "decision": "HOLD_LOCAL_TENURE",
+      "correction": "Locate pre-opening evidence on Tournai's bishop, burgesses and overlapping secular rights before replacing the Flemish carrier.",
+      "sources": [
+        "TO",
+        "TO2"
+      ],
+      "current": {
+        "id": 768,
+        "region": "Tournai_Province",
+        "settlement": "Tournai",
+        "point": [
+          2396,
+          1108
+        ],
+        "crosswalk_owner": "flanders",
+        "frontiers_certified": false,
+        "base_creator": "france",
+        "definition_line": 8682,
+        "definition_ordinal": 768,
+        "scenes": {
+          "imperial": {
+            "owner_section": "flanders",
+            "creator": "flanders",
+            "block_line": 2946,
+            "block": {
+              "bytes": 190,
+              "sha256": "d7b5e7844b1b3218ad0206d5dfb5b7cebd00ace08a2151df52947e1ff60989aa"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 8
+          },
+          "editing": {
+            "owner_section": "flanders",
+            "creator": "flanders",
+            "block_line": 1569,
+            "block": {
+              "bytes": 135,
+              "sha256": "4b321bf8fac52a880934eebd9b644d0781b02043c2e307098c2de49cdac38dce"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 8
+          }
+        }
+      },
+      "native_change": null,
+      "proposed_native_owner": null
+    },
+    {
+      "id": 842,
+      "claim": "The authority evidence for Roman Batavodurum belongs to archaeology around Nijmegen and supplies no second independently identified medieval seat.",
+      "confidence": "high for the date mismatch of the classical evidence; modern carrier identity unresolved",
+      "decision": "HOLD_SEAT_IDENTITY",
+      "correction": "Hold the alternate token pending a Map place-ID and documentary medieval settlement join. Do not merge it into Nijmegen or use the Roman label to assign it.",
+      "sources": [
+        "NI"
+      ],
+      "current": {
+        "id": 842,
+        "region": "Batavodurum_Alt_Province",
+        "settlement": "Batavodurum_Alt",
+        "point": [
+          2411,
+          1124
+        ],
+        "crosswalk_owner": "flanders",
+        "frontiers_certified": false,
+        "base_creator": "holy_roman_empire",
+        "definition_line": 9498,
+        "definition_ordinal": 842,
+        "scenes": {
+          "imperial": {
+            "owner_section": "flanders",
+            "creator": "flanders",
+            "block_line": 2978,
+            "block": {
+              "bytes": 198,
+              "sha256": "7402dd0b61839f06a1758e1cf776a2304a28a554e77345b12af6e5cf225e41ed"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 8
+          },
+          "editing": {
+            "owner_section": "flanders",
+            "creator": "flanders",
+            "block_line": 1589,
+            "block": {
+              "bytes": 143,
+              "sha256": "7d88a6f22fa6e5b6d4354bbdd2715fd114f3f8f819f7a556a072325667b3dd6b"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 8
+          }
+        }
+      },
+      "native_change": null,
+      "proposed_native_owner": null
+    }
+  ],
+  "historical_design_opening": "1180-04-14 Julian (offline only)",
+  "separate_historical_reference": "1180-06-14",
+  "native_scene_opening": "1180 summer",
+  "native_changes": [],
+  "native_test": "NOT_RUN"
+}
