@@ -1,0 +1,411 @@
+{
+  "type": "object",
+  "required": [
+    "schema",
+    "producer_original_receipt_sha256",
+    "readback_tool_sha256",
+    "read_only_receiver_identity_sha256",
+    "exact_inputs",
+    "observations",
+    "upstream_provenance"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "dlva-extrema-readback/1"
+    },
+    "producer_original_receipt_sha256": {
+      "$ref": "#/$defs/sha"
+    },
+    "readback_tool_sha256": {
+      "$ref": "#/$defs/sha"
+    },
+    "read_only_receiver_identity_sha256": {
+      "$ref": "#/$defs/sha"
+    },
+    "exact_inputs": {
+      "type": "object",
+      "required": [
+        "a_hgt",
+        "full_r_hgt",
+        "t0_height_tga",
+        "regions_tga",
+        "features_tga"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "a_hgt": {
+          "const": {
+            "bytes": 83815532,
+            "sha256": "511ad7797945ef16fe4f440e44d09af7a9d93cea9d2373e0fb9a23542f3962f8"
+          }
+        },
+        "full_r_hgt": {
+          "const": {
+            "bytes": 83815532,
+            "sha256": "a2b5d61225fbd84a7dfd981f587cbae921758ccea9084e2e281c49c687821fb6"
+          }
+        },
+        "t0_height_tga": {
+          "const": {
+            "bytes": 62861661,
+            "sha256": "7ccb989aee87553242568b56745fc33a1bec495c4398357d8cdcbc350128bde4"
+          }
+        },
+        "regions_tga": {
+          "const": {
+            "bytes": 15708018,
+            "sha256": "eed30b49f4492f9afbdf032c7d2034bc0a955d015d6fd52ec5fdbf1637c9fa14"
+          }
+        },
+        "features_tga": {
+          "const": {
+            "bytes": 15708018,
+            "sha256": "d6964d2bc92323e607d3c8ef971953f536edbe283b96822fe5e38f5302cca676"
+          }
+        }
+      },
+      "description": "Hash the complete immutable streams in the authorized receiver. A prior digest without a same-run readback does not certify a window."
+    },
+    "observations": {
+      "type": "object",
+      "required": [
+        "salalah",
+        "huallaga"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "salalah": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/reading"
+            },
+            {
+              "properties": {
+                "reported_direction": {
+                  "const": "RISE"
+                }
+              }
+            }
+          ]
+        },
+        "huallaga": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/reading"
+            },
+            {
+              "properties": {
+                "reported_direction": {
+                  "const": "DROP"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "upstream_provenance": {
+      "type": "object",
+      "required": [
+        "a_build_or_donor_ledger_sha256",
+        "t0_build_or_donor_ledger_sha256",
+        "horizontal_registration_receipt_sha256",
+        "donor_and_pre_clamp_trace_sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "a_build_or_donor_ledger_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "t0_build_or_donor_ledger_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "horizontal_registration_receipt_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "donor_and_pre_clamp_trace_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DLVA bounded exact extrema readback",
+  "description": "Shape only. Coordinate arithmetic, row order, raw word correspondence and evidence claims must be independently reviewed.",
+  "$defs": {
+    "sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "word": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}$"
+    },
+    "pixel": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{6}$"
+    },
+    "high_xy": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6800
+        },
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3080
+        }
+      ],
+      "items": false
+    },
+    "tile_xy": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3399
+        },
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1539
+        }
+      ],
+      "items": false
+    },
+    "tile": {
+      "type": "object",
+      "required": [
+        "raw_bottom_xy",
+        "regions_bgr_hex",
+        "features_bgr_hex",
+        "exact_crosswalk_key"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "raw_bottom_xy": {
+          "$ref": "#/$defs/tile_xy"
+        },
+        "regions_bgr_hex": {
+          "$ref": "#/$defs/pixel"
+        },
+        "features_bgr_hex": {
+          "$ref": "#/$defs/pixel"
+        },
+        "exact_crosswalk_key": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "reading": {
+      "type": "object",
+      "required": [
+        "reported_direction",
+        "selection_scope",
+        "selection_witness_sha256",
+        "label_to_raw_location_receipt_sha256",
+        "raw_bottom_xy",
+        "top_display_xy",
+        "raw_index",
+        "hgt_byte_offset",
+        "t0_byte_offset",
+        "a_word_le_hex",
+        "full_r_word_le_hex",
+        "t0_pixel_bgr_hex",
+        "height_window",
+        "tile_context"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "reported_direction": {
+          "enum": [
+            "RISE",
+            "DROP"
+          ]
+        },
+        "selection_scope": {
+          "enum": [
+            "SIGNED_WORLD_EXTREMUM",
+            "NAMED_AUDIT_SAMPLE"
+          ]
+        },
+        "selection_witness_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "label_to_raw_location_receipt_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "raw_bottom_xy": {
+          "$ref": "#/$defs/high_xy"
+        },
+        "top_display_xy": {
+          "$ref": "#/$defs/high_xy"
+        },
+        "raw_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20953880
+        },
+        "hgt_byte_offset": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 83815528
+        },
+        "t0_byte_offset": {
+          "type": "integer",
+          "minimum": 18,
+          "maximum": 62861658
+        },
+        "a_word_le_hex": {
+          "$ref": "#/$defs/word"
+        },
+        "full_r_word_le_hex": {
+          "$ref": "#/$defs/word"
+        },
+        "t0_pixel_bgr_hex": {
+          "$ref": "#/$defs/pixel"
+        },
+        "height_window": {
+          "type": "object",
+          "required": [
+            "low_raw_bottom_xy",
+            "high_raw_bottom_xy",
+            "a_words",
+            "full_r_words",
+            "t0_pixels_bgr_hex"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "low_raw_bottom_xy": {
+              "$ref": "#/$defs/high_xy"
+            },
+            "high_raw_bottom_xy": {
+              "$ref": "#/$defs/high_xy"
+            },
+            "a_words": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 81,
+              "items": {
+                "$ref": "#/$defs/word"
+              }
+            },
+            "full_r_words": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 81,
+              "items": {
+                "$ref": "#/$defs/word"
+              }
+            },
+            "t0_pixels_bgr_hex": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 81,
+              "items": {
+                "$ref": "#/$defs/pixel"
+              }
+            }
+          }
+        },
+        "tile_context": {
+          "type": "object",
+          "required": [
+            "low_raw_bottom_xy",
+            "high_raw_bottom_xy",
+            "tiles",
+            "extrema_incident_tile_xy",
+            "mask_feature_route_review_sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "low_raw_bottom_xy": {
+              "$ref": "#/$defs/tile_xy"
+            },
+            "high_raw_bottom_xy": {
+              "$ref": "#/$defs/tile_xy"
+            },
+            "tiles": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 100,
+              "items": {
+                "$ref": "#/$defs/tile"
+              }
+            },
+            "extrema_incident_tile_xy": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 4,
+              "items": {
+                "$ref": "#/$defs/tile_xy"
+              }
+            },
+            "mask_feature_route_review_sha256": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/sha"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

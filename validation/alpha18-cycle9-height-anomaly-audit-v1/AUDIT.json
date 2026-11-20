@@ -1,0 +1,241 @@
+{
+  "schema": "dlva-cycle9-height-anomaly-audit/1",
+  "source": {
+    "commit": "9651c1003e9d68b7ddf24361561f745c9106657c",
+    "tree": "96d63cc5129ad796df9a1180714988b405de31a5",
+    "ref": "refs/heads/codex/alpha18-source-sync-20261120"
+  },
+  "disposition": "EXACT_NAMED_EXTREMA_READBACK_HELD",
+  "native": "NOT_RUN",
+  "git_pins": {
+    "RUNTIME-REGION-CROSSWALK.json": {
+      "bytes": 1096498,
+      "sha256": "2ff14bfaf732423d78d0412df0fca894049aa1274f654e8a6745570bf5db5283"
+    },
+    "GEOGRAPHY-SOURCES.md": {
+      "bytes": 14858,
+      "sha256": "2bcafa527250d946f78ec8a3259913453e52ea4a73b192725dd8ab42bbd82131"
+    },
+    "data/world/maps/base/height-pair-report.json": {
+      "bytes": 1170,
+      "sha256": "27b7fbab07219c3ac924e75238870a4cb100461cad14480756f6a9c5502a339f",
+      "stale_height_pair": {
+        "HGT": "b2db66a8062c38bfe1c5b47fac7d8c20b1b6ca5e41e243d85467189ca948b732",
+        "TGA": "9486277b38fcbd6165354ff7cc798658c4deea0d6c331c26d9948516dbac4c52"
+      }
+    },
+    "profiles/1180-observed/payload/data/world/maps/base/height-pair-report.json": {
+      "bytes": 1513,
+      "sha256": "f68b90f6fe2bb892912a23915f467adeb6d59bdb49032817efaf4479230a528d",
+      "stale_height_pair": {
+        "HGT": "e7496142e740f45420297df5fd1e42a9e26b74898021c79b73250133b487afba",
+        "TGA": "c1b7c300565896a5b084b9325fe859f7d4852c2026a5e42af38e5f34537be526"
+      }
+    },
+    "validation/alpha11-cycle2-height-risk-v1/height_risk.py": {
+      "bytes": 9046,
+      "sha256": "0df6205890957d08186045a33ff32eaaceefb968ef82183664117917bf38a54d"
+    },
+    "reports/dlva-cycle1/DLVA-Normandy-Overnight-Handoff.json": {
+      "bytes": 8844,
+      "sha256": "ca57850addf1dcec0dc6f8618e591743d905d671fc0d62e45a31a860a6e3c606"
+    }
+  },
+  "existing_evidence": {
+    "TEST-ALTERNATIVE.json": {
+      "bytes": 8142,
+      "sha256": "2ec2f0ad1e423874ccb22eb2cd0a25ede96ebb9eb44cfa8b323e273356ace878",
+      "role": "prior report of exact MSI aggregate in-memory reconstruction"
+    },
+    "dlva_msi_height_audit.py": {
+      "bytes": 12244,
+      "sha256": "0c5978891d31ff279c8a6598e7a2308d02aacda26ad35215111cb28ffbb00741",
+      "role": "exact conversion/audit program inspected locally; exact inputs not rerun"
+    },
+    "RECEIVING-AND-HEIGHT-GATE.json": {
+      "bytes": 6070,
+      "sha256": "db0515829c898294e276369711e9fc85f0cb0caf0f66cc4127e6d283095ed3e9",
+      "role": "prior physical tuple and latitude/longitude registration holds"
+    },
+    "original_closed_extrema_receipt_sha256": null
+  },
+  "inputs": {
+    "a_hgt": {
+      "bytes": 83815532,
+      "sha256": "511ad7797945ef16fe4f440e44d09af7a9d93cea9d2373e0fb9a23542f3962f8"
+    },
+    "full_r_hgt": {
+      "bytes": 83815532,
+      "sha256": "a2b5d61225fbd84a7dfd981f587cbae921758ccea9084e2e281c49c687821fb6"
+    },
+    "t0_height_tga": {
+      "bytes": 62861661,
+      "sha256": "7ccb989aee87553242568b56745fc33a1bec495c4398357d8cdcbc350128bde4"
+    },
+    "regions_tga": {
+      "bytes": 15708018,
+      "sha256": "eed30b49f4492f9afbdf032c7d2034bc0a955d015d6fd52ec5fdbf1637c9fa14"
+    },
+    "features_tga": {
+      "bytes": 15708018,
+      "sha256": "d6964d2bc92323e607d3c8ef971953f536edbe283b96822fe5e38f5302cca676"
+    }
+  },
+  "local_findings": {
+    "length_screen_candidates": 47,
+    "exact_local_roles": [
+      "features_tga"
+    ],
+    "missing_local_roles": [
+      "a_hgt",
+      "full_r_hgt",
+      "t0_height_tga",
+      "regions_tga"
+    ],
+    "exact_features_unsampled": "exact extrema coordinates unavailable"
+  },
+  "reported_aggregate": {
+    "scope": "MSI original A to full R, coordinator-reported; not locally reproduced",
+    "hgt_nodes": 20953881,
+    "changed_hgt_nodes": 8065079,
+    "r_vs_t0_decode_residuals": 0,
+    "sign_changes": 51397,
+    "xor_delta_sha256": "9c3f7ce818a5568c7486a21bb002a55bf2d9f95aaa0e31c7142fd080a12ec3e9"
+  },
+  "frames": {
+    "height_grid": [
+      6801,
+      3081
+    ],
+    "logical_grid": [
+      3400,
+      1540
+    ],
+    "storage": "raw bottom-origin, row-major with x fastest",
+    "hgt_word": "little-endian IEEE 754 float32 at offset 8 + 4*i",
+    "tga_bgr": "RGB24 type 2 descriptor 0, stored BGR at offset 18 + 3*i",
+    "index": "i = 6801*v + u for raw high-grid node (u,v)",
+    "top_display_y": "3080-v for high grid only"
+  },
+  "conversion": {
+    "source": "exact same-index T0 pixels",
+    "land": "B=G=R>0 gives float32(R*9511.272/255)",
+    "water": "R=G=0 gives float32(-3122.256*(255-B)/255)",
+    "palette_signatures_examples_only": {
+      "land_R1": {
+        "float32_le_hex": "49321542",
+        "decoded": 37.29910659790039
+      },
+      "land_R255": {
+        "float32_le_hex": "179d1446",
+        "decoded": 9511.2724609375
+      },
+      "water_B0": {
+        "float32_le_hex": "192443c5",
+        "decoded": -3122.256103515625
+      },
+      "water_B254": {
+        "float32_le_hex": "01e843c1",
+        "decoded": -12.244141578674316
+      },
+      "water_B255": {
+        "float32_le_hex": "00000080",
+        "decoded": -0.0
+      }
+    },
+    "confirmed_from_code_only": "no reprojection, clamp, donor lookup, resampling or row flip in R calculation",
+    "T0_ancestry_and_A_ancestry": "unbound at the two named locations"
+  },
+  "context_crosswalk_leads_only": [
+    {
+      "region": "Salalah_Province",
+      "index": 442,
+      "rgb": [
+        24,
+        207,
+        174
+      ],
+      "city_game_xy": [
+        3284,
+        523
+      ],
+      "ports_game_xy": [
+        [
+          3280,
+          521
+        ]
+      ]
+    },
+    {
+      "region": "DLVA8_Huallaga_Basin_Region",
+      "index": 1528,
+      "rgb": [
+        110,
+        154,
+        20
+      ],
+      "city_game_xy": [
+        1277,
+        97
+      ],
+      "ports_game_xy": []
+    },
+    {
+      "region": "DLVA8_Huallaga_Basin_West_District_Region",
+      "index": 1579,
+      "rgb": [
+        98,
+        175,
+        23
+      ],
+      "city_game_xy": [
+        1204,
+        120
+      ],
+      "ports_game_xy": []
+    },
+    {
+      "region": "DLVA8_Huallaga_Basin_South_District_Region",
+      "index": 1582,
+      "rgb": [
+        244,
+        174,
+        21
+      ],
+      "city_game_xy": [
+        1247,
+        46
+      ],
+      "ports_game_xy": []
+    }
+  ],
+  "observations": [
+    {
+      "site": "Salalah",
+      "reported_direction": "RISE",
+      "raw_bottom_xy": null,
+      "a_word_le_hex": null,
+      "full_r_word_le_hex": null,
+      "t0_bgr_hex": null,
+      "global_rank_bound": false,
+      "authored_location_bound": false
+    },
+    {
+      "site": "Huallaga",
+      "reported_direction": "DROP",
+      "raw_bottom_xy": null,
+      "a_word_le_hex": null,
+      "full_r_word_le_hex": null,
+      "t0_bgr_hex": null,
+      "global_rank_bound": false,
+      "authored_location_bound": false
+    }
+  ],
+  "readback_contract": "READBACK.schema.json",
+  "cause_disposition": {
+    "R_new_projection_clamp_or_donor_step": "EXCLUDED_FROM_PINNED_RECIPE",
+    "upstream_A_or_T0_projection": "UNPROVEN",
+    "upstream_A_or_T0_clamp": "UNPROVEN",
+    "upstream_A_or_T0_donor": "UNPROVEN"
+  }
+}

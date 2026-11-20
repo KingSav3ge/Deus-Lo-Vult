@@ -1,0 +1,102 @@
+{
+  "schema": "dlva-campaigns-opening-rights-example/1",
+  "status": "OPENING_CONTEXT_ONLY",
+  "base": {
+    "ref": "refs/heads/codex/alpha18-source-sync-20261120",
+    "commit": "9651c1003e9d68b7ddf24361561f745c9106657c",
+    "tree": "96d63cc5129ad796df9a1180714988b405de31a5"
+  },
+  "git_input_pins": {
+    "preview/systems/fixed-quarter-calendar-v1/fixed_quarter_calendar.py": {
+      "bytes": 4776,
+      "sha256": "68f5ff89f148aa505567e374817283e01fa0fd8a93865044c8fbdf5192c7930a"
+    },
+    "preview/systems/fixed-quarter-calendar-v1/CONTRACT.json": {
+      "bytes": 2597,
+      "sha256": "b0b624411db1b6a6992d3e93f15637e69041675e95b689b4210f1bc7ef183817"
+    },
+    "reports/dlva-cycle8/campaigns-scotland-castle-notices-v1/FIXTURE.json": {
+      "bytes": 10608,
+      "sha256": "592ed3e55966bb7a21d76f77f456296f4924e95e97c341ec0f1733b7c0f23fd7"
+    },
+    "CURRENT-SOURCE-BASELINE.json": {
+      "bytes": 78428,
+      "sha256": "cfb5b44438688b9e648977725af41a1926e70f820aa070824d2101d6b21dcaf9"
+    },
+    "reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json": {
+      "bytes": 20526,
+      "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7"
+    }
+  },
+  "opening": {
+    "date": "1180-04-14",
+    "calendar": "Julian",
+    "design_state": "resolved_before_opening"
+  },
+  "case_id": "scotland.haddington_melrose_forest_pasture_settlement",
+  "judgment": {
+    "historical_day": "1180-03-30",
+    "date_evidence": "The chronicle names Mid-Lent Sunday. The digital editor gives 30 March.",
+    "meeting_place": "Haddington",
+    "disputed_area_label": "Forest and pasture between the Gala and Leader",
+    "adjudicating_authority": "William I, king of Scots, in his court",
+    "attesting_presence": "Earl David, the king’s brother, and other witnesses",
+    "parties": [
+      "Melrose Abbey",
+      "Richard de Moreville"
+    ],
+    "outcome": "Possession adjudged to the monks within the terms of the settlement. William confirmed the resulting agreement."
+  },
+  "rights": [
+    {
+      "holder": "Melrose Abbey",
+      "kind": "bounded_possession",
+      "scope": "Remaining woodland within the written bounds, subject to reservations."
+    },
+    {
+      "holder": "Melrose Abbey",
+      "kind": "qualified_use",
+      "scope": "Woodland for the monks’ own use, without giving or selling it, and pasture for their own livestock, including at Threpwude."
+    },
+    {
+      "holder": "Richard de Moreville and his heirs",
+      "kind": "retained_rights",
+      "scope": "Threpwude woodland without its pasture, and reserved rights over game and forest forfeitures."
+    }
+  ],
+  "game_projection": {
+    "opening_context_example": "Before the campaign opened, William’s court at Haddington settled a dispute over woodland and pasture between the Gala and Leader. Melrose Abbey held the adjudged woodland and pasture rights under the agreement, while Richard de Moreville retained specified wood and forest rights.",
+    "sovereignty_transfer_from_judgment": false,
+    "sovereignty_binding": null,
+    "native_province_owner": null,
+    "boundary_geometry": null,
+    "resource_or_tribute_effect": null,
+    "actor_or_faction_binding": null,
+    "review_boundary": null,
+    "post_opening_event": null,
+    "runtime_execute": false,
+    "writes": []
+  },
+  "research": {
+    "chronicle": {
+      "url": "https://melrosechronicle.gla.ac.uk/pages/viewer.html?folio=23r&lang=eng&source=faustina",
+      "locator": "Cotton Faustina B IX, fol. 23r, annal 1180, notes 2–3",
+      "access": "Latin transcription, English translation and editorial notes inspected."
+    },
+    "royal_confirmation": {
+      "url": "https://archive.org/download/libersanctemarie00bann/libersanctemarie00bann.pdf#page=194",
+      "locator": "Liber Sancte Marie de Melros, ed. Cosmo Innes, vol. I (1837), no. 111, printed pp. 100–103 (PDF pp. 194–197)",
+      "access": "Published Latin act read via the scan’s extract and parallel OCR. No. 111 is a separate documentary witness from the chronicle.",
+      "pdf_pin": {
+        "bytes": 21139553,
+        "sha256": "b20e45490516f53b8457ffc5f822f30744d437ae265606f7d13510fbbaa9fff9"
+      }
+    },
+    "cross_references": {
+      "poms": "https://www.poms.ac.uk/record/source/724/",
+      "nrs": "GD55/111",
+      "rrs": "Regesta Regum Scottorum II, no. 236",
+      "access": "Locators supplied by the digital chronicle’s note 3. PoMS and the NRS catalogue item were not readable in this review, and the RRS act entry was not directly inspected. The accessible independent documentary text is Innes no. 111."
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "schema": "dlva-factions-kent-channel-evidence/1",
+  "base": {
+    "ref": "codex/alpha18-source-sync-20261120",
+    "commit": "9651c1003e9d68b7ddf24361561f745c9106657c",
+    "tree": "96d63cc5129ad796df9a1180714988b405de31a5"
+  },
+  "historical_reference_year": 1180,
+  "historical_day_level_resolution": null,
+  "classification": "INACTIVE_SOURCE_EVIDENCE",
+  "height_gate": {
+    "precedence": "STUTTGART_HEIGHT_FIRST",
+    "qualification": null,
+    "required_for_physical_followup": "Separate accepted height receipt and region-work release; approved exact map receiver, independently dated local evidence, surveyed extent and CRS with uncertainty, and a reviewed source-to-game transform."
+  },
+  "receiving_source_sha256": {
+    "AGENT-HANDOFF.md": "cdda388458e63c27b8c0fdca24687991f2d4ec505103258588eeb3c0385c8890",
+    "config/dlva-coordination.json": "231f00acb328c6ab2ac5681bbac64913ce2e34d8f3e7cc6fdba1470e996d6d64",
+    "integration/cycle7-height-runtime-evidence-v1/README.md": "b8127ff0eb0a1dafcb59c6faf6582f2003c87450ef31d2d1e2c3027478084204",
+    "integration/cycle8-height-receiver-preflight-v1/README.md": "01d527021d9ff1f69f2b9a44a450938bb108ee10f29055e3a43f1ffe39815341"
+  },
+  "rows": [
+    {
+      "id": "new_romney",
+      "disposition": "TOWN_AND_PORT_IDENTITY",
+      "resolution": "Place identity; excavation area only for foreshore evidence",
+      "evidence": [
+        {
+          "url": "https://www.academia.edu/12247161/The_Sea_and_the_Marsh_the_Medieval_Cinque_Port_of_New_Romney_revealed_through_archaeological_excavations_and_historical_research",
+          "read": "Chapters 2 and 8, especially pp. 59–62, excavation phase descriptions and Figs. 29–31",
+          "observation": "The study discusses Romney as a port and borough, with Domesday evidence. At Southlands, Phase 1 is early shingle and foreshore. Phase 2 was assigned to 13th-century foreshore activity. Context [150] is a storm deposit with a broad artefact range and later probable deposition."
+        }
+      ],
+      "hold": "1180 harbour, entrance, quay and shore position; no town relocation or identification with Old Romney.",
+      "target_region": null,
+      "target_tile": null,
+      "proposed_game_change": null
+    },
+    {
+      "id": "stonar_sandwich",
+      "disposition": "DISTINCT_HISTORICAL_PLACES",
+      "resolution": "Distinct place and jurisdiction evidence; actual contested shore rights had their own bounds",
+      "evidence": [
+        {
+          "url": "https://www.kentarchaeology.org.uk/journal/54/stonar-and-wantsum-channel-part-ii-historical-appendix-polychrome-pottery-stonar",
+          "read": "Hardman and Stebbing, pp. 49–50, citing the 1127 inquiry in Boys pp. 548–553",
+          "observation": "The reported inquiry addressed ship stops on the Stonar side and the bounded toll and maritime privileges of Sandwich Haven. This is the study's presentation of an earlier document, with no original writ examined here."
+        },
+        {
+          "url": "https://www.kentarchaeology.org.uk/journal/55/stonar-and-wantsum-channel-part-iiiconclusion-site-town-stonar",
+          "read": "1942 excavation publication, medieval occupation and pottery sections",
+          "observation": "Published medieval occupation and imported pottery, with the main illustrated pottery discussion anchored in the 13th and 14th centuries."
+        },
+        {
+          "url": "https://heritage.kent.gov.uk/Monument/MKE18277/",
+          "read": "HER MKE18277, summary and report reference SKE8324",
+          "observation": "The metalled surfaces are interpreted as possible roads and the route to Sandwich is a possibility. The original 2002 evaluation was not read."
+        }
+      ],
+      "hold": "1180 landing coordinate, second engine port, shore and district boundaries; no toll or abbey right converted into ownership.",
+      "target_region": null,
+      "target_tile": null,
+      "proposed_game_change": null
+    },
+    {
+      "id": "wantsum_saltworking",
+      "disposition": "REGIONAL_ACTIVITY",
+      "resolution": "Northern Wantsum and Chislet area; separate evidence for excavated deposits and mapped remains",
+      "evidence": [
+        {
+          "url": "https://www.kentarchaeology.org.uk/journal/127/long-demise-wantsum-sea-channel-recapitulation-based-data",
+          "read": "Perkins, p. 254, participant report of the 1987 Wall End–Sarre trench",
+          "observation": "Two burnt-earth mounds with briquetage and pottery assigned c.1150–75. The observer could not establish whether their substrate was an island or consolidated alluvium."
+        },
+        {
+          "url": "https://historicengland.org.uk/research/results/reports/11-2025",
+          "read": "Small and Whitaker, report 11/2025, pp. 138–141 and Figs. 75–77",
+          "observation": "Chislet and Wade earthworks identified in aerial and lidar data. The report treats documentary and excavated dates separately from imagery."
+        },
+        {
+          "url": "https://heritage.kent.gov.uk/Monument/MKE6524",
+          "read": "HER MKE6524, survey and documentary synopsis",
+          "observation": "Reports Domesday saltpans at Chislet and 13th–14th-century pottery from some mounds. The original Domesday folio for Chislet was not checked directly."
+        }
+      ],
+      "hold": "Active works or output at 1180, individual saltern footprint, fixed salt tile and gameplay effects.",
+      "target_region": null,
+      "target_tile": null,
+      "proposed_game_change": null
+    },
+    {
+      "id": "wantsum_shoreline",
+      "disposition": "LOCAL_CHANGE_WITH_ROUTE_HELD",
+      "resolution": "Local buried shore and sediments; no fully dated channel survey for 1180",
+      "evidence": [
+        {
+          "url": "https://www.kentarchaeology.org.uk/journal/127/long-demise-wantsum-sea-channel-recapitulation-based-data",
+          "read": "Perkins, pp. 254–258, Fig. 3, Ebbsfleet shoreline and later documentation",
+          "observation": "The 1994 work exposed a marine shoreline buried under alluvium. Nearby ditch fills contain pottery spanning the 11th to early 14th centuries. Those dates do not individually date the shoreline, and the 1267 inspection postdates 1180."
+        },
+        {
+          "url": "https://www.kentarchaeology.org.uk/journal/118/excavations-each-end-ash-near-sandwich-1992",
+          "read": "Published Each End report, Bates's palaeoenvironmental section, borehole transect and reconstructed phases",
+          "observation": "The local sediment and microfossil observations support earlier landscape phases, with explicitly difficult unit dating. The possible extension into Roman times is not a medieval observation."
+        }
+      ],
+      "hold": "1180 shoreline and full route, aperture, depth and continuous navigation; no closure year, sea crossing, or geometry.",
+      "target_region": null,
+      "target_tile": null,
+      "proposed_game_change": null
+    }
+  ]
+}
