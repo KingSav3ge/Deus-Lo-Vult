@@ -1,0 +1,91 @@
+{
+  "schema": "dlva-campaigns-novgorod-notices/1",
+  "status": "OFFLINE_DRAFT_NATIVE_HELD",
+  "base": {
+    "ref": "refs/heads/codex/alpha11-source-sync-20261120",
+    "commit": "4522aa5dcb246e6738b55109c4238a490b39de03",
+    "tree": "aadef2775273d36ee90d0e54d8688d2301b09685"
+  },
+  "bookmark_design": {
+    "opening": "1180-04-14",
+    "calendar": "Julian",
+    "qualifier": "offline fixed-quarter preview only"
+  },
+  "historical_source": {
+    "url": "https://saintsofiavnovg.ru/Первая-летопись-ст-извода-2/",
+    "locator": "Older recension of the Novgorod First Chronicle, Synodal list, annal 6688, folio 43 transcription",
+    "register": "https://chatgpt.com/space/page_bb20d9cad664819188c9063ef7b393e9",
+    "april_design": "https://chatgpt.com/space/page_46624f409268819198cd1183dec59c1e"
+  },
+  "text_file": "notices.en.json",
+  "logical_ids": {
+    "scope": "DLVA Campaigns event registry",
+    "stable_across_copy_and_anchor_revisions": true,
+    "native_localization_keys": null
+  },
+  "prospective_notice_policy": {
+    "audience": "local Novgorod player",
+    "common_required_true": [
+      "reviewed_april_1180_bookmark_matches",
+      "local_player_is_novgorod",
+      "novgorod_faction_active_and_controls_named_seat",
+      "notice_not_previously_delivered_in_this_run"
+    ],
+    "state_outcomes": {
+      "any_required_false": "SUPPRESS",
+      "otherwise_any_required_unknown": "HOLD",
+      "all_required_true": "ELIGIBLE_FOR_REVIEW"
+    },
+    "dependency_semantics": "confirmed events in the same compatible run, independent of whether their notices were displayed",
+    "confirmation_semantics": "verify the described occurrence and its subject in the proposed campaign branch; a date, actor token, or previous notice alone is insufficient",
+    "deduplication_identity": ["campaign_run_id", "event_id"],
+    "unknown_or_suppressed": "no message and no effect; no automatic backfill",
+    "effects": []
+  },
+  "native": {
+    "active": false,
+    "actor_bindings": null,
+    "slot_binding": null,
+    "turn_origin": null,
+    "callback": null,
+    "persistence_qualified": false
+  },
+  "events": [
+    {
+      "id": "mstislav_death",
+      "office": "prince",
+      "kind": "death",
+      "historical": {"year": 1180, "date": "1180-06-14", "precision": "day"},
+      "anchor": {"kind": "quarter_boundary_preview", "played_interval": 1, "review_boundary": "1180-07-01"},
+      "requires_confirmed_events": [],
+      "requires_state": ["mstislav_rostislavich_death_as_novgorod_prince_confirmed"]
+    },
+    {
+      "id": "novgorod_invitation_to_svyatoslav_for_son",
+      "office": "prince",
+      "kind": "invitation",
+      "historical": {"year": 1180, "date": null, "precision": "sequence_only"},
+      "anchor": {"kind": "sequence_only", "after": "mstislav_death", "before": "vladimir_seating", "played_interval": null, "review_boundary": null},
+      "requires_confirmed_events": ["mstislav_death"],
+      "requires_state": ["novgorod_invitation_to_sviatoslav_for_vladimir_confirmed"]
+    },
+    {
+      "id": "vladimir_seating",
+      "office": "prince",
+      "kind": "invited_seating",
+      "historical": {"year": 1180, "date": "1180-08-17", "precision": "day"},
+      "anchor": {"kind": "quarter_boundary_preview", "played_interval": 2, "review_boundary": "1180-10-01"},
+      "requires_confirmed_events": ["mstislav_death", "novgorod_invitation_to_svyatoslav_for_son"],
+      "requires_state": ["invited_vladimir_sviatoslavich_seated_as_novgorod_prince_confirmed"]
+    },
+    {
+      "id": "novgorod_posadnik_zavid_to_mikhalko",
+      "office": "posadnik",
+      "kind": "civic_succession",
+      "historical": {"year": 1180, "date": null, "precision": "annal_year"},
+      "anchor": {"kind": "separate_civic_confirmation_only", "played_interval": null, "review_boundary": null},
+      "requires_confirmed_events": [],
+      "requires_state": ["posadnik_transfer_from_zavid_to_mikhalko_stepanich_confirmed"]
+    }
+  ]
+}
