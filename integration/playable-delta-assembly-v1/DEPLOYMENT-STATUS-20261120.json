@@ -1,0 +1,28 @@
+{
+  "schema": "dlva-playable-deployment-status-pointer/1",
+  "source_ref": "refs/heads/codex/alpha1-playable-update-20261120",
+  "source_commit": "f19c79d5637adb854266e4730cc0d0cc99bc39fc",
+  "source_tree": "23723a70d575e2b0b01d6ade05a5f0427f59ba0b",
+  "historical_acceptance": "ACCEPTANCE.json",
+  "installed_readback": {
+    "utc_minute": "2026-11-20T20:38Z",
+    "attribution": "MSI operator via coordinator",
+    "status": "ALL_SEVEN_UPDATE_FILES_MATCHED",
+    "active_install": "Existing MSI Steam mod",
+    "live_saves_unchanged": 3,
+    "rollback_retained": true,
+    "overlay_receipt_sha256": "7b9347c69fb0b30432a8934e295bcb8e11d7e2ecb0e487d1009fb2b0c0d51674",
+    "native_receipt_sha256": "fb188d92787830f6f100c630161b295aaa512bbb19e91dafdcf29dbe08ed0152"
+  },
+  "observations": [
+    "Cold rebuild matched isolated Yonne B cache",
+    "Byzantine crest opened the correct faction",
+    "Fresh Summer 1180 campaign loaded",
+    "Manual save succeeded",
+    "Winter end turn completed with Basileus Manouil named",
+    "Reload restored Summer 1180 and 10000 treasury"
+  ],
+  "untested": ["battle", "old-save compatibility"],
+  "incomplete": ["whole-map validation"],
+  "successor": "This is the predecessor for the isolated scene builder. No successor game run is recorded here."
+}

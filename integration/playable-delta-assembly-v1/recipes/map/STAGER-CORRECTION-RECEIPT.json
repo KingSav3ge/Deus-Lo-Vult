@@ -1,0 +1,63 @@
+{
+  "schema": "dlva-luxey-stager-exact-margins-correction/2",
+  "supersedes": {
+    "sha256": "0e83035f68e70d517e8bfaab281c247b93fa2fa4db42576000c997db9eee8c89",
+    "bytes": 40544
+  },
+  "authoring": {
+    "commit": "f19c79d5637adb854266e4730cc0d0cc99bc39fc",
+    "tree": "23723a70d575e2b0b01d6ade05a5f0427f59ba0b"
+  },
+  "original_msi_receipt_sha256": "880ca54b7271c8a0feb1d25d3e78805cf2a0fd7935cde462ac95d08f5ebe3eaa",
+  "failure": "Coordinator reported V1 rejected the exact row before producing output. The previous broad excerpt carried only one number called relief.",
+  "accepted_exact_margins": {
+    "retained_layer_relief_margin_codes": 0.5,
+    "changed_layer_relief_margin_after_codes": 1.0
+  },
+  "code_transition": {
+    "stage_luxey.py": {
+      "from": {
+        "bytes": 5098,
+        "sha256": "a0ae15c7e61198acbce4515440cf8f25fbf40f830b458cfde991072e83ac7e43"
+      },
+      "to": {
+        "bytes": 5169,
+        "sha256": "42ecbcad6fcb9c0a43a07f77303f5e5d4a6337b29f5c7f0e4f5e47c80768b7c4"
+      }
+    },
+    "test_stage_luxey.py": {
+      "from": {
+        "bytes": 3009,
+        "sha256": "b2a152a89c0a3e354ddd9caab15337a9b851c794c039f73a6a5eb68ca8f19884"
+      },
+      "to": {
+        "bytes": 5246,
+        "sha256": "1606c748c1b72fde6ccf16292853e1034019f01a802daf7ed93aaa83b88cc13b"
+      }
+    }
+  },
+  "source_patch": {
+    "bytes": 3140,
+    "sha256": "976d9afc111a84d27b31f87d596e7006473a2d38be3a3e854cf168577eb43f38"
+  },
+  "runtime_edit": {
+    "offset": 54481320,
+    "before_hex": "6dcbdf42",
+    "after_hex": "49321543"
+  },
+  "preserved_first_yonne_word": [
+    4808,
+    2120,
+    "49321543"
+  ],
+  "hgt_preimage_and_inverse_sha256": "bb00943c2e118c0cc5e51cad40388ac357a9e81da87bcd40976acba4c5410f8f",
+  "hgt_postimage_sha256": "69c3427ef4538eb7623c54a5a62c723357e8351d102dc2e2539395d518e1c578",
+  "checks": [
+    "Seven local fixture tests passed, including both exact margin rejection branches.",
+    "The regression accepts 0.5/1.0 with V2 and reproduces rejection with V1.",
+    "Source patch cold applies and reverses byte-for-byte.",
+    "The older cloud HGT is refused by exact original hash gate."
+  ],
+  "native": "NOT_RUN",
+  "no_native_or_game_bodies": true
+}

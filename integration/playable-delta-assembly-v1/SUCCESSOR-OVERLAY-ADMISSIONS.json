@@ -1,0 +1,201 @@
+{
+  "guild": {
+    "after": {
+      "bytes": 69214,
+      "sha256": "8f30876787edab90603b40b52ffc16c01147128442dc88c5e081835a9667a438"
+    },
+    "before": {
+      "bytes": 69213,
+      "sha256": "677bca22cdfc61f76822badc4f9463b73d7aaf99a7e40878f7c44c2ae8ff421b"
+    },
+    "exact_byte_replay": "PASS",
+    "rollback": {
+      "bytes": 69213,
+      "sha256": "677bca22cdfc61f76822badc4f9463b73d7aaf99a7e40878f7c44c2ae8ff421b"
+    },
+    "target": "data/export_descr_guilds.txt"
+  },
+  "hre": {
+    "original_crest": {
+      "bytes": 3721,
+      "sha256": "5d838549ceafd5656613fdfea16b6d0db88b0532db743ab0dd5ab3811d423269"
+    },
+    "paths": {
+      "data/menu/symbols/fe_buttons_48/symbol48_holy_roman_empire.tga": {
+        "bytes": 13968,
+        "sha256": "effd161d3c3aca897e6650eba13b926a82b50a50a28d8b6ebd9b8e7fb0de2cad"
+      },
+      "data/menu/symbols/fe_buttons_48/symbol48_holy_roman_empire_grey.tga": {
+        "bytes": 13968,
+        "sha256": "34b34bb8c800e6caf552eab7a2e292feb19b2828ffd13faa5cf75c4809eb1de6"
+      },
+      "data/menu/symbols/fe_buttons_48/symbol48_holy_roman_empire_roll.tga": {
+        "bytes": 13968,
+        "sha256": "69de9079979fec26d5ff9b782ee4d3fa4403970a1b589112fa6cd2d762ce6471"
+      },
+      "data/menu/symbols/fe_buttons_48/symbol48_holy_roman_empire_select.tga": {
+        "bytes": 13968,
+        "sha256": "69e1134013d972ee7198c892a57140572497c8f42417e0290041b70b325498e5"
+      }
+    }
+  },
+  "msi_evidence": {
+    "attribution": "MSI operator via coordinator; each preflight/trial on the isolated receiver",
+    "combined_scene": {
+      "files": 19080,
+      "inventory_sha256": "5775335b6d7f07c6a6870efc79ea7f83e37b8a96b6fa62dc786b2abab807a878",
+      "native_combined": "NOT_RUN",
+      "receipt_sha256": "9a24bc1800ed5ba2047019b5482a8cd725282ac733285f76c6bf46d7f82957a6",
+      "result": "PASSED_COLD_SNAPSHOT_STAGE_VERIFY"
+    },
+    "hre": {
+      "phases": {
+        "A": {
+          "observation": "Blank slot selects Holy Roman Empire",
+          "pid": 38132,
+          "receipt_sha256": "e34622cbc5412cffdc2c36ac909424596f00e852ce922038ab5187cbc6da7073"
+        },
+        "A-prime": {
+          "observation": "Exact targets absent after inverse; blank slot selects correct heading",
+          "pid": 45676,
+          "receipt_sha256": "9eb0e3bc5e7dc7a3825138edcf86cb364573b07037f2361070b61e1ed735bb47"
+        },
+        "B": {
+          "observation": "Dark eagle on gold selects Holy Roman Empire with Chur; France and Byzantium both visible and selectable",
+          "pid": 47300,
+          "receipt_sha256": "ce7c4f7c2156c6acce57bc2b98238cbcdf0b49f9406966165b1aadfab576df2f"
+        }
+      },
+      "result": "PASS_NATIVE_A_B_A_PRIME",
+      "separately_exercised_grey_and_roll": false
+    },
+    "scene_and_guild_lanes": {
+      "Campaigns": {
+        "exact_forward_inverse": "PASS",
+        "matched_files": 36,
+        "matched_name_bindings": 2,
+        "preflight_receipt_sha256": "2398b53a51c4846e74aa5e7029e560aa8e066433f792b1ca71293cc511562848"
+      },
+      "Factions": {
+        "exact_forward_inverse": "PASS",
+        "louis_weight_rows": [
+          600,
+          601,
+          602,
+          603,
+          604
+        ],
+        "names_file": {
+          "bytes": 337112,
+          "sha256": "fda78e850cc2c47d1c00cc346d29183da29d6b1cc77ae0e1a7a99f39926b824f"
+        }
+      },
+      "Systems": {
+        "exact_forward_inverse": "PASS",
+        "native_guild_effect": "NOT_RUN"
+      },
+      "mode": "MSI operator via coordinator; standalone filesystem replays"
+    }
+  },
+  "scene": {
+    "after": {
+      "bytes": 536653,
+      "sha256": "f682c421eae157f8e1247660e280c7ebb4e452ba871a312c5c8b9b35ac52888c"
+    },
+    "before": {
+      "bytes": 536565,
+      "sha256": "c35efbfe513a2b4181aab61e36c43e2c0ca398b6cbc89593356541305a6340b3"
+    },
+    "edit_offsets": [
+      49050,
+      49092,
+      531306,
+      532906
+    ],
+    "exact_independent_forward_inverse": "PASS",
+    "lane_order_invariant": "PASS",
+    "rollback": {
+      "bytes": 536565,
+      "sha256": "c35efbfe513a2b4181aab61e36c43e2c0ca398b6cbc89593356541305a6340b3"
+    },
+    "standalone": {
+      "Campaigns": {
+        "edits": 2,
+        "packet": {
+          "path": "Campaigns.json",
+          "pin": {
+            "bytes": 613,
+            "sha256": "f2c252a12a66de87fe127e13b4e59aa58b2d5ea309c3490a4a6b67e9bf14316e"
+          }
+        },
+        "standalone_after": {
+          "bytes": 536653,
+          "sha256": "2678c0bb246355c2298f360e3d74a025a3cec22694ad2c1bba095a218f471073"
+        }
+      },
+      "Factions": {
+        "edits": 2,
+        "packet": {
+          "path": "Factions.json",
+          "pin": {
+            "bytes": 462,
+            "sha256": "68811d4ddf47f29467ed2d79ca02cd34a525e795c1d8ce36d3594bf062f31945"
+          }
+        },
+        "standalone_after": {
+          "bytes": 536565,
+          "sha256": "de04ef18a7e8e906c28651796f71c023785989a65666b9a66cda4f7dce4cd5c2"
+        }
+      }
+    },
+    "target": "data/world/maps/campaign/imperial_campaign/descr_strat.txt"
+  },
+  "scene_builder": "b17ad7167a1721479cc762168496fe3e8c46c203",
+  "scene_plan": {
+    "bytes": 542,
+    "sha256": "17a9fdf1c6184d9d236c9a48ff0346a5424ad4c57ef5f5d39558c763d39d3a2b"
+  },
+  "schema": "dlva-known-successor-admissions/1",
+  "source": {
+    "commit": "f19c79d5637adb854266e4730cc0d0cc99bc39fc",
+    "tree": "23723a70d575e2b0b01d6ade05a5f0427f59ba0b"
+  },
+  "source_packets": {
+    "Assets": {
+      "bytes": 18064,
+      "file_id": "file_00000000fef481f58ace9195c957f162",
+      "library_file_id": "libfile_fde3_f-a6755b91c0bc8191ad75790db09ebd15_6e81b2cc0e688191a916b233f7c00954",
+      "sha256": "9811f5f4c800b7eb791eb63e8425f79aef9a06a534e363a8cc779977cb5916b0",
+      "version": 0
+    },
+    "Campaigns": {
+      "bytes": 39613,
+      "file_id": "file_000000000c9c81f5b54eb8fddaef0934",
+      "file_name": "DLVA-1180-Starting-Defenders-Pisa-Toulouse-v1.txt",
+      "library_file_id": "libfile_fde3_f-44c1ba07a4e08191a8223ab6724b88fc_6e81b2cc0e688191a916b233f7c00954",
+      "sha256": "ef29f70d206ad886f71d416aaa8a52400edabe37d483e4143cbe4250f85dc1db",
+      "version": 0
+    },
+    "Factions": {
+      "bytes": 29387,
+      "file_id": "file_00000000041081f5a86e94a321f59cda",
+      "file_name": "DLVA-Louis-VII-Opening-Leader-v1.json",
+      "library_file_id": "libfile_fde3_f-88387ba4f96c8191bb595b895320b2a3_6e81b2cc0e688191a916b233f7c00954",
+      "sha256": "8f76b7976618ae0ad199a58a2a5bacf4e396dce1698ce2467aaa3c7e254b686e",
+      "version": 0
+    },
+    "Systems": {
+      "bytes": 37655,
+      "file_id": "file_000000001dc081f58399910c5273ef4e",
+      "file_name": "DLVA-Systems-Hanseatic-Aarhus-Trigger-Fix-v1.json",
+      "library_file_id": "libfile_fde3_f-133ba4a4be9c8191a16a5f625e7b3f2a_6e81b2cc0e688191a916b233f7c00954",
+      "sha256": "11bb5f8004cc6ba02830c0eeddf67dbea920f9ff62b1815b3955e54a50a7c913",
+      "version": 0
+    }
+  },
+  "terrain": {
+    "candidate": null,
+    "state": "HELD_AWAITING_EXACT_QUALIFIED_ADMISSION",
+    "target": "data/world/maps/base/map_heights.hgt"
+  }
+}
