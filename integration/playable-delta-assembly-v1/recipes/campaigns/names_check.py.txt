@@ -1,0 +1,98 @@
+"""Read-only name-pool witness for the six starting garrisons."""
+
+import argparse
+from collections import defaultdict
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+
+AUTHORING = (336945, "aaa206f0b33063e330add9310e57f66097238ea8ba2dbf42f35ec64301852c0e")
+MSI = (337112, "fda78e850cc2c47d1c00cc346d29183da29d6b1cc77ae0e1a7a99f39926b824f")
+MSI_RECEIPT = "4a97921f16c7229bf49407c515d6ee7f4d4d4063baad0761c9b87764f2818124"
+BINDINGS = {
+    b"antioch": ((b"characters", b"Adam"),),
+    b"florence": ((b"characters", b"Alberto"),),
+    b"iceland": ((b"characters", b"Anund"),),
+    b"navarre": ((b"characters", b"Abel"),),
+    b"siena": ((b"characters", b"Alberto"),),
+    b"zengids_aleppo": ((b"characters", b"Abi"),),
+    b"byzantine_empire": ((b"characters", b"Manouil"), (b"surnames", b"Komnenos")),
+}
+FACTION = re.compile(rb"faction:[ \t]*([A-Za-z][A-Za-z0-9_]*)")
+KINDS = {b"characters", b"surnames", b"women", b"settlements"}
+
+
+def inspect(body):
+    factions = defaultdict(list)
+    faction = None
+    sections = {}
+    entries = None
+    for number, raw in enumerate(body.splitlines(), 1):
+        line = raw.split(b";", 1)[0].strip(b" \t")
+        if not line:
+            continue
+        if line.startswith(b"faction:") or re.match(rb"^faction\b", raw):
+            header = FACTION.fullmatch(line)
+            if header is None:
+                raise ValueError(f"Malformed faction header at line {number}")
+            faction = header[1]
+            if faction.lower() in BINDINGS and faction not in BINDINGS:
+                raise ValueError(f"Unexpected target faction case at line {number}")
+            sections = defaultdict(list)
+            if faction in BINDINGS:
+                factions[faction].append(sections)
+            entries = None
+        elif faction in BINDINGS and line in KINDS:
+            entries = defaultdict(list)
+            sections[line].append(entries)
+        elif faction in BINDINGS and entries is not None:
+            entries[line].append(number)
+    results = []
+    for faction, required in BINDINGS.items():
+        blocks = factions[faction]
+        for kind, token in required:
+            tables = blocks[0][kind] if len(blocks) == 1 else []
+            lines = tables[0][token] if len(tables) == 1 else []
+            results.append({
+                "faction": faction.decode("ascii"), "kind": kind.decode("ascii"),
+                "token": token.decode("ascii"), "faction_blocks": len(blocks),
+                "subsection_blocks": len(tables), "matching_lines": lines,
+                "matches": len(blocks) == len(tables) == len(lines) == 1,
+            })
+    return results
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("descr_names", type=Path)
+    cli.add_argument("--authoring-control", action="store_true", help="verify the exact historical control only")
+    args = cli.parse_args()
+    expected = AUTHORING if args.authoring_control else MSI
+    report = {
+        "scope": "six retained leaders and Manuel I sentinel only",
+        "mode": "authoring_control" if args.authoring_control else "reported_msi_variant",
+        "msi_receiver_receipt_sha256": None if args.authoring_control else MSI_RECEIPT,
+    }
+    try:
+        with args.descr_names.open("rb") as file:
+            body = file.read(max(AUTHORING[0], MSI[0]) + 1)
+            if len(body) > max(AUTHORING[0], MSI[0]):
+                raise ValueError("File exceeds the known input sizes")
+        actual = len(body), sha256(body).hexdigest()
+        report.update(actual={"bytes": actual[0], "sha256": actual[1]},
+                      expected={"bytes": expected[0], "sha256": expected[1]})
+        if actual != expected:
+            raise ValueError("Input does not match the selected exact file")
+        bindings = inspect(body)
+        report.update(bindings=bindings,
+                      outcome="PASS_SCOPED_BINDINGS" if all(row["matches"] for row in bindings)
+                      else "HOLD_BINDING_MISMATCH")
+    except (OSError, ValueError) as exc:
+        report.update(outcome="HOLD_UNVERIFIED_INPUT", reason=str(exc))
+    print(json.dumps(report, ensure_ascii=True, indent=2))
+    return 0 if report["outcome"] == "PASS_SCOPED_BINDINGS" else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

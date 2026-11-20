@@ -1,0 +1,118 @@
+"""Regression tests for the active authoring exporter and its scene composition."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+
+ROOT = Path(os.environ.get("DLVA_CURRENT_ROOT", Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(ROOT / "tools"))
+
+import export_current_authoring_source as export
+import opening_sovereign as sovereign
+
+
+class OpeningSovereignBuildTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.bodies = {name: (ROOT / name).read_bytes() for name in
+                      (sovereign.COMPONENT, sovereign.PROVIDER, export.TARGET_MAP)}
+        cls.component = json.loads(cls.bodies[sovereign.COMPONENT])
+        cls.scene = cls.bodies[sovereign.PROVIDER]
+
+    def compose(self, scene, pin=None):
+        return export.render_opening_delta(self.bodies, campaigns_scene=scene,
+                    campaigns_pin=pin or sovereign.fingerprint(scene),
+                    opening_reference="1180-04-14-Julian")
+
+    def test_default_target_matches_native_hotfix_exactly_and_roundtrips(self):
+        target, result, route = export.render_opening_delta(self.bodies)
+        self.assertEqual(target, f"runtime-delta/{sovereign.TARGET}")
+        self.assertEqual(len(result), 536298)
+        self.assertEqual(hashlib.sha256(result).hexdigest(),
+                         "05923d70db2c455d5b973ba5fc5a87b7862d032773112f26aacfaeb6f1287f22")
+        self.assertEqual(route["built_postimage"], route["reported_installed_preimage"])
+        self.assertEqual(sovereign.reverse(result, self.component), self.scene)
+
+    def test_regenerated_body_is_new_and_will_not_be_overwritten_by_base_export(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            first = root / "first"
+            second = root / "second"
+            receipt = export.build(ROOT, first)
+            route = receipt["runtime_delta"]
+            file = first / route["staged_provider"]
+            self.assertEqual(file.read_bytes(), sovereign.regenerate(self.scene, self.component))
+            self.assertEqual((first / sovereign.PROVIDER).read_bytes(), self.scene)
+            self.assertFalse((first / sovereign.TARGET).exists())
+            # Regenerating from the first export must select the authoritative layer again.
+            self.assertEqual(export.build(first, second)["runtime_delta"], route)
+            self.assertEqual((second / route["staged_provider"]).read_bytes(), file.read_bytes())
+            with self.assertRaisesRegex(ValueError, "Fresh output"):
+                export.build(ROOT, first)
+            self.assertEqual(file.read_bytes(), (second / route["staged_provider"]).read_bytes())
+
+    def test_existing_hotfix_is_idempotent_on_a_pinned_campaigns_input(self):
+        _, after, _ = export.render_opening_delta(self.bodies)
+        _, output, receipt = self.compose(after)
+        self.assertEqual(output, after)
+        self.assertTrue(receipt["unchanged_when_already_composed"])
+
+    def test_disjoint_campaigns_edit_commutes_and_reverses(self):
+        # A review-only edit before the carrier intentionally moves its byte offset.
+        old = b"start_date\t1180 summer"
+        if old not in self.scene:
+            old = b"start_date 1180 summer"
+        self.assertEqual(self.scene.count(old), 1)
+        england = b"Henry of_Normandy, named character, male, leader, age 47, x 2330, y 1127"
+        self.assertEqual(self.scene.count(england), 1)
+
+        def edit(raw):
+            return raw.replace(old, b"start_date  1180 summer", 1).replace(
+                england, england.replace(b"age 47", b"age 48"), 1)
+
+        changed = edit(self.scene)
+        self.assertNotEqual(changed, self.scene)
+        _, fixed, _ = export.render_opening_delta(self.bodies)
+        _, combined, receipt = self.compose(changed)
+        self.assertEqual(combined, edit(fixed))
+        self.assertEqual(sovereign.reverse(combined, self.component,
+                         source_pin=receipt["composition_input"], result_pin=receipt["built_postimage"]),
+                         changed)
+        self.assertEqual(self.compose(edit(fixed))[1], combined)
+
+    def test_campaigns_require_exact_scene_pin_and_reviewed_opening(self):
+        with self.assertRaisesRegex(ValueError, "approved input pin"):
+            self.compose(self.scene, {"bytes": 0, "sha256": "0" * 64})
+        with self.assertRaisesRegex(ValueError, "required together"):
+            export.render_opening_delta(self.bodies, campaigns_scene=self.scene)
+        with self.assertRaisesRegex(ValueError, "outside the reviewed"):
+            export.render_opening_delta(self.bodies, campaigns_scene=self.scene,
+                        campaigns_pin=sovereign.fingerprint(self.scene), opening_reference="1181-01-01")
+        with self.assertRaisesRegex(ValueError, "not been reviewed for this native opening"):
+            self.compose(self.scene.replace(b"start_date 1180 summer", b"start_date 1180 winter", 1))
+
+    def test_campaigns_edited_sovereign_span_refused(self):
+        start, end, _ = sovereign.carrier(self.scene, self.component["locator"])
+        original = self.scene[start:end]
+        for change in (original.replace(b"age 35", b"age 36", 1),
+                       original.replace(b"Greek Bodyguard", b"Southern Peasants", 1)):
+            with self.subTest(change=change):
+                self.assertNotEqual(change, original)
+                with self.assertRaisesRegex(ValueError, "actor or army span conflicts"):
+                    self.compose(self.scene[:start] + change + self.scene[end:])
+
+    def test_same_name_in_same_faction_refused(self):
+        start, end, _ = sovereign.carrier(self.scene, self.component["locator"])
+        duplicate = b"character\tManouil Komnenos, general, male, age 20, x 1, y 2\n"
+        with self.assertRaisesRegex(ValueError, "collides"):
+            self.compose(self.scene[:end] + duplicate + self.scene[end:])
+
+    def test_provider_mismatch_refuses_without_using_root_data(self):
+        bodies = dict(self.bodies)
+        bodies[sovereign.PROVIDER] += b"\n"
+        with self.assertRaisesRegex(ValueError, "provider or preimage differs"):
+            export.render_opening_delta(bodies)

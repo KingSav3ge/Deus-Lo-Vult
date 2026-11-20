@@ -1,0 +1,271 @@
+{
+  "authoring": {
+    "commit": "37cd4f92b7f3e02a08df99e1912930461307528b",
+    "tree": "fa73b178bd29dce246d5f9ba4d73bad960a500a5"
+  },
+  "campaigns": {
+    "admission": "OFFLINE_RECEIVER_GATE_CLEARED_BY_SCOPED_BINDINGS",
+    "names_scope": {
+      "broad_name_pool_repin": false,
+      "checker": {
+        "file_id": "file_00000000094481f59d1b7d8bc6e940cd",
+        "file_name": "DLVA-Six-Garrison-Names-Check-v1.py.txt",
+        "library_file_id": "libfile_fde3_f-9e53230caa5c8191a6470374c77f8280_6e81b2cc0e688191a916b233f7c00954",
+        "pin": {
+          "bytes": 4320,
+          "sha256": "565ca0d7460b906a1f6a58f2476a6cc168b401969c8c0732f83bbc5ca4868830"
+        },
+        "verified_from_original_library_text": true,
+        "version": 0
+      },
+      "exact_rows": [
+        {
+          "faction": "antioch",
+          "section": "characters",
+          "token": "Adam"
+        },
+        {
+          "faction": "byzantine_empire",
+          "section": "characters",
+          "token": "Manouil"
+        },
+        {
+          "faction": "byzantine_empire",
+          "section": "surnames",
+          "token": "Komnenos"
+        },
+        {
+          "faction": "florence",
+          "section": "characters",
+          "token": "Alberto"
+        },
+        {
+          "faction": "iceland",
+          "section": "characters",
+          "token": "Anund"
+        },
+        {
+          "faction": "navarre",
+          "section": "characters",
+          "token": "Abel"
+        },
+        {
+          "faction": "siena",
+          "section": "characters",
+          "token": "Alberto"
+        },
+        {
+          "faction": "zengids_aleppo",
+          "section": "characters",
+          "token": "Abi"
+        }
+      ],
+      "matched": 8,
+      "new_name_tokens": 0,
+      "original_contract_pin": {
+        "bytes": 336945,
+        "sha256": "aaa206f0b33063e330add9310e57f66097238ea8ba2dbf42f35ec64301852c0e"
+      },
+      "outcome": "PASS_SCOPED_BINDINGS",
+      "raw_msi_result": {
+        "attribution": "MSI operator via coordinator",
+        "cloud_raw_bytes": "UNAVAILABLE",
+        "required_in_local_rehearsal": true,
+        "sha256": "be476c316ef76158fa5952755969f43033142649cb6fb186df14d73b899670b2"
+      },
+      "retained_msi_pin": {
+        "bytes": 337112,
+        "sha256": "fda78e850cc2c47d1c00cc346d29183da29d6b1cc77ae0e1a7a99f39926b824f"
+      },
+      "total": 8
+    },
+    "original_broad_readback": {
+      "armour_matched": 46,
+      "armour_total": 46,
+      "attribution": "MSI operator via coordinator",
+      "matched": 53,
+      "only_mismatch": "data/descr_names.txt",
+      "sha256": "4a97921f16c7229bf49407c515d6ee7f4d4d4063baad0761c9b87764f2818124",
+      "total": 54
+    },
+    "original_garrison_contract": {
+      "bytes": 40792,
+      "sha256": "487344ff74b548b43ae6f41740b04f9406d980db224b2751e6325306e3412cfe"
+    }
+  },
+  "dependencies": {
+    "Map": "Pinned A HGT and corresponding three raster preimages stay local; use original guarded stager",
+    "combined_native": "NOT_RUN",
+    "physical_assembly": "Use exact original MSI result and full snapshot inventory at isolated receiver",
+    "release": "HOLD"
+  },
+  "map_native": {
+    "A_sha256": "d4577ca77f1bdc11a881bc8362ebb44c6b4992139803b29c40a054c03be55835",
+    "B_sha256": "11f87ddeaae229ea22d977a537a6dc6e5ad34124acfb988df1b55689f37cc1a5",
+    "asserts_each": 5,
+    "attribution": "MSI operator via coordinator",
+    "cache_bytes_each": 388187199,
+    "changed_bytes": 7,
+    "cold_A_repeats": 2,
+    "compiled_word_offset": 335937715,
+    "footer_offset": 388187195,
+    "receipt_sha256": "e15a0ed4aa6e04b70aeeb24956abb6f5b2d9e10091bbbb4b690dd8fd8db9a9ce",
+    "receiver_inverse": "EXACT",
+    "rendered_geometry": "NOT_MEASURED",
+    "scope": "ONE_HGT_WORD_IN_COMPILED_MAP_MAIN_MENU"
+  },
+  "output": "Fresh disjoint overlay directory and evidence only",
+  "permitted_tool_modes": [
+    "snapshot",
+    "stage",
+    "verify"
+  ],
+  "retained_without_overlay": {
+    "data/descr_names.txt": {
+      "bytes": 337112,
+      "sha256": "fda78e850cc2c47d1c00cc346d29183da29d6b1cc77ae0e1a7a99f39926b824f"
+    },
+    "data/export_descr_sounds_prebattle.txt": {
+      "bytes": 342132,
+      "sha256": "c6ba3ddc0ade263462c0d2a4e79c5e31f2bf4c5c0823456f2113a6acccf5252c"
+    },
+    "data/text/english/imperial_campaign_regions_and_settlement_names.txt": {
+      "bytes": 488162,
+      "sha256": "337ee8d41b944c7f2d7d692107545eb3c22705db0ce3f74a467415f98e253080"
+    },
+    "data/text/imperial_campaign_regions_and_settlement_names.txt": {
+      "bytes": 488750,
+      "sha256": "041722ba2f5180ff623d2aa45241bfaddc43f3073bfc8f414d0990356dfbae37"
+    }
+  },
+  "runtime_baseline": "Installed Alpha 1.0 plus exact Manuel I and prebattle audio hotfixes",
+  "runtime_targets": {
+    "data/export_descr_guilds.txt": {
+      "after": {
+        "bytes": 69213,
+        "sha256": "677bca22cdfc61f76822badc4f9463b73d7aaf99a7e40878f7c44c2ae8ff421b"
+      },
+      "before": {
+        "bytes": 69600,
+        "sha256": "05f9ffa7fa6f242585166f61c06bb16cf2f41798bcaa4d666ca05ccaeba3d83c"
+      },
+      "inverse": "RESTORE_EXACT_BEFORE",
+      "lane": "Systems",
+      "native": "NOT_RUN"
+    },
+    "data/menu/symbols/fe_buttons_48/symbol48_byzantine_empire.tga": {
+      "after": {
+        "bytes": 13968,
+        "sha256": "837c1d58b30cd70fa626266f1f2f9d5a73eaeb1657f11134cd28f89eec6b2cbd"
+      },
+      "before": null,
+      "inverse": "REMOVE_EXACT_ADDITION",
+      "isolated_native": "A/B/A-prime observed normal and selected; grey unexercised; roll unattributed",
+      "lane": "Assets"
+    },
+    "data/menu/symbols/fe_buttons_48/symbol48_byzantine_empire_grey.tga": {
+      "after": {
+        "bytes": 13968,
+        "sha256": "f4054596b0130231cd66ad3ee3c5db03d7f8d3bfa0688b881a69f4be4ba85bea"
+      },
+      "before": null,
+      "inverse": "REMOVE_EXACT_ADDITION",
+      "isolated_native": "A/B/A-prime observed normal and selected; grey unexercised; roll unattributed",
+      "lane": "Assets"
+    },
+    "data/menu/symbols/fe_buttons_48/symbol48_byzantine_empire_roll.tga": {
+      "after": {
+        "bytes": 13968,
+        "sha256": "b2dca1d842372f981c74547801f0302aec0357e9da87dc3ea7c829b9eda0c7d0"
+      },
+      "before": null,
+      "inverse": "REMOVE_EXACT_ADDITION",
+      "isolated_native": "A/B/A-prime observed normal and selected; grey unexercised; roll unattributed",
+      "lane": "Assets"
+    },
+    "data/menu/symbols/fe_buttons_48/symbol48_byzantine_empire_select.tga": {
+      "after": {
+        "bytes": 13968,
+        "sha256": "a57d5a1a71b18fab7d37d0cd4598a620194266693aebbcee3b5b5c46081cdd0b"
+      },
+      "before": null,
+      "inverse": "REMOVE_EXACT_ADDITION",
+      "isolated_native": "A/B/A-prime observed normal and selected; grey unexercised; roll unattributed",
+      "lane": "Assets"
+    },
+    "data/world/maps/base/map_heights.hgt": {
+      "after": {
+        "bytes": 83815532,
+        "sha256": "bb00943c2e118c0cc5e51cad40388ac357a9e81da87bcd40976acba4c5410f8f"
+      },
+      "after_word_hex": "49321543",
+      "before": {
+        "bytes": 83815532,
+        "sha256": "511ad7797945ef16fe4f440e44d09af7a9d93cea9d2373e0fb9a23542f3962f8"
+      },
+      "before_word_hex": "db7e3a43",
+      "byte_offset": 57691720,
+      "inverse": "RESTORE_EXACT_BEFORE",
+      "lane": "Map"
+    },
+    "data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+      "after": {
+        "bytes": 536565,
+        "sha256": "c35efbfe513a2b4181aab61e36c43e2c0ca398b6cbc89593356541305a6340b3"
+      },
+      "before": {
+        "bytes": 536298,
+        "sha256": "05923d70db2c455d5b973ba5fc5a87b7862d032773112f26aacfaeb6f1287f22"
+      },
+      "inverse": "RESTORE_EXACT_BEFORE",
+      "lane": "Campaigns",
+      "predecessor": "exact standard Factions export"
+    }
+  },
+  "schema": "dlva-playable-seven-file-msi-acceptance/1",
+  "source_packets": {
+    "Assets": {
+      "bytes": 5959,
+      "file_id": "file_00000000380881f5b6f1a14ebc8fde8a",
+      "library_file_id": "libfile_fde3_f-b9fd64d96e148191889cc70bb66f2b4c_6e81b2cc0e688191a916b233f7c00954",
+      "sha256": "9485207a3f71cae68d523343e7eec06300895d53175a1b0bf8855e91a816cf73",
+      "version": 0
+    },
+    "Campaigns": {
+      "bytes": 65201,
+      "file_id": "file_00000000e6b081f5b35ce9f4e45dfa31",
+      "file_name": "DLVA-1180-Six-Starting-Garrisons-v1.txt",
+      "library_file_id": "libfile_fde3_f-bb4b216a412c8191a3ab9660fbb813bd_6e81b2cc0e688191a916b233f7c00954",
+      "relative_path": "Campaigns/DLVA-1180-Six-Starting-Garrisons-v1.txt",
+      "sha256": "dde7082eafefc32698cca3b789bf4792b1c8a8093233533a8421abff94d3e21d",
+      "version": 0
+    },
+    "Factions": {
+      "bytes": 45099,
+      "file_id": "file_000000008c9c81f589d5990a087eb3a4",
+      "file_name": "DLVA-Manuel-I-Canonical-Build-v1.json",
+      "library_file_id": "libfile_fde3_f-55ce3d7792f0819188246477d7c53ba8_6e81b2cc0e688191a916b233f7c00954",
+      "relative_path": "Factions/DLVA-Manuel-I-Canonical-Build-v1.json",
+      "sha256": "a875ee039b533a0c74e1b5db170c346fa8e0f3a750281cac9197fc675416135a",
+      "version": 0
+    },
+    "Map": {
+      "bytes": 22136,
+      "file_id": "file_00000000cb4481f59094ad47776a78fb",
+      "file_name": "DLVA-Alpha10-Yonne-Single-Word-Height-Candidate.zip",
+      "library_file_id": "libfile_fde3_f-c99d5b142be8819199d3169a888989f2_6e81b2cc0e688191a916b233f7c00954",
+      "sha256": "94833ad5c58b7ffb8bfeef1e6a1eb72748c03682b650c99310d5647875d95da6",
+      "version": 0
+    },
+    "Systems": {
+      "bytes": 41823,
+      "file_id": "file_00000000869c81f59bda7e0418addff8",
+      "file_name": "DLVA-Systems-Guild-Training-Credit-Fix-v1.json",
+      "library_file_id": "libfile_fde3_f-efbfb196486081919ddc20eea96a8844_6e81b2cc0e688191a916b233f7c00954",
+      "relative_path": "Systems/DLVA-Systems-Guild-Training-Credit-Fix-v1.json",
+      "sha256": "4cb8a83ae8cdac0e7542f6ab3ea3b94f9a7352a611a216c3daeb3063999eb878",
+      "version": 0
+    }
+  },
+  "state": "READY_TO_BUILD_ISOLATED_LOCAL_TEST_OVERLAY"
+}

@@ -91,6 +91,13 @@ def main():
             run=subprocess.run([sys.executable,'-I','-S','-B','-m','unittest','discover','-s',str(root/folder),'-p',pattern,'-v'],env=ten_env,capture_output=True,text=True)
             sys.stdout.write(run.stdout);sys.stderr.write(run.stderr)
             results.append({'cohort':name,'exit_code':run.returncode,'scope':'ALPHA10_SOURCE_OR_SYNTHETIC_ONLY_WINDOWS_NATIVE_NOT_RUN'})
+    _,_,manifest=current_authoring.load(root)
+    if 'authoring/current-source36/opening-sovereign.json' in manifest['files']:
+        pattern='test_opening_sovereign_build.py'
+        argv=[sys.executable,'-B','-m','unittest','discover','-s',str(root/'tests'),'-p',pattern,'-v']
+        run=subprocess.run(argv,env=env,capture_output=True,text=True)
+        sys.stdout.write(run.stdout);sys.stderr.write(run.stderr)
+        results.append({'cohort':pattern,'exit_code':run.returncode,'scope':'SELECTED_OPENING_SOVEREIGN_BUILD_ONLY'})
     print(json.dumps({'cohorts':results,'native_tests':'NOT_RUN','legacy_tests_not_relabelled_current':True}));return 0 if all(r['exit_code']==0 for r in results) else 1
 
 if __name__=='__main__':raise SystemExit(main())
