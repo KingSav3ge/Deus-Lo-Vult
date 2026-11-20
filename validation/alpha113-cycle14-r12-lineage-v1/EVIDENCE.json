@@ -1,0 +1,534 @@
+{
+  "schema": "dlva-cycle14-r12-lineage-evidence/1",
+  "base": {
+    "commit": "bc7246a7723b2ba4f66bd900deb4b0bc23b948e9",
+    "tree": "1d3cecc8bd3db01c509c3350668ded3a43140925",
+    "ref": "refs/heads/codex/alpha113-source-sync-20261120"
+  },
+  "status": "ARCHIVAL_LINEAGE_JOIN_VERIFIED_MSI_MODEL_SUPPORT_REPORTED_EXACT_SION_NODE_HELD",
+  "native": "NOT_RUN",
+  "git_inputs": {
+    "regional-maps/world-redraw-review/projection.json": {
+      "bytes": 2774,
+      "sha256": "91930c4453ce83ce23076bd32f57bfebb841d5e42901aa78537d2570cb4a4a3a"
+    },
+    "validation/greenland-surface-v1/RECIPE.json": {
+      "bytes": 3560,
+      "sha256": "e8ba32970636bdc493bf02290898153ffebe32c4353346dda48e308342705876"
+    },
+    "validation/greenland-surface-v1/BASELINE-CURRENT-BUILD.json": {
+      "bytes": 76065,
+      "sha256": "360160bbdc9c48aa73097cfe93f8bc1fd3bacc6e1c433046ceba58de1dfd96a8"
+    },
+    "validation/greenland-surface-v1/evidence/GENERIC-ELEVATION-AUDIT.json": {
+      "bytes": 3517,
+      "sha256": "727462864e5c12b6a48d49fa7b80fcd6285f90cc883a2249d42bc3cf5d013f98"
+    },
+    "validation/greenland-surface-v1/evidence/LOCAL-QUALIFICATION.json": {
+      "bytes": 1865,
+      "sha256": "08a45305447376ad466dcbb08dd44e53a1daccc2ea45f8f863d3517728c0ae6c"
+    },
+    "regional-maps/old-world-physical-v1/inputs/projection.json": {
+      "bytes": 2774,
+      "sha256": "91930c4453ce83ce23076bd32f57bfebb841d5e42901aa78537d2570cb4a4a3a"
+    },
+    "profiles/1180-observed/payload/data/world/maps/base/height-pair-report.json": {
+      "bytes": 1513,
+      "sha256": "f68b90f6fe2bb892912a23915f467adeb6d59bdb49032817efaf4479230a528d"
+    },
+    "reports/dlva-cycle11/assets-alpine-shape-reuse-v1/SHAPE-REUSE.md": {
+      "bytes": 4878,
+      "sha256": "cee48f70dbeb41915df39044c311681f435a49feb79f894f46285ed5964c7b93"
+    }
+  },
+  "exact_archival_join": {
+    "baseline_before_hgt": {
+      "bytes": 133220172,
+      "sha256": "b2db66a8062c38bfe1c5b47fac7d8c20b1b6ca5e41e243d85467189ca948b732"
+    },
+    "greenland_output_pre_resize_hgt": {
+      "bytes": 133220172,
+      "sha256": "4f20d04466116dd137acba9884dcf7ba98bdd6571bcaf66922809f0b7ebcaad2"
+    },
+    "archival_frame": [
+      8161,
+      4081
+    ],
+    "approved_bounds_excursion_count": 0,
+    "sign_change_count": 0,
+    "generic_audit_status": "FAIL",
+    "generic_audit_failed_check": "marker_platform_heights_preserved",
+    "generic_audit_changed_platform_nodes": 161,
+    "archived_qualification": "COLD_LOCAL_BYTES_ONLY"
+  },
+  "r12": {
+    "hgt": {
+      "bytes": 96257820,
+      "sha256": "cca24fa5e8a319e5e1178c18555044495655c1c0b988e22db6c346e19dd73fc4"
+    },
+    "node_frame": [
+      6937,
+      3469
+    ],
+    "sample_test_evidence": {
+      "receipt_sha256": "c5f3768a39786973ee6a3163f2379c99f31476e5a39d6bf88543bd141f67e987",
+      "evidence_class": "MSI_REPORTED_AUTHORIZED_LOCAL_REPLAY_NOT_REPRODUCED_IN_CLOUD",
+      "model": "source (20*x/17,20*y/17), bilinear same-sign sampling and code quantization without shift",
+      "support": "preregistered disjoint out-of-phase nonflat same-sign common-support holdout",
+      "holdout_same_sign_exact": [
+        28445,
+        28461
+      ],
+      "best_integer_shift_alternative_exact": [
+        11190,
+        28461
+      ],
+      "discovery_same_sign_exact": [
+        82470,
+        82483
+      ],
+      "sub_node_uncertainty_bound": null
+    },
+    "subnode_sensitivity_evidence": {
+      "receipt_sha256": "4fc0a37ff249e7531193f3df390a3fdefb91c9c9099cab96290214b84ec3a634",
+      "script_sha256": "a2a8f88a7cf5c945d3fd4a0c014312becf5922f19cd104982989a397262ff777",
+      "evidence_class": "MSI_REPORTED_INDEPENDENT_STDLIB_REPLAY_NOT_REPRODUCED_IN_CLOUD",
+      "units": "signed offsets in R12 high nodes, multiplied by 20/17 in pre-resize source",
+      "global_common_support_residue_xy_mod_17": [
+        7,
+        9
+      ],
+      "zero_exact_global": [
+        28961,
+        28970
+      ],
+      "best_four_axial_0_025_exact_global": [
+        27391,
+        28970
+      ],
+      "best_eight_axial_or_diagonal_0_05_exact_global": [
+        26292,
+        28970
+      ],
+      "sion_local_window_dimensions": [
+        21,
+        21
+      ],
+      "sion_local_windows_overlap": true,
+      "zero_exact_each_local": [
+        433,
+        437
+      ],
+      "best_nonzero_exact_local_in_msi_report_order": [
+        [
+          394,
+          437
+        ],
+        [
+          393,
+          437
+        ],
+        [
+          398,
+          437
+        ]
+      ],
+      "local_best_offsets_class": "0.025 axial family",
+      "evidence_limit": "discrete tested offsets and overlapping windows are not an absolute georegistration error bound"
+    }
+  },
+  "crop": {
+    "r12_to_v4_proof_sha256": "30d909eb905b8c9a9a08ac659d537a8e441a748ee0e9d7ab05f7b5e7bc00e713",
+    "v4_hgt": {
+      "bytes": 83815532,
+      "sha256": "e7496142e740f45420297df5fd1e42a9e26b74898021c79b73250133b487afba"
+    },
+    "v4_grid": [
+      6801,
+      3081
+    ],
+    "v4_top_to_r12_top": [
+      136,
+      170
+    ],
+    "v4_bottom_to_r12_bottom": [
+      136,
+      218
+    ],
+    "axis_equation": "A bottom nominal = (17*u/20 - 136, 3250 - 17*v/20) for old top (u,v); one crop only"
+  },
+  "a_v4_reported_comparison": {
+    "receipt_sha256": "ed88e08f6512907469e04fa1771df656daad81e8d215a1403bfd090d860b2583",
+    "reported_components": 16,
+    "coordinate_scope": "same 6801x3081 index frame; value equality is site-specific",
+    "excluded_yr_wyddfa_raw_bottom_xy": [
+      4538,
+      2309
+    ],
+    "excluded_yr_wyddfa_height_transition": [
+      522.1875,
+      895.1785278320312
+    ],
+    "receipt_body_not_locally_read": true
+  },
+  "registered_ground_sample_source": {
+    "bytes": 8228,
+    "sha256": "1c411ac499744612c1fd50260ee01396644bbe7c096bb69818b76ae4ab024c41"
+  },
+  "ground_cells": [
+    {
+      "point": "south_flank",
+      "archived_LV95_easting_northing": [
+        2593797.622,
+        1108480.314
+      ],
+      "archived_DTM2_reported_m": 2530.0,
+      "archived_Robinson_top_xy": [
+        5957,
+        1389
+      ],
+      "nominal_r12_top_xy": [
+        "101269/20",
+        "23613/20"
+      ],
+      "nominal_r12_raw_bottom_xy": [
+        "101269/20",
+        "45747/20"
+      ],
+      "nominal_a_nearest_raw_bottom_xy": [
+        4927,
+        2069
+      ],
+      "nominal_a_hgt_word_offset": 56304792,
+      "strict_r12_signed_error_intervals_xy": {
+        "x": [
+          "-19/20",
+          "1/20"
+        ],
+        "y": [
+          "-17/20",
+          "3/20"
+        ]
+      },
+      "nominal_node_cell_conditional_Robinson_xy_bbox_projected_m": [
+        5655243.417,
+        4915413.704,
+        5658270.526,
+        4918440.813
+      ],
+      "exact_node_selection_sensitivity": [
+        {
+          "assumed_per_axis_error_radius_high_nodes": "1/20",
+          "r12_possible_raw_bottom_xy": [
+            [
+              5063,
+              2287
+            ],
+            [
+              5064,
+              2287
+            ]
+          ],
+          "a_possible_raw_bottom_xy": [
+            [
+              4927,
+              2069
+            ],
+            [
+              4928,
+              2069
+            ]
+          ],
+          "conditional_Robinson_cells_cover_xy_bbox_projected_m": [
+            5655243.417,
+            4915413.704,
+            5661297.634,
+            4918440.813
+          ]
+        },
+        {
+          "assumed_per_axis_error_radius_high_nodes": "1/2",
+          "r12_possible_raw_bottom_xy": [
+            [
+              5063,
+              2287
+            ],
+            [
+              5063,
+              2288
+            ],
+            [
+              5064,
+              2287
+            ],
+            [
+              5064,
+              2288
+            ]
+          ],
+          "a_possible_raw_bottom_xy": [
+            [
+              4927,
+              2069
+            ],
+            [
+              4927,
+              2070
+            ],
+            [
+              4928,
+              2069
+            ],
+            [
+              4928,
+              2070
+            ]
+          ],
+          "conditional_Robinson_cells_cover_xy_bbox_projected_m": [
+            5655243.417,
+            4915413.704,
+            5661297.634,
+            4921467.921
+          ]
+        }
+      ]
+    },
+    {
+      "point": "valley_floor",
+      "archived_LV95_easting_northing": [
+        2594580.3,
+        1119406.951
+      ],
+      "archived_DTM2_reported_m": 488.5,
+      "archived_Robinson_top_xy": [
+        5956,
+        1385
+      ],
+      "nominal_r12_top_xy": [
+        "25313/5",
+        "4709/4"
+      ],
+      "nominal_r12_raw_bottom_xy": [
+        "25313/5",
+        "9163/4"
+      ],
+      "nominal_a_nearest_raw_bottom_xy": [
+        4927,
+        2073
+      ],
+      "nominal_a_hgt_word_offset": 56413608,
+      "strict_r12_signed_error_intervals_xy": {
+        "x": [
+          "-1/10",
+          "9/10"
+        ],
+        "y": [
+          "-1/4",
+          "3/4"
+        ]
+      },
+      "nominal_node_cell_conditional_Robinson_xy_bbox_projected_m": [
+        5655243.417,
+        4927522.136,
+        5658270.526,
+        4930549.245
+      ],
+      "exact_node_selection_sensitivity": [
+        {
+          "assumed_per_axis_error_radius_high_nodes": "1/20",
+          "r12_possible_raw_bottom_xy": [
+            [
+              5063,
+              2291
+            ]
+          ],
+          "a_possible_raw_bottom_xy": [
+            [
+              4927,
+              2073
+            ]
+          ],
+          "conditional_Robinson_cells_cover_xy_bbox_projected_m": [
+            5655243.417,
+            4927522.136,
+            5658270.526,
+            4930549.245
+          ]
+        },
+        {
+          "assumed_per_axis_error_radius_high_nodes": "1/2",
+          "r12_possible_raw_bottom_xy": [
+            [
+              5062,
+              2290
+            ],
+            [
+              5062,
+              2291
+            ],
+            [
+              5063,
+              2290
+            ],
+            [
+              5063,
+              2291
+            ]
+          ],
+          "a_possible_raw_bottom_xy": [
+            [
+              4926,
+              2072
+            ],
+            [
+              4926,
+              2073
+            ],
+            [
+              4927,
+              2072
+            ],
+            [
+              4927,
+              2073
+            ]
+          ],
+          "conditional_Robinson_cells_cover_xy_bbox_projected_m": [
+            5652216.309,
+            4924495.028,
+            5658270.526,
+            4930549.245
+          ]
+        }
+      ]
+    },
+    {
+      "point": "north_flank",
+      "archived_LV95_easting_northing": [
+        2593006.01,
+        1130339.04
+      ],
+      "archived_DTM2_reported_m": 2233.6,
+      "archived_Robinson_top_xy": [
+        5954,
+        1381
+      ],
+      "nominal_r12_top_xy": [
+        "50609/10",
+        "23477/20"
+      ],
+      "nominal_r12_raw_bottom_xy": [
+        "50609/10",
+        "45883/20"
+      ],
+      "nominal_a_nearest_raw_bottom_xy": [
+        4925,
+        2076
+      ],
+      "nominal_a_hgt_word_offset": 56495212,
+      "strict_r12_signed_error_intervals_xy": {
+        "x": [
+          "-2/5",
+          "3/5"
+        ],
+        "y": [
+          "-13/20",
+          "7/20"
+        ]
+      },
+      "nominal_node_cell_conditional_Robinson_xy_bbox_projected_m": [
+        5649189.201,
+        4936603.461,
+        5652216.31,
+        4939630.57
+      ],
+      "exact_node_selection_sensitivity": [
+        {
+          "assumed_per_axis_error_radius_high_nodes": "1/20",
+          "r12_possible_raw_bottom_xy": [
+            [
+              5061,
+              2294
+            ]
+          ],
+          "a_possible_raw_bottom_xy": [
+            [
+              4925,
+              2076
+            ]
+          ],
+          "conditional_Robinson_cells_cover_xy_bbox_projected_m": [
+            5649189.201,
+            4936603.461,
+            5652216.31,
+            4939630.57
+          ]
+        },
+        {
+          "assumed_per_axis_error_radius_high_nodes": "1/2",
+          "r12_possible_raw_bottom_xy": [
+            [
+              5060,
+              2294
+            ],
+            [
+              5060,
+              2295
+            ],
+            [
+              5061,
+              2294
+            ],
+            [
+              5061,
+              2295
+            ]
+          ],
+          "a_possible_raw_bottom_xy": [
+            [
+              4924,
+              2076
+            ],
+            [
+              4924,
+              2077
+            ],
+            [
+              4925,
+              2076
+            ],
+            [
+              4925,
+              2077
+            ]
+          ],
+          "conditional_Robinson_cells_cover_xy_bbox_projected_m": [
+            5646162.093,
+            4936603.461,
+            5652216.31,
+            4942657.678
+          ]
+        }
+      ]
+    }
+  ],
+  "all_three_nearest_nodes_preserved_under_common_translation_only": {
+    "condition": "strict open intervals on signed offset; local distortion and scale/origin uncertainty require per-point bounds",
+    "x": [
+      "-1/10",
+      "1/20"
+    ],
+    "y": [
+      "-1/4",
+      "3/20"
+    ],
+    "uniform_absolute_radius_must_be_below": "1/20",
+    "conditional_projected_spacing_per_r12_high_node_m": 3027.1081349213387,
+    "conditional_projected_m_at_tightest_nominal_boundary": 151.35540674606693
+  },
+  "held": [
+    "exact R12 export geotransform or independently bounded local sub-node residuals",
+    "native A height readback and terrain selection",
+    "historic terrain correction and runtime qualification"
+  ]
+}

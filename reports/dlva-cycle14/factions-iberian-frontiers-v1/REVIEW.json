@@ -1,0 +1,929 @@
+{
+  "schema": "dlva-factions-iberian-frontiers/1",
+  "status": "HELD_EVIDENCE_ONLY_HEIGHT_FIRST",
+  "base": {
+    "commit": "bc7246a7723b2ba4f66bd900deb4b0bc23b948e9",
+    "tree": "1d3cecc8bd3db01c509c3350668ded3a43140925",
+    "ref": "codex/alpha113-source-sync-20261120"
+  },
+  "inputs": {
+    "CURRENT-BUILD.json": {
+      "bytes": 78428,
+      "sha256": "cfb5b44438688b9e648977725af41a1926e70f820aa070824d2101d6b21dcaf9"
+    },
+    "RUNTIME-REGION-CROSSWALK.json": {
+      "bytes": 1096498,
+      "sha256": "2ff14bfaf732423d78d0412df0fca894049aa1274f654e8a6745570bf5db5283"
+    },
+    "authoring/current-source36/data/descr_sm_factions.txt": {
+      "bytes": 82470,
+      "sha256": "438c9523b3b3d6d3cb3a5a9eb27188bdb85db8bafdd8b6d815ccb69f5c3c1fa4"
+    },
+    "authoring/current-source36/data/world/maps/base/descr_regions.txt": {
+      "bytes": 473920,
+      "sha256": "f7ef914f8dc8a77733356791dc3a00c5ca4cb22a2c545e73f536896cfa51fc82"
+    },
+    "authoring/current-source36/data/world/maps/campaign/Ascendance_Editing/descr_strat.txt": {
+      "bytes": 72091,
+      "sha256": "0de1582081d44153ef80f0810cfb8c85d402b32ec18a52b7cd0d7cbaea539fa8"
+    },
+    "authoring/current-source36/data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+      "bytes": 536290,
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    },
+    "reports/dlva-cycle11/factions-regional-sweep-v1/SWEEP.json": {
+      "bytes": 23116,
+      "sha256": "a1eb3dab29b19f1b6dfca46087f78b5552418b64f807f51d17fcfd8f3139d3fd"
+    },
+    "reports/dlva-cycle12/campaigns-western-opening-sweep-v1/SOURCE.json": {
+      "bytes": 5858,
+      "sha256": "954b0a43da13a94963a4ce484df9c45bacf690eca0d82ce9ef8b31a5cd36c0b5"
+    },
+    "reports/dlva-cycle13/factions-low-countries-marches-v1/REVIEW.json": {
+      "bytes": 31228,
+      "sha256": "820b7e2a5b011257b832a843e0d6b591ba3dd8fcd03e51ffa363f9054c4b81ce"
+    },
+    "tools/validate_settlement_cores.py": {
+      "bytes": 9794,
+      "sha256": "8bc56101712bb1e774e495e8348bce4e922c72c59b73126b4e08125e3e4da587"
+    }
+  },
+  "coverage": {
+    "active_total": 1618,
+    "prior_disjoint_ids": 61,
+    "iberian_ids": 12,
+    "distinct_ids_across_four_batches": 73,
+    "outside_batches": 1545
+  },
+  "faction_source_availability": {
+    "almohads": {
+      "line": 351,
+      "qualifier": null,
+      "scenes": {
+        "imperial": {
+          "selector": "playable",
+          "holdings": 30
+        },
+        "editing": {
+          "selector": "playable",
+          "holdings": 28
+        }
+      }
+    },
+    "aragon": {
+      "line": 1064,
+      "qualifier": null,
+      "scenes": {
+        "imperial": {
+          "selector": "playable",
+          "holdings": 5
+        },
+        "editing": {
+          "selector": "playable",
+          "holdings": 5
+        }
+      }
+    },
+    "castile": {
+      "line": 110,
+      "qualifier": null,
+      "scenes": {
+        "imperial": {
+          "selector": "playable",
+          "holdings": 5
+        },
+        "editing": {
+          "selector": "playable",
+          "holdings": 5
+        }
+      }
+    },
+    "leon": {
+      "line": 1577,
+      "qualifier": null,
+      "scenes": {
+        "imperial": {
+          "selector": "playable",
+          "holdings": 5
+        },
+        "editing": {
+          "selector": "playable",
+          "holdings": 5
+        }
+      }
+    },
+    "navarre": {
+      "line": 1612,
+      "qualifier": null,
+      "scenes": {
+        "imperial": {
+          "selector": "playable",
+          "holdings": 1
+        },
+        "editing": {
+          "selector": "playable",
+          "holdings": 1
+        }
+      }
+    },
+    "portugal": {
+      "line": 487,
+      "qualifier": null,
+      "scenes": {
+        "imperial": {
+          "selector": "playable",
+          "holdings": 4
+        },
+        "editing": {
+          "selector": "playable",
+          "holdings": 4
+        }
+      }
+    },
+    "slave": {
+      "line": 696,
+      "qualifier": null,
+      "scenes": {
+        "imperial": {
+          "selector": "nonplayable",
+          "holdings": 1152
+        },
+        "editing": {
+          "selector": "nonplayable",
+          "holdings": 0
+        }
+      }
+    }
+  },
+  "sources": {
+    "LE": {
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/19511",
+      "read": "PARES institutional description of San Isidoro in León, indexed text on Fernando II (1157–1188), his support for the abbey and papal exemption from episcopal jurisdiction. Direct live request was rate-limited; indexed institutional text only. No original privilege collated."
+    },
+    "PA": {
+      "url": "https://www.academia.edu/111912092/Documentaci%C3%B3n_medieval_del_Archivo_Municipal_de_Pamplona_1129_1356_",
+      "read": "Edited municipal documents nos. 6 and 7. Sancho VI confirms the burgesses' liberties in June 1161; August 1180 clarification by burgesses under the king and Bishop Pedro, confirmed by the bishop. Read the editorial date and edited text around both records. The August act postdates both reference dates."
+    },
+    "TO": {
+      "url": "https://www.enciclopedia.cat/catalunya-romanica/ciutat-de-tortosa",
+      "read": "Catalunya Romànica, charter section: Ramon Berenguer IV's settlement grant for Tortosa, 30 November 1149, and manuscript transmission. Read the charter section and institutional account of feudal Tortosa; the grant specifies privileges, with lordship and particular rights distinct."
+    },
+    "TE": {
+      "url": "https://dara.aragon.es/opac/doma/instLoc-Teruel.jsp",
+      "read": "DARA institutional history for the Concejo de Teruel: Alfonso II, 1177 carta de población, royal domain and a frontier function. Read institutional text; no claim to the later full fuero text as an opening document."
+    },
+    "VA": {
+      "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/valencia-1",
+      "read": "València, medieval Islamic political history. Read the passage on the local governor's submission before the ruler of Murcia's death in 1172, continued local governorship and the new Almohad-aligned military and judicial presence, along with payments to the Catalan-Aragonese. This is an institutional synthesis, not a tribute schedule dated to opening."
+    },
+    "CA": {
+      "url": "https://www.academia.edu/40194871/Requena_y_el_proceso_de_formaci%C3%B3n_de_la_frontera_entre_los_reinos_de_Valencia_y_Castilla",
+      "read": "Specialist study, opening discussion and note 4 citing ACA, Cancillería, pergaminos Alfonso II no. 268 and published edition. The 20 March 1179 Cazola agreement concerns prospective conquest rights, not current possession of Valencia or a modern boundary. Primary catalogue record 6986722 was identified, but live retrieval returned 429; no facsimile checked."
+    },
+    "TL": {
+      "url": "https://www.academia.edu/124059448/Bolet%C3%ADn_de_la_Real_Academia_de_C%C3%B3rdoba_de_Ciencias_Bellas_Letras_y_Nobles_Artes_n_118_1990_",
+      "read": "Joaquín Mellado Rodríguez, Los textos del fuero de Córdoba, pp. 13–14 and summary. Identifies Alfonso VIII's 1174 confirmation of Toledo's inherited foral provisions and subsequent transmission. Read the specialist source discussion; the earlier compilation's date is disputed. No original collated."
+    },
+    "BD": {
+      "url": "https://www.academia.edu/171054463/Reconquistas_La_recuperaci%C3%B3n_del_territorio_perdido_y_sus_proyecciones_historiogr%C3%A1ficas",
+      "read": "UNAM volume, chapter on Andalusi recovery, Badajoz passage. Discusses Ibn Ṣāḥib al-Ṣalā’s account of the defense of the besieged Almohad citadel and Fernando II's restitution of the city to the Muslims after Geraldo's advance in 1169. Read the analysis and quoted fragments, not a complete primary edition."
+    },
+    "BD2": {
+      "url": "https://dialnet.unirioja.es/servlet/articulo?codigo=7578834",
+      "read": "Specialist comparative study, readable abstract. Fernando II aided the Almohads against Afonso Henriques's intervention. The analysis flags divergence in source narratives, limiting deductions about precise fiscal terms or occupation."
+    },
+    "LS": {
+      "url": "https://philobiblon.upf.edu/xtf/servlet/org.cdlib.xtf.dynaXML.DynaXML?gobk=&source=/unified/Display/14582BITAGAP.AnalyticCopy.xml&style=AnalyticCopy.xsl",
+      "read": "BITAGAP cnum 14582, texid 6102. Afonso Henriques, March 1170 charter for free Muslims of Lisbon, Almada, Palmela and Alcácer do Sal, witnessed by a later Torre do Tombo copy. Read catalogue entry. The charter carries specific subject and community rights."
+    },
+    "EV": {
+      "url": "https://philobiblon.upf.edu/xtf/servlet/org.cdlib.xtf.dynaXML.DynaXML?gobk=&source=/unified/Display/6046BITAGAP.Work.xml&style=Work.xsl",
+      "read": "BITAGAP texid 6046, catalogue record for Afonso Henriques's Évora foral dated 28 April 1166, with Latin original-language tradition and listed copies. Read the description and witnesses, not a parchment facsimile."
+    },
+    "ME": {
+      "url": "https://www.academia.edu/38826687/Marida_y_al_Andalus_de_la_proclamaci%C3%B3n_del_califato_al_ocaso_almohade_siglos_X_XIII_",
+      "read": "Bruno Franco Moreno, p. 627, quotation of Ibn ʿIdhārī's Bayān about displaced officials held at Mérida from 573 AH until remission in 1184. Read the author’s discussion and quoted translation. The indexed Gregorian year contains an obvious OCR problem, so no precise day or OCR-derived Gregorian year is used."
+    },
+    "AL": {
+      "url": "https://www.academia.edu/172301779/La_reacci%C3%B3n_andalus%C3%AD_frente_a_la_conquista_cristiana_El_ideal_de_recuperaci%C3%B3n_del_territorio_siglos_XI_al_XII",
+      "read": "Specialist chapter, p. 160. Read cited chronicle excerpts, especially Ibn Gālib and Yāqūt, on the Christian possession 542/1147 and Almohad recovery 552/1157 under ʿUthmān ibn ʿAbd al-Muʾmin. The episode establishes changed custody and supports continuity, without a 1180 local officeholder identification or perimeter."
+    },
+    "SE": {
+      "url": "https://www.catedraldesevilla.es/timeline_slider_post/xii/",
+      "read": "Cathedral's twelfth-century timeline, read commission of the new congregational mosque under Abū Yaʿqūb in 1172. Later minaret phase is separate. Material and institutional history corroborate caliphal patronage at the seat."
+    }
+  },
+  "rows": [
+    {
+      "id": 87,
+      "layers": [
+        "leonese_royal_patronage",
+        "papal_abbatial_privilege"
+      ],
+      "confidence": "high for the kingdom-level seat; medium for local rights from a catalogue synthesis",
+      "decision": "RETAIN_AT_CURRENT_SCOPE",
+      "finding": "León fits the existing Leonese representation under Fernando II. San Isidoro's patronage and papal exemption demonstrate distinct ecclesiastical jurisdiction and leave the game perimeter open.",
+      "sources": [
+        "LE"
+      ],
+      "current": {
+        "id": 87,
+        "region": "Leon_Province",
+        "settlement": "Leon",
+        "point": [
+          2300,
+          972
+        ],
+        "crosswalk_owner": "leon",
+        "frontiers_certified": false,
+        "base_creator": "castile",
+        "definition_line": 971,
+        "definition_ordinal": 87,
+        "scenes": {
+          "imperial": {
+            "owner_section": "leon",
+            "creator": "castile",
+            "block_line": 29463,
+            "block": {
+              "bytes": 186,
+              "sha256": "4bd372c080ad73750f66c2f09028359763cbfefc63296e7a9b257eb747c07f3e"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 5
+          },
+          "editing": {
+            "owner_section": "leon",
+            "creator": "castile",
+            "block_line": 4423,
+            "block": {
+              "bytes": 131,
+              "sha256": "3a1c76067dde32ee02010b8ebb1ba8556274e29ff5793c9065fed7e81dd6df7c"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 5
+          }
+        }
+      },
+      "native_change": null,
+      "proposed_native_owner": null
+    },
+    {
+      "id": 91,
+      "layers": [
+        "navarrese_royal_authority",
+        "bishop",
+        "borough_liberties"
+      ],
+      "confidence": "high in the named Navarrese seat and split legal authority",
+      "decision": "RETAIN_AT_CURRENT_SCOPE",
+      "finding": "Sancho VI's 1161 confirmation anchors the opening carrier. The bishop's August 1180 act concerns San Cernin and clarifies coexistence of borough, episcopal and royal rights. No single modern municipal jurisdiction is backdated.",
+      "sources": [
+        "PA"
+      ],
+      "current": {
+        "id": 91,
+        "region": "Pamplona_Province",
+        "settlement": "Pamplona",
+        "point": [
+          2354,
+          976
+        ],
+        "crosswalk_owner": "navarre",
+        "frontiers_certified": false,
+        "base_creator": "castile",
+        "definition_line": 1015,
+        "definition_ordinal": 91,
+        "scenes": {
+          "imperial": {
+            "owner_section": "navarre",
+            "creator": "navarre",
+            "block_line": 29576,
+            "block": {
+              "bytes": 190,
+              "sha256": "9e22e09b01d7691fb7f2219ee7e6d3aeb3989afb70918ca6d0d1a80ea09f23f2"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 1
+          },
+          "editing": {
+            "owner_section": "navarre",
+            "creator": "navarre",
+            "block_line": 4481,
+            "block": {
+              "bytes": 135,
+              "sha256": "44869e175b7a39e70623ca13d3a83ccd4ccc505d675c7d7a88a2a493074921bc"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 1
+          }
+        }
+      },
+      "native_change": null,
+      "proposed_native_owner": null
+    },
+    {
+      "id": 98,
+      "layers": [
+        "crown_comital_carrier",
+        "local_franchises"
+      ],
+      "confidence": "high for the pre-opening seat context; no polygon confidence",
+      "decision": "RETAIN_AT_CURRENT_SCOPE",
+      "finding": "The 1149 Tortosa charter supports continuity in the Barcelona-Aragon political sphere. Use the existing Aragon carrier at the seat while keeping the earlier grant's issuer and separate local lordships explicit.",
+      "sources": [
+        "TO"
+      ],
+      "current": {
+        "id": 98,
+        "region": "Tortosa_Province",
+        "settlement": "Tortosa",
+        "point": [
+          2397,
+          943
+        ],
+        "crosswalk_owner": "aragon",
+        "frontiers_certified": false,
+        "base_creator": "castile",
+        "definition_line": 1092,
+        "definition_ordinal": 98,
+        "scenes": {
+          "imperial": {
+            "owner_section": "aragon",
+            "creator": "aragon",
+            "block_line": 190,
+            "block": {
+              "bytes": 188,
+              "sha256": "caccf52fd5afe1116e2f9f4fb831377c56011aa7e696766174c907fef2a905cd"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 5
+          },
+          "editing": {
+            "owner_section": "aragon",
+            "creator": "aragon",
+            "block_line": 153,
+            "block": {
+              "bytes": 133,
+              "sha256": "5b89343631f749535c717ac97069d2cd06a3cda24668f5ed9a6ebf9311242a05"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 5
+          }
+        }
+      },
+      "native_change": null,
+      "proposed_native_owner": null
+    },
+    {
+      "id": 99,
+      "layers": [
+        "almohad_superior_authority",
+        "continued_local_governorship",
+        "external_payment",
+        "prospective_treaty_claim"
+      ],
+      "confidence": "high for Almohad alignment of the named seat; limited for exact local fiscal terms",
+      "decision": "RETAIN_AT_CURRENT_SCOPE",
+      "finding": "Valencia's local governor adhered to the Almohads before the 1172 dynastic transition and remained in office. Continued local rule and reported payments to Catalan-Aragonese powers do not give Aragon direct possession. Cazola allocates prospective rights of conquest.",
+      "sources": [
+        "VA",
+        "CA"
+      ],
+      "current": {
+        "id": 99,
+        "region": "Valencia_Province",
+        "settlement": "Valencia",
+        "point": [
+          2387,
+          919
+        ],
+        "crosswalk_owner": "almohads",
+        "frontiers_certified": false,
+        "base_creator": "castile",
+        "definition_line": 1103,
+        "definition_ordinal": 99,
+        "scenes": {
+          "imperial": {
+            "owner_section": "almohads",
+            "creator": "almohads",
+            "block_line": 6188,
+            "block": {
+              "bytes": 191,
+              "sha256": "e7cfd611fb2af1608cbcede5cf4fd078432dd1463e553dd348bb231aa5aed3d3"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 30
+          },
+          "editing": {
+            "owner_section": "almohads",
+            "creator": "almohads",
+            "block_line": 3257,
+            "block": {
+              "bytes": 136,
+              "sha256": "944ff251a1457df3f89ac9e00a8c8b9884bffb0c79c05e1b6f77709b41b2b61e"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 28
+          }
+        }
+      },
+      "native_change": null,
+      "proposed_native_owner": null
+    },
+    {
+      "id": 100,
+      "layers": [
+        "aragonese_royal_authority",
+        "frontier_settlement_grant"
+      ],
+      "confidence": "high for the royal settlement link; no frontier-mask confidence",
+      "decision": "RETAIN_AT_CURRENT_SCOPE",
+      "finding": "Alfonso II's 1177 settlement grant warrants the Aragon carrier at Teruel. A royal frontier settlement is compatible with neighboring contested tenure and supplies no modern border or imported later fuero.",
+      "sources": [
+        "TE",
+        "CA"
+      ],
+      "current": {
+        "id": 100,
+        "region": "Teruel_Province",
+        "settlement": "Teruel",
+        "point": [
+          2374,
+          935
+        ],
+        "crosswalk_owner": "aragon",
+        "frontiers_certified": false,
+        "base_creator": "castile",
+        "definition_line": 1114,
+        "definition_ordinal": 100,
+        "scenes": {
+          "imperial": {
+            "owner_section": "aragon",
+            "creator": "almohads",
+            "block_line": 222,
+            "block": {
+              "bytes": 189,
+              "sha256": "75a006ebdfc62945c779ef47e065b651ae006100f986eb2cfdc9d483099c4aea"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 5
+          },
+          "editing": {
+            "owner_section": "aragon",
+            "creator": "almohads",
+            "block_line": 173,
+            "block": {
+              "bytes": 134,
+              "sha256": "475228cc3270c4be75af96cb4b1209717a7e425773eb2ce5fe01f7682144be5b"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 5
+          }
+        }
+      },
+      "native_change": null,
+      "proposed_native_owner": null
+    },
+    {
+      "id": 102,
+      "layers": [
+        "castilian_royal_authority",
+        "foral_rights"
+      ],
+      "confidence": "high for Castilian royal authority; separate local legal limitations",
+      "decision": "RETAIN_AT_CURRENT_SCOPE",
+      "finding": "Alfonso VIII's 1174 confirmation supports Castile at Toledo. The complicated earlier compilation and its re-confirmation transmission leave local rights distinct and provide no perimeter.",
+      "sources": [
+        "TL"
+      ],
+      "current": {
+        "id": 102,
+        "region": "Toledo_Province",
+        "settlement": "Toledo",
+        "point": [
+          2333,
+          925
+        ],
+        "crosswalk_owner": "castile",
+        "frontiers_certified": false,
+        "base_creator": "castile",
+        "definition_line": 1136,
+        "definition_ordinal": 102,
+        "scenes": {
+          "imperial": {
+            "owner_section": "castile",
+            "creator": "castile",
+            "block_line": 28762,
+            "block": {
+              "bytes": 188,
+              "sha256": "f447e7e7a37f61eb7088cba233ef1a0a761b51a80edfcc7109b9f729a181c3b5"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 5
+          },
+          "editing": {
+            "owner_section": "castile",
+            "creator": "castile",
+            "block_line": 4061,
+            "block": {
+              "bytes": 133,
+              "sha256": "425f344ee43b00ac96f1b94901376db22fd83faeadf798932fd66cca668dc30f"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 5
+          }
+        }
+      },
+      "native_change": null,
+      "proposed_native_owner": null
+    },
+    {
+      "id": 105,
+      "layers": [
+        "almohad_citadel_and_city_custody",
+        "leonese_intervention",
+        "portuguese_attack",
+        "tributary_terms_unverified"
+      ],
+      "confidence": "high for 1169 restoration; medium-high continuity inference to the opening seat; low for district limits or fiscal terms",
+      "decision": "HOLD_SEAT_OWNER_REVIEW",
+      "historical_seat_carrier_to_review": "almohads",
+      "finding": "The 1169 Leonese intervention restored Almohad custody at Badajoz following Geraldo's advance and Portuguese action. Intervention, possible obligations and custody must remain distinct. Review an Almohad carrier at the seat, retaining the current León scene blocks until continuity, footprint and implementation are independently admitted.",
+      "sources": [
+        "BD",
+        "BD2"
+      ],
+      "current": {
+        "id": 105,
+        "region": "Badajoz_Province",
+        "settlement": "Badajoz",
+        "point": [
+          2295,
+          908
+        ],
+        "crosswalk_owner": "leon",
+        "frontiers_certified": false,
+        "base_creator": "castile",
+        "definition_line": 1169,
+        "definition_ordinal": 105,
+        "scenes": {
+          "imperial": {
+            "owner_section": "leon",
+            "creator": "castile",
+            "block_line": 29533,
+            "block": {
+              "bytes": 189,
+              "sha256": "a6e68829a107c1040632b4b48715f454525ce31f202ddfdee2386ea5cf4d122c"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 5
+          },
+          "editing": {
+            "owner_section": "leon",
+            "creator": "castile",
+            "block_line": 4466,
+            "block": {
+              "bytes": 134,
+              "sha256": "dad3ed9354461bb4d44e3134163ba80d4f51cab8ebe03477552f9a548659b775"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 5
+          }
+        }
+      },
+      "native_change": null,
+      "proposed_native_owner": null
+    },
+    {
+      "id": 108,
+      "layers": [
+        "portuguese_royal_authority",
+        "protected_local_community"
+      ],
+      "confidence": "high for Afonso's authority at the named city; no district boundary determination",
+      "decision": "RETAIN_AT_CURRENT_SCOPE",
+      "finding": "The March 1170 charter to free Muslims names Lisbon and demonstrates Portuguese royal rule with specifically granted community rights. No uniform jurisdiction over the whole mask follows.",
+      "sources": [
+        "LS"
+      ],
+      "current": {
+        "id": 108,
+        "region": "Lisbon_Province",
+        "settlement": "Lisbon",
+        "point": [
+          2263,
+          905
+        ],
+        "crosswalk_owner": "portugal",
+        "frontiers_certified": false,
+        "base_creator": "portugal",
+        "definition_line": 1202,
+        "definition_ordinal": 108,
+        "scenes": {
+          "imperial": {
+            "owner_section": "portugal",
+            "creator": "portugal",
+            "block_line": 6943,
+            "block": {
+              "bytes": 189,
+              "sha256": "e12e7498bcb9a915d2f723e6a680e52a35d85fc2999a91b3fb60177fef52505e"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 4
+          },
+          "editing": {
+            "owner_section": "portugal",
+            "creator": "portugal",
+            "block_line": 3577,
+            "block": {
+              "bytes": 134,
+              "sha256": "1a36bc711a2fdc9d8edd91907b1296cfd466bde8c436ee7deb5c8d26e4eaf079"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 4
+          }
+        }
+      },
+      "native_change": null,
+      "proposed_native_owner": null
+    },
+    {
+      "id": 109,
+      "layers": [
+        "portuguese_royal_authority",
+        "foral_frontier_settlement"
+      ],
+      "confidence": "high for royal charter authority at Évora; low for military and frontier detail",
+      "decision": "RETAIN_AT_CURRENT_SCOPE",
+      "finding": "Afonso Henriques's April 1166 foral supports the Portugal carrier at Évora. Its named seat and legal grant do not certify the opening military line across the surrounding Alentejo.",
+      "sources": [
+        "EV"
+      ],
+      "current": {
+        "id": 109,
+        "region": "Evora_Province",
+        "settlement": "Evora",
+        "point": [
+          2282,
+          902
+        ],
+        "crosswalk_owner": "portugal",
+        "frontiers_certified": false,
+        "base_creator": "portugal",
+        "definition_line": 1213,
+        "definition_ordinal": 109,
+        "scenes": {
+          "imperial": {
+            "owner_section": "portugal",
+            "creator": "portugal",
+            "block_line": 6997,
+            "block": {
+              "bytes": 188,
+              "sha256": "e8b0321343350a3d650e1554d1b1ff9314e5c992f325bb976cc360e8e86a159b"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 4
+          },
+          "editing": {
+            "owner_section": "portugal",
+            "creator": "portugal",
+            "block_line": 3610,
+            "block": {
+              "bytes": 133,
+              "sha256": "767db178b2ba2c83723631642dcc2596899ea8f98942da5f353acbd992ac6696"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 4
+          }
+        }
+      },
+      "native_change": null,
+      "proposed_native_owner": null
+    },
+    {
+      "id": 111,
+      "layers": [
+        "almohad_citadel_control",
+        "frontier_extent_unverified"
+      ],
+      "confidence": "medium-high for the stronghold from reported confinement across the date; low for city-wide and district authority",
+      "decision": "RETAIN_AT_CURRENT_SCOPE",
+      "finding": "The cited episode about detention at Mérida across the opening supports the Almohad carrier at the citadel. It establishes neither precise urban administration nor a boundary shared with Badajoz.",
+      "sources": [
+        "ME"
+      ],
+      "current": {
+        "id": 111,
+        "region": "Merida_Province",
+        "settlement": "Merida",
+        "point": [
+          2303,
+          908
+        ],
+        "crosswalk_owner": "almohads",
+        "frontiers_certified": false,
+        "base_creator": "castile",
+        "definition_line": 1235,
+        "definition_ordinal": 111,
+        "scenes": {
+          "imperial": {
+            "owner_section": "almohads",
+            "creator": "almohads",
+            "block_line": 6118,
+            "block": {
+              "bytes": 189,
+              "sha256": "249a6b8b43b6f08d9fe9a9a70135c880bbf2bb864af8ce310d070d44d31f7418"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 30
+          },
+          "editing": {
+            "owner_section": "almohads",
+            "creator": "almohads",
+            "block_line": 3214,
+            "block": {
+              "bytes": 134,
+              "sha256": "7eb62cd8c49f76e1f0eab9900d55e616a8aa64fdf2e44073481d49b2877c43ef"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 28
+          }
+        }
+      },
+      "native_change": null,
+      "proposed_native_owner": null
+    },
+    {
+      "id": 118,
+      "layers": [
+        "almohad_recovery",
+        "continuity_inference",
+        "sparse_editor_registration"
+      ],
+      "confidence": "high for 1157 recovery; medium-high for continuity at the opening seat; perimeter unverified",
+      "decision": "HOLD_SEAT_OWNER_REVIEW",
+      "historical_seat_carrier_to_review": "almohads",
+      "finding": "Almohad recovery of Almería in 1157 is documented. Review an Almohad seat carrier by continuity, keeping the literal Imperial Independents owner and absent Editing registration intact. An unregistered Editing seat is not authority to create it.",
+      "sources": [
+        "AL"
+      ],
+      "current": {
+        "id": 118,
+        "region": "Almeria_Province",
+        "settlement": "Almeria",
+        "point": [
+          2368,
+          872
+        ],
+        "crosswalk_owner": "",
+        "frontiers_certified": false,
+        "base_creator": "almohads",
+        "definition_line": 1312,
+        "definition_ordinal": 118,
+        "scenes": {
+          "imperial": {
+            "owner_section": "slave",
+            "creator": "almohads",
+            "block_line": 7845,
+            "block": {
+              "bytes": 188,
+              "sha256": "5220e596cbe09822cf4dbc2751bb2ba8c312adb1fab709595f5076251e5859d6"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "nonplayable",
+            "owner_scene_holding_count": 1152
+          },
+          "editing": null
+        }
+      },
+      "native_change": null,
+      "proposed_native_owner": null
+    },
+    {
+      "id": 119,
+      "layers": [
+        "almohad_caliphal_authority",
+        "urban_patronage"
+      ],
+      "confidence": "high at the city from dated caliphal patronage; no whole mask qualification",
+      "decision": "RETAIN_AT_CURRENT_SCOPE",
+      "finding": "Abū Yaʿqūb's 1172 mosque commission supports the current Almohad city carrier. The later minaret phase and the exact district extent remain separate.",
+      "sources": [
+        "SE"
+      ],
+      "current": {
+        "id": 119,
+        "region": "Seville_Province",
+        "settlement": "Seville",
+        "point": [
+          2315,
+          882
+        ],
+        "crosswalk_owner": "almohads",
+        "frontiers_certified": false,
+        "base_creator": "castile",
+        "definition_line": 1323,
+        "definition_ordinal": 119,
+        "scenes": {
+          "imperial": {
+            "owner_section": "almohads",
+            "creator": "almohads",
+            "block_line": 6066,
+            "block": {
+              "bytes": 190,
+              "sha256": "a1fb4fe520ec70dc2a3ff2e2d412d4706a0aa7d444c9e958e1c2f7102c5204d4"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 30
+          },
+          "editing": {
+            "owner_section": "almohads",
+            "creator": "almohads",
+            "block_line": 3182,
+            "block": {
+              "bytes": 135,
+              "sha256": "3c55bf3fc6e014a31f0f8e08d0a9d3a20374c13601e2da3b8d0f08811b67a35d"
+            },
+            "seat_kind": "city",
+            "tier": "village",
+            "population": 400,
+            "owner_source_selector": "playable",
+            "owner_scene_holding_count": 28
+          }
+        }
+      },
+      "native_change": null,
+      "proposed_native_owner": null
+    }
+  ],
+  "historical_design_opening": "1180-04-14 Julian (offline only)",
+  "separate_historical_reference": "1180-06-14",
+  "native_scene_opening": "1180 summer",
+  "native_changes": [],
+  "native_test": "NOT_RUN"
+}

@@ -1,0 +1,781 @@
+{
+  "schema": "dlva-campaigns-cycle14-maghreb-opening-docket/1",
+  "status": "HELD_EVIDENCE_ONLY_HEIGHT_FIRST",
+  "baseline": {
+    "commit": "bc7246a7723b2ba4f66bd900deb4b0bc23b948e9",
+    "tree": "1d3cecc8bd3db01c509c3350668ded3a43140925"
+  },
+  "design_opening": "1180-04-14 Julian",
+  "source_opening": "1180 summer, timescale 0.50 in both selected scenes",
+  "inputs": {
+    "CURRENT-SOURCE-BASELINE.json": {
+      "bytes": 78428,
+      "sha256": "cfb5b44438688b9e648977725af41a1926e70f820aa070824d2101d6b21dcaf9"
+    },
+    "RUNTIME-REGION-CROSSWALK.json": {
+      "bytes": 1096498,
+      "sha256": "2ff14bfaf732423d78d0412df0fca894049aa1274f654e8a6745570bf5db5283"
+    },
+    "reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json": {
+      "bytes": 20526,
+      "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7"
+    },
+    "preview/systems/fixed-quarter-calendar-v1/CONTRACT.json": {
+      "bytes": 2597,
+      "sha256": "b0b624411db1b6a6992d3e93f15637e69041675e95b689b4210f1bc7ef183817"
+    },
+    "tools/validate_settlement_cores.py": {
+      "bytes": 9794,
+      "sha256": "8bc56101712bb1e774e495e8348bce4e922c72c59b73126b4e08125e3e4da587"
+    },
+    "reports/dlva-cycle11/factions-regional-sweep-v1/SWEEP.json": {
+      "bytes": 23116,
+      "sha256": "a1eb3dab29b19f1b6dfca46087f78b5552418b64f807f51d17fcfd8f3139d3fd"
+    },
+    "reports/dlva-cycle12/campaigns-western-opening-sweep-v1/SOURCE.json": {
+      "bytes": 5858,
+      "sha256": "954b0a43da13a94963a4ce484df9c45bacf690eca0d82ce9ef8b31a5cd36c0b5"
+    },
+    "reports/dlva-cycle13/campaigns-angouleme-bearn-opening-v1/EVIDENCE.json": {
+      "bytes": 7023,
+      "sha256": "3f6ad2bd4a3af86f7bd282a7abd2a3737df5d6a6b0a7303d412b4740ed5dc5ec"
+    },
+    "reports/dlva-cycle13/factions-low-countries-marches-v1/REVIEW.json": {
+      "bytes": 31228,
+      "sha256": "820b7e2a5b011257b832a843e0d6b591ba3dd8fcd03e51ffa363f9054c4b81ce"
+    },
+    "authoring/current-source36/data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+      "bytes": 536290,
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    },
+    "authoring/current-source36/data/world/maps/campaign/Ascendance_Editing/descr_strat.txt": {
+      "bytes": 72091,
+      "sha256": "0de1582081d44153ef80f0810cfb8c85d402b32ec18a52b7cd0d7cbaea539fa8"
+    },
+    "authoring/current-source36/data/text/imperial_campaign_regions_and_settlement_names.txt": {
+      "bytes": 488750,
+      "sha256": "041722ba2f5180ff623d2aa45241bfaddc43f3073bfc8f414d0990356dfbae37"
+    },
+    "authoring/current-source36/data/text/english/imperial_campaign_regions_and_settlement_names.txt": {
+      "bytes": 488162,
+      "sha256": "337ee8d41b944c7f2d7d692107545eb3c22705db0ce3f74a467415f98e253080"
+    },
+    "authoring/current-source36/data/world/maps/base/descr_regions.txt": {
+      "bytes": 473920,
+      "sha256": "f7ef914f8dc8a77733356791dc3a00c5ca4cb22a2c545e73f536896cfa51fc82"
+    },
+    "authoring/current-source36/data/descr_sm_factions.txt": {
+      "bytes": 82470,
+      "sha256": "438c9523b3b3d6d3cb3a5a9eb27188bdb85db8bafdd8b6d815ccb69f5c3c1fa4"
+    },
+    "authoring/current-source36/data/export_descr_unit.txt": {
+      "bytes": 649744,
+      "sha256": "b25671361fb1ce4e47ab93911b29a0ea512747f135a1a64585f23ecccf188c16"
+    }
+  },
+  "source": {
+    "rows": [
+      {
+        "stable_id": 627,
+        "region": "Cirta_Province",
+        "settlement": "Cirta",
+        "captions": [
+          "Cirta_Province",
+          "Cirta"
+        ],
+        "coordinates": [
+          2502,
+          861
+        ],
+        "ports": [],
+        "crosswalk_owner": "",
+        "base_creator": "almohads",
+        "scenes": {
+          "imperial_campaign": {
+            "settlement_status": "PRESENT",
+            "owner_section": "slave",
+            "creator": "almohads",
+            "kind": "city",
+            "tier": "village",
+            "population": 400,
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 11729,
+            "block": {
+              "bytes": 186,
+              "sha256": "aa705fc4bb69dc929b1f72631663efa5866da7bc41e9eb36e4df5697497117db"
+            },
+            "residents": [
+              {
+                "name_token": "Attab",
+                "role": "general",
+                "age": 20,
+                "actor_flags": [],
+                "owner_section": "slave",
+                "explicit_sub_faction": "almohads",
+                "line": 25215,
+                "record": {
+                  "bytes": 128,
+                  "sha256": "90db247954c935b2507e9f67663be45babaf13a88d1763a48a957031183bebec"
+                },
+                "companies": [
+                  {
+                    "type": "ME Peasants",
+                    "experience": 0,
+                    "armour": 0,
+                    "weapon": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "settlement_status": "ABSENT",
+            "owner_section": null,
+            "residents": []
+          }
+        },
+        "same_name_in_almohads_if_transferred": [
+          [
+            2327,
+            865
+          ]
+        ]
+      },
+      {
+        "stable_id": 628,
+        "region": "Saldae_Province",
+        "settlement": "Saldae",
+        "captions": [
+          "Saldae_Province",
+          "Saldae"
+        ],
+        "coordinates": [
+          2478,
+          869
+        ],
+        "ports": [
+          [
+            2475,
+            872
+          ]
+        ],
+        "crosswalk_owner": "",
+        "base_creator": "almohads",
+        "scenes": {
+          "imperial_campaign": {
+            "settlement_status": "PRESENT",
+            "owner_section": "slave",
+            "creator": "almohads",
+            "kind": "city",
+            "tier": "village",
+            "population": 400,
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 11743,
+            "block": {
+              "bytes": 187,
+              "sha256": "d0750e28685a76c1fff46f89d9f232db7baca92a0bc95d624f3ab9478ee6145c"
+            },
+            "residents": [
+              {
+                "name_token": "Attiyah",
+                "role": "general",
+                "age": 20,
+                "actor_flags": [],
+                "owner_section": "slave",
+                "explicit_sub_faction": "almohads",
+                "line": 25219,
+                "record": {
+                  "bytes": 130,
+                  "sha256": "02f439dc5e8f65340b357d16dfe31dc0c38a4ca6bfc9eeb5851b32e8064328b7"
+                },
+                "companies": [
+                  {
+                    "type": "ME Peasants",
+                    "experience": 0,
+                    "armour": 0,
+                    "weapon": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "settlement_status": "ABSENT",
+            "owner_section": null,
+            "residents": []
+          }
+        },
+        "same_name_in_almohads_if_transferred": [
+          [
+            2315,
+            882
+          ]
+        ]
+      },
+      {
+        "stable_id": 642,
+        "region": "Tingis_Province",
+        "settlement": "Tingis",
+        "captions": [
+          "Tingis_Province",
+          "Tingis"
+        ],
+        "coordinates": [
+          2321,
+          854
+        ],
+        "ports": [
+          [
+            2325,
+            855
+          ]
+        ],
+        "crosswalk_owner": "almohads",
+        "base_creator": "almohads",
+        "scenes": {
+          "imperial_campaign": {
+            "settlement_status": "PRESENT",
+            "owner_section": "almohads",
+            "creator": "almohads",
+            "kind": "city",
+            "tier": "village",
+            "population": 400,
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 5968,
+            "block": {
+              "bytes": 189,
+              "sha256": "680fbe0332ce31c55456a7b909e6a5d73535da897b21b6048cf8483f4c5914ab"
+            },
+            "residents": [
+              {
+                "name_token": "Asbat",
+                "role": "general",
+                "age": 20,
+                "actor_flags": [],
+                "owner_section": "almohads",
+                "explicit_sub_faction": null,
+                "line": 6320,
+                "record": {
+                  "bytes": 106,
+                  "sha256": "3d61b398d0b4817baff6312c37281306049bb68eec704260d0da51e4a9772e0c"
+                },
+                "companies": [
+                  {
+                    "type": "ME Peasants",
+                    "experience": 0,
+                    "armour": 0,
+                    "weapon": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "settlement_status": "PRESENT",
+            "owner_section": "almohads",
+            "creator": "almohads",
+            "kind": "city",
+            "tier": "village",
+            "population": 400,
+            "buildings": [],
+            "line": 3121,
+            "block": {
+              "bytes": 134,
+              "sha256": "d24adc4d2d78a504ce41235586f40dbdd9fb41b8f8ebe1cf68b18f018e4bf398"
+            },
+            "residents": []
+          }
+        },
+        "same_name_in_almohads_if_transferred": null
+      },
+      {
+        "stable_id": 645,
+        "region": "Sala_Province",
+        "settlement": "Sala",
+        "captions": [
+          "Sala_Province",
+          "Sala"
+        ],
+        "coordinates": [
+          2314,
+          826
+        ],
+        "ports": [
+          [
+            2309,
+            820
+          ]
+        ],
+        "crosswalk_owner": "almohads",
+        "base_creator": "almohads",
+        "scenes": {
+          "imperial_campaign": {
+            "settlement_status": "PRESENT",
+            "owner_section": "almohads",
+            "creator": "almohads",
+            "kind": "city",
+            "tier": "village",
+            "population": 400,
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 5792,
+            "block": {
+              "bytes": 187,
+              "sha256": "5c58e4bf576ba8aee37c40b33c04e67173bea9fa5b929ed12836b04a3b5e1fd1"
+            },
+            "residents": [
+              {
+                "name_token": "Abbad",
+                "role": "general",
+                "age": 20,
+                "actor_flags": [],
+                "owner_section": "almohads",
+                "explicit_sub_faction": null,
+                "line": 6276,
+                "record": {
+                  "bytes": 106,
+                  "sha256": "d0aa74003b0259f391b0e6a1e98f4b37d7a45006ed8a933d6f119d24b180c7b3"
+                },
+                "companies": [
+                  {
+                    "type": "ME Peasants",
+                    "experience": 0,
+                    "armour": 0,
+                    "weapon": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "settlement_status": "PRESENT",
+            "owner_section": "almohads",
+            "creator": "almohads",
+            "kind": "city",
+            "tier": "village",
+            "population": 400,
+            "buildings": [],
+            "line": 3011,
+            "block": {
+              "bytes": 132,
+              "sha256": "5e5ba530b274d9d0423b96c63cdbec46af39ad5f4ac0a3f4d2ae5904ba501741"
+            },
+            "residents": []
+          }
+        },
+        "same_name_in_almohads_if_transferred": null
+      },
+      {
+        "stable_id": 649,
+        "region": "Agadir_Province",
+        "settlement": "Agadir",
+        "captions": [
+          "Agadir_Province",
+          "Agadir"
+        ],
+        "coordinates": [
+          2281,
+          759
+        ],
+        "ports": [
+          [
+            2281,
+            755
+          ]
+        ],
+        "crosswalk_owner": "almohads",
+        "base_creator": "almohads",
+        "scenes": {
+          "imperial_campaign": {
+            "settlement_status": "PRESENT",
+            "owner_section": "almohads",
+            "creator": "almohads",
+            "kind": "city",
+            "tier": "village",
+            "population": 400,
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 5904,
+            "block": {
+              "bytes": 189,
+              "sha256": "8108228047af32abe8a5fbbe5baf0ff7d4423968be2b35300abe8fa3340f7f9b"
+            },
+            "residents": [
+              {
+                "name_token": "Amira",
+                "role": "general",
+                "age": 20,
+                "actor_flags": [],
+                "owner_section": "almohads",
+                "explicit_sub_faction": null,
+                "line": 6304,
+                "record": {
+                  "bytes": 106,
+                  "sha256": "991a355d4bbf1b01746d70e267fcdb2eda665dc768b61e120690d980ffe0a7c0"
+                },
+                "companies": [
+                  {
+                    "type": "ME Peasants",
+                    "experience": 0,
+                    "armour": 0,
+                    "weapon": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "settlement_status": "PRESENT",
+            "owner_section": "almohads",
+            "creator": "almohads",
+            "kind": "city",
+            "tier": "village",
+            "population": 400,
+            "buildings": [],
+            "line": 3081,
+            "block": {
+              "bytes": 134,
+              "sha256": "10729a9a46c14dce0280f319327a02fe9bb26ee1892f92cc805782a302d2cc79"
+            },
+            "residents": []
+          }
+        },
+        "same_name_in_almohads_if_transferred": null
+      },
+      {
+        "stable_id": 650,
+        "region": "Tamdoult_Province",
+        "settlement": "Tamdoult",
+        "captions": [
+          "Tamdoult_Province",
+          "Tamdoult"
+        ],
+        "coordinates": [
+          2292,
+          748
+        ],
+        "ports": [],
+        "crosswalk_owner": "",
+        "base_creator": "almohads",
+        "scenes": {
+          "imperial_campaign": {
+            "settlement_status": "PRESENT",
+            "owner_section": "slave",
+            "creator": "almohads",
+            "kind": "city",
+            "tier": "village",
+            "population": 400,
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 11911,
+            "block": {
+              "bytes": 189,
+              "sha256": "d235deac2c2f4643a90b91bce48ce90a0a5e8179e8da3e411a216357d033dfe0"
+            },
+            "residents": [
+              {
+                "name_token": "Fath",
+                "role": "general",
+                "age": 20,
+                "actor_flags": [],
+                "owner_section": "slave",
+                "explicit_sub_faction": "almohads",
+                "line": 25267,
+                "record": {
+                  "bytes": 127,
+                  "sha256": "10b86f6108af1c40b562d8e75e857b3861e69a05a2e12f3bc50b33334ebac73b"
+                },
+                "companies": [
+                  {
+                    "type": "ME Peasants",
+                    "experience": 0,
+                    "armour": 0,
+                    "weapon": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "settlement_status": "ABSENT",
+            "owner_section": null,
+            "residents": []
+          }
+        },
+        "same_name_in_almohads_if_transferred": []
+      },
+      {
+        "stable_id": 669,
+        "region": "Malachath_Province",
+        "settlement": "Malachath",
+        "captions": [
+          "Malachath_Province",
+          "Malachath"
+        ],
+        "coordinates": [
+          2274,
+          570
+        ],
+        "ports": [],
+        "crosswalk_owner": "",
+        "base_creator": "almohads",
+        "scenes": {
+          "imperial_campaign": {
+            "settlement_status": "PRESENT",
+            "owner_section": "slave",
+            "creator": "almohads",
+            "kind": "city",
+            "tier": "village",
+            "population": 400,
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 12163,
+            "block": {
+              "bytes": 190,
+              "sha256": "6cbb625caad6962f5560f750408d76a3e5260622d5e86cbe1a72796ecb33df7e"
+            },
+            "residents": [
+              {
+                "name_token": "Hazm",
+                "role": "general",
+                "age": 20,
+                "actor_flags": [],
+                "owner_section": "slave",
+                "explicit_sub_faction": "almohads",
+                "line": 25339,
+                "record": {
+                  "bytes": 127,
+                  "sha256": "6baeef000f1d41b15eab108e5753c3151b8b13a2a94ca3dafc7a8b8a3ba9b464"
+                },
+                "companies": [
+                  {
+                    "type": "ME Peasants",
+                    "experience": 0,
+                    "armour": 0,
+                    "weapon": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "settlement_status": "ABSENT",
+            "owner_section": null,
+            "residents": []
+          }
+        },
+        "same_name_in_almohads_if_transferred": []
+      }
+    ],
+    "prior_distinct_excluded": 61,
+    "unit": {
+      "type": "ME Peasants",
+      "definition": {
+        "bytes": 1242,
+        "sha256": "1617d9a7a10a91f1fc7fe88f19ca0b256d90462f6d92e495aa6e2e0c4d138787"
+      },
+      "ownership": "almohads, ayyubids, rum, mongols, slave, abbasids, zengids_aleppo, zengids_mosul",
+      "era_0": "almohads, ayyubids, rum, mongols",
+      "nominal_men": 80,
+      "purchase_value": 590,
+      "nominal_upkeep": 59
+    }
+  },
+  "historical_review": [
+    {
+      "id": 627,
+      "disposition": "PRIORITY_SEAT_OWNER_REVIEW_HELD",
+      "historical_claim": "Constantine admitted a garrison after negotiated surrender by November 1152 and remained loyal in the later Ibn Ghaniya episode; Almohad city administration at the April 1180 opening is a strong inference. Full province extent and the 1180 official are unresolved.",
+      "next_review": "Review a possible Imperial whole-settlement and resident transfer to existing almohads with coherent crosswalk authority. Resolve the distinct same-name receiving general, explicit retention treatment, and Editing scene coverage before any proposal.",
+      "sources": [
+        "VIII",
+        "XXIX",
+        "KHALDUN",
+        "CIRTA"
+      ]
+    },
+    {
+      "id": 628,
+      "disposition": "PRIORITY_SEAT_OWNER_REVIEW_HELD",
+      "historical_claim": "Béjaïa was taken by August 1152 and used as the caliph's dispatch seat, with a later provincial governor appointment. The Ibn Ghaniya capture and Almohad recovery belong to the later chronology. Almohad city administration at the April opening is a strong inference.",
+      "next_review": "Review the same exact transfer shape as Constantine separately and carry through its existing port join. Resolve its distinct same-name receiving general. Keep control of the city separate from the game polygon and any later event.",
+      "sources": [
+        "VII",
+        "VIII",
+        "XIV",
+        "XXIX",
+        "SALDAE"
+      ]
+    },
+    {
+      "id": 642,
+      "disposition": "RETAIN_CARRIER_REVIEW_CAPTION_SEPARATELY",
+      "historical_claim": "Tangier is named in the 1156 Almohad Strait arrangements. The current owner is consistent at seat scale. Tingis remains the source caption; medieval Tangier site and naming need separate review.",
+      "next_review": "Retain carrier, population, actor and port now. No 1180 officeholder or boundary certified.",
+      "sources": [
+        "XIV",
+        "TANGIER"
+      ]
+    },
+    {
+      "id": 645,
+      "disposition": "HOLD_SEAT_BINDING",
+      "historical_claim": "Ancient Sala colonia/Chellah, Salé with its locally named castle, and the Almohad Ribat across the river are distinct. Political context is consistent at estuary scale. It does not bind the source point to one medieval place.",
+      "next_review": "Map and Factions to resolve the bank/seat and authority before any caption, castle or port proposal. Exclude the later monumental project from the opening.",
+      "sources": [
+        "XIV",
+        "SALA",
+        "KHALDUN",
+        "RABAT"
+      ]
+    },
+    {
+      "id": 649,
+      "disposition": "HOLD_COASTAL_SEAT_ERA",
+      "historical_claim": "The caliph's 1157 Sūs visit and collective submissions establish regional relations. The documents referenced for the Portuguese coastal establishment are much later. Exact medieval urban seat, local authority and the port's 1180 equivalent remain unresolved.",
+      "next_review": "Keep the source seat/port provisional until a period witness identifies the place independently of the later fort.",
+      "sources": [
+        "XVII",
+        "AGADIR"
+      ]
+    },
+    {
+      "id": 650,
+      "disposition": "HOLD_INLAND_AUTHORITY",
+      "historical_claim": "Archaeology identifies a real trans-Saharan inland market and oasis. Regional submission narratives and caravan traffic establish neither town custody nor a site-specific tribute obligation in April 1180.",
+      "next_review": "Seek a period authority, tax or garrison witness for Tamdoult and distinguish overlordship, local administration and corridor trade.",
+      "sources": [
+        "TAMDOULT",
+        "XVII"
+      ]
+    },
+    {
+      "id": 669,
+      "disposition": "HOLD_WESTERN_SAHARA_SEAT",
+      "historical_claim": "The source has an active Malachath, without a port. The classical label and its debated mapping do not certify a medieval coastal seat or a Saharan authority.",
+      "next_review": "Require an independently identified medieval locality and source coordinate concordance before proposing any carrier, port or frontier.",
+      "sources": [
+        "COAST"
+      ]
+    }
+  ],
+  "source_references": {
+    "VII": {
+      "class": "contemporary chancery letter, editor's French analysis",
+      "locator": "Lévi-Provençal, Hespéris XXVIII (1941), letter VII, printed pp. 27–28, Arabic edition pp. 17–22",
+      "link": "https://www.hesperis-tamuda.com/Downloads/1940-1949/Hesp%C3%A9ris%20Tamuda%201941.pdf#page=30",
+      "read": "Letter from Béjaïa to Constantine, 24 Jumada I 547 (27 August 1152 in the edition). It reports Béjaïa already taken and asks Constantine to submit."
+    },
+    "VIII": {
+      "class": "contemporary chancery letter, editor's French analysis",
+      "locator": "Lévi-Provençal, letter VIII, printed pp. 28–29, Arabic edition pp. 22–26",
+      "link": "https://www.hesperis-tamuda.com/Downloads/1940-1949/Hesp%C3%A9ris%20Tamuda%201941.pdf#page=31",
+      "read": "Letter from Béjaïa to Tlemcen, 10 Sha'ban 547 (10 November 1152 in the edition). Constantine admitted an Almohad garrison after a negotiated submission."
+    },
+    "XIV": {
+      "class": "contemporary chancery letter, editor's French analysis and reconstruction of appointments",
+      "locator": "Lévi-Provençal, letter XIV, printed pp. 37–38, Arabic edition pp. 61–66",
+      "link": "https://www.hesperis-tamuda.com/Downloads/1940-1949/Hesp%C3%A9ris%20Tamuda%201941.pdf#page=40",
+      "read": "Ribat al-Fath, 12 Rabi I 551 (5 May 1156 in the edition). Includes Tangier in the proposed Strait command and formalizes the appointments; editorial commentary names the separate Béjaïa appointment."
+    },
+    "XVII": {
+      "class": "contemporary chancery letter, editor's French analysis",
+      "locator": "Lévi-Provençal, letter XVII, printed pp. 41–43",
+      "link": "https://www.hesperis-tamuda.com/Downloads/1940-1949/Hesp%C3%A9ris%20Tamuda%201941.pdf#page=44",
+      "read": "The ruler receives professions of obedience from distinct communities and a loyal reception at Taroudant in 1157. This regional witness supplies no opening-day custody or fiscal record for Agadir or Tamdoult."
+    },
+    "XXIX": {
+      "class": "contemporary chancery letter, editor's French analysis",
+      "locator": "Lévi-Provençal, letter XXIX, printed pp. 57–59, Arabic edition pp. 168–180",
+      "link": "https://www.hesperis-tamuda.com/Downloads/1940-1949/Hesp%C3%A9ris%20Tamuda%201941.pdf#page=60",
+      "read": "Marrakech, 5 Rabi II 581 (6 July 1185 in the edition). Describes Ibn Ghaniya's temporary capture of Béjaïa, unsuccessful siege of Constantine and subsequent Almohad recovery of Béjaïa. It gives a terminus for the recovery, not an exact seizure or recovery day."
+    },
+    "KHALDUN": {
+      "class": "later medieval narrative in nineteenth-century French translation",
+      "locator": "Ibn Khaldun, Histoire des Berbères, trans. de Slane, vol. II p. 58",
+      "link": "https://fr.wikisource.org/wiki/Page:Ibn_Khaldoun_-_Histoire_des_Berb%C3%A8res,_trad._Slane,_tome_2.djvu/67",
+      "read": "Hammadid dynastic account of the surrender of Constantine and Yahya's later residence at the castle of the Banu Ashara in Salé, 1163."
+    },
+    "CIRTA": {
+      "class": "academic ancient toponym identification",
+      "locator": "Tabula Peutingeriana database, Cirta colonia / CIL VIII urban evidence",
+      "link": "https://tp-online.ku.de/trefferanzeige_en.php?id=2855",
+      "read": "Cirta/Constantina corresponds to Constantine. This is a seat-name identification only."
+    },
+    "SALDAE": {
+      "class": "academic ancient toponym identification",
+      "locator": "Tabula Peutingeriana database, Saldas Colonia / Saldae",
+      "link": "https://tp-online.ku.de/trefferanzeige_en.php?id=435",
+      "read": "Saldae is identified at modern Béjaïa/Bougie through ancient topography and inscriptions. The evidence does not map medieval frontiers."
+    },
+    "TANGIER": {
+      "class": "historical topography research",
+      "locator": "A. Siraj, De Tingi à Tandja, Antiquités africaines 30 (1994), pp. 293–299",
+      "link": "https://www.persee.fr/doc/antaf_0066-4871_1994_num_30_1_1232",
+      "read": "Compares Ibn Hawqal, al-Idrisi and other accounts. The ancient and medieval site phases are distinguishable within the Tangier area."
+    },
+    "SALA": {
+      "class": "archaeological-site authority",
+      "locator": "Chellah site interpretation, The Site",
+      "link": "https://www.chellah.site/en/visit-chellah/the-site/",
+      "read": "Identifies ancient Sala colonia at Chellah on the left bank, with a later Marinid necropolis. Does not identify the mod point as medieval Salé."
+    },
+    "RABAT": {
+      "class": "UNESCO heritage evaluation",
+      "locator": "Rabat property 1401, description and historical place chronology",
+      "link": "https://whc.unesco.org/en/list/1401/",
+      "read": "The later monumental Almohad project postdates April 1180. Retain the earlier Ribat al-Fath camp attested in XIV as separate."
+    },
+    "AGADIR": {
+      "class": "historical site scholarship, author text accessed through repository copy",
+      "locator": "G. Camps, Agadir (Agadir-n-Irir, ville marocaine), Encyclopédie berbère 2, §2",
+      "link": "https://www.researchgate.net/publication/345488788_Agadir_Agadir-n-Irir_ville_marocaine",
+      "read": "Traces the documented Portuguese establishment on the Agadir site to 1505. This provides a later-date control while leaving earlier local coastal use open."
+    },
+    "TAMDOULT": {
+      "class": "firsthand archaeological survey, excavated objects and published medieval-source discussion",
+      "locator": "Cressier and González-Villaescusa, Land 15(1) 69, §§2.1, 2.3 and 5",
+      "link": "https://www.mdpi.com/2073-445X/15/1/69",
+      "read": "Locates Tamdoult near Aqqa. Finds and dates support a 12th–13th-century setting. Earlier and late-twelfth-century geographies describe the route/oasis, without identifying a governor or the political status in April 1180."
+    },
+    "COAST": {
+      "class": "ancient-toponym cartographic research",
+      "locator": "C. Marx, HGSS 7 (2016) 27–52, table 2 and §4.4",
+      "link": "https://hgss.copernicus.org/articles/7/27/2016/hgss-7-27-2016.pdf",
+      "read": "Malachath is listed without an accepted modern identification and compared tentatively to the inland Molochath. The classical form does not identify a medieval Atlantic harbor."
+    }
+  },
+  "native_changes": [],
+  "native_tests": "NOT_RUN"
+}
