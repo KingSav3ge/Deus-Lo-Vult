@@ -1,0 +1,346 @@
+{
+  "schema": "dlva-campaigns-scotland-castle-notices/1",
+  "status": "OFFLINE_REVIEW_ONLY",
+  "base": {
+    "ref": "refs/heads/codex/alpha17-source-sync-20261120",
+    "commit": "4845aff358e05e7d456397c6a21cee333c931885",
+    "tree": "d49938667b24734c3162c7c99826a349f1d3ea23"
+  },
+  "git_input_pins": {
+    "preview/systems/fixed-quarter-calendar-v1/fixed_quarter_calendar.py": {
+      "bytes": 4776,
+      "sha256": "68f5ff89f148aa505567e374817283e01fa0fd8a93865044c8fbdf5192c7930a"
+    },
+    "preview/systems/fixed-quarter-calendar-v1/CONTRACT.json": {
+      "bytes": 2597,
+      "sha256": "b0b624411db1b6a6992d3e93f15637e69041675e95b689b4210f1bc7ef183817"
+    },
+    "CURRENT-SOURCE-BASELINE.json": {
+      "bytes": 78428,
+      "sha256": "cfb5b44438688b9e648977725af41a1926e70f820aa070824d2101d6b21dcaf9"
+    },
+    "reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json": {
+      "bytes": 20526,
+      "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7"
+    }
+  },
+  "research": {
+    "newburgh": {
+      "url": "https://sourcebooks.web.fordham.edu/basis/williamofnewburgh-four.asp",
+      "locator": "Book IV, ch. 5 §1",
+      "claim": "Edinburgh recovered under Henry in the marriage context. Roxburgh and Berwick are linked to the later agreement with Richard."
+    },
+    "bain": {
+      "url": "https://electricscotland.com/history/records/bain/CalendarOfDocsVolume01Page008Years1065To1212.pdf",
+      "locator": "Vol. I nos. 157 and 196, printed p. 23 and pp. 28–29 (PDF pp. 23 and 28–29)",
+      "pin": {
+        "bytes": 11518242,
+        "sha256": "8e9b34b0a788b27997c7a4e253231c5f0a221eda6e7b5a9cd73d45c70f469d32"
+      },
+      "claim": "No. 157 records English custody payments in 1180. No. 196 calendars the 5 December 1189 Canterbury instrument, the two castle restorations, the removal of terms extorted after capture, and the older services and fealty retained. Bain says the date on the worn original had become illegible."
+    },
+    "gesta": {
+      "url": "https://archive.org/stream/anon77_zxcvbnm4_GRHS/GRHS_djvu.txt",
+      "locator": "Gesta Regis Henrici Secundi, ed. Stubbs, vol. I, p. 351, Woodstock sequence",
+      "claim": "Henry returns the castle under the dower condition. William grants it to Ermengarde in the marriage sequence. This does not separately date the physical return or identify a surviving dower deed."
+    },
+    "melrose": {
+      "url": "https://www.melrosechronicle.gla.ac.uk/pages/viewer.html?folio=24r&lang=lat&source=faustina",
+      "locator": "Folio 24r, 1186 entry",
+      "claim": "Woodstock marriage on 5 September 1186 Julian. This is the dated context, with no separate castle handover or dower execution day assigned."
+    }
+  },
+  "policy": {
+    "bookmark": "april-14-1180-julian-preview",
+    "requires_compatible_branch": true,
+    "held_outcomes": [
+      "SUPPRESS",
+      "HOLD"
+    ],
+    "acceptance": "Only review notice text after the stated historical facts are confirmed.",
+    "date_policy": "The dates below describe evidence, not native triggers. The first available fixed-quarter review after the dated 1189 instrument is a hypothetical offline boundary."
+  },
+  "events": [
+    {
+      "id": "scotland.edinburgh_castle_return",
+      "historical": {
+        "year": 1186,
+        "day": null,
+        "precision": "year_only",
+        "context_day": "1186-09-05"
+      },
+      "review_boundary": null,
+      "parties": [
+        "henry_ii",
+        "william_i"
+      ],
+      "requires": [
+        "edinburgh_castle_return_to_william_confirmed"
+      ],
+      "requires_notice": [],
+      "focus": [
+        "Edinburgh Castle"
+      ],
+      "notice": {
+        "title": "Edinburgh Castle Returned",
+        "body": "Henry II has restored Edinburgh Castle to William, king of Scots, in connection with William’s marriage to Ermengarde de Beaumont."
+      }
+    },
+    {
+      "id": "scotland.ermengarde_edinburgh_dower",
+      "historical": {
+        "year": 1186,
+        "day": null,
+        "precision": "marriage_context_no_separate_day",
+        "context_day": "1186-09-05"
+      },
+      "review_boundary": null,
+      "parties": [
+        "william_i",
+        "ermengarde_de_beaumont"
+      ],
+      "requires": [
+        "edinburgh_castle_return_to_william_confirmed",
+        "william_grant_of_edinburgh_castle_as_ermengarde_dower_confirmed",
+        "woodstock_marriage_context_confirmed"
+      ],
+      "requires_notice": [],
+      "focus": [
+        "Edinburgh Castle"
+      ],
+      "notice": {
+        "title": "Ermengarde’s Dower",
+        "body": "William has granted Edinburgh Castle to his wife, Ermengarde de Beaumont, as part of her dower."
+      }
+    },
+    {
+      "id": "scotland.canterbury_quitclaim",
+      "historical": {
+        "year": 1189,
+        "day": "1189-12-05",
+        "precision": "dated_instrument",
+        "context_day": null
+      },
+      "review_boundary": "1190-01-01",
+      "parties": [
+        "richard_i",
+        "william_i"
+      ],
+      "requires": [
+        "dated_canterbury_settlement_confirmed",
+        "roxburgh_and_berwick_castle_restoration_terms_confirmed",
+        "coerced_falaise_charters_released_confirmed",
+        "older_retained_fealty_terms_confirmed"
+      ],
+      "requires_notice": [],
+      "focus": [
+        "Roxburgh Castle",
+        "Berwick Castle"
+      ],
+      "notice": {
+        "title": "The Canterbury Settlement",
+        "body": "At Canterbury on 5 December 1189, Richard I’s settlement restored Roxburgh and Berwick castles to William and released the obligations forced on him after his capture. William still owed the older services that were lawfully due and fealty for lands held on the earlier terms."
+      }
+    }
+  ],
+  "controls": {
+    "base_party_evidence": [
+      "ermengarde_de_beaumont",
+      "henry_ii",
+      "richard_i",
+      "william_i"
+    ],
+    "base_fact_evidence": [
+      "edinburgh_castle_return_to_william_confirmed",
+      "william_grant_of_edinburgh_castle_as_ermengarde_dower_confirmed",
+      "woodstock_marriage_context_confirmed",
+      "dated_canterbury_settlement_confirmed",
+      "roxburgh_and_berwick_castle_restoration_terms_confirmed",
+      "coerced_falaise_charters_released_confirmed",
+      "older_retained_fealty_terms_confirmed"
+    ],
+    "cases": [
+      {
+        "name": "earlier_1185_boundary",
+        "boundary": "1185-10-01",
+        "expected": [
+          "HOLD",
+          "HOLD",
+          "HOLD"
+        ]
+      },
+      {
+        "name": "edinburgh_only",
+        "boundary": "1186-10-01",
+        "unknown_facts": [
+          "william_grant_of_edinburgh_castle_as_ermengarde_dower_confirmed",
+          "woodstock_marriage_context_confirmed",
+          "dated_canterbury_settlement_confirmed",
+          "roxburgh_and_berwick_castle_restoration_terms_confirmed",
+          "coerced_falaise_charters_released_confirmed",
+          "older_retained_fealty_terms_confirmed"
+        ],
+        "expected": [
+          "REVIEW",
+          "HOLD",
+          "HOLD"
+        ]
+      },
+      {
+        "name": "dower_diverges",
+        "boundary": "1186-10-01",
+        "false_facts": [
+          "william_grant_of_edinburgh_castle_as_ermengarde_dower_confirmed"
+        ],
+        "expected": [
+          "REVIEW",
+          "SUPPRESS",
+          "HOLD"
+        ]
+      },
+      {
+        "name": "dower_missing_ermengarde",
+        "boundary": "1186-10-01",
+        "absent_parties": [
+          "ermengarde_de_beaumont"
+        ],
+        "expected": [
+          "REVIEW",
+          "SUPPRESS",
+          "HOLD"
+        ]
+      },
+      {
+        "name": "dower_review_with_previous_return_notice",
+        "boundary": "1186-10-01",
+        "already_shown": [
+          "scotland.edinburgh_castle_return"
+        ],
+        "expected": [
+          "SUPPRESS",
+          "REVIEW",
+          "HOLD"
+        ]
+      },
+      {
+        "name": "both_1186_notices",
+        "boundary": "1186-10-01",
+        "expected": [
+          "REVIEW",
+          "REVIEW",
+          "HOLD"
+        ]
+      },
+      {
+        "name": "before_dated_1189_instrument",
+        "boundary": "1189-10-01",
+        "expected": [
+          "REVIEW",
+          "REVIEW",
+          "HOLD"
+        ]
+      },
+      {
+        "name": "cant_pass_without_named_castle_terms",
+        "boundary": "1190-01-01",
+        "unknown_facts": [
+          "roxburgh_and_berwick_castle_restoration_terms_confirmed"
+        ],
+        "expected": [
+          "REVIEW",
+          "REVIEW",
+          "HOLD"
+        ]
+      },
+      {
+        "name": "coerced_and_old_terms_collapsed",
+        "boundary": "1190-01-01",
+        "false_facts": [
+          "older_retained_fealty_terms_confirmed"
+        ],
+        "expected": [
+          "REVIEW",
+          "REVIEW",
+          "SUPPRESS"
+        ]
+      },
+      {
+        "name": "quitclaim_independent_of_dower",
+        "boundary": "1190-01-01",
+        "false_facts": [
+          "william_grant_of_edinburgh_castle_as_ermengarde_dower_confirmed"
+        ],
+        "expected": [
+          "REVIEW",
+          "SUPPRESS",
+          "REVIEW"
+        ]
+      },
+      {
+        "name": "richard_unavailable",
+        "boundary": "1190-01-01",
+        "absent_parties": [
+          "richard_i"
+        ],
+        "expected": [
+          "REVIEW",
+          "REVIEW",
+          "SUPPRESS"
+        ]
+      },
+      {
+        "name": "divergent_campaign",
+        "boundary": "1190-01-01",
+        "compatible": false,
+        "expected": [
+          "SUPPRESS",
+          "SUPPRESS",
+          "SUPPRESS"
+        ]
+      },
+      {
+        "name": "frozen_summer_bookmark",
+        "boundary": "1190-01-01",
+        "bookmark": "summer-1180-live",
+        "expected": [
+          "SUPPRESS",
+          "SUPPRESS",
+          "SUPPRESS"
+        ]
+      },
+      {
+        "name": "quitclaim_independent_of_edinburgh_return",
+        "boundary": "1190-01-01",
+        "false_facts": [
+          "edinburgh_castle_return_to_william_confirmed"
+        ],
+        "expected": [
+          "SUPPRESS",
+          "SUPPRESS",
+          "REVIEW"
+        ]
+      },
+      {
+        "name": "all_confirmed",
+        "boundary": "1190-01-01",
+        "expected": [
+          "REVIEW",
+          "REVIEW",
+          "REVIEW"
+        ]
+      }
+    ]
+  },
+  "native": {
+    "execute": false,
+    "writes": [],
+    "actor_bindings": null,
+    "site_bindings": null,
+    "clock_binding": null,
+    "ownership_effect": null,
+    "fealty_effect": null,
+    "treasury_effect": null,
+    "localization_sink": null,
+    "save_persistence": null
+  }
+}

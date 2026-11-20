@@ -1,0 +1,328 @@
+{
+  "schema": "dlva-scotland-falaise-castle-custody-evidence/1",
+  "base": {
+    "ref": "codex/alpha17-source-sync-20261120",
+    "commit": "4845aff358e05e7d456397c6a21cee333c931885",
+    "tree": "d49938667b24734c3162c7c99826a349f1d3ea23"
+  },
+  "opening": {
+    "historical_reference": "14 April 1180 Julian",
+    "native_scene": "Summer 1180 at timescale 0.50",
+    "opening_day_rosters_verified": false
+  },
+  "sources": {
+    "falaise": {
+      "kind": "treaty_transcription",
+      "url": "https://deeds.utsc.utoronto.ca/charters/07550058",
+      "locator": "DEEDS 07550058, castle custody and revenue clause"
+    },
+    "bain": {
+      "kind": "calendar_of_records",
+      "url": "https://electricscotland.com/history/records/bain/CalendarOfDocsVolume01Page008Years1065To1212.pdf",
+      "locator": "Bain I nos. 150, 157 and 196, printed pp. 22, 23 and 28–29",
+      "file": "bain-i.pdf",
+      "bytes": 11518242,
+      "sha256": "8e9b34b0a788b27997c7a4e253231c5f0a221eda6e7b5a9cd73d45c70f469d32"
+    },
+    "pipe26": {
+      "kind": "published_latin_record_edition",
+      "url": "https://archive.org/details/piperollsociety29pipeuoft/page/141/mode/1up",
+      "locator": "Pipe Roll Society 29 (1908), 26 Henry II, printed p. 141, Northumberland; scan PDF p. 181",
+      "file": "pipe26.pdf",
+      "bytes": 16292072,
+      "sha256": "dfc9d0debd5747e6e5298d504475bcbd471ebac6e5f3b78f2e0f7b5190bcecc5"
+    },
+    "newburgh_ii": {
+      "kind": "chronicle_translation",
+      "url": "https://sourcebooks.web.fordham.edu/basis/williamofnewburgh-two.asp",
+      "locator": "Book II, ch. 38, three fortresses delivered as security",
+      "file": "newburgh-ii.html",
+      "bytes": 235613,
+      "sha256": "62521987a8b3287697bfe87df63fb943bc3816e1f9fcba3faebfaba423080d3e"
+    },
+    "newburgh_iv": {
+      "kind": "chronicle_translation",
+      "url": "https://sourcebooks.web.fordham.edu/basis/williamofnewburgh-four.asp",
+      "locator": "Book IV, ch. 5 §1, the two later returns distinguished from Edinburgh",
+      "file": "newburgh-iv.html",
+      "bytes": 281675,
+      "sha256": "1fdf11afb8e9c926f87bfc4d7a3f84d20a2d9a1a3c80befb183d6ab8f8ec84e8"
+    },
+    "hes": {
+      "kind": "institutional_summary",
+      "url": "https://app-hes-pubs-prod-neu-01.azurewebsites.net/api/file/4edb3972-64ea-498a-957e-b00a00e819b7",
+      "locator": "Edinburgh Castle Statement of Significance, historical overview, printed p. 4",
+      "file": "hes-significance.pdf",
+      "bytes": 786988,
+      "sha256": "b6f3116912c10227c8a339fddaf0588f36fbd80297ab6470af0fc9e3501af77d"
+    },
+    "mcguigan": {
+      "kind": "research_and_quoted_chronicle_witness",
+      "url": "https://www.researchgate.net/publication/369192168_Donation_and_Conquest_The_Formation_of_Lothian_and_the_Origins_of_the_Anglo-Scottish_Border",
+      "locator": "McGuigan, Offa’s Dyke Journal 4 (2022), pp. 46–47 nn. 25–26, qualified report relayed by Gerald of Wales"
+    }
+  },
+  "castle_rows": [
+    {
+      "id": "roxburgh",
+      "castle": "Roxburgh",
+      "treaty_name": "Rokesburc",
+      "treaty_pledge": true,
+      "custody": "corroborated_english_castle_custody",
+      "historical_evidence": "Newburgh’s delivered and recovered castle. Bain no. 150 records provisioning at royal expense. Bain no. 196 calendars restoration by hereditary right.",
+      "evidence_refs": [
+        "newburgh_ii",
+        "newburgh_iv",
+        "bain"
+      ],
+      "property_or_title": "English keeping and Scots' hereditary right in the later restoration are different claims.",
+      "burgh_sovereignty": null,
+      "region_sovereignty": null,
+      "exact_opening_day_garrison": null
+    },
+    {
+      "id": "berwick",
+      "castle": "Berwick",
+      "treaty_name": "Berewic",
+      "treaty_pledge": true,
+      "custody": "corroborated_english_castle_custody",
+      "historical_evidence": "Newburgh names the castle at delivery and later recovery; Bain no. 196 calendars restoration by hereditary right.",
+      "evidence_refs": [
+        "newburgh_ii",
+        "newburgh_iv",
+        "bain"
+      ],
+      "property_or_title": "The restoration recognizes hereditary right at castle scope. The burgh or river district has no adjudicated transfer here.",
+      "burgh_sovereignty": null,
+      "region_sovereignty": null,
+      "exact_opening_day_garrison": null
+    },
+    {
+      "id": "jedburgh",
+      "castle": "Jedburgh",
+      "treaty_name": "Jeddewurde",
+      "treaty_pledge": true,
+      "custody": "disputed_hold",
+      "historical_evidence": "The clause names it. Gerald’s relayed tradition includes Jedburgh, but Newburgh’s affirmative delivery and recovery accounts do not. Omission cannot prove absence.",
+      "evidence_refs": [
+        "falaise",
+        "mcguigan",
+        "newburgh_ii",
+        "newburgh_iv"
+      ],
+      "property_or_title": "Treaty pledge only as a secure legal statement. No adjudicated 1180 custodian or property title.",
+      "burgh_sovereignty": null,
+      "region_sovereignty": null,
+      "exact_opening_day_garrison": null
+    },
+    {
+      "id": "edinburgh",
+      "castle": "Edinburgh",
+      "treaty_name": "Puellarum",
+      "treaty_pledge": true,
+      "custody": "account_attested_english_castle_custody",
+      "historical_evidence": "The 26 Henry II Northumberland account pays Alan the Constable for half a year’s keeping. Newburgh describes recovery under Henry II at the marriage.",
+      "evidence_refs": [
+        "pipe26",
+        "bain",
+        "newburgh_ii",
+        "newburgh_iv",
+        "hes"
+      ],
+      "property_or_title": "Alan is named as constable and recipient for the keeping. No ownership title over castle land or burgh is conferred by this account.",
+      "burgh_sovereignty": null,
+      "region_sovereignty": null,
+      "exact_opening_day_garrison": null
+    },
+    {
+      "id": "stirling",
+      "castle": "Stirling",
+      "treaty_name": "Striveline",
+      "treaty_pledge": true,
+      "custody": "no_affirmative_occupation_evidence_in_readset",
+      "historical_evidence": "The clause lists the castle. No affirmative English occupation is established by the cited corroborating evidence. Silence is not proof of nonoccupation.",
+      "evidence_refs": [
+        "falaise",
+        "newburgh_ii",
+        "newburgh_iv"
+      ],
+      "property_or_title": "Only pledge is recorded here. No actual holder or transfer adjudicated.",
+      "burgh_sovereignty": null,
+      "region_sovereignty": null,
+      "exact_opening_day_garrison": null
+    }
+  ],
+  "edinburgh_account": {
+    "entry": "Bain I no. 157 and Pipe Roll 26 Henry II, Northumberland, rot. 10 dorse",
+    "recipient": "Alan the Constable",
+    "amount_marks": 50,
+    "duration": "half a year",
+    "writ": "Ranulf de Glanvill",
+    "account_heading_as_printed": "Roger de Stuteville",
+    "payer_given_name": null,
+    "reported_hes_robert_variant": "Reported for this review; exact Robert passage not verified. The current HES statement instead names Reginald in its separate 1174 overview.",
+    "half_year_start": null,
+    "half_year_end": null,
+    "exact_april_presence": null,
+    "garrison_strength": null,
+    "native_actor_id": null
+  },
+  "runtime_gate": "held",
+  "native": {
+    "actor_id": null,
+    "garrison_units": null,
+    "burgh_owner": null,
+    "region_owner": null,
+    "region_transfer": null,
+    "faction_slot": null,
+    "asset_binding": null,
+    "notice": null,
+    "activation": false
+  },
+  "cases": [
+    {
+      "id": "assessment_roxburgh",
+      "site": "roxburgh",
+      "request": "assess_custody",
+      "expect": "review_corroborated_castle_custody"
+    },
+    {
+      "id": "treaty_roxburgh",
+      "site": "roxburgh",
+      "request": "review_treaty_clause",
+      "expect": "review_pledge_only"
+    },
+    {
+      "id": "assessment_berwick",
+      "site": "berwick",
+      "request": "assess_custody",
+      "expect": "review_corroborated_castle_custody"
+    },
+    {
+      "id": "treaty_berwick",
+      "site": "berwick",
+      "request": "review_treaty_clause",
+      "expect": "review_pledge_only"
+    },
+    {
+      "id": "assessment_jedburgh",
+      "site": "jedburgh",
+      "request": "assess_custody",
+      "expect": "hold_disputed_custody"
+    },
+    {
+      "id": "treaty_jedburgh",
+      "site": "jedburgh",
+      "request": "review_treaty_clause",
+      "expect": "review_pledge_only"
+    },
+    {
+      "id": "assessment_edinburgh",
+      "site": "edinburgh",
+      "request": "assess_custody",
+      "expect": "review_account_attested_castle_custody"
+    },
+    {
+      "id": "treaty_edinburgh",
+      "site": "edinburgh",
+      "request": "review_treaty_clause",
+      "expect": "review_pledge_only"
+    },
+    {
+      "id": "assessment_stirling",
+      "site": "stirling",
+      "request": "assess_custody",
+      "expect": "hold_no_affirmative_evidence"
+    },
+    {
+      "id": "treaty_stirling",
+      "site": "stirling",
+      "request": "review_treaty_clause",
+      "expect": "review_pledge_only"
+    },
+    {
+      "id": "review_account",
+      "site": "edinburgh",
+      "request": "review_account",
+      "expect": "review_account_only"
+    },
+    {
+      "id": "berwick_no_site_account",
+      "site": "berwick",
+      "request": "review_account",
+      "expect": "hold_no_site_specific_account"
+    },
+    {
+      "id": "assign_payer_given_name",
+      "site": "edinburgh",
+      "request": "assign_payer_given_name",
+      "expect": "refuse_unproved_identity"
+    },
+    {
+      "id": "set_castle_holder_title",
+      "site": "edinburgh",
+      "request": "set_castle_holder_title",
+      "expect": "refuse_unproved_identity"
+    },
+    {
+      "id": "set_april_dates",
+      "site": "edinburgh",
+      "request": "set_april_dates",
+      "expect": "refuse_exact_opening_state"
+    },
+    {
+      "id": "infer_strength_from_marks",
+      "site": "edinburgh",
+      "request": "infer_strength_from_marks",
+      "expect": "refuse_exact_opening_state"
+    },
+    {
+      "id": "bind_actor",
+      "site": "edinburgh",
+      "request": "bind_actor",
+      "expect": "refuse_native_effect"
+    },
+    {
+      "id": "assign_region_owner",
+      "site": "roxburgh",
+      "request": "assign_region_owner",
+      "expect": "refuse_native_effect"
+    },
+    {
+      "id": "assign_burgh_owner",
+      "site": "berwick",
+      "request": "assign_burgh_owner",
+      "expect": "refuse_native_effect"
+    },
+    {
+      "id": "transfer_region",
+      "site": "jedburgh",
+      "request": "transfer_region",
+      "expect": "refuse_native_effect"
+    },
+    {
+      "id": "bind_assets",
+      "site": "stirling",
+      "request": "bind_assets",
+      "expect": "refuse_native_effect"
+    },
+    {
+      "id": "assign_faction_slot",
+      "site": "roxburgh",
+      "request": "assign_faction_slot",
+      "expect": "refuse_native_effect"
+    },
+    {
+      "id": "set_garrison_units",
+      "site": "edinburgh",
+      "request": "set_garrison_units",
+      "expect": "refuse_native_effect"
+    },
+    {
+      "id": "schedule_notice",
+      "site": "berwick",
+      "request": "schedule_notice",
+      "expect": "refuse_native_effect"
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "schema": "dlva-stuttgart-offline-alternate-panel/2",
+  "base": {
+    "commit": "4845aff358e05e7d456397c6a21cee333c931885",
+    "tree": "d49938667b24734c3162c7c99826a349f1d3ea23",
+    "ref": "refs/heads/codex/alpha17-source-sync-20261120"
+  },
+  "disposition": {
+    "v1_reported_band": "EMPTY_UNCHANGED",
+    "v2": "MSI_EXACT_RERANK_REPORTED_REPLACEMENT_CLI_REPLAY_PENDING",
+    "registration": "HELD",
+    "native": "NOT_RUN"
+  },
+  "git_pins": {
+    "validation/alpha16-cycle7-stuttgart-calibration-v1/CALIBRATION.json": {
+      "bytes": 22881,
+      "sha256": "dfb869fd51ea37045673880d77400183776674fd19dfd0a4cd4062cc042703b8"
+    },
+    "integration/cycle7-height-runtime-evidence-v1/CONTRACT.json": {
+      "bytes": 2556,
+      "sha256": "60e11b8b542b6fcd1d7d5a89f3053cfb88f7965e6c88173f372865aa3d8b472b"
+    }
+  },
+  "inputs": {
+    "A_hgt": {
+      "effective_path": "data/world/maps/base/map_heights.hgt",
+      "bytes": 83815532,
+      "sha256": "511ad7797945ef16fe4f440e44d09af7a9d93cea9d2373e0fb9a23542f3962f8"
+    },
+    "C_hgt": {
+      "effective_path": "data/world/maps/base/map_heights.hgt",
+      "bytes": 83815532,
+      "sha256": "013945ceb089b45707cf80af71cda1ff78efdd9141384ef789ecdb302fda9782"
+    },
+    "common_regions_tga": {
+      "effective_path": "data/world/maps/base/map_regions.tga",
+      "bytes": 15708018,
+      "sha256": "eed30b49f4492f9afbdf032c7d2034bc0a955d015d6fd52ec5fdbf1637c9fa14"
+    },
+    "common_features_tga": {
+      "effective_path": "data/world/maps/base/map_features.tga",
+      "bytes": 15708018,
+      "sha256": "d6964d2bc92323e607d3c8ef971953f536edbe283b96822fe5e38f5302cca676"
+    },
+    "common_heights_tga": {
+      "effective_path": "data/world/maps/base/map_heights.tga",
+      "bytes": 62861661,
+      "sha256": "7ccb989aee87553242568b56745fc33a1bec495c4398357d8cdcbc350128bde4"
+    }
+  },
+  "local_readback": {
+    "exact_hgt_A_C_and_regions": "not located",
+    "features_full_sha256_verified": true,
+    "empty_feature_halos_outside_exclusion": 963,
+    "all_six_named_feature_halos_black": true
+  },
+  "selection": {
+    "logical_grid": [
+      3400,
+      1540
+    ],
+    "high_grid": [
+      6801,
+      3081
+    ],
+    "centre_tile": [
+      2500,
+      1085
+    ],
+    "radius_inclusive": 16,
+    "excluded_chebyshev_distance_lt": 2,
+    "regional_rgb": [
+      102,
+      48,
+      116
+    ],
+    "feature_rgb": [
+      0,
+      0,
+      0
+    ],
+    "authored_halo_radius": 1,
+    "hgt_stencil_radius": 1,
+    "raw_origin": "bottom-left for logical and high grids",
+    "odd_odd_hypothesis": "(2*x+1,2*y+1)",
+    "all_nine_A": "finite and strictly positive",
+    "tie_order": [
+      "y ascending",
+      "x ascending"
+    ],
+    "flat_fit": "centre == mean9 == corners exactly as rationals from float32 words",
+    "flat_low_rank": "minimum centre then tie order",
+    "flat_high_rank": "maximum centre then tie order",
+    "held_out_brackets": "strict raw A centre between flat-low and C probe, or A probe and flat-high",
+    "held_out_rank": "maximum abs(centre - mean9) then tie order; each bracket independently",
+    "adjacent_negative_tile": [
+      2501,
+      1085
+    ],
+    "reported_eligible": 384,
+    "reported_estimator_invariant_sites": 57
+  },
+  "probe": {
+    "tile_bottom_xy": [
+      2500,
+      1085
+    ],
+    "hgt_bottom_xy": [
+      5001,
+      2171
+    ],
+    "after_hex": "b671f243",
+    "before_hex": "008c0244",
+    "offset": 59079896,
+    "expected_source_drop_A_minus_C": {
+      "centre": "37.29913330078125",
+      "mean9": "4.14434814453125",
+      "corners": "0"
+    }
+  },
+  "reported_points": {
+    "flat_low": {
+      "tile_bottom_xy": [
+        2494,
+        1090
+      ],
+      "hgt_bottom_xy": [
+        4989,
+        2181
+      ],
+      "hgt_center_offset": 59351888,
+      "reported_A_stats_decimal": {
+        "centre": "335.69195556640625",
+        "mean9": "335.69195556640625",
+        "corners": "335.69195556640625"
+      },
+      "reported_MSI_words_A_C_le_hex": [
+        "db7eba43",
+        "92d8a743",
+        "92d8a743",
+        "92d8a743",
+        "92d8a743",
+        "92d8a743",
+        "49329543",
+        "92d8a743",
+        "92d8a743"
+      ],
+      "reported_A_stats_exact": "5499977/16384"
+    },
+    "flat_high": {
+      "tile_bottom_xy": [
+        2487,
+        1080
+      ],
+      "hgt_bottom_xy": [
+        4975,
+        2161
+      ],
+      "hgt_center_offset": 58807752,
+      "reported_A_stats_decimal": {
+        "centre": "596.7857055664062",
+        "mean9": "596.7857055664062",
+        "corners": "596.7857055664062"
+      }
+    },
+    "held_low": {
+      "tile_bottom_xy": [
+        2501,
+        1083
+      ],
+      "hgt_bottom_xy": [
+        5003,
+        2167
+      ],
+      "hgt_center_offset": 58971088,
+      "reported_A_stats_decimal": {
+        "centre": "447.5892639160",
+        "mean9": "476.5996771918",
+        "corners": "484.8883666992"
+      }
+    },
+    "held_high": {
+      "tile_bottom_xy": [
+        2493,
+        1082
+      ],
+      "hgt_bottom_xy": [
+        4987,
+        2165
+      ],
+      "hgt_center_offset": 58916616,
+      "reported_A_stats_decimal": {
+        "centre": "559.4865722656",
+        "mean9": "526.3318210178",
+        "corners": "531.5122528076"
+      }
+    },
+    "adjacent_negative": {
+      "tile_bottom_xy": [
+        2501,
+        1085
+      ],
+      "hgt_bottom_xy": [
+        5003,
+        2171
+      ],
+      "hgt_center_offset": 59079904,
+      "reported_A_stats_decimal": {
+        "centre": "484.8883666992",
+        "mean9": "484.8883666992",
+        "corners": "484.8883666992"
+      }
+    }
+  },
+  "verification": {
+    "materialized_exact_A_C_stencils": false,
+    "model_selection": "inconclusive if prediction intervals touch or overlap",
+    "native_gate": "held; independent mapping, qualified measurement, containment, fresh A1/C/A2 and explicit release required"
+  },
+  "msi_rerank_evidence": {
+    "words_receipt_sha256": "b7b91d5041e19f17275bff72ef8942c38f2184a165583bbfd0f413162a7e8264",
+    "prior_cli": {
+      "exit_code": 2,
+      "first_failure": "reported flat_low coordinate differs"
+    },
+    "prior_cli_reached": [
+      "exact input signatures",
+      "one-word A/C equality outside Stuttgart probe",
+      "963 clear feature halos",
+      "384 eligible",
+      "exact ranking"
+    ],
+    "reported_scope": "Independent exact-rational rerank on MSI; other selected points unchanged. Replacement CLI replay pending.",
+    "local_scope": "Supplied low words, arithmetic and exact features raster checked in cloud. Full MSI A/C bodies and words receipt were not transferred."
+  }
+}
