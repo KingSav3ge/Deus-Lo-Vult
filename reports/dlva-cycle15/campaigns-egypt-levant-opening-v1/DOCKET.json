@@ -1,0 +1,1575 @@
+{
+  "schema": "dlva-cycle15-egypt-levant-opening-docket/1",
+  "status": "EVIDENCE_ONLY_HELD",
+  "baseline": {
+    "commit": "a75606ad37b6bacf5382d691c06d0d5a9691d5fb",
+    "tree": "2b2ea2e9473003699ca5ab83058390ebf110feec"
+  },
+  "design_opening": "1180-04-14 Julian",
+  "selected_scenes_opening": "1180 summer, timescale 0.50",
+  "inputs": {
+    "CURRENT-SOURCE-BASELINE.json": {
+      "bytes": 78428,
+      "sha256": "cfb5b44438688b9e648977725af41a1926e70f820aa070824d2101d6b21dcaf9"
+    },
+    "RUNTIME-REGION-CROSSWALK.json": {
+      "bytes": 1096498,
+      "sha256": "2ff14bfaf732423d78d0412df0fca894049aa1274f654e8a6745570bf5db5283"
+    },
+    "reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json": {
+      "bytes": 20526,
+      "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7"
+    },
+    "tools/validate_settlement_cores.py": {
+      "bytes": 9794,
+      "sha256": "8bc56101712bb1e774e495e8348bce4e922c72c59b73126b4e08125e3e4da587"
+    },
+    "preview/systems/fixed-quarter-calendar-v1/CONTRACT.json": {
+      "bytes": 2597,
+      "sha256": "b0b624411db1b6a6992d3e93f15637e69041675e95b689b4210f1bc7ef183817"
+    },
+    "reports/dlva-cycle11/factions-regional-sweep-v1/SWEEP.json": {
+      "bytes": 23116,
+      "sha256": "a1eb3dab29b19f1b6dfca46087f78b5552418b64f807f51d17fcfd8f3139d3fd"
+    },
+    "reports/dlva-cycle12/campaigns-western-opening-sweep-v1/SOURCE.json": {
+      "bytes": 5858,
+      "sha256": "954b0a43da13a94963a4ce484df9c45bacf690eca0d82ce9ef8b31a5cd36c0b5"
+    },
+    "reports/dlva-cycle13/factions-low-countries-marches-v1/REVIEW.json": {
+      "bytes": 31228,
+      "sha256": "820b7e2a5b011257b832a843e0d6b591ba3dd8fcd03e51ffa363f9054c4b81ce"
+    },
+    "reports/dlva-cycle13/campaigns-angouleme-bearn-opening-v1/EVIDENCE.json": {
+      "bytes": 7023,
+      "sha256": "3f6ad2bd4a3af86f7bd282a7abd2a3737df5d6a6b0a7303d412b4740ed5dc5ec"
+    },
+    "reports/dlva-cycle14/factions-iberian-frontiers-v1/REVIEW.json": {
+      "bytes": 34224,
+      "sha256": "6aaf0291aba026afb34bf883e550d6615cfda51cf62905ed78413d2ae202dd7f"
+    },
+    "reports/dlva-cycle14/campaigns-maghreb-opening-docket-v1/DOCKET.json": {
+      "bytes": 29213,
+      "sha256": "4f2e706e1d13c0beeaaefd12f258d5f8936ee75054df58fecdbb5835f53ebd51"
+    },
+    "authoring/current-source36/data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+      "bytes": 536290,
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    },
+    "authoring/current-source36/data/world/maps/campaign/Ascendance_Editing/descr_strat.txt": {
+      "bytes": 72091,
+      "sha256": "0de1582081d44153ef80f0810cfb8c85d402b32ec18a52b7cd0d7cbaea539fa8"
+    },
+    "authoring/current-source36/data/text/imperial_campaign_regions_and_settlement_names.txt": {
+      "bytes": 488750,
+      "sha256": "041722ba2f5180ff623d2aa45241bfaddc43f3073bfc8f414d0990356dfbae37"
+    },
+    "authoring/current-source36/data/text/english/imperial_campaign_regions_and_settlement_names.txt": {
+      "bytes": 488162,
+      "sha256": "337ee8d41b944c7f2d7d692107545eb3c22705db0ce3f74a467415f98e253080"
+    },
+    "authoring/current-source36/data/world/maps/base/descr_regions.txt": {
+      "bytes": 473920,
+      "sha256": "f7ef914f8dc8a77733356791dc3a00c5ca4cb22a2c545e73f536896cfa51fc82"
+    },
+    "authoring/current-source36/data/export_descr_unit.txt": {
+      "bytes": 649744,
+      "sha256": "b25671361fb1ce4e47ab93911b29a0ea512747f135a1a64585f23ecccf188c16"
+    },
+    "authoring/current-source36/data/descr_sm_factions.txt": {
+      "bytes": 82470,
+      "sha256": "438c9523b3b3d6d3cb3a5a9eb27188bdb85db8bafdd8b6d815ccb69f5c3c1fa4"
+    }
+  },
+  "source": {
+    "source_rows": [
+      {
+        "id": 389,
+        "region": "Antioch_Province",
+        "seat": "Antioch",
+        "native_ordinal": 389,
+        "caption_mirrors": [
+          "City State of Antioch",
+          "Antioch"
+        ],
+        "point": [
+          2938,
+          859
+        ],
+        "ports": [
+          [
+            2932,
+            857
+          ]
+        ],
+        "crosswalk_owner": "antioch",
+        "base_creator": "ayyubids",
+        "scenes": {
+          "imperial_campaign": {
+            "owner": "antioch",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "antioch",
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 117,
+            "block": {
+              "bytes": 189,
+              "sha256": "b6f721e41512af2aefb764daa2e81e0ff8753f04bc05f19bd6e6c002f9aaba75"
+            },
+            "residents": [
+              {
+                "name": "Adam",
+                "type": "named character",
+                "is_leader": true,
+                "age": 35,
+                "owning_section": "antioch",
+                "explicit_sub_faction": null,
+                "line": 136,
+                "record": {
+                  "bytes": 124,
+                  "sha256": "28e6bf0f15d1ca58fc9c0365af5df6e12e59da2aa0df7b825335986d1945d3a7"
+                },
+                "companies_type_exp_armour_weapon": [
+                  [
+                    "NE Bodyguard",
+                    1,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "owner": "antioch",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "antioch",
+            "buildings": [],
+            "line": 110,
+            "block": {
+              "bytes": 134,
+              "sha256": "716c721a90ab364c4a9b9ccc779e5a39ba76fa685f74c13b1556855112b0d2c1"
+            },
+            "residents": []
+          }
+        }
+      },
+      {
+        "id": 391,
+        "region": "Latakia_Province",
+        "seat": "Latakia",
+        "native_ordinal": 391,
+        "caption_mirrors": [
+          "Latakia_Province",
+          "Latakia"
+        ],
+        "point": [
+          2937,
+          846
+        ],
+        "ports": [
+          [
+            2934,
+            848
+          ]
+        ],
+        "crosswalk_owner": "",
+        "base_creator": "ayyubids",
+        "scenes": {
+          "imperial_campaign": {
+            "owner": "slave",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "ayyubids",
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 8747,
+            "block": {
+              "bytes": 188,
+              "sha256": "112c01c72472f4b581dd0c8be5475af08aaf99d909260eacee2a8df4700d3943"
+            },
+            "residents": [
+              {
+                "name": "A_ishah_Yunus",
+                "type": "general",
+                "is_leader": false,
+                "age": 20,
+                "owning_section": "slave",
+                "explicit_sub_faction": "ayyubids",
+                "line": 24363,
+                "record": {
+                  "bytes": 136,
+                  "sha256": "6b8b880e873a5e1831a27b53e23c940563f08f0cc9a869748ad36c748c52f6c3"
+                },
+                "companies_type_exp_armour_weapon": [
+                  [
+                    "ME Peasants",
+                    0,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": null
+        }
+      },
+      {
+        "id": 392,
+        "region": "Hama_Province",
+        "seat": "Hama",
+        "native_ordinal": 392,
+        "caption_mirrors": [
+          "Hama_Province",
+          "Hama"
+        ],
+        "point": [
+          2946,
+          843
+        ],
+        "ports": [],
+        "crosswalk_owner": "ayyubids",
+        "base_creator": "ayyubids",
+        "scenes": {
+          "imperial_campaign": {
+            "owner": "ayyubids",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "ayyubids",
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 2066,
+            "block": {
+              "bytes": 187,
+              "sha256": "911d45f59349a202feea6fed8e6fc7de4e273af0feb8a36e314a1b8a75f38530"
+            },
+            "residents": [
+              {
+                "name": "Abu_Ahmad",
+                "type": "named character",
+                "is_leader": true,
+                "age": 35,
+                "owning_section": "ayyubids",
+                "explicit_sub_faction": null,
+                "line": 2216,
+                "record": {
+                  "bytes": 129,
+                  "sha256": "9fd89c94ee7cda612dbbaa0a4f437c43c8ff49345718e4fd507de70eaa9f2494"
+                },
+                "companies_type_exp_armour_weapon": [
+                  [
+                    "ME Bodyguard",
+                    1,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "owner": "ayyubids",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "ayyubids",
+            "buildings": [],
+            "line": 1137,
+            "block": {
+              "bytes": 132,
+              "sha256": "43fe5f5748332f2ebf991dc12122efd1162107cd42b796c1a8f5973f63158eb1"
+            },
+            "residents": []
+          }
+        }
+      },
+      {
+        "id": 393,
+        "region": "Homs_Province",
+        "seat": "Homs",
+        "native_ordinal": 393,
+        "caption_mirrors": [
+          "Homs_Province",
+          "Homs"
+        ],
+        "point": [
+          2951,
+          834
+        ],
+        "ports": [],
+        "crosswalk_owner": "ayyubids",
+        "base_creator": "ayyubids",
+        "scenes": {
+          "imperial_campaign": {
+            "owner": "ayyubids",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "ayyubids",
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 2049,
+            "block": {
+              "bytes": 187,
+              "sha256": "6528d5b6e89fb71c3c02e792fa207082c0addf91ce74aa0c92aa230a0ee60f19"
+            },
+            "residents": [
+              {
+                "name": "A_ishah_Yunus",
+                "type": "general",
+                "is_leader": false,
+                "age": 20,
+                "owning_section": "ayyubids",
+                "explicit_sub_faction": null,
+                "line": 2224,
+                "record": {
+                  "bytes": 114,
+                  "sha256": "2d45479bbb9654911bb8ea0e3d628bf8b76cac010adc4fa2d6e34f784309068b"
+                },
+                "companies_type_exp_armour_weapon": [
+                  [
+                    "ME Peasants",
+                    0,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "owner": "ayyubids",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "ayyubids",
+            "buildings": [],
+            "line": 1126,
+            "block": {
+              "bytes": 132,
+              "sha256": "0e8b912dc9b8a46bde6a38d711e6cefc3ac938d62ecf3dc3a5e40d9c3c02e67e"
+            },
+            "residents": []
+          }
+        }
+      },
+      {
+        "id": 394,
+        "region": "Aleppo_Province",
+        "seat": "Aleppo",
+        "native_ordinal": 394,
+        "caption_mirrors": [
+          "Sultanate of Aleppo",
+          "Aleppo"
+        ],
+        "point": [
+          2949,
+          861
+        ],
+        "ports": [],
+        "crosswalk_owner": "zengids_aleppo",
+        "base_creator": "ayyubids",
+        "scenes": {
+          "imperial_campaign": {
+            "owner": "zengids_aleppo",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "zengids_aleppo",
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 30938,
+            "block": {
+              "bytes": 195,
+              "sha256": "6deec62ac720062d2dbc3787b5c278319ce9c81fbc426194869f3957c0104098"
+            },
+            "residents": [
+              {
+                "name": "Abi",
+                "type": "named character",
+                "is_leader": true,
+                "age": 35,
+                "owning_section": "zengids_aleppo",
+                "explicit_sub_faction": null,
+                "line": 30960,
+                "record": {
+                  "bytes": 123,
+                  "sha256": "598e4beefd03da8fc034657bd197d7b1623fae3356c9d1606f55d9da1ba0eaff"
+                },
+                "companies_type_exp_armour_weapon": [
+                  [
+                    "ME Bodyguard",
+                    1,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "owner": "zengids_aleppo",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "zengids_aleppo",
+            "buildings": [],
+            "line": 5229,
+            "block": {
+              "bytes": 140,
+              "sha256": "e909848e14796dc399a5f88acdd8e52572e15684885fc6ebda623595ada3a6ab"
+            },
+            "residents": []
+          }
+        }
+      },
+      {
+        "id": 397,
+        "region": "Damascus_Province",
+        "seat": "Damascus",
+        "native_ordinal": 397,
+        "caption_mirrors": [
+          "Sultanate of Damascus",
+          "Damascus"
+        ],
+        "point": [
+          2952,
+          813
+        ],
+        "ports": [],
+        "crosswalk_owner": "ayyubids",
+        "base_creator": "ayyubids",
+        "scenes": {
+          "imperial_campaign": {
+            "owner": "ayyubids",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "ayyubids",
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 2032,
+            "block": {
+              "bytes": 191,
+              "sha256": "754ebcb4f7b27669ff99d2ce8d3a3b58de00206c3f7d223c22455bcf08e6cf2a"
+            },
+            "residents": [
+              {
+                "name": "A_ishah",
+                "type": "general",
+                "is_leader": false,
+                "age": 20,
+                "owning_section": "ayyubids",
+                "explicit_sub_faction": null,
+                "line": 2220,
+                "record": {
+                  "bytes": 108,
+                  "sha256": "8cd77afe05ff605e58e810b18eb556366ae01899486c1a0e358c0513db4c1424"
+                },
+                "companies_type_exp_armour_weapon": [
+                  [
+                    "ME Peasants",
+                    0,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "owner": "ayyubids",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "ayyubids",
+            "buildings": [],
+            "line": 1115,
+            "block": {
+              "bytes": 136,
+              "sha256": "14425039fbaa87c9f0576a75650760a12c5b5b2b92c60863c7af8835e7927488"
+            },
+            "residents": []
+          }
+        }
+      },
+      {
+        "id": 399,
+        "region": "Acre_Province",
+        "seat": "Acre",
+        "native_ordinal": 399,
+        "caption_mirrors": [
+          "City State of Acre",
+          "ACRE"
+        ],
+        "point": [
+          2939,
+          799
+        ],
+        "ports": [
+          [
+            2937,
+            803
+          ]
+        ],
+        "crosswalk_owner": "jerusalem",
+        "base_creator": "ayyubids",
+        "scenes": {
+          "imperial_campaign": {
+            "owner": "jerusalem",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "jerusalem",
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 2280,
+            "block": {
+              "bytes": 188,
+              "sha256": "76ecbcecef11f7c1a4a0fbcb7db3b0f1b9ce12a8c406a08845227e3f45e75327"
+            },
+            "residents": [
+              {
+                "name": "Amaury",
+                "type": "general",
+                "is_leader": false,
+                "age": 20,
+                "owning_section": "jerusalem",
+                "explicit_sub_faction": null,
+                "line": 2375,
+                "record": {
+                  "bytes": 104,
+                  "sha256": "1c41138e68d39ca2cadba90ecb38f84e3d1504c60e8c1bb7bf6b819a35a3c631"
+                },
+                "companies_type_exp_armour_weapon": [
+                  [
+                    "Peasants",
+                    0,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "owner": "jerusalem",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "jerusalem",
+            "buildings": [],
+            "line": 1244,
+            "block": {
+              "bytes": 133,
+              "sha256": "1869c17863e2e5e62642d87dd13617b0eedc3352d18f4d7a0321b00e4078233e"
+            },
+            "residents": []
+          }
+        }
+      },
+      {
+        "id": 401,
+        "region": "Gaza_Province",
+        "seat": "Gaza",
+        "native_ordinal": 401,
+        "caption_mirrors": [
+          "Muderiyah of Gaza",
+          "GAZA"
+        ],
+        "point": [
+          2935,
+          778
+        ],
+        "ports": [
+          [
+            2934,
+            778
+          ]
+        ],
+        "crosswalk_owner": "jerusalem",
+        "base_creator": "ayyubids",
+        "scenes": {
+          "imperial_campaign": {
+            "owner": "jerusalem",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "jerusalem",
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 2331,
+            "block": {
+              "bytes": 188,
+              "sha256": "6a4d9694fe7c439250ab9df16ed7bbc8cdc417f201552f95eda7f7f93e7f4174"
+            },
+            "residents": [
+              {
+                "name": "Antoine",
+                "type": "general",
+                "is_leader": false,
+                "age": 20,
+                "owning_section": "jerusalem",
+                "explicit_sub_faction": null,
+                "line": 2383,
+                "record": {
+                  "bytes": 105,
+                  "sha256": "8d7ec7ea01cd3cf385525934a4bfb087bf3f95f76d62f4e15ff03a9a03b1769b"
+                },
+                "companies_type_exp_armour_weapon": [
+                  [
+                    "Peasants",
+                    0,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "owner": "jerusalem",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "jerusalem",
+            "buildings": [],
+            "line": 1277,
+            "block": {
+              "bytes": 133,
+              "sha256": "406dedd0b27734bdfda6cba4fce45fb5a10afb0a207f45a06e44fd3b2cbe0426"
+            },
+            "residents": []
+          }
+        }
+      },
+      {
+        "id": 403,
+        "region": "Jerusalem_Province",
+        "seat": "Jerusalem",
+        "native_ordinal": 403,
+        "caption_mirrors": [
+          "The Holy Land",
+          "JERUSALEM"
+        ],
+        "point": [
+          2945,
+          783
+        ],
+        "ports": [],
+        "crosswalk_owner": "jerusalem",
+        "base_creator": "ayyubids",
+        "scenes": {
+          "imperial_campaign": {
+            "owner": "jerusalem",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "jerusalem",
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 2263,
+            "block": {
+              "bytes": 193,
+              "sha256": "fa5f3c89f66e9e7dbf6e8d9b262bcdde9a30a7025c32466f891c71ffdaf85e50"
+            },
+            "residents": [
+              {
+                "name": "Alphonse",
+                "type": "general",
+                "is_leader": false,
+                "age": 20,
+                "owning_section": "jerusalem",
+                "explicit_sub_faction": null,
+                "line": 2371,
+                "record": {
+                  "bytes": 106,
+                  "sha256": "7a2a5eafafc1e3d8846e2591daae1773f970a42b42cc6233620c86fdae5e8a74"
+                },
+                "companies_type_exp_armour_weapon": [
+                  [
+                    "Peasants",
+                    0,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "owner": "jerusalem",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "jerusalem",
+            "buildings": [],
+            "line": 1233,
+            "block": {
+              "bytes": 138,
+              "sha256": "a02b96078b3c0d1de14ece07ca370acad9690dae8c938204b27a0cff4d99c6b0"
+            },
+            "residents": []
+          }
+        }
+      },
+      {
+        "id": 565,
+        "region": "Alexandria_Province",
+        "seat": "Alexandria",
+        "native_ordinal": 565,
+        "caption_mirrors": [
+          "Muderiyah of Alexandria",
+          "Alexandria"
+        ],
+        "point": [
+          2870,
+          772
+        ],
+        "ports": [
+          [
+            2868,
+            772
+          ]
+        ],
+        "crosswalk_owner": "ayyubids",
+        "base_creator": "ayyubids",
+        "scenes": {
+          "imperial_campaign": {
+            "owner": "ayyubids",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "ayyubids",
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 2083,
+            "block": {
+              "bytes": 193,
+              "sha256": "8fef93668c8201f9eb0c7cc7dd0c6946022be61c90e2cc9430cbe40d51d3d24a"
+            },
+            "residents": [
+              {
+                "name": "Abbad",
+                "type": "general",
+                "is_leader": false,
+                "age": 20,
+                "owning_section": "ayyubids",
+                "explicit_sub_faction": null,
+                "line": 2228,
+                "record": {
+                  "bytes": 106,
+                  "sha256": "ae9ba9a71f8731771fbf550e52a859659db7faa4ecfbb8774f30cc263a07a7b7"
+                },
+                "companies_type_exp_armour_weapon": [
+                  [
+                    "ME Peasants",
+                    0,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "owner": "ayyubids",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "ayyubids",
+            "buildings": [],
+            "line": 1148,
+            "block": {
+              "bytes": 138,
+              "sha256": "3ea058c1be48991c318dc08c30c10dc4f1cbd7f7da1e4ed5c8edc8389e58bb5a"
+            },
+            "residents": []
+          }
+        }
+      },
+      {
+        "id": 566,
+        "region": "Cairo_Province",
+        "seat": "Cairo",
+        "native_ordinal": 566,
+        "caption_mirrors": [
+          "Lower Egypt",
+          "CAIRO"
+        ],
+        "point": [
+          2893,
+          751
+        ],
+        "ports": [
+          [
+            2895,
+            747
+          ]
+        ],
+        "crosswalk_owner": "ayyubids",
+        "base_creator": "ayyubids",
+        "scenes": {
+          "imperial_campaign": {
+            "owner": "ayyubids",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "ayyubids",
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 2099,
+            "block": {
+              "bytes": 188,
+              "sha256": "b6476cc4b99e3303278501432d80886c84ac082e64ed286f864c4080fa186096"
+            },
+            "residents": [
+              {
+                "name": "Abdan",
+                "type": "general",
+                "is_leader": false,
+                "age": 20,
+                "owning_section": "ayyubids",
+                "explicit_sub_faction": null,
+                "line": 2232,
+                "record": {
+                  "bytes": 106,
+                  "sha256": "1b09287c095685d3c462e33b358c6694a6731a831edf856aebc1042a14dd55f2"
+                },
+                "companies_type_exp_armour_weapon": [
+                  [
+                    "ME Peasants",
+                    0,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "owner": "ayyubids",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "ayyubids",
+            "buildings": [],
+            "line": 1158,
+            "block": {
+              "bytes": 133,
+              "sha256": "b498f3777974c51bf0751b33e97121fa78a0fc276d59e72ef9c1a7fd533a3995"
+            },
+            "residents": []
+          }
+        }
+      },
+      {
+        "id": 569,
+        "region": "Damietta_Province",
+        "seat": "Damietta",
+        "native_ordinal": 569,
+        "caption_mirrors": [
+          "Muderiyah Damietta",
+          "Damietta"
+        ],
+        "point": [
+          2909,
+          768
+        ],
+        "ports": [
+          [
+            2903,
+            769
+          ]
+        ],
+        "crosswalk_owner": "ayyubids",
+        "base_creator": "ayyubids",
+        "scenes": {
+          "imperial_campaign": {
+            "owner": "ayyubids",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "ayyubids",
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 2115,
+            "block": {
+              "bytes": 191,
+              "sha256": "a07d0017b7d431842aec7247c135717dcf59e610d18186c7593c196c59979a58"
+            },
+            "residents": [
+              {
+                "name": "Abdul-Aziz",
+                "type": "general",
+                "is_leader": false,
+                "age": 20,
+                "owning_section": "ayyubids",
+                "explicit_sub_faction": null,
+                "line": 2236,
+                "record": {
+                  "bytes": 111,
+                  "sha256": "766fd5dd088b878a5ec1124c6cd92ca6605d28789990f5d03e672a8e03092711"
+                },
+                "companies_type_exp_armour_weapon": [
+                  [
+                    "ME Peasants",
+                    0,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "owner": "ayyubids",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "ayyubids",
+            "buildings": [],
+            "line": 1168,
+            "block": {
+              "bytes": 136,
+              "sha256": "c643366da5bea51ce2f910670a6b8eae4460372902e1a1dfb3fe13c9c3ff0c82"
+            },
+            "residents": []
+          }
+        }
+      },
+      {
+        "id": 572,
+        "region": "Mansura_Egypt_Province",
+        "seat": "Mansura_Egypt",
+        "native_ordinal": 572,
+        "caption_mirrors": [
+          "Mansura_Egypt_Province",
+          "Mansura_Egypt"
+        ],
+        "point": [
+          2892,
+          768
+        ],
+        "ports": [
+          [
+            2890,
+            777
+          ]
+        ],
+        "crosswalk_owner": "ayyubids",
+        "base_creator": "ayyubids",
+        "scenes": {
+          "imperial_campaign": {
+            "owner": "ayyubids",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "ayyubids",
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 2147,
+            "block": {
+              "bytes": 196,
+              "sha256": "094771f10a27a66c85f962ea68e7d9b534077d7c6f2244f33b844573c50c499c"
+            },
+            "residents": [
+              {
+                "name": "Abdul-Jalil",
+                "type": "general",
+                "is_leader": false,
+                "age": 20,
+                "owning_section": "ayyubids",
+                "explicit_sub_faction": null,
+                "line": 2244,
+                "record": {
+                  "bytes": 112,
+                  "sha256": "a9f9296cb08f475cc1d3ea1dac788716bdacec059bdf767e8e084a274100cd9e"
+                },
+                "companies_type_exp_armour_weapon": [
+                  [
+                    "ME Peasants",
+                    0,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "owner": "ayyubids",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "ayyubids",
+            "buildings": [],
+            "line": 1188,
+            "block": {
+              "bytes": 141,
+              "sha256": "63311d05a188c7e4382917e6b4c5aee5216f4d6554360b841773c2c6a537e9be"
+            },
+            "residents": []
+          }
+        }
+      },
+      {
+        "id": 730,
+        "region": "Tripolis_Syria_Province",
+        "seat": "Tripolis",
+        "native_ordinal": 730,
+        "caption_mirrors": [
+          "Tripolis_Syria_Province",
+          "Tripolis"
+        ],
+        "point": [
+          2942,
+          826
+        ],
+        "ports": [
+          [
+            2941,
+            831
+          ]
+        ],
+        "crosswalk_owner": "tripoli",
+        "base_creator": "ayyubids",
+        "scenes": {
+          "imperial_campaign": {
+            "owner": "tripoli",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "tripoli",
+            "buildings": [
+              [
+                "core_building",
+                "wooden_pallisade"
+              ]
+            ],
+            "line": 31014,
+            "block": {
+              "bytes": 196,
+              "sha256": "fd495f3402e4461e44eca353ebc3e12d1c89332b7574923d8860a666eee28a6c"
+            },
+            "residents": [
+              {
+                "name": "Alphonse",
+                "type": "general",
+                "is_leader": false,
+                "age": 20,
+                "owning_section": "tripoli",
+                "explicit_sub_faction": null,
+                "line": 31042,
+                "record": {
+                  "bytes": 106,
+                  "sha256": "342dda6eebfb669692029c7fba70fd0176bf29f0abfa85b4d8e3b8b023634625"
+                },
+                "companies_type_exp_armour_weapon": [
+                  [
+                    "Peasants",
+                    0,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "Ascendance_Editing": {
+            "owner": "tripoli",
+            "kind": "city",
+            "level": "village",
+            "population": 400,
+            "creator": "tripoli",
+            "buildings": [],
+            "line": 5272,
+            "block": {
+              "bytes": 141,
+              "sha256": "8d01b4a66cfcff8ca6ddca2add96af69f69f671d826a210e532926930b84ee63"
+            },
+            "residents": []
+          }
+        }
+      }
+    ],
+    "unit_definitions": {
+      "ME Bodyguard": {
+        "definition": {
+          "bytes": 1737,
+          "sha256": "1eab05dbe0d7442b639afd8a19ebd62d20dd4a6b564a414eabb29cf2c4c01b54"
+        },
+        "category": "cavalry",
+        "nominal_men": 16,
+        "purchase_value": 1560,
+        "nominal_upkeep": 156,
+        "owners": [
+          "almohads",
+          "ayyubids",
+          "rum",
+          "hejaz",
+          "slave",
+          "abbasids",
+          "berbers",
+          "cumans",
+          "ilkhanate",
+          "timurids",
+          "karaman",
+          "khwarezm",
+          "makuria",
+          "persians",
+          "zengids_aleppo",
+          "zengids_mosul"
+        ]
+      },
+      "ME Peasants": {
+        "definition": {
+          "bytes": 1242,
+          "sha256": "1617d9a7a10a91f1fc7fe88f19ca0b256d90462f6d92e495aa6e2e0c4d138787"
+        },
+        "category": "infantry",
+        "nominal_men": 80,
+        "purchase_value": 590,
+        "nominal_upkeep": 59,
+        "owners": [
+          "almohads",
+          "ayyubids",
+          "rum",
+          "mongols",
+          "slave",
+          "abbasids",
+          "zengids_aleppo",
+          "zengids_mosul"
+        ]
+      },
+      "NE Bodyguard": {
+        "definition": {
+          "bytes": 2022,
+          "sha256": "748e8095144ba6130cc302a73223c08b3b472bacb41aad200027161c21d24aa6"
+        },
+        "category": "cavalry",
+        "nominal_men": 16,
+        "purchase_value": 1665,
+        "nominal_upkeep": 166,
+        "owners": [
+          "england",
+          "scotland",
+          "france",
+          "holy_roman_empire",
+          "teutonic_order",
+          "denmark",
+          "poland",
+          "hungary",
+          "slave",
+          "flanders",
+          "norway",
+          "ireland",
+          "antioch",
+          "aragon",
+          "barons_alliance",
+          "bohemia",
+          "brittany",
+          "bulgaria",
+          "spain",
+          "iceland",
+          "kalmar_union",
+          "sweden",
+          "toulouse",
+          "tripoli",
+          "wales"
+        ]
+      },
+      "Peasants": {
+        "definition": {
+          "bytes": 1828,
+          "sha256": "ea8dbb7ca26c057f9c86698229be4fa04a1616fc6cf9407b017746abde43121e"
+        },
+        "category": "infantry",
+        "nominal_men": 80,
+        "purchase_value": 590,
+        "nominal_upkeep": 59,
+        "owners": [
+          "england",
+          "france",
+          "jerusalem",
+          "holy_roman_empire",
+          "teutonic_order",
+          "denmark",
+          "castile",
+          "portugal",
+          "lombard_league",
+          "venice",
+          "papal_states",
+          "slave",
+          "flanders",
+          "norway",
+          "aragon",
+          "sweden",
+          "leon",
+          "navarre",
+          "antioch",
+          "bohemia",
+          "brittany",
+          "florence",
+          "genoa",
+          "iceland",
+          "pisa",
+          "siena",
+          "toulouse",
+          "tripoli",
+          "wales",
+          "ireland",
+          "scotland"
+        ]
+      }
+    },
+    "prior_distinct": 80,
+    "latakia_same_name_witnesses": [
+      {
+        "point": [
+          2937,
+          846
+        ],
+        "section": "slave"
+      },
+      {
+        "point": [
+          2951,
+          834
+        ],
+        "section": "ayyubids"
+      },
+      {
+        "point": [
+          3098,
+          780
+        ],
+        "section": "abbasids"
+      }
+    ]
+  },
+  "historical_rows": [
+    {
+      "id": 389,
+      "sector": "northern Syria",
+      "disposition": "RETAIN_SEAT_CARRIER",
+      "opening_authority_at_seat": "Latin Principality of Antioch, Bohemond III. This is a separate princely authority.",
+      "chronology_limit": "Retain the April opening. Byzantine ties do not turn the city into an imperial garrison or make it an Ayyubid conquest of 1187.",
+      "next_review": "Any actor localization or geometry review must preserve the existing Adam/NE Bodyguard record.",
+      "references": [
+        "TYRE-NORTH",
+        "ATHIR-LAT"
+      ]
+    },
+    {
+      "id": 391,
+      "sector": "coastal northern Syria",
+      "disposition": "HELD_PRIORITY_OWNER_REVIEW",
+      "opening_authority_at_seat": "Antiochene coast at the seat is a strong inference from 1170s Frankish use and 1188 accounts of the town/forts and Antiochene dependencies. Exact local April office and limits are unresolved.",
+      "chronology_limit": "1188 conquest and Taqi al-Din's subsequent appointment belong to later history. Published accounts distinguish arrival, retreat and forts' surrender.",
+      "next_review": "Resolve receiving actor/sub_faction plus army eligibility, port join and separate Editing absence. Do not change province ownership or recruit a replacement in this docket.",
+      "references": [
+        "TYRE-NORTH",
+        "ATHIR-LAT"
+      ]
+    },
+    {
+      "id": 392,
+      "sector": "inland Syria",
+      "disposition": "RETAIN_AYYUBID_CARRIER_DISTINCT_BRANCH",
+      "opening_authority_at_seat": "Ayyubid Hama with local authority of al-Muzaffar Taqi al-Din Umar. The earlier grant to another relative is an earlier state.",
+      "chronology_limit": "The modern study dates local rule from AH 574; no exact April residence. Keep 1188 Latakia grant separate.",
+      "next_review": "Resolve placeholder Abu_Ahmad and his faction-leader/bodyguard flags independently of historical local rule.",
+      "references": [
+        "ATHIR-SYRIA",
+        "HAMA"
+      ]
+    },
+    {
+      "id": 393,
+      "sector": "inland Syria",
+      "disposition": "RETAIN_AYYUBID_CARRIER_DISTINCT_BRANCH",
+      "opening_authority_at_seat": "Ayyubid Homs with a distinct Shirkuh-family fief. Ibn al-Athir names Nasir al-Din Muhammad as recipient.",
+      "chronology_limit": "The 1174 town occupation and 1175 citadel fall were distinct. The chronicle places the grant in its AH 570 sequence; this review does not normalize a debated grant year.",
+      "next_review": "Keep the existing general and ME Peasants. Attested fief neither confirms a new named actor nor fixes held boundaries.",
+      "references": [
+        "ATHIR-SYRIA"
+      ]
+    },
+    {
+      "id": 394,
+      "sector": "northern Syria",
+      "disposition": "RETAIN_DISTINCT_ZENGID_CARRIER",
+      "opening_authority_at_seat": "Aleppo opens Zengid under al-Salih Isma'il son of Nur al-Din.",
+      "chronology_limit": "His death in December 1181 and the subsequent Zengid changes precede Saladin's negotiated takeover in June 1183. No 1180 Ayyubid ownership.",
+      "next_review": "Hold Abi actor binding and keep the existing leader/bodyguard. Any event chain needs explicit state guards for successive authorities.",
+      "references": [
+        "ATHIR-SYRIA",
+        "ATHIR-ALEPPO"
+      ]
+    },
+    {
+      "id": 397,
+      "sector": "inland Levant",
+      "disposition": "RETAIN_SYRIAN_AYYUBID_SEAT",
+      "opening_authority_at_seat": "Ayyubid Damascus under Saladin after October 1174. City and citadel administration is a separate question from his Egyptian base and Hama/Homs fiefs.",
+      "chronology_limit": "The deputy named at the 1174 conquest is not verified as April 1180 incumbent by that opening of office.",
+      "next_review": "Keep the existing general and ordinary company. Historical authority gives no reason to move the source Ayyubid faction-leader record from Hama.",
+      "references": [
+        "ATHIR-SYRIA"
+      ]
+    },
+    {
+      "id": 399,
+      "sector": "coastal Levant",
+      "disposition": "RETAIN_JERUSALEM_CARRIER",
+      "opening_authority_at_seat": "Latin port of the Kingdom of Jerusalem with separate quarters and institutional rights.",
+      "chronology_limit": "1184 travel confirms pre-conquest use. A separate July 1187 capitulation is a future chronological witness.",
+      "next_review": "Retain source port and resident. City status and quarters do not set native tier or external frontier.",
+      "references": [
+        "ACRE",
+        "JUBAYR",
+        "ATHIR-1187"
+      ]
+    },
+    {
+      "id": 401,
+      "sector": "coastal Levant",
+      "disposition": "RETAIN_CROWN_CARRIER_DISTINGUISH_TEMPLE",
+      "opening_authority_at_seat": "Latin royal authority represented by Jerusalem, with Templar custody of Gaza's fortified seat.",
+      "chronology_limit": "Earlier raids and the distinct September 1187 surrender do not place the city in Egyptian hands on opening day.",
+      "next_review": "Keep source actor, ordinary company and port; no inferred Templar faction slot, native castle tier or province extent.",
+      "references": [
+        "TYRE-GAZA",
+        "GAZA-STUDY"
+      ]
+    },
+    {
+      "id": 403,
+      "sector": "inland Levant",
+      "disposition": "RETAIN_JERUSALEM_CROWN",
+      "opening_authority_at_seat": "Seats the Latin crown of Baldwin IV. The source general is a separate engine record.",
+      "chronology_limit": "The city surrendered in October 1187; keep that independent of the 1180 wedding/truce chronology.",
+      "next_review": "No actor binding or city-tier inference. A future surrender notice requires its own campaign prerequisites.",
+      "references": [
+        "TYRE-CROWN",
+        "ATHIR-1187"
+      ]
+    },
+    {
+      "id": 565,
+      "sector": "Egypt",
+      "disposition": "RETAIN_EGYPTIAN_AYYUBID_PORT",
+      "opening_authority_at_seat": "Alexandria within the Ayyubid Egyptian base. Ibn Jubayr encountered the Sultan's customs administration there in 1183.",
+      "chronology_limit": "Near-date corroboration, with no 14 April customs official or starting roster established.",
+      "next_review": "Retain exact port, general and ordinary infantry pending any separate tier or economic review.",
+      "references": [
+        "EGYPT",
+        "JUBAYR"
+      ]
+    },
+    {
+      "id": 566,
+      "sector": "Egypt",
+      "disposition": "RETAIN_EGYPTIAN_AYYUBID_ADMINISTRATION",
+      "opening_authority_at_seat": "Ayyubid Cairo; Ibn Jubayr distinguishes the Sultan's city from Misr/Fustat.",
+      "chronology_limit": "Cairo Citadel was begun in 1176. The completed fortified ruler's residence and its later occupation are outside the opening.",
+      "next_review": "Keep the existing Cairo general/army. Review seat depiction and any actor or UI change independently.",
+      "references": [
+        "EGYPT",
+        "JUBAYR",
+        "CITADEL"
+      ]
+    },
+    {
+      "id": 569,
+      "sector": "Egypt",
+      "disposition": "RETAIN_EGYPTIAN_AYYUBID_PORT",
+      "opening_authority_at_seat": "Damietta is an established Egyptian port and defense point, under Ayyubid Egypt by 1180.",
+      "chronology_limit": "The 1169 attack failed before the formal 1171 dynastic change. The 1219 capture is a different episode and not evidence of Latin opening ownership.",
+      "next_review": "Hold modern channel/harbor and fortress footprint inference; retain existing port and ordinary company.",
+      "references": [
+        "TYRE-EGYPT",
+        "EGYPT",
+        "MANSURA"
+      ]
+    },
+    {
+      "id": 572,
+      "sector": "Egypt",
+      "disposition": "HOLD_ANACHRONISTIC_SEAT_REPRESENTATION",
+      "opening_authority_at_seat": "Egyptian Ayyubid regional context is plausible. Both scenes explicitly name a Mansura settlement whose named foundation is dated to 1219 in the Egyptian institutional notice.",
+      "chronology_limit": "No defensible pre-1180 documentary name and exact settlement/port match was established here.",
+      "next_review": "Keep source on hold, preserving Ayyubid carrier, actor and army. Map needs a period seat and port concordance before any replacement/rename is considered.",
+      "references": [
+        "EGYPT",
+        "MANSURA"
+      ]
+    },
+    {
+      "id": 730,
+      "sector": "coastal Levant",
+      "disposition": "RETAIN_DISTINCT_COUNTY",
+      "opening_authority_at_seat": "Tripoli is Raymond III's county, distinct from the Jerusalem crown and from his regency or diplomatic roles in Jerusalem.",
+      "chronology_limit": "His departure from Hattin and return to Tripoli in 1187 is a later, separate succession lead; the chronicle's interval is not a death date.",
+      "next_review": "Keep Alphonse and Peasants, which are source placeholders. The county's rights, ecclesiastical institutions and geometry need their own review.",
+      "references": [
+        "TYRE-CROWN",
+        "ATHIR-1187"
+      ]
+    }
+  ],
+  "references": {
+    "ATHIR-SYRIA": {
+      "source_class": "medieval chronicle, Richards translation",
+      "url": "https://dokumen.pub/the-chronicle-of-ibn-al-athr-for-the-crusading-period-from-al-kmil-fl-tarkh-part-2-the-years-541-589-1146-1193-the-age-of-nur-al-din-and-saladin-2-reprintnbsped-9780754640783-9780754669517.html",
+      "locator": "al-Kamil, AH 570, pp. 231–237",
+      "evidence_read": "Damascus in October 1174. Homs and Hama city and citadel phases 1174–75. Homs assigned to Nasir al-Din Muhammad son of Shirkuh in this account. Hama's initial assignment differs from its subsequent local ruler."
+    },
+    "ATHIR-ALEPPO": {
+      "source_class": "medieval chronicle, Richards translation",
+      "url": "https://dokumen.pub/the-chronicle-of-ibn-al-athr-for-the-crusading-period-from-al-kmil-fl-tarkh-part-2-the-years-541-589-1146-1193-the-age-of-nur-al-din-and-saladin-2-reprintnbsped-9780754640783-9780754669517.html",
+      "locator": "AH 577 pp. 277–279 and AH 579 pp. 293–295",
+      "evidence_read": "Death of al-Salih Isma'il in Rajab 577, 4 December 1181 in the apparatus. Succession by Izz al-Din Mas'ud, subsequent exchange to Imad al-Din, and the latter's transfer of Aleppo to Saladin in June 1183."
+    },
+    "ATHIR-LAT": {
+      "source_class": "medieval chronicle, Richards translation",
+      "url": "https://dokumen.pub/the-chronicle-of-ibn-al-athr-for-the-crusading-period-from-al-kmil-fl-tarkh-part-2-the-years-541-589-1146-1193-the-age-of-nur-al-din-and-saladin-2-reprintnbsped-9780754640783-9780754669517.html",
+      "locator": "AH 584 pp. 345–349, Taking of Lattakia and following coastal conquests",
+      "evidence_read": "In July 1188 the Franks held two forts above Latakia after leaving the town. The forts surrendered separately. Subsequent appraisal describes the string of fortresses as dependencies of Antioch."
+    },
+    "ATHIR-1187": {
+      "source_class": "medieval chronicle, Richards translation",
+      "url": "https://dokumen.pub/the-chronicle-of-ibn-al-athr-for-the-crusading-period-from-al-kmil-fl-tarkh-part-2-the-years-541-589-1146-1193-the-age-of-nur-al-din-and-saladin-2-reprintnbsped-9780754640783-9780754669517.html",
+      "locator": "AH 583 pp. 322–334, separately the Hattin, Acre, and Jerusalem accounts",
+      "evidence_read": "Acre accepted terms and was entered on 9 July 1187 in the translation. Jerusalem surrendered on 2 October 1187 after separate negotiations. The count returned to Tripoli following Hattin."
+    },
+    "TYRE-NORTH": {
+      "source_class": "contemporary chronicle, medieval Old French translation, Paulin Paris edition online",
+      "url": "https://sourcebooks.fordham.edu/basis/GuillaumeTyr3.asp",
+      "locator": "books XXI (Hārim, Philip's departure from La Liche de Surie) and XXII (Bohemond, prince of Antioch)",
+      "evidence_read": "Frankish departure from Latakia after the 1177–78 campaign and separate Antiochene prince. In conjunction with Ibn al-Athir the sources bracket the seat inference."
+    },
+    "TYRE-CROWN": {
+      "source_class": "contemporary chronicle in translation",
+      "url": "https://sourcebooks.web.fordham.edu/source/tyre-cde.asp",
+      "locator": "William of Tyre XXI.1–2 and the Raymond excerpt; Old French XXI and XXII for context",
+      "evidence_read": "Baldwin IV's July 1174 coronation at the Holy Sepulchre. Raymond is Count of Tripoli with a separate relationship to the king. Translator's political framing is not an opening-day claim about a regency."
+    },
+    "TYRE-GAZA": {
+      "source_class": "contemporary chronicle, medieval Old French translation",
+      "url": "https://sourcebooks.fordham.edu/basis/GuillaumeTyr3.asp",
+      "locator": "William of Tyre, XVII.12 and book XX Gaza/Darum narrative",
+      "evidence_read": "Baldwin III's fortress and the Templar custody assignment. The crown and military order have different roles."
+    },
+    "GAZA-STUDY": {
+      "source_class": "scholarly comparison of medieval texts",
+      "url": "https://www.academia.edu/41600651/_Gaza_in_the_Frankish_and_Ayyubid_Periods_The_Run_up_to_1260_CE_In_Carole_Hillenbrand_editor_Syria_in_Crusader_times_Conflict_and_Co_existence_Edinburgh_Edinburgh_University_Press_2020_225_244_https_edinburghuniversitypress_com_book_syria_in_crusader_times_hb_html",
+      "locator": "R. Amitai, Gaza in the Frankish and Ayyubid Periods, pp. 229–234",
+      "evidence_read": "Temple's custody, continuing border contest, and a separate surrender in September 1187 according to the chapter. No exact provincial frontier certified."
+    },
+    "TYRE-EGYPT": {
+      "source_class": "contemporary chronicle, medieval Old French translation",
+      "url": "https://sourcebooks.fordham.edu/basis/GuillaumeTyr3.asp",
+      "locator": "books XIX (branches of the Nile and Alexandre) and XX (Damiette siege and withdrawal)",
+      "evidence_read": "Established Damietta port and defenses in 1169 before formal Ayyubid succession; 1169 attackers withdrew. Later Fifth Crusade chronology is a separate episode."
+    },
+    "JUBAYR": {
+      "source_class": "eyewitness travel account, Broadhurst translation",
+      "url": "https://www.scribd.com/document/779646192/Ibn-Jubayr-Robert-Irwin-Ronald-Broadhurst-The-Travels-of-Ibn-Jubayr-A-Medieval-Journey-From-Cordoba-To-Jerusalem-I-B-Tauris-Company-Limited",
+      "locator": "March–April 1183, pp. 50–57; September–October 1184, pp. 333–346",
+      "evidence_read": "Local officials and customs at Alexandria under Saladin, then Cairo and Misr distinguished. Later itinerary places Acre on the Frankish route in 1184."
+    },
+    "CITADEL": {
+      "source_class": "Egyptian Ministry of Tourism and Antiquities site account",
+      "url": "https://egymonuments.gov.eg/en/archaeological-sites/cairo-citadel",
+      "locator": "Cairo Citadel, site history",
+      "evidence_read": "Started by Saladin in 1176. The later completion and royal residence cannot be backdated to April 1180."
+    },
+    "EGYPT": {
+      "source_class": "Egyptian Ministry of Tourism and Antiquities period account",
+      "url": "https://egymonuments.gov.eg/en/collections/historical-cairo",
+      "locator": "Historical Cairo, Ayyubid period",
+      "evidence_read": "Places the dynasty in Egypt from 1171. Used as dynasty context, not local-appointed officeholders."
+    },
+    "MANSURA": {
+      "source_class": "Egyptian General Authority for Cultural Palaces historical notice",
+      "url": "https://www.gocp.gov.eg/articles.aspx?ArticleID=29683",
+      "locator": "Mansura city foundation notice, Arabic, 2 December 2019",
+      "evidence_read": "Dates the named city's foundation to 1219. Used to flag the explicit Mansura seat/caption, without excluding earlier nearby communities."
+    },
+    "HAMA": {
+      "source_class": "university-hosted historical research",
+      "url": "https://knowledge.uchicago.edu/records/v7f4c-2mv92/files/MSR_XII-2_2008-Hirschler-pp95-132.pdf?download=1",
+      "locator": "K. Hirschler, Formation of the Civilian Elite, pp. 96 and 122",
+      "evidence_read": "Gives al-Muzaffar Umar's local rule from AH 574/1178–79 within the Ayyubid family. The paper does not certify his residence at the seat on a specific day."
+    },
+    "ACRE": {
+      "source_class": "ICOMOS/UNESCO property evaluation",
+      "url": "https://whc.unesco.org/document/151602",
+      "locator": "Acre No. 1042, history and city institutions",
+      "evidence_read": "Baldwin I's conquest in 1104 and the differentiated quarters and port of the Latin period."
+    }
+  },
+  "native_operations": [],
+  "native_tests": "NOT_RUN"
+}

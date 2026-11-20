@@ -1,0 +1,207 @@
+{
+  "schema": "dlva-cycle15-north-control-preregistration/1",
+  "base": {
+    "commit": "a75606ad37b6bacf5382d691c06d0d5a9691d5fb",
+    "tree": "2b2ea2e9473003699ca5ab83058390ebf110feec"
+  },
+  "selection_rule": "Geometry-only alternate preregistration after the first trial failed on the exact feature halo. On the fixed E2593000..2600000 x N1145000..1150000 1-km LV95 lattice, take the nearest point to (2596000,1142000) with nominal raw A y>=2081, >=1/4-node centre margin, an ordinary single-region archived incident halo and no nonblack current feature anywhere in that halo. No DEM altitude or MSI value at the alternate point was used in selecting it. Hold on any failed gate.",
+  "failed_first_preregistration_sha256": "ca20910f9488a135a3e01a2540cab4d47134a669c68876d68435e4931caa4f35",
+  "failed_first_reason": "Exact shared features have nonblack authored blue pixels on logical y=1038 in the first review window. No relaxation of that guard.",
+  "centre_LV95_xy": [
+    2598000,
+    1146000
+  ],
+  "WGS84_lon_lat": [
+    7.4126042437950845,
+    46.465325444712974
+  ],
+  "old_projection_sha256": "91930c4453ce83ce23076bd32f57bfebb841d5e42901aa78537d2570cb4a4a3a",
+  "conditional_A_continuous_raw_bottom_xy": [
+    4925.071122603239,
+    2081.0209414080064
+  ],
+  "conditional_raw_nearest": {
+    "A": [
+      4925,
+      2081
+    ],
+    "R12": [
+      5061,
+      2299
+    ]
+  },
+  "nearest_cell_min_axis_margin_high_nodes": 0.42887739676098136,
+  "nearest_node_stress_scenarios_A_xy": {
+    "0.25": [
+      [
+        4925,
+        2081
+      ]
+    ],
+    "0.5": [
+      [
+        4925,
+        2081
+      ],
+      [
+        4925,
+        2082
+      ],
+      [
+        4926,
+        2081
+      ],
+      [
+        4926,
+        2082
+      ]
+    ]
+  },
+  "registration_stress_note": "0.25 and 0.50 high-grid nodes are explicit sensitivity assumptions, not independently established residual bounds.",
+  "reference_DEM_sampling": {
+    "model": "swissALTI3D exact 2m GeoTIFF tiles, direct official STAC export; model-qualified API only if independently verified",
+    "sr": 2056,
+    "targets": [
+      {
+        "offset_high_xy": [
+          -0.5,
+          -0.5
+        ],
+        "LV95_xy": [
+          2596149.012,
+          1144392.643
+        ]
+      },
+      {
+        "offset_high_xy": [
+          0,
+          -0.5
+        ],
+        "LV95_xy": [
+          2597536.22,
+          1144391.899
+        ]
+      },
+      {
+        "offset_high_xy": [
+          0.5,
+          -0.5
+        ],
+        "LV95_xy": [
+          2598923.428,
+          1144391.475
+        ]
+      },
+      {
+        "offset_high_xy": [
+          -0.5,
+          0
+        ],
+        "LV95_xy": [
+          2596613.039,
+          1146000.638
+        ]
+      },
+      {
+        "offset_high_xy": [
+          0,
+          0
+        ],
+        "LV95_xy": [
+          2598000,
+          1146000
+        ]
+      },
+      {
+        "offset_high_xy": [
+          0.5,
+          0
+        ],
+        "LV95_xy": [
+          2599386.963,
+          1145999.684
+        ]
+      },
+      {
+        "offset_high_xy": [
+          -0.5,
+          0.5
+        ],
+        "LV95_xy": [
+          2597077.058,
+          1147608.738
+        ]
+      },
+      {
+        "offset_high_xy": [
+          0,
+          0.5
+        ],
+        "LV95_xy": [
+          2598463.774,
+          1147608.208
+        ]
+      },
+      {
+        "offset_high_xy": [
+          0.5,
+          0.5
+        ],
+        "LV95_xy": [
+          2599850.49,
+          1147607.997
+        ]
+      }
+    ],
+    "criterion": "All nine fixed DTM2 samples remain above the previously pinned 488.5 m DTM2 valley-floor observation; report min/max and do not infer unsampled extents or vintage terrain."
+  },
+  "msi_request": {
+    "a_hgt_sha256": "511ad7797945ef16fe4f440e44d09af7a9d93cea9d2373e0fb9a23542f3962f8",
+    "r12_hgt_sha256": "cca24fa5e8a319e5e1178c18555044495655c1c0b988e22db6c346e19dd73fc4",
+    "current_regions_sha256": "eed30b49f4492f9afbdf032c7d2034bc0a955d015d6fd52ec5fdbf1637c9fa14",
+    "A_target_5x5_raw_window": [
+      4923,
+      2079,
+      4927,
+      2083
+    ],
+    "R12_target_5x5_raw_window": [
+      5059,
+      2297,
+      5063,
+      2301
+    ],
+    "A_bilinear_support_raw_window": [
+      4924,
+      2080,
+      4926,
+      2082
+    ],
+    "R12_bilinear_support_raw_window": [
+      5060,
+      2298,
+      5062,
+      2300
+    ],
+    "A_regions_logical_window_inclusive": [
+      2461,
+      1039,
+      2463,
+      1041
+    ],
+    "A_floor_3x3_if_available": [
+      4926,
+      2072,
+      4928,
+      2074
+    ],
+    "order": "inclusive bounds; x increasing within raw bottom-up rows; LE float32 hex, BGR hex; disclose if any support changed from V4 or is a source-to-R12 mismatch or overlaps marked platforms or other residuals",
+    "admit_support": "positive finite distinct relief; no old plateau, water, authored protected markers or features, or unexplained residual in the entire 5x5 review window; exact A/R12 support attested through known crop",
+    "stop": "missing pins, unmatched support, flat neighborhood, authored/discrete contamination, or overlapping residual cluster keeps control held"
+  },
+  "holds": [
+    "south flank rounding unresolved",
+    "native NOT_RUN",
+    "no terrain edit or calibration of physical game height"
+  ]
+}
