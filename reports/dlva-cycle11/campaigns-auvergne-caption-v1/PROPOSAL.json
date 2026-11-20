@@ -1,0 +1,93 @@
+{
+  "schema": "dlva-campaigns-held-caption-correction/1",
+  "status": "HELD_FOR_REGION_BATCH",
+  "baseline": {
+    "ref": "refs/heads/codex/alpha110-source-sync-20261120",
+    "commit": "ac3dd9cbb512312cb07767a38311c5d502a7c149",
+    "tree": "e9968de6e1efd9b7672aab94ce662fcd1dd0112e"
+  },
+  "stable_row": {
+    "region": "Auvergne_Province",
+    "settlement": "Clermont",
+    "index": 74,
+    "rgb": [
+      189,
+      124,
+      26
+    ],
+    "source_region": "Auvergne_Province",
+    "active": true,
+    "candidate_tiles": 637,
+    "city_game_xy": [
+      2915,
+      1327
+    ],
+    "ports_game_xy": [],
+    "owner": "france",
+    "wasteland": false,
+    "geographic_frontiers_certified": false,
+    "origin": "published_v1"
+  },
+  "operation": {
+    "key": "Auvergne_Province",
+    "current_caption": "Auvergne_Province",
+    "proposed_caption": "Auvergne",
+    "scope": "caption_only"
+  },
+  "evidence": {
+    "source": "Delaborde and Berger, Recueil des actes de Philippe Auguste, vol. I, act no. 7",
+    "edition_url": "https://caro.huma-num.fr/corpus/France/Philippe_2/7a",
+    "historical_date": "1180-06-28",
+    "locator": "Standing-claims exception using Alvernia, followed by the arbitration clause.",
+    "support": "High for Auvergne as a period regional name. The original is lost and the edition uses witnesses B, C and D.",
+    "claim_limit": "The text records a contested right and a procedure. It supplies no award, owner or mapped perimeter.",
+    "current_scene": "Summer 1180",
+    "future_design_opening_julian": "1180-04-14"
+  },
+  "inputs": {
+    "CURRENT-REGION-CROSSWALK.json": {
+      "bytes": 921976,
+      "sha256": "3ecc54d6367739494505a544fddb0c6a2629223f7efd2f849d4d81a55fa3a8fd"
+    },
+    "CURRENT-SOURCE-BASELINE.json": {
+      "bytes": 78428,
+      "sha256": "cfb5b44438688b9e648977725af41a1926e70f820aa070824d2101d6b21dcaf9"
+    },
+    "reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json": {
+      "bytes": 20526,
+      "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7"
+    },
+    "authoring/current-source36/data/world/maps/base/descr_regions.txt": {
+      "bytes": 473920,
+      "sha256": "f7ef914f8dc8a77733356791dc3a00c5ca4cb22a2c545e73f536896cfa51fc82"
+    },
+    "authoring/current-source36/data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+      "bytes": 536290,
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    },
+    "reports/dlva-cycle7/campaigns-france-earliest-round-v1/FIXTURE.json": {
+      "bytes": 9396,
+      "sha256": "886b070cf694420ec87f17742b61c9b9bff0ee3c6d1da1155c0e26df464e2bfc"
+    },
+    "authoring/current-source36/data/text/imperial_campaign_regions_and_settlement_names.txt": {
+      "bytes": 488750,
+      "sha256": "041722ba2f5180ff623d2aa45241bfaddc43f3073bfc8f414d0990356dfbae37"
+    },
+    "authoring/current-source36/data/text/english/imperial_campaign_regions_and_settlement_names.txt": {
+      "bytes": 488162,
+      "sha256": "337ee8d41b944c7f2d7d692107545eb3c22705db0ce3f74a467415f98e253080"
+    }
+  },
+  "virtual_postimages": {
+    "data/text/imperial_campaign_regions_and_settlement_names.txt": {
+      "bytes": 488732,
+      "sha256": "bc51d92e6efd1c00fdb38875dcc82aec4c4b5abc10335cb85cbee6d5491c99d2"
+    },
+    "data/text/english/imperial_campaign_regions_and_settlement_names.txt": {
+      "bytes": 488144,
+      "sha256": "dac286e2b32987f966aed75fcd1f0e81bb6f4467d7489a9cfc0fdd44f9b3aa52"
+    }
+  },
+  "receiving_check": "Both selected UTF-16LE mirrors change only this caption. Keep the identifier, Clermont and all scene, crosswalk, native and map data exact. Existing bytes must match the supplied pins or the receiving lane must re-review the operation.",
+  "native_changes_written": []
+}
