@@ -1,0 +1,143 @@
+{
+  "schema": "dlva.assets.pack-membership-handoff/1",
+  "status": "MSI_REPORTED_VERIFIED_PACK_MEMBERSHIP_ONLY",
+  "authoring_base": {
+    "branch": "codex/alpha12-source-sync-20261120",
+    "commit": "3db56112a1b73793b1227be3d54a77dff6c9a70d",
+    "tree": "2c992f72a8ad748f32cfd91737cb082cb290bd42"
+  },
+  "producer_receipt": {
+    "source": "Benni Cycle 3 MSI readback handoff",
+    "bytes": 4647,
+    "sha256": "c8196223fc29815d35f293c709dc29b45667779859760c8fb38dcaa741e44db3",
+    "pin_status": "Producer-provided. Cloud reviewed the relayed fields without the original receipt bytes or the pack bodies."
+  },
+  "historical_reference": {
+    "accepted_commit": "4522aa5dcb246e6738b55109c4238a490b39de03",
+    "accepted_tree": "aadef2775273d36ee90d0e54d8688d2301b09685",
+    "path": "reports/dlva-cycle1/DLVA-FIVE-INHERITED-RELIGION-PIPS-EVIDENCE.json",
+    "bytes": 3067,
+    "sha256": "70c40e129a3fdc5c5296cbd5c736569a402e0cf9167888746dd59961baa79433"
+  },
+  "game_pack": {
+    "path": "packs/data_2.pack",
+    "bytes": 908785574,
+    "sha256": "669371f2fdc0acde15786fe32f2194745a53508b36a8ce450a2f450ae92c43bb",
+    "staged_copy_matches_active_game_pack_sha256": true
+  },
+  "msi_readback_scope": {
+    "full_staged_A_game_index_counts": {
+      "packs/data_0.pack": 7293,
+      "packs/data_1.pack": 3197,
+      "packs/data_2.pack": 9158,
+      "packs/data_3.pack": 10593,
+      "packs/data_4.pack": 5870
+    },
+    "selected_paths_found_only_in": "packs/data_2.pack",
+    "staged_mod_pack_names": [],
+    "staged_game_loose": "absent for all five",
+    "staged_mod_loose": "absent for all five",
+    "official_unpacker": "Did not start: Illegal System DLL Relocation.",
+    "method": "Bounded Python metadata parser checked ordered record bounds, exact NUL paths, unique canonical paths, and contiguous payload ranges through EOF.",
+    "member_payload_handling": "Stored uncompressed. Each body was hashed without writing art to disk.",
+    "positive_controls": [
+      "Exact 1068-byte historical body length and SHA-256 for all five raw members.",
+      "Vanilla export_descr_unit exact in packs/data_0.pack.",
+      "Adjacent pip_tax_bonus exact in packs/data_2.pack."
+    ],
+    "false_positive_guards": [
+      "Exact wrong-folder same-basename controls rejected.",
+      "No duplicate canonical paths in the five staged game indexes."
+    ]
+  },
+  "members": [
+    {
+      "key": "catholic",
+      "path": "data/ui/pips/pip_catholic.tga",
+      "record_ordinal_zero_based": 8993,
+      "record_offset": 969192,
+      "index_record_pin": {
+        "bytes": 48,
+        "sha256": "a5f52401188f3befbe9c39ac1b9f19015aeac3f683b588c45e49d5f1e3dafa6e"
+      },
+      "member_offset": 900319644,
+      "member_pin": {
+        "bytes": 1068,
+        "sha256": "33cb78ccfc901db263181993b399de54b46a36b22590d15b142a1567ae44240b"
+      }
+    },
+    {
+      "key": "orthodox",
+      "path": "data/ui/pips/pip_orthodox.tga",
+      "record_ordinal_zero_based": 9019,
+      "record_offset": 970504,
+      "index_record_pin": {
+        "bytes": 48,
+        "sha256": "fe3d2e3e104a9e9f4c9658f4d230ecc3619a2c922548f8f86dedcf18898cd36f"
+      },
+      "member_offset": 900347412,
+      "member_pin": {
+        "bytes": 1068,
+        "sha256": "0f290853eb7705e13fde2bdf2dda2e1d7fe366d9cf889894280a89f2382102da"
+      }
+    },
+    {
+      "key": "islam",
+      "path": "data/ui/pips/pip_islam.tga",
+      "record_ordinal_zero_based": 9015,
+      "record_offset": 970316,
+      "index_record_pin": {
+        "bytes": 44,
+        "sha256": "afa89ed4d7ee0f73b38ce727ca1232724d0efd5deb4cdfc1ac0369613dae9cd8"
+      },
+      "member_offset": 900343140,
+      "member_pin": {
+        "bytes": 1068,
+        "sha256": "b8ec6f5627fc0a9df0e787aa3fb3fb304e25fc9e6232c870354fe20c8647f237"
+      }
+    },
+    {
+      "key": "pagan",
+      "path": "data/ui/pips/pip_pagan.tga",
+      "record_ordinal_zero_based": 9020,
+      "record_offset": 970552,
+      "index_record_pin": {
+        "bytes": 44,
+        "sha256": "2d0db08e830d057ed26f6472d44a82aacc74aa5e90d76e854988d0186266d752"
+      },
+      "member_offset": 900348480,
+      "member_pin": {
+        "bytes": 1068,
+        "sha256": "b4e9048758362d7a51ff4b10111dcf9fd95589522ee481360676716c7405592e"
+      }
+    },
+    {
+      "key": "heretic",
+      "path": "data/ui/pips/pip_heretic.tga",
+      "record_ordinal_zero_based": 9014,
+      "record_offset": 970268,
+      "index_record_pin": {
+        "bytes": 48,
+        "sha256": "0c3e04d4144e18d5e6ae8ffa57bdc9edfd94ea45cd7cdfd5cf2c2d4680520883"
+      },
+      "member_offset": 900342072,
+      "member_pin": {
+        "bytes": 1068,
+        "sha256": "0434798908f761c47a66f1b675cce32e8c16914082d26f93022338ed31a34d82"
+      }
+    }
+  ],
+  "cloud_checks": {
+    "historical_join": "5 of 5 exact key, logical path, member length and SHA-256 matches. Accepted Alpha 1.1 reference bytes are exact in Alpha 1.2.",
+    "container_join": "Staged data_2 pin agrees with the retained historical pack-container pin.",
+    "receiver_on_msi_handoff": "NOT_RUN. Exact selected receiver and config hashes were not supplied. Schema and Alpha 1.1 reference retained.",
+    "receiver_synthetic_regression": "11 passed, 0 failed, 0 skipped."
+  },
+  "remaining_gates": {
+    "live_receiver_config_and_effective_provider": "UNVERIFIED",
+    "pack_priority_and_loose_override": "UNVERIFIED",
+    "engine_lookup": "NOT_RUN",
+    "rendering": "UNOBSERVED",
+    "activation": "HELD"
+  }
+}

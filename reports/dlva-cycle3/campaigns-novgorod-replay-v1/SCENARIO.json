@@ -1,0 +1,180 @@
+{
+  "schema": "dlva-campaigns-novgorod-rendered-replay/1",
+  "baseline": {
+    "commit": "3db56112a1b73793b1227be3d54a77dff6c9a70d",
+    "tree": "2c992f72a8ad748f32cfd91737cb082cb290bd42",
+    "private_ref": "refs/heads/codex/alpha12-source-sync-20261120"
+  },
+  "campaign_run_id": "cycle3-novgorod-april-fixture",
+  "design": {
+    "opening": "1180-04-14",
+    "calendar": "Julian",
+    "season": "Spring"
+  },
+  "synthetic_notice_audience": {
+    "reviewed_april_1180_bookmark_matches": true,
+    "local_player_is_novgorod": true,
+    "novgorod_faction_active_and_controls_named_seat": true
+  },
+  "live_scene_control": {
+    "start_date": "1180 summer",
+    "timescale": "0.50",
+    "novgorod_placeholder": "Aleksandr"
+  },
+  "source_pins": {
+    "preview/systems/novgorod-round-ledger-v1/ledger.py": {
+      "bytes": 6403,
+      "sha256": "db1f9ee11b7ddab1bf878a23e4ea4122707a120185d0a431048eb9d3f0aa612b"
+    },
+    "preview/systems/novgorod-round-ledger-v1/test_ledger.py": {
+      "bytes": 11963,
+      "sha256": "d80448050c662eb64574fa658bdaf896e0017f78aa1dfba914c11bc170a701b8"
+    },
+    "preview/systems/fixed-quarter-calendar-v1/fixed_quarter_calendar.py": {
+      "bytes": 4776,
+      "sha256": "68f5ff89f148aa505567e374817283e01fa0fd8a93865044c8fbdf5192c7930a"
+    },
+    "preview/systems/fixed-quarter-calendar-v1/CONTRACT.json": {
+      "bytes": 2597,
+      "sha256": "b0b624411db1b6a6992d3e93f15637e69041675e95b689b4210f1bc7ef183817"
+    },
+    "reports/dlva-cycle1/DLVA-Novgorod-1180-Offline-Evidence-and-Checker-v1.txt": {
+      "bytes": 32243,
+      "sha256": "0349361b12934cd18e6a973cbc868ee5b8ec27305ac24aad35356e14a66069c1"
+    },
+    "reports/dlva-cycle2/campaigns-novgorod/events.json": {
+      "bytes": 3979,
+      "sha256": "f7bba1134337fa0b4d073bab85783c9e9bf7197259ecc76585e5a356f36d1db0"
+    },
+    "reports/dlva-cycle2/campaigns-novgorod/notices.en.json": {
+      "bytes": 933,
+      "sha256": "1276dfd11e3dd3e931cd1e1d82f626f1c0b56d55c9affefe107191053be1c82d"
+    },
+    "reports/dlva-cycle2/factions-novgorod-actor-binding-v1/PREVIEW.json": {
+      "bytes": 2225,
+      "sha256": "501526453f533b9ba73a419a858d2a7f7df89be5de9dbc8ab8d8ab27e72c0448"
+    },
+    "authoring/current-source36/data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+      "bytes": 536290,
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    },
+    "CURRENT-SOURCE-BASELINE.json": {
+      "bytes": 78428,
+      "sha256": "cfb5b44438688b9e648977725af41a1926e70f820aa070824d2101d6b21dcaf9"
+    },
+    "reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json": {
+      "bytes": 20526,
+      "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7"
+    }
+  },
+  "gate_order": [
+    "death_ready",
+    "invitation_ready",
+    "seating_ready",
+    "civic_ready"
+  ],
+  "rounds": [
+    {
+      "number": 1,
+      "whole_round_complete": true,
+      "free_control_returned": true,
+      "gates": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "expect_new_notice_ids": [
+        "novgorod_posadnik_zavid_to_mikhalko"
+      ]
+    },
+    {
+      "number": 2,
+      "whole_round_complete": true,
+      "free_control_returned": true,
+      "gates": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "expect_new_notice_ids": [
+        "mstislav_death"
+      ]
+    },
+    {
+      "number": 3,
+      "whole_round_complete": true,
+      "free_control_returned": true,
+      "gates": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "expect_new_notice_ids": [
+        "novgorod_invitation_to_svyatoslav_for_son"
+      ]
+    },
+    {
+      "number": 4,
+      "whole_round_complete": true,
+      "free_control_returned": true,
+      "gates": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "expect_new_notice_ids": [
+        "vladimir_seating"
+      ]
+    },
+    {
+      "number": 5,
+      "whole_round_complete": true,
+      "free_control_returned": true,
+      "gates": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "expect_new_notice_ids": []
+    }
+  ],
+  "replay_controls": {
+    "refuse_round_1_without_free_control": {
+      "number": 1,
+      "whole_round_complete": true,
+      "free_control_returned": false,
+      "gates": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "checkpoint_restore_after_rounds": [
+      1,
+      4
+    ],
+    "replay_historical_rounds_after_round_4_restore": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "refuse_changed_round_4_after_restore": {
+      "number": 4,
+      "whole_round_complete": true,
+      "free_control_returned": true,
+      "gates": [
+        false,
+        false,
+        true,
+        true
+      ]
+    }
+  }
+}

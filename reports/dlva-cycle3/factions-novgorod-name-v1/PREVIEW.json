@@ -1,0 +1,96 @@
+{
+  "schema": "dlva-novgorod-one-name-preview/1",
+  "base": {
+    "commit": "3db56112a1b73793b1227be3d54a77dff6c9a70d",
+    "tree": "2c992f72a8ad748f32cfd91737cb082cb290bd42"
+  },
+  "historical_binding": {
+    "design_person_id": "novgorod.mstislav_rostislavich",
+    "preview_opening": "1180-04-14 Julian",
+    "display": "Mstislav Rostislavich",
+    "native_tokens_candidate": [
+      "Mstislav",
+      "Rostislavich"
+    ],
+    "retained_campaigns_event_id": "mstislav_death",
+    "native_actor_handle": null,
+    "native_event_binding": null
+  },
+  "input_pins": {
+    "authoring/current-source36/data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+      "bytes": 536290,
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    },
+    "authoring/current-source36/data/descr_names.txt": {
+      "bytes": 336945,
+      "sha256": "aaa206f0b33063e330add9310e57f66097238ea8ba2dbf42f35ec64301852c0e"
+    },
+    "reports/dlva-cycle2/factions-novgorod-actor-binding-v1/PREVIEW.json": {
+      "bytes": 2225,
+      "sha256": "501526453f533b9ba73a419a858d2a7f7df89be5de9dbc8ab8d8ab27e72c0448"
+    },
+    "retained_data/text/names.txt": {
+      "bytes": 618554,
+      "sha256": "8448a077609696c80354882476df4665de43098d6fa4fe8d82ecf4c196dbd83d"
+    },
+    "retained_data/text/english/names.txt": {
+      "bytes": 618554,
+      "sha256": "8448a077609696c80354882476df4665de43098d6fa4fe8d82ecf4c196dbd83d"
+    }
+  },
+  "source_conventions": {
+    "pool": "BOM-free LF, strict CP1252-compatible round trip, ASCII insertion",
+    "english": "UTF-16LE BOM, U+00AC header, CRLF",
+    "glyph_witness_keys": [
+      "mstislav",
+      "rostislav",
+      "ivanovich"
+    ],
+    "new_display_codepoints": [],
+    "given_count_in_novgorod": 1,
+    "given_reference_captions": 3,
+    "proposed_surname_global_pool_before": 0,
+    "proposed_caption_reference_before": 0,
+    "proposed_full_name_scene_character_headers_before": 0,
+    "surname_count_in_novgorod_after": 1,
+    "caption_count_reference_after": 1
+  },
+  "frozen_aleksandr_actor": {
+    "bytes": 131,
+    "sha256": "ae735092cdcefb7fdeed101a115daf08f3904ce74bc8e4a125b3fd27c454ac1e"
+  },
+  "in_memory_operations": {
+    "selected_pool_preview": {
+      "before": {
+        "bytes": 336945,
+        "sha256": "aaa206f0b33063e330add9310e57f66097238ea8ba2dbf42f35ec64301852c0e"
+      },
+      "after": {
+        "bytes": 336960,
+        "sha256": "b133da2e4f5804f0b5c4d1f73ee06dc548be67b5928a848b82a556e63f73750e"
+      },
+      "offset": 54204,
+      "insert_hex": "0909526f737469736c61766963680a"
+    },
+    "retained_english_reference_preview": {
+      "before": {
+        "bytes": 618554,
+        "sha256": "8448a077609696c80354882476df4665de43098d6fa4fe8d82ecf4c196dbd83d"
+      },
+      "after": {
+        "bytes": 618610,
+        "sha256": "b308fbd24f0545accc5fbb54ad4c227026ef0dd71f665d1526841404434fb970"
+      },
+      "offset": 384730,
+      "insert_hex": "7b0052006f0073007400690073006c00610076006900630068007d0052006f0073007400690073006c00610076006900630068000d000a00"
+    }
+  },
+  "gates": {
+    "effective_english_provider": null,
+    "native_glyph_render": null,
+    "safe_exclusive_actor_binding": null,
+    "random_pool_admission": false,
+    "primary_source_or_native_changes": 0,
+    "native_preview_authorized": false
+  }
+}

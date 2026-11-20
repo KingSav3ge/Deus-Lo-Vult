@@ -1,0 +1,231 @@
+{
+  "status": "PASS_OFFLINE_RENDERED_REPLAY_NATIVE_HELD",
+  "baseline": {
+    "commit": "3db56112a1b73793b1227be3d54a77dff6c9a70d",
+    "tree": "2c992f72a8ad748f32cfd91737cb082cb290bd42",
+    "private_ref": "refs/heads/codex/alpha12-source-sync-20261120"
+  },
+  "source_pins": {
+    "preview/systems/novgorod-round-ledger-v1/ledger.py": {
+      "bytes": 6403,
+      "sha256": "db1f9ee11b7ddab1bf878a23e4ea4122707a120185d0a431048eb9d3f0aa612b"
+    },
+    "preview/systems/novgorod-round-ledger-v1/test_ledger.py": {
+      "bytes": 11963,
+      "sha256": "d80448050c662eb64574fa658bdaf896e0017f78aa1dfba914c11bc170a701b8"
+    },
+    "preview/systems/fixed-quarter-calendar-v1/fixed_quarter_calendar.py": {
+      "bytes": 4776,
+      "sha256": "68f5ff89f148aa505567e374817283e01fa0fd8a93865044c8fbdf5192c7930a"
+    },
+    "preview/systems/fixed-quarter-calendar-v1/CONTRACT.json": {
+      "bytes": 2597,
+      "sha256": "b0b624411db1b6a6992d3e93f15637e69041675e95b689b4210f1bc7ef183817"
+    },
+    "reports/dlva-cycle1/DLVA-Novgorod-1180-Offline-Evidence-and-Checker-v1.txt": {
+      "bytes": 32243,
+      "sha256": "0349361b12934cd18e6a973cbc868ee5b8ec27305ac24aad35356e14a66069c1"
+    },
+    "reports/dlva-cycle2/campaigns-novgorod/events.json": {
+      "bytes": 3979,
+      "sha256": "f7bba1134337fa0b4d073bab85783c9e9bf7197259ecc76585e5a356f36d1db0"
+    },
+    "reports/dlva-cycle2/campaigns-novgorod/notices.en.json": {
+      "bytes": 933,
+      "sha256": "1276dfd11e3dd3e931cd1e1d82f626f1c0b56d55c9affefe107191053be1c82d"
+    },
+    "reports/dlva-cycle2/factions-novgorod-actor-binding-v1/PREVIEW.json": {
+      "bytes": 2225,
+      "sha256": "501526453f533b9ba73a419a858d2a7f7df89be5de9dbc8ab8d8ab27e72c0448"
+    },
+    "authoring/current-source36/data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+      "bytes": 536290,
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    },
+    "CURRENT-SOURCE-BASELINE.json": {
+      "bytes": 78428,
+      "sha256": "cfb5b44438688b9e648977725af41a1926e70f820aa070824d2101d6b21dcaf9"
+    },
+    "reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json": {
+      "bytes": 20526,
+      "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7"
+    }
+  },
+  "campaign_run_id": "cycle3-novgorod-april-fixture",
+  "design": {
+    "opening": "1180-04-14",
+    "calendar": "Julian",
+    "season": "Spring"
+  },
+  "live_scene_control": {
+    "start_date": "1180 summer",
+    "timescale": "0.50",
+    "novgorod_placeholder": "Aleksandr"
+  },
+  "synthetic_notice_audience": {
+    "reviewed_april_1180_bookmark_matches": true,
+    "local_player_is_novgorod": true,
+    "novgorod_faction_active_and_controls_named_seat": true
+  },
+  "native_inputs": 414,
+  "provider_routes": 40,
+  "trace": [
+    {
+      "action": "incomplete_callback_refused",
+      "reason": "Whole-round completion and return of control are required",
+      "new_notices": []
+    },
+    {
+      "action": "observe_completed_round",
+      "number": 1,
+      "preview_round_boundary": "1180-07-01",
+      "gates": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "new_notices": [
+        {
+          "event_id": "novgorod_posadnik_zavid_to_mikhalko",
+          "delivery_key": [
+            "cycle3-novgorod-april-fixture",
+            "novgorod_posadnik_zavid_to_mikhalko"
+          ],
+          "historical_day_julian": null,
+          "observed_round": 1,
+          "rendered_notice": {
+            "title": "A New Posadnik for Novgorod",
+            "body": "Novgorod removed Zavid from office and gave the civic magistracy of posadnik to Mikhalko Stepanich."
+          }
+        }
+      ]
+    },
+    {
+      "action": "restore_and_replay_callbacks",
+      "restored_round": 1,
+      "checkpoint": {
+        "bytes": 347,
+        "sha256": "bf778d012b4d1da4b86d4309bcbc5ba15b34f139135d7278d51066086ca283c4"
+      },
+      "checkpoint_utf8": "{\"calendar\":\"april-14-1180-julian-preview\",\"campaign_id\":\"cycle3-novgorod-april-fixture\",\"completed_round\":1,\"events\":[{\"campaign_id\":\"cycle3-novgorod-april-fixture\",\"event_id\":\"novgorod_posadnik_zavid_to_mikhalko\",\"historical_day\":null,\"observed_round\":1}],\"round_gates\":[[false,true,true,true]],\"schema\":\"dlva-novgorod-complete-round-ledger/1\"}\n",
+      "identical_callbacks_replayed": [
+        1
+      ],
+      "new_notices": []
+    },
+    {
+      "action": "observe_completed_round",
+      "number": 2,
+      "preview_round_boundary": "1180-10-01",
+      "gates": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "new_notices": [
+        {
+          "event_id": "mstislav_death",
+          "delivery_key": [
+            "cycle3-novgorod-april-fixture",
+            "mstislav_death"
+          ],
+          "historical_day_julian": "1180-06-14",
+          "observed_round": 2,
+          "rendered_notice": {
+            "title": "The Death of Prince Mstislav",
+            "body": "Prince Mstislav Rostislavich died on 14 June 1180. Novgorod laid him to rest in the Cathedral of Saint Sophia."
+          }
+        }
+      ]
+    },
+    {
+      "action": "observe_completed_round",
+      "number": 3,
+      "preview_round_boundary": "1181-01-01",
+      "gates": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "new_notices": [
+        {
+          "event_id": "novgorod_invitation_to_svyatoslav_for_son",
+          "delivery_key": [
+            "cycle3-novgorod-april-fixture",
+            "novgorod_invitation_to_svyatoslav_for_son"
+          ],
+          "historical_day_julian": null,
+          "observed_round": 3,
+          "rendered_notice": {
+            "title": "Novgorod Sends for a Prince",
+            "body": "After Mstislav's death, Novgorod sent word to Sviatoslav Vsevolodovich. The city asked him to send his son Vladimir to take the prince's seat."
+          }
+        }
+      ]
+    },
+    {
+      "action": "observe_completed_round",
+      "number": 4,
+      "preview_round_boundary": "1181-04-01",
+      "gates": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "new_notices": [
+        {
+          "event_id": "vladimir_seating",
+          "delivery_key": [
+            "cycle3-novgorod-april-fixture",
+            "vladimir_seating"
+          ],
+          "historical_day_julian": "1180-08-17",
+          "observed_round": 4,
+          "rendered_notice": {
+            "title": "Vladimir Takes the Prince's Seat",
+            "body": "Vladimir Sviatoslavich took the prince's seat in Novgorod on 17 August 1180. He came at the city's invitation."
+          }
+        }
+      ]
+    },
+    {
+      "action": "restore_and_replay_callbacks",
+      "restored_round": 4,
+      "checkpoint": {
+        "bytes": 817,
+        "sha256": "acc1fa4937e348c3bae998ed5813e8db5e061a02191db8811f372dd9cdbc204d"
+      },
+      "checkpoint_utf8": "{\"calendar\":\"april-14-1180-julian-preview\",\"campaign_id\":\"cycle3-novgorod-april-fixture\",\"completed_round\":4,\"events\":[{\"campaign_id\":\"cycle3-novgorod-april-fixture\",\"event_id\":\"novgorod_posadnik_zavid_to_mikhalko\",\"historical_day\":null,\"observed_round\":1},{\"campaign_id\":\"cycle3-novgorod-april-fixture\",\"event_id\":\"mstislav_death\",\"historical_day\":\"1180-06-14\",\"observed_round\":2},{\"campaign_id\":\"cycle3-novgorod-april-fixture\",\"event_id\":\"novgorod_invitation_to_svyatoslav_for_son\",\"historical_day\":null,\"observed_round\":3},{\"campaign_id\":\"cycle3-novgorod-april-fixture\",\"event_id\":\"vladimir_seating\",\"historical_day\":\"1180-08-17\",\"observed_round\":4}],\"round_gates\":[[false,true,true,true],[true,false,true,false],[false,true,false,false],[false,false,true,false]],\"schema\":\"dlva-novgorod-complete-round-ledger/1\"}\n",
+      "identical_callbacks_replayed": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "new_notices": []
+    },
+    {
+      "action": "changed_replay_refused",
+      "reason": "Replay conflicts with the recorded round gates",
+      "new_notices": []
+    },
+    {
+      "action": "observe_completed_round",
+      "number": 5,
+      "preview_round_boundary": "1181-07-01",
+      "gates": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "new_notices": []
+    }
+  ],
+  "total_rendered_notices": 4,
+  "native_delivery_tested": false
+}
