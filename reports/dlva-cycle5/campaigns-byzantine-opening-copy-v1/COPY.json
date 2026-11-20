@@ -1,0 +1,101 @@
+{
+  "schema": "dlva-byzantine-april-opening-copy-preview/1",
+  "status": "OFFLINE_ENGLISH_COPY_ONLY",
+  "baseline": {
+    "commit": "49ab5592fd28680e5391c82275154d2b5c074fe4",
+    "tree": "441414e451b66f2dcba57894aff4399f6db7893c",
+    "ref": "refs/heads/codex/alpha14-source-sync-20261120"
+  },
+  "git_input_pins": {
+    "reports/dlva-cycle4/campaigns-byzantine-transition-v1/FIXTURE.json": {
+      "bytes": 10083,
+      "sha256": "ef1f4aad3b77efd1f9f6338855784774d51fd1a62ea9a51f36f9f5947daa2515"
+    },
+    "reports/dlva-cycle4/campaigns-byzantine-transition-v1/verify_fixture.py": {
+      "bytes": 11365,
+      "sha256": "b8599ba8907331146e9ac0b6b76db68bab750beb462dc1e0869961ba1f0f506a"
+    },
+    "reports/dlva-cycle4/factions-byzantine-household-v1/FEASIBILITY.json": {
+      "bytes": 6519,
+      "sha256": "98975dac24a4ca6cd1ac4d34b0cea0cf927136656376e7fb5eb8106b98da6b6e"
+    },
+    "authoring/current-source36/data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+      "bytes": 536290,
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    },
+    "CURRENT-SOURCE-BASELINE.json": {
+      "bytes": 78428,
+      "sha256": "cfb5b44438688b9e648977725af41a1926e70f820aa070824d2101d6b21dcaf9"
+    },
+    "reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json": {
+      "bytes": 20526,
+      "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7"
+    }
+  },
+  "selector": {
+    "title": "Byzantine Empire",
+    "subtitle": "Spring 1180 · 14 April 1180 (Julian)",
+    "body": "Manuel I Komnenos governs the empire. His son Alexios II, about ten years old, is already junior co-emperor and the designated heir."
+  },
+  "opening_evidence": {
+    "senior_emperor": "manuel_i_komnenos",
+    "junior_co_emperor_and_designated_heir": "alexios_ii_komnenos",
+    "preferred_birth_window": "September 1169",
+    "preferred_opening_age": 10,
+    "alternative_birth_year": 1168,
+    "alternative_opening_age": 11,
+    "exact_birth_date": null,
+    "blachernai_oath_day_in_choniates_edition": "1171-03-24",
+    "oath_is_coronation": false,
+    "crowned_person_in_later_hungarian_passage": "Béla III of Hungary",
+    "exact_junior_coronation_day": null,
+    "maria_opening_regent": false,
+    "separate_adult_protosebastos": "alexios_komnenos_protosebastos",
+    "separate_frozen_scene_actor": "Aleksios, general, age 20"
+  },
+  "research": [
+    {
+      "source": "Niketas Choniates, Magoulias translation, printed p. 96 and note 466",
+      "url": "https://www.mercaba.es/bizancio/anales_bizantinos_de_coniates.pdf#page=131",
+      "scope": "The oath is to Manuel’s son; the later crowned Alexios in the same passage is Béla of Hungary. Note 466 records both birth-year interpretations."
+    },
+    {
+      "source": "Andrew Stone, De Imperatoribus Romanis, “Alexius II Comnenus”",
+      "url": "https://www.roman-emperors.sites.luc.edu/alexiicom.htm",
+      "scope": "Indexed article section on Alexios as heir-apparent was readable. Direct access timed out. Supports September 1169 and co-emperorship by 1171."
+    },
+    {
+      "source": "Jan-Louis van Dieten, “Alexios II. Komnenos,” Biographisches Lexikon",
+      "url": "https://biolex.ios-regensburg.de/BioLexViewview.php?ID=430",
+      "scope": "Records 1168 with 1169 as a possibility, transfer of succession rights, and minority government after Manuel’s death."
+    },
+    {
+      "source": "Bernard Hamilton, “Prince Reynald’s initiative,” publisher summary",
+      "url": "https://www.cambridge.org/core/books/abs/leper-king-and-his-heirs/prince-reynalds-initiative/7E0717BA0DEE1F9D061000E95B37AD8B",
+      "scope": "Cycle 4 evidence for Manuel’s 24 September death and the later minority and regency. No separate succession or regency day assigned in the fixture."
+    }
+  ],
+  "notices": {
+    "byzantium.manuel_i_death": {
+      "title": "The Death of Manuel I",
+      "body": "Emperor Manuel I Komnenos died on 24 September 1180. His designated heir, Alexios II, is still a child."
+    },
+    "byzantium.alexios_ii_succession": {
+      "title": "Alexios II Succeeds Manuel",
+      "body": "Alexios II Komnenos, already junior co-emperor, succeeds his father Manuel as senior emperor. He is still a minor."
+    },
+    "byzantium.maria_of_antioch_regency": {
+      "title": "Maria of Antioch Governs as Regent",
+      "body": "Maria of Antioch governs as regent for her son, Emperor Alexios II. She is assisted by the protosebastos Alexios Komnenos, a nephew of the late Manuel."
+    }
+  },
+  "native": {
+    "execute": false,
+    "selector_binding": null,
+    "localization_keys": null,
+    "actor_bindings": null,
+    "native_age": null,
+    "event_delivery": null,
+    "effects": []
+  }
+}

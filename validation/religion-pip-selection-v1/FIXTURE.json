@@ -1,0 +1,32 @@
+{
+  "schema": "dlva.assets.pip-prospective-fixture/1",
+  "evidence": "synthetic_prospective",
+  "context": {
+    "m2ex_sha256": "891b2436bd3b593c4f46fbb1eaa73b4f8d2130a198c550cb31172232dfc615c0",
+    "config_sha256": "d961bb9e63abb4f41fb57714614a2ce5d53a2aee6710aaf24a2c620656a7cc71",
+    "five_member_receiver_output_sha256": "1edabb703368607f45f4e99d37e49439100f1eee68543883c4c5d7a6259d0365",
+    "five_member_receiver_status": "SUPPLIED_METADATA_JOIN_ONLY"
+  },
+  "lookup_path": "data/ui/pips/pip_catholic.tga",
+  "cases": [
+    {
+      "name": "packed_baseline",
+      "game_loose_state": "absent",
+      "mod_loose": {
+        "state": "absent", "layer": "mod_loose", "path": "data/ui/pips/pip_catholic.tga",
+        "body": null
+      }
+    },
+    {
+      "name": "mod_loose_comparator",
+      "game_loose_state": "absent",
+      "mod_loose": {
+        "state": "present", "layer": "mod_loose", "path": "data/ui/pips/pip_catholic.tga",
+        "body": {
+          "bytes": 1068,
+          "sha256": "5858585858585858585858585858585858585858585858585858585858585858"
+        }
+      }
+    }
+  ]
+}

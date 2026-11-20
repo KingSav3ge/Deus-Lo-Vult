@@ -1,0 +1,106 @@
+{
+  "schema": "dlva-cold-round-trace-oracle/1",
+  "native": "NOT_RUN",
+  "processes": [
+    {
+      "pid": 101,
+      "started": 1001,
+      "build": "synthetic_alpha14",
+      "stage": "synthetic_disposable"
+    },
+    {
+      "pid": 102,
+      "started": 1003,
+      "build": "synthetic_alpha14",
+      "stage": "synthetic_disposable"
+    }
+  ],
+  "cold_exit": 1002,
+  "checkpoint": {
+    "name": "dlva_c5_round_post_1.sav",
+    "sha256": "2ca15505b217235c2024eb7e2f59729cc293104b0ce8257d6dc86b7b77687876"
+  },
+  "trace": [
+    "dlva_c5_round P1 COLD_LAUNCH 101 1001",
+    "dlva_c5_round P1 INIT_ENTER",
+    "dlva_c5_round P1 WORLD_CALLBACK",
+    "dlva_c5_round P1 OPEN_RAW 41",
+    "dlva_c5_round P1 OPEN_CONTROL",
+    "dlva_c5_round P1 TURN_REQUEST",
+    "dlva_c5_round P1 WORLD_CALLBACK",
+    "dlva_c5_round P1 RAW_TURN 42",
+    "dlva_c5_round P1 LOCAL_CONTROL",
+    "dlva_c5_round P1 ROUND_ACCEPTED 42",
+    "dlva_c5_round P1 SCRIPT_WRITE dlva_c5_round_s 1",
+    "dlva_c5_round P1 EVENT_WRITE dlva_c5_round_e 2",
+    "dlva_c5_round P1 EFFECT_ONCE 42",
+    "dlva_c5_round P1 CHECKPOINT_SEALED dlva_c5_round_post_1.sav 2ca15505b217235c2024eb7e2f59729cc293104b0ce8257d6dc86b7b77687876",
+    "dlva_c5_round P1 NORMAL_EXIT 1002",
+    "dlva_c5_round P1 CAPTURE_COMPLETE",
+    "dlva_c5_round P2 FRESH_RELAUNCH 102 1003",
+    "dlva_c5_round P2 CHECKPOINT_MATCH dlva_c5_round_post_1.sav 2ca15505b217235c2024eb7e2f59729cc293104b0ce8257d6dc86b7b77687876",
+    "dlva_c5_round P2 RELOAD_CALLBACK",
+    "dlva_c5_round P2 RESTORE_EPOCH synthetic_epoch_a",
+    "dlva_c5_round P2 RESTORE_RAW 42",
+    "dlva_c5_round P2 RESTORE_SCRIPT dlva_c5_round_s 1",
+    "dlva_c5_round P2 RESTORE_EVENT dlva_c5_round_e 2",
+    "dlva_c5_round P2 RESTORE_CONTROL",
+    "dlva_c5_round P2 WORLD_CALLBACK",
+    "dlva_c5_round P2 RAW_TURN 42",
+    "dlva_c5_round P2 DUPLICATE_SUPPRESSED 42",
+    "dlva_c5_round P2 TURN_REQUEST",
+    "dlva_c5_round P2 WORLD_CALLBACK",
+    "dlva_c5_round P2 RAW_TURN 43",
+    "dlva_c5_round P2 LOCAL_CONTROL",
+    "dlva_c5_round P2 ROUND_ACCEPTED 43",
+    "dlva_c5_round P2 CAPTURE_COMPLETE"
+  ],
+  "controls": [
+    {
+      "name": "cold world callback then premature credit",
+      "edit": "insert_before",
+      "at": "dlva_c5_round P1 OPEN_RAW 41",
+      "line": "dlva_c5_round P1 ROUND_ACCEPTED 41",
+      "expected": "FALSIFIED_RAW_CALLBACK_CREDIT"
+    },
+    {
+      "name": "same-epoch callback credited before a new request",
+      "edit": "insert_before",
+      "at": "dlva_c5_round P2 DUPLICATE_SUPPRESSED 42",
+      "line": "dlva_c5_round P2 ROUND_ACCEPTED 42",
+      "expected": "FALSIFIED_RAW_CALLBACK_CREDIT"
+    },
+    {
+      "name": "initializer precedes both typed reads",
+      "edit": "insert_before",
+      "at": "dlva_c5_round P2 RESTORE_SCRIPT dlva_c5_round_s 1",
+      "line": "dlva_c5_round P2 INIT_ENTER",
+      "expected": "INCONCLUSIVE_RESTORE_MASKED"
+    },
+    {
+      "name": "suppressed callback still emitted the effect",
+      "edit": "insert_before",
+      "at": "dlva_c5_round P2 TURN_REQUEST",
+      "line": "dlva_c5_round P2 EFFECT_ONCE 42",
+      "expected": "FALSIFIED_DUPLICATE_EFFECT"
+    },
+    {
+      "name": "missing positive suppression witness",
+      "edit": "remove",
+      "at": "dlva_c5_round P2 DUPLICATE_SUPPRESSED 42",
+      "expected": "INCONCLUSIVE_TRACE_GAP"
+    },
+    {
+      "name": "truncated second capture",
+      "edit": "remove",
+      "at": "dlva_c5_round P2 CAPTURE_COMPLETE",
+      "expected": "INCONCLUSIVE_TRACE_GAP"
+    },
+    {
+      "name": "missing EVENT read",
+      "edit": "remove",
+      "at": "dlva_c5_round P2 RESTORE_EVENT dlva_c5_round_e 2",
+      "expected": "INCONCLUSIVE_TRACE_GAP"
+    }
+  ]
+}
