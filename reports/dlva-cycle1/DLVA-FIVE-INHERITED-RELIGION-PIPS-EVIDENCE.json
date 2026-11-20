@@ -1,0 +1,21 @@
+{
+  "schema": "dlva.assets.inherited-religion-pip-evidence/1",
+  "source_commit": "01d804f193709a27fc9eb9ed46504951448547c1",
+  "source_tree": "03b9f76f07cc7681a87153aa68b48288a5824464",
+  "comparator": "Source70 Projection71 / Alpha 1.0 text-only successor",
+  "inputs": {"descriptor":{"path":"data/descr_religions.txt","bytes":857,"sha256":"2d240628e6b481615c136ee266c76bf6eea9780c2698c10997b1b9c066b1c8d9"},"expected_mod_map":{"member":"projection-B/EXPECTED-MOD-FILE-MAP71.json","bytes":3475940,"sha256":"a9935323a0d97396ac4bc80b52e79c79a6a8ff057af5035ad8a9e4d0cc5a60fb"},"historical_provider_receipt":{"member":"capture/PROVIDERS.json","bytes":29885043,"sha256":"6b95ec7f26bb70a8dfb2193682538350a00b330225bcd57c3dea34f13edddce4"},"historical_transfer_manifest":{"bytes":5997,"sha256":"4eb0891eb8da237768d9a90522223a39f3e6e89aa4400f4f9d1f94fd77f4a7c9"},"historical_source_inventory":{"utc":"2026-11-13T02:21:29.902642+00:00","bytes":23305915,"sha256":"994c573eec1e12bd1fb85b2cb0255ecf3fe7ce690e707719495f9e8a36d4be9b"},"authored_art_receipt":{"bytes":2334,"sha256":"dc948fbed1b032a804d0017e337f921aedf480b23551737862f609a0d90a0c0d"},"six_company_patch_preserved":{"bytes":1737,"sha256":"e88ff7628574db92e52ec4e21165b1cae9dc19dff4f2a3d0889aeaa041397caf"}},
+  "original_review": {"receipt_sha256":"60dcb2db852846659fac9efec99213fdcfb3c80e6f0c7789a60711f8bec6f7e2","matrix_sha256":"91a0f2ab773aeab7fac6b5f3e96938619ff76f7f5d0bdbd18fb36e3c6548e4b1"},
+  "layer": "Historical Steam game-root loose candidates; no overrides in the baseline expected mod map or historical composed mod layer, exact and casefold.",
+  "pip_fields": ["key","descriptor_literal","game_root_relative_path","historical_bytes","historical_sha256"],
+  "pips": [
+    ["catholic","ui/pips/pip_catholic.tga","data/ui/pips/pip_catholic.tga",1068,"33cb78ccfc901db263181993b399de54b46a36b22590d15b142a1567ae44240b"],
+    ["orthodox","ui/pips/pip_orthodox.tga","data/ui/pips/pip_orthodox.tga",1068,"0f290853eb7705e13fde2bdf2dda2e1d7fe366d9cf889894280a89f2382102da"],
+    ["islam","ui/pips/pip_islam.tga","data/ui/pips/pip_islam.tga",1068,"b8ec6f5627fc0a9df0e787aa3fb3fb304e25fc9e6232c870354fe20c8647f237"],
+    ["pagan","ui/pips/pip_pagan.tga","data/ui/pips/pip_pagan.tga",1068,"b4e9048758362d7a51ff4b10111dcf9fd95589522ee481360676716c7405592e"],
+    ["heretic","ui/pips/pip_heretic.tga","data/ui/pips/pip_heretic.tga",1068,"0434798908f761c47a66f1b675cce32e8c16914082d26f93022338ed31a34d82"]
+  ],
+  "checks": {"descriptor_and_historical_provider_joins":5,"mod_override_absence_joins":5,"generated_art_lfs_pointer_receipt_and_mod_capture_joins":7,"native_tests":0},
+  "owners": {"declarations":"Systems","asset_provider":"Assets","receiving_context":"Integration"},
+  "status": {"staged_preview_manifest":"not received","fresh_msi_readback":"not received","effective_runtime_lookup":"unproven","preview":"held"},
+  "limits": "The seven authored controls are LFS pointer and receipt joins. No icon bodies are included. Historical metadata cannot establish current loose/packed precedence or rendering."
+}

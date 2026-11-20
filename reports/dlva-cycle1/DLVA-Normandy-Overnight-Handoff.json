@@ -1,0 +1,56 @@
+{
+  "schema": "dlva-map-cycle-authored-text-handoff/1",
+  "manifest": {
+    "encoding": "UTF-8",
+    "line_endings": "LF",
+    "final_newline": true,
+    "payloads": [
+      {
+        "name": "verify_normandy_hgt.py",
+        "bytes": 4067,
+        "sha256": "c6bd7d60664cd4bad5c5911ad2f20185911b1cfe2b522a2c166ffe70fa7cfc8c"
+      },
+      {
+        "name": "OVERNIGHT-QA.md",
+        "bytes": 2883,
+        "sha256": "ddbb5390936db2664512227580d11567aa984f7362398bc7377a89ab1bf8d19c"
+      }
+    ],
+    "source_ref": "4c4bcb54bbc465da6b67d4a7dbd8eb199e62763a",
+    "comparison_sheet": {
+      "title": "A-R-COMPARISON.md",
+      "sha256": "554a5972eead8e4973b88d57148a184c108ae3a9c3eece748531dcddfeb53846"
+    },
+    "existing_full_R_handoff": {
+      "library_file_id": "libfile_fde3_f-198506aeeeec8191afa01628cd4572ba_6e81b2cc0e688191a916b233f7c00954",
+      "file_id": "file_00000000ae0081f5b432bfba658cf4cb",
+      "version": 0,
+      "sha256": "ea3fbc6b4f23506d0269e56ae713e6e664aa248ad40b870d637b1ecfc88185e9"
+    },
+    "witness": {
+      "target": "data/world/maps/base/map_heights.hgt",
+      "input_sha256": "511ad7797945ef16fe4f440e44d09af7a9d93cea9d2373e0fb9a23542f3962f8",
+      "raw_bottom_node": [
+        4663,
+        2182
+      ],
+      "offset": 59377788,
+      "before_hex": "01e843c1",
+      "after_hex": "49321542",
+      "rollback_hex": "01e843c1",
+      "candidate_sha256": null
+    },
+    "qualification": {
+      "full_size_synthetic_run": "pass",
+      "staged_A_readback": "pending",
+      "native_preview": "held",
+      "region_edit_count": 0,
+      "exact_extrema_receipt": "pending",
+      "transferred_game_rasters": 0
+    }
+  },
+  "files_utf8": {
+    "verify_normandy_hgt.py": "\"\"\"Read-only SHA-256 receipt for the Normandy fallback. Stdlib and stdout only.\"\"\"\n\nimport argparse\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport stat\nimport struct\nimport sys\n\n\nWIDTH, HEIGHT = 6801, 3081\nNODE = (4663, 2182)\nOFFSET = 8 + 4 * (NODE[1] * WIDTH + NODE[0])\nSIZE = 8 + 4 * WIDTH * HEIGHT\nBASE_SHA256 = '511ad7797945ef16fe4f440e44d09af7a9d93cea9d2373e0fb9a23542f3962f8'\nBEFORE = bytes.fromhex('01e843c1')\nAFTER = bytes.fromhex('49321542')\n\n\ndef require(condition, detail):\n    if not condition:\n        raise ValueError(detail)\n\n\ndef fingerprint(info):\n    return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)\n\n\ndef ordinary_file(path):\n    for part in (path, *path.parents):\n        info = part.lstat()\n        require(not stat.S_ISLNK(info.st_mode) and not (getattr(info, 'st_file_attributes', 0) & 0x400),\n                'symlink or reparse point in input path')\n    info = path.lstat()\n    require(stat.S_ISREG(info.st_mode), 'expected an ordinary HGT file')\n    return info\n\n\ndef replace_word(word, expected, replacement):\n    require(word == expected, 'wrong four-byte preimage at the Normandy node')\n    return replacement\n\n\ndef receipt(path):\n    path = path.absolute()\n    require(path.name.lower() == 'map_heights.hgt', 'expected map_heights.hgt')\n    path_before = ordinary_file(path)\n    require(path_before.st_size == SIZE, 'wrong HGT length')\n    original, candidate, rollback = (hashlib.sha256() for _ in range(3))\n\n    with path.open('rb') as handle:\n        fd_before = os.fstat(handle.fileno())\n        require(fingerprint(path_before) == fingerprint(fd_before), 'input changed before read')\n\n        def unchanged(count):\n            while count:\n                block = handle.read(min(count, 1024 * 1024))\n                require(block, 'truncated input')\n                for hasher in (original, candidate, rollback):\n                    hasher.update(block)\n                count -= len(block)\n\n        header = handle.read(8)\n        require(header == struct.pack('<II', WIDTH, HEIGHT), 'wrong HGT frame or byte order')\n        for hasher in (original, candidate, rollback):\n            hasher.update(header)\n        unchanged(OFFSET - len(header))\n        preimage = handle.read(4)\n        patched = replace_word(preimage, BEFORE, AFTER)\n        original.update(preimage)\n        candidate.update(patched)\n        rollback.update(replace_word(patched, AFTER, BEFORE))\n        unchanged(SIZE - OFFSET - 4)\n        require(not handle.read(1), 'unexpected trailing bytes')\n        require(fingerprint(fd_before) == fingerprint(os.fstat(handle.fileno()))\n                == fingerprint(ordinary_file(path)), 'input changed during read')\n\n    original_sha = original.hexdigest()\n    candidate_sha = candidate.hexdigest()\n    rollback_sha = rollback.hexdigest()\n    require(original_sha == BASE_SHA256, 'wrong staged-A whole-file hash')\n    require(candidate_sha != original_sha and rollback_sha == original_sha, 'candidate or inverse hash failed')\n    return {\n        'status': 'PASS_HGT_HASH_ONLY',\n        'path': 'data/world/maps/base/map_heights.hgt',\n        'bytes': SIZE,\n        'bottom_left_high_grid': NODE,\n        'offset': OFFSET,\n        'forward_hex': {'before': BEFORE.hex(), 'after': AFTER.hex()},\n        'inverse_hex': {'before': AFTER.hex(), 'after': BEFORE.hex()},\n        'input_sha256': original_sha,\n        'virtual_candidate_sha256': candidate_sha,\n        'virtual_rollback_sha256': rollback_sha,\n        'terrain_review': 'PENDING_FOUR_RASTER_REVIEW',\n        'native_execution': 'NOT_RUN',\n        'files_written': [],\n    }\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument('hgt', type=Path, help='map_heights.hgt in the authorized staged A root')\n    args = parser.parse_args()\n    print(json.dumps(receipt(args.hgt), indent=2))\n\n\nif __name__ == '__main__':\n    try:\n        main()\n    except (OSError, ValueError) as exc:\n        print('HOLD: ' + str(exc), file=sys.stderr)\n        raise SystemExit(2)\n",
+    "OVERNIGHT-QA.md": "# Normandy hash receipt and overnight heightmap QA\n\nThe tested source reference is `4c4bcb54bbc465da6b67d4a7dbd8eb199e62763a`. The receiver is the separately pinned staged Alpha 1.0 A copy. Its trusted root must come from Integration’s staging receipt. Use the staged control root to locate the raster.\n\nFor the one-node fallback, give the existing read-only operator the [standalone standard-library fixture](verify_normandy_hgt.py). Run it from outside the game and staged folders. The argument is the exact staged A `data\\world\\maps\\base\\map_heights.hgt` path. The verified baseline is `511ad7797945ef16fe4f440e44d09af7a9d93cea9d2373e0fb9a23542f3962f8`.\n\n```powershell\npython -I -B .\\verify_normandy_hgt.py '<staged-A-HGT-path>'\n```\n\nThe fixture streams the `83,815,532` bytes through three hashes. At raw bottom-left `(4663,2182)`, byte offset `59377788`, the candidate stream substitutes `49321542` for `01e843c1`. The inverse stream restores `01e843c1`. `PASS_HGT_HASH_ONLY` requires the full input and rollback hashes to match A, and the candidate hash to differ. Capture exact stdout with the staged A receipt. A wrong file, changed metadata or stale preimage produces `HOLD`. The candidate hash is produced only from the real A body. The full proposal still requires the four-raster review in the Normandy component handoff on the isolated receiver.\n\n| Order | Scope | Evidence and pass condition |\n| --- | --- | --- |\n| 1 | Normandy fallback, offline | Produce the one-file hash receipt above. Keep the candidate hash attached to A and review the four-raster results before considering this fallback. |\n| 2 | Full height alternative, cold A and then R | After Integration provides the contained Windows route, use the existing Channel suite. A must reach the agreed cold-load checkpoint before R. See the A/R comparison sheet identified by hash in the manifest.. |\n| 3 | Salalah coast, full R | The prior MSI audit reported a sharp rise. At the exact measured node, compare the coast profile and clearance at the same shoreline approach in A and R. A new blocking wall, loss of approach or terrain bridge fails. |\n| 4 | Huallaga Basin, full R | The prior MSI audit reported a sharp drop. At the exact measured node, compare the same basin profile and any established route. A new terrain break or loss of a previously usable route fails. |\n\nThe Nov 19 user-room update supplies the two extrema directions. The original coordinate/value receipt was unavailable to this lane. Before rows 3–4, attach that receipt and enter each raw high-grid coordinate, incident tiles, A and R values and the signed delta. Without a coordinate tie, record the comparison as inconclusive. The two extrema are QA locations for full R. The Normandy fallback changes only its one documented sample and carries no region edits. Integration retains the height-only and region admission gates.\n"
+  }
+}

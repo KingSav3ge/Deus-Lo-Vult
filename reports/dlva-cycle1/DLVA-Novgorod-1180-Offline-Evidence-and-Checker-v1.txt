@@ -1,0 +1,702 @@
+DLVA NOVGOROD 1180 OFFLINE EVIDENCE AND CHECKER v1
+For each manifest entry, read exactly its byte count after the >>> filename LF line.
+All parts are UTF-8, LF, and end with LF. The next marker starts immediately after the prior body.
+[
+  {
+    "file": "HANDOFF.md",
+    "bytes": 5169,
+    "sha256": "08a6e4dd30b1ad7f94536c0e9c91d8c3d0a347fb546e627717c537dd28e9f6b6"
+  },
+  {
+    "file": "WITNESS.json",
+    "bytes": 9783,
+    "sha256": "d930511b9d9bd5dbce947622b2bd4b09118ef39cdc18723be76c468643b0be34"
+  },
+  {
+    "file": "witness.py",
+    "bytes": 11298,
+    "sha256": "29ba3a24e0efc8a1d5b953792874bd3240469afea67aa0009f7f0afc2387a9a7"
+  },
+  {
+    "file": "test_witness.py",
+    "bytes": 4676,
+    "sha256": "94d7610a297a0618882d9870eb04f79c919dbb006858231b6b310f9e44d9b148"
+  },
+  {
+    "file": "SHA256SUMS",
+    "bytes": 315,
+    "sha256": "0f3fbf57049371141af138107d9765a9435f5245187085adf0cf8e37f24db81b"
+  }
+]
+>>> HANDOFF.md
+# Novgorod 1180 campaign chronology and trigger review
+
+**Timeline evidence ready. Native actor and trigger binding held.** This is an offline Campaigns handoff for the April design. The tested Alpha 1.0 scene and the editor scene both retain `start_date 1180 summer` and `timescale 0.50`.
+
+| Historical entry (Julian) | April preview placement | Writing and state |
+|---|---|---|
+| 14 April opening | Fresh start | Prince Mstislav Rostislavich is alive. The source scene still uses Aleksandr, age 35, as its leader placeholder. |
+| 14 June, Mstislav dies | First played interval, 14 April to 1 July | Record the death at historical day precision. The register notes a scholarly overnight 13–14 June reconciliation. Issue a future notice at the first completed review round only if the quarter adapter is qualified. No sourced illness date is assigned. |
+| Invitation to Sviatoslav Vsevolodovich for his son | Between death and seating, separately undated | Model invitation as a separate step. No interim prince or inherited family succession is assumed. |
+| 17 August, Vladimir Sviatoslavich takes the seat | Second played interval, 1 July to 1 October | Record the invited prince's installation separately from the death. |
+| Civic turnover from Zavid to Mikhalko Stepanich | Undated in the 1180 entry | Separate posadnik office. No exact day, played round or mechanical effects assigned. |
+
+Read the older-recension transcription, annal 6688, folio 43, alongside the register and April brief. The English PDF exceeded the web fetch limit and the manuscript facsimile was unavailable for comparison. The register's 13–14 June variant is editorial context. Preview boundaries 1 July and 1 October are scheduling candidates. 14 July sits inside the second interval. [Novgorod First Chronicle transcription](https://saintsofiavnovg.ru/Первая-летопись-ст-извода-2/) · [DLVA events register](https://chatgpt.com/space/page_bb20d9cad664819188c9063ef7b393e9) · [April opening research](https://chatgpt.com/space/page_46624f409268819198cd1183dec59c1e)
+
+## Source binding and remaining evidence
+
+| Area | Verified now | Remaining dependency |
+|---|---|---|
+| Settlement and faction | One `novgorod` declaration and unique crosswalk join at settlement 232, `Novgorod_Province`, (2682,1243). Six Novgorod holdings in each scene. | Factions must provide an accepted stable actor/office binding for Mstislav and for an invited Vladimir. Settlement 232 is a geographical join. There is no actor or slot ID attached to it. |
+| Actors | Main `descr_strat.txt` line 7136 pins Aleksandr and his one EE Bodyguard; there are five other generals, each with an EE Peasants company. There are no actor labels or family records in the section. Editor has the same six holdings and zero actors. All body hashes and offsets are in the witness. | Preserve all six current records pending review. Bind neither an actor by given name nor a historic actor by co-location. |
+| Turn source | The selected campaign script matches the authoring digest and provider route. Lines 87 and 106 use England-only local-faction turn start/end monitors with `get_counter dlva_cen_epoch turn`. The Alpha 1.0 checkpoint records England Summer to Winter and reload of a pre-turn save. | Systems needs selected-engine evidence of counter origin, two completed global rounds, per-faction versus round-end callbacks, and persistence after a completed round is saved and reloaded. Observe the Novgorod AI case if delivery targets a non-player faction. |
+| Effect delivery | The external EOP reference exposes distinct faction-turn and campaign-turn fields. The selected M2EX equivalence check is false. The fixture writes no engine state. | Once binding and the clock are qualified, Integration can select a receiver. Verify exactly-once delivery across saves on either side of the event, with an explicit skip outcome if its actor or faction is unavailable. |
+
+The accepted base is `01d804f193709a27fc9eb9ed46504951448547c1` (tree `03b9f76f07cc7681a87153aa68b48288a5824464`). Twelve exact source inputs agree with custody checkpoint `4c4bcb54bbc465da6b67d4a7dbd8eb199e62763a` (tree `0c1ba8eecc99890c6199873ab6396102273b0cd3`). See `WITNESS.json` for path, size and digest. [Pinned upstream EOP field declarations](https://github.com/EOP-Labs/M2TWEOP-library/blob/b525628d3d59f7b07a02bc1a2e615101aa29b516/M2TWEOP%20Code/M2TWEOP%20library/types/campaign.cpp#L605-L611)
+
+## Reproduction
+
+Run from this directory with both exact Git commits present. Tests expect the DLVA repository at `/workspace/Deus-Lo-Vult`.
+
+```sh
+sha256sum -c SHA256SUMS
+python -I -S -B witness.py --repo /workspace/Deus-Lo-Vult | cmp - WITNESS.json
+python -I -S -B -m unittest discover -s . -p test_witness.py -v
+```
+
+11 offline checks passed, including the complete baseline and refusal checks for duplicate settlement or provider records, unapproved actor binding, a moved opening, wrong owner, wrong played round, altered monitor and assumed engine equivalence. No native run took place. All files are confined to this proposal directory. Rollback consists of leaving the witness unselected; it has no apply step.
+>>> WITNESS.json
+{
+  "april_preview": "1180-04-14",
+  "base_commit": "01d804f193709a27fc9eb9ed46504951448547c1",
+  "base_tree": "03b9f76f07cc7681a87153aa68b48288a5824464",
+  "checkpoint_commit": "4c4bcb54bbc465da6b67d4a7dbd8eb199e62763a",
+  "checkpoint_tree": "0c1ba8eecc99890c6199873ab6396102273b0cd3",
+  "civic_turnover": {
+    "campaign_round": null,
+    "historical_day": null,
+    "independent_of_princely_succession": true
+  },
+  "date_rows": [
+    {
+      "day": "1180-06-14",
+      "id": "mstislav_death",
+      "interval": {
+        "adapted_turn_index": 0,
+        "civil_quarter": 2,
+        "end_exclusive": "1180-07-01",
+        "julian_calendar_days": 78,
+        "legacy_phase_reference": "summer",
+        "start_inclusive": "1180-04-14"
+      },
+      "native_counter": null,
+      "review_after_complete_round": 1,
+      "review_boundary": "1180-07-01"
+    },
+    {
+      "day": "1180-08-17",
+      "id": "vladimir_seating",
+      "interval": {
+        "adapted_turn_index": 1,
+        "civil_quarter": 3,
+        "end_exclusive": "1180-10-01",
+        "julian_calendar_days": 92,
+        "legacy_phase_reference": "summer",
+        "start_inclusive": "1180-07-01"
+      },
+      "native_counter": null,
+      "review_after_complete_round": 2,
+      "review_boundary": "1180-10-01"
+    }
+  ],
+  "earlier_historical_reference": "1180-06-14",
+  "editor_scene": {
+    "actors": [],
+    "family_record_count": 0,
+    "section_offset": 48909,
+    "section_pin": {
+      "bytes": 876,
+      "sha256": "80a27e072e00177dbe609e908c94b6edb1ba59213daa4f394eee2ecdc44ea248"
+    },
+    "settlement_regions": [
+      "Novgorod_Province",
+      "Ossi_Province",
+      "Savari_Province",
+      "Acibi_Province",
+      "Hippopodes_Province",
+      "Nasci_Province"
+    ],
+    "start": "1180 summer",
+    "timescale": "0.50"
+  },
+  "historical_people": [
+    {
+      "identity": "Mstislav Rostislavich",
+      "native_actor_binding": null,
+      "role": "prince at April opening; death on 14 June"
+    },
+    {
+      "identity": "Vladimir Sviatoslavich",
+      "native_actor_binding": null,
+      "role": "invited son of Sviatoslav; seated on 17 August"
+    },
+    {
+      "identity": "Sviatoslav Vsevolodovich",
+      "native_actor_binding": null,
+      "role": "father approached by the invitation"
+    },
+    {
+      "identity": "Zavid",
+      "native_actor_binding": null,
+      "role": "outgoing posadnik"
+    },
+    {
+      "identity": "Mikhalko Stepanich",
+      "native_actor_binding": null,
+      "role": "incoming posadnik"
+    }
+  ],
+  "inputs": {
+    "CURRENT-SOURCE-BASELINE.json": {
+      "bytes": 78428,
+      "sha256": "cfb5b44438688b9e648977725af41a1926e70f820aa070824d2101d6b21dcaf9"
+    },
+    "RUNTIME-REGION-CROSSWALK.json": {
+      "bytes": 1096498,
+      "sha256": "2ff14bfaf732423d78d0412df0fca894049aa1274f654e8a6745570bf5db5283"
+    },
+    "authoring/current-source36/data/descr_sm_factions.txt": {
+      "bytes": 82470,
+      "sha256": "438c9523b3b3d6d3cb3a5a9eb27188bdb85db8bafdd8b6d815ccb69f5c3c1fa4"
+    },
+    "authoring/current-source36/data/world/maps/campaign/Ascendance_Editing/descr_strat.txt": {
+      "bytes": 72091,
+      "sha256": "0de1582081d44153ef80f0810cfb8c85d402b32ec18a52b7cd0d7cbaea539fa8"
+    },
+    "authoring/current-source36/data/world/maps/campaign/imperial_campaign/campaign_script.txt": {
+      "bytes": 4127,
+      "sha256": "6c2515b212645b4da0fd91393033b3100d84a9b634a69f7fec6aa31cdbee0955"
+    },
+    "authoring/current-source36/data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+      "bytes": 536290,
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    },
+    "config/campaign-calendar-features-contract.json": {
+      "bytes": 4479,
+      "sha256": "dd77d16f605f2d9c806446b61337c644d915408e07b151f330591a6a781e341a"
+    },
+    "config/dlva-1180-opening-reference.json": {
+      "bytes": 869,
+      "sha256": "2368daeb1ca7f36593e242bfbb8372b4643933d11798d83225b8e914576d5d08"
+    },
+    "preview/systems/fixed-quarter-calendar-v1/CONTRACT.json": {
+      "bytes": 2597,
+      "sha256": "b0b624411db1b6a6992d3e93f15637e69041675e95b689b4210f1bc7ef183817"
+    },
+    "preview/systems/fixed-quarter-calendar-v1/fixed_quarter_calendar.py": {
+      "bytes": 4776,
+      "sha256": "68f5ff89f148aa505567e374817283e01fa0fd8a93865044c8fbdf5192c7930a"
+    },
+    "reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json": {
+      "bytes": 20526,
+      "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7"
+    },
+    "validation/alpha09-novgorod-chronology-v1/fixture.json": {
+      "bytes": 3793,
+      "sha256": "048f7bcb2df0a6f56a57906fa9a03cf8931ab2e32befb2e3a1f85bb7bd20bd98"
+    }
+  },
+  "invitation": {
+    "campaign_round": null,
+    "historical_day": null,
+    "inherited_heir": false,
+    "order": "after death, before seating"
+  },
+  "main_scene": {
+    "actors": [
+      {
+        "byte_offset": 106378,
+        "declared_label_lines": [],
+        "header": "character\tAleksandr, named character, male, leader, age 35, x 2682, y 1243",
+        "historical_binding": null,
+        "line": 7136,
+        "name_token": "Aleksandr",
+        "span": {
+          "bytes": 131,
+          "sha256": "ae735092cdcefb7fdeed101a115daf08f3904ce74bc8e4a125b3fd27c454ac1e"
+        },
+        "units": [
+          "EE Bodyguard\t\t\t\texp 1 armour 0 weapon_lvl 0"
+        ],
+        "xy": [
+          2682,
+          1243
+        ]
+      },
+      {
+        "byte_offset": 106509,
+        "declared_label_lines": [],
+        "header": "character\tAleksei, general, male, age 20, x 2637, y 1236",
+        "historical_binding": null,
+        "line": 7140,
+        "name_token": "Aleksei",
+        "span": {
+          "bytes": 110,
+          "sha256": "5abfb966706c2d2118c988656262790b69b23a2023bfad3dfa0c0df042b9c2fb"
+        },
+        "units": [
+          "EE Peasants\t\texp 0 armour 0 weapon_lvl 0"
+        ],
+        "xy": [
+          2637,
+          1236
+        ]
+      },
+      {
+        "byte_offset": 106619,
+        "declared_label_lines": [],
+        "header": "character\tAndrei, general, male, age 20, x 2720, y 1181",
+        "historical_binding": null,
+        "line": 7144,
+        "name_token": "Andrei",
+        "span": {
+          "bytes": 109,
+          "sha256": "f0e3c00f3ce19f4ff924771de796870aee9a00a981830c997328f5f5e7f57cea"
+        },
+        "units": [
+          "EE Peasants\t\texp 0 armour 0 weapon_lvl 0"
+        ],
+        "xy": [
+          2720,
+          1181
+        ]
+      },
+      {
+        "byte_offset": 106728,
+        "declared_label_lines": [],
+        "header": "character\tBoris, general, male, age 20, x 2673, y 1162",
+        "historical_binding": null,
+        "line": 7148,
+        "name_token": "Boris",
+        "span": {
+          "bytes": 108,
+          "sha256": "59f61e5232db48e57575aa066436a0d5050f38818bbfb471351477a4bd634177"
+        },
+        "units": [
+          "EE Peasants\t\texp 0 armour 0 weapon_lvl 0"
+        ],
+        "xy": [
+          2673,
+          1162
+        ]
+      },
+      {
+        "byte_offset": 106836,
+        "declared_label_lines": [],
+        "header": "character\tBorislav, general, male, age 20, x 2661, y 1252",
+        "historical_binding": null,
+        "line": 7152,
+        "name_token": "Borislav",
+        "span": {
+          "bytes": 111,
+          "sha256": "e94d26f6d06c18f13610705434bbd4cb827d6e3c5e689b4ad27795325ab8d2ed"
+        },
+        "units": [
+          "EE Peasants\t\texp 0 armour 0 weapon_lvl 0"
+        ],
+        "xy": [
+          2661,
+          1252
+        ]
+      },
+      {
+        "byte_offset": 106947,
+        "declared_label_lines": [],
+        "header": "character\tBorivoi, general, male, age 20, x 2725, y 1222",
+        "historical_binding": null,
+        "line": 7156,
+        "name_token": "Borivoi",
+        "span": {
+          "bytes": 110,
+          "sha256": "a987fe5dd19f6d41ca73529ad9c97e23b278c47efee31a8bf2fa7514ef1dcb26"
+        },
+        "units": [
+          "EE Peasants\t\texp 0 armour 0 weapon_lvl 0"
+        ],
+        "xy": [
+          2725,
+          1222
+        ]
+      }
+    ],
+    "family_record_count": 0,
+    "section_offset": 105161,
+    "section_pin": {
+      "bytes": 1896,
+      "sha256": "d10293899261fca66f9d33874af7973cf9217ab874fc178c1f4b2b446a5e88d4"
+    },
+    "settlement_regions": [
+      "Novgorod_Province",
+      "Ossi_Province",
+      "Savari_Province",
+      "Acibi_Province",
+      "Hippopodes_Province",
+      "Nasci_Province"
+    ],
+    "start": "1180 summer",
+    "timescale": "0.50"
+  },
+  "native_effects": false,
+  "selected_scope": {
+    "native_metadata_rows": 414,
+    "provider_routes": 40
+  },
+  "site": {
+    "city_game_xy": [
+      2682,
+      1243
+    ],
+    "index": 232,
+    "owner": "novgorod",
+    "settlement": "Novgorod",
+    "source_region": "Novgorod_Province"
+  },
+  "status": "HELD_ACTOR_AND_TRIGGER_BINDINGS",
+  "trigger_evidence": {
+    "engine_counter_origin": null,
+    "global_round_completion_hook": null,
+    "post_turn_reload_verified": false,
+    "script_source_observations": [
+      {
+        "filter": "FactionIsLocal + england",
+        "line": 87,
+        "monitor": "FactionTurnStart",
+        "span": {
+          "bytes": 723,
+          "sha256": "992c61220ca3fb3f350cd8aa2dc301b160fe0b60c00b89770fbe0ef47ae5cf09"
+        }
+      },
+      {
+        "filter": "FactionIsLocal + england",
+        "line": 106,
+        "monitor": "FactionTurnEnd",
+        "span": {
+          "bytes": 721,
+          "sha256": "565b7f6406e73b623d975a179797c47c29e8150063e55080e231a3bd5982d705"
+        }
+      }
+    ],
+    "upstream_reference_only": "https://github.com/EOP-Labs/M2TWEOP-library/blob/b525628d3d59f7b07a02bc1a2e615101aa29b516/M2TWEOP%20Code/M2TWEOP%20library/types/campaign.cpp"
+  }
+}
+>>> witness.py
+"""Inspect Novgorod's archived source and fixed-quarter calendar for review."""
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+from pathlib import Path
+
+BASE = '01d804f193709a27fc9eb9ed46504951448547c1'
+TREE = '03b9f76f07cc7681a87153aa68b48288a5824464'
+CHECKPOINT = '4c4bcb54bbc465da6b67d4a7dbd8eb199e62763a'
+CHECKPOINT_TREE = '0c1ba8eecc99890c6199873ab6396102273b0cd3'
+DATA = 'authoring/current-source36/data/'
+CAMP = DATA + 'world/maps/campaign/'
+SCENE = CAMP + 'imperial_campaign/descr_strat.txt'
+EDITOR = CAMP + 'Ascendance_Editing/descr_strat.txt'
+SCRIPT = CAMP + 'imperial_campaign/campaign_script.txt'
+FACTIONS = DATA + 'descr_sm_factions.txt'
+CROSSWALK = 'RUNTIME-REGION-CROSSWALK.json'
+NATIVE = 'CURRENT-SOURCE-BASELINE.json'
+PROVIDER = 'reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json'
+OPENING = 'config/dlva-1180-opening-reference.json'
+CALENDAR = 'preview/systems/fixed-quarter-calendar-v1/fixed_quarter_calendar.py'
+CALENDAR_CONTRACT = 'preview/systems/fixed-quarter-calendar-v1/CONTRACT.json'
+EVENTS = 'validation/alpha09-novgorod-chronology-v1/fixture.json'
+FEATURES = 'config/campaign-calendar-features-contract.json'
+INPUTS = (SCENE, EDITOR, SCRIPT, FACTIONS, CROSSWALK, NATIVE, PROVIDER, OPENING,
+          CALENDAR, CALENDAR_CONTRACT, EVENTS, FEATURES)
+ACTORS = (
+    ('Mstislav Rostislavich', 'prince at April opening; death on 14 June'),
+    ('Vladimir Sviatoslavich', 'invited son of Sviatoslav; seated on 17 August'),
+    ('Sviatoslav Vsevolodovich', 'father approached by the invitation'),
+    ('Zavid', 'outgoing posadnik'),
+    ('Mikhalko Stepanich', 'incoming posadnik'),
+)
+FACTION_HEADER = re.compile(rb'^faction[ \t]+([a-z0-9_]+),[^\r\n]*', re.M)
+CHAR_HEADER = re.compile(rb'^character[ \t]+([^\r\n]+)', re.M)
+
+
+def need(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def pin(data):
+    return {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+
+
+def scene_novgorod(raw):
+    sections = list(FACTION_HEADER.finditer(raw))
+    matches = [i for i, h in enumerate(sections) if h[1] == b'novgorod']
+    need(len(matches) == 1, 'Expected one Novgorod faction section')
+    i = matches[0]
+    start = sections[i].start()
+    stop = sections[i+1].start() if i+1 < len(sections) else len(raw)
+    region = raw[start:stop]
+    actors = []
+    headers = list(CHAR_HEADER.finditer(region))
+    for i, h in enumerate(headers):
+        end = headers[i+1].start() if i+1 < len(headers) else len(region)
+        body = region[h.start():end]
+        xy = re.search(rb'(?:^|, )x (\d+), y (\d+)(?:,|$)', h[1])
+        need(xy is not None, 'Novgorod actor coordinates absent')
+        actors.append({
+            'header': h[0].decode('utf-8'),
+            'name_token': h[1].split(b',', 1)[0].decode('utf-8'),
+            'xy': [int(xy[1]), int(xy[2])],
+            'line': raw.count(b'\n', 0, start+h.start())+1,
+            'byte_offset': start+h.start(),
+            'span': pin(body),
+            'units': re.findall(r'^unit[ \t]+([^\r\n]+)', body.decode(), re.M),
+            'declared_label_lines': re.findall(r'^\s*label[ \t]+([^\r\n]+)', body.decode(), re.M),
+            'historical_binding': None,
+        })
+    return {
+        'section_offset': start, 'section_pin': pin(region),
+        'settlement_regions': [v.decode() for v in re.findall(rb'^[ \t]+region[ \t]+([^\r\n]+)', region, re.M)],
+        'actors': actors,
+        'family_record_count': len(re.findall(rb'^relative[ \t]+', region, re.M)),
+        'start': raw_header(raw, b'start_date'), 'timescale': raw_header(raw, b'timescale'),
+    }
+
+
+def raw_header(raw, key):
+    values = re.findall(rb'^' + key + rb'[ \t]+([^\r\n]+)', raw, re.M)
+    need(len(values) == 1, 'Expected one ' + key.decode() + ' field')
+    return values[0].decode()
+
+
+def derive(bodies):
+    active, editor = (scene_novgorod(bodies[p]) for p in (SCENE, EDITOR))
+    for scene in (active, editor):
+        need((scene['start'], scene['timescale']) == ('1180 summer', '0.50'), 'Frozen opening differs')
+    need(len(active['settlement_regions']) == 6 and active['settlement_regions'] == editor['settlement_regions'], 'Scene settlement roster differs')
+    need(len(active['actors']) == 6 and not editor['actors'], 'Novgorod actor roster differs')
+    need(active['family_record_count'] == editor['family_record_count'] == 0, 'Unexpected Novgorod family records')
+    leaders = [a for a in active['actors'] if ', leader,' in a['header']]
+    need(len(leaders) == 1 and leaders[0]['name_token'] == 'Aleksandr', 'Pinned leader differs')
+    locator = leaders[0]
+    need(locator['xy'] == [2682, 1243] and len(locator['units']) == 1 and locator['units'][0].startswith('EE Bodyguard'), 'Pinned leader position or army differs')
+    need(not any(a['declared_label_lines'] for a in active['actors']), 'Unexpected actor label in Novgorod scene')
+    need(len(re.findall(rb'^faction[ \t]+novgorod[ \t]*\r?$', bodies[FACTIONS], re.M)) == 1, 'Native faction declaration absent or ambiguous')
+    candidates = [r for r in json.loads(bodies[CROSSWALK]) if r.get('source_region') == 'Novgorod_Province' or r.get('index') == 232]
+    need(len(candidates) == 1, 'Novgorod province/index join is ambiguous')
+    row = candidates[0]
+    need((row['index'], row['source_region'], row['settlement'], row['owner'], row['city_game_xy'], row['active'], row['wasteland'])
+         == (232, 'Novgorod_Province', 'Novgorod', 'novgorod', locator['xy'], True, False), 'Novgorod ownership/coordinate join differs')
+    native = json.loads(bodies[NATIVE])['active_authoring_data']
+    routes = json.loads(bodies[PROVIDER])['targets']
+    need(len(native) == 414 and len(routes) == 40, 'Selected native scope differs')
+    for name in (SCENE, EDITOR, FACTIONS):
+        need(native[name.removeprefix('authoring/current-source36/')] == pin(bodies[name]), 'Selected file pin differs: ' + name)
+    opening = json.loads(bodies[OPENING])
+    need(opening['historical_opening_reference'] == '1180-06-14', 'Historical opening reference differs')
+    contract = json.loads(bodies[CALENDAR_CONTRACT])
+    need(not any(contract['native_effects'].values()), 'Unexpected native calendar effects')
+    state = {}
+    exec(compile(bodies[CALENDAR], CALENDAR, 'exec'), state)
+    need(state['OPENING'] == '1180-04-14', 'April preview differs')
+    chronology = json.loads(bodies[EVENTS])
+    need(chronology['native'] == {'actor_binding': None, 'slot_binding': None,
+                                 'runtime_event_delivery': False, 'execute': False},
+         'Chronology preview binding changed')
+    for path, expected in chronology['inputs'].items():
+        need(pin(bodies[path]) == expected, 'Chronology source pin differs: ' + path)
+    need(chronology['source_scene_placeholder']['exact_header'] == locator['header'],
+         'Chronology scene witness differs')
+    dates = []
+    for event in chronology['events']:
+        index = state['index_containing_date'](event['historical_date'])
+        need(index == event['interval_index'] and index+1 == event['played_turn'],
+             'Chronology bucket differs')
+        dates.append({'id': event['id'], 'day': event['historical_date'],
+                      'interval': state['window_for_index'](index),
+                      'review_after_complete_round': index+1,
+                      'review_boundary': state['date_for_index'](index+1),
+                      'native_counter': None})
+    need([d['day'] for d in dates] == ['1180-06-14','1180-08-17'], 'Chronology day differs')
+    need([d['review_boundary'] for d in dates] == ['1180-07-01', '1180-10-01'],
+         'Fixed quarter boundaries differ')
+    need(state['index_containing_date']('1180-07-14') == 1, 'July14 moved outside interval 2')
+    try:
+        state['index_at_boundary']('1180-07-14')
+    except ValueError:
+        pass
+    else:
+        raise ValueError('July14 became a boundary')
+    text = bodies[SCRIPT].decode()
+    snippets = []
+    for name in ('FactionTurnStart','FactionTurnEnd'):
+        pattern = (r'^monitor_event ' + name + r' FactionIsLocal\r?\n'
+                   r'and FactionType england\r?\n.*?\bend_monitor\b')
+        hits = list(re.finditer(pattern,text,re.M|re.S))
+        need(len(hits)==1 and 'get_counter dlva_cen_epoch turn' in hits[0][0], 'Existing census hook differs')
+        m = hits[0]
+        snippets.append({'monitor': name, 'line': text.count('\n',0,m.start())+1,
+                         'filter': 'FactionIsLocal + england', 'span': pin(m[0].encode())})
+    script_target = SCRIPT.removeprefix('authoring/current-source36/')
+    script_routes = [r for r in routes if r['runtime_target_path'] == script_target]
+    script_pin = pin(bodies[SCRIPT])
+    need(len(script_routes) == 1 and script_routes[0]['canonical_authoring_path'] == SCRIPT
+         and script_routes[0]['after'] == native[script_target] == script_pin,
+         'Selected campaign-script route differs')
+    features = json.loads(bodies[FEATURES])
+    need(features['native_gate']['activation_allowed'] is False and
+         features['upstream_representation']['selected_M2EX_API_equivalence_verified'] is False,
+         'Native clock qualification differs')
+    return {
+        'status': 'HELD_ACTOR_AND_TRIGGER_BINDINGS',
+        'native_effects': False,
+        'site': {k:row[k] for k in ('index','source_region','settlement','owner','city_game_xy')},
+        'main_scene': active, 'editor_scene': editor,
+        'historical_people': [{'identity':n,'role':role,'native_actor_binding':None} for n,role in ACTORS],
+        'earlier_historical_reference': opening['historical_opening_reference'],
+        'april_preview': state['OPENING'], 'date_rows':dates,
+        'invitation': {'historical_day': None, 'campaign_round': None, 'order': 'after death, before seating', 'inherited_heir':False},
+        'civic_turnover': {'historical_day':None,'campaign_round':None,'independent_of_princely_succession':True},
+        'trigger_evidence': {'script_source_observations':snippets,'engine_counter_origin':None,
+                             'global_round_completion_hook':None,'post_turn_reload_verified':False,
+                             'upstream_reference_only': features['upstream_representation']['source_url']},
+        'selected_scope': {'native_metadata_rows':len(native),'provider_routes':len(routes)},
+    }
+
+
+def run(repo, commit=BASE):
+    need(commit == BASE, 'Wrong accepted review commit')
+    def git(*args):
+        return subprocess.check_output(['git','-C',str(repo),*args])
+    need(git('rev-parse',BASE+'^{tree}').decode().strip()==TREE, 'Wrong accepted tree')
+    need(git('rev-parse',CHECKPOINT+'^{tree}').decode().strip()==CHECKPOINT_TREE, 'Wrong checkpoint tree')
+    bodies = {p:git('show',BASE+':'+p) for p in INPUTS}
+    for p,data in bodies.items():
+        need(git('show',CHECKPOINT+':'+p)==data,'Checkpoint source differs: '+p)
+    return {'base_commit':BASE,'base_tree':TREE,'checkpoint_commit':CHECKPOINT,
+            'checkpoint_tree':CHECKPOINT_TREE,'inputs':{p:pin(v) for p,v in bodies.items()},**derive(bodies)}
+
+
+if __name__ == '__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--repo',type=Path,required=True)
+    args=parser.parse_args()
+    print(json.dumps(run(args.repo),indent=2,sort_keys=True))
+>>> test_witness.py
+import json
+import subprocess
+import unittest
+from pathlib import Path
+
+import witness as w
+
+
+class TestNovgorodWitness(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.repo = Path('/workspace/Deus-Lo-Vult')
+        cls.bodies = {
+            path: subprocess.check_output(
+                ['git', '-C', str(cls.repo), 'show', f'{w.BASE}:{path}']
+            )
+            for path in w.INPUTS
+        }
+
+    def changed_json(self, path, mutate):
+        body = json.loads(self.bodies[path])
+        mutate(body)
+        return {**self.bodies, path: json.dumps(body).encode()}
+
+    def test_exact_checkpoint_and_dated_preview(self):
+        actual = w.run(self.repo)
+        self.assertEqual(actual['site']['index'], 232)
+        self.assertEqual(actual['main_scene']['actors'][0]['name_token'], 'Aleksandr')
+        self.assertEqual(len(actual['main_scene']['actors']), 6)
+        self.assertEqual(actual['editor_scene']['actors'], [])
+        self.assertEqual(
+            [(r['id'], r['day'], r['review_after_complete_round'], r['review_boundary'])
+             for r in actual['date_rows']],
+            [('mstislav_death', '1180-06-14', 1, '1180-07-01'),
+             ('vladimir_seating', '1180-08-17', 2, '1180-10-01')],
+        )
+        self.assertFalse(actual['native_effects'])
+        self.assertTrue(all(r['native_counter'] is None for r in actual['date_rows']))
+        self.assertTrue(all(p['native_actor_binding'] is None for p in actual['historical_people']))
+
+    def test_wrong_epoch(self):
+        with self.assertRaisesRegex(ValueError, 'Wrong accepted review commit'):
+            w.run(self.repo, w.CHECKPOINT)
+
+    def test_opening_retime(self):
+        raw = self.bodies[w.SCENE].replace(b'1180 summer', b'1180 spring', 1)
+        self.assertNotEqual(raw, self.bodies[w.SCENE])
+        with self.assertRaisesRegex(ValueError, 'Frozen opening differs'):
+            w.derive({**self.bodies, w.SCENE: raw})
+
+    def test_placeholder_substitution(self):
+        raw = self.bodies[w.SCENE].replace(
+            b'Aleksandr, named character, male, leader, age 35, x 2682, y 1243',
+            b'Mstislav, named character, male, leader, age 35, x 2682, y 1243',
+        )
+        self.assertNotEqual(raw, self.bodies[w.SCENE])
+        with self.assertRaisesRegex(ValueError, 'Pinned leader differs'):
+            w.derive({**self.bodies, w.SCENE: raw})
+
+    def test_ambiguous_settlement_join(self):
+        def duplicate_region(rows):
+            row = next(r for r in rows if r.get('index') == 232)
+            rows.append({**row, 'index': 999999})
+        with self.assertRaisesRegex(ValueError, 'join is ambiguous'):
+            w.derive(self.changed_json(w.CROSSWALK, duplicate_region))
+
+    def test_wrong_settlement_owner(self):
+        def change_owner(rows):
+            next(r for r in rows if r.get('index') == 232)['owner'] = 'england'
+        with self.assertRaisesRegex(ValueError, 'ownership/coordinate join differs'):
+            w.derive(self.changed_json(w.CROSSWALK, change_owner))
+
+    def test_invented_actor_binding(self):
+        def bind_actor(fixture):
+            fixture['native']['actor_binding'] = 'Aleksandr'
+        with self.assertRaisesRegex(ValueError, 'Chronology preview binding changed'):
+            w.derive(self.changed_json(w.EVENTS, bind_actor))
+
+    def test_wrong_played_round(self):
+        def change_round(fixture):
+            fixture['events'][1]['played_turn'] = 1
+        with self.assertRaisesRegex(ValueError, 'Chronology bucket differs'):
+            w.derive(self.changed_json(w.EVENTS, change_round))
+
+    def test_per_faction_monitor_substitution(self):
+        raw = self.bodies[w.SCRIPT].replace(b'and FactionType england', b'and FactionType novgorod')
+        self.assertNotEqual(raw, self.bodies[w.SCRIPT])
+        with self.assertRaisesRegex(ValueError, 'Existing census hook differs'):
+            w.derive({**self.bodies, w.SCRIPT: raw})
+
+    def test_duplicate_script_route(self):
+        def duplicate_route(provider):
+            route = next(r for r in provider['targets'] if r['canonical_authoring_path'] == w.SCRIPT)
+            provider['targets'][0] = route
+        with self.assertRaisesRegex(ValueError, 'Selected campaign-script route differs'):
+            w.derive(self.changed_json(w.PROVIDER, duplicate_route))
+
+    def test_eop_does_not_prove_m2ex(self):
+        def change_equivalence(contract):
+            contract['upstream_representation']['selected_M2EX_API_equivalence_verified'] = True
+        with self.assertRaisesRegex(ValueError, 'Native clock qualification differs'):
+            w.derive(self.changed_json(w.FEATURES, change_equivalence))
+>>> SHA256SUMS
+08a6e4dd30b1ad7f94536c0e9c91d8c3d0a347fb546e627717c537dd28e9f6b6  HANDOFF.md
+d930511b9d9bd5dbce947622b2bd4b09118ef39cdc18723be76c468643b0be34  WITNESS.json
+94d7610a297a0618882d9870eb04f79c919dbb006858231b6b310f9e44d9b148  test_witness.py
+29ba3a24e0efc8a1d5b953792874bd3240469afea67aa0009f7f0afc2387a9a7  witness.py
