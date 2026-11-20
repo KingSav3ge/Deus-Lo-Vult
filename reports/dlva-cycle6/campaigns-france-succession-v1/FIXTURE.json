@@ -1,0 +1,257 @@
+{
+  "schema": "dlva-campaigns-france-1180-succession/1",
+  "status": "OFFLINE_REVIEW_ONLY",
+  "baseline": {
+    "commit": "2cf38d1af78cb5a83d06d66503b9d136df51a71a",
+    "tree": "dcbb23f308f1da0cdbd2286f4d548a2b0673a68c",
+    "ref": "refs/heads/codex/alpha15-source-sync-20261120"
+  },
+  "inputs": {
+    "preview/systems/fixed-quarter-calendar-v1/fixed_quarter_calendar.py": {
+      "bytes": 4776,
+      "sha256": "68f5ff89f148aa505567e374817283e01fa0fd8a93865044c8fbdf5192c7930a"
+    },
+    "preview/systems/fixed-quarter-calendar-v1/CONTRACT.json": {
+      "bytes": 2597,
+      "sha256": "b0b624411db1b6a6992d3e93f15637e69041675e95b689b4210f1bc7ef183817"
+    },
+    "reports/dlva-cycle4/campaigns-byzantine-transition-v1/verify_fixture.py": {
+      "bytes": 11365,
+      "sha256": "b8599ba8907331146e9ac0b6b76db68bab750beb462dc1e0869961ba1f0f506a"
+    },
+    "authoring/current-source36/data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+      "bytes": 536290,
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    },
+    "CURRENT-SOURCE-BASELINE.json": {
+      "bytes": 78428,
+      "sha256": "cfb5b44438688b9e648977725af41a1926e70f820aa070824d2101d6b21dcaf9"
+    },
+    "reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json": {
+      "bytes": 20526,
+      "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7"
+    }
+  },
+  "research": {
+    "prior_chronology": {
+      "library_id": "libfile_8f89f454fa7c819189ebe5aa7e05d434",
+      "version": 0,
+      "archive": {
+        "bytes": 5742,
+        "sha256": "0ede77669c8aef1a0424222f4ab6e0c404eceb30df699d95acd329f90d1b89ff"
+      },
+      "member": "OPENING_AND_TRANSITIONS.json",
+      "member_pin": {
+        "bytes": 3256,
+        "sha256": "6e7bab3903c1116e5489e26fc10ff2100b1562bbe1f160acd3204ecc260d9490"
+      },
+      "scope": "French chronology only. The old 13 April label is superseded by 14 April."
+    },
+    "viard": {
+      "url": "https://fr.wikisource.org/wiki/Les_Grandes_Chroniques_de_France/VI/Philippe_II_Auguste",
+      "scope": "Notes 19 and 60. Note 19 gives 1 November 1179. Rigord and Longnon support 18 September 1180. Cartellieri argues for 19 September using monastic obituaries."
+    },
+    "bnf": {
+      "url": "https://catalogue.bnf.fr/ark:/12148/cb44926190h",
+      "scope": "Catalogue identifies the coronation of Philip in 1179 while Louis was alive."
+    }
+  },
+  "opening": {
+    "date": "1180-04-14",
+    "calendar": "Julian",
+    "design_label": "Spring 1180",
+    "louis_vii": {
+      "alive": true,
+      "title": "King of France"
+    },
+    "philip_ii": {
+      "title": "Already crowned king alongside his father",
+      "coronation": "1179-11-01"
+    },
+    "constitutional_detail": "No precise division of royal business or authority is assigned."
+  },
+  "frozen_scene": {
+    "start_date": "1180 summer",
+    "timescale": "0.50",
+    "faction": "france",
+    "sole_leader_header": "character\tAlain, named character, male, leader, age 35, x 2378, y 1082",
+    "line": 3401,
+    "louis_vii_actor_binding": null,
+    "philip_ii_actor_binding": null
+  },
+  "events": [
+    {
+      "id": "france.louis_vii_death",
+      "after_confirmed": [],
+      "predicate": "louis_vii_death_in_compatible_sequence_confirmed",
+      "historical": {
+        "date": null,
+        "candidates": [
+          "1180-09-18",
+          "1180-09-19"
+        ],
+        "preferred_candidate": "1180-09-18",
+        "precision": "disputed_day"
+      },
+      "proposal": {
+        "earliest_played_round": 2,
+        "review_boundary": "1180-10-01",
+        "effect": null
+      }
+    },
+    {
+      "id": "france.philip_ii_sole_kingship",
+      "after_confirmed": [
+        "france.louis_vii_death"
+      ],
+      "predicate": "already_crowned_philip_ii_continue_as_sole_king_confirmed",
+      "historical": {
+        "date": null,
+        "precision": "relative_to_death"
+      },
+      "proposal": {
+        "earliest_played_round": null,
+        "review_boundary": null,
+        "effect": null
+      }
+    }
+  ],
+  "notice": {
+    "event_id": "france.philip_ii_sole_kingship",
+    "title": "Philip II Reigns Alone",
+    "body": "Louis VII has died. Philip II, who was crowned during his father’s lifetime, now reigns alone.",
+    "use": "Render only on confirmed sole kingship after the compatible death. No selected day appears in the copy."
+  },
+  "alternate_outcome": {
+    "case": "philip_predeceases_louis",
+    "reason": "The king already crowned alongside Louis cannot be confirmed as his successor.",
+    "notice": "SUPPRESS",
+    "effects": [],
+    "new_ruler": null
+  },
+  "scenarios": [
+    {
+      "name": "april_opening",
+      "completed_rounds": 0,
+      "compatible": true,
+      "facts": [
+        null,
+        null
+      ],
+      "expect": [
+        "HOLD",
+        "HOLD"
+      ],
+      "expect_notice": false
+    },
+    {
+      "name": "round_one_premature_claim",
+      "completed_rounds": 1,
+      "compatible": true,
+      "facts": [
+        true,
+        true
+      ],
+      "expect": [
+        "HOLD",
+        "HOLD"
+      ],
+      "expect_notice": false
+    },
+    {
+      "name": "round_two_boundary_alone",
+      "completed_rounds": 2,
+      "compatible": true,
+      "facts": [
+        null,
+        null
+      ],
+      "expect": [
+        "HOLD",
+        "HOLD"
+      ],
+      "expect_notice": false
+    },
+    {
+      "name": "death_confirmed_sole_kingship_pending",
+      "completed_rounds": 2,
+      "compatible": true,
+      "facts": [
+        true,
+        null
+      ],
+      "expect": [
+        "ELIGIBLE_FOR_REVIEW",
+        "HOLD"
+      ],
+      "expect_notice": false
+    },
+    {
+      "name": "compatible_sole_kingship_round_two",
+      "completed_rounds": 2,
+      "compatible": true,
+      "facts": [
+        true,
+        true
+      ],
+      "expect": [
+        "ELIGIBLE_FOR_REVIEW",
+        "ELIGIBLE_FOR_REVIEW"
+      ],
+      "expect_notice": true
+    },
+    {
+      "name": "late_compatible_sole_kingship",
+      "completed_rounds": 3,
+      "compatible": true,
+      "facts": [
+        true,
+        true
+      ],
+      "expect": [
+        "ELIGIBLE_FOR_REVIEW",
+        "ELIGIBLE_FOR_REVIEW"
+      ],
+      "expect_notice": true
+    },
+    {
+      "name": "philip_predeceases_louis",
+      "completed_rounds": 2,
+      "compatible": true,
+      "facts": [
+        true,
+        false
+      ],
+      "expect": [
+        "ELIGIBLE_FOR_REVIEW",
+        "SUPPRESS"
+      ],
+      "expect_notice": false
+    },
+    {
+      "name": "incompatible_dynastic_branch",
+      "completed_rounds": 2,
+      "compatible": false,
+      "facts": [
+        true,
+        true
+      ],
+      "expect": [
+        "SUPPRESS",
+        "SUPPRESS"
+      ],
+      "expect_notice": false
+    }
+  ],
+  "native": {
+    "execute": false,
+    "writes": [],
+    "clock_or_callback": null,
+    "title_binding": null,
+    "actor_or_leader_binding": null,
+    "death_effect": null,
+    "localization_and_sink": null,
+    "persistence_or_deduplication": null,
+    "ownership": null
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "a_footprint": {
+    "autosave": "OFF_REPORTED",
+    "cache_at_start": "ABSENT_REPORTED",
+    "log": "TEST_LOCAL_REPORTED",
+    "reported_files": 19992,
+    "saves_at_start": "ABSENT_REPORTED",
+    "scope": "Staged A copy as reported; exact aggregate bytes, manifest scope and executable closure need receiver readback."
+  },
+  "common_map_sha256": {
+    "data/world/maps/base/map_features.tga": "d6964d2bc92323e607d3c8ef971953f536edbe283b96822fe5e38f5302cca676",
+    "data/world/maps/base/map_heights.tga": "7ccb989aee87553242568b56745fc33a1bec495c4398357d8cdcbc350128bde4",
+    "data/world/maps/base/map_regions.tga": "eed30b49f4492f9afbdf032c7d2034bc0a955d015d6fd52ec5fdbf1637c9fa14"
+  },
+  "git_input_pins": {
+    "reports/source36-sync/AUTHORING-INPUTS.json": {
+      "bytes": 364899,
+      "sha256": "3cec7fbead15d6a295019f26f32d3f766e391491e2879408dcc8f28fd647b423"
+    },
+    "reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json": {
+      "bytes": 20526,
+      "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7"
+    },
+    "validation/alpha14-cycle5-interior-height-v1/README.md": {
+      "bytes": 3596,
+      "sha256": "db84e5ffbec30016a57c30ad0f1bde8621fbffa158e13ea76d56d18ad9f2d352"
+    },
+    "validation/alpha14-cycle5-interior-height-v1/interior-witness.json": {
+      "bytes": 1637,
+      "sha256": "9c216afe31b3f4e7b542c8211f034418803d2a5a271bfa820d8c93303b95060a"
+    },
+    "validation/religion-pip-selection-v1/FIXTURE.json": {
+      "bytes": 1102,
+      "sha256": "aea4942e3eaf84717f2239716a3f2c6cca16cc79a93d8361449f19e6a648251e"
+    }
+  },
+  "native": "NOT_RUN",
+  "preferred_order": [
+    "A",
+    "C"
+  ],
+  "schema": "dlva-stuttgart-height-receiver/1",
+  "selected_hgt": "data/world/maps/base/map_heights.hgt",
+  "source": {
+    "commit": "2cf38d1af78cb5a83d06d66503b9d136df51a71a",
+    "ref": "refs/heads/codex/alpha15-source-sync-20261120",
+    "tree": "dcbb23f308f1da0cdbd2286f4d548a2b0673a68c"
+  },
+  "stuttgart": {
+    "A_encoded_height": 522.1875,
+    "C_encoded_height": 484.88836669921875,
+    "C_inverse": {
+      "after_hex": "008c0244",
+      "before_hex": "b671f243",
+      "offset": 59079896
+    },
+    "C_operation": {
+      "after_hex": "b671f243",
+      "before_hex": "008c0244",
+      "offset": 59079896
+    },
+    "C_whole_file_witness_role": "Coordinator-reported MSI in-memory forward and exact inverse. No staged C binary or compiled output was produced.",
+    "C_whole_file_witness_sha256": "85f35588cf335bc542e6f03d3340ddf4cc0e5c5de9082c5a2a9661d934342023",
+    "bottom_xy": [
+      5001,
+      2171
+    ],
+    "context": "Centre plus eight adjacent high-grid nodes.",
+    "hgt_grid": [
+      6801,
+      3081
+    ],
+    "hgt_header_bytes": 8,
+    "offset": 59079896,
+    "top_xy": [
+      5001,
+      909
+    ]
+  },
+  "variants": {
+    "A": {
+      "bytes": 83815532,
+      "sha256": "511ad7797945ef16fe4f440e44d09af7a9d93cea9d2373e0fb9a23542f3962f8",
+      "word_le_hex": "008c0244"
+    },
+    "C": {
+      "bytes": 83815532,
+      "sha256": "013945ceb089b45707cf80af71cda1ff78efdd9141384ef789ecdb302fda9782",
+      "word_le_hex": "b671f243"
+    },
+    "R": {
+      "bytes": 83815532,
+      "sha256": "a2b5d61225fbd84a7dfd981f587cbae921758ccea9084e2e281c49c687821fb6",
+      "word_le_hex": "b671f243"
+    }
+  },
+  "whole_R": "SEPARATE_MAP_WIDE_REVIEW_HELD"
+}

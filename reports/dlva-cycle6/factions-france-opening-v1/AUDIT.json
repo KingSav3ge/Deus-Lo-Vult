@@ -1,0 +1,228 @@
+{
+  "schema": "dlva-france-opening-carrier-audit/1",
+  "base": {
+    "ref": "codex/alpha15-source-sync-20261120",
+    "commit": "2cf38d1af78cb5a83d06d66503b9d136df51a71a",
+    "tree": "dcbb23f308f1da0cdbd2286f4d548a2b0673a68c"
+  },
+  "readset": {
+    "manifest": {
+      "path": "CURRENT-SOURCE-BASELINE.json",
+      "bytes": 78428,
+      "sha256": "cfb5b44438688b9e648977725af41a1926e70f820aa070824d2101d6b21dcaf9"
+    },
+    "providers": {
+      "path": "reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json",
+      "bytes": 20526,
+      "sha256": "7e4933e052833719f7b592e96914d3ced32e4acdfdd3f553f4abc81932baacc7"
+    },
+    "writing": {
+      "path": "docs/CAMPAIGN_1180_WRITING_01.md",
+      "bytes": 21726,
+      "sha256": "9a916e75c9309ee767b35a528f77da6361d4a007b673d0ecf5709f83e1ac610a"
+    },
+    "scene": {
+      "path": "authoring/current-source36/data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+      "bytes": 536290,
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    },
+    "pool": {
+      "path": "authoring/current-source36/data/descr_names.txt",
+      "bytes": 336945,
+      "sha256": "aaa206f0b33063e330add9310e57f66097238ea8ba2dbf42f35ec64301852c0e"
+    },
+    "characters": {
+      "path": "authoring/current-source36/data/descr_character.txt",
+      "bytes": 133823,
+      "sha256": "6f7915f64b903106dc741751b42ff17a73c914dd092b931b53dfd6735f928495"
+    },
+    "traits": {
+      "path": "authoring/current-source36/data/export_descr_character_traits.txt",
+      "bytes": 1082707,
+      "sha256": "aaf8cb02277e35f43809dcf59636b90b9eb17133653b1dd2d4b441f1808e0a7f"
+    },
+    "factions": {
+      "path": "authoring/current-source36/data/descr_sm_factions.txt",
+      "bytes": 82470,
+      "sha256": "438c9523b3b3d6d3cb3a5a9eb27188bdb85db8bafdd8b6d815ccb69f5c3c1fa4"
+    },
+    "regions": {
+      "path": "authoring/current-source36/data/world/maps/base/descr_regions.txt",
+      "bytes": 473920,
+      "sha256": "f7ef914f8dc8a77733356791dc3a00c5ca4cb22a2c545e73f536896cfa51fc82"
+    },
+    "region_map": {
+      "path": "authoring/current-source36/data/world/maps/base/map_regions.tga",
+      "bytes": 15708018,
+      "sha256": "411617c7178f2902503d744585d2e603da745d464da8a2da66c837799924f5e7"
+    },
+    "retained_names": {
+      "path": null,
+      "bytes": 618554,
+      "sha256": "8448a077609696c80354882476df4665de43098d6fa4fe8d82ecf4c196dbd83d"
+    }
+  },
+  "map_lfs_pointer_blob": "078319da4b69faa78ee561858b0dae9a78516235",
+  "historical_opening": "1180-04-14 Julian",
+  "source_opening": "Summer 1180 / timescale 0.50",
+  "scene_paris": {
+    "settlement": "Paris",
+    "region": "Ile_de_France_Province",
+    "game_xy": [
+      2378,
+      1082
+    ],
+    "marker_rgb": [
+      0,
+      0,
+      0
+    ],
+    "orthogonal_region_rgb": [
+      124,
+      106,
+      198
+    ]
+  },
+  "france": {
+    "actors": 22,
+    "leaders": 1,
+    "heirs": 0,
+    "family_rows": 0,
+    "role_models": {
+      "leader": "france_king",
+      "heir": "northern_general"
+    },
+    "seat_of_power_source_triggers": [
+      {
+        "id": "Seat_of_Power_france_01",
+        "line": 18816
+      },
+      {
+        "id": "Seat_of_Power_france_02a",
+        "line": 18826
+      },
+      {
+        "id": "Seat_of_Power_france_02b",
+        "line": 18836
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "person_id": "louis_vii",
+      "historical_role": "senior_king",
+      "display_name": "Louis VII",
+      "candidate_given_name_token": "Louis",
+      "possible_carrier": {
+        "faction": "france",
+        "name_token": "Alain",
+        "scene_line": 3401,
+        "byte_offset": 48988,
+        "header": {
+          "bytes": 70,
+          "sha256": "a6b699c95aca2170cefcdfc6b5d7621213fad3e73195836bd038901a36316527"
+        },
+        "actor_record": {
+          "bytes": 126,
+          "sha256": "9485afb0e3dea674857ef0f866a194ebadbd8d2eda57fee865a8d808dab64bf1"
+        }
+      },
+      "source_binding": null,
+      "runtime_actor_id": null
+    },
+    {
+      "person_id": "philippe_ii",
+      "historical_role": "crowned_junior_king",
+      "display_name": "Philippe II (Philip Augustus)",
+      "candidate_given_name_token": "Philippe",
+      "historical_age_at_april_opening": 14,
+      "possible_carrier": null,
+      "source_binding": null,
+      "runtime_actor_id": null
+    }
+  ],
+  "alain_occurrences": [
+    {
+      "faction": "jerusalem",
+      "name_token": "Alain",
+      "scene_line": 2367,
+      "byte_offset": 34464,
+      "header": {
+        "bytes": 69,
+        "sha256": "62cd42d8023b56c93af892d94a17aaab052bcaeaf5fb334055f6f84c9cf7a5fc"
+      }
+    },
+    {
+      "faction": "france",
+      "name_token": "Alain",
+      "scene_line": 3401,
+      "byte_offset": 48988,
+      "header": {
+        "bytes": 70,
+        "sha256": "a6b699c95aca2170cefcdfc6b5d7621213fad3e73195836bd038901a36316527"
+      }
+    },
+    {
+      "faction": "brittany",
+      "name_token": "Alain",
+      "scene_line": 30649,
+      "byte_offset": 530186,
+      "header": {
+        "bytes": 70,
+        "sha256": "f4c8243d637913d40ebfd0687806e86ebc2fe5c8a68d80c16b5d2673c9cc2857"
+      }
+    },
+    {
+      "faction": "toulouse",
+      "name_token": "Alain",
+      "scene_line": 30704,
+      "byte_offset": 531085,
+      "header": {
+        "bytes": 69,
+        "sha256": "5b9caa6d1e846afa234ac2cf00dc19a1b31ebbb6d96139ab1a750e81f6f25657"
+      }
+    },
+    {
+      "faction": "tripoli",
+      "name_token": "Alain",
+      "scene_line": 31037,
+      "byte_offset": 536029,
+      "header": {
+        "bytes": 69,
+        "sha256": "17177e435a33eb154eb7942d3e3b3b6ff5c03dd7298fc6b1dbbf3f476a3049fb"
+      }
+    }
+  ],
+  "opening_historical_name_actor_matches": [],
+  "given_and_surname_pool_counts": {
+    "Alain": 1,
+    "Louis": 5,
+    "Philippe": 1,
+    "Philip": 5,
+    "Phillip": 0,
+    "Capet": 1
+  },
+  "retained_caption_counts": {
+    "Alain": 1,
+    "Louis": 7,
+    "Philippe": 2,
+    "Philip": 7,
+    "Phillip": 2,
+    "Capet": 1,
+    "Louis VII": 0,
+    "Philippe II": 0,
+    "Auguste": 0
+  },
+  "campaigns_join": {
+    "path": "docs/CAMPAIGN_1180_WRITING_01.md",
+    "historical_roles_only": true,
+    "death_date_precision": "September 1180 month",
+    "same_cycle_receiver_review": null
+  },
+  "held": {
+    "effective_name_or_title_rendering": null,
+    "junior_crown_slot": null,
+    "succession_trigger": null
+  },
+  "active_edits": 0
+}
