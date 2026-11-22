@@ -298,17 +298,19 @@ def delta_words(layer, entries):
     return edits
 
 
-def verify_delta_postimage(path, postimage, edits):
+def verify_delta_postimage(path, postimage, edits, *, sample_offsets=()):
     layer = path.name
     header, size, stride = layer_layout(layer)
     require(path.is_file() and not path.is_symlink(), f"Missing regular layer {layer}")
     require(digest(postimage), f"Expected exact candidate postimage SHA-256: {layer}")
     before, after = sha256(header), sha256(header)
+    wanted = set(sample_offsets)
+    samples = {}
     with path.open("rb") as f:
         require(os.fstat(f.fileno()).st_size == size and f.read(len(header)) == header,
                 f"Size, dimensions or origin differs: {layer}")
-        # The size is fixed. Hash unchanged gaps in chunks and substitute only declared words.
-        for offset in (*sorted(edits), size):
+        # Sample from the same byte stream used for both hashes.
+        for offset in (*sorted(edits.keys() | wanted), size):
             while f.tell() < offset:
                 count = min(offset - f.tell(), 1024 * 1024)
                 raw = f.read(count)
@@ -316,13 +318,58 @@ def verify_delta_postimage(path, postimage, edits):
                 before.update(raw)
                 after.update(raw)
             if offset != size:
-                xy, old, new = edits[offset]
-                require(f.read(stride) == old, f"Preimage word differs: {layer} {xy}")
-                before.update(old)
-                after.update(new)
+                raw = f.read(stride)
+                require(len(raw) == stride, f"Incomplete base word: {layer}")
+                revised = raw
+                if offset in edits:
+                    xy, old, revised = edits[offset]
+                    require(raw == old, f"Preimage word differs: {layer} {xy}")
+                if offset in wanted:
+                    samples[offset] = raw
+                before.update(raw)
+                after.update(revised)
         require(not f.read(1), f"Trailing bytes in base layer: {layer}")
     require(before.hexdigest() == PINS[layer], f"Delta base SHA-256 differs: {layer}")
     require(after.hexdigest() == postimage, f"Delta postimage SHA-256 differs: {layer}")
+    return samples
+
+
+def hgt_neighbor_steps(path, postimage, edits):
+    """Measure absolute encoded height steps on the eight-neighbor delta halo."""
+    w, h = SHAPES[HGT]
+    header, _, stride = layer_layout(HGT)
+    replacements = {xy: new for xy, _, new in edits.values()}
+    edges = set()
+    for x, y in replacements:
+        for a in range(max(0, x-1), min(w, x+2)):
+            for b in range(max(0, y-1), min(h, y+2)):
+                if (a, b) != (x, y):
+                    edges.add(tuple(sorted(((x, y), (a, b)))))
+    points = set(replacements)
+    points.update(point for edge in edges for point in edge)
+    offsets = {xy: len(header) + stride*(w*xy[1] + xy[0]) for xy in points}
+    words = verify_delta_postimage(path, postimage, edits, sample_offsets=offsets.values())
+    heights = {}
+    for xy in row_major(points):
+        word = words[offsets[xy]]
+        values = struct.unpack("<f", word)[0], struct.unpack("<f", replacements.get(xy, word))[0]
+        require(all(map(math.isfinite, values)), f"Non-finite HGT height in delta or halo: {xy}")
+        heights[xy] = values
+    steps = {}
+    for edge in sorted(edges):
+        first, second = edge
+        steps[edge] = tuple(abs(a-b) for a, b in zip(heights[first], heights[second]))
+
+    def maximum(metric):
+        edge = max(steps, key=lambda pair: metric(*steps[pair]))
+        return {"value": metric(*steps[edge]), "edge_raw_xy": [list(xy) for xy in edge]}
+
+    return {"units": "absolute_hgt_height_difference", "neighborhood": "eight_connected",
+            "edge_count": len(steps), "halo_node_count": len(points) - len(replacements),
+            "raster_boundary_clipped": any(x in (0, w-1) or y in (0, h-1) for x, y in replacements),
+            "max_before": maximum(lambda before, after: before),
+            "max_after": maximum(lambda before, after: after),
+            "max_after_minus_before": maximum(lambda before, after: after-before)}
 
 
 def incident_tiles(x, y):
@@ -344,9 +391,13 @@ def check_height_delta(root, proposal, review_pin, eligible, blocked):
     for layer, spec in sorted(layers.items()):
         require(spec["before_sha256"] == PINS[layer], f"Wrong declared delta preimage: {layer}")
         edits = delta_words(layer, spec["changes"])
-        verify_delta_postimage(root / BASE / layer, spec["after_sha256"], edits)
+        path = root / BASE / layer
         checked_layers[layer] = {"changed_nodes": len(edits), "before_sha256": PINS[layer],
                                  "after_sha256": spec["after_sha256"]}
+        if layer == HGT:
+            checked_layers[layer]["neighbor_steps"] = hgt_neighbor_steps(path, spec["after_sha256"], edits)
+        else:
+            verify_delta_postimage(path, spec["after_sha256"], edits)
         for xy, _, _ in (edits[offset] for offset in sorted(edits)):
             collisions = [{"xy": list(tile), "reasons": blocked.get(tile, ["outside_reviewed_core"])}
                           for tile in row_major(incident_tiles(*xy) - eligible)]
