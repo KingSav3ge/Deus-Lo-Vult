@@ -1,0 +1,89 @@
+{
+  "authoring": {
+    "claim_visibility": "UNAVAILABLE_ORIGINAL_ONLY_STAGING",
+    "commit": "8079f566fe93ee0f70c354c80587a3a2ba2e2dee",
+    "ref": "refs/heads/codex/alpha1-playable-batch2-20261120",
+    "topic": "codex/systems-next-guild-binding-20261120",
+    "tree": "7b1cbedb9c97edefe30032c5796eedfcf7cb2c0b"
+  },
+  "inputs": {
+    "admissions.json": {
+      "bytes": 7083,
+      "git_commit": "8079f566fe93ee0f70c354c80587a3a2ba2e2dee",
+      "path": "integration/playable-delta-assembly-v1/SUCCESSOR-OVERLAY-ADMISSIONS.json",
+      "sha256": "925adcac9ab56a2645edd34a5788f51dc767469cdd109953a6b96b4efa116de7"
+    },
+    "crosswalk.json": {
+      "bytes": 1096498,
+      "git_commit": "8079f566fe93ee0f70c354c80587a3a2ba2e2dee",
+      "path": "RUNTIME-REGION-CROSSWALK.json",
+      "sha256": "2ff14bfaf732423d78d0412df0fca894049aa1274f654e8a6745570bf5db5283"
+    },
+    "descr_regions.txt": {
+      "bytes": 473920,
+      "git_commit": "8079f566fe93ee0f70c354c80587a3a2ba2e2dee",
+      "path": "authoring/current-source36/data/world/maps/base/descr_regions.txt",
+      "sha256": "f7ef914f8dc8a77733356791dc3a00c5ca4cb22a2c545e73f536896cfa51fc82"
+    },
+    "descr_strat.txt": {
+      "bytes": 536290,
+      "git_commit": "8079f566fe93ee0f70c354c80587a3a2ba2e2dee",
+      "path": "authoring/current-source36/data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+      "sha256": "afd192ccb19fcbd810ff0eaf3513cb812f8f6995b484611030cb7a4406643a22"
+    },
+    "english-captions.txt": {
+      "bytes": 488162,
+      "git_commit": "8079f566fe93ee0f70c354c80587a3a2ba2e2dee",
+      "path": "authoring/current-source36/data/text/english/imperial_campaign_regions_and_settlement_names.txt",
+      "sha256": "337ee8d41b944c7f2d7d692107545eb3c22705db0ce3f74a467415f98e253080"
+    },
+    "lookup.txt": {
+      "bytes": 78040,
+      "git_commit": "8079f566fe93ee0f70c354c80587a3a2ba2e2dee",
+      "path": "profiles/1180-observed/payload/data/world/maps/campaign/imperial_campaign/descr_regions_and_settlement_name_lookup.txt",
+      "sha256": "a1aefc00b8fa17268603ccc5963e9bae7790b110e6e434d188465d17905d3d53"
+    },
+    "root-captions.txt": {
+      "bytes": 488750,
+      "git_commit": "8079f566fe93ee0f70c354c80587a3a2ba2e2dee",
+      "path": "authoring/current-source36/data/text/imperial_campaign_regions_and_settlement_names.txt",
+      "sha256": "041722ba2f5180ff623d2aa45241bfaddc43f3073bfc8f414d0990356dfbae37"
+    }
+  },
+  "native_changes_installed": false,
+  "runtime": {
+    "after": {
+      "bytes": 69217,
+      "sha256": "9cac7d23982979ea5041b28e0345e426a381250ac62b3841fe0fb07676044463"
+    },
+    "before": {
+      "bytes": 69214,
+      "sha256": "8f30876787edab90603b40b52ffc16c01147128442dc88c5e081835a9667a438"
+    },
+    "counter": "hanseatic_constructed = 0",
+    "event": "SettlementTurnStart",
+    "fixture_file": "batch2-export_descr_guilds.txt",
+    "guild_actions": [
+      "s 3",
+      "a 3"
+    ],
+    "legacy_caption": "KOENIGSBERG",
+    "migration": "Match the already-installed Aarhus-corrected postimage. Stage the next one-file replacement separately. The inverse restores that same Batch 2 postimage.",
+    "new_key": "Konigsberg",
+    "offset_zero_based": 48372,
+    "old_key": "Bisleda",
+    "reference": "Batch 2 successor overlay guild after pin and coordinator-reported deployed parity",
+    "stable_id": 226,
+    "target": "data/export_descr_guilds.txt",
+    "trigger_id": "0286_Hanseatic_Control_Bisleda"
+  },
+  "schema": "dlva-hanseatic-konigsberg-trigger/1",
+  "tests": {
+    "calendar": "HELD_NO_VERIFIED_NATIVE_FOUR_TURN_MECHANISM",
+    "failures": 0,
+    "focused_passed": 7,
+    "forward_reverse": "PASS_EXACT_BYTES",
+    "native": "NOT_RUN",
+    "skips": 0
+  }
+}
