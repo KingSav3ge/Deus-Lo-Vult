@@ -76,9 +76,11 @@ def build(root,output, *, campaigns_scene=None, campaigns_pin=None, opening_refe
     root=Path(root).resolve();output=Path(output).resolve()
     current_authoring.require(not output.exists(),'Fresh output directory required')
     current_authoring.require(root not in output.parents and output not in root.parents,'Output must be outside source input tree')
-    result=current_authoring.verify(root);_,_,manifest=current_authoring.load(root)
-    names={r['repository_path'] for r in manifest['files'].values()}|{current_authoring.MANIFEST,'PACKAGE-CONTENTS.json'}
-    bodies={n:current_authoring.path(root,n).read_bytes() for n in names}
+    result = current_authoring.verify(root)
+    _, manifest, selected, _ = current_authoring.inspect(root)
+    bodies = {manifest['files'][name]['repository_path']: raw for name, raw in selected.items()}
+    for name in (current_authoring.MANIFEST, 'PACKAGE-CONTENTS.json'):
+        bodies[name] = current_authoring.path(root, name).read_bytes()
     delta_name, delta, route = render_opening_delta(
         bodies, campaigns_scene=campaigns_scene, campaigns_pin=campaigns_pin,
         opening_reference=opening_reference)

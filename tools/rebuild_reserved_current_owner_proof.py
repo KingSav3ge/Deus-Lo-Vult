@@ -1,6 +1,7 @@
 """Rebuild source-only reserved-key evidence from published main and current bytes."""
 from pathlib import Path
 import argparse,hashlib,importlib.util,json,subprocess,tempfile
+import current_authoring
 
 ROOT=Path(__file__).resolve().parents[1]
 def need(ok,msg):
@@ -37,7 +38,11 @@ def build(root):
     with tempfile.TemporaryDirectory(prefix='dlva-rebuild-reserved-')as tmp:
         view=Path(tmp)/'logical';view.mkdir()
         for n,row in main['files'].items():
-            src=root/row['repository_path'];raw=src.read_bytes();need(not raw.startswith(b'version https://git-lfs'),'resolved public source required')
+            if n == current_authoring.ARTWORK_DESCRIPTOR:
+                raw = current_authoring.historical_culture_descriptor(root)
+            else:
+                raw = (root / row['repository_path']).read_bytes()
+            need(not raw.startswith(b'version https://git-lfs'), 'resolved public source required')
             dest=view/n;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
         for n in ['tools/reserved_native_current_owner_v2.py',api.CONTRACT,c['component']['path']]:
             dest=view/n;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes((root/n).read_bytes())

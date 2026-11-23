@@ -1,6 +1,6 @@
 """Resolve the single selected authoring profile; never fall back to root data."""
 from pathlib import Path,PurePosixPath
-import hashlib,importlib.util,json,re,shutil,subprocess,sys,tempfile
+import hashlib,importlib.util,json,os,re,shutil,subprocess,sys,tempfile
 
 ID='dlva-authoring-source36-sync-20261113'
 PROFILE='authoring/current-source36'
@@ -96,6 +96,67 @@ def resolve(root,logical,record):
     require(pin(raw)=={k:record[k] for k in ['bytes','sha256']},'Current source body mismatch: '+logical)
     return raw
 
+ARTWORK_DESCRIPTOR = 'data/descr_cultures.txt'
+
+# Exact private-source artwork from 4a09d73d0552e8aa9d9a30ae890748247baa4d33.
+ARTWORK_DESCRIPTOR_POST = {'bytes': 21842, 'sha256': '63a4e3a1538b1a39d907a0952be3b0eb72ef383cc0690c840ea59f8cef922d84'}
+ARTWORK_SIDECARS = {
+    'data/ui/mesoamerican/cities/dlva_maya_village.tga': {'bytes': 17348, 'sha256': '9a57dd3bfe1490792c7f43ea481a1fbe7e3bef9c2b84a00e0f701e0e7a7e4a84'},
+    'data/ui/middle_eastern/cities/dlva_middle_eastern_large_town.tga': {'bytes': 15906, 'sha256': '3a757ea407595cc1197878318610fba0c2c116826616c91aeee5fa6106989ec0'},
+    'data/ui/middle_eastern/cities/dlva_middle_eastern_town.tga': {'bytes': 15371, 'sha256': 'fec7e2479bfc2d0276e44c74e21367240d1f82b2dfbb780308632a6ec49702a8'},
+    'data/ui/middle_eastern/cities/dlva_nile_village.tga': {'bytes': 15296, 'sha256': '431acdd583902545dcafe1c350db190c99a6321d97bab7e99f609a2b042e127b'},
+    'data/ui/northern_european/cities/dlva_northern_european_city.tga': {'bytes': 15022, 'sha256': 'd785e7c2d102f2e87a7d5d62c2776386c3c58216d9c63e1d3e0b7559a7c6d13d'},
+    'data/ui/southern_european/cities/dlva_southern_european_city.tga': {'bytes': 14466, 'sha256': '84da928dd67a15961620eb56dc8c2a68e119cc8505fc4fe353e41d1d628a167e'},
+    'data/ui/southern_european/cities/graeco-roman_large_town.tga': {'bytes': 14973, 'sha256': 'c967f80a7e66f2e0e68f6e9d3df7f97352ea1ced694a6d71533653add1ae060c'},
+    'data/ui/southern_european/cities/graeco-roman_town.tga': {'bytes': 14547, 'sha256': 'cf96028597637722fcd68cb4242f15ef36627ac2e7c97b52d3d86e61ae9d2ddf'},
+    'data/ui/southern_european/cities/graeco-roman_village.tga': {'bytes': 14212, 'sha256': '7ee61bc4197b06f5effd7486d69b1e261b0baf7e457a049d746986b54907a026'},
+    'data/ui/unit_info/brittany/ne_bodyguard_info.tga': {'bytes': 213964, 'sha256': '77522683adbb7f2dd34d3b99e12cbe82e2823a2144ccbdfea4669a9592a53bed'},
+}
+ARTWORK_DESCRIPTOR_ROWS = (
+    (44, b'\tcard\t\t\t\tdata/ui/southern_european/cities/graeco-roman_city.tga\r\n', b'\tcard\t\t\t\tdata/ui/southern_european/cities/dlva_southern_european_city.tga\r\n'),
+    (124, b'\tcard\t\t\t\tdata/ui/southern_european/cities/graeco-roman_city.tga\r\n', b'\tcard\t\t\t\tdata/ui/northern_european/cities/dlva_northern_european_city.tga\r\n'),
+    (174, b'\tcard\t\t\t\tdata/ui/middle_eastern/cities/middle_eastern-egyptian_village.tga\r\n', b'\tcard\t\t\t\tdata/ui/mesoamerican/cities/dlva_maya_village.tga\r\n'),
+    (379, b'\tcard\t\t\t\tdata/ui/middle_eastern/cities/middle_eastern-egyptian_village.tga\r\n', b'\tcard\t\t\t\tdata/ui/middle_eastern/cities/dlva_nile_village.tga\r\n'),
+    (384, b'\tcard\t\t\t\tdata/ui/middle_eastern/cities/middle_eastern-egyptian_village.tga\r\n', b'\tcard\t\t\t\tdata/ui/middle_eastern/cities/dlva_nile_village.tga\r\n'),
+    (389, b'\tcard\t\t\t\tdata/ui/middle_eastern/cities/middle_eastern-egyptian_town.tga\r\n', b'\tcard\t\t\t\tdata/ui/middle_eastern/cities/dlva_middle_eastern_town.tga\r\n'),
+    (399, b'\tcard\t\t\t\tdata/ui/middle_eastern/cities/middle_eastern-egyptian_large_town.tga\r\n', b'\tcard\t\t\t\tdata/ui/middle_eastern/cities/dlva_middle_eastern_large_town.tga\r\n'),
+)
+
+
+def historical_culture_descriptor(root, record=None):
+    """Validate the exact checkout sidecars and return only the frozen descriptor."""
+    if record is None:
+        root, _, manifest = load(root)
+        record = manifest['files'][ARTWORK_DESCRIPTOR]
+    sidecar_paths = [path(root, f'{PROFILE}/{name}') for name in ARTWORK_SIDECARS]
+    checkout_sidecars = any(p.exists() for p in sidecar_paths)
+    if not checkout_sidecars and (root / '.git').exists():
+        tracked = subprocess.run(
+            ['git', '-C', str(root), 'ls-tree', '-r', '-z', 'HEAD', '--',
+             *(str(p.relative_to(root)) for p in sidecar_paths)],
+            capture_output=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'})
+        require(tracked.returncode == 0, 'Cannot verify checkout artwork inventory')
+        require(not tracked.stdout, 'Missing tracked artwork sidecars')
+    if not checkout_sidecars:
+        return resolve(root, ARTWORK_DESCRIPTOR, record)
+
+    for name, expected in ARTWORK_SIDECARS.items():
+        provider = path(root, f'{PROFILE}/{name}')
+        require(provider.is_file(), 'Missing tracked artwork sidecar: ' + name)
+        resolve(root, name, {'repository_path': f'{PROFILE}/{name}', **expected})
+    after = resolve(root, ARTWORK_DESCRIPTOR, {
+        'repository_path': record['repository_path'], **ARTWORK_DESCRIPTOR_POST})
+    rows = after.splitlines(keepends=True)
+    for number, before_row, after_row in ARTWORK_DESCRIPTOR_ROWS:
+        index = number - 1
+        require(index < len(rows) and rows[index] == after_row, 'Artwork descriptor row differs')
+        rows[index] = before_row
+    before = b''.join(rows)
+    require(pin(before) == {field: record[field] for field in ('bytes', 'sha256')},
+            'Historical artwork descriptor inverse differs')
+    return before
+
+
 def inspect(root):
     root,metadata,manifest=load(root);files=manifest['files'];logical=set(files)
     require(len({n.casefold() for n in logical})==len(logical),'Casefold logical source collision')
@@ -105,10 +166,14 @@ def inspect(root):
     for p in path(root,PROFILE+'/data').rglob('*'):
         require(not p.is_symlink(),'Symlink in selected profile')
         if p.is_file():actual.add(p.relative_to(root/PROFILE).as_posix())
-    require(actual==data_names,'Extra/missing/mixed file in selected source profile')
+    require(actual in (data_names, data_names | ARTWORK_SIDECARS.keys()),
+            'Extra/missing/mixed file in selected source profile')
     payload={}
     for n,record in files.items():
-        raw=resolve(root,n,record)
+        if n == ARTWORK_DESCRIPTOR:
+            raw = historical_culture_descriptor(root, record)
+        else:
+            raw = resolve(root,n,record)
         if n in data_names:require(pin(raw)==expected[n],'Native manifest disagreement: '+n)
         payload[n]=raw
     scene=payload[SCENE]

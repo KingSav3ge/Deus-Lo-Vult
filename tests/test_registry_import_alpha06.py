@@ -21,6 +21,9 @@ PROFILE = 'authoring/current-source36'
 HISTORICAL_TEST = 'tests/test_registry_import.py'
 HISTORICAL_PIN = {'bytes': 6740, 'sha256': '34f85561b51ca6ca3125466f81d570f0d9e4538e845f55feb26839e9faa6596e'}
 REFERENCE = 'references/alpha06/ALPHA05-NATIVE-PINS.json'
+_authoring_spec = importlib.util.spec_from_file_location('alpha06_authoring_api', ROOT / 'tools/current_authoring.py')
+authoring = importlib.util.module_from_spec(_authoring_spec)
+_authoring_spec.loader.exec_module(authoring)
 REFERENCE_PIN = {'bytes': 72768, 'sha256': '150da0b6eb0ce35531065031acaf504c6f8b22b7aff38bc52b934f00431d9a24'}
 DISPATCH = {'baseline': SOURCE70, 'contract': 'CURRENT-ITERATION.json', 'label': 'Alpha 0.6', 'schema': 'dlva-alpha06-source-dispatch/1'}
 ADDITIONS = {
@@ -40,7 +43,10 @@ def pin(raw):
 def checked(root, name, expected):
     path = root / name
     need(not path.is_symlink() and path.resolve().is_relative_to(root), 'Registry source path differs: ' + name)
-    raw = path.read_bytes()
+    if name == f'{PROFILE}/{authoring.ARTWORK_DESCRIPTOR}':
+        raw = authoring.historical_culture_descriptor(root)
+    else:
+        raw = path.read_bytes()
     need(pin(raw) == expected, 'Registry source pin differs: ' + name)
     return raw
 
@@ -73,7 +79,7 @@ class CurrentRegistrySafety(legacy.RegistrySafety):
         for name, expected in ADDITIONS.items():
             self.assertEqual(pin((ROOT / PROFILE / name).read_bytes()), expected)
         for name in sorted(declared)[:5]:
-            raw = (data_dir / name).read_bytes()
+            raw = checked(ROOT, f'{PROFILE}/data/{name}', approved[f'data/{name}'])
             self.assertFalse(raw.startswith(b'version https://git-lfs'))
             self.assertEqual(hashlib.sha256(raw).hexdigest(), declared[name], name)
 

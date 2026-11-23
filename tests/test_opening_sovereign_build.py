@@ -70,6 +70,13 @@ class OpeningSovereignBuildTests(unittest.TestCase):
                                  terrain["composition_input"])
                 self.assertFalse((output / export.TERRAIN_TARGET).exists())
             self.assertEqual(rebuilt["terrain_delta"], terrain)
+            authoring = export.current_authoring
+            descriptor = Path(authoring.PROFILE) / authoring.ARTWORK_DESCRIPTOR
+            for output in (first, second):
+                self.assertEqual(authoring.pin((output / descriptor).read_bytes())["sha256"],
+                                 "a44550e5876af8bdbb494c21ecf960adbf232767f76fa0dce73d7674af8aee53")
+                self.assertTrue(all(not (output / authoring.PROFILE / name).exists()
+                                    for name in authoring.ARTWORK_SIDECARS))
             self.assertEqual(
                 {p.relative_to(first).as_posix() for p in (first / "runtime-delta").rglob("*") if p.is_file()},
                 {route["staged_provider"], terrain_path},
@@ -134,6 +141,36 @@ class OpeningSovereignBuildTests(unittest.TestCase):
         duplicate = b"character\tManouil Komnenos, general, male, age 20, x 1, y 2\n"
         with self.assertRaisesRegex(ValueError, "collides"):
             self.compose(self.scene[:end] + duplicate + self.scene[end:])
+
+    def test_confirmed_sidecars_are_excluded_and_checked(self):
+        authoring = export.current_authoring
+        _, _, manifest = authoring.load(ROOT)
+        record = manifest["files"][authoring.ARTWORK_DESCRIPTOR]
+        frozen = authoring.historical_culture_descriptor(ROOT, record)
+        expected = "a44550e5876af8bdbb494c21ecf960adbf232767f76fa0dce73d7674af8aee53"
+        self.assertEqual(authoring.pin(frozen)["sha256"], expected)
+        if not (ROOT / authoring.PROFILE / next(iter(authoring.ARTWORK_SIDECARS))).is_file():
+            return  # An already-exported frozen selection has no sidecars.
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in (*authoring.ARTWORK_SIDECARS, authoring.ARTWORK_DESCRIPTOR):
+                relative = Path(authoring.PROFILE) / name
+                target = root / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes((ROOT / relative).read_bytes())
+            self.assertEqual(authoring.historical_culture_descriptor(root, record), frozen)
+            for name in (next(iter(authoring.ARTWORK_SIDECARS)), authoring.ARTWORK_DESCRIPTOR):
+                with self.subTest(name=name):
+                    target = root / authoring.PROFILE / name
+                    exact = target.read_bytes()
+                    target.write_bytes(exact[:-1] + bytes([exact[-1] ^ 1]))
+                    with self.assertRaisesRegex(ValueError, "Current source body mismatch"):
+                        authoring.historical_culture_descriptor(root, record)
+                    target.write_bytes(exact)
+            target = root / authoring.PROFILE / next(iter(authoring.ARTWORK_SIDECARS))
+            target.rename(root / "held-artwork")
+            with self.assertRaisesRegex(ValueError, "Missing tracked artwork sidecar"):
+                authoring.historical_culture_descriptor(root, record)
 
     def test_terrain_refuses_a_different_selected_raster(self):
         before = bytearray((ROOT / export.TERRAIN_PROVIDER).read_bytes())
