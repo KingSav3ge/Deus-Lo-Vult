@@ -49,7 +49,31 @@ class OpeningSovereignBuildTests(unittest.TestCase):
             self.assertEqual((first / sovereign.PROVIDER).read_bytes(), self.scene)
             self.assertFalse((first / sovereign.TARGET).exists())
             # Regenerating from the first export must select the authoritative layer again.
-            self.assertEqual(export.build(first, second)["runtime_delta"], route)
+            rebuilt = export.build(first, second)
+            self.assertEqual(rebuilt["runtime_delta"], route)
+            terrain = receipt["terrain_delta"]
+            terrain_path = f"runtime-delta/{export.TERRAIN_TARGET}"
+            self.assertEqual(terrain["staged_provider"], terrain_path)
+            self.assertEqual(terrain["retained_source_provider"], export.TERRAIN_PROVIDER)
+            self.assertEqual(terrain["composition_input"], {
+                "bytes": 62861661,
+                "sha256": "3b008c4ad368fc80cfa67d5377d9a5925c835244f99004591423728de92f80be",
+            })
+            self.assertEqual(terrain["built_postimage"], {
+                "bytes": 62861661,
+                "sha256": "da124766f480222f769ef63ccf4b911936acf7beb689e6a9c9328034a7640795",
+            })
+            for output in (first, second):
+                self.assertEqual(export.current_authoring.pin((output / terrain_path).read_bytes()),
+                                 terrain["built_postimage"])
+                self.assertEqual(export.current_authoring.pin((output / export.TERRAIN_PROVIDER).read_bytes()),
+                                 terrain["composition_input"])
+                self.assertFalse((output / export.TERRAIN_TARGET).exists())
+            self.assertEqual(rebuilt["terrain_delta"], terrain)
+            self.assertEqual(
+                {p.relative_to(first).as_posix() for p in (first / "runtime-delta").rglob("*") if p.is_file()},
+                {route["staged_provider"], terrain_path},
+            )
             self.assertEqual((second / route["staged_provider"]).read_bytes(), file.read_bytes())
             with self.assertRaisesRegex(ValueError, "Fresh output"):
                 export.build(ROOT, first)
@@ -110,6 +134,12 @@ class OpeningSovereignBuildTests(unittest.TestCase):
         duplicate = b"character\tManouil Komnenos, general, male, age 20, x 1, y 2\n"
         with self.assertRaisesRegex(ValueError, "collides"):
             self.compose(self.scene[:end] + duplicate + self.scene[end:])
+
+    def test_terrain_refuses_a_different_selected_raster(self):
+        before = bytearray((ROOT / export.TERRAIN_PROVIDER).read_bytes())
+        before[-1] ^= 1
+        with self.assertRaisesRegex(ValueError, "source raster"):
+            export.render_terrain_delta(ROOT, {export.TERRAIN_PROVIDER: before})
 
     def test_provider_mismatch_refuses_without_using_root_data(self):
         bodies = dict(self.bodies)

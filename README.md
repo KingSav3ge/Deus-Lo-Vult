@@ -72,6 +72,10 @@ not selected. No new description key is invented.
 
 Build a fresh source-only export with
 `python -B tools/export_current_authoring_source.py --root . --output-new ABSENT_DIRECTORY`.
+The default export emits the Guadalcanal correction at
+`runtime-delta/data/world/maps/base/map_ground_types.tga`. The
+`terrain_delta` receipt pins the selected input and corrected export.
+The retained source raster continues to support historical checks.
 It reads this active profile and does not build/install a full mod.
 
 Run `python -B tools/verify_current.py --root .` and

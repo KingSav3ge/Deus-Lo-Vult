@@ -1,15 +1,18 @@
 """Build a fresh source-only authoring export from the selected current profile.
 
-Compile the selected opening sovereign into a separate one-file runtime delta.
+Compile the selected opening sovereign and Guadalcanal terrain into runtime deltas.
 No full mod, engine, installed tree, preference, or save is assembled.
 """
 from pathlib import Path
-import argparse,json
+import argparse,json,runpy
 import current_authoring
 import opening_sovereign
 
 TARGET_MAP = "reports/source36-sync/RUNTIME-TARGET-PROVIDER-MAP.json"
 DELTA_DIR = "runtime-delta"
+TERRAIN_TARGET = "data/world/maps/base/map_ground_types.tga"
+TERRAIN_PROVIDER = f"{current_authoring.PROFILE}/{TERRAIN_TARGET}"
+TERRAIN_REPLAY = "integration/iberia-phase1-guadalcanal-ground-v1/replay.py"
 
 
 def render_opening_delta(bodies, *, campaigns_scene=None, campaigns_pin=None,
@@ -52,6 +55,23 @@ def render_opening_delta(bodies, *, campaigns_scene=None, campaigns_pin=None,
     return relative, result, receipt
 
 
+def render_terrain_delta(root, bodies):
+    source = bodies[TERRAIN_PROVIDER]
+    recipe = runpy.run_path(str(current_authoring.path(root, TERRAIN_REPLAY)))
+    result = recipe["replay"](source)
+    current_authoring.require(recipe["replay"](result, inverse=True) == source,
+                              "Guadalcanal terrain inverse differs")
+    relative = f"{DELTA_DIR}/{TERRAIN_TARGET}"
+    return relative, result, {
+        "authority": TERRAIN_REPLAY,
+        "runtime_target": TERRAIN_TARGET,
+        "staged_provider": relative,
+        "retained_source_provider": TERRAIN_PROVIDER,
+        "composition_input": current_authoring.pin(source),
+        "built_postimage": current_authoring.pin(result),
+    }
+
+
 def build(root,output, *, campaigns_scene=None, campaigns_pin=None, opening_reference=None):
     root=Path(root).resolve();output=Path(output).resolve()
     current_authoring.require(not output.exists(),'Fresh output directory required')
@@ -62,21 +82,25 @@ def build(root,output, *, campaigns_scene=None, campaigns_pin=None, opening_refe
     delta_name, delta, route = render_opening_delta(
         bodies, campaigns_scene=campaigns_scene, campaigns_pin=campaigns_pin,
         opening_reference=opening_reference)
-    current_authoring.require(delta_name not in bodies, "Opening sovereign output is already an input")
+    terrain_name, terrain, terrain_route = render_terrain_delta(root, bodies)
+    deltas = {delta_name: (delta, route), terrain_name: (terrain, terrain_route)}
+    current_authoring.require(len(deltas) == 2 and deltas.keys().isdisjoint(bodies),
+                              "Runtime delta path overlaps another output or a source input")
     output.mkdir(parents=True)
     for n,raw in bodies.items():
         target=output/n;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
         current_authoring.require(target.read_bytes()==raw,'Source output readback mismatch')
     exported=current_authoring.verify(output)
-    target=output/delta_name
-    target.parent.mkdir(parents=True,exist_ok=True)
-    with target.open("xb") as stream:
-        stream.write(delta)
-    current_authoring.require(opening_sovereign.fingerprint(target.read_bytes()) == route["built_postimage"],
-                              "Opening sovereign compiler read-back differs")
+    for name, (body, binding) in deltas.items():
+        target = output / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open("xb") as stream:
+            stream.write(body)
+        current_authoring.require(current_authoring.pin(target.read_bytes()) == binding["built_postimage"],
+                                  f"Runtime delta readback differs: {name}")
     receipt={'schema':'dlva-current-authoring-source-export/1','checkpoint_id':current_authoring.ID,
         'source_git_head':result['actual_git_head'],'files':{n:current_authoring.pin(b) for n,b in bodies.items()},
-        'source_verification':exported['status'],'runtime_delta':route,
+        'source_verification':exported['status'],'runtime_delta':route,'terrain_delta':terrain_route,
         'full_mod_or_runtime':False,'native_qualified':False}
     (output/'SOURCE-EXPORT-RECEIPT.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
     return receipt
@@ -102,6 +126,7 @@ def main():
                        opening_reference=args.opening_reference)
         print(json.dumps({"status": "PASS_AUTHORING_SOURCE_EXPORT_ONLY",
                           "files": len(result["files"]), "runtime_delta": result["runtime_delta"],
+                          "terrain_delta": result["terrain_delta"],
                           "native_qualified": False}))
         return 0
     except (ValueError, KeyError, OSError, TypeError) as error:
