@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter, defaultdict
 import csv
 import hashlib
 import importlib.util
@@ -13,6 +14,8 @@ import tempfile
 
 NATIVE = "data/world/maps/campaign/Ascendance_Editing/descr_strat.txt"
 OVERLAY = "runtime-overlay/files/data/world/maps/campaign/imperial_campaign/descr_strat.txt"
+SELECTED_IMPERIAL = "authoring/current-source36/data/world/maps/campaign/imperial_campaign/descr_strat.txt"
+SELECTED_CROSSWALK = "RUNTIME-REGION-CROSSWALK.json"
 
 
 def sha(path):
@@ -68,7 +71,21 @@ def active_code(line):
     return line.strip()
 
 
-def native_inventory(path):
+def attachment_fields(line):
+    fields = [part.strip() for part in line.split(None, 1)[1].split(",")]
+    if re.fullmatch(r"sub_faction\s+[a-z0-9_]+", fields[0]):
+        fields = fields[1:]
+    name = fields[0] if fields else None
+    role = fields[1] if len(fields) >= 2 else None
+    axes = [field for field in fields[2:] if re.match(r"^[xy](?:\s|$)", field)]
+    if (len(axes) != 2 or not all(re.fullmatch(r"[xy]\s+[0-9]+", axis) for axis in axes)
+            or {axis[0] for axis in axes} != {"x", "y"}):
+        return name, role, None
+    xy = {axis[0]: int(axis.split()[1]) for axis in axes}
+    return name, role, [xy["x"], xy["y"]]
+
+
+def native_inventory(path, *, include_attachment_fields=False):
     """Lexical inventory. A faction_creator is provenance, not the owning section."""
     result = {"factions": {}, "owners": {}, "calendar": {}, "settlements": 0,
               "characters": 0, "armies": 0, "unit_records": 0, "diplomacy_records": 0}
@@ -76,7 +93,7 @@ def native_inventory(path):
     settlement = None
     depth = 0
     opened = False
-    for raw in Path(path).read_text(encoding="utf-8").splitlines():
+    for number, raw in enumerate(Path(path).read_text(encoding="utf-8-sig").splitlines(), 1):
         line = active_code(raw)
         if not line:
             continue
@@ -100,6 +117,8 @@ def native_inventory(path):
                 settlement = None
             continue
         match = re.fullmatch(r"faction\s+([A-Za-z0-9_]+),.*", line)
+        if include_attachment_fields and not match and re.match(r"faction(?:\s|$)", line):
+            raise ValueError(f"invalid native faction header at line {number}")
         if match:
             faction = match[1]
             if faction in result["factions"]:
@@ -113,7 +132,7 @@ def native_inventory(path):
         else:
             words = line.split()
             command = words[0]
-            if command in {"start_date", "end_date", "timescale"}:
+            if command in {"start_date", "end_date", "timescale"} or (include_attachment_fields and command == "campaign"):
                 if command in result["calendar"]:
                     raise ValueError("duplicate calendar directive")
                 result["calendar"][command] = " ".join(words[1:])
@@ -124,11 +143,18 @@ def native_inventory(path):
                 result[field] += 1
                 result["factions"][faction][field] += 1
                 if command == "character":
+                    header = line.partition(",")[0].split(None, 1)
+                    if include_attachment_fields and len(header) != 2:
+                        raise ValueError(f"invalid native character header at line {number}")
                     age = re.search(r"\bage\s+(\d+)\b", line)
-                    result["factions"][faction]["character_records"].append({
-                        "name": line.partition(",")[0].split(None, 1)[1],
+                    character = {
+                        "name": header[1],
                         "age": int(age[1]) if age else None,
-                        "historical_identity_verified": False})
+                        "historical_identity_verified": False}
+                    if include_attachment_fields:
+                        name, role, xy = attachment_fields(line)
+                        character.update(name=name, role=role, xy=xy, line=number)
+                    result["factions"][faction]["character_records"].append(character)
                 if command == "character" and re.search(r"(?:,\s*|\s)leader(?:,|\s|$)", line):
                     result["factions"][faction]["leaders"] += 1
             elif command in {"faction_relationships", "diplomacy"}:
@@ -149,6 +175,76 @@ def crosswalk(path):
         if type(row.get("active")) is not bool or type(row.get("wasteland")) is not bool:
             raise ValueError("invalid crosswalk flags")
     return {key: row for key, row in result.items() if row["active"] and not row["wasteland"]}
+
+
+def check_start_attachments(scene, map_crosswalk):
+    """Join only unique active city markers to scene ownership and start character records."""
+    inventory = native_inventory(scene, include_attachment_fields=True)
+    if (inventory["calendar"].get("campaign"), inventory["calendar"].get("start_date")) != ("imperial_campaign", "1180 summer"):
+        raise ValueError("expected Imperial Summer 1180 scene")
+    if not inventory["owners"] or not inventory["characters"]:
+        raise ValueError("expected settlement and starting character records")
+    markers = defaultdict(list)
+    for region, row in crosswalk(map_crosswalk).items():
+        xy = row.get("city_game_xy")
+        if type(xy) is list and len(xy) == 2 and all(type(axis) is int and axis >= 0 for axis in xy):
+            markers[tuple(xy)].append(region)
+    owners = inventory["owners"]
+    report = {"inputs": {"scene_sha256": sha(scene), "crosswalk_sha256": sha(map_crosswalk)},
+              "characters": inventory["characters"], "same_owner": 0, "spy_exempt": 0,
+              "off_city_markers": 0, "conflicts": [], "unresolved_characters": [],
+              "settlements_without_exact_marker": sorted(owners.keys() - {r for group in markers.values() for r in group})}
+    for faction, block in inventory["factions"].items():
+        for character in block["character_records"]:
+            name, role, xy = (character[k] for k in ("name", "role", "xy"))
+            record = {"faction": faction, "name": name, "role": role, "xy": xy, "line": character["line"]}
+            sites = markers.get(tuple(xy), ()) if xy is not None else ()
+            reason = None
+            if xy is None:
+                reason = "missing_or_ambiguous_character_coordinates"
+            elif not sites:
+                report["off_city_markers"] += 1
+            elif len(sites) != 1:
+                reason = "ambiguous_city_marker"
+            elif sites[0] not in owners:
+                reason = "city_marker_without_scene_settlement"
+            elif role == "spy":
+                report["spy_exempt"] += 1
+            elif role not in {"general", "named character"} or not name:
+                reason = "unverified_character_role_or_identity"
+            elif owners[sites[0]] != faction:
+                report["conflicts"].append(dict(record, region=sites[0], settlement_owner=owners[sites[0]]))
+            else:
+                report["same_owner"] += 1
+            if reason:
+                report["unresolved_characters"].append(dict(record, reason=reason, marker_regions=list(sites)))
+    return report
+
+
+def attachment_review(root, candidate_scene=None, candidate_crosswalk=None):
+    baseline = check_start_attachments(root / SELECTED_IMPERIAL, root / SELECTED_CROSSWALK)
+    report = {"scope": "static_opening_attachment_review", "canonical": baseline, "native_tested": False}
+    checked = baseline
+    if candidate_scene is not None:
+        checked = check_start_attachments(candidate_scene, candidate_crosswalk)
+        report["candidate"] = checked
+
+        def identity(row):
+            return (row["region"], row["settlement_owner"], row["faction"], row["name"], row["role"], tuple(row["xy"]))
+
+        prior = Counter(identity(row) for row in baseline["conflicts"])
+        new = []
+        for row in checked["conflicts"]:
+            key = identity(row)
+            if prior[key]:
+                prior[key] -= 1
+            else:
+                new.append(row)
+        report["new_conflicts"] = new
+    report["result"] = ("ATTACHMENT_CONFLICT" if checked["conflicts"] else
+                        "ATTACHMENT_REVIEW_INCOMPLETE" if checked["unresolved_characters"]
+                        or checked["settlements_without_exact_marker"] else "NO_ATTACHMENT_CONFLICT_FOUND")
+    return report
 
 
 def migration_groups(source, target, source_hash, target_hash, migration):
@@ -417,14 +513,31 @@ def build(root, plan_path, output, review_date=None, target_path=None, migration
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
-    parser.add_argument("--plan", type=Path, required=True)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--plan", type=Path)
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--review-date")
     parser.add_argument("--target-crosswalk", type=Path)
     parser.add_argument("--migration", type=Path)
+    parser.add_argument("--check-attachments", action="store_true")
+    parser.add_argument("--candidate-scene", type=Path)
+    parser.add_argument("--candidate-crosswalk", type=Path)
     args = parser.parse_args()
+    if args.check_attachments:
+        if any((args.plan, args.output, args.review_date, args.target_crosswalk, args.migration)):
+            parser.error("attachment review is separate from dated plan generation")
+        if bool(args.candidate_scene) != bool(args.candidate_crosswalk):
+            parser.error("candidate scene and its exact map crosswalk are required together")
+        try:
+            report = attachment_review(args.root, args.candidate_scene, args.candidate_crosswalk)
+        except (OSError, ValueError, TypeError, KeyError) as error:
+            parser.exit(2, f"Attachment inputs could not be checked: {error}\n")
+        print(json.dumps(report, sort_keys=True))
+        return {"NO_ATTACHMENT_CONFLICT_FOUND": 0, "ATTACHMENT_CONFLICT": 1,
+                "ATTACHMENT_REVIEW_INCOMPLETE": 2}[report["result"]]
+    if not args.plan or not args.output or args.candidate_scene or args.candidate_crosswalk:
+        parser.error("dated plan generation requires --plan and --output")
     print(json.dumps(build(args.root, args.plan, args.output, args.review_date, args.target_crosswalk, args.migration), sort_keys=True))
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

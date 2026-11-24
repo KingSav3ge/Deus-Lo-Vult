@@ -3,6 +3,8 @@ import copy
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -250,6 +252,114 @@ class NativeInventoryTests(unittest.TestCase):
         self.assertEqual(b.date_label("1100-02-29"), "1100-02-29")
         with self.assertRaises(ValueError):
             b.date_label("1066-02-29")
+
+
+class StartAttachmentTests(unittest.TestCase):
+    def setUp(self):
+        work = tempfile.TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.root = Path(work.name)
+        self.canonical = self.root / b.SELECTED_IMPERIAL
+        self.canonical.parent.mkdir(parents=True)
+        self.candidate = self.root / "candidate.txt"
+        self.crosswalk = self.root / b.SELECTED_CROSSWALK
+        self.rows = [{"index": 191, "region": "Utrecht_Province", "active": True, "wasteland": False,
+                      "city_game_xy": [2396, 1136], "owner": "holy_roman_empire"}]
+        self.city = "settlement\n{\nregion Utrecht_Province\nfaction_creator holy_roman_empire\n}\n"
+        self.general = "character\tEberhard, general, male, age 20, x 2396, y 1136\n"
+        self.write_scene(self.canonical, moved=False, characters=self.general)
+        self.write_scene(self.candidate, moved=True, characters=self.general)
+        self.write_map()
+
+    def write_scene(self, path, *, moved, characters):
+        hre = "faction holy_roman_empire, balanced smith\n"
+        flanders = "faction flanders, balanced smith\n"
+        scene = "campaign imperial_campaign\nstart_date 1180 summer\n"
+        scene += hre + ("" if moved else self.city) + characters
+        scene += flanders + (self.city if moved else "")
+        path.write_text(scene, encoding="utf-8")
+
+    def write_map(self):
+        self.crosswalk.write_text(json.dumps(self.rows), encoding="utf-8")
+
+    def screen(self):
+        return b.check_start_attachments(self.candidate, self.crosswalk)
+
+    def test_utrecht_move_uses_section_owners_and_finds_new_conflict(self):
+        report = b.attachment_review(self.root, self.candidate, self.crosswalk)
+        self.assertEqual(report["result"], "ATTACHMENT_CONFLICT")
+        self.assertEqual(report["canonical"]["same_owner"], 1)
+        self.assertEqual(report["canonical"]["conflicts"], [])
+        self.assertEqual(report["new_conflicts"], report["candidate"]["conflicts"])
+        conflict, = report["new_conflicts"]
+        self.assertEqual((conflict["name"], conflict["faction"], conflict["settlement_owner"], conflict["region"],
+                          conflict["xy"]), ("Eberhard", "holy_roman_empire", "flanders", "Utrecht_Province", [2396, 1136]))
+        self.write_scene(self.canonical, moved=True, characters=self.general)
+        retained = b.attachment_review(self.root, self.candidate, self.crosswalk)
+        self.assertEqual(retained["result"], "ATTACHMENT_CONFLICT")
+        self.assertEqual(retained["new_conflicts"], [])
+
+    def test_typed_spy_and_adjacent_general_are_not_conflicts(self):
+        spy = self.general.replace("Eberhard, general", "Bodo, spy")
+        adjacent = self.general.replace("2396", "2397")
+        self.write_scene(self.candidate, moved=True, characters=spy + adjacent)
+        report = self.screen()
+        self.assertEqual((report["spy_exempt"], report["off_city_markers"], report["conflicts"]), (1, 1, []))
+
+    def test_subfaction_annotation_does_not_override_section_or_read_spy_from_name(self):
+        general = self.general.replace("Eberhard, general", "sub_faction flanders, The spy, general")
+        self.write_scene(self.candidate, moved=True, characters=general)
+        conflict, = self.screen()["conflicts"]
+        self.assertEqual((conflict["name"], conflict["faction"]), ("The spy", "holy_roman_empire"))
+
+    def test_uncertain_coordinates_and_roles_report_unresolved(self):
+        broken = self.general.replace("x 2396", "x 2396, x 2397")
+        unknown = self.general.replace("Eberhard, general", "Bodo, undecoded role")
+        self.write_scene(self.candidate, moved=True, characters=broken + unknown)
+        report = self.screen()
+        self.assertEqual(report["conflicts"], [])
+        self.assertEqual([row["reason"] for row in report["unresolved_characters"]],
+                         ["missing_or_ambiguous_character_coordinates", "unverified_character_role_or_identity"])
+
+    def test_ambiguous_marker_or_missing_city_is_unresolved(self):
+        self.rows.append(dict(self.rows[0], index=192, region="Other_Province"))
+        self.write_map()
+        report = self.screen()
+        self.assertEqual(report["conflicts"], [])
+        self.assertEqual(report["unresolved_characters"][0]["reason"], "ambiguous_city_marker")
+        self.rows.pop()
+        self.rows[0]["region"] = "Unassigned_Marker_Province"
+        self.write_map()
+        report = self.screen()
+        self.assertEqual(report["conflicts"], [])
+        self.assertEqual(report["unresolved_characters"][0]["reason"], "city_marker_without_scene_settlement")
+        self.assertEqual(report["settlements_without_exact_marker"], ["Utrecht_Province"])
+
+    def test_cli_rejects_malformed_faction_and_character_headers_as_incomplete(self):
+        command = [sys.executable, "-B", str(ROOT / "tools/review_campaign_start.py"), "--root", str(self.root),
+                   "--check-attachments", "--candidate-scene", str(self.candidate),
+                   "--candidate-crosswalk", str(self.crosswalk)]
+        prefix = "campaign imperial_campaign\nstart_date 1180 summer\nfaction holy_roman_empire, balanced smith\n"
+        scenarios = (
+            ("faction", self.general + "faction flanders\n" + self.city),
+            ("character", self.general + self.city + "character\n"),
+        )
+        for header, scene in scenarios:
+            with self.subTest(header=header):
+                self.candidate.write_text(prefix + scene, encoding="utf-8")
+                rejected = subprocess.run(command, capture_output=True, text=True)
+                self.assertEqual(rejected.returncode, 2, rejected.stderr)
+                self.assertIn(f"invalid native {header} header", rejected.stderr)
+                self.assertEqual(rejected.stdout, "")
+
+    def test_cli_rejects_conflict_and_requires_candidate_crosswalk(self):
+        command = [sys.executable, "-B", str(ROOT / "tools/review_campaign_start.py"), "--root", str(self.root),
+                   "--check-attachments", "--candidate-scene", str(self.candidate)]
+        missing = subprocess.run(command, capture_output=True)
+        self.assertEqual(missing.returncode, 2)
+        matched = subprocess.run(command + ["--candidate-crosswalk", str(self.crosswalk)], capture_output=True)
+        self.assertEqual(matched.returncode, 1, matched.stderr)
+        self.assertEqual(json.loads(matched.stdout)["new_conflicts"][0]["region"], "Utrecht_Province")
 
 
 if __name__ == "__main__":
