@@ -8665,7 +8665,7 @@ Trigger factionleader_poor_fighter
 Trigger crusader_5a
     WhenToTest GeneralTakesCrusadeTarget
     Condition IsCrusade
-          and CharFactionType hre
+          and CharFactionType holy_roman_empire
 
     AcquireAncillary knight_teutonic chance  70 
 
@@ -8691,7 +8691,7 @@ Trigger crusader_5d
     Condition IsCrusade
           and not CharFactionType portugal
           and not CharFactionType spain
-          and not CharFactionType hre
+          and not CharFactionType holy_roman_empire
 
     AcquireAncillary knight_stjohn chance  70 
 
@@ -8701,7 +8701,7 @@ Trigger crusader_5e
     Condition IsCrusade
           and not CharFactionType portugal
           and not CharFactionType spain
-          and not CharFactionType hre
+          and not CharFactionType holy_roman_empire
 
     AcquireAncillary knight_templar chance  70 
 
@@ -9773,7 +9773,7 @@ Trigger slaver_vnv_trigger
 ;------------------------------------------
 Trigger slaver_byzantine_vnv_trigger
     WhenToTest GovernorBuildingCompleted
-    Condition CharFactionType byzantium
+    Condition CharFactionType byzantine_empire
           and Attribute Chivalry < -3
 
     AcquireAncillary slaver chance  20 
@@ -12041,7 +12041,7 @@ Trigger teutonleader1
     Condition IsGeneral
 	and not I_WorldwideAncillaryExists teutongm
         and FactionBuildingExists >= teutonic_knights_minor_ch
-	and not CharFactionType hre
+	and not CharFactionType holy_roman_empire
 	and not HasAncType pks_chiv  ;not already holding another chivalric office
           
     AcquireAncillary teutongm chance  10  ;low chance, as the HRE gets higher odds
@@ -12052,7 +12052,7 @@ Trigger teutonleader2
     Condition IsGeneral
 	and not I_WorldwideAncillaryExists teutongm
         and FactionBuildingExists >= teutonic_knights_minor_ch
-	and CharFactionType hre
+	and CharFactionType holy_roman_empire
 	and not HasAncType pks_chiv  ;not already holding another chivalric office
           
     AcquireAncillary teutongm chance  33  ;low chance, as the HRE and Denmark get higher odds
@@ -19372,11 +19372,11 @@ Trigger H_HanseHre01
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = hre
-          and I_SettlementOwner Antwerp = hre
-          and I_SettlementOwner Hamburg = hre
-          and I_SettlementOwner Stettin = hre
-          and CharFactionType hre
+          and I_SettlementOwner London = holy_roman_empire
+          and I_SettlementOwner Antwerp = holy_roman_empire
+          and I_SettlementOwner Hamburg = holy_roman_empire
+          and I_SettlementOwner Stettin = holy_roman_empire
+          and CharFactionType holy_roman_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -19388,11 +19388,11 @@ Trigger H_HanseHre03
           and not Trait H_Descendant_Of_Hanse = 1
           and not Trait H_Founder_Of_Hanse > 0
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = hre
-          and I_SettlementOwner Antwerp = hre
-          and I_SettlementOwner Hamburg = hre
-          and I_SettlementOwner Riga = hre
-          and CharFactionType hre
+          and I_SettlementOwner London = holy_roman_empire
+          and I_SettlementOwner Antwerp = holy_roman_empire
+          and I_SettlementOwner Hamburg = holy_roman_empire
+          and I_SettlementOwner Riga = holy_roman_empire
+          and CharFactionType holy_roman_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -19404,11 +19404,11 @@ Trigger H_HanseHre04
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = hre
-          and I_SettlementOwner Antwerp = hre
-          and I_SettlementOwner Hamburg = hre
-          and I_SettlementOwner Oslo = hre
-          and CharFactionType hre
+          and I_SettlementOwner London = holy_roman_empire
+          and I_SettlementOwner Antwerp = holy_roman_empire
+          and I_SettlementOwner Hamburg = holy_roman_empire
+          and I_SettlementOwner Oslo = holy_roman_empire
+          and CharFactionType holy_roman_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -19420,11 +19420,11 @@ Trigger H_HanseHre06
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = hre
-          and I_SettlementOwner Antwerp = hre
-          and I_SettlementOwner Stettin = hre
-          and I_SettlementOwner Riga = hre
-          and CharFactionType hre
+          and I_SettlementOwner London = holy_roman_empire
+          and I_SettlementOwner Antwerp = holy_roman_empire
+          and I_SettlementOwner Stettin = holy_roman_empire
+          and I_SettlementOwner Riga = holy_roman_empire
+          and CharFactionType holy_roman_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -19436,11 +19436,11 @@ Trigger H_HanseHre07
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = hre
-          and I_SettlementOwner Antwerp = hre
-          and I_SettlementOwner Stettin = hre
-          and I_SettlementOwner Oslo = hre
-          and CharFactionType hre
+          and I_SettlementOwner London = holy_roman_empire
+          and I_SettlementOwner Antwerp = holy_roman_empire
+          and I_SettlementOwner Stettin = holy_roman_empire
+          and I_SettlementOwner Oslo = holy_roman_empire
+          and CharFactionType holy_roman_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -19452,11 +19452,11 @@ Trigger H_HanseHre10
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = hre
-          and I_SettlementOwner Antwerp = hre
-          and I_SettlementOwner Riga = hre
-          and I_SettlementOwner Oslo = hre
-          and CharFactionType hre
+          and I_SettlementOwner London = holy_roman_empire
+          and I_SettlementOwner Antwerp = holy_roman_empire
+          and I_SettlementOwner Riga = holy_roman_empire
+          and I_SettlementOwner Oslo = holy_roman_empire
+          and CharFactionType holy_roman_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -19468,11 +19468,11 @@ Trigger H_HanseHre12
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = hre
-          and I_SettlementOwner Hamburg = hre
-          and I_SettlementOwner Stettin = hre
-          and I_SettlementOwner Riga = hre
-          and CharFactionType hre
+          and I_SettlementOwner London = holy_roman_empire
+          and I_SettlementOwner Hamburg = holy_roman_empire
+          and I_SettlementOwner Stettin = holy_roman_empire
+          and I_SettlementOwner Riga = holy_roman_empire
+          and CharFactionType holy_roman_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -19484,11 +19484,11 @@ Trigger H_HanseHre13
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = hre
-          and I_SettlementOwner Hamburg = hre
-          and I_SettlementOwner Stettin = hre
-          and I_SettlementOwner Oslo = hre
-          and CharFactionType hre
+          and I_SettlementOwner London = holy_roman_empire
+          and I_SettlementOwner Hamburg = holy_roman_empire
+          and I_SettlementOwner Stettin = holy_roman_empire
+          and I_SettlementOwner Oslo = holy_roman_empire
+          and CharFactionType holy_roman_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -19500,11 +19500,11 @@ Trigger H_HanseHre16
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = hre
-          and I_SettlementOwner Hamburg = hre
-          and I_SettlementOwner Riga = hre
-          and I_SettlementOwner Oslo = hre
-          and CharFactionType hre
+          and I_SettlementOwner London = holy_roman_empire
+          and I_SettlementOwner Hamburg = holy_roman_empire
+          and I_SettlementOwner Riga = holy_roman_empire
+          and I_SettlementOwner Oslo = holy_roman_empire
+          and CharFactionType holy_roman_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -19516,11 +19516,11 @@ Trigger H_HanseHre19
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = hre
-          and I_SettlementOwner Stettin = hre
-          and I_SettlementOwner Riga = hre
-          and I_SettlementOwner Oslo = hre
-          and CharFactionType hre
+          and I_SettlementOwner London = holy_roman_empire
+          and I_SettlementOwner Stettin = holy_roman_empire
+          and I_SettlementOwner Riga = holy_roman_empire
+          and I_SettlementOwner Oslo = holy_roman_empire
+          and CharFactionType holy_roman_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -19532,11 +19532,11 @@ Trigger H_HanseHre22
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Antwerp = hre
-          and I_SettlementOwner Hamburg = hre
-          and I_SettlementOwner Stettin = hre
-          and I_SettlementOwner Riga = hre
-          and CharFactionType hre
+          and I_SettlementOwner Antwerp = holy_roman_empire
+          and I_SettlementOwner Hamburg = holy_roman_empire
+          and I_SettlementOwner Stettin = holy_roman_empire
+          and I_SettlementOwner Riga = holy_roman_empire
+          and CharFactionType holy_roman_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -19548,11 +19548,11 @@ Trigger H_HanseHre23
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Antwerp = hre
-          and I_SettlementOwner Hamburg = hre
-          and I_SettlementOwner Stettin = hre
-          and I_SettlementOwner Oslo = hre
-          and CharFactionType hre
+          and I_SettlementOwner Antwerp = holy_roman_empire
+          and I_SettlementOwner Hamburg = holy_roman_empire
+          and I_SettlementOwner Stettin = holy_roman_empire
+          and I_SettlementOwner Oslo = holy_roman_empire
+          and CharFactionType holy_roman_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -19564,11 +19564,11 @@ Trigger H_HanseHre26
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Antwerp = hre
-          and I_SettlementOwner Hamburg = hre
-          and I_SettlementOwner Riga = hre
-          and I_SettlementOwner Oslo = hre
-          and CharFactionType hre
+          and I_SettlementOwner Antwerp = holy_roman_empire
+          and I_SettlementOwner Hamburg = holy_roman_empire
+          and I_SettlementOwner Riga = holy_roman_empire
+          and I_SettlementOwner Oslo = holy_roman_empire
+          and CharFactionType holy_roman_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -19580,11 +19580,11 @@ Trigger H_HanseHre29
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Antwerp = hre
-          and I_SettlementOwner Stettin = hre
-          and I_SettlementOwner Riga = hre
-          and I_SettlementOwner Oslo = hre
-          and CharFactionType hre
+          and I_SettlementOwner Antwerp = holy_roman_empire
+          and I_SettlementOwner Stettin = holy_roman_empire
+          and I_SettlementOwner Riga = holy_roman_empire
+          and I_SettlementOwner Oslo = holy_roman_empire
+          and CharFactionType holy_roman_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -19596,11 +19596,11 @@ Trigger H_HanseHre33
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Hamburg = hre
-          and I_SettlementOwner Stettin = hre
-          and I_SettlementOwner Riga = hre
-          and I_SettlementOwner Oslo = hre
-          and CharFactionType hre
+          and I_SettlementOwner Hamburg = holy_roman_empire
+          and I_SettlementOwner Stettin = holy_roman_empire
+          and I_SettlementOwner Riga = holy_roman_empire
+          and I_SettlementOwner Oslo = holy_roman_empire
+          and CharFactionType holy_roman_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20332,11 +20332,11 @@ Trigger H_HanseMilan01
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = milan
-          and I_SettlementOwner Antwerp = milan
-          and I_SettlementOwner Hamburg = milan
-          and I_SettlementOwner Stettin = milan
-          and CharFactionType milan
+          and I_SettlementOwner London = lombard_league
+          and I_SettlementOwner Antwerp = lombard_league
+          and I_SettlementOwner Hamburg = lombard_league
+          and I_SettlementOwner Stettin = lombard_league
+          and CharFactionType lombard_league
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20348,11 +20348,11 @@ Trigger H_HanseMilan03
           and not Trait H_Descendant_Of_Hanse = 1
           and not Trait H_Founder_Of_Hanse > 0
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = milan
-          and I_SettlementOwner Antwerp = milan
-          and I_SettlementOwner Hamburg = milan
-          and I_SettlementOwner Riga = milan
-          and CharFactionType milan
+          and I_SettlementOwner London = lombard_league
+          and I_SettlementOwner Antwerp = lombard_league
+          and I_SettlementOwner Hamburg = lombard_league
+          and I_SettlementOwner Riga = lombard_league
+          and CharFactionType lombard_league
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20364,11 +20364,11 @@ Trigger H_HanseMilan04
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = milan
-          and I_SettlementOwner Antwerp = milan
-          and I_SettlementOwner Hamburg = milan
-          and I_SettlementOwner Oslo = milan
-          and CharFactionType milan
+          and I_SettlementOwner London = lombard_league
+          and I_SettlementOwner Antwerp = lombard_league
+          and I_SettlementOwner Hamburg = lombard_league
+          and I_SettlementOwner Oslo = lombard_league
+          and CharFactionType lombard_league
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20380,11 +20380,11 @@ Trigger H_HanseMilan06
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = milan
-          and I_SettlementOwner Antwerp = milan
-          and I_SettlementOwner Stettin = milan
-          and I_SettlementOwner Riga = milan
-          and CharFactionType milan
+          and I_SettlementOwner London = lombard_league
+          and I_SettlementOwner Antwerp = lombard_league
+          and I_SettlementOwner Stettin = lombard_league
+          and I_SettlementOwner Riga = lombard_league
+          and CharFactionType lombard_league
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20396,11 +20396,11 @@ Trigger H_HanseMilan07
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = milan
-          and I_SettlementOwner Antwerp = milan
-          and I_SettlementOwner Stettin = milan
-          and I_SettlementOwner Oslo = milan
-          and CharFactionType milan
+          and I_SettlementOwner London = lombard_league
+          and I_SettlementOwner Antwerp = lombard_league
+          and I_SettlementOwner Stettin = lombard_league
+          and I_SettlementOwner Oslo = lombard_league
+          and CharFactionType lombard_league
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20412,11 +20412,11 @@ Trigger H_HanseMilan10
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = milan
-          and I_SettlementOwner Antwerp = milan
-          and I_SettlementOwner Riga = milan
-          and I_SettlementOwner Oslo = milan
-          and CharFactionType milan
+          and I_SettlementOwner London = lombard_league
+          and I_SettlementOwner Antwerp = lombard_league
+          and I_SettlementOwner Riga = lombard_league
+          and I_SettlementOwner Oslo = lombard_league
+          and CharFactionType lombard_league
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20428,11 +20428,11 @@ Trigger H_HanseMilan12
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = milan
-          and I_SettlementOwner Hamburg = milan
-          and I_SettlementOwner Stettin = milan
-          and I_SettlementOwner Riga = milan
-          and CharFactionType milan
+          and I_SettlementOwner London = lombard_league
+          and I_SettlementOwner Hamburg = lombard_league
+          and I_SettlementOwner Stettin = lombard_league
+          and I_SettlementOwner Riga = lombard_league
+          and CharFactionType lombard_league
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20444,11 +20444,11 @@ Trigger H_HanseMilan13
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = milan
-          and I_SettlementOwner Hamburg = milan
-          and I_SettlementOwner Stettin = milan
-          and I_SettlementOwner Oslo = milan
-          and CharFactionType milan
+          and I_SettlementOwner London = lombard_league
+          and I_SettlementOwner Hamburg = lombard_league
+          and I_SettlementOwner Stettin = lombard_league
+          and I_SettlementOwner Oslo = lombard_league
+          and CharFactionType lombard_league
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20460,11 +20460,11 @@ Trigger H_HanseMilan16
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = milan
-          and I_SettlementOwner Hamburg = milan
-          and I_SettlementOwner Riga = milan
-          and I_SettlementOwner Oslo = milan
-          and CharFactionType milan
+          and I_SettlementOwner London = lombard_league
+          and I_SettlementOwner Hamburg = lombard_league
+          and I_SettlementOwner Riga = lombard_league
+          and I_SettlementOwner Oslo = lombard_league
+          and CharFactionType lombard_league
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20476,11 +20476,11 @@ Trigger H_HanseMilan19
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = milan
-          and I_SettlementOwner Stettin = milan
-          and I_SettlementOwner Riga = milan
-          and I_SettlementOwner Oslo = milan
-          and CharFactionType milan
+          and I_SettlementOwner London = lombard_league
+          and I_SettlementOwner Stettin = lombard_league
+          and I_SettlementOwner Riga = lombard_league
+          and I_SettlementOwner Oslo = lombard_league
+          and CharFactionType lombard_league
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20492,11 +20492,11 @@ Trigger H_HanseMilan22
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Antwerp = milan
-          and I_SettlementOwner Hamburg = milan
-          and I_SettlementOwner Stettin = milan
-          and I_SettlementOwner Riga = milan
-          and CharFactionType milan
+          and I_SettlementOwner Antwerp = lombard_league
+          and I_SettlementOwner Hamburg = lombard_league
+          and I_SettlementOwner Stettin = lombard_league
+          and I_SettlementOwner Riga = lombard_league
+          and CharFactionType lombard_league
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20508,11 +20508,11 @@ Trigger H_HanseMilan23
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Antwerp = milan
-          and I_SettlementOwner Hamburg = milan
-          and I_SettlementOwner Stettin = milan
-          and I_SettlementOwner Oslo = milan
-          and CharFactionType milan
+          and I_SettlementOwner Antwerp = lombard_league
+          and I_SettlementOwner Hamburg = lombard_league
+          and I_SettlementOwner Stettin = lombard_league
+          and I_SettlementOwner Oslo = lombard_league
+          and CharFactionType lombard_league
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20524,11 +20524,11 @@ Trigger H_HanseMilan26
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Antwerp = milan
-          and I_SettlementOwner Hamburg = milan
-          and I_SettlementOwner Riga = milan
-          and I_SettlementOwner Oslo = milan
-          and CharFactionType milan
+          and I_SettlementOwner Antwerp = lombard_league
+          and I_SettlementOwner Hamburg = lombard_league
+          and I_SettlementOwner Riga = lombard_league
+          and I_SettlementOwner Oslo = lombard_league
+          and CharFactionType lombard_league
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20540,11 +20540,11 @@ Trigger H_HanseMilan29
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Antwerp = milan
-          and I_SettlementOwner Stettin = milan
-          and I_SettlementOwner Riga = milan
-          and I_SettlementOwner Oslo = milan
-          and CharFactionType milan
+          and I_SettlementOwner Antwerp = lombard_league
+          and I_SettlementOwner Stettin = lombard_league
+          and I_SettlementOwner Riga = lombard_league
+          and I_SettlementOwner Oslo = lombard_league
+          and CharFactionType lombard_league
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20556,11 +20556,11 @@ Trigger H_HanseMilan33
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Hamburg = milan
-          and I_SettlementOwner Stettin = milan
-          and I_SettlementOwner Riga = milan
-          and I_SettlementOwner Oslo = milan
-          and CharFactionType milan
+          and I_SettlementOwner Hamburg = lombard_league
+          and I_SettlementOwner Stettin = lombard_league
+          and I_SettlementOwner Riga = lombard_league
+          and I_SettlementOwner Oslo = lombard_league
+          and CharFactionType lombard_league
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20812,11 +20812,11 @@ Trigger H_HanseByzantium01
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = byzantium
-          and I_SettlementOwner Antwerp = byzantium
-          and I_SettlementOwner Hamburg = byzantium
-          and I_SettlementOwner Stettin = byzantium
-          and CharFactionType byzantium
+          and I_SettlementOwner London = byzantine_empire
+          and I_SettlementOwner Antwerp = byzantine_empire
+          and I_SettlementOwner Hamburg = byzantine_empire
+          and I_SettlementOwner Stettin = byzantine_empire
+          and CharFactionType byzantine_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20828,11 +20828,11 @@ Trigger H_HanseByzantium03
           and not Trait H_Descendant_Of_Hanse = 1
           and not Trait H_Founder_Of_Hanse > 0
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = byzantium
-          and I_SettlementOwner Antwerp = byzantium
-          and I_SettlementOwner Hamburg = byzantium
-          and I_SettlementOwner Riga = byzantium
-          and CharFactionType byzantium
+          and I_SettlementOwner London = byzantine_empire
+          and I_SettlementOwner Antwerp = byzantine_empire
+          and I_SettlementOwner Hamburg = byzantine_empire
+          and I_SettlementOwner Riga = byzantine_empire
+          and CharFactionType byzantine_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20844,11 +20844,11 @@ Trigger H_HanseByzantium04
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = byzantium
-          and I_SettlementOwner Antwerp = byzantium
-          and I_SettlementOwner Hamburg = byzantium
-          and I_SettlementOwner Oslo = byzantium
-          and CharFactionType byzantium
+          and I_SettlementOwner London = byzantine_empire
+          and I_SettlementOwner Antwerp = byzantine_empire
+          and I_SettlementOwner Hamburg = byzantine_empire
+          and I_SettlementOwner Oslo = byzantine_empire
+          and CharFactionType byzantine_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20860,11 +20860,11 @@ Trigger H_HanseByzantium06
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = byzantium
-          and I_SettlementOwner Antwerp = byzantium
-          and I_SettlementOwner Stettin = byzantium
-          and I_SettlementOwner Riga = byzantium
-          and CharFactionType byzantium
+          and I_SettlementOwner London = byzantine_empire
+          and I_SettlementOwner Antwerp = byzantine_empire
+          and I_SettlementOwner Stettin = byzantine_empire
+          and I_SettlementOwner Riga = byzantine_empire
+          and CharFactionType byzantine_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20876,11 +20876,11 @@ Trigger H_HanseByzantium07
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = byzantium
-          and I_SettlementOwner Antwerp = byzantium
-          and I_SettlementOwner Stettin = byzantium
-          and I_SettlementOwner Oslo = byzantium
-          and CharFactionType byzantium
+          and I_SettlementOwner London = byzantine_empire
+          and I_SettlementOwner Antwerp = byzantine_empire
+          and I_SettlementOwner Stettin = byzantine_empire
+          and I_SettlementOwner Oslo = byzantine_empire
+          and CharFactionType byzantine_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20892,11 +20892,11 @@ Trigger H_HanseByzantium10
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = byzantium
-          and I_SettlementOwner Antwerp = byzantium
-          and I_SettlementOwner Riga = byzantium
-          and I_SettlementOwner Oslo = byzantium
-          and CharFactionType byzantium
+          and I_SettlementOwner London = byzantine_empire
+          and I_SettlementOwner Antwerp = byzantine_empire
+          and I_SettlementOwner Riga = byzantine_empire
+          and I_SettlementOwner Oslo = byzantine_empire
+          and CharFactionType byzantine_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20908,11 +20908,11 @@ Trigger H_HanseByzantium12
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = byzantium
-          and I_SettlementOwner Hamburg = byzantium
-          and I_SettlementOwner Stettin = byzantium
-          and I_SettlementOwner Riga = byzantium
-          and CharFactionType byzantium
+          and I_SettlementOwner London = byzantine_empire
+          and I_SettlementOwner Hamburg = byzantine_empire
+          and I_SettlementOwner Stettin = byzantine_empire
+          and I_SettlementOwner Riga = byzantine_empire
+          and CharFactionType byzantine_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20924,11 +20924,11 @@ Trigger H_HanseByzantium13
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = byzantium
-          and I_SettlementOwner Hamburg = byzantium
-          and I_SettlementOwner Stettin = byzantium
-          and I_SettlementOwner Oslo = byzantium
-          and CharFactionType byzantium
+          and I_SettlementOwner London = byzantine_empire
+          and I_SettlementOwner Hamburg = byzantine_empire
+          and I_SettlementOwner Stettin = byzantine_empire
+          and I_SettlementOwner Oslo = byzantine_empire
+          and CharFactionType byzantine_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20940,11 +20940,11 @@ Trigger H_HanseByzantium16
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = byzantium
-          and I_SettlementOwner Hamburg = byzantium
-          and I_SettlementOwner Riga = byzantium
-          and I_SettlementOwner Oslo = byzantium
-          and CharFactionType byzantium
+          and I_SettlementOwner London = byzantine_empire
+          and I_SettlementOwner Hamburg = byzantine_empire
+          and I_SettlementOwner Riga = byzantine_empire
+          and I_SettlementOwner Oslo = byzantine_empire
+          and CharFactionType byzantine_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20956,11 +20956,11 @@ Trigger H_HanseByzantium19
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = byzantium
-          and I_SettlementOwner Stettin = byzantium
-          and I_SettlementOwner Riga = byzantium
-          and I_SettlementOwner Oslo = byzantium
-          and CharFactionType byzantium
+          and I_SettlementOwner London = byzantine_empire
+          and I_SettlementOwner Stettin = byzantine_empire
+          and I_SettlementOwner Riga = byzantine_empire
+          and I_SettlementOwner Oslo = byzantine_empire
+          and CharFactionType byzantine_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20972,11 +20972,11 @@ Trigger H_HanseByzantium22
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Antwerp = byzantium
-          and I_SettlementOwner Hamburg = byzantium
-          and I_SettlementOwner Stettin = byzantium
-          and I_SettlementOwner Riga = byzantium
-          and CharFactionType byzantium
+          and I_SettlementOwner Antwerp = byzantine_empire
+          and I_SettlementOwner Hamburg = byzantine_empire
+          and I_SettlementOwner Stettin = byzantine_empire
+          and I_SettlementOwner Riga = byzantine_empire
+          and CharFactionType byzantine_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -20988,11 +20988,11 @@ Trigger H_HanseByzantium23
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Antwerp = byzantium
-          and I_SettlementOwner Hamburg = byzantium
-          and I_SettlementOwner Stettin = byzantium
-          and I_SettlementOwner Oslo = byzantium
-          and CharFactionType byzantium
+          and I_SettlementOwner Antwerp = byzantine_empire
+          and I_SettlementOwner Hamburg = byzantine_empire
+          and I_SettlementOwner Stettin = byzantine_empire
+          and I_SettlementOwner Oslo = byzantine_empire
+          and CharFactionType byzantine_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21004,11 +21004,11 @@ Trigger H_HanseByzantium26
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Antwerp = byzantium
-          and I_SettlementOwner Hamburg = byzantium
-          and I_SettlementOwner Riga = byzantium
-          and I_SettlementOwner Oslo = byzantium
-          and CharFactionType byzantium
+          and I_SettlementOwner Antwerp = byzantine_empire
+          and I_SettlementOwner Hamburg = byzantine_empire
+          and I_SettlementOwner Riga = byzantine_empire
+          and I_SettlementOwner Oslo = byzantine_empire
+          and CharFactionType byzantine_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21020,11 +21020,11 @@ Trigger H_HanseByzantium29
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Antwerp = byzantium
-          and I_SettlementOwner Stettin = byzantium
-          and I_SettlementOwner Riga = byzantium
-          and I_SettlementOwner Oslo = byzantium
-          and CharFactionType byzantium
+          and I_SettlementOwner Antwerp = byzantine_empire
+          and I_SettlementOwner Stettin = byzantine_empire
+          and I_SettlementOwner Riga = byzantine_empire
+          and I_SettlementOwner Oslo = byzantine_empire
+          and CharFactionType byzantine_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21036,11 +21036,11 @@ Trigger H_HanseByzantium33
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Hamburg = byzantium
-          and I_SettlementOwner Stettin = byzantium
-          and I_SettlementOwner Riga = byzantium
-          and I_SettlementOwner Oslo = byzantium
-          and CharFactionType byzantium
+          and I_SettlementOwner Hamburg = byzantine_empire
+          and I_SettlementOwner Stettin = byzantine_empire
+          and I_SettlementOwner Riga = byzantine_empire
+          and I_SettlementOwner Oslo = byzantine_empire
+          and CharFactionType byzantine_empire
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21292,11 +21292,11 @@ Trigger H_HanseMoors01
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = moors
-          and I_SettlementOwner Antwerp = moors
-          and I_SettlementOwner Hamburg = moors
-          and I_SettlementOwner Stettin = moors
-          and CharFactionType moors
+          and I_SettlementOwner London = almohads
+          and I_SettlementOwner Antwerp = almohads
+          and I_SettlementOwner Hamburg = almohads
+          and I_SettlementOwner Stettin = almohads
+          and CharFactionType almohads
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21308,11 +21308,11 @@ Trigger H_HanseMoors03
           and not Trait H_Descendant_Of_Hanse = 1
           and not Trait H_Founder_Of_Hanse > 0
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = moors
-          and I_SettlementOwner Antwerp = moors
-          and I_SettlementOwner Hamburg = moors
-          and I_SettlementOwner Riga = moors
-          and CharFactionType moors
+          and I_SettlementOwner London = almohads
+          and I_SettlementOwner Antwerp = almohads
+          and I_SettlementOwner Hamburg = almohads
+          and I_SettlementOwner Riga = almohads
+          and CharFactionType almohads
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21324,11 +21324,11 @@ Trigger H_HanseMoors04
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = moors
-          and I_SettlementOwner Antwerp = moors
-          and I_SettlementOwner Hamburg = moors
-          and I_SettlementOwner Oslo = moors
-          and CharFactionType moors
+          and I_SettlementOwner London = almohads
+          and I_SettlementOwner Antwerp = almohads
+          and I_SettlementOwner Hamburg = almohads
+          and I_SettlementOwner Oslo = almohads
+          and CharFactionType almohads
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21340,11 +21340,11 @@ Trigger H_HanseMoors06
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = moors
-          and I_SettlementOwner Antwerp = moors
-          and I_SettlementOwner Stettin = moors
-          and I_SettlementOwner Riga = moors
-          and CharFactionType moors
+          and I_SettlementOwner London = almohads
+          and I_SettlementOwner Antwerp = almohads
+          and I_SettlementOwner Stettin = almohads
+          and I_SettlementOwner Riga = almohads
+          and CharFactionType almohads
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21356,11 +21356,11 @@ Trigger H_HanseMoors07
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = moors
-          and I_SettlementOwner Antwerp = moors
-          and I_SettlementOwner Stettin = moors
-          and I_SettlementOwner Oslo = moors
-          and CharFactionType moors
+          and I_SettlementOwner London = almohads
+          and I_SettlementOwner Antwerp = almohads
+          and I_SettlementOwner Stettin = almohads
+          and I_SettlementOwner Oslo = almohads
+          and CharFactionType almohads
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21372,11 +21372,11 @@ Trigger H_HanseMoors10
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = moors
-          and I_SettlementOwner Antwerp = moors
-          and I_SettlementOwner Riga = moors
-          and I_SettlementOwner Oslo = moors
-          and CharFactionType moors
+          and I_SettlementOwner London = almohads
+          and I_SettlementOwner Antwerp = almohads
+          and I_SettlementOwner Riga = almohads
+          and I_SettlementOwner Oslo = almohads
+          and CharFactionType almohads
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21388,11 +21388,11 @@ Trigger H_HanseMoors12
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = moors
-          and I_SettlementOwner Hamburg = moors
-          and I_SettlementOwner Stettin = moors
-          and I_SettlementOwner Riga = moors
-          and CharFactionType moors
+          and I_SettlementOwner London = almohads
+          and I_SettlementOwner Hamburg = almohads
+          and I_SettlementOwner Stettin = almohads
+          and I_SettlementOwner Riga = almohads
+          and CharFactionType almohads
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21404,11 +21404,11 @@ Trigger H_HanseMoors13
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = moors
-          and I_SettlementOwner Hamburg = moors
-          and I_SettlementOwner Stettin = moors
-          and I_SettlementOwner Oslo = moors
-          and CharFactionType moors
+          and I_SettlementOwner London = almohads
+          and I_SettlementOwner Hamburg = almohads
+          and I_SettlementOwner Stettin = almohads
+          and I_SettlementOwner Oslo = almohads
+          and CharFactionType almohads
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21420,11 +21420,11 @@ Trigger H_HanseMoors16
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = moors
-          and I_SettlementOwner Hamburg = moors
-          and I_SettlementOwner Riga = moors
-          and I_SettlementOwner Oslo = moors
-          and CharFactionType moors
+          and I_SettlementOwner London = almohads
+          and I_SettlementOwner Hamburg = almohads
+          and I_SettlementOwner Riga = almohads
+          and I_SettlementOwner Oslo = almohads
+          and CharFactionType almohads
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21436,11 +21436,11 @@ Trigger H_HanseMoors19
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = moors
-          and I_SettlementOwner Stettin = moors
-          and I_SettlementOwner Riga = moors
-          and I_SettlementOwner Oslo = moors
-          and CharFactionType moors
+          and I_SettlementOwner London = almohads
+          and I_SettlementOwner Stettin = almohads
+          and I_SettlementOwner Riga = almohads
+          and I_SettlementOwner Oslo = almohads
+          and CharFactionType almohads
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21452,11 +21452,11 @@ Trigger H_HanseMoors22
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Antwerp = moors
-          and I_SettlementOwner Hamburg = moors
-          and I_SettlementOwner Stettin = moors
-          and I_SettlementOwner Riga = moors
-          and CharFactionType moors
+          and I_SettlementOwner Antwerp = almohads
+          and I_SettlementOwner Hamburg = almohads
+          and I_SettlementOwner Stettin = almohads
+          and I_SettlementOwner Riga = almohads
+          and CharFactionType almohads
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21468,11 +21468,11 @@ Trigger H_HanseMoors23
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Antwerp = moors
-          and I_SettlementOwner Hamburg = moors
-          and I_SettlementOwner Stettin = moors
-          and I_SettlementOwner Oslo = moors
-          and CharFactionType moors
+          and I_SettlementOwner Antwerp = almohads
+          and I_SettlementOwner Hamburg = almohads
+          and I_SettlementOwner Stettin = almohads
+          and I_SettlementOwner Oslo = almohads
+          and CharFactionType almohads
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21484,11 +21484,11 @@ Trigger H_HanseMoors26
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Antwerp = moors
-          and I_SettlementOwner Hamburg = moors
-          and I_SettlementOwner Riga = moors
-          and I_SettlementOwner Oslo = moors
-          and CharFactionType moors
+          and I_SettlementOwner Antwerp = almohads
+          and I_SettlementOwner Hamburg = almohads
+          and I_SettlementOwner Riga = almohads
+          and I_SettlementOwner Oslo = almohads
+          and CharFactionType almohads
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21500,11 +21500,11 @@ Trigger H_HanseMoors29
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Antwerp = moors
-          and I_SettlementOwner Stettin = moors
-          and I_SettlementOwner Riga = moors
-          and I_SettlementOwner Oslo = moors
-          and CharFactionType moors
+          and I_SettlementOwner Antwerp = almohads
+          and I_SettlementOwner Stettin = almohads
+          and I_SettlementOwner Riga = almohads
+          and I_SettlementOwner Oslo = almohads
+          and CharFactionType almohads
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21516,11 +21516,11 @@ Trigger H_HanseMoors33
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Hamburg = moors
-          and I_SettlementOwner Stettin = moors
-          and I_SettlementOwner Riga = moors
-          and I_SettlementOwner Oslo = moors
-          and CharFactionType moors
+          and I_SettlementOwner Hamburg = almohads
+          and I_SettlementOwner Stettin = almohads
+          and I_SettlementOwner Riga = almohads
+          and I_SettlementOwner Oslo = almohads
+          and CharFactionType almohads
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21532,11 +21532,11 @@ Trigger H_HanseTurks01
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = turks
-          and I_SettlementOwner Antwerp = turks
-          and I_SettlementOwner Hamburg = turks
-          and I_SettlementOwner Stettin = turks
-          and CharFactionType turks
+          and I_SettlementOwner London = rum
+          and I_SettlementOwner Antwerp = rum
+          and I_SettlementOwner Hamburg = rum
+          and I_SettlementOwner Stettin = rum
+          and CharFactionType rum
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21548,11 +21548,11 @@ Trigger H_HanseTurks03
           and not Trait H_Descendant_Of_Hanse = 1
           and not Trait H_Founder_Of_Hanse > 0
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = turks
-          and I_SettlementOwner Antwerp = turks
-          and I_SettlementOwner Hamburg = turks
-          and I_SettlementOwner Riga = turks
-          and CharFactionType turks
+          and I_SettlementOwner London = rum
+          and I_SettlementOwner Antwerp = rum
+          and I_SettlementOwner Hamburg = rum
+          and I_SettlementOwner Riga = rum
+          and CharFactionType rum
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21564,11 +21564,11 @@ Trigger H_HanseTurks04
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = turks
-          and I_SettlementOwner Antwerp = turks
-          and I_SettlementOwner Hamburg = turks
-          and I_SettlementOwner Oslo = turks
-          and CharFactionType turks
+          and I_SettlementOwner London = rum
+          and I_SettlementOwner Antwerp = rum
+          and I_SettlementOwner Hamburg = rum
+          and I_SettlementOwner Oslo = rum
+          and CharFactionType rum
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21580,11 +21580,11 @@ Trigger H_HanseTurks06
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = turks
-          and I_SettlementOwner Antwerp = turks
-          and I_SettlementOwner Stettin = turks
-          and I_SettlementOwner Riga = turks
-          and CharFactionType turks
+          and I_SettlementOwner London = rum
+          and I_SettlementOwner Antwerp = rum
+          and I_SettlementOwner Stettin = rum
+          and I_SettlementOwner Riga = rum
+          and CharFactionType rum
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21596,11 +21596,11 @@ Trigger H_HanseTurks07
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = turks
-          and I_SettlementOwner Antwerp = turks
-          and I_SettlementOwner Stettin = turks
-          and I_SettlementOwner Oslo = turks
-          and CharFactionType turks
+          and I_SettlementOwner London = rum
+          and I_SettlementOwner Antwerp = rum
+          and I_SettlementOwner Stettin = rum
+          and I_SettlementOwner Oslo = rum
+          and CharFactionType rum
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21612,11 +21612,11 @@ Trigger H_HanseTurks10
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = turks
-          and I_SettlementOwner Antwerp = turks
-          and I_SettlementOwner Riga = turks
-          and I_SettlementOwner Oslo = turks
-          and CharFactionType turks
+          and I_SettlementOwner London = rum
+          and I_SettlementOwner Antwerp = rum
+          and I_SettlementOwner Riga = rum
+          and I_SettlementOwner Oslo = rum
+          and CharFactionType rum
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21628,11 +21628,11 @@ Trigger H_HanseTurks12
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = turks
-          and I_SettlementOwner Hamburg = turks
-          and I_SettlementOwner Stettin = turks
-          and I_SettlementOwner Riga = turks
-          and CharFactionType turks
+          and I_SettlementOwner London = rum
+          and I_SettlementOwner Hamburg = rum
+          and I_SettlementOwner Stettin = rum
+          and I_SettlementOwner Riga = rum
+          and CharFactionType rum
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21644,11 +21644,11 @@ Trigger H_HanseTurks13
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = turks
-          and I_SettlementOwner Hamburg = turks
-          and I_SettlementOwner Stettin = turks
-          and I_SettlementOwner Oslo = turks
-          and CharFactionType turks
+          and I_SettlementOwner London = rum
+          and I_SettlementOwner Hamburg = rum
+          and I_SettlementOwner Stettin = rum
+          and I_SettlementOwner Oslo = rum
+          and CharFactionType rum
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21660,11 +21660,11 @@ Trigger H_HanseTurks16
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = turks
-          and I_SettlementOwner Hamburg = turks
-          and I_SettlementOwner Riga = turks
-          and I_SettlementOwner Oslo = turks
-          and CharFactionType turks
+          and I_SettlementOwner London = rum
+          and I_SettlementOwner Hamburg = rum
+          and I_SettlementOwner Riga = rum
+          and I_SettlementOwner Oslo = rum
+          and CharFactionType rum
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21676,11 +21676,11 @@ Trigger H_HanseTurks19
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = turks
-          and I_SettlementOwner Stettin = turks
-          and I_SettlementOwner Riga = turks
-          and I_SettlementOwner Oslo = turks
-          and CharFactionType turks
+          and I_SettlementOwner London = rum
+          and I_SettlementOwner Stettin = rum
+          and I_SettlementOwner Riga = rum
+          and I_SettlementOwner Oslo = rum
+          and CharFactionType rum
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21692,11 +21692,11 @@ Trigger H_HanseTurks22
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Antwerp = turks
-          and I_SettlementOwner Hamburg = turks
-          and I_SettlementOwner Stettin = turks
-          and I_SettlementOwner Riga = turks
-          and CharFactionType turks
+          and I_SettlementOwner Antwerp = rum
+          and I_SettlementOwner Hamburg = rum
+          and I_SettlementOwner Stettin = rum
+          and I_SettlementOwner Riga = rum
+          and CharFactionType rum
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21708,11 +21708,11 @@ Trigger H_HanseTurks23
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Antwerp = turks
-          and I_SettlementOwner Hamburg = turks
-          and I_SettlementOwner Stettin = turks
-          and I_SettlementOwner Oslo = turks
-          and CharFactionType turks
+          and I_SettlementOwner Antwerp = rum
+          and I_SettlementOwner Hamburg = rum
+          and I_SettlementOwner Stettin = rum
+          and I_SettlementOwner Oslo = rum
+          and CharFactionType rum
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21724,11 +21724,11 @@ Trigger H_HanseTurks26
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Antwerp = turks
-          and I_SettlementOwner Hamburg = turks
-          and I_SettlementOwner Riga = turks
-          and I_SettlementOwner Oslo = turks
-          and CharFactionType turks
+          and I_SettlementOwner Antwerp = rum
+          and I_SettlementOwner Hamburg = rum
+          and I_SettlementOwner Riga = rum
+          and I_SettlementOwner Oslo = rum
+          and CharFactionType rum
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21740,11 +21740,11 @@ Trigger H_HanseTurks29
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Antwerp = turks
-          and I_SettlementOwner Stettin = turks
-          and I_SettlementOwner Riga = turks
-          and I_SettlementOwner Oslo = turks
-          and CharFactionType turks
+          and I_SettlementOwner Antwerp = rum
+          and I_SettlementOwner Stettin = rum
+          and I_SettlementOwner Riga = rum
+          and I_SettlementOwner Oslo = rum
+          and CharFactionType rum
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21756,11 +21756,11 @@ Trigger H_HanseTurks33
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Hamburg = turks
-          and I_SettlementOwner Stettin = turks
-          and I_SettlementOwner Riga = turks
-          and I_SettlementOwner Oslo = turks
-          and CharFactionType turks
+          and I_SettlementOwner Hamburg = rum
+          and I_SettlementOwner Stettin = rum
+          and I_SettlementOwner Riga = rum
+          and I_SettlementOwner Oslo = rum
+          and CharFactionType rum
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21772,11 +21772,11 @@ Trigger H_HanseEgypt01
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = egypt
-          and I_SettlementOwner Antwerp = egypt
-          and I_SettlementOwner Hamburg = egypt
-          and I_SettlementOwner Stettin = egypt
-          and CharFactionType egypt
+          and I_SettlementOwner London = ayyubids
+          and I_SettlementOwner Antwerp = ayyubids
+          and I_SettlementOwner Hamburg = ayyubids
+          and I_SettlementOwner Stettin = ayyubids
+          and CharFactionType ayyubids
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21788,11 +21788,11 @@ Trigger H_HanseEgypt03
           and not Trait H_Descendant_Of_Hanse = 1
           and not Trait H_Founder_Of_Hanse > 0
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = egypt
-          and I_SettlementOwner Antwerp = egypt
-          and I_SettlementOwner Hamburg = egypt
-          and I_SettlementOwner Riga = egypt
-          and CharFactionType egypt
+          and I_SettlementOwner London = ayyubids
+          and I_SettlementOwner Antwerp = ayyubids
+          and I_SettlementOwner Hamburg = ayyubids
+          and I_SettlementOwner Riga = ayyubids
+          and CharFactionType ayyubids
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21804,11 +21804,11 @@ Trigger H_HanseEgypt04
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = egypt
-          and I_SettlementOwner Antwerp = egypt
-          and I_SettlementOwner Hamburg = egypt
-          and I_SettlementOwner Oslo = egypt
-          and CharFactionType egypt
+          and I_SettlementOwner London = ayyubids
+          and I_SettlementOwner Antwerp = ayyubids
+          and I_SettlementOwner Hamburg = ayyubids
+          and I_SettlementOwner Oslo = ayyubids
+          and CharFactionType ayyubids
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21820,11 +21820,11 @@ Trigger H_HanseEgypt06
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = egypt
-          and I_SettlementOwner Antwerp = egypt
-          and I_SettlementOwner Stettin = egypt
-          and I_SettlementOwner Riga = egypt
-          and CharFactionType egypt
+          and I_SettlementOwner London = ayyubids
+          and I_SettlementOwner Antwerp = ayyubids
+          and I_SettlementOwner Stettin = ayyubids
+          and I_SettlementOwner Riga = ayyubids
+          and CharFactionType ayyubids
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21836,11 +21836,11 @@ Trigger H_HanseEgypt07
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = egypt
-          and I_SettlementOwner Antwerp = egypt
-          and I_SettlementOwner Stettin = egypt
-          and I_SettlementOwner Oslo = egypt
-          and CharFactionType egypt
+          and I_SettlementOwner London = ayyubids
+          and I_SettlementOwner Antwerp = ayyubids
+          and I_SettlementOwner Stettin = ayyubids
+          and I_SettlementOwner Oslo = ayyubids
+          and CharFactionType ayyubids
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21852,11 +21852,11 @@ Trigger H_HanseEgypt10
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = egypt
-          and I_SettlementOwner Antwerp = egypt
-          and I_SettlementOwner Riga = egypt
-          and I_SettlementOwner Oslo = egypt
-          and CharFactionType egypt
+          and I_SettlementOwner London = ayyubids
+          and I_SettlementOwner Antwerp = ayyubids
+          and I_SettlementOwner Riga = ayyubids
+          and I_SettlementOwner Oslo = ayyubids
+          and CharFactionType ayyubids
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21868,11 +21868,11 @@ Trigger H_HanseEgypt12
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = egypt
-          and I_SettlementOwner Hamburg = egypt
-          and I_SettlementOwner Stettin = egypt
-          and I_SettlementOwner Riga = egypt
-          and CharFactionType egypt
+          and I_SettlementOwner London = ayyubids
+          and I_SettlementOwner Hamburg = ayyubids
+          and I_SettlementOwner Stettin = ayyubids
+          and I_SettlementOwner Riga = ayyubids
+          and CharFactionType ayyubids
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21884,11 +21884,11 @@ Trigger H_HanseEgypt13
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = egypt
-          and I_SettlementOwner Hamburg = egypt
-          and I_SettlementOwner Stettin = egypt
-          and I_SettlementOwner Oslo = egypt
-          and CharFactionType egypt
+          and I_SettlementOwner London = ayyubids
+          and I_SettlementOwner Hamburg = ayyubids
+          and I_SettlementOwner Stettin = ayyubids
+          and I_SettlementOwner Oslo = ayyubids
+          and CharFactionType ayyubids
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21900,11 +21900,11 @@ Trigger H_HanseEgypt16
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = egypt
-          and I_SettlementOwner Hamburg = egypt
-          and I_SettlementOwner Riga = egypt
-          and I_SettlementOwner Oslo = egypt
-          and CharFactionType egypt
+          and I_SettlementOwner London = ayyubids
+          and I_SettlementOwner Hamburg = ayyubids
+          and I_SettlementOwner Riga = ayyubids
+          and I_SettlementOwner Oslo = ayyubids
+          and CharFactionType ayyubids
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21916,11 +21916,11 @@ Trigger H_HanseEgypt19
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner London = egypt
-          and I_SettlementOwner Stettin = egypt
-          and I_SettlementOwner Riga = egypt
-          and I_SettlementOwner Oslo = egypt
-          and CharFactionType egypt
+          and I_SettlementOwner London = ayyubids
+          and I_SettlementOwner Stettin = ayyubids
+          and I_SettlementOwner Riga = ayyubids
+          and I_SettlementOwner Oslo = ayyubids
+          and CharFactionType ayyubids
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21932,11 +21932,11 @@ Trigger H_HanseEgypt22
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Antwerp = egypt
-          and I_SettlementOwner Hamburg = egypt
-          and I_SettlementOwner Stettin = egypt
-          and I_SettlementOwner Riga = egypt
-          and CharFactionType egypt
+          and I_SettlementOwner Antwerp = ayyubids
+          and I_SettlementOwner Hamburg = ayyubids
+          and I_SettlementOwner Stettin = ayyubids
+          and I_SettlementOwner Riga = ayyubids
+          and CharFactionType ayyubids
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21948,11 +21948,11 @@ Trigger H_HanseEgypt23
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Antwerp = egypt
-          and I_SettlementOwner Hamburg = egypt
-          and I_SettlementOwner Stettin = egypt
-          and I_SettlementOwner Oslo = egypt
-          and CharFactionType egypt
+          and I_SettlementOwner Antwerp = ayyubids
+          and I_SettlementOwner Hamburg = ayyubids
+          and I_SettlementOwner Stettin = ayyubids
+          and I_SettlementOwner Oslo = ayyubids
+          and CharFactionType ayyubids
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21964,11 +21964,11 @@ Trigger H_HanseEgypt26
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Antwerp = egypt
-          and I_SettlementOwner Hamburg = egypt
-          and I_SettlementOwner Riga = egypt
-          and I_SettlementOwner Oslo = egypt
-          and CharFactionType egypt
+          and I_SettlementOwner Antwerp = ayyubids
+          and I_SettlementOwner Hamburg = ayyubids
+          and I_SettlementOwner Riga = ayyubids
+          and I_SettlementOwner Oslo = ayyubids
+          and CharFactionType ayyubids
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21980,11 +21980,11 @@ Trigger H_HanseEgypt29
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Antwerp = egypt
-          and I_SettlementOwner Stettin = egypt
-          and I_SettlementOwner Riga = egypt
-          and I_SettlementOwner Oslo = egypt
-          and CharFactionType egypt
+          and I_SettlementOwner Antwerp = ayyubids
+          and I_SettlementOwner Stettin = ayyubids
+          and I_SettlementOwner Riga = ayyubids
+          and I_SettlementOwner Oslo = ayyubids
+          and CharFactionType ayyubids
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
@@ -21996,11 +21996,11 @@ Trigger H_HanseEgypt33
           and not Trait H_Founder_Of_Hanse > 0
           and not Trait H_Descendant_Of_Hanse = 1
 	  and not I_WorldwideAncillaryExists H_Comes_Hansae
-          and I_SettlementOwner Hamburg = egypt
-          and I_SettlementOwner Stettin = egypt
-          and I_SettlementOwner Riga = egypt
-          and I_SettlementOwner Oslo = egypt
-          and CharFactionType egypt
+          and I_SettlementOwner Hamburg = ayyubids
+          and I_SettlementOwner Stettin = ayyubids
+          and I_SettlementOwner Riga = ayyubids
+          and I_SettlementOwner Oslo = ayyubids
+          and CharFactionType ayyubids
 
     Affects H_Founder_Of_Hanse  1  Chance  100
 
