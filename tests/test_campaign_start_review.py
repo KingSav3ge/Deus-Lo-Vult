@@ -335,6 +335,31 @@ class StartAttachmentTests(unittest.TestCase):
         self.assertEqual(report["unresolved_characters"][0]["reason"], "city_marker_without_scene_settlement")
         self.assertEqual(report["settlements_without_exact_marker"], ["Utrecht_Province"])
 
+    def test_unoccupied_duplicate_city_markers_make_attachment_review_incomplete(self):
+        regions = ("Control_Province", "CityA_Province", "CityB_Province")
+        self.rows = [dict(self.rows[0], index=index, region=region, city_game_xy=xy)
+                     for index, (region, xy) in enumerate(zip(regions, ([5, 5], [8, 8], [8, 8])), 1)]
+        self.write_map()
+        scene = "campaign imperial_campaign\nstart_date 1180 summer\nfaction england, balanced smith\n"
+        scene += "".join(f"settlement\n{{\nregion {region}\n}}\n" for region in regions)
+        scene += "character\tControl, general, male, age 20, x 5, y 5\n"
+        self.canonical.write_text(scene, encoding="utf-8")
+        command = [sys.executable, "-B", str(ROOT / "tools/review_campaign_start.py"),
+                   "--root", str(self.root), "--check-attachments"]
+        checked = subprocess.run(command, capture_output=True, text=True)
+        self.assertEqual(checked.returncode, 2, checked.stdout + checked.stderr)
+        report = json.loads(checked.stdout)
+        self.assertEqual(report["result"], "ATTACHMENT_REVIEW_INCOMPLETE")
+        self.assertEqual(report["canonical"]["same_owner"], 1)
+        self.assertEqual(report["canonical"]["unresolved_characters"], [])
+        self.assertEqual(report["canonical"]["settlements_without_exact_marker"], list(regions[1:]))
+
+        self.canonical.write_text(scene + "faction france, balanced smith\n"
+                                  "character\tVisitor, general, male, age 20, x 5, y 5\n", encoding="utf-8")
+        conflict = subprocess.run(command, capture_output=True, text=True)
+        self.assertEqual(conflict.returncode, 1, conflict.stdout + conflict.stderr)
+        self.assertEqual(json.loads(conflict.stdout)["result"], "ATTACHMENT_CONFLICT")
+
     def test_cli_rejects_malformed_faction_and_character_headers_as_incomplete(self):
         command = [sys.executable, "-B", str(ROOT / "tools/review_campaign_start.py"), "--root", str(self.root),
                    "--check-attachments", "--candidate-scene", str(self.candidate),

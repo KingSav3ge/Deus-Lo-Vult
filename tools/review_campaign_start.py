@@ -190,10 +190,11 @@ def check_start_attachments(scene, map_crosswalk):
         if type(xy) is list and len(xy) == 2 and all(type(axis) is int and axis >= 0 for axis in xy):
             markers[tuple(xy)].append(region)
     owners = inventory["owners"]
+    uniquely_marked = {group[0] for group in markers.values() if len(group) == 1}
     report = {"inputs": {"scene_sha256": sha(scene), "crosswalk_sha256": sha(map_crosswalk)},
               "characters": inventory["characters"], "same_owner": 0, "spy_exempt": 0,
               "off_city_markers": 0, "conflicts": [], "unresolved_characters": [],
-              "settlements_without_exact_marker": sorted(owners.keys() - {r for group in markers.values() for r in group})}
+              "settlements_without_exact_marker": sorted(owners.keys() - uniquely_marked)}
     for faction, block in inventory["factions"].items():
         for character in block["character_records"]:
             name, role, xy = (character[k] for k in ("name", "role", "xy"))
