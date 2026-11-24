@@ -1,6 +1,8 @@
 """Read-only diagnostics of land edges between changed and unchanged HGT nodes.
 
 No numerical threshold here certifies a natural or historical seam as acceptable.
+The CLI labels the legacy northwest diagnostic coordinates and can also emit
+southwest raw HGT coordinates for the same endpoints.
 """
 import argparse
 import hashlib
@@ -65,12 +67,35 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--before', type=Path, required=True)
     p.add_argument('--after', type=Path, required=True)
+    p.add_argument('--include-raw-sw-endpoints', action='store_true',
+                   help='Also emit start_node_raw_sw_xy and end_node_raw_sw_xy '
+                        'with y increasing north from the stored southwest row.')
     args = p.parse_args()
-    result = seam_metrics(open_hgt(args.before), open_hgt(args.after))
+    before = open_hgt(args.before)
+    result = seam_metrics(before, open_hgt(args.after))
     result['inputs'] = {}
     for label, path in [('before', args.before), ('after', args.after)]:
         with path.open('rb') as stream:
             result['inputs'][label] = {'bytes': path.stat().st_size,
                                       'sha256': hashlib.file_digest(stream, 'sha256').hexdigest()}
     result['native_tested'] = False
+    height, width = before.shape
+    frames = {
+        'grid_size_nodes_xy': [width, height],
+        'index_base': 0,
+        'legacy_node_xy': {
+            'fields': ['start_node_xy', 'end_node_xy'],
+            'origin': 'northwest', 'axes_xy': ['east', 'south'],
+        },
+    }
+    if args.include_raw_sw_endpoints:
+        frames['raw_sw_node_xy'] = {
+            'fields': ['start_node_raw_sw_xy', 'end_node_raw_sw_xy'],
+            'origin': 'southwest', 'axes_xy': ['east', 'north'],
+        }
+        for edge in result['largest_step_increases']:
+            for endpoint in ('start', 'end'):
+                x, y = edge[f'{endpoint}_node_xy']
+                edge[f'{endpoint}_node_raw_sw_xy'] = [x, height - 1 - y]
+    result['endpoint_coordinate_frames'] = frames
     print(json.dumps(result, indent=2))
