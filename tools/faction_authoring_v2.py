@@ -75,7 +75,7 @@ def binding(input_epoch):
             'catalogue': dict(CATALOGUE), 'receiver': {'epoch': AFTER, 'descriptor': dict(DESCRIPTOR)}}
 
 
-def bind(value, repo):
+def bind(value, repo, *, descriptor_root=None):
     require(type(value) is dict and set(value) == {'schema', 'input_epoch', 'output_epoch', 'catalogue', 'receiver'},
             'Exact native authoring binding fields required')
     require(type(value['input_epoch']) is str and value['input_epoch'] in (BEFORE, AFTER) and
@@ -88,14 +88,14 @@ def bind(value, repo):
     catalogue = unique_json(read_pin(repo, CATALOGUE))
     api = id_api()
     api.validate_catalogue(catalogue)
-    descriptor = read_pin(repo, DESCRIPTOR)
+    descriptor = read_pin(repo if descriptor_root is None else descriptor_root, DESCRIPTOR)
     keys = [v.decode() for v in re.findall(rb'(?m)^faction[ \t]+([a-z][a-z0-9_]*)', descriptor)]
     require(keys == [r['native_id'] for r in catalogue['factions']], 'Receiver slot order/epoch differs')
     return catalogue
 
 
-def native_authoring_ids(values, value, repo):
-    catalogue = bind(value, repo)
+def native_authoring_ids(values, value, repo, *, descriptor_root=None):
+    catalogue = bind(value, repo, descriptor_root=descriptor_root)
     require(type(values) is list and values and all(type(v) is str for v in values), 'Nonempty exact native identity list required')
     require(len(values) == len(set(values)), 'Duplicate authoring faction ID')
     api = id_api()

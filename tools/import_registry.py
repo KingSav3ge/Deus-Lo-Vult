@@ -149,6 +149,21 @@ def validate(data,required_ids=()):
  for row in data['Formations']:
   if row['eligibility_date'] is not None and not str(row['date_precision']).startswith('day'):raise ValueError('Exact formation date lacks declared day precision')
 
+def _selected_link_descriptor_root(repo):
+ """Return the explicitly selected standardized receiver for registry links."""
+ manifest=repo/'CURRENT-BUILD.json'
+ if not manifest.exists():return None
+ build=json.loads(manifest.read_bytes())
+ if not ({'active_native_authoring_root','active_authoring_data'} & build.keys()):return None
+ data_dir,declared=protected_native_data(repo)
+ descriptor=_native_v2_api().DESCRIPTOR
+ if declared.get('descr_sm_factions.txt')!=descriptor['sha256']:
+  raise ValueError('Selected registry-link descriptor is outside the reviewed standard epoch')
+ root=data_dir.parent.resolve()
+ if not root.is_relative_to(repo.resolve()):
+  raise ValueError('Selected registry-link descriptor root escapes the repository')
+ return root
+
 def reviewed_links(path,data,editor_ids,repo=None):
  """Validate additive, sourced reference links without assigning any ownership."""
  if path is None:return {}
@@ -158,21 +173,34 @@ def reviewed_links(path,data,editor_ids,repo=None):
    if key in result:raise ValueError('Duplicate reference-link JSON key: '+key)
    result[key]=value
   return result
- records=json.loads(path.read_text(),object_pairs_hook=pairs);binding=None
+ repo=Path(repo) if repo is not None else Path(__file__).resolve().parents[1]
+ descriptor_root=_selected_link_descriptor_root(repo)
+ records=json.loads(path.read_text(),object_pairs_hook=pairs);binding=None;is_v2=False
  if type(records) is dict:
   if set(records)!={'schema','faction_ids','links'} or records['schema'] not in ('dlva-editor-reference-links/2','dlva-editor-reference-links/3') or type(records['links']) is not list:
    raise ValueError('Unsupported editor reference-link envelope')
   binding=records['faction_ids']
   is_v2=type(binding) is dict and binding.get('schema')=='dlva-native-authoring-binding/1'
   if (records['schema']=='dlva-editor-reference-links/3')!=is_v2:raise ValueError('Reference envelope version and native epoch binding differ')
+  if binding is None:raise ValueError('Versioned reference links require a faction ID binding')
   records=records['links']
-  bound_faction_ids(binding,repo or Path(__file__).resolve().parents[1])
  if type(records) is not list:raise ValueError('Reference links must be a list or versioned envelope')
- if binding is None:_require_legacy_receiver(repo or Path(__file__).resolve().parents[1])
+ if descriptor_root is not None and not is_v2:
+  raise ValueError('Selected authoring requires explicit version 3 registry links')
+ if is_v2:
+  api=_native_v2_api()
+  api.bind(binding,repo,descriptor_root=descriptor_root)
+ elif binding is not None:
+  bound_faction_ids(binding,repo)
+ else:
+  _require_legacy_receiver(repo)
  out={};ids={r['id'] for r in data['Master registry']};sources={r['source_id'] for r in data['Sources']}
  for row in records:
-  if binding is not None:
-   row=dict(row,editor_faction_ids=native_authoring_ids(row['editor_faction_ids'],binding,repo or Path(__file__).resolve().parents[1]))
+  if is_v2:
+   actors=api.native_authoring_ids(row['editor_faction_ids'],binding,repo,descriptor_root=descriptor_root)
+   row=dict(row,editor_faction_ids=actors)
+  elif binding is not None:
+   row=dict(row,editor_faction_ids=native_authoring_ids(row['editor_faction_ids'],binding,repo))
   eid=row['entity_id']
   if eid not in ids or eid in out:raise ValueError('Unknown or duplicate reference-link entity: '+eid)
   actors=row['editor_faction_ids'];evidence=row['source_ids']

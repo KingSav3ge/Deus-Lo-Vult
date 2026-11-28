@@ -212,7 +212,13 @@ class RegistryLinkConsumerTests(unittest.TestCase):
 
     def test_legacy_list_preserves_all_link_fields(self):
         row = link(['spain', 'russia', 'timurids'])
-        self.assertEqual(self.read_links([row]), {'DLVA-0001': row})
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            copy_admitted_source(root)
+            target = root / 'data/descr_sm_factions.txt'
+            target.parent.mkdir()
+            shutil.copyfile(ROOT / 'data/descr_sm_factions.txt', target)
+            self.assertEqual(self.read_links([row], root), {'DLVA-0001': row})
 
     def test_project_links_preserve_research_id_and_non_id_data(self):
         source = envelope(['castile', 'novgorod', 'georgia']); original = copy.deepcopy(source)

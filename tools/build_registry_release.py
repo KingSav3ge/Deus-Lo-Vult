@@ -9,16 +9,64 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+ARCHIVED_LINKS = ROOT / 'historical-registry/research/editor-reference-links.json'
+ARCHIVED_LINKS_SHA256 = '0807f0d966c1b0ffe4cf4b214abad1974782a7947d27feef8da9ebda40daf048'
+TRACKED_LINK_WORKBOOK = {
+    'repository_path': 'historical-registry/DLVA_Historical_Registry_v0.3.0.xlsx',
+    'bytes': 392597,
+    'sha256': 'f352642b4897ff0f488769b09d3a8bd787f8b77ff12397ccc9af4084b93e694f',
+}
+
+
+def selected_editor_link_inputs(receiver, input_epoch):
+    # Historical standalone reproduction still uses only the copied archival inputs.
+    import faction_authoring_v2 as epochs
+    from import_registry import _selected_link_descriptor_root
+
+    descriptor_root = _selected_link_descriptor_root(receiver)
+    if descriptor_root is None:
+        raise ValueError('Version 3 link export requires the selected authoring receiver')
+    binding = epochs.binding(input_epoch)
+    catalogue = epochs.bind(binding, receiver, descriptor_root=descriptor_root)
+    raw = ARCHIVED_LINKS.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != ARCHIVED_LINKS_SHA256:
+        raise ValueError('Frozen donor reference batch differs')
+    rows = epochs.unique_json(raw)
+    ids = epochs.id_api()
+    for row in rows:
+        selected = [ids.native_id(token, catalogue, input_epoch=epochs.BEFORE)
+                    for token in row['editor_faction_ids']]
+        if input_epoch == epochs.AFTER:
+            row['editor_faction_ids'] = selected
+    envelope = {'schema': 'dlva-editor-reference-links/3', 'faction_ids': binding, 'links': rows}
+    return envelope, epochs.read_pin(receiver, TRACKED_LINK_WORKBOOK)
+
+
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output', type=Path, required=True, help='New, empty release directory outside the checkout')
+parser.add_argument('--editor-links-epoch', choices=('donor_1180_v1', 'standard_1180_v2'),
+                    help='Emit version 3 links and the pinned tracked workbook for selected authoring')
+parser.add_argument('--editor-links-receiver', type=Path, help='Pinned selected authoring checkout for version 3 links')
 args = parser.parse_args()
 RELEASE = args.output.resolve()
 if RELEASE.exists() and any(RELEASE.iterdir()):
     raise SystemExit('Use a new, empty release directory; frozen releases must not be overwritten.')
+if (args.editor_links_epoch is None) != (args.editor_links_receiver is None):
+    parser.error('--editor-links-epoch and --editor-links-receiver must be supplied together')
+editor_links = tracked_workbook = None
+if args.editor_links_epoch is not None:
+    try:
+        editor_links, tracked_workbook = selected_editor_link_inputs(
+            args.editor_links_receiver.resolve(), args.editor_links_epoch)
+    except (OSError, ValueError, ImportError) as error:
+        parser.error(str(error))
 SOURCE = ROOT / 'historical-registry' / 'research' / 'legacy'
+DATA = json.loads((ROOT / 'historical-registry/research/curation.json').read_text(encoding='utf-8'))
+workbook_name = f"DLVA_Historical_Registry_v{DATA['version']}.xlsx"
+if tracked_workbook is not None and workbook_name != Path(TRACKED_LINK_WORKBOOK['repository_path']).name:
+    parser.error('The pinned link workbook is for a different registry release')
 OUT = RELEASE / 'exports'
 OUT.mkdir(parents=True, exist_ok=True)
-DATA = json.loads((ROOT / 'historical-registry/research/curation.json').read_text(encoding='utf-8'))
 DATES = ['1000-01-01', '1180-01-01', '1320-01-01', '1548-01-01']
 
 def read_csv(name):
@@ -275,12 +323,17 @@ for name, rows in datasets.items():
 assert all(len(rows) == len(master) for rows in snapshots.values())
 assert all(not r['full_entry_verified'] for r in coverage)
 
-# Release identity and workbook are generated from this exact dataset bundle.
-from build_registry_workbook import write_workbook
+# Historical release builds still generate their workbook from the research dataset.
 import shutil
 
-workbook = RELEASE / f"DLVA_Historical_Registry_v{DATA['version']}.xlsx"
-write_workbook(workbook, datasets, stats, DATA['version'], DATA['release_date'])
+workbook = RELEASE / workbook_name
+if tracked_workbook is None:
+    from build_registry_workbook import write_workbook
+
+    write_workbook(workbook, datasets, stats, DATA['version'], DATA['release_date'])
+else:
+    with workbook.open('xb') as stream:
+        stream.write(tracked_workbook)
 manifest = dict(project='Deus Lo Vult: Ascendance', release=DATA['version'], release_date=DATA['release_date'],
     status='working_research_release_partial_claim_review', parent_release='0.2.0',
     database_coverage=['1000-01-01','1799-12-31'], research_snapshot_dates=DATES,
@@ -301,6 +354,9 @@ for name in ['curation.json','editor-reference-links.json','source-access.json',
         dest=RELEASE/'research'/name;dest.parent.mkdir(exist_ok=True);shutil.copyfile(p,dest)
         preserved=RELEASE/'reproduce/historical-registry/research'/name
         preserved.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,preserved)
+if editor_links is not None:
+    with (RELEASE / 'research/editor-reference-links-v3.json').open('x', encoding='utf-8', newline='\n') as stream:
+        stream.write(json.dumps(editor_links, ensure_ascii=False, indent=2) + '\n')
 for p in SOURCE.iterdir():
     dest=RELEASE/'reproduce/historical-registry/research/legacy'/p.name
     dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,dest)

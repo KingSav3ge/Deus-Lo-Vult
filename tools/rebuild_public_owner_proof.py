@@ -42,6 +42,8 @@ def build_files(root):
     root=Path(root).resolve();api=load_api(root);c=api.contract()
     need(c['schema']=='dlva-public-owner-proof-inputs/1','public input schema required')
     need(git(root,'rev-parse',c['baseline']+'^{tree}').decode().strip()==c['tree'],'public baseline tree differs')
+    spec=importlib.util.spec_from_file_location('public_owner_current_authoring',path(root,'tools/current_authoring.py'))
+    current=importlib.util.module_from_spec(spec);spec.loader.exec_module(current)
     data={}
     for role in ('before','after','protected_main'):
         need(set(c['repository_inputs'][role])==set(c[role]),'public repository input set mismatch')
@@ -53,7 +55,10 @@ def build_files(root):
             original=baseline_body(root,c['baseline'],row['repository_path'],expected,row['baseline_git_blob'])
             raw=path(root,row['repository_path']).read_bytes() if role=='after'else original
             need(pin(raw)==row['body'],'current public source body differs')
-            if role=='protected_main':need(path(root,row['repository_path']).read_bytes()==original,'protected current main body changed')
+            if role=='protected_main':
+                # Keep the sealed proof on its original bytes after the exact registry-link change.
+                need(current.owner60_protected_body(root,row['repository_path'],row['body'])==original,
+                     'protected current main body changed')
             values[n]=raw
         data[role]=values
     for row in c['references'].values():

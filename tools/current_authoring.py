@@ -11,6 +11,9 @@ OWNER60={'schema':'dlva-current-public-owner-context-dispatch/1',
     'source_epoch':'standard_1180_v2_three_owner_mail_prague_tunis622_kairouan620_context_v1',
     'evidence_directory':'validation/current-source36/owner-context-public-v1'}
 OWNER60_RESULT='SOURCE_AND_OWNER_PLACEMENT_CONTEXT_VALID_BETA_HELD'
+REGISTRY_LINK_INVERSE='reports/source36-sync/REGISTRY-LINK-IMPORT-INVERSE.json'
+REGISTRY_LINK_INVERSE_PIN={'bytes': 7588, 'sha256': 'c3871322beffba7a52add0d1b3d0ae7b7cb7ee1c716f33407131293ca75aab0a'}
+REGISTRY_LINK_PROTECTED={'tests/test_registry_import.py','tools/import_registry.py'}
 
 def owner_dispatch(metadata):
     value=metadata.get('owner_context60')
@@ -103,6 +106,20 @@ def restore_owner60_before(raw,target):
     require(pin(raw)==target['before'],'Temporary predecessor inverse differs')
     return raw
 
+def owner60_protected_body(root,name,expected):
+    """Return historical proof bytes, accepting only the exact registry-link successor."""
+    raw=path(root,name).read_bytes()
+    if pin(raw)==expected:return raw
+    require(name in REGISTRY_LINK_PROTECTED,'protected current main body changed: '+name)
+    receipt=path(root,REGISTRY_LINK_INVERSE).read_bytes()
+    require(pin(receipt)==REGISTRY_LINK_INVERSE_PIN,'Registry-link inverse receipt differs')
+    record=json.loads(receipt)
+    require(record['schema']=='dlva-registry-link-import-owner-proof-inverse/1'
+        and set(record['targets'])==REGISTRY_LINK_PROTECTED,'Registry-link inverse scope differs')
+    target=record['targets'][name]
+    require(target['before']==expected and pin(raw)==target['after'],'Protected registry-link successor differs: '+name)
+    return restore_owner60_before(raw,target)
+
 def owner60_fixture(root,view,destination):
     """Build temporary proof views only; frozen old contracts are never repinned."""
     root,metadata,_=load(root);require(owner_dispatch(metadata)==OWNER60,'Successor mode required')
@@ -116,8 +133,9 @@ def owner60_fixture(root,view,destination):
         p=before/t['path'];p.write_bytes(restore_owner60_before(p.read_bytes(),t))
     # Preserve the old helper/contract files for explicit refusal tests on this postimage.
     shutil.copytree(view,destination/'after')
-    for name in c['protected_main']:
-        p=destination/'main'/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes((root/name).read_bytes())
+    for name,expected in c['protected_main'].items():
+        p=destination/'main'/name;p.parent.mkdir(parents=True,exist_ok=True)
+        p.write_bytes(owner60_protected_body(root,name,expected))
     return destination
 
 def verify(root,owner=True):
@@ -132,7 +150,7 @@ def verify(root,owner=True):
             if owner_dispatch(metadata):
                 fixtures=owner60_fixture(root,view,Path(temp)/'owner-proof')
                 argv=[sys.executable,'-B',str(view/'tools/review_1180_owner_context60.py'),'--root',str(view),
-                    '--predecessor-root',str(fixtures/'before'),'--protected-main-root',str(root),
+                    '--predecessor-root',str(fixtures/'before'),'--protected-main-root',str(fixtures/'main'),
                     '--owner-evidence-directory',str(root/OWNER60['evidence_directory']),
                     '--baseline-commit',OWNER60['baseline'],'--owner-source-epoch',OWNER60['source_epoch']]
                 expected_result=OWNER60_RESULT
