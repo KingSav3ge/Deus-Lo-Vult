@@ -18,6 +18,8 @@ MANIFEST = "RELEASE-PROJECTION.json"
 QUARTERLY = "integration/quarterly-spring-cadence-v1/export.py"
 AYYUBID = "integration/ayyubids-fe48-release-v2/package_fe48.py"
 FLAGS = {"cadence", "end_turn", "picker_v2", "jerusalem"}
+A13_COMPOSITION_HEAD = "11e81c1e1e94a0bfbe1a2f85f900a195152ee3a3"
+A13_MANIFEST = {"bytes": 11157, "sha256": "7f1bdeb38bacb5e135ec284f3b37b86c9703c91dd9e0d30aa316e9cc750fe9d8"}
 
 
 def require(ok, message):
@@ -92,7 +94,7 @@ def git_head(root, baseline):
     return subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
 
 
-def runtime_projection(root, workspace, selection, head):
+def runtime_projection(root, workspace, selection, head, *, receipt_head=None):
     expected_quarterly = selection["quarterly"]
     expected_ayyubid = selection["ayyubid_paths"]
     target_set = disjoint([expected_quarterly["mod_relative_files"], expected_ayyubid])
@@ -140,6 +142,11 @@ def runtime_projection(root, workspace, selection, head):
         **{name: {"provider": row["staged_provider"], "before": "absent", "after": pin(overlays[name])}
            for name, row in expected_ayyubid.items()},
     }
+    # Only the generated source receipt depends on the producing Git head.
+    # Derive the archived inventory in memory after verifying the actual export.
+    if receipt_head is not None and receipt_head != head:
+        source_receipt["source_git_head"] = receipt_head
+        baseline["files"][styles["SOURCE_RECEIPT"]] = pin(encode(source_receipt))
     baseline_pin = pin(styles["canonical"](baseline))
     return all_bodies, originals, canonical, baseline_pin
 
@@ -240,7 +247,7 @@ def write_output(output, files):
 
 
 def build(root, output, *, scratch_parent=None, reverse=None,
-          installed_receipt=None, installed_sha=None):
+          installed_receipt=None, installed_sha=None, historical_a13_receipt=False):
     root, output = root.absolute(), output.absolute()
     require(root.resolve(strict=True) == root and root.is_dir(), "Source root must be unaliased")
     scratch_parent = output.parent if scratch_parent is None else scratch_parent.absolute()
@@ -258,13 +265,20 @@ def build(root, output, *, scratch_parent=None, reverse=None,
     require(pin(raw)["sha256"] == SELECTION_SHA, "Reviewed selection differs")
     selection = read_json(raw)
     head = git_head(root, selection["definitive_main"])
+    receipt_head = head
+    if historical_a13_receipt:
+        require(git_head(root, A13_COMPOSITION_HEAD) == head, "Source head changed during composition")
+        require(installed_receipt is None and installed_sha is None,
+                "Historical A13 receipt cannot include a new installed readback")
+        receipt_head = A13_COMPOSITION_HEAD
 
     with tempfile.TemporaryDirectory(prefix="quarterly-ayyubids-source-", dir=scratch_parent) as work:
-        payload, originals, canonical, normal = runtime_projection(root, Path(work), selection, head)
+        payload, originals, canonical, normal = runtime_projection(
+            root, Path(work), selection, head, receipt_head=receipt_head)
         supplied = supplied_installed(installed_receipt, installed_sha, selection, canonical)
         receipt = {
             "schema": "dlva-quarterly-ayyubids-sparse-projection/1",
-            "id": selection["id"], "source_commit": head,
+            "id": selection["id"], "source_commit": receipt_head,
             "definitive_main": selection["definitive_main"],
             "plain_export_authorized": {"physical_files": 1237, "inventory": normal},
             "quarterly_options": selection["quarterly"]["options"],
@@ -281,6 +295,8 @@ def build(root, output, *, scratch_parent=None, reverse=None,
             "installs_or_activates_runtime": False,
         }
         files = package_files(payload, receipt)
+        if historical_a13_receipt:
+            require(pin(files[MANIFEST]) == A13_MANIFEST, "Archived A13 manifest pin differs")
         if reverse is not None:
             verify_package(reverse, files)
             restore = {name: {"require_current": canonical[name]["after"], "restore": canonical[name]["before"]}
@@ -307,11 +323,14 @@ def main(argv=None):
     parser.add_argument("--reverse-package", type=Path)
     parser.add_argument("--installed-receipt", type=Path)
     parser.add_argument("--installed-receipt-sha256")
+    parser.add_argument("--historical-a13-receipt", action="store_true",
+                        help="Reproduce the archived A13 receipt after verifying the current source")
     args = parser.parse_args(argv)
     try:
         build(args.root, args.output_new, scratch_parent=args.scratch_parent,
               reverse=args.reverse_package,
-              installed_receipt=args.installed_receipt, installed_sha=args.installed_receipt_sha256)
+              installed_receipt=args.installed_receipt, installed_sha=args.installed_receipt_sha256,
+              historical_a13_receipt=args.historical_a13_receipt)
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
         parser.exit(2, f"REFUSED: {error}\n")
     print("Exact sparse review output verified")

@@ -1,5 +1,10 @@
 # Quarterly and Ayyubid 1180 selection
 
+For the playable selection with the London, York and Rouen garrisons, use the
+[single-command quarterly and garrison target](../england-garrison-parity-v1/SELECTION.md).
+The command below recreates the earlier A13 selection for historical replay
+and inverse checks.
+
 `quarterly-ayyubids-1180-v1` recreates the nine-path selection from private
 Main `cbf424a517e55d36e036449373b76a2062060477`. It invokes the existing
 quarterly provider plan with all four options and admits the four shields

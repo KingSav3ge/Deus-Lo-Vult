@@ -1,5 +1,24 @@
 # England garrisons on the selected 4TPY projection
 
+Use this command from a hydrated DLVA Main checkout to build the complete
+`quarterly-ayyubids-england-garrisons-1180-v1` selection in one step.
+
+```sh
+python3 -B integration/england-garrison-parity-v1/build_playable.py \
+  --root . --output-new /scratch/quarterly-ayyubids-england-garrisons-1180-v1
+```
+
+Choose a fresh destination outside the source and the installed game. Use
+`--scratch-parent` to put the temporary source export on a different volume.
+The output includes four-turn cadence, End Turn, the two picker updates,
+the Ayyubid shields, and one Town Militia replacement each at London, York,
+and Rouen. It contains nine runtime files and the exact reviewed projection
+manifest. The command prints the actual build commit. The manifest retains
+its pinned historical A13 source reference and stays compatible with the
+inverse below. The ordinary authoring export still uses its existing selection.
+
+## Reproducing the historical A13 input and inverse
+
 This opt-in extends only the runtime Imperial scene in the nine-file A13
 source projection generated from Main
 `11e81c1e1e94a0bfbe1a2f85f900a195152ee3a3`. It uses the unchanged Systems
