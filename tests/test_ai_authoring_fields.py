@@ -90,23 +90,61 @@ class NativeDatabaseProviderTests(unittest.TestCase):
     selected_database = active / 'descr_campaign_ai_db_ex.xml'
     donor_database = ROOT / 'Ascendance_AI/source/descr_campaign_ai_db_ex.xml'
     catalogue = ROOT / 'config/faction-native-standard-v2.json'
+    mapping = ROOT / 'Ascendance_AI/canonical_mapping.json'
+    donor_scene = ROOT / 'profiles/1180-observed/payload/data/world/maps/campaign/imperial_campaign/descr_strat.txt'
     archived_database = ROOT / 'data/descr_campaign_ai_db_ex.xml'
     archived_scene = ROOT / 'data/world/maps/campaign/Ascendance_Editing/descr_strat.txt'
     database_path = Path('data/descr_campaign_ai_db_ex.xml')
     standard = 'standard_1180_v2'
     donor = 'donor_1180_v1'
 
-    def build(self, output, epoch, *, database=None, scene=None):
+    def build(self, output, epoch=None, *, database=None, scene=None, mapping=None):
         args = [
             sys.executable, '-B', str(ROOT / 'Ascendance_AI/build.py'),
-            '--strat', str(scene or self.scene),
-            '--mapping', str(ROOT / 'Ascendance_AI/canonical_mapping.json'),
-            '--native-faction-catalogue', str(self.catalogue),
-            '--database-input-epoch', epoch, '--output', str(output),
+            '--strat', str(scene or self.scene), '--output', str(output),
         ]
+        if epoch is not None:
+            args.extend(('--native-faction-catalogue', str(self.catalogue), '--database-input-epoch', epoch))
+            if mapping is None:
+                mapping = self.mapping
+        if mapping is not None:
+            args.extend(('--mapping', str(mapping)))
         if database is not None:
             args.extend(('--database', str(database)))
         return subprocess.run(args, capture_output=True, text=True)
+
+    def test_both_modern_reserved_spellings_require_explicit_flags(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            # The selected scene supplies the modern roster. This copy models
+            # the MSI reserved spelling without claiming installed scene bytes.
+            msi_shaped = root / 'msi-shaped-scene.txt'
+            msi_shaped.write_bytes(re.sub(rb'\bindependents\b', b'slave', self.scene.read_bytes()))
+            for name, scene in (('selected', self.scene), ('msi-shaped', msi_shaped)):
+                with self.subTest(scene=name):
+                    output = root / name
+                    run = self.build(output, scene=scene, mapping=self.mapping)
+                    self.assertEqual(run.returncode, 1, run.stdout)
+                    self.assertIn('requires --native-faction-catalogue and --database-input-epoch', run.stderr)
+                    self.assertFalse(output.exists())
+
+            # This guard does not add the installed namespace to the v2 builder.
+            output = root / 'msi-shaped-explicit-v2'
+            run = self.build(output, self.standard, scene=msi_shaped)
+            self.assertEqual(run.returncode, 1, run.stdout)
+            self.assertIn('Native v2 roster differs or contains mixed epochs', run.stderr)
+            self.assertFalse(output.exists())
+
+    def test_genuine_legacy_scene_keeps_default_and_explicit_donor_outputs_equal(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            default, explicit = root / 'legacy-default', root / 'legacy-explicit'
+            for output, database in ((default, None), (explicit, self.donor_database)):
+                with self.subTest(database=database):
+                    run = self.build(output, scene=self.donor_scene, database=database)
+                    self.assertEqual(run.returncode, 0, run.stderr)
+            for path in ('descr_strat.txt', self.database_path, 'build_report.json'):
+                self.assertEqual((default / path).read_bytes(), (explicit / path).read_bytes())
 
     def test_standard_default_builds_selected_database_and_keeps_distinct_targets(self):
         with tempfile.TemporaryDirectory() as directory:

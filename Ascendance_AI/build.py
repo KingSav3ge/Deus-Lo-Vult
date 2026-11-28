@@ -206,7 +206,8 @@ def build(strat_path, database_path, output, mapping_path=None, native_catalogue
     if not matches:
         raise ValueError('No campaign faction declarations found')
     roster = [m.group(2) for m in matches]
-    if len(roster) != len(set(roster)):
+    roster_ids = set(roster)
+    if len(roster) != len(roster_ids):
         raise ValueError('Duplicate campaign faction declarations')
     if native_catalogue_path is None and database_input_epoch is not None:
         raise ValueError('Database input epoch requires an explicit native faction catalogue')
@@ -223,18 +224,18 @@ def build(strat_path, database_path, output, mapping_path=None, native_catalogue
         spec = importlib.util.spec_from_file_location('dlva_ai_native_ids', HERE.parent / 'tools/faction_ids_v2.py')
         ids = importlib.util.module_from_spec(spec); spec.loader.exec_module(ids)
         by_old, by_new, _, _ = ids.validate_catalogue(catalogue)
-        if set(roster) != set(by_new):
+        if roster_ids != set(by_new):
             raise ValueError('Native v2 roster differs or contains mixed epochs')
         rebel_faction = by_old['slave']['native_id']
         native_mapping = catalogue['mapping']
         native_contract = dict(roster_epoch=catalogue['native_epoch_after'], database_input_epoch=database_input_epoch, output_epoch=catalogue['native_epoch_after'], catalogue_sha256=hashlib.sha256(catalogue_raw).hexdigest(),
                                catalogue_bytes=len(catalogue_raw), rebel_native_id=rebel_faction, native_admission=False)
-    elif {'castile', 'novgorod', 'georgia', 'independents'} <= set(roster):
-        raise ValueError('Migrated native roster requires an explicit native faction catalogue')
+    elif {'castile', 'novgorod', 'georgia'} <= roster_ids and {'independents', 'slave'} & roster_ids:
+        raise ValueError('Migrated native roster requires --native-faction-catalogue and --database-input-epoch')
     profiles = read_json_object(HERE / 'personalities.json', 'Personalities')
     aliases = validate_profile_references(profiles)
     overrides = read_json_object(mapping_path, 'Mapping') if mapping_path else {}
-    if native_contract is not None and set(overrides) != set(roster) - {rebel_faction}:
+    if native_contract is not None and set(overrides) != roster_ids - {rebel_faction}:
         raise ValueError('Native v2 requires complete explicit non-rebel actor-to-profile mapping')
     for faction, key in overrides.items():
         if faction not in roster:
