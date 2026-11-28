@@ -100,10 +100,19 @@ report collected at `4421d89c3c29a495193f2910cc1936e629044516`, that revision
 contains the recorded inputs. The verifier compares their exact fingerprints,
 parser files, typed observations and CSV. The result applies to the retained
 lifecycle report. The selected authoring roster requires its own lifecycle evidence.
-Use `python -B Ascendance_AI/validate.py` and
-`python -B tools/verify_current_matrix.py` for the applicable source joins and
-existing 109-profile/872-case behavior checks. Actual executed counts and failures
-belong to the current qualification receipt, not an inherited prose pass.
+Use `python -B Ascendance_AI/validate.py` for the existing profile behavior checks.
+The packaged matrix directory contains legacy editor evidence and partially
+standardized CSVs. It fails the matrix verifier against selected authoring source.
+To verify the coherent retained editor matrix, use the exact matrix directory
+and source inputs together from commit `4bec3f6067672ae7ffea5726f511f9b13e4def4e`:
+
+```sh
+python -B tools/verify_current_matrix.py --historical-root "$historical_matrix_root"
+```
+
+The historical result verifies the pinned input receipt, source joins and
+workbook for that editor cohort. The selected source still needs its own
+actor, profile and holdings bindings before a new export can be reviewed.
 A future canonical registry change requires a separately built/validated release,
 reviewed import and regenerated dependent exports; no such promotion occurs here.
 

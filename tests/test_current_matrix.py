@@ -2,10 +2,12 @@
 import csv
 import json
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from openpyxl import load_workbook
 
@@ -33,6 +35,53 @@ class CurrentMatrixVerification(unittest.TestCase):
         self.assertEqual(result['counts']['Historical Phases'], 42)
         self.assertEqual(result['counts']['Historical Sources'], 110)
         self.assertFalse((self.root / '.git').exists())
+
+    def test_historical_verification_opens_the_receipt_once(self):
+        receipt = self.root / MATRIX / 'SOURCE_RECEIPT.json'
+        original_open = Path.open
+        receipt_opens = []
+
+        def track_open(path, *args, **kwargs):
+            if path == receipt:
+                receipt_opens.append(path)
+            return original_open(path, *args, **kwargs)
+
+        with patch.object(Path, 'open', track_open):
+            result = verify(self.root, retained_history=True)
+        self.assertEqual(result['status'], 'PASS', result)
+        self.assertEqual(receipt_opens, [receipt])
+
+        receipt.write_bytes(b'{')
+        receipt_opens.clear()
+        with patch.object(Path, 'open', track_open):
+            result = verify(self.root, retained_history=True)
+        self.assertEqual(result['status'], 'FAIL', result)
+        self.assertEqual(receipt_opens, [receipt])
+        self.assertEqual(result['details']['all_required_data_readable'],
+                         'Historical replay requires the retained editor matrix source receipt')
+
+    def test_historical_cli_pins_receipt_and_refuses_matrix_override(self):
+        command = [
+            sys.executable, '-B', str(ROOT / 'tools/verify_current_matrix.py'),
+            '--historical-root', str(self.root),
+        ]
+        result = subprocess.run(command, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report['source_scope'], 'retained_historical_editor_matrix')
+        self.assertTrue(all(report['checks'].values()))
+
+        receipt = self.root / MATRIX / 'SOURCE_RECEIPT.json'
+        receipt.write_bytes(receipt.read_bytes() + b'\n')
+        result = subprocess.run(command, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn('retained editor matrix source receipt',
+                      json.loads(result.stdout)['details']['all_required_data_readable'])
+
+        result = subprocess.run([*command, '--matrix', str(self.root / MATRIX)],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn('cannot take --matrix', result.stderr)
 
     def test_stale_registry_input_is_rejected(self):
         path = self.root / 'historical-registry/tables/sources.csv'

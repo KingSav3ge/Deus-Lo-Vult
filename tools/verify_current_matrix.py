@@ -1,7 +1,9 @@
-"""Independently verify the active AI matrix against source inputs and workbook cells.
+"""Independently verify an AI matrix against its source inputs and workbook cells.
 
-This checks exported source/editor data, not native AI loading or gameplay. Git is
-not needed, so the same verifier can inspect a freshly extracted current package.
+The default checks the supplied root and refuses mixed source epochs. For the
+retained historical editor export, use --historical-root with the complete
+matrix and source cohort from 4bec3f6067672ae7ffea5726f511f9b13e4def4e.
+Results cover source/editor evidence only.
 """
 import argparse
 import csv
@@ -18,6 +20,7 @@ from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
 MATRIX = Path('Ascendance_AI/matrix/current')
+RETAINED_RECEIPT_SHA256 = '8d3128a063c4c3fdfa9fac3abf6e8acee61da7a6d760fcd8449fa1d39f0f7fb6'
 INPUTS = (
     'FACTION-ROSTER.csv',
     'data/world/maps/campaign/Ascendance_Editing/descr_strat.txt',
@@ -84,7 +87,7 @@ def workbook_value_matches(cell, expected):
     return str(value) == ("'" + expected if expected.startswith(('=', '+', '-', '@')) else expected)
 
 
-def verify(root=ROOT, matrix=None):
+def verify(root=ROOT, matrix=None, *, retained_history=False):
     root = Path(root)
     matrix = Path(matrix) if matrix is not None else root / MATRIX
     checks, details = {}, {}
@@ -95,7 +98,14 @@ def verify(root=ROOT, matrix=None):
             details[name] = detail
 
     try:
-        receipt = read_json(matrix / 'SOURCE_RECEIPT.json')
+        receipt_path = matrix / 'SOURCE_RECEIPT.json'
+        if retained_history:
+            receipt_bytes = receipt_path.read_bytes()
+            if hashlib.sha256(receipt_bytes).hexdigest() != RETAINED_RECEIPT_SHA256:
+                raise ValueError('Historical replay requires the retained editor matrix source receipt')
+            receipt = json.loads(receipt_bytes.decode('utf-8-sig'))
+        else:
+            receipt = read_json(receipt_path)
         mismatches = [name for name in INPUTS
                       if receipt.get('files', {}).get(name) != digest(root / name)]
         check('all_input_fingerprints_current',
@@ -285,11 +295,24 @@ def verify(root=ROOT, matrix=None):
             'counts': {name: len(rows) for name, rows in data.items()} if 'data' in locals() else {}}
 
 
-if __name__ == '__main__':
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--root', type=Path, default=ROOT)
-    parser.add_argument('--matrix', type=Path)
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument('--root', type=Path, help='source root to verify, defaults to this checkout')
+    source.add_argument('--historical-root', type=Path,
+                        help='root containing both the retained editor matrix and its pinned source inputs')
+    parser.add_argument('--matrix', type=Path, help='matrix directory override for --root')
     args = parser.parse_args()
-    result = verify(args.root.resolve(), args.matrix)
+    if args.historical_root is not None:
+        if args.matrix is not None:
+            parser.error('--historical-root reads the matrix from that same root and cannot take --matrix')
+        result = verify(args.historical_root.resolve(), retained_history=True)
+        result['source_scope'] = 'retained_historical_editor_matrix'
+    else:
+        result = verify((args.root or ROOT).resolve(), args.matrix)
     print(json.dumps(result, indent=2))
-    raise SystemExit(result['status'] != 'PASS')
+    return result['status'] != 'PASS'
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
