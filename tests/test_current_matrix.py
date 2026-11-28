@@ -54,6 +54,37 @@ class CurrentMatrixVerification(unittest.TestCase):
         self.assertEqual(result['status'], 'FAIL')
         self.assertFalse(result['checks']['all_directed_preferences_match_source'])
 
+    def test_matching_directed_scope_corruption_is_rejected(self):
+        matrix = self.root / MATRIX
+        csv_path = matrix / 'directed_relations.csv'
+        with csv_path.open(encoding='utf-8-sig', newline='') as f:
+            reader = csv.DictReader(f)
+            fields = reader.fieldnames
+            rows = list(reader)
+        row = rows[0]
+        wrong_scope = 'all_profiles; stance/strength/truce/alliance guards are advisory'
+        workbook_path = matrix / 'Ascendance_Current_Personality_Matrix.xlsx'
+        workbook = load_workbook(workbook_path)
+        try:
+            scope_cell = workbook['Directed Relations'].cell(2, fields.index('scope') + 1)
+            self.assertEqual(scope_cell.value, row['scope'])
+            scope_cell.value = row['scope'] = wrong_scope
+            workbook.save(workbook_path)
+        finally:
+            workbook.close()
+        with csv_path.open('w', encoding='utf-8-sig', newline='') as f:
+            writer = csv.DictWriter(f, fieldnames=fields)
+            writer.writeheader()
+            writer.writerows(rows)
+
+        result = verify(self.root)
+        self.assertEqual(result['status'], 'FAIL', result)
+        self.assertTrue(result['checks']['every_workbook_data_cell_matches_csv'])
+        self.assertEqual([name for name, good in result['checks'].items() if not good],
+                         ['all_directed_preferences_match_source'])
+        self.assertEqual(result['details']['all_directed_preferences_match_source'],
+                         [[row['observer_id'], row['target_id']]])
+
     def test_workbook_cell_corruption_is_rejected(self):
         path = self.root / MATRIX / 'Ascendance_Current_Personality_Matrix.xlsx'
         workbook = load_workbook(path)

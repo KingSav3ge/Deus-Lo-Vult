@@ -39,6 +39,7 @@ SHEETS = (
     'Directed Relations', 'Current Holdings', 'Historical Phases',
     'Registry Links', 'Validation', 'Read Me', 'Historical Sources',
 )
+DIRECTED_SCOPE = 'active_assigned_profile; stance/strength/truce/alliance guards take precedence'
 FIELDS = (
     'strength_required', 'invasion_priority', 'peace_below',
     'max_existing_enemies', 'opening_turns', 'truce_turns', 'legitimacy',
@@ -233,9 +234,13 @@ def verify(root=ROOT, matrix=None):
                 valid = wide.get(observer, {}).get(target) == kind
                 if observer != target:
                     row = directed.get((observer, target), {})
-                    valid = valid and row.get('preference') == kind and row.get('rival_priority_bonus') == (
-                        '140' if kind in ('RIVAL', 'RIVAL_AND_PARTNER') else '0') and row.get(
-                        'partner_peacetime_restraint') == str(kind in ('PARTNER', 'RIVAL_AND_PARTNER'))
+                    valid = (
+                        valid and row.get('preference') == kind
+                        and row.get('rival_priority_bonus') == (
+                            '140' if kind in ('RIVAL', 'RIVAL_AND_PARTNER') else '0')
+                        and row.get('partner_peacetime_restraint') == str(kind in ('PARTNER', 'RIVAL_AND_PARTNER'))
+                        and row.get('scope') == DIRECTED_SCOPE
+                    )
                 if not valid:
                     bad_pairs.append([observer, target])
         check('all_directed_preferences_match_source', not bad_pairs
