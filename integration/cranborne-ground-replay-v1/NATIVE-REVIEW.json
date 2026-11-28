@@ -1,0 +1,74 @@
+{
+  "result": "PASS",
+  "tested": "Cranborne Chase active campaign terrain A/B; no campaign height or province identity change",
+  "native_log": {
+    "A": "78ff89a168d550d72e57524349d73901e6ad1416c17e41196ac892c45abd92ed",
+    "B": "11272caafdfdafbc979893a48167e6045d4557c0b5b00f5e651608c794bb2b38"
+  },
+  "ground": {
+    "A": "0be4ccae978d1cc08da31a57b64559e8785b46222572843ac8273b4d8b9a432f",
+    "B": "88699dcad4b7050432f73526197bbe13b1c7d0539a1f246056d37df235e8a012",
+    "residual_after_restore": "A exact",
+    "raw_samples": 77,
+    "logical_tile_centres": 24,
+    "changed_layer": "data/world/maps/base/map_ground_types.tga"
+  },
+  "native": {
+    "A": "Aston, native commander of the detached 200 Gloucester Peasants",
+    "B": "Perkin, native commander of the same fresh opening 200 Gloucester Peasants",
+    "route_exact_in_both": [
+      [
+        2317,
+        1119
+      ],
+      [
+        2315,
+        1118
+      ],
+      [
+        2316,
+        1118
+      ],
+      [
+        2315,
+        1118
+      ],
+      [
+        2314,
+        1118
+      ],
+      [
+        2313,
+        1118
+      ],
+      [
+        2314,
+        1118
+      ],
+      [
+        2313,
+        1118
+      ],
+      [
+        2312,
+        1118
+      ]
+    ],
+    "each_leg_native_finished": true,
+    "photo_pair_sha": "60f7c61dcb5ec297adbb84703b4c8cf15373b80611ab7b841fa56d640a21a72e",
+    "same_camera": "Continuous woodland clearly visible west of Gloucester in B, not A",
+    "tooltip_B": {
+      "changed": "Woodland (2312,1118)",
+      "unchanged_control": "Low fertility (2315,1118)"
+    }
+  },
+  "ground_cache_B": {
+    "bytes": 388195099,
+    "sha256": "9d4cb208d9944ba5bc46ac65c29d07b1a332dba8efebeed5f534633647e3bc6b",
+    "known_compiled_pos_shift": -96,
+    "exact_sparse_class8_samples": 77,
+    "cleanup": "Restored exact ground and removed only this exact owned generated cache after changed size was measured and verified"
+  },
+  "source_limit": "Main source/export differ from this tested MSI receiver (first canonical equality not claimed). Keep the receiver-specific replay with exact pins.",
+  "production": "Not yet deployed. QA temporary population fully reversed and all five existing saves unchanged."
+}
