@@ -135,6 +135,48 @@ class TerrainContractTests(unittest.TestCase):
             with self.assertRaises(terrain.Refusal):
                 terrain.plain(Path.cwd()/"example")
 
+    def test_campaign_local_height_provider_refused_before_sampling(self):
+        for leaf in ("map_heights.tga", "MAP_HEIGHTS.HGT"):
+            with self.subTest(leaf=leaf), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                campaign = root/"data/world/maps/campaign/imperial_campaign"
+                campaign.mkdir(parents=True)
+                # Existing header shape and an alternate provider name are
+                # enough to make the base-only readset ambiguous.
+                (campaign/leaf).write_bytes(b"alternate campaign height provider")
+                with patch.object(terrain, "read_exact", side_effect=AssertionError("read ambiguous base pair")):
+                    with self.assertRaisesRegex(terrain.Refusal, "Campaign-local terrain provider"):
+                        terrain.verify(root, ["eryri"])
+
+    def test_campaign_files_outside_terrain_readset_remain_allowed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for scene in ("imperial_campaign", "Ascendance_Editing"):
+                campaign = root/"data/world/maps/campaign"/scene
+                campaign.mkdir(parents=True)
+                (campaign/"radar_map1.tga").write_bytes(b"ordinary campaign artwork")
+            with patch.object(terrain, "read_exact", return_value=b"read"), \
+                 patch.object(terrain, "read_guard", return_value=b"guard"), \
+                 patch.object(terrain, "transform", return_value=({"status": "STATIC_PASS_NATIVE_UNRUN"}, {})):
+                _, report, _ = terrain.verify(root, ["eryri"])
+            self.assertEqual(report["status"], "STATIC_PASS_NATIVE_UNRUN")
+
+    def test_campaign_provider_appearing_during_verification_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            campaign = root/"data/world/maps/campaign/Ascendance_Editing"
+            campaign.mkdir(parents=True)
+
+            def materialize_provider(*args):
+                (campaign/"map_roughness.tga").write_bytes(b"competing roughness provider")
+                return {"status": "STATIC_PASS_NATIVE_UNRUN"}, {}
+
+            with patch.object(terrain, "read_exact", return_value=b"read"), \
+                 patch.object(terrain, "read_guard", return_value=b"guard"), \
+                 patch.object(terrain, "transform", side_effect=materialize_provider):
+                with self.assertRaisesRegex(terrain.Refusal, "Campaign-local terrain provider"):
+                    terrain.verify(root, ["eryri"])
+
     def test_new_component_emission_is_exact_three_files_plus_receipt(self):
         # Small synthetic payloads exercise only destination handling/readback.
         with tempfile.TemporaryDirectory() as tmp:

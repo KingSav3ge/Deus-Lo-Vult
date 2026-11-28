@@ -46,8 +46,8 @@ REGION_ADAPTER_SHA256 = "959598ab68f0aeadb6bcc74bdbfff52a0d98f556f923170fbfb2d52
 REGION_REPLAY_SHA256 = "d363e777041f2f544449c5cd305daca6818c8e7e20761b46a72768f2f1f9947d"
 SITES_ADAPTER_SHA256 = "abc1bde47545adae879d81e0a7e8398dc0e4fab9812ad899170f32598e469771"
 SITE_ACTIVATION_HOLD = "HELD_PORTABLE_NATIVE_ACTIVATION: Pecs output requires inert observed controls; no portable/native activation"
-REPAIRS_ADAPTER_SHA256 = "978d96bf76f773bc86faabd7a3810c71320d7f770067c3bc46bad8e83e43ce89"
-GEOGRAPHY_ADAPTER_SHA256 = "476a022f4c89b3a255081cef2a811b97dab223bbc246072c323e22684ff7663d"
+REPAIRS_ADAPTER_SHA256 = "b6243701b019dbd2d2736b0791045f06d8982368793d60dde2c0dc58f34d1ec4"
+GEOGRAPHY_ADAPTER_SHA256 = "49a59c8e87d63ada915f924770a136000ef18306246a6a370f0267c9ad437775"
 # Stage1 NATIVE-GENERATED-OUTPUTS.json: exact engine/user outputs and exact
 # editor-preview filenames. These are runtime-presence exceptions, never source
 # inputs, managed-payload hash exceptions, or build-time output exceptions.

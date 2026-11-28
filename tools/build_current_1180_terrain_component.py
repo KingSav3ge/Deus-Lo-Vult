@@ -298,16 +298,38 @@ def transform(inputs, recipe, components):
     return report, out
 
 
+def require_base_terrain_providers(source):
+    """Require the guarded providers to come from the single base map."""
+    maps = safe_child(source, "data/world/maps")
+    if not maps.is_dir():
+        return
+    provider_names = {Path(name).name.casefold()
+                      for name in (*OUTPUTS, FEATURE, TERRAIN, REGIONS)}
+    for campaign_root in maps.iterdir():
+        if campaign_root.name.casefold() != "campaign":
+            continue
+        plain(campaign_root)
+        for campaign in campaign_root.iterdir():
+            plain(campaign)
+            if campaign.is_dir():
+                for entry in campaign.iterdir():
+                    need(entry.name.casefold() not in provider_names,
+                         "Campaign-local terrain provider outside the verified base readset: "
+                         + entry.relative_to(source).as_posix())
+
+
 def verify(source_root, components):
     source = Path(source_root).absolute()
     plain(source)
     source = source.resolve(strict=True)
     need(source.is_dir(), "Source must be an existing ordinary directory")
+    require_base_terrain_providers(source)
     recipe = load_recipe()
     inputs = {name:read_exact(source, name, expected) for name, expected in recipe["inputs"].items()}
     inputs[REGIONS] = read_guard(source, REGIONS, {p["map_sha256"] for p in recipe["map_crosswalk_guard_pairs"]}, 18+3*LW*LH)
     inputs[CROSSWALK] = read_guard(source, CROSSWALK, {p["crosswalk_sha256"] for p in recipe["map_crosswalk_guard_pairs"]}, 1096290)
     report, out = transform(inputs, recipe, components)
+    require_base_terrain_providers(source)
     report["source_root"] = str(source)
     report["input_hashes"] = {name:sha(raw) for name,raw in inputs.items()}
     return source, report, out
