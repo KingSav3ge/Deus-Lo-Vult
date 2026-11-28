@@ -14,7 +14,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'Ascendance_AI'))
-from audit_lifecycle import audit
+from audit_lifecycle import DEPENDENCIES, audit
 from prepare_faction_status_experiment import plain_path
 
 EVIDENCE = Path('Ascendance_AI/audits/lifecycle-current')
@@ -58,7 +58,7 @@ def serialized_actors(actors):
     return stream.getvalue().encode('utf-8')
 
 
-def verify(root=ROOT):
+def verify(root=ROOT, *, evidence_input_root=None):
     checks, details = {}, {}
 
     def check(name, good, detail=None):
@@ -80,7 +80,14 @@ def verify(root=ROOT):
                   ('native_cause_inferred', 'native_tested', 'runtime_verified'))
               and saved.get('hypotheses') == [])
         if valid_baseline:
-            fresh = audit(root, baseline)
+            audit_root = root
+            if evidence_input_root is not None:
+                audit_root = plain_path(evidence_input_root)
+                for name in DEPENDENCIES:
+                    if (plain_path(ROOT / name).read_bytes()
+                            != plain_path(audit_root / name).read_bytes()):
+                        raise ValueError('Replay parser does not match the input cohort: ' + name)
+            fresh = audit(audit_root, baseline)
             check('fresh_source_audit_passes', fresh.get('status') == 'PASS',
                   {key: fresh.get('details', {}).get(key)
                    for key, value in fresh.get('checks', {}).items() if not value})
@@ -105,7 +112,9 @@ def verify(root=ROOT):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=ROOT)
+    parser.add_argument('--evidence-input-root', type=Path,
+                        help='root containing the exact collection inputs and parser files for the saved report')
     args = parser.parse_args()
-    result = verify(args.root)
+    result = verify(args.root, evidence_input_root=args.evidence_input_root)
     print(json.dumps(result, indent=2))
     raise SystemExit(result['status'] != 'PASS')

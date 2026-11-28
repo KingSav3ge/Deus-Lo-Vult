@@ -87,8 +87,19 @@ native hypothesis or default declaration.
 4. Continue other local communities/institutions and worldwide field reviews
    only within a stated dated scope; do not substitute broad labels for rulers.
 
-Run `python -B tools/verify_ai_lifecycle.py` and
-`python -B tools/verify_research_packets.py` for current evidence consistency.
+Run `python -B tools/verify_research_packets.py` for research evidence consistency.
+To replay the retained lifecycle report from a canonical source export, supply
+a separate local checkout of its collection inputs:
+
+```sh
+python -B tools/verify_ai_lifecycle.py --root . --evidence-input-root "$lifecycle_input_root"
+```
+
+Use the absolute checkout path for `lifecycle_input_root`. For the retained
+report collected at `4421d89c3c29a495193f2910cc1936e629044516`, that revision
+contains the recorded inputs. The verifier compares their exact fingerprints,
+parser files, typed observations and CSV. The result applies to the retained
+lifecycle report. The selected authoring roster requires its own lifecycle evidence.
 Use `python -B Ascendance_AI/validate.py` and
 `python -B tools/verify_current_matrix.py` for the applicable source joins and
 existing 109-profile/872-case behavior checks. Actual executed counts and failures

@@ -7,6 +7,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -14,6 +15,49 @@ from verify_ai_lifecycle import EVIDENCE, verify
 from audit_lifecycle import DEPENDENCIES, INPUTS, PUBLISHED, RUNTIME, audit, write_evidence
 
 BASELINE = '72bd500173a0ba7ca828a62d027c1e27ee9acbf6'
+
+
+class LifecycleReplayInputs(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix='dlva-lifecycle-replay-')
+        self.addCleanup(self.temp.cleanup)
+        root = Path(self.temp.name)
+        self.evidence_root = root / 'evidence'
+        self.input_root = root / 'inputs'
+        (self.evidence_root / EVIDENCE).mkdir(parents=True)
+        for name in ('audit.json', 'actors.csv'):
+            shutil.copyfile(ROOT / EVIDENCE / name, self.evidence_root / EVIDENCE / name)
+        for name in DEPENDENCIES:
+            target = self.input_root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / name, target)
+
+    def test_explicit_replay_reads_inputs_and_evidence_from_separate_roots(self):
+        saved = json.loads((self.evidence_root / EVIDENCE / 'audit.json').read_bytes())
+        with patch('verify_ai_lifecycle.audit', return_value=saved) as replay:
+            result = verify(self.evidence_root, evidence_input_root=self.input_root)
+        replay.assert_called_once_with(self.input_root, saved['baseline_commit'])
+        self.assertEqual(result['status'], 'PASS', result)
+        self.assertFalse(result['native_tested'])
+        self.assertFalse(result['runtime_verified'])
+
+    def test_explicit_replay_rejects_present_but_wrong_parser_bytes(self):
+        dependency = self.input_root / DEPENDENCIES[0]
+        dependency.write_bytes(dependency.read_bytes() + b'\n# changed replay parser\n')
+        with patch('verify_ai_lifecycle.audit') as replay:
+            result = verify(self.evidence_root, evidence_input_root=self.input_root)
+        replay.assert_not_called()
+        self.assertEqual(result['status'], 'FAIL')
+        self.assertIn(DEPENDENCIES[0], result['details']['current_lifecycle_evidence_is_readable'])
+
+    def test_explicit_replay_without_its_source_inputs_fails_read_only(self):
+        result = verify(self.evidence_root, evidence_input_root=self.input_root)
+        self.assertEqual(result['status'], 'FAIL')
+        self.assertFalse(result['checks']['fresh_source_audit_passes'])
+        self.assertFalse(result['checks']['saved_report_matches_fresh_source_audit'])
+        missing = result['details']['fresh_source_audit_passes']['required_source_is_readable_and_unambiguous']
+        self.assertIn(str(self.input_root / INPUTS[0]), missing)
+        self.assertFalse((self.input_root / INPUTS[0]).exists())
 
 
 class LifecycleEvidence(unittest.TestCase):
