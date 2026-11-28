@@ -17,6 +17,8 @@ from pathlib import Path
 import re
 import stat
 import struct
+import sys
+from uuid import uuid4
 
 RECIPE = Path(__file__).resolve().parents[1] / "profiles/1180-observed/components/terrain-details-v1.json"
 RECIPE_SHA256 = "bdf11b0ef201fd395122da29e0fd2ebd4bdbb743f0db7056924e616d55c698ca"
@@ -356,19 +358,115 @@ def prepare_output(source, target):
     return target
 
 
+def output_identity(target):
+    plain(target)
+    info = target.lstat()
+    need(stat.S_ISDIR(info.st_mode) and info.st_ino != 0,
+         "Output directory has no usable identity: " + str(target))
+    return info.st_dev, info.st_ino
+
+
+def require_output_identity(target, expected):
+    need(output_identity(target) == expected, "Output directory identity changed: " + str(target))
+
+
+def publish_receipt(target, identity, pending, receipt, staged):
+    require_output_identity(target, identity)
+    need(os.path.samestat(staged, pending.lstat()), "Completion receipt staging file changed")
+    if os.name == "nt":
+        # Windows rename refuses an existing destination.
+        os.rename(pending, receipt)
+    else:
+        need(all(hasattr(os, flag) for flag in ("O_DIRECTORY", "O_NOFOLLOW")),
+             "Filesystem-safe receipt publication is unavailable")
+        fd = os.open(target, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            opened = os.fstat(fd)
+            need((opened.st_dev, opened.st_ino) == identity,
+                 "Output directory identity changed: " + str(target))
+            require_output_identity(target, identity)
+            current = os.stat(pending.name, dir_fd=fd, follow_symlinks=False)
+            need(os.path.samestat(staged, current), "Completion receipt staging file changed")
+            os.link(pending.name, receipt.name, src_dir_fd=fd, dst_dir_fd=fd, follow_symlinks=False)
+            # Keep unrelated staging entries intact. Both names are relative to
+            # the opened directory, even if the output path has been replaced.
+            try:
+                current = os.stat(pending.name, dir_fd=fd, follow_symlinks=False)
+                if os.path.samestat(staged, current):
+                    os.unlink(pending.name, dir_fd=fd)
+            except OSError as exc:
+                print(f"Completion receipt published. Staging cleanup failed at {pending}: {exc}",
+                      file=sys.stderr)
+        finally:
+            os.close(fd)
+    require_output_identity(target, identity)
+
+
 def emit(source, target, report, out):
     target = prepare_output(source, target)
     target.mkdir(exist_ok=False)
-    for name in OUTPUTS:
-        path = safe_child(target, name)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("xb") as stream:
-            stream.write(out[name])
-        need(sha(path.read_bytes()) == report["outputs"][name]["sha256"], "Emitted postimage readback failed")
-    report = dict(report, emitted_utc=datetime.now(timezone.utc).isoformat(), output_root=str(target), payload_files_written=3)
-    with (target / "TERRAIN-COMPONENT-RECEIPT.json").open("x", encoding="utf-8", newline="\n") as stream:
-        json.dump(report, stream, indent=2, sort_keys=True)
-        stream.write("\n")
+    identity = None
+    try:
+        identity = output_identity(target)
+        for name in OUTPUTS:
+            require_output_identity(target, identity)
+            path = safe_child(target, name)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            require_output_identity(target, identity)
+            with path.open("xb") as stream:
+                stream.write(out[name])
+
+        # Reopen after all writers close: some filesystems defer mtime updates.
+        mtimes = {}
+        for name in OUTPUTS:
+            require_output_identity(target, identity)
+            path = safe_child(target, name)
+            expected = report["outputs"][name]
+            with path.open("rb") as stream:
+                before = os.fstat(stream.fileno())
+                raw = stream.read(expected["bytes"] + 1)
+                after = os.fstat(stream.fileno())
+            need((before.st_size, before.st_mtime_ns) == (after.st_size, after.st_mtime_ns)
+                 and len(raw) == expected["bytes"] and sha(raw) == expected["sha256"],
+                 "Emitted postimage readback failed: " + name)
+            mtimes[name] = after.st_mtime_ns
+
+        signed, legacy = mtimes[HGT], mtimes[HEIGHT]
+        relationship = "equal"
+        if signed > legacy:
+            relationship = "signed_newer"
+        elif legacy > signed:
+            relationship = "legacy_newer"
+        report = dict(
+            report, emitted_utc=datetime.now(timezone.utc).isoformat(),
+            output_root=str(target), payload_files_written=len(OUTPUTS),
+            height_provider_timestamps={
+                "signed_hgt_mtime_ns": signed,
+                "legacy_tga_mtime_ns": legacy,
+                "relationship": relationship,
+                "recheck_after_copy": True,
+            },
+        )
+        require_output_identity(target, identity)
+        receipt = target / "TERRAIN-COMPONENT-RECEIPT.json"
+        pending = receipt.with_name(f".{receipt.name}.{uuid4().hex}.pending")
+        raw_receipt = json.dumps(report, indent=2, sort_keys=True) + "\n"
+        with pending.open("x", encoding="utf-8", newline="\n") as stream:
+            need(stream.write(raw_receipt) == len(raw_receipt), "Short completion receipt write")
+            staged = os.fstat(stream.fileno())
+            need(stat.S_ISREG(staged.st_mode) and staged.st_ino != 0,
+                 "Completion receipt staging file has no usable identity")
+        require_output_identity(target, identity)
+        need(pending.read_bytes() == raw_receipt.encode("utf-8"), "Completion receipt readback failed")
+        publish_receipt(target, identity, pending, receipt, staged)
+    except (OSError, ValueError, KeyError, TypeError, NotImplementedError) as exc:
+        try:
+            retained = identity is not None and output_identity(target) == identity
+        except (OSError, Refusal):
+            retained = False
+        if retained:
+            raise Refusal(f"Partial component output retained at {target}: {exc}") from exc
+        raise Refusal(f"Output directory identity could not be confirmed at {target}: {exc}") from exc
     return report
 
 

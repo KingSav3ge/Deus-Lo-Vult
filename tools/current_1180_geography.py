@@ -17,7 +17,7 @@ import struct
 from types import ModuleType
 
 CONTRACT_PATH = "profiles/1180-observed/components/ometepe-full-build-v2.json"
-CONTRACT_SHA256 = "dec644f09802fc6855ccfd09a9519a2ca53feb92c84d03b80a67e3db2856f555"
+CONTRACT_SHA256 = "77e94d73ecdd9a6d40480c4533ed8da201013ac6c0928793cdfde3307f647be6"
 SUPPORTED = ("ometepe-rincon",)
 LABELS = ("ometepe-rincon", "host5", "etna", "eryri")
 BASE = "data/world/maps/base/"

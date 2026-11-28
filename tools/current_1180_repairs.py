@@ -15,7 +15,7 @@ SUPPORTED = ("host5", "ireland-model-case")
 SUPPORTED_TERRAIN = ("etna", "eryri")
 TERRAIN_BINDING = {
     "code": "tools/build_current_1180_terrain_component.py",
-    "code_sha256": "5678ec5a17afdbb13ee274dd7c1b485d697721a6bed7a2b5d0bde01d6a46fc74",
+    "code_sha256": "bc0c27868c6ed8a561a1f662582776d584036873de4e3d23e613ebb20e040944",
     "recipe": "profiles/1180-observed/components/terrain-details-v1.json",
     "recipe_sha256": "bdf11b0ef201fd395122da29e0fd2ebd4bdbb743f0db7056924e616d55c698ca"}
 BINDINGS = {

@@ -193,17 +193,210 @@ class TerrainContractTests(unittest.TestCase):
             with self.assertRaises(terrain.Refusal):
                 terrain.emit(source, output, report, payloads)
 
-    def test_failed_emission_retains_partial_output_and_no_success_receipt(self):
+    def test_emission_records_post_close_times_without_adjusting_them(self):
+        # Whole-second times two seconds apart also work on coarse filesystems.
+        earlier = 1_700_000_000_000_000_000
+        later = earlier + 2_000_000_000
+        for signed, legacy, relationship in (
+            (earlier, later, "legacy_newer"),
+            (later, earlier, "signed_newer"),
+            (earlier, earlier, "equal"),
+        ):
+            with self.subTest(relationship=relationship), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp).resolve()
+                source, output = root / "source", root / "new"
+                source.mkdir()
+                writes = []
+                times = {output / terrain.HGT: signed, output / terrain.HEIGHT: legacy}
+                real_open = Path.open
+
+                @contextlib.contextmanager
+                def open_with_close_times(path, mode, *args, **kwargs):
+                    with real_open(path, mode, *args, **kwargs) as stream:
+                        yield stream
+                    if mode == "xb":
+                        writes.append(path.relative_to(output).as_posix())
+                        if path in times:
+                            os.utime(path, ns=(times[path], times[path]))
+
+                payloads = {name: name.encode("ascii") for name in terrain.OUTPUTS}
+                report = {"outputs": {name: {"bytes": len(raw), "sha256": terrain.sha(raw)}
+                                      for name, raw in payloads.items()}}
+                with patch.object(Path, "open", open_with_close_times):
+                    result = terrain.emit(source, output, report, payloads)
+
+                self.assertEqual(writes, list(terrain.OUTPUTS))
+                self.assertEqual(result["height_provider_timestamps"], {
+                    "signed_hgt_mtime_ns": signed,
+                    "legacy_tga_mtime_ns": legacy,
+                    "relationship": relationship,
+                    "recheck_after_copy": True,
+                })
+                for name, raw in payloads.items():
+                    self.assertEqual((output / name).read_bytes(), raw)
+                for path, mtime in times.items():
+                    self.assertEqual(path.stat().st_mtime_ns, mtime)
+                receipt = output / "TERRAIN-COMPONENT-RECEIPT.json"
+                self.assertEqual(json.loads(receipt.read_bytes()), result)
+
+    def test_post_create_failure_identifies_partial_output_and_no_success_receipt(self):
+        for failure in ("second-write", "readback", "receipt-write"):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp).resolve()
+                source, output = root / "source", root / "new"
+                source.mkdir()
+                payloads = {name: b"x" for name in terrain.OUTPUTS}
+                report = {"outputs": {name: {"bytes": 1, "sha256": terrain.sha(raw)}
+                                      for name, raw in payloads.items()}}
+                real_open = Path.open
+
+                def failing_open(path, mode="r", *args, **kwargs):
+                    if failure == "second-write" and path == output / terrain.HEIGHT and mode == "xb":
+                        raise OSError("fixture second-write failure")
+                    if failure == "readback" and path == output / terrain.HEIGHT and mode == "rb":
+                        path.write_bytes(b"z")
+                    if failure == "receipt-write" and path.parent == output and mode == "x":
+                        path.write_text("{", encoding="utf-8")
+                        raise OSError("fixture receipt-write failure")
+                    return real_open(path, mode, *args, **kwargs)
+
+                with patch.object(Path, "open", failing_open):
+                    with self.assertRaises(terrain.Refusal) as err:
+                        terrain.emit(source, output, report, payloads)
+                self.assertIn(f"Partial component output retained at {output}", str(err.exception))
+                cause = "readback failed" if failure == "readback" else f"fixture {failure} failure"
+                self.assertIn(cause, str(err.exception))
+                self.assertEqual((output / terrain.HGT).read_bytes(), b"x")
+                self.assertFalse((output / "TERRAIN-COMPONENT-RECEIPT.json").exists())
+
+    def test_preexisting_and_racing_targets_are_not_reported_as_partial(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            source = root/"source"
+            root = Path(tmp).resolve()
+            source, target = root / "source", root / "target"
             source.mkdir()
-            payloads = {name:b"x" for name in terrain.OUTPUTS}
-            report = {"outputs":{name:{"bytes":1,"sha256":"0"*64} for name in terrain.OUTPUTS}}
-            with self.assertRaises(terrain.Refusal):
-                terrain.emit(source, root/"new", report, payloads)
-            self.assertTrue((root/"new").exists())
-            self.assertFalse((root/"new/TERRAIN-COMPONENT-RECEIPT.json").exists())
+
+            def create_other_target():
+                target.mkdir()
+                (target / "other").write_bytes(b"belongs to another writer")
+
+            with patch.object(terrain, "prepare_output", side_effect=lambda *args: (create_other_target(), target)[1]):
+                with self.assertRaises(FileExistsError) as err:
+                    terrain.emit(source, target, {}, {})
+            self.assertNotIn("Partial component output", str(err.exception))
+            with self.assertRaisesRegex(terrain.Refusal, "Output must be new"):
+                terrain.emit(source, target, {}, {})
+            self.assertEqual(list(target.iterdir()), [target / "other"])
+            self.assertEqual((target / "other").read_bytes(), b"belongs to another writer")
+
+    def test_receipt_race_preserves_another_writers_final(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            source, output = root / "source", root / "new"
+            source.mkdir()
+            receipt = output / "TERRAIN-COMPONENT-RECEIPT.json"
+            competing = b'{"owner": "another writer"}\n'
+            payloads = {name: b"x" for name in terrain.OUTPUTS}
+            report = {"outputs": {name: {"bytes": 1, "sha256": terrain.sha(raw)}
+                                  for name, raw in payloads.items()}}
+            real_replace, real_link, real_rename = os.replace, os.link, os.rename
+
+            def race(commit):
+                def commit_after_competing_writer(*args, **kwargs):
+                    with receipt.open("xb") as stream:
+                        stream.write(competing)
+                    return commit(*args, **kwargs)
+                return commit_after_competing_writer
+
+            with patch.object(os, "replace", race(real_replace)), \
+                 patch.object(os, "link", race(real_link)), \
+                 patch.object(os, "rename", race(real_rename)):
+                with self.assertRaisesRegex(terrain.Refusal, "Partial component output retained"):
+                    terrain.emit(source, output, report, payloads)
+            self.assertEqual(receipt.read_bytes(), competing)
+            self.assertEqual(len(list(output.glob("*.pending"))), 1)
+
+    def test_replaced_output_is_not_reported_as_retained_partial(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            source, output, moved = root / "source", root / "new", root / "moved"
+            source.mkdir()
+            payloads = {name: b"x" for name in terrain.OUTPUTS}
+            report = {"outputs": {name: {"bytes": 1, "sha256": terrain.sha(raw)}
+                                  for name, raw in payloads.items()}}
+            real_open = Path.open
+
+            def replace_before_failure(path, mode="r", *args, **kwargs):
+                if path == output / terrain.HEIGHT and mode == "xb":
+                    output.rename(moved)
+                    output.mkdir()
+                    (output / "owner").write_bytes(b"replacement")
+                    raise OSError("fixture failure after replacement")
+                return real_open(path, mode, *args, **kwargs)
+
+            with patch.object(Path, "open", replace_before_failure):
+                with self.assertRaisesRegex(terrain.Refusal, "identity could not be confirmed") as err:
+                    terrain.emit(source, output, report, payloads)
+            self.assertNotIn("Partial component output retained", str(err.exception))
+            self.assertIn("fixture failure after replacement", str(err.exception))
+            self.assertEqual(list(output.iterdir()), [output / "owner"])
+            self.assertEqual((output / "owner").read_bytes(), b"replacement")
+            self.assertEqual((moved / terrain.HGT).read_bytes(), b"x")
+
+    def test_publication_unavailable_retains_pending_without_fallback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            source, output = root / "source", root / "new"
+            source.mkdir()
+            payloads = {name: b"x" for name in terrain.OUTPUTS}
+            report = {"outputs": {name: {"bytes": 1, "sha256": terrain.sha(raw)}
+                                  for name, raw in payloads.items()}}
+            with patch.object(os, "rename" if os.name == "nt" else "link",
+                              side_effect=NotImplementedError("fixture unsupported publication")):
+                with self.assertRaisesRegex(terrain.Refusal, "fixture unsupported publication"):
+                    terrain.emit(source, output, report, payloads)
+            self.assertFalse((output / "TERRAIN-COMPONENT-RECEIPT.json").exists())
+            pending, = output.glob("*.pending")
+            self.assertEqual(json.loads(pending.read_bytes())["outputs"], report["outputs"])
+
+    def test_windows_publication_uses_no_replace_rename(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            pending, receipt = root / "stage.pending", root / "receipt.json"
+            pending.write_bytes(b"staged receipt")
+            receipt.write_bytes(b"another receipt")
+            identity = terrain.output_identity(root)
+            with patch.object(os, "rename", side_effect=FileExistsError("occupied")) as rename:
+                with patch.object(terrain, "os", SimpleNamespace(name="nt", path=os.path, rename=rename)):
+                    with self.assertRaises(FileExistsError):
+                        terrain.publish_receipt(root, identity, pending, receipt, pending.lstat())
+                rename.assert_called_once_with(pending, receipt)
+            self.assertEqual(pending.read_bytes(), b"staged receipt")
+            self.assertEqual(receipt.read_bytes(), b"another receipt")
+
+    @unittest.skipUnless(os.name == "posix", "POSIX directory-relative hard link")
+    def test_publish_during_directory_swap_never_mutates_replacement(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            source, output, moved = root / "source", root / "new", root / "moved"
+            source.mkdir()
+            receipt = output / "TERRAIN-COMPONENT-RECEIPT.json"
+            payloads = {name: b"x" for name in terrain.OUTPUTS}
+            report = {"outputs": {name: {"bytes": 1, "sha256": terrain.sha(raw)}
+                                  for name, raw in payloads.items()}}
+            real_link = os.link
+
+            def link_after_swap(src, dst, **kwargs):
+                output.rename(moved)
+                output.mkdir()
+                receipt.write_bytes(b"replacement receipt")
+                return real_link(src, dst, **kwargs)
+
+            with patch.object(os, "link", link_after_swap):
+                with self.assertRaisesRegex(terrain.Refusal, "identity could not be confirmed"):
+                    terrain.emit(source, output, report, payloads)
+            self.assertEqual(list(output.iterdir()), [receipt])
+            self.assertEqual(receipt.read_bytes(), b"replacement receipt")
+            self.assertEqual(json.loads((moved / receipt.name).read_bytes())["outputs"], report["outputs"])
 
     def test_default_main_never_emits(self):
         fake = ({"status":"STATIC_PASS_NATIVE_UNRUN"}, {})
