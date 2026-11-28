@@ -1,0 +1,36 @@
+--- a/m2studio/edit/save.py
++++ b/m2studio/edit/save.py
+@@ -81,4 +81,21 @@
+             bits.append(f"{f} folder{'s' if f != 1 else ''}")
+         return ", ".join(bits)
++
++
++def _guard_height_provider(p: SavePlan) -> None:
++    # M2EX can consume a signed HGT instead of this Studio's editable legacy TGA.
++    # A legacy-only save can make the TGA newer and switch the engine to it.
++    for c in p.changes:
++        legacy = p.root / c.rel
++        if legacy.name.casefold() != "map_heights.tga":
++            continue
++        signed = legacy.with_name("map_heights.hgt")
++        if signed.exists() or signed.is_symlink():
++            raise StudioError(
++                f"Cannot save {legacy.name} beside {signed.name}. "
++                "This Studio edits the legacy height image only. "
++                "Use the paired heightmap workflow so the game keeps using signed heights. "
++                "No files were saved."
++            )
+ 
+ 
+@@ -108,4 +125,5 @@
+             if name in MAP_TEXTS:
+                 map_changed = True
++    _guard_height_provider(p)
+     add_twins(p, root)
+     rwm = doc.map_dir / RWM_NAME
+@@ -148,4 +166,5 @@
+     if p.empty():
+         raise StudioError("Nothing to save.")
++    _guard_height_provider(p)
+     hist = p.root / HISTORY_DIR
+     hist.mkdir(parents=True, exist_ok=True)
