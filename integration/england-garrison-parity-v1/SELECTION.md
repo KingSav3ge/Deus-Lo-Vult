@@ -17,6 +17,23 @@ manifest. The command prints the actual build commit. The manifest retains
 its pinned historical A13 source reference and stays compatible with the
 inverse below. The ordinary authoring export still uses its existing selection.
 
+## Optional Almohad compatibility
+
+Add `--almohad-compat` to the build command to remove the invalid
+`sub_faction almohads` qualifiers for Asad and Asbat on the exact quarterly
+source scene. The eight other runtime files are identical. The separate
+native MSI receiver contained a third row, for Jalaf, and is outside this
+source selection. This option uses the checked-in
+[Almohad replay](../almohad-subfaction-compat-v1/README.md).
+
+```sh
+python3 -B integration/england-garrison-parity-v1/stage_almohads.py \
+  --package-root /scratch/quarterly-with-compat --inverse \
+  --output-new /scratch/quarterly-restored
+```
+
+The inverse restores the previous quarterly and garrison package exactly.
+
 ## Reproducing the historical A13 input and inverse
 
 This opt-in extends only the runtime Imperial scene in the nine-file A13

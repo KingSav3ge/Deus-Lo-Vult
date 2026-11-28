@@ -84,12 +84,8 @@ def inventory(root, names):
     require(files == names and directories == expected_dirs, "Unexpected A13 package path set")
 
 
-def package_inputs(root, *, inverse=False):
-    source_pin, dest_pin = (SUCCESSOR_PIN, PARENT_PIN) if inverse else (PARENT_PIN, SUCCESSOR_PIN)
-    raw = replay.read(root, MANIFEST)
-    require(replay.pin(raw) == source_pin, "Exact A13 package manifest pin differs")
-    current = json.loads(raw)
-    rows = current["profiles"]["canonical_source"]
+def read_package(root, manifest):
+    rows = manifest["profiles"]["canonical_source"]
     require(len(rows) == 9, "Expected exactly nine A13 paths")
     names = {"runtime-delta/" + name for name in rows}
     inventory(root, names | {MANIFEST})
@@ -99,6 +95,15 @@ def package_inputs(root, *, inverse=False):
         body = replay.read(root, Path(path))
         require(identity(body) == row["after"], f"A13 payload moved or changed: {name}")
         bodies[path] = body
+    return bodies
+
+
+def package_inputs(root, *, inverse=False):
+    source_pin, dest_pin = (SUCCESSOR_PIN, PARENT_PIN) if inverse else (PARENT_PIN, SUCCESSOR_PIN)
+    raw = replay.read(root, MANIFEST)
+    require(replay.pin(raw) == source_pin, "Exact A13 package manifest pin differs")
+    current = json.loads(raw)
+    bodies = read_package(root, current)
     path = "runtime-delta/" + SCENE
     original = bodies[path]
     patched = replay.replay(original, "quarterly", inverse=inverse)
@@ -110,15 +115,16 @@ def package_inputs(root, *, inverse=False):
     return {**bodies, MANIFEST: receipt}
 
 
-def stage(root, output, *, inverse=False):
+def output_paths(root, output):
     root, output = root.absolute(), output.absolute()
     require(root.resolve(strict=True) == root and root.is_dir()
             and output.resolve() == output and not output.exists()
             and not output.is_relative_to(root) and not root.is_relative_to(output),
             "Use distinct unaliased input and fresh output directories")
-    actual = Path(replay.__file__).with_name("replay.py").read_bytes()
-    require(sha256(actual).hexdigest() == SYSTEMS_RECIPE_SHA, "Reviewed Systems replay differs")
-    bodies = package_inputs(root, inverse=inverse)
+    return root, output
+
+
+def write_package(output, bodies):
     with tempfile.TemporaryDirectory(prefix=".england-garrisons-", dir=output.parent) as temp:
         pending = Path(temp)
         for name, body in bodies.items():
@@ -131,6 +137,13 @@ def stage(root, output, *, inverse=False):
             child.rename(output / child.name)
     require(all((output / name).read_bytes() == body for name, body in bodies.items()),
             "Final output readback differs")
+
+
+def stage(root, output, *, inverse=False):
+    root, output = output_paths(root, output)
+    actual = Path(replay.__file__).with_name("replay.py").read_bytes()
+    require(sha256(actual).hexdigest() == SYSTEMS_RECIPE_SHA, "Reviewed Systems replay differs")
+    write_package(output, package_inputs(root, inverse=inverse))
 
 
 def main():

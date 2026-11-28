@@ -9,6 +9,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 import stage_a13
+import stage_almohads
 
 
 MAIN = "004c45365fe2aac56c2b14667a475b4351f393f6"
@@ -28,7 +29,7 @@ def source_head(root):
     return head
 
 
-def build(root, output, *, scratch_parent=None):
+def build(root, output, *, scratch_parent=None, almohad_compat=False):
     root, output = root.absolute(), output.absolute()
     scratch_parent = output.parent if scratch_parent is None else scratch_parent.absolute()
     stage_a13.require(root.resolve(strict=True) == root and root.is_dir()
@@ -39,6 +40,9 @@ def build(root, output, *, scratch_parent=None):
     stage_a13.require(scratch_parent.resolve(strict=True) == scratch_parent
                       and scratch_parent.is_dir() and not scratch_parent.is_relative_to(root),
                       "Use an unaliased scratch directory outside the source root")
+    if almohad_compat:
+        stage_a13.require("steamapps" not in {part.casefold() for part in (*output.parts, *scratch_parent.parts)},
+                          "Use a scratch output and workspace outside Steam")
     head = source_head(root)
     composer = root / COMPOSER
     stage_a13.require(composer.resolve(strict=True) == composer and composer.is_file(),
@@ -52,8 +56,13 @@ def build(root, output, *, scratch_parent=None):
                         "--historical-a13-receipt"],
                        check=True, stdout=subprocess.DEVNULL, env=environment)
         stage_a13.require(source_head(root) == head, "Source head changed during composition")
-        stage_a13.stage(parent, output)
-    return {"source_git_head": head, "projection": stage_a13.ID}
+        if almohad_compat:
+            playable = work / "playable"
+            stage_a13.stage(parent, playable)
+            stage_almohads.stage(playable, output)
+        else:
+            stage_a13.stage(parent, output)
+    return {"source_git_head": head, "projection": stage_almohads.ID if almohad_compat else stage_a13.ID}
 
 
 def main():
@@ -61,10 +70,13 @@ def main():
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--output-new", type=Path, required=True)
     parser.add_argument("--scratch-parent", type=Path)
+    parser.add_argument("--almohad-compat", action="store_true",
+                        help="Apply the two reviewed source-profile Almohad qualifier removals")
     args = parser.parse_args()
     try:
-        result = build(args.root, args.output_new, scratch_parent=args.scratch_parent)
-    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
+        result = build(args.root, args.output_new, scratch_parent=args.scratch_parent,
+                       almohad_compat=args.almohad_compat)
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
         parser.exit(2, f"REFUSED: {error}\n")
     print(json.dumps(result, sort_keys=True))
 
