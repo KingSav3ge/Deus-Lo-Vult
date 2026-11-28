@@ -1,0 +1,91 @@
+{
+  "schema": "dlva-ayyubids-fe48-release/2",
+  "disposition": "B11_NATIVE_EVIDENCE_EXPLICIT_PACKAGE_OPT_IN_V2_REVIEW",
+  "base_commit": "f95ae9889f9b9ff943c17a49fd84b83854045b2a",
+  "base_tree": "5fb74ea5de4b2bd2495c008cae46f6848e47036d",
+  "renderer": {
+    "path": "integration/ayyubids-fe48-release-v2/crest.py",
+    "sha256": "8d583677f3a81f8d0677b7ecc9d940c58fd296e101b97bfccb22270d17652673",
+    "origin": "Original procedural citadel art, same renderer as the tested B11 scratch source.",
+    "authoring_transport_sha256": "3849a6644499294c874e2b4a1624148850a42b94ccbeb33d260849e7ec3f33a4",
+    "faction_colour": [
+      221,
+      176,
+      69
+    ],
+    "inspiration": "https://egymonuments.gov.eg/monuments/the-towers-citadel-of-salah-al-din-ayyubi/"
+  },
+  "selected_authoring": {
+    "authoring/current-source36/data/descr_sm_factions.txt": {
+      "bytes": 82477,
+      "sha256": "ec79fabea38afd9f8c1856bb2e128a6f1c8bd237033354c1ba461d31703b1ec5"
+    },
+    "authoring/current-source36/data/world/maps/campaign/imperial_campaign/descr_strat.txt": {
+      "bytes": 536304,
+      "sha256": "9d8abcdda65b9242aa9e8742cddcaba9b6596988fb5b92f42ae57798b0851dc5"
+    }
+  },
+  "paths": {
+    "data/menu/symbols/fe_buttons_48/symbol48_ayyubids.tga": {
+      "bytes": 13968,
+      "sha256": "7e9cca7f8cc417b2e786e5782c7f1ea34b9ae886f2df920409a17ab0e13cdc19",
+      "before": "absent",
+      "staged_provider": "runtime-delta/data/menu/symbols/fe_buttons_48/symbol48_ayyubids.tga"
+    },
+    "data/menu/symbols/fe_buttons_48/symbol48_ayyubids_grey.tga": {
+      "bytes": 13968,
+      "sha256": "eaffee2d6a1076d76e96cbc2cb5a1a71aae970fa4b6697e4120a58e2ddd25819",
+      "before": "absent",
+      "staged_provider": "runtime-delta/data/menu/symbols/fe_buttons_48/symbol48_ayyubids_grey.tga"
+    },
+    "data/menu/symbols/fe_buttons_48/symbol48_ayyubids_roll.tga": {
+      "bytes": 13968,
+      "sha256": "1e62fd35ae0ccd65c5f864a435ebe973026357b4a2af5002b12bed04d874458f",
+      "before": "absent",
+      "staged_provider": "runtime-delta/data/menu/symbols/fe_buttons_48/symbol48_ayyubids_roll.tga"
+    },
+    "data/menu/symbols/fe_buttons_48/symbol48_ayyubids_select.tga": {
+      "bytes": 13968,
+      "sha256": "1089995179acb73738fb282f7a5da3a66135c4a0ebb29a1374ebbe51738df0b8",
+      "before": "absent",
+      "staged_provider": "runtime-delta/data/menu/symbols/fe_buttons_48/symbol48_ayyubids_select.tga"
+    }
+  },
+  "native_evidence": {
+    "fixture": "B11 on unchanged half-year production receiver",
+    "attribution": "Reported by the MSI native operator",
+    "log_sha256": "bb8a0e80460e4bf613223c81245c2267445cbc1f6dc8ac9c6cc18e8ad3c69dfc",
+    "shown_states": [
+      "normal",
+      "roll",
+      "select"
+    ],
+    "grey": "unavailable in the selector",
+    "file_io_trace": false,
+    "control": "Castile shield and label intact",
+    "fresh_campaign": [
+      "Damascus",
+      "Hama",
+      "Homs"
+    ],
+    "exit_code": 0,
+    "post_trial": "Four trial paths vacant. Five protected saves and baseline logs/preferences restored. No cache left.",
+    "independent_a_prime_log_sha256": "9bd3866619bbe66cc0a5684240e7091d30558fbfa82d1f9755288b7fa804be98"
+  },
+  "supersedes_v1_review": {
+    "patch_sha256": "d702ffa54c46d0f0727b98797fabe01b63df832bbeb725223d33bab4291605e7",
+    "tree": "e93f1a6dd76a2d3b4486f086b4a99634bac8139a",
+    "guard_blocker": "Real exporter includes receipt-listed top-level dlva.cfg."
+  },
+  "export_contract": {
+    "source_exporter": "tools/export_current_authoring_source.py",
+    "baseline_receipt_bytes": 229770,
+    "baseline_receipt_sha256": "743f489b2dd6f9205dea3be4f4e85cc21aa45ffe8814710fa11b889fe553971c",
+    "receipt_sha256_without_git_head": "45476d61cff285707244be898c2242e461847266a85254185472e573c05e252d",
+    "source_entries": 1235,
+    "dlva_cfg": {
+      "bytes": 288,
+      "sha256": "d961bb9e63abb4f41fb57714614a2ce5d53a2aee6710aaf24a2c620656a7cc71"
+    }
+  }
+}
