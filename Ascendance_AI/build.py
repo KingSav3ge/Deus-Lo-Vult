@@ -12,6 +12,13 @@ import xml.etree.ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
 
+DATABASE_PROVIDERS = {
+    'donor_1180_v1': ('Ascendance_AI/source/descr_campaign_ai_db_ex.xml',
+                     (73965, '6305ae0f4c3cef435d151e04c51045b94991c9ee058a28249edd54c49141459a')),
+    'standard_1180_v2': ('authoring/current-source36/data/descr_campaign_ai_db_ex.xml',
+                       (1356144, 'a828919841cf17171ab001120a84720a107d050424c4f59d6a8f92e735ea10fe')),
+}
+
 # These are this pack's authoring archetypes, not native XML enum values.
 # Only papal selects a different native template; the other styles share default.
 STYLE_TEMPLATES = {style: 'default' for style in (
@@ -249,8 +256,14 @@ def build(strat_path, database_path, output, mapping_path=None, native_catalogue
                       if v['family'] == profiles[base_key]['family']
                       and v.get('era_from', 1180) <= scenario_year]
         assignments[faction] = max(candidates)[1] if candidates else base_key
+    database_raw = database_path.read_bytes()
+    database_sha256 = hashlib.sha256(database_raw).hexdigest()
+    if native_contract is not None:
+        provider, expected_pin = DATABASE_PROVIDERS[database_input_epoch]
+        if (len(database_raw), database_sha256) != expected_pin:
+            raise ValueError('AI database provider differs for ' + database_input_epoch + ': expected ' + provider)
     parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
-    root = ET.parse(database_path, parser=parser).getroot()
+    root = ET.fromstring(database_raw, parser=parser)
     if native_contract is not None and database_input_epoch == 'donor_1180_v1':
         # Native target identities change once; profile labels and families do not.
         for element in root.iter():
@@ -308,7 +321,7 @@ def build(strat_path, database_path, output, mapping_path=None, native_catalogue
     report = dict(campaign=str(strat_path), database=str(database_path), scenario_year=scenario_year,
                   available_personality_labels=['asc_'+k for k in sorted(available)],
                   campaign_sha256=hashlib.sha256(raw).hexdigest(),
-                  database_sha256=hashlib.sha256(database_path.read_bytes()).hexdigest(),
+                  database_sha256=database_sha256,
                   assignments={f: ('asc_'+k if k else ('slave_faction' if f==rebel_faction else 'unchanged')) for f,k in assignments.items()},
                   unmapped=[f for f,k in assignments.items() if not k and f!=rebel_faction],
                   note='Staged files only. Copy descr_strat.txt into the SAME source campaign folder; data XML into mod/data. Start a new campaign.')
@@ -320,12 +333,15 @@ def build(strat_path, database_path, output, mapping_path=None, native_catalogue
 if __name__ == '__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--strat', type=Path, required=True, help='Actual Ascendance descr_strat.txt')
-    ap.add_argument('--database', type=Path, default=HERE/'source'/'descr_campaign_ai_db_ex.xml')
+    ap.add_argument('--database', type=Path, help='Explicit AI database; defaults to the declared epoch provider')
     ap.add_argument('--output', type=Path, required=True, help='Separate staging folder; sources are never overwritten')
     ap.add_argument('--mapping', type=Path, help='JSON object: actual faction ID -> personality key')
     ap.add_argument('--native-faction-catalogue', type=Path, help='Explicit verified v2 catalogue; requires full migrated roster and complete mapping')
     ap.add_argument('--database-input-epoch', choices=('donor_1180_v1', 'standard_1180_v2'), help='Required with native catalogue; prevents cascading an already migrated AI database')
     args=ap.parse_args()
+    if args.database is None:
+        provider, _ = DATABASE_PROVIDERS[args.database_input_epoch or 'donor_1180_v1']
+        args.database = HERE.parent / provider
     # Refuse to stage over either source, including the source's parent folder.
     destinations=[args.output/'descr_strat.txt', args.output/'data'/'descr_campaign_ai_db_ex.xml']
     if any(d.resolve() in {args.strat.resolve(), args.database.resolve()} for d in destinations):

@@ -3,9 +3,13 @@ import copy
 import importlib.util
 import json
 from pathlib import Path
+import re
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location('ai_authoring_builder', ROOT / 'Ascendance_AI/build.py')
@@ -78,6 +82,118 @@ class AuthoringFieldTests(unittest.TestCase):
         self.profiles['england']['adaptive_behaviour'] = 'Attributed design inference, not an engine field.'
         self.profiles['england']['research_extension'] = {'confidence': 'unassessed'}
         BUILDER.validate_profile_references(self.profiles)
+
+
+class NativeDatabaseProviderTests(unittest.TestCase):
+    active = ROOT / 'authoring/current-source36/data'
+    scene = active / 'world/maps/campaign/imperial_campaign/descr_strat.txt'
+    selected_database = active / 'descr_campaign_ai_db_ex.xml'
+    donor_database = ROOT / 'Ascendance_AI/source/descr_campaign_ai_db_ex.xml'
+    catalogue = ROOT / 'config/faction-native-standard-v2.json'
+    archived_database = ROOT / 'data/descr_campaign_ai_db_ex.xml'
+    archived_scene = ROOT / 'data/world/maps/campaign/Ascendance_Editing/descr_strat.txt'
+    database_path = Path('data/descr_campaign_ai_db_ex.xml')
+    standard = 'standard_1180_v2'
+    donor = 'donor_1180_v1'
+
+    def build(self, output, epoch, *, database=None, scene=None):
+        args = [
+            sys.executable, '-B', str(ROOT / 'Ascendance_AI/build.py'),
+            '--strat', str(scene or self.scene),
+            '--mapping', str(ROOT / 'Ascendance_AI/canonical_mapping.json'),
+            '--native-faction-catalogue', str(self.catalogue),
+            '--database-input-epoch', epoch, '--output', str(output),
+        ]
+        if database is not None:
+            args.extend(('--database', str(database)))
+        return subprocess.run(args, capture_output=True, text=True)
+
+    def test_standard_default_builds_selected_database_and_keeps_distinct_targets(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / 'standard-default'
+            run = self.build(output, self.standard)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            database = output / self.database_path
+            self.assertEqual(database.read_bytes(), self.selected_database.read_bytes())
+            self.assertEqual((output / 'descr_strat.txt').read_bytes(), self.scene.read_bytes())
+
+            tree = ET.parse(database)
+            declared = set(re.findall(rb'(?m)^faction[ \t]+([a-z0-9_]+)',
+                                      (self.active / 'descr_sm_factions.txt').read_bytes()))
+            targets = {node.get('target_faction').encode() for node in tree.iter()
+                       if 'target_faction' in node.attrib}
+            self.assertIn(b'independents', targets)
+            self.assertNotIn(b'slave', targets)
+            self.assertLessEqual(targets, declared)
+            for label, expected, forbidden in (
+                ('asc_aragon', 'castile', 'spain'), ('asc_england_1550', 'spain', 'castile'),
+            ):
+                rules = tree.findall(f".//faction_ai_label[@name='{label}']/invasion_decisions//min_entry")
+                target_keys = {rule.get('target_faction') for rule in rules}
+                self.assertIn(expected, target_keys)
+                self.assertNotIn(forbidden, target_keys)
+
+    def test_explicit_selected_and_donor_provider_controls_keep_existing_outputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for epoch, provider in ((self.standard, self.selected_database), (self.donor, self.donor_database)):
+                with self.subTest(epoch=epoch):
+                    output = Path(directory) / epoch
+                    run = self.build(output, epoch, database=provider)
+                    self.assertEqual(run.returncode, 0, run.stderr)
+                    self.assertEqual((output / self.database_path).read_bytes(), self.selected_database.read_bytes())
+                    self.assertEqual((output / 'descr_strat.txt').read_bytes(), self.scene.read_bytes())
+
+    def test_swapped_epochs_archived_db_and_collision_refuse_without_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            colliding = root / 'colliding.xml'
+            raw = self.selected_database.read_bytes()
+            old = b'<min_entry target_faction="spain" />'
+            self.assertEqual(raw.count(old), 1)
+            colliding.write_bytes(raw.replace(old, b'<min_entry target_faction="castile" />'))
+            # Source-only exports omit the root-era database. Always exercise an
+            # existing XML body with a legacy operand as well as any real archive.
+            mixed = root / 'mixed-epoch.xml'
+            standardized = b'target_faction="independents"'
+            self.assertIn(standardized, raw)
+            mixed.write_bytes(raw.replace(standardized, b'target_faction="slave"', 1))
+            controls = [
+                (self.standard, self.donor_database),
+                (self.donor, self.selected_database),
+                (self.standard, mixed),
+                (self.standard, colliding),
+            ]
+            if self.archived_database.is_file():
+                controls.append((self.standard, self.archived_database))
+            for i, (epoch, provider) in enumerate(controls):
+                with self.subTest(epoch=epoch, provider=provider):
+                    output = root / f'no-output-{i}'
+                    run = self.build(output, epoch, database=provider)
+                    self.assertEqual(run.returncode, 1, run.stdout)
+                    self.assertIn('AI database provider differs for ' + epoch, run.stderr)
+                    self.assertFalse(output.exists())
+
+    def test_archived_scene_refuses_before_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            donor_scene = root / 'donor-roster.txt'
+            rows = json.loads(self.catalogue.read_bytes())['factions']
+            donor_keys = [row['legacy_native_id'] for row in rows]
+            self.assertEqual(len(donor_keys), 93)
+            self.assertEqual(len(set(donor_keys)), 93)
+            header = 'campaign archive_probe\nstart_date 1180 summer\n'
+            factions = ''.join(f'faction {key}, balanced smith\n' for key in donor_keys)
+            donor_scene.write_bytes((header + factions).encode('ascii'))
+            scenes = [donor_scene]
+            if self.archived_scene.is_file():
+                scenes.append(self.archived_scene)
+            for i, scene in enumerate(scenes):
+                with self.subTest(scene=scene):
+                    output = root / f'no-output-{i}'
+                    run = self.build(output, self.standard, scene=scene)
+                    self.assertEqual(run.returncode, 1, run.stdout)
+                    self.assertIn('Native v2 roster differs or contains mixed epochs', run.stderr)
+                    self.assertFalse(output.exists())
 
 
 if __name__ == '__main__':
