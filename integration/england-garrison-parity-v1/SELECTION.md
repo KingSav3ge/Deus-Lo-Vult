@@ -34,6 +34,13 @@ python3 -B integration/england-garrison-parity-v1/stage_almohads.py \
 
 The inverse restores the previous quarterly and garrison package exactly.
 
+## Optional original custom battle catalogue
+
+Add `--custom-battle-catalogue` to emit the 20 B20 locations and previews
+beside the nine existing runtime paths. It also composes with `--almohad-compat`.
+The [catalogue handoff](../custom-battle-catalogue-v3/README.md) records the
+exact receiver map requirements and sparse inverse.
+
 ## Reproducing the historical A13 input and inverse
 
 This opt-in extends only the runtime Imperial scene in the nine-file A13
