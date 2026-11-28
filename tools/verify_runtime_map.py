@@ -10,12 +10,53 @@ from PIL import Image
 from verify_faction_display_names import historical_native_manifest
 
 ROOT=Path(__file__).resolve().parents[1]
+RUNTIME_RECEIPT='validation/runtime-map-compatibility/changes.json'
+
+
+class InvalidPixelLedger(ValueError):
+    def __init__(self, code, name, **details):
+        super().__init__(f'{name}: {code}')
+        self.diagnostic = {'code': code, 'receipt': RUNTIME_RECEIPT, 'map': name, **details}
+
+
+def validated_pixel_rows(name, item, image):
+    rows = item.get('pixel_changes') if type(item) is dict else None
+    if type(rows) is not list:
+        raise InvalidPixelLedger('V3_PIXEL_LEDGER_SHAPE', name, field='pixel_changes')
+    height, width = image.shape[:2]
+    seen = set()
+    for index, row in enumerate(rows):
+        if type(row) is not dict:
+            raise InvalidPixelLedger('V3_PIXEL_ROW_SHAPE', name, row_index=index)
+        point = row.get('image_xy')
+        if type(point) is not list or len(point) != 2 or any(type(v) is not int for v in point):
+            raise InvalidPixelLedger('V3_PIXEL_COORDINATE_SHAPE', name, row_index=index, field='image_xy')
+        # The receipt uses [column, row] from the top-left decoded image.
+        x, y = point
+        location = {'row_index': index, 'image_xy': point}
+        if not (0 <= x < width and 0 <= y < height):
+            raise InvalidPixelLedger('V3_PIXEL_COORDINATE_OUT_OF_BOUNDS', name,
+                                     **location, field='image_xy', image_size=[width, height])
+        if (x, y) in seen:
+            raise InvalidPixelLedger('V3_PIXEL_DUPLICATE_COORDINATE', name, **location, field='image_xy')
+        seen.add((x, y))
+        for field in ('before_RGB', 'after_RGB'):
+            rgb = row.get(field)
+            if type(rgb) is not list or len(rgb) != 3 or any(type(v) is not int or not 0 <= v <= 255 for v in rgb):
+                raise InvalidPixelLedger('V3_PIXEL_RGB_SHAPE', name, **location, field=field)
+        actual = image[y, x].tolist()
+        if actual != row['after_RGB']:
+            raise InvalidPixelLedger('V3_PIXEL_POSTIMAGE_MISMATCH', name, **location, field='after_RGB',
+                                     declared_RGB=row['after_RGB'], actual_RGB=actual)
+    return rows
+
+
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def read(p):return json.loads(p.read_text(encoding='utf-8'))
 def verify(root=ROOT):
     checks={}
     def check(key,value):checks[key]=bool(value)
-    proof=read(root/'validation/runtime-map-compatibility/changes.json')
+    proof=read(root/RUNTIME_RECEIPT)
     oldroot=root/'reference-only/runtime-map-baseline'
     old=read(oldroot/'CURRENT-BUILD.json');current=read(root/'CURRENT-BUILD.json')
     region_amendment=None
@@ -55,11 +96,16 @@ def verify(root=ROOT):
             predecessor_sha=hashlib.sha256(tga_bytes(image)).hexdigest()
         else:
             predecessor_sha=digest(base/name)
+        try:
+            rows = validated_pixel_rows(name, item, image)
+        except InvalidPixelLedger as error:
+            return {'status':'FAIL','checks':checks,'diagnostic':error.diagnostic,'successor':successor,
+                    'region_amendment':region_amendment.report if region_amendment else None,
+                    'runtime_playability_verified':False}
         check(name+'_runtime_amendment_sha256',predecessor_sha==item['current_sha256'])
-        restored=image.copy();seen=set()
-        for row in item['pixel_changes']:
-            x,y=row['image_xy'];assert (x,y) not in seen;seen.add((x,y))
-            assert list(image[y,x])==row['after_RGB'],(name,x,y)
+        restored=image.copy()
+        for row in rows:
+            x,y=row['image_xy']
             restored[y,x]=row['before_RGB']
         out=io.BytesIO();Image.fromarray(restored).save(out,format='TGA',compression=None)
         check(name+'_reconstructs_exact_sealed_source',hashlib.sha256(out.getvalue()).hexdigest()==item['baseline_sha256']==old['native_data']['world/maps/base/'+name]['sha256'])
