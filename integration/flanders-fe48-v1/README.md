@@ -1,0 +1,7 @@
+# Flanders Imperial campaign picker shield
+
+These four original 59 x 59 shields make the existing Flanders faction control visible. The lion device is based on [Philip of Alsace's surviving seal](https://sigilla.irht.cnrs.fr/2765); the emblem pixels and palette are project-authored. The generator reads no game or donor assets.
+
+Run python -B build_flanders.py with a new scratch output directory. Run python -B -m unittest -v test_flanders to verify the four output hashes, format and variant distinctions. Compare the generated file hashes with RELEASE.json. Do not overwrite existing destination textures. Install only the four verified bytesets at the exact mod-relative names; the rest of the faction, maps, layout, placement and saves are unchanged.
+
+Native A37 showed a blank but selectable Flanders slot. Native B40 showed the original lion in normal, rollover and selected states, retained the Flanders heading, and kept the visible Hungary and blank selectable Ireland controls. Native A41 returned to the same blank selectable state after exact asset rollback. No new or moved selector positions. The disabled state was verified offline, not viewed in game. No campaign start or battle test is claimed for these menu-only assets.
