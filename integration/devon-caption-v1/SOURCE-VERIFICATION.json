@@ -1,0 +1,102 @@
+{
+  "status": "PASS_SOURCE_REPLAY_ONLY",
+  "baseline": {
+    "commit": "57ea4e27e29387d3ec135b52360afae4b595c401",
+    "tree": "38e5fe416947c5e10e75ab56dc12cad20dd35456",
+    "branch": "main",
+    "provider_manifest": "runtime-overlay/OVERLAY.json",
+    "provider_manifest_git_blob_sha1": "234cc98866058247d3528e6eb6a33e5c1483e408"
+  },
+  "repository_receivers": {
+    "runtime-overlay/files/data/text/imperial_campaign_regions_and_settlement_names.txt": {
+      "before": {
+        "bytes": 488120,
+        "sha256": "f4129d4b8a0b01ab1cac2ee5b4e3be327e794ac3241e5e99b9bac33cb6faec0e",
+        "git_blob_sha1": "ea886bdc3f9837e3b1270b03487297abd0861807"
+      },
+      "after": {
+        "bytes": 488102,
+        "sha256": "5a532cee28837b02ee39b950bb08320b80e61dcff5fe0fa604babeec2209d740",
+        "git_blob_sha1": "6ab9661966827b6896e7730417e4b0401962e62b"
+      },
+      "inverse": {
+        "bytes": 488120,
+        "sha256": "f4129d4b8a0b01ab1cac2ee5b4e3be327e794ac3241e5e99b9bac33cb6faec0e",
+        "git_blob_sha1": "ea886bdc3f9837e3b1270b03487297abd0861807"
+      },
+      "changed_label_rows": [
+        3493
+      ],
+      "unchanged_other_rows": 5856,
+      "controls_exact": true,
+      "byte_exact_inverse": true
+    },
+    "runtime-overlay/files/data/text/english/imperial_campaign_regions_and_settlement_names.txt": {
+      "before": {
+        "bytes": 488120,
+        "sha256": "f4129d4b8a0b01ab1cac2ee5b4e3be327e794ac3241e5e99b9bac33cb6faec0e",
+        "git_blob_sha1": "ea886bdc3f9837e3b1270b03487297abd0861807"
+      },
+      "after": {
+        "bytes": 488102,
+        "sha256": "5a532cee28837b02ee39b950bb08320b80e61dcff5fe0fa604babeec2209d740",
+        "git_blob_sha1": "6ab9661966827b6896e7730417e4b0401962e62b"
+      },
+      "inverse": {
+        "bytes": 488120,
+        "sha256": "f4129d4b8a0b01ab1cac2ee5b4e3be327e794ac3241e5e99b9bac33cb6faec0e",
+        "git_blob_sha1": "ea886bdc3f9837e3b1270b03487297abd0861807"
+      },
+      "changed_label_rows": [
+        3493
+      ],
+      "unchanged_other_rows": 5856,
+      "controls_exact": true,
+      "byte_exact_inverse": true
+    }
+  },
+  "provider_proof": "Independently resolved both paths at pinned Main. They share a Git blob. Identical connector reads were reconstructed as UTF-16LE in memory and verified against the exact Git blob ID and published overlay SHA-256.",
+  "controls": [
+    {
+      "key": "Exeter_Alt_Province",
+      "line": 456,
+      "value": "\t\tCornwall"
+    },
+    {
+      "key": "Cornwall_Review",
+      "line": 457,
+      "value": "\t\tCornwall site (review)"
+    },
+    {
+      "key": "Exeter",
+      "line": 3494,
+      "value": "Exeter"
+    }
+  ],
+  "windows_python": "3.13.17",
+  "synthetic_unit_tests_passed": 7,
+  "msi_recipe_pins_sha256": "c3cb9f707d2cd40f313b41cae36e3c04da599629a724c3cb4b136f70e6d9cebb",
+  "source_review_files": {
+    "README.md": {
+      "bytes": 1346,
+      "sha256": "0d1441a79585cc35d888a740f466e5dea2aca9f613bd88313bd46511ccc0e1c0",
+      "git_blob_sha1": "f930eeda83dcaba84f574004e1f972e9d37da770"
+    },
+    "PINS.json": {
+      "bytes": 3540,
+      "sha256": "2e0dc2166a19fee175deaecd1b31dc1da7e326c8c8a54f1627b6a75d8b17676d",
+      "git_blob_sha1": "fb9c3c19dde1d0fcf168422c89e2241f32c87248"
+    },
+    "replay.py": {
+      "bytes": 3394,
+      "sha256": "4b2f3e4a7b52ba202ec590be4d176203cdf3f36c7cda62f66379c818665a4ba6",
+      "git_blob_sha1": "0945e435cf63f07713866361e0af869a0ed71fae"
+    },
+    "test_replay.py": {
+      "bytes": 3759,
+      "sha256": "6284c8bf254302230665aca9c410a9375b2945baa9d249c5b906aba025024bae",
+      "git_blob_sha1": "9ff015ce8e6bd96238ed81880fbb6946badd8adf"
+    }
+  },
+  "native_test_by_source_review": "NOT_RUN"
+}

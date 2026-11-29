@@ -1,0 +1,107 @@
+{
+  "schema": "dlva-devon-caption-source-replay/1",
+  "status": "offline_source_candidate",
+  "baseline": {
+    "commit": "57ea4e27e29387d3ec135b52360afae4b595c401",
+    "tree": "38e5fe416947c5e10e75ab56dc12cad20dd35456",
+    "branch": "main",
+    "provider_manifest": "runtime-overlay/OVERLAY.json",
+    "provider_manifest_git_blob_sha1": "234cc98866058247d3528e6eb6a33e5c1483e408"
+  },
+  "scope": {
+    "key": "Devon_Province",
+    "before": "Devon_Province",
+    "after": "Devon",
+    "line": 3493,
+    "value_offset": 336354,
+    "terminator": "0a00",
+    "encoding": "UTF-16LE with BOM"
+  },
+  "controls": [
+    {
+      "key": "Exeter_Alt_Province",
+      "line": 456,
+      "value": "\t\tCornwall"
+    },
+    {
+      "key": "Cornwall_Review",
+      "line": 457,
+      "value": "\t\tCornwall site (review)"
+    },
+    {
+      "key": "Exeter",
+      "line": 3494,
+      "value": "Exeter"
+    }
+  ],
+  "repository_receivers": {
+    "runtime-overlay/files/data/text/imperial_campaign_regions_and_settlement_names.txt": {
+      "before": {
+        "bytes": 488120,
+        "sha256": "f4129d4b8a0b01ab1cac2ee5b4e3be327e794ac3241e5e99b9bac33cb6faec0e",
+        "git_blob_sha1": "ea886bdc3f9837e3b1270b03487297abd0861807"
+      },
+      "after": {
+        "bytes": 488102,
+        "sha256": "5a532cee28837b02ee39b950bb08320b80e61dcff5fe0fa604babeec2209d740",
+        "git_blob_sha1": "6ab9661966827b6896e7730417e4b0401962e62b"
+      }
+    },
+    "runtime-overlay/files/data/text/english/imperial_campaign_regions_and_settlement_names.txt": {
+      "before": {
+        "bytes": 488120,
+        "sha256": "f4129d4b8a0b01ab1cac2ee5b4e3be327e794ac3241e5e99b9bac33cb6faec0e",
+        "git_blob_sha1": "ea886bdc3f9837e3b1270b03487297abd0861807"
+      },
+      "after": {
+        "bytes": 488102,
+        "sha256": "5a532cee28837b02ee39b950bb08320b80e61dcff5fe0fa604babeec2209d740",
+        "git_blob_sha1": "6ab9661966827b6896e7730417e4b0401962e62b"
+      }
+    }
+  },
+  "legacy_root_control": {
+    "path": "data/text/imperial_campaign_regions_and_settlement_names.txt",
+    "observed": {
+      "bytes": 164948,
+      "sha256": "4789395e718e9227184b2f91c7048aad5b5c01aaf8929fdda0688bdfe0d22006",
+      "git_blob_sha1": "2125865ea19ae26865d0c7f14fa1878fc055ef0f"
+    },
+    "Devon_Province_entries": 0
+  },
+  "msi_recipe_comparison": {
+    "path": "work/exeter-devon-b94-trial-20261129/PINS.json",
+    "bytes": 2586,
+    "sha256": "c3cb9f707d2cd40f313b41cae36e3c04da599629a724c3cb4b136f70e6d9cebb",
+    "source_main_named_by_msi_recipe": "6b941530b4b7ba34a1fd192214434c2f340aeb6e",
+    "targets": {
+      "data/text/imperial_campaign_regions_and_settlement_names.txt": {
+        "before": {
+          "bytes": 488466,
+          "sha256": "424f1b2582a5c991007dcdbf25a910f784148ab411821696e0d45922918200e4"
+        },
+        "after": {
+          "bytes": 488448,
+          "sha256": "3172aeec7a4ad1a9ec8c6b60396204645b8f508e49ce33847fca4e4ae4fc0c25"
+        },
+        "offset": 336284,
+        "line": 3493,
+        "terminator": "0a00"
+      },
+      "data/text/english/imperial_campaign_regions_and_settlement_names.txt": {
+        "before": {
+          "bytes": 488336,
+          "sha256": "50109f785896f68fc904b5c94559b6c193542d43b8950e448daa6fd77b2e7ce0"
+        },
+        "after": {
+          "bytes": 488318,
+          "sha256": "00fa5364bd269ab4de76a9f986bd2f6b2305e6d06bea3ba36b04d39c406a51c3"
+        },
+        "offset": 336284,
+        "line": 3493,
+        "terminator": "0a00"
+      }
+    },
+    "used_as_replay_inputs": false
+  }
+}
