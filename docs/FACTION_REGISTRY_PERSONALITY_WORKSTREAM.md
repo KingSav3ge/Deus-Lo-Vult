@@ -111,8 +111,18 @@ python -B tools/verify_current_matrix.py --historical-root "$historical_matrix_r
 ```
 
 The historical result verifies the pinned input receipt, source joins and
-workbook for that editor cohort. The selected source still needs its own
-actor, profile and holdings bindings before a new export can be reviewed.
+workbook for that editor cohort. Run the separate preflight for the selected
+Imperial source or its canonical export:
+
+```sh
+python -B tools/verify_selected_matrix_inputs.py --root .
+```
+
+It verifies actor identities, scene and database labels, the profiles assigned
+through declared legacy slots, and the settled runtime crosswalk rows. Scene
+holdings use the selected source. Blank owners on settled crosswalk rows map
+to the reserved Independent Sovereignties actor. The report covers source joins
+and does not verify a workbook or establish historical authority.
 A future canonical registry change requires a separately built/validated release,
 reviewed import and regenerated dependent exports; no such promotion occurs here.
 
