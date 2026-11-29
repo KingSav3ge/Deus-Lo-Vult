@@ -1,0 +1,41 @@
+{
+  "schema": "dlva-norwich-msi-post-ouche/1",
+  "profile": "msi-post-ouche",
+  "source_pins_sha256": {
+    "integration/norwich-town-militia-v1/PINS.json": "6542901a5c36f41b35e86ac6fab38ddf3ac3c0e029d79194d8b7c36e9ad04220",
+    "integration/norwich-town-militia-v1/replay.py": "820861ac6675031bead5b424fb386c0fd8b0260699a2c42a7ca107def9a524b4",
+    "integration/pays-d-ouche-woodland-v1/NATIVE-ACCEPTED.json": "fdf04bb2117c71d68ecb1b00c51499418908bb3471239b654d354b25b3449c00",
+    "integration/wenlock-wyre-woodland-v1/SOURCE-REVIEW.json": "f5789ca5e72df897e86ac71d8c04259bb6911b52328e62cceacfb4411f634a3c",
+    "integration/norwich-town-militia-v1/POST-OUCHE-ATLAS-READBACK.json": "f643e538eab09d9865d81136d3bd814d8a080680869eea1e2791efde05841005"
+  },
+  "scene": {
+    "path": "data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+    "token_offset_zero_based": 40568,
+    "line_one_based": 2815,
+    "before": {
+      "bytes": 536915,
+      "sha256": "30c006d8d97517a9675094c47f2623c82934d8a7555a63176be5f08c2d6d8660"
+    },
+    "after": {
+      "bytes": 536919,
+      "sha256": "515c4f10b2728b0d0c14ffb44ec1c45cc6c87cb612701ac4ca1cbe449855cf6e"
+    }
+  },
+  "ground": {
+    "bytes": 62861661,
+    "sha256": "3bca96cc1ccdadc8f120ac6281135e95175788d6e737bd178cce704615db9dbd"
+  },
+  "archived_ground": {
+    "bytes": 62861661,
+    "sha256": "1807a41000d342375153477eeb4752cb400453e3cfe4450bec5640daf80b09af"
+  },
+  "native_binding": {
+    "candidate": "B85",
+    "norwich_readback_receipt_sha256": "01ccc9ab7f752576278635110b454c4837892001464af6441f6cbc831307903a",
+    "atlas_source_sha256": "1bd913bee2d36e2222e42cfd1276727f93a83029274f5787023312788507ddb4",
+    "atlas_context": "Read only on accepted Pays d’Ouche ground. Norwich B85 scene inverted in memory to exact accepted A.",
+    "scope": "B85 campaign, ordinary full round, same-process main-menu reload.",
+    "description": "The published Norwich PINS records B85 native acceptance. The archived Atlas readback binds post-Ouche ground and the exact scene recovered by in-memory inverse."
+  },
+  "provider_policy": "Use the archived provider pins unchanged except for the exact accepted post-Ouche ground."
+}
