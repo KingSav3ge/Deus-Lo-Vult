@@ -1,4 +1,4 @@
-"""Verify the published five-packet index and read-only receiver checkpoints."""
+"""Verify accepted replay sources and read-only receiver checkpoints."""
 
 import argparse
 import ast
@@ -30,6 +30,12 @@ ORDER = tuple(PACKETS)
 NOVGOROD_DIR = "integration/novgorod-fe48-v1/"
 NOVGOROD_SOURCES = ("RELEASE.json", "NATIVE-ACCEPTED.json", "build_novgorod_fe48.py")
 NOVGOROD_ART = {FE48 + f"symbol48_novgorod{suffix}.tga" for suffix in ("", "_grey", "_roll", "_select")}
+OPENING_CHAIN_SHA256 = "9730482cd2483c50f6d089bdd1a466b128d03fe9f83f5bd2f03a0c44628b2469"
+OPENING_PACKETS = {
+    "eberhard": ("eberhard-opening-placement-v1", "PATCH.json"),
+    "kendal": ("kendal-town-militia-v1", "PINS.json"),
+    "chester": ("chester-town-militia-v1", "PATCH.json"),
+}
 
 
 def need(condition, message):
@@ -83,8 +89,9 @@ def stable_pin(path):
     return {"bytes": total, "sha256": h.hexdigest()}
 
 
-def load_sources(root, expected):
-    need(set(expected) == source_paths(), "Replay index source allowlist differs")
+def load_sources(root, expected, allowed=None):
+    need(set(expected) == (source_paths() if allowed is None else allowed),
+         "Replay index source allowlist differs")
     sources = {}
     for relative, declared in sorted(expected.items()):
         path = path_under(root, relative)
@@ -271,14 +278,92 @@ def derive(sources):
     return model, checks
 
 
-def read_index(repo):
-    document = json.loads((HERE / "INDEX.json").read_bytes())
+def read_index(repo, *, expected=None):
+    raw = (HERE / "INDEX.json").read_bytes()
+    need(expected is None or pin(raw) == expected, "Predecessor replay index differs")
+    document = json.loads(raw)
     need(document["schema"] == "dlva-accepted-runtime-replay-index/1"
          and document["base_commit"] == BASE and document["base_tree"] == TREE,
          "Replay index source epoch differs")
     model, checks = derive(load_sources(repo, document["source_pins"]))
     need(model == document["model"], "Replay index disagrees with the pinned accepted packets")
     return model, checks
+
+
+def opening_path(step, member):
+    folder, _ = OPENING_PACKETS[step]
+    return f"integration/{folder}/{member}"
+
+
+def derive_opening(sources, exeter_scene, exeter_providers):
+    packets = {}
+    for step, (_, recipe) in OPENING_PACKETS.items():
+        packets[step] = (
+            json.loads(sources[opening_path(step, recipe)]),
+            json.loads(sources[opening_path(step, "NATIVE-ACCEPTED.json")]),
+        )
+    eberhard, eberhard_qa = packets["eberhard"]
+    kendal, kendal_qa = packets["kendal"]
+    chester, chester_qa = packets["chester"]
+    checkpoints = {
+        "exeter": exeter_scene,
+        "eberhard": eberhard["after"],
+        "kendal": sized(kendal["kendal_candidate"]),
+        "chester": sized(chester["after"]),
+    }
+    need(eberhard["target"] == kendal["target"] == chester["path"] == SCENE
+         and eberhard["before"] == exeter_scene
+         and sized(kendal["virtual_after_exeter"]) == checkpoints["eberhard"]
+         and sized(chester["before"]) == checkpoints["kendal"]
+         and len({p["sha256"] for p in checkpoints.values()}) == len(checkpoints),
+         "Opening scene chain does not join")
+    need(eberhard_qa["status"] == "native-tested-and-installed"
+         and eberhard_qa["output_sha256"] == checkpoints["eberhard"]["sha256"]
+         and kendal_qa["status"] == "installed-readback-verified"
+         and kendal_qa["tested_before"] == checkpoints["eberhard"]["sha256"]
+         and kendal_qa["tested_and_installed_after"] == checkpoints["kendal"]["sha256"]
+         and chester_qa["status"] == "installed_readback_verified"
+         and chester_qa["baseline"] == checkpoints["kendal"]["sha256"]
+         and chester_qa["tested_and_installed"] == checkpoints["chester"]["sha256"],
+         "Opening native receipt disagrees with the scene chain")
+
+    providers = dict(exeter_providers)
+    for group in (eberhard["protected"], {p: sized(v) for p, v in kendal["providers"].items()}):
+        for path, expected in group.items():
+            need(providers.setdefault(path, expected) == expected, f"Opening provider conflict: {path}")
+    need(len(providers) == 57 and SCENE not in providers, "Opening provider scope differs")
+
+    stages = {}
+    previous = "exeter"
+    for step in OPENING_PACKETS:
+        stages[step] = {
+            "from": previous, "to": step, "before": checkpoints[previous], "after": checkpoints[step],
+            "entrypoint": opening_path(step, "replay.py"),
+        }
+        previous = step
+    return checkpoints, stages, providers
+
+
+def read_opening_chain(repo):
+    raw = (HERE / "OPENING-CHAIN.json").read_bytes()
+    need(pin(raw)["sha256"] == OPENING_CHAIN_SHA256, "Opening continuation manifest differs")
+    document = json.loads(raw)
+    model, checks = read_index(repo, expected=document["predecessor_index"])
+    allowed = {opening_path(step, member) for step, (_, recipe) in OPENING_PACKETS.items()
+               for member in (recipe, "NATIVE-ACCEPTED.json", "replay.py")}
+    sources = load_sources(repo, document["source_pins"], allowed)
+    exeter_scene = model["accepted_runtime"]["checkpoints"]["exeter"][SCENE]
+    checkpoints, stages, providers = derive_opening(sources, exeter_scene, checks["exeter"][0])
+    return {
+        "source_base": document["base_commit"],
+        "source_tree": document["base_tree"],
+        "target": SCENE,
+        "forward_order": list(stages),
+        "inverse_order": list(reversed(stages)),
+        "stages": stages,
+        "checkpoints": checkpoints,
+        "protected_provider_count": len(providers),
+    }, providers
 
 
 def observe(root, relative, expected, observed):
@@ -331,10 +416,30 @@ def verify_receiver(root, model, checks, *, checkpoint=None, step=None):
             "guard": runtime["stages"][step]["guard"]}
 
 
+def verify_opening_receiver(root, chain, providers, *, checkpoint=None, step=None):
+    need((checkpoint is None) != (step is None), "Choose one opening checkpoint or next step")
+    stages = chain["stages"]
+    if step is not None:
+        need(step in stages, f"Unknown opening step: {step}")
+        checkpoint = stages[step]["from"]
+    need(checkpoint in chain["checkpoints"], f"Unknown opening checkpoint: {checkpoint}")
+    scene = {SCENE: chain["checkpoints"][checkpoint]}
+    match(root, scene, {})
+    match(root, providers, {})
+    match(root, scene, {})
+    result = {"status": "MATCHED_OPENING_CHECKPOINT", "checkpoint": checkpoint,
+              "scene": scene[SCENE], "checked_files": len(providers) + 1}
+    if step is not None:
+        result.update(status="MATCHED_OPENING_INPUTS", step=step, stage=stages[step],
+                      published_packet_guard_required=True)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=HERE.parents[1])
     parser.add_argument("--receiver", type=Path, help="Explicit existing receiver to hash read-only")
+    parser.add_argument("--opening-chain", action="store_true", help="Select the post-Exeter opening continuation")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--checkpoint")
     mode.add_argument("--next", dest="step")
@@ -342,11 +447,21 @@ def main():
     try:
         need(bool(args.receiver) == bool(args.checkpoint or args.step),
              "Use --receiver together with exactly one of --checkpoint or --next")
-        model, checks = read_index(args.repo.resolve(strict=True))
-        if args.receiver:
+        repo = args.repo.resolve(strict=True)
+        if args.opening_chain:
+            chain, providers = read_opening_chain(repo)
+            if args.receiver:
+                root = args.receiver.absolute()
+                need(root.resolve(strict=True) == root and root.is_dir(), "Expected an unaliased receiver root")
+                result = verify_opening_receiver(root, chain, providers, checkpoint=args.checkpoint, step=args.step)
+            else:
+                result = {"status": "OPENING_INDEX_VERIFIED", **chain}
+        elif args.receiver:
+            model, checks = read_index(repo)
             result = verify_receiver(args.receiver.resolve(strict=True), model, checks,
                                      checkpoint=args.checkpoint, step=args.step)
         else:
+            model, _ = read_index(repo)
             result = {"status": "INDEX_VERIFIED", "source_base": BASE,
                       "order": model["accepted_runtime"]["order"],
                       "norwich_profile": model["accepted_runtime"]["stages"]["norwich"]["guard"]["profile"]}

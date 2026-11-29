@@ -54,3 +54,33 @@ use `--repo` with the pinned source projection. Run the focused suites
 with `python -B -m unittest discover` from each integration directory.
 Receiver tests use synthetic bytes. The archived Norwich suite can
 separately run against the exact selected authoring scene.
+## Post-Exeter opening replay continuation
+
+On Main `29811946fe0077ac0f00d870410513879d157ea0`, the installed opening
+scene continues from Exeter through **Eberhard → Kendal → Chester**.
+Reverse Chester, then Kendal, then Eberhard to return to the post-Exeter
+scene. The continuation reuses the five-packet index's exact post-Exeter
+checkpoint. Georgia and Novgorod selector art have separate routes.
+
+Run the index from the repository root:
+
+```sh
+python -B integration/accepted-runtime-replay-index-v1/verify_index.py --opening-chain
+python -B integration/accepted-runtime-replay-index-v1/verify_index.py --opening-chain --receiver EXACT_MOD_ROOT --next chester
+python -B integration/accepted-runtime-replay-index-v1/verify_index.py --opening-chain --receiver EXACT_MOD_ROOT --checkpoint chester
+```
+
+The first command prints the exact pins, packet entrypoints, and forward and
+inverse order without reading a receiver. The second requires the exact
+post-Kendal scene and checks the full set of 57 protected providers. The third
+checks the exact installed Chester scene and the same providers. Substitute
+`eberhard` or `kendal` for the corresponding earlier next step. The
+continuation writes no files and never runs a packet. For a proposed change,
+run the indicated packet's own guard separately. The Eberhard packet's
+`apply` function implements the byte-exact inverse and its CLI performs
+read-only forward and inverse validation. Keep rollback backups and use the
+published scope of each individual packet.
+
+The selected authoring scene is a separate input and will fail this receiver
+check. The index verifies the declared scene and provider pins. It does not
+verify other mod files, saves, caches, or another native game session.
