@@ -123,6 +123,25 @@ through declared legacy slots, and the settled runtime crosswalk rows. Scene
 holdings use the selected source. Blank owners on settled crosswalk rows map
 to the reserved Independent Sovereignties actor. The report covers source joins
 and does not verify a workbook or establish historical authority.
+
+To export a selected Imperial matrix, supply a fresh destination outside the
+source tree. This command works from the checkout or its canonical source export.
+
+```sh
+python -B tools/export_selected_matrix.py --root . --output-new "$new_matrix_directory"
+```
+
+The exporter checks selected inputs and the scoped registry associations before
+writing. It compares all ten CSVs with the workbook and the source-derived
+rows before publishing files to the new directory. The completion receipt is
+published atomically after verifying the output files by hash. Interrupted
+output may retain files without a receipt and requires a new destination for a
+retry. Publication requires directory-relative, no-replace filesystem operations
+and hard links, as available on the Linux authoring environment. The receipt
+records input and output hashes and a semantic hash of the ordered tables.
+The workbook may contain different container timestamps in separate runs. The packaged matrix and the
+historical replay retain their earlier source contracts.
+
 A future canonical registry change requires a separately built/validated release,
 reviewed import and regenerated dependent exports; no such promotion occurs here.
 
