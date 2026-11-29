@@ -142,6 +142,19 @@ records input and output hashes and a semantic hash of the ordered tables.
 The workbook may contain different container timestamps in separate runs. The packaged matrix and the
 historical replay retain their earlier source contracts.
 
+To verify an existing selected export against the same selected source, supply
+its separate output directory:
+
+```sh
+python -B tools/verify_selected_matrix_export.py --root . --output "$matrix_directory"
+```
+
+Verification requires the completion receipt and checks the exact output names
+and hashes. It checks the actual worksheet rows and cell coordinates before
+comparing values within the source-derived bounds. The verifier works on the
+captured bytes in memory and requires directory-relative reads, as available on
+the Linux authoring environment.
+
 A future canonical registry change requires a separately built/validated release,
 reviewed import and regenerated dependent exports; no such promotion occurs here.
 
