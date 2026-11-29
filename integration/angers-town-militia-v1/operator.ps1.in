@@ -1,0 +1,151 @@
+#requires -Version 7.5
+[CmdletBinding()]
+param(
+    [ValidateSet('Plan','Apply','Rollback')][string]$Mode='Plan',
+    [Parameter(Mandatory)][ValidatePattern('^[a-z0-9][a-z0-9-]{0,31}$')][string]$Transaction,
+    [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{40}$')][string]$ConfirmMain,
+    [Parameter(Mandatory)][string]$BaseNativeDir,
+    [Parameter(Mandatory)][string]$SourceDir,
+    [Parameter(Mandatory)][string]$Approval,
+    [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{64}$')][string]$ApprovalSha,
+    [ValidatePattern('^[0-9a-f]{64}$')][string]$CauxSha,
+    [ValidatePattern('^[0-9a-f]{64}$')][string]$IntentSha,
+    [string]$OperatorAuthorization
+)
+# RECEIVER GUARDS
+$selectedEpoch='__EPOCH_SHA__'
+$null=Assert-Pin (Join-Path $PSScriptRoot 'EPOCH.json') $selectedEpoch
+$driver=Join-Path $SourceDir 'production.py'
+$null=Assert-Pin $driver '__DRIVER_SHA__'
+$null=Assert-Pin $replay '__SOURCE_SHA__'
+$receiptFolder=Join-Path $PSScriptRoot "production-$Transaction"
+if ($Mode -eq 'Plan' -and ($OperatorAuthorization -or $IntentSha)) {throw 'Plan takes no write authorization'}
+if ($Mode -ne 'Plan' -and $OperatorAuthorization -cne "ANGERS-PRODUCTION-$($Mode.ToUpperInvariant())") {
+    throw 'Coordinator authorization required'
+}
+if (($Mode -eq 'Rollback') -ne [bool]$IntentSha) {throw 'Rollback requires the exact production intent digest'}
+
+function Compare-Pins($Observed,$Proven,[switch]$Installed) {
+    if ($Observed.scene.createdTicks -ne $Proven.scene.createdTicks -or
+        $Observed.scene.writtenTicks -ne $Proven.scene.writtenTicks -or
+        $Proven.scene.bytes -ne 536939 -or $Proven.scene.sha256 -cne $baseSceneSha -or
+        $Observed.saves.Count -ne 5 -or $Proven.saves.Count -ne 5) {
+        throw 'Scene metadata or protected save inventory changed'
+    }
+    foreach($kind in 'saves','small') {
+        if($Observed[$kind].Count -ne $Proven[$kind].Count) {throw "Changed snapshot: $kind"}
+        foreach($key in $Proven[$kind].Keys) {
+            foreach($field in 'bytes','sha256','createdTicks','writtenTicks') {
+                if($Observed[$kind][$key][$field] -cne $Proven[$kind][$key][$field]) {
+                    throw "Receiver differs from the native pair: $kind"
+                }
+            }
+        }
+    }
+    if ($Installed -and $Observed.scene.sha256 -cne $bSceneSha) {throw 'Installed scene differs'}
+}
+
+function Stage-Body([string]$InputPath,[string]$OutputPath,[switch]$Inverse) {
+    $opts=@($InputPath,'--profile','runtime','--output-new',$OutputPath)
+    if ($Inverse) {$opts+='--inverse'}
+    $null=& $py -I -B $replay @opts
+    if($LASTEXITCODE) {throw 'Exact scratch scene replay or inverse failed'}
+}
+
+function Exact-Evidence {
+    $opts=@('--base-dir',$BaseNativeDir,'--native-dir',$PSScriptRoot,'--approval',$Approval,
+            '--approval-sha',$ApprovalSha,'--main',$ConfirmMain,'--mod-root',$mod,'--provider-book',$book)
+    if ($CauxSha) {$opts+=@('--caux-sha',$CauxSha)}
+    $proof=& $py -I -B $driver verify @opts
+    if ($LASTEXITCODE -or @($proof).Count -ne 1) {throw 'Matched root-approved native evidence did not qualify'}
+    $proof | ConvertFrom-Json -AsHashtable
+}
+
+$mutex=[Threading.Mutex]::new($false,'Local\DLVA-SingleInstall-B94-DevonTrial')
+$legacy=[Threading.Mutex]::new($false,'Local\DLVA-Exclusive-Operator')
+$first=$false
+$second=$false
+$locks=[Collections.Generic.List[IO.FileStream]]::new()
+try {
+    try {$first=$mutex.WaitOne(0)} catch [Threading.AbandonedMutexException] {$first=$true;throw 'Shared slot abandoned'}
+    if (!$first) {throw 'Shared native mutex is busy'}
+    try {$second=$legacy.WaitOne(0)} catch [Threading.AbandonedMutexException] {$second=$true;throw 'Other slot abandoned'}
+    if (!$second) {throw 'Other native mutex is busy'}
+    $current=Current-Baseline -Installed:($Mode -eq 'Rollback')
+    foreach($path in $current.saves.Keys) {
+        $lock=[IO.File]::Open($path,'Open','Read','Read')
+        $locks.Add($lock)
+        $sha=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($lock)).ToLowerInvariant()
+        if ($lock.Length -ne $current.saves[$path].bytes -or $sha -cne $current.saves[$path].sha256) {
+            throw 'Protected save changed before locking'
+        }
+    }
+
+    $proven=Exact-Evidence
+    Compare-Pins $current $proven -Installed:($Mode -eq 'Rollback')
+    if ($Mode -eq 'Plan') {
+        @{status='READY_READ_ONLY';main=$epoch.main;epoch=$selectedEpoch;scene=$current.scene.sha256;
+          expected_B=$bSceneSha;saves=$locks.Count;cache_vacancies=$cachePaths.Count} | ConvertTo-Json -Compress
+        return
+    }
+    $intentPath=Join-Path $receiptFolder 'INTENT.json'
+    $backup=Join-Path $receiptFolder 'original-descr_strat.txt'
+    $candidate=Join-Path $receiptFolder 'candidate-descr_strat.txt'
+    if ($Mode -eq 'Apply') {
+        if (Get-SafeItem $receiptFolder) {throw 'Production journal already exists'}
+        $null=New-Item -ItemType Directory -Path $receiptFolder
+        [IO.File]::Copy($scene,$backup,$false)
+        $null=Exact-File $backup @(536939,$baseSceneSha)
+        Stage-Body $backup $candidate
+        $null=Exact-File $candidate @(536943,$bSceneSha)
+        $roundTrip=Join-Path $receiptFolder 'verified-inverse.txt'
+        Stage-Body $candidate $roundTrip -Inverse
+        $null=Exact-File $roundTrip @(536939,$baseSceneSha)
+        $attributes=[IO.File]::GetAttributes($scene)
+        Save-Receipt $intentPath @{schema='dlva-angers-production-intent/1';main=$ConfirmMain;
+          epoch=$selectedEpoch;approval_sha256=$ApprovalSha;scene=$current.scene;
+          attributes=[int]$attributes;candidate=@(536943,$bSceneSha);transaction=$Transaction}
+        $intentPin=(Get-Pin $intentPath).sha256
+        Write-Host "Exact production intent $intentPin"
+        Compare-Pins (Current-Baseline) $proven
+        No-Game
+        $null=Put-Exact $scene ([IO.File]::ReadAllBytes($candidate)) $baseSceneSha $current.scene.writtenTicks
+        if ([IO.File]::GetAttributes($scene) -ne $attributes) {[IO.File]::SetAttributes($scene,$attributes)}
+        $observed=Current-Baseline -Installed
+        Compare-Pins $observed (Exact-Evidence) -Installed
+        Save-Receipt (Join-Path $receiptFolder 'APPLIED.json') @{intent_sha256=$intentPin;scene=$observed.scene}
+        return
+    }
+
+    if (!(Get-SafeItem $receiptFolder) -or (Get-SafeItem (Join-Path $receiptFolder 'ROLLED-BACK.json'))) {
+        throw 'Unrecognized or already closed rollback journal'
+    }
+    $journal=Source-Text $intentPath $IntentSha | ConvertFrom-Json -AsHashtable
+    if ($journal.schema -cne 'dlva-angers-production-intent/1' -or $journal.main -cne $ConfirmMain -or
+        $journal.epoch -cne $selectedEpoch -or $journal.approval_sha256 -cne $ApprovalSha -or
+        $journal.scene.sha256 -cne $baseSceneSha -or $journal.scene.bytes -ne 536939 -or
+        $journal.scene.createdTicks -ne $current.scene.createdTicks -or
+        $journal.scene.writtenTicks -ne $current.scene.writtenTicks -or
+        $journal.candidate[0] -ne 536943 -or $journal.candidate[1] -cne $bSceneSha -or
+        $journal.transaction -cne $Transaction) {
+        throw 'Rollback journal belongs to a different scene, receiver, or approval'
+    }
+    $null=Exact-File $backup @(536939,$baseSceneSha)
+    $null=Exact-File $candidate @(536943,$bSceneSha)
+    # Recover the exact preimage from the pinned postimage before allowing the inverse.
+    $null=Exact-File (Join-Path $receiptFolder 'verified-inverse.txt') @(536939,$baseSceneSha)
+    Compare-Pins (Current-Baseline -Installed) $proven -Installed
+    No-Game
+    $null=Put-Exact $scene ([IO.File]::ReadAllBytes($backup)) $bSceneSha $journal.scene.writtenTicks
+    $attributes=[IO.FileAttributes]$journal.attributes
+    if ([IO.File]::GetAttributes($scene) -ne $attributes) {[IO.File]::SetAttributes($scene,$attributes)}
+    $observed=Current-Baseline
+    Compare-Pins $observed (Exact-Evidence)
+    Save-Receipt (Join-Path $receiptFolder 'ROLLED-BACK.json') @{intent_sha256=$IntentSha;scene=$observed.scene}
+} finally {
+    foreach($lock in $locks){$lock.Dispose()}
+    if ($second){$legacy.ReleaseMutex()}
+    $legacy.Dispose()
+    if ($first){$mutex.ReleaseMutex()}
+    $mutex.Dispose()
+}
