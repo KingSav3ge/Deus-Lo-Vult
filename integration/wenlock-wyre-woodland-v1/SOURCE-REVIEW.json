@@ -1,0 +1,70 @@
+{
+  "status": "SOURCE_CHECKED_NATIVE_EVIDENCE_SEPARATE",
+  "main": "55a469ef6ef15ebd81288425881b29afd53cc0ce",
+  "main_tree": "93ddfa025113caaef907dd86a7dfc70454e5c213",
+  "route": "post-Norwich rebase of authenticated post-Pays d’Ouche Atlas source",
+  "original_packet": {
+    "library_file_id": "libfile_fde3_f-c7880d6fed7c81918ce4352e0ccccd67_6e81b2cc0e688191a916b233f7c00954",
+    "version": 0,
+    "bytes": 20234,
+    "sha256": "1bd913bee2d36e2222e42cfd1276727f93a83029274f5787023312788507ddb4",
+    "original_main": "d0c07783fa00226b47d4c006fe18a5210746e56a",
+    "original_ledger_sha256": "431e93132c9258f6c0f5896a46e92faf717e8d1f180e340c1ebebf599e61d7ee",
+    "original_replay_sha256": "f7d4883c8ffbd920508b86dc5b3e4d815ec706e808f115e9cd36cfdcd0e9c9d5"
+  },
+  "norwich": {
+    "commit": "98fe427b6a63944c27d479fd47b6cbc2dcae965e",
+    "pins_sha256": "6542901a5c36f41b35e86ac6fab38ddf3ac3c0e029d79194d8b7c36e9ad04220",
+    "path": "data/world/maps/campaign/imperial_campaign/descr_strat.txt",
+    "before": {
+      "bytes": 536915,
+      "sha256": "30c006d8d97517a9675094c47f2623c82934d8a7555a63176be5f08c2d6d8660"
+    },
+    "after": {
+      "bytes": 536919,
+      "sha256": "515c4f10b2728b0d0c14ffb44ec1c45cc6c87cb612701ac4ca1cbe449855cf6e"
+    }
+  },
+  "main_change_scope": [
+    "Norwich unit-token opt-in",
+    "Ireland FE48 add-only source"
+  ],
+  "staged_ledger_sha256": "93c0a58aec0fc689453ac288cefaf90524f6a53a38c44a4595be13c35a6b3e38",
+  "staged_replay_sha256": "70d20c448649b2cec26aee6820b2206ac3a95d87df5e29a8540a76c460cbc7b4",
+  "source_checks": {
+    "status": "OFFLINE_ARCHIVE_AND_PUBLISHED_DEPENDENCIES_MATCH",
+    "expected_runtime_sha256": {
+      "A": "3bca96cc1ccdadc8f120ac6281135e95175788d6e737bd178cce704615db9dbd",
+      "A_prime": "3bca96cc1ccdadc8f120ac6281135e95175788d6e737bd178cce704615db9dbd",
+      "B": "338767c7abc0f5cc352c6cfd96acf880472edba98f8b4b0261c3450fc3e84772"
+    },
+    "archive_virtual_sha256": {
+      "A": "c219f08202a77b6eab06f973aad68c19e6cd6e482bb05cee76763c4e8aa1c641",
+      "B": "6a09338b5355d4ecbfb9cfe5f6f492d683bca6ef4c04846d67d2ef2434781136",
+      "A_prime": "c219f08202a77b6eab06f973aad68c19e6cd6e482bb05cee76763c4e8aa1c641"
+    },
+    "raw_nodes": 30,
+    "changed_bytes": 30,
+    "centres": 6,
+    "incident_tiles": 18,
+    "protected_prior_words": {
+      "Brescia": 61,
+      "Comminges": 46,
+      "Pays d’Ouche": 70
+    },
+    "norwich_scene_pin_before": {
+      "bytes": 536915,
+      "sha256": "30c006d8d97517a9675094c47f2623c82934d8a7555a63176be5f08c2d6d8660"
+    },
+    "norwich_scene_pin_after": {
+      "bytes": 536919,
+      "sha256": "515c4f10b2728b0d0c14ffb44ec1c45cc6c87cb612701ac4ca1cbe449855cf6e"
+    },
+    "archive_metadata_unchanged": true,
+    "live_receiver_read": false
+  },
+  "replay_changes": [
+    "Main and ledger pins updated",
+    "Static status refers to separate native acceptance"
+  ]
+}
