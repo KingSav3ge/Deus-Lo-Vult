@@ -6,6 +6,17 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-12-01T22:30Z — Claude — install audit; faction picker text and unit card donor packets (release)
+Status: released-partial
+Baseline: 1bce76fa19d85157ad148284a803ee1ee5e90bb1   Branch: claude/faction-picker-text   Head: this commit
+Changed: integration/faction-picker-text-v1/** (new, add-only): picker strength/weakness/unit text for 52 playable factions and v3 description binding for 41; replay.py, tests, README.
+Changed: integration/unit-card-donors-v1/** (new, add-only): plan/apply/rollback for 188 mod-local unit card fills for new factions.
+Checks run: py -3 test_replay.py -> 3 OK (Windows, Python 3.15); replay dry-run on the 1.16 install -> 0 keys still missing; apply_cards.py plan on the install -> 188 rows, 0 problems.
+Not verified: nothing applied to the install; no picker display, campaign start, battle, end turn or save/reload observed. Engine choice between text mirrors not established.
+Open issues: 41 roster-pending factions name special units they cannot recruit yet; 21 Americas factions recruit nothing; 88 card slots have no mod-local art. Full audit: Documents/DLVA/Claude outputs/install-audit-20261201.md.
+Next step for the next agent: Ian decides whether these go into the 1.16 test; if yes, apply both text mirrors and the card plan from work/claude-1-16-fixes-staged-20261201 with the game closed, then check the picker for a roster-pending and an original faction.
+For Codex to record in Forge: work items "faction picker text v1" and "unit card donors v1" (staged, offline-checked); roster gap for 41 playable factions.
+
 ## 2026-11-13T11:20Z — Claude — independent review: source synchronization branch and overnight native evidence (release)
 Status: released-complete
 Baseline: 7b02538bc09df8cfa0f101d2ae77b183cbf6a31f   Branch: claude/review-source-sync-20261113   Head: branch tip (hash in Ian's relayed summary)
