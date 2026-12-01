@@ -6,6 +6,13 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-12-01T23:20Z — Claude — AI: 1180 faction personalities v2
+Status: claimed
+Baseline: 1bce76fa19d85157ad148284a803ee1ee5e90bb1   Branch: claude/project-thread-bce8ca   Head: baseline before this claim
+Area: campaign AI personalities for the 1180 scenario (Ian's "Faction Personalities" thread, 2026-12-01).
+Files claimed: `Ascendance_AI/personalities.json` (1180 base profiles only; era variants untouched), `Ascendance_AI/design-1180-v2/**` (new), `tools/apply_native_ai_types.py` (new), and staged outputs under `Ascendance_AI/design-1180-v2/staged/` (new). This record.
+Not claimed: `authoring/current-source36/**` native files (staged copies only until Ian approves), character blocks or ownership in descr_strat, installed build, saves, Forge records.
+
 ## 2026-11-13T11:20Z — Claude — independent review: source synchronization branch and overnight native evidence (release)
 Status: released-complete
 Baseline: 7b02538bc09df8cfa0f101d2ae77b183cbf6a31f   Branch: claude/review-source-sync-20261113   Head: branch tip (hash in Ian's relayed summary)
