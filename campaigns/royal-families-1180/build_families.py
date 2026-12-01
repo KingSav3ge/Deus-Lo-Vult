@@ -82,7 +82,7 @@ FACTIONS = {
 "france": F([
     M("Louis the_Young", "leader", 59, "leader", note="Louis VII, b. 1120; paralysed by a stroke late 1179, died 18 Sep 1180."),
     M("Robert of_Dreux", "family", 57, G, conf="estimate", note="Robert I of Dreux, Louis's brother, b. c.1123."),
-    M("Pierre of_Courtenay", "family", 54, G, conf="estimate", note="Peter of Courtenay, Louis's brother, b. c.1126."),
+    M("Pierre of_Courtenay", "family", 54, C, conf="estimate", note="Peter of Courtenay, Louis's brother, b. c.1126."),
     M("Louis the_Fat", "dead", 56, dead=43, conf="estimate", note="Louis VI, d. 1 Aug 1137."),
     M("Adelaide", "dead", 62, g="female", dead=26, conf="estimate", note="Adelaide of Maurienne, d. 1154."),
     M("Adele", "record", 40, g="female", conf="estimate", note="Adela of Champagne, queen, b. c.1140."),
@@ -201,8 +201,8 @@ FACTIONS = {
 "wales": F([
     M("Rhys ap_Gruffydd", "leader", 48, "leader", note="The Lord Rhys of Deheubarth, b. 1132."),
     M("Gruffydd ap_Rhys", "heir", 28, G, conf="estimate", note="Gruffydd ap Rhys, Rhys's chosen heir; birth estimated."),
-    M("Hywel Sais", "family", 30, G, conf="estimate", note="Hywel Sais, son of Rhys; birth estimated."),
-    M("Dafydd ab_Owain", "notable", 35, G, conf="estimate", note="Dafydd ab Owain, ruler of Gwynedd, b. c.1145."),
+    M("Hywel Sais", "family", 30, C, conf="estimate", note="Hywel Sais, son of Rhys; birth estimated."),
+    M("Dafydd ab_Owain", "notable", 35, "general:Brockwell", conf="estimate", note="Dafydd ab Owain, ruler of Gwynedd, b. c.1145."),
     M("Gwenllian", "record", 40, g="female", conf="estimate", note="Gwenllian ferch Madog of Powys, Rhys's wife."),
 ], [("Rhys ap_Gruffydd", "Gwenllian", "Gruffydd ap_Rhys", "Hywel Sais")],
    notes="Gwenllian was not the mother of all Rhys's sons."),
@@ -373,9 +373,9 @@ FACTIONS = {
 "papal_states": F([
     M("Alexander_III", "leader", 77, "leader", conf="estimate", note="Pope Alexander III, b. c.1100-05."),
     M("Ubaldo Allucingoli", "notable", 83, G, conf="estimate", note="Cardinal bishop of Ostia; Pope Lucius III 1181."),
-    M("Alberto de_Morra", "notable", 70, G, conf="estimate", note="Cardinal chancellor; Pope Gregory VIII 1187."),
-    M("Giacinto Bobone", "notable", 74, G, note="Cardinal deacon, b. 1106; Pope Celestine III 1191."),
-    M("Paolo Scolari", "notable", 50, G, conf="estimate", note="Cardinal; Pope Clement III 1187."),
+    M("Alberto de_Morra", "notable", 70, C, conf="estimate", note="Cardinal chancellor; Pope Gregory VIII 1187."),
+    M("Giacinto Bobone", "notable", 74, C, note="Cardinal deacon, b. 1106; Pope Celestine III 1191."),
+    M("Paolo Scolari", "notable", 50, "general:Benedictus XI", conf="estimate", note="Cardinal; Pope Clement III 1187."),
 ], notes="Future popes stand in as the curia."),
 
 "flanders": F([
@@ -402,7 +402,7 @@ FACTIONS = {
 
 "toulouse": F([
     M("Raimon of_Saint-Gilles", "leader", 46, "leader", note="Raymond V, b. 1134."),
-    M("Raimon of_Toulouse", "heir", 23, G, note="Raymond VI, b. 27 Oct 1156."),
+    M("Raimon of_Toulouse", "heir", 23, C, note="Raymond VI, b. 27 Oct 1156."),
     M("Alberic Taillefer", "family", 22, C, conf="estimate", note="Alberic Taillefer, b. c.1157, d. 1183."),
     M("Constance", "record", 54, g="female", conf="estimate", note="Constance of France, separated 1165."),
     M("Baudouin of_Toulouse", "child", 15, conf="estimate", note="Baldwin, b. 1165."),
@@ -411,7 +411,7 @@ FACTIONS = {
 "novgorod": F([
     M("Mstislav Rostislavich", "leader", 37, "leader", conf="estimate", note="Mstislav the Brave, prince of Novgorod 1179-80, died 13/14 Jun 1180."),
     M("Davyd Rostislavich", "heir", 40, G, note="David of Smolensk, Mstislav's brother, b. 1140."),
-    M("Ryurik Rostislavich", "family", 40, G, conf="estimate", note="Ryurik, Mstislav's brother."),
+    M("Ryurik Rostislavich", "family", 40, C, conf="estimate", note="Ryurik, Mstislav's brother."),
     M("Rostislav Mstislavich", "dead", 57, dead=13, conf="estimate", note="Rostislav I of Kiev, d. 1167."),
     M("Rostislavna", "dead", 50, g="female", dead=20, conf="generic", note="Rostislav's wife is not attested by name; placeholder."),
     M("Mstislav Mstislavich", "child", 4, conf="estimate", note="Mstislav the Bold, birth estimated."),
