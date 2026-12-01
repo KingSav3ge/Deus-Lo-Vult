@@ -6,6 +6,16 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-12-01T23:45Z — Claude — AI: 1180 faction personalities v2 (release, awaiting Ian's install approval)
+Status: released-partial
+Baseline: 1bce76fa19d85157ad148284a803ee1ee5e90bb1   Branch: claude/project-thread-bce8ca   Head: 2ba486f38dcbc2dd77062d3b03e0f5ca4da196e0
+Changed: `Ascendance_AI/design-1180-v2/` (new): design.json (65 live 1180 profiles: native economic/military pair, style, strength, priority, enemy limit, rivals, partners, rationale), update_profiles.py -> personalities-v2.json + profile-changes.json (34 profiles changed), build_v2.py (stages source- and installed-epoch outputs via the unchanged Ascendance_AI/build.py), README.md, STAGED-RECEIPT.json. `tools/apply_native_ai_types.py` (new): rewrites only descr_strat faction header pairs, re-runnable on any epoch. `Ascendance_AI/personalities.json`, build.py and all native source files are unchanged.
+Checks run: validate.py on v2 profiles (temp copy) -> PASS 109 profiles / 872 cases; build.py unchanged on baseline reproduces the source AI db and descr_strat byte-for-byte; staged XML parses (113 labels), all target_faction ids exist in the installed roster; installed descr_strat vs staged differs only in faction header lines (65 matched, 61 changed); installed AI db verified as the slave-epoch twin of source; tests/test_ai_* + test_faction_id_consumers + test_runtime_source -> same 16 pre-existing failures as baseline, none new.
+Not verified: engine load, faction select, campaign start, AI turn behaviour, battle, end turn, save/reload.
+Open issues: installed epoch uses rebel id `slave`, source uses `independents` (pre-existing). Rationale text is from general historical knowledge, not cited research. Era variants still have no runtime switching. Royal-families and regions threads are editing installed descr_strat concurrently: re-run apply_native_ai_types.py on the then-current installed file at install time rather than copying the staged descr_strat.
+Next step for the next agent: after Ian approves, back up the two installed files, copy runtime/data/descr_campaign_ai_db_ex.xml and run apply_native_ai_types.py against the current installed descr_strat (game closed), then start a fresh 1180 campaign and watch a few AI turns. If accepted, promote personalities-v2.json to personalities.json and re-pin build.py's standard_1180_v2 provider together with the source db.
+For Codex to record in Forge: work item "AI personalities 1180 v2" staged on claude/project-thread-bce8ca, offline checks as above; no runtime validation.
+
 ## 2026-12-01T23:20Z — Claude — AI: 1180 faction personalities v2
 Status: claimed
 Baseline: 1bce76fa19d85157ad148284a803ee1ee5e90bb1   Branch: claude/project-thread-bce8ca   Head: baseline before this claim
