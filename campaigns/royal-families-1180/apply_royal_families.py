@@ -123,12 +123,24 @@ def apply_strat(text: str, families: dict, overrides: dict):
                  f"{fac}: already has character_record/relative lines (line {j+1}); refusing to apply twice")
         blocks = char_blocks(lines, s, e)
         leaders = [b for b in blocks if b["kind"] == "named character" and re.search(r",\s*leader\s*(,|$)", "," + b["rest"])]
-        need(len(leaders) == 1, f"{fac}: expected one leader line, found {len(leaders)}")
-        lead = leaders[0]
-        lx, ly = map(int, XY_RE.search(lead["rest"]).groups())
-        bg_idx = first_unit_after(lines, lead)
-        need(bg_idx is not None, f"{fac}: leader has no army unit to copy a bodyguard from")
-        bodyguard = lines[bg_idx]
+        new_leader = spec.get("new_leader")
+        if new_leader:
+            # faction with no characters yet (for example a dormant slot the
+            # regions pass is activating): the leader is created in new_leader.city
+            need(not leaders, f"{fac}: new_leader given but the faction already has a leader")
+            lead = dict(line=-1, name=None, last=None)
+            lx, ly = new_leader["city"]
+            bodyguard = f"unit\t\t{new_leader['bodyguard']}\t\t\t\texp 1 armour 0 weapon_lvl 0"
+        else:
+            need(len(leaders) == 1, f"{fac}: expected one leader line, found {len(leaders)}")
+            lead = leaders[0]
+            lx, ly = map(int, XY_RE.search(lead["rest"]).groups())
+            bg_idx = first_unit_after(lines, lead)
+            need(bg_idx is not None, f"{fac}: leader has no army unit to copy a bodyguard from")
+            bodyguard = lines[bg_idx]
+            if spec.get("leader_xy"):
+                # move the leader (and his army) to another settlement of his faction
+                lx, ly = spec["leader_xy"]
         city = spec.get("city")
         cx, cy = (city if city else (lx, ly))
         generals = {b["name"]: b for b in blocks if b["kind"] == "general"}
@@ -147,12 +159,14 @@ def apply_strat(text: str, families: dict, overrides: dict):
                 need(m["age"] >= 16, f"{fac}: {m['name']} is under 16 and cannot be placed on the map")
                 flag = {"leader": "leader, ", "heir": "heir, "}.get(role, "")
                 place = m.get("place", "general" if role != "leader" else "leader")
-                if role == "leader":
+                if role == "leader" and new_leader:
+                    city_new = ["", f"character\t{m['name']}, named character, male, leader, age {m['age']}, x {lx}, y {ly}", "army", bodyguard] + city_new
+                    summary.append(f"leader {m['name']} (new, at {lx},{ly})")
+                elif role == "leader":
                     need(place == "leader", f"{fac}: the leader must use place 'leader'")
-                    tail = XY_RE.split(lead["rest"])  # keep anything after y
                     after = lead["rest"][XY_RE.search(lead["rest"]).end():]
                     replaces[lead["line"]] = f"character\t{m['name']}, named character, male, leader, age {m['age']}, x {lx}, y {ly}{after}"
-                    summary.append(f"leader {m['name']} (was {lead['name']})")
+                    summary.append(f"leader {m['name']} (was {lead['name']})" + (f", moved to {lx},{ly}" if spec.get("leader_xy") else ""))
                 elif place == "general" and not pool:
                     # no placeholder general left in this descr_strat: share the settlement
                     city_new += ["", f"character\t{m['name']}, named character, male, {flag}age {m['age']}, x {cx}, y {cy}", "army", bodyguard]
@@ -216,13 +230,13 @@ def apply_strat(text: str, families: dict, overrides: dict):
             need(known[rel[0]].get("gender", "male") == "male", f"{fac}: relative father {rel[0]} must be male")
             need(known[rel[1]].get("gender") == "female", f"{fac}: relative spouse {rel[1]} must be female")
             rel_lines.append("relative\t" + ", ".join(rel) + ", end")
-        if city_new:
-            inserts.append((lead["last"] + 1, 0, city_new))
         tail = [""] + records + rel_lines if (records or rel_lines) else []
         # append at end of faction span, after trailing blanks are skipped
         k = e
         while k - 1 > s and lines[k - 1].strip() == "":
             k -= 1
+        if city_new:
+            inserts.append((k if new_leader else lead["last"] + 1, 0, city_new))
         if tail:
             inserts.append((k, 1, tail + [""]))  # applied before same-index characters, so it ends up after them
         report[fac] = summary
@@ -307,6 +321,7 @@ def main(argv=None):
                     help="names.txt to extend; repeat for each provider (text/ and text/english/)")
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--only", nargs="*", help="limit to these factions")
+    ap.add_argument("--skip", nargs="*", default=[], help="leave these factions out (for example dormant slots whose settlements are not yet handed over)")
     a = ap.parse_args(argv)
     try:
         need(not a.out.exists(), f"output directory {a.out} exists; choose a new one")
@@ -315,6 +330,7 @@ def main(argv=None):
         fams = {f: v for f, v in data["factions"].items() if v.get("apply", True)}
         if a.only:
             fams = {f: v for f, v in fams.items() if f in a.only}
+        fams = {f: v for f, v in fams.items() if f not in a.skip}
         overrides = data.get("display", {})
         strat_raw = a.strat.read_bytes()
         need(b"\r\n" not in strat_raw or strat_raw.count(b"\r\n") == strat_raw.count(b"\n"), "descr_strat mixes line endings")

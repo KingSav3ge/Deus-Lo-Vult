@@ -135,6 +135,8 @@ Note: The leader stands in the field; Sancho starts in Lisbon.
 - **Henry of Northumbria**, Deceased (link only), age 38, died 28 yrs ago (est.). Henry, Earl of Northumbria, d. 1152.
 - **Ada**, Deceased (link only), age 58, died 2 yrs ago (est.). Ada de Warenne, d. 1178.
 
+Note: William starts in Edinburgh (Lothian) so Lerwick can pass to Norway.
+
 ## wales
 
 - **Rhys ap Gruffydd**, Ruler, age 48. The Lord Rhys of Deheubarth, b. 1132.
@@ -155,6 +157,8 @@ Note: Gwenllian was not the mother of all Rhys's sons.
 - **Toirdhealbhach Ua Conchobhair**, Deceased (link only), age 68, died 24 yrs ago. Turlough O'Connor, d. 1156.
 - **Tailtiu**, Deceased (link only), age 50, died 30 yrs ago (est.). Tailtiu, Turlough's wife; Cathal's mother was another woman.
 - **Dubhchobhlaigh**, Off map, age 50 (generic). Consort name not attested; Rory had several wives.
+
+Note: Rory starts in Connacht, his own kingdom, so Dublin can pass to England.
 
 ## denmark
 
@@ -319,7 +323,7 @@ Note: Future popes stand in as the curia.
 - **Baudouin the Younger**, Child (off map), age 7. Baldwin VI, b. Jul 1172.
 - **Philippe of Namur**, Child (off map), age 4 (est.). Philip of Namur, b. 1175.
 
-Note: Margaret appears as daughter of Thierry and wife of Baldwin, matching CA's in-law pattern.
+Note: Margaret appears as daughter of Thierry and wife of Baldwin, matching CA's in-law pattern. Philip starts in Flanders so Liege can pass to the Empire.
 
 ## brittany
 
@@ -378,6 +382,45 @@ Note: as-Salih's mother is now Saladin's wife (Ayyubid tree).
 - **Masud Izz ad-Din**, Heir (on map), age 28 (est.). Izz al-Din Mas'ud, younger brother and successor.
 - **Mawdud Qutb ad-Din**, Deceased (link only), age 45, died 10 yrs ago (est.). Qutb al-Din Mawdud, d. 1170.
 - **Khatun**, Deceased (link only), age 45, died 10 yrs ago (generic). Mawdud's wife; placeholder name.
+
+## kyiv
+
+- **Svyatoslav Vsevolodovich**, Ruler, age 57 (est.). Sviatoslav III, Grand Prince of Kiev 1176-1194, b. c.1123.
+- **Vsevolod Chermny**, Heir (on map), age 27 (est.). Vsevolod the Red, Sviatoslav's son, later Grand Prince; b. c.1153.
+- **Vladimir Svyatoslavich**, Family (on map), age 30 (est.). Vladimir, Sviatoslav's son, prince of Novgorod 1180-81.
+- **Mariya**, Off map, age 50 (est.). Maria Vasilkovna of Polotsk, Sviatoslav's wife.
+
+Note: Ryurik Rostislavich (Novgorod tree) shared Kiev with Sviatoslav from 1181.
+
+## vladimir
+
+- **Vsevolod Yurevich**, Ruler, age 25. Vsevolod III Big Nest, Grand Prince of Vladimir 1176-1212, b. 1154.
+- **Yuri Dolgorukiy**, Deceased (link only), age 67, died 23 yrs ago (est.). Yuri Dolgorukiy, d. 15 May 1157.
+- **Olga**, Deceased (link only), age 40, died 20 yrs ago (est.). Vsevolod's mother, a Byzantine princess; name uncertain.
+- **Mariya**, Off map, age 22 (est.). Maria Shvarnovna, Vsevolod's wife.
+- **Sbyslava**, Child (off map), age 2 (est.). Sbyslava, b. 1178.
+
+Note: Single adult; his sons were born from 1186.
+
+## cilicia
+
+- **Ruben Rubenian**, Ruler, age 35. Roupen III, Lord of Armenian Cilicia 1175-1187, b. 1145.
+- **Levon Rubenian**, Heir (on map), age 30. Leo (Levon II), Roupen's brother and successor, b. 1150; king 1198.
+- **Stepane Rubenian**, Deceased (link only), age 50, died 15 yrs ago (est.). Stephen, their father, d. 1165.
+- **Rita**, Off map, age 55 (est.). Rita of Barbaron, their mother.
+
+Note: Placed at Anazarba. Roupen married Isabella of Toron in 1181.
+
+## khwarezm
+
+- **Tekish Khwarazmshah**, Ruler, age 35 (est.). Ala al-Din Tekish, Khwarazm-Shah 1172-1200; birth estimated.
+- **Sultanshah Khwarazmshah**, Family (on map), age 33 (est.). Sultan Shah, Tekish's rival brother, ruling in Khurasan.
+- **Il-Arslan**, Deceased (link only), age 50, died 8 yrs ago (est.). Il-Arslan, their father, d. 1172.
+- **Terken**, Deceased (link only), age 45, died 5 yrs ago (generic). Il-Arslan's wife; placeholder (Terken Khatun was Tekish's wife).
+- **Terken Khatun**, Off map, age 30 (est.). Terken Khatun of the Qangli, Tekish's wife.
+- **Muhammad Khwarazmshah**, Child (off map), age 11 (est.). Muhammad II, b. 1169.
+
+Note: Placed at Kath; Gurganj, the capital, is not a settlement on this map.
 
 ## iceland
 

@@ -22,9 +22,12 @@ Per faction, the tool:
 - adds new members to the leader's settlement when no placeholder general is left, or to the settlement in the data's `city` field when the leader is in the field;
 - appends `character_record` and `relative` lines at the end of the faction block.
 
+- moves a leader to another of his faction's settlements when the data has `leader_xy`. Scotland, Ireland, Flanders and Lithuania use this so the regions pass can hand Lerwick, Dublin, Liege and Wizna to their 1180 holders;
+- creates a leader for a dormant slot when the data has `new_leader` (Kyiv, Vladimir-Suzdal, Armenian Cilicia, Khwarezm). Those leaders are valid only once the regions pass gives the slot its settlement in the same `descr_strat.txt`. Until then, run the tool with `--skip kyiv vladimir cilicia khwarezm`.
+
 It leaves settlements, ownership, other units and the faction header alone, so it can be re-run on top of other threads' `descr_strat.txt` changes. It refuses an existing output directory and refuses a faction that already has family lines.
 
-38 factions have documented families. 27 have no documented 1180 ruler in this data: Lithuania, the Italian communes, the Mayans and the American communities. Those keep their current leader and get a generic adult kinsman, wife and child, named from their own `descr_names` list. Four factions still have a single adult because none is documented: Bosnia, Georgia, Antioch and the Abbasids. All four rulers are young, except George III of Georgia.
+42 factions have documented families, 4 of them dormant slots. 27 have no documented 1180 ruler in this data: Lithuania, the Italian communes, the Mayans and the American communities. Those keep their current leader and get a generic adult kinsman, wife and child, named from their own `descr_names` list. Four factions still have a single adult because none is documented: Bosnia, Georgia, Antioch and the Abbasids. All four rulers are young, except George III of Georgia.
 
 ## Files
 
@@ -47,7 +50,8 @@ python apply_royal_families.py --families FAMILIES.json \
   --descr-names <installed>/data/descr_names.txt \
   --names-txt <installed>/data/text/names.txt --names-txt <installed>/data/text/english/names.txt \
   --out <new dir>
-python validate_output.py <new dir> --families FAMILIES.json --map-regions <installed>/data/world/maps/base/map_regions.tga
+python validate_output.py <new dir> --families FAMILIES.json --map-regions <installed>/data/world/maps/base/map_regions.tga \
+  --descr-regions <installed>/data/world/maps/base/descr_regions.txt
 ```
 
 Both `text/names.txt` and `text/english/names.txt` are extended because the installed copies differ and the effective provider is not yet confirmed.

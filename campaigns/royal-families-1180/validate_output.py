@@ -50,6 +50,8 @@ def main(argv=None):
     ap.add_argument("out", type=Path)
     ap.add_argument("--families", required=True, type=Path)
     ap.add_argument("--map-regions", type=Path)
+    ap.add_argument("--skip", nargs="*", default=[], help="factions left out of the apply run")
+    ap.add_argument("--descr-regions", type=Path, help="with --map-regions: also check each placed member's settlement is owned by his faction")
     a = ap.parse_args(argv)
     fams = json.loads(a.families.read_text(encoding="utf-8"))["factions"]
     strat = (a.out / "descr_strat.txt").read_text(encoding="latin-1").replace("\r\n", "\n").split("\n")
@@ -68,6 +70,32 @@ def main(argv=None):
             row = (h - 1 - y) if top else y
             o = (row * w + x) * 3
             return body[o + 2], body[o + 1], body[o]
+    region_at = None
+    if pix and a.descr_regions:
+        rt = a.descr_regions.read_text(encoding="latin-1").replace("\r\n", "\n").split("\n")
+        col = {}
+        for i, l in enumerate(rt):
+            if re.match(r"^[A-Za-z0-9_]+\s*$", l):
+                for k in range(i + 1, min(i + 6, len(rt))):
+                    mm = re.match(r"^\s+(\d+)\s+(\d+)\s+(\d+)\s*$", rt[k])
+                    if mm:
+                        col[tuple(map(int, mm.groups()))] = l.strip(); break
+
+        def region_at(x, y):
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                r = col.get(pix(x + dx, y + dy))
+                if r:
+                    return r
+            return None
+    owner = {}
+    cur = None
+    for l in strat:
+        m = FAC.match(l)
+        if m:
+            cur = m.group(1)
+        mm = re.match(r"^\s*region\s+(\w+)", l)
+        if mm and cur:
+            owner[mm.group(1)] = cur
     problems, single = [], []
     per = {}
     cur = None
@@ -84,7 +112,7 @@ def main(argv=None):
         elif (m := REL.match(l)):
             per[cur]["rel"].append(l)
     for fac in fams:
-        if not fams[fac].get("apply", True):
+        if not fams[fac].get("apply", True) or fac in a.skip:
             continue
         d = per.get(fac)
         if not d:
@@ -116,10 +144,14 @@ def main(argv=None):
         if pix:
             for n, rest in d["named"]:
                 m = member_names.get(n)
-                if m and m.get("place") == "city":
+                if m and (m.get("place") == "city" or (m["role"] == "leader" and (fams[fac].get("leader_xy") or fams[fac].get("new_leader")))):
                     x, y = map(int, XY.search(rest).groups())
                     if pix(x, y) != (0, 0, 0):
                         problems.append(f"{fac}: {n} placed at {x},{y} which is not a settlement tile")
+                    elif region_at:
+                        r = region_at(x, y)
+                        if owner.get(r) != fac:
+                            problems.append(f"{fac}: {n} placed in {r}, which belongs to {owner.get(r)}")
         adults = [n for n, _ in d["named"]]
         if len(adults) < 2:
             single.append(fac)

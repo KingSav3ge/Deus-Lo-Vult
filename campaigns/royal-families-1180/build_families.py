@@ -35,8 +35,12 @@ def M(name, role, age, place=None, g="male", dead=None, conf="attested", note=""
     return d
 
 
-def F(members, relatives=(), status="historical", city=None, notes="", apply=True):
+def F(members, relatives=(), status="historical", city=None, notes="", apply=True, leader_xy=None, new_leader=None):
     d = {"status": status, "members": members, "relatives": [list(r) for r in relatives], "notes": notes, "apply": apply}
+    if leader_xy:
+        d["leader_xy"] = list(leader_xy)
+    if new_leader:
+        d["new_leader"] = {"city": list(new_leader[0]), "bodyguard": new_leader[1]}
     if city:
         d["city"] = list(city)
     return d
@@ -191,7 +195,8 @@ FACTIONS = {
     M("David Dunkeld", "heir", 27, G, conf="estimate", note="David, Earl of Huntingdon, b. 1152."),
     M("Henry of_Northumbria", "dead", 38, dead=28, conf="estimate", note="Henry, Earl of Northumbria, d. 1152."),
     M("Ada", "dead", 58, g="female", dead=2, conf="estimate", note="Ada de Warenne, d. 1178."),
-], [("Henry of_Northumbria", "Ada", "William Dunkeld", "David Dunkeld")]),
+], [("Henry of_Northumbria", "Ada", "William Dunkeld", "David Dunkeld")],
+   leader_xy=(2262, 1201), notes="William starts in Edinburgh (Lothian) so Lerwick can pass to Norway."),
 
 "wales": F([
     M("Rhys ap_Gruffydd", "leader", 48, "leader", note="The Lord Rhys of Deheubarth, b. 1132."),
@@ -214,7 +219,7 @@ FACTIONS = {
 ], [
     ("Toirdhealbhach Ua_Conchobhair", "Tailtiu", "Ruaidhri Ua_Conchobhair", "Cathal Crobhdhearg"),
     ("Ruaidhri Ua_Conchobhair", "Dubhchobhlaigh", "Conchobhar Maenmaige"),
-]),
+], leader_xy=(2201, 1157), notes="Rory starts in Connacht, his own kingdom, so Dublin can pass to England."),
 
 "denmark": F([
     M("Valdemar Estridsen", "leader", 49, "leader", note="Valdemar I the Great, b. 14 Jan 1131."),
@@ -387,7 +392,7 @@ FACTIONS = {
     ("Thierry of_Alsace", "Sibylle", "Philippe of_Alsace", "Marguerite"),
     ("Philippe of_Alsace", "Elisabeth"),
     ("Baudouin of_Hainaut", "Marguerite", "Isabelle", "Baudouin the_Younger", "Philippe of_Namur"),
-], notes="Margaret appears as daughter of Thierry and wife of Baldwin, matching CA's in-law pattern."),
+], leader_xy=(2377, 1122), notes="Margaret appears as daughter of Thierry and wife of Baldwin, matching CA's in-law pattern. Philip starts in Flanders so Liege can pass to the Empire."),
 
 "brittany": F([
     M("Geoffroy Plantagenet", "leader", 21, "leader", note="Geoffrey, son of Henry II, b. 23 Sep 1158; marries Constance Jul 1181."),
@@ -445,6 +450,47 @@ FACTIONS = {
     M("Khatun", "dead", 45, g="female", dead=10, conf="generic", note="Mawdud's wife; placeholder name."),
 ], [("Mawdud Qutb_ad-Din", "Khatun", "Ghazi Sayf_ad-Din", "Masud Izz_ad-Din")]),
 
+# Dormant slots the regions pass activates. Each needs its settlement handed
+# over in the same descr_strat (regions thread) before the leader is valid.
+"kyiv": F([
+    M("Svyatoslav Vsevolodovich", "leader", 57, "leader", conf="estimate", note="Sviatoslav III, Grand Prince of Kiev 1176-1194, b. c.1123."),
+    M("Vsevolod Chermny", "heir", 27, C, conf="estimate", note="Vsevolod the Red, Sviatoslav's son, later Grand Prince; b. c.1153."),
+    M("Vladimir Svyatoslavich", "family", 30, C, conf="estimate", note="Vladimir, Sviatoslav's son, prince of Novgorod 1180-81."),
+    M("Mariya", "record", 50, g="female", conf="estimate", note="Maria Vasilkovna of Polotsk, Sviatoslav's wife."),
+], [("Svyatoslav Vsevolodovich", "Mariya", "Vsevolod Chermny", "Vladimir Svyatoslavich")],
+   new_leader=((2746, 1101), "EE Bodyguard"), notes="Ryurik Rostislavich (Novgorod tree) shared Kiev with Sviatoslav from 1181."),
+
+"vladimir": F([
+    M("Vsevolod Yurevich", "leader", 25, "leader", note="Vsevolod III Big Nest, Grand Prince of Vladimir 1176-1212, b. 1154."),
+    M("Yuri Dolgorukiy", "dead", 67, dead=23, conf="estimate", note="Yuri Dolgorukiy, d. 15 May 1157."),
+    M("Olga", "dead", 40, g="female", dead=20, conf="estimate", note="Vsevolod's mother, a Byzantine princess; name uncertain."),
+    M("Mariya", "record", 22, g="female", conf="estimate", note="Maria Shvarnovna, Vsevolod's wife."),
+    M("Sbyslava", "child", 2, g="female", conf="estimate", note="Sbyslava, b. 1178."),
+], [
+    ("Yuri Dolgorukiy", "Olga", "Vsevolod Yurevich"),
+    ("Vsevolod Yurevich", "Mariya", "Sbyslava"),
+], new_leader=((2840, 1219), "EE Bodyguard"), notes="Single adult; his sons were born from 1186."),
+
+"cilicia": F([
+    M("Ruben Rubenian", "leader", 35, "leader", note="Roupen III, Lord of Armenian Cilicia 1175-1187, b. 1145."),
+    M("Levon Rubenian", "heir", 30, C, note="Leo (Levon II), Roupen's brother and successor, b. 1150; king 1198."),
+    M("Stepane Rubenian", "dead", 50, dead=15, conf="estimate", note="Stephen, their father, d. 1165."),
+    M("Rita", "record", 55, g="female", conf="estimate", note="Rita of Barbaron, their mother."),
+], [("Stepane Rubenian", "Rita", "Ruben Rubenian", "Levon Rubenian")],
+   new_leader=((2929, 878), "SE Bodyguard"), notes="Placed at Anazarba. Roupen married Isabella of Toron in 1181."),
+
+"khwarezm": F([
+    M("Tekish Khwarazmshah", "leader", 35, "leader", conf="estimate", note="Ala al-Din Tekish, Khwarazm-Shah 1172-1200; birth estimated."),
+    M("Sultanshah Khwarazmshah", "family", 33, C, conf="estimate", note="Sultan Shah, Tekish's rival brother, ruling in Khurasan."),
+    M("Il-Arslan", "dead", 50, dead=8, conf="estimate", note="Il-Arslan, their father, d. 1172."),
+    M("Terken", "dead", 45, g="female", dead=5, conf="generic", note="Il-Arslan's wife; placeholder (Terken Khatun was Tekish's wife)."),
+    M("Terken_Khatun", "record", 30, g="female", conf="estimate", note="Terken Khatun of the Qangli, Tekish's wife."),
+    M("Muhammad Khwarazmshah", "child", 11, conf="estimate", note="Muhammad II, b. 1169."),
+], [
+    ("Il-Arslan", "Terken", "Tekish Khwarazmshah", "Sultanshah Khwarazmshah"),
+    ("Tekish Khwarazmshah", "Terken_Khatun", "Muhammad Khwarazmshah"),
+], new_leader=((3240, 980), "ME Bodyguard"), notes="Placed at Kath; Gurganj, the capital, is not a settlement on this map."),
+
 "iceland": F([
     M("Jon Loftsson", "leader", 56, "leader", note="Jon Loftsson of Oddi, b. 1124, the leading chieftain."),
     M("Saemundur Jonsson", "heir", 26, C, note="Saemundur, b. 1154."),
@@ -467,6 +513,7 @@ GENERIC = [
     "sinu_san_jorge_chiefdoms", "marajoara_chiefdoms",
 ]
 GENERIC_CITY = {"genoa": (2494, 1006)}
+GENERIC_LEADER_XY = {"lithuania": (2620, 1185)}  # out of Konigsberg (Wizna), which passes to Poland
 
 
 def name_lists(path: Path):
@@ -505,7 +552,7 @@ def generic_family(fac, lists, leader_name, taken=()):
     ], [
         (ch[1] if ch[1] != ch[0] else ch[2], wo[-1], leader_name, ch[0]),
         (leader_name, wo[0], ch[-1]),
-    ], status="generic", city=GENERIC_CITY.get(fac),
+    ], status="generic", city=GENERIC_CITY.get(fac), leader_xy=GENERIC_LEADER_XY.get(fac),
        notes="Generic: names from the faction's own list. Replace with documented people when research exists.")
 
 
