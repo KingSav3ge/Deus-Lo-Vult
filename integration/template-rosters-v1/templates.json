@@ -1,0 +1,26 @@
+{
+  "schema": "dlva-template-rosters/1",
+  "note": "First-pass rosters for playable factions that only had mercenaries. Each faction takes the explicit recruit pools of a culturally close template faction, minus units that are the template's own identity. Ships are kept; general bodyguard units are never added. Historical refinement (local unit names, art) follows later.",
+  "factions": {
+    "aragon":   {"template": "castile", "exclude": ["Knights of Santiago", "Dismounted Knights of Santiago", "Conquistadores", "Dismounted Conquistadores", "Tercio Pikemen"]},
+    "leon":     {"template": "castile", "exclude": ["Conquistadores", "Dismounted Conquistadores", "Tercio Pikemen"]},
+    "navarre":  {"template": "castile", "exclude": ["Knights of Santiago", "Dismounted Knights of Santiago", "Conquistadores", "Dismounted Conquistadores", "Tercio Pikemen", "caravel", "cog", "grande carrack", "lanternas"]},
+    "brittany": {"template": "france", "exclude": ["Scots Guard", "French Mounted Archers", "Dismounted French Archers"]},
+    "toulouse": {"template": "france", "exclude": ["Scots Guard", "French Mounted Archers", "Dismounted French Archers"]},
+    "antioch":  {"template": "jerusalem", "exclude": ["Edessan Guard", "Edessan Squires", "Canons of the Holy Sepulcher"]},
+    "tripoli":  {"template": "jerusalem", "exclude": ["Edessan Guard", "Edessan Squires", "Canons of the Holy Sepulcher"]},
+    "bohemia":  {"template": "holy_roman_empire", "exclude": ["Teutonic Knights", "Dismounted Teutonic Knights", "Ritterbruder", "Dismounted Ritterbruder", "Halbbruder", "Dismounted Halbbruder", "Imperial Knights", "Dismounted Imperial Knights", "cog", "holk"]},
+    "florence": {"template": "lombard_league", "exclude": ["Famiglia Ducale", "carrack", "galley", "lanternas", "Pisan and Geonese sailors"]},
+    "siena":    {"template": "lombard_league", "exclude": ["Famiglia Ducale", "carrack", "galley", "lanternas", "Pisan and Geonese sailors"]},
+    "pisa":     {"template": "lombard_league", "exclude": ["Famiglia Ducale", "Carroccio Standard M"]},
+    "genoa":    {"template": "lombard_league", "exclude": ["Famiglia Ducale", "Carroccio Standard M"]},
+    "sweden":   {"template": "norway", "exclude": ["Sami Axemen"]},
+    "iceland":  {"template": "norway", "exclude": ["Sami Axemen", "Gotland Footmen", "Chivalric Knights", "Dismounted Chivalric Knights", "Feudal Knights", "Dismounted Feudal Knights", "Knights Hospitaller", "Dismounted Knights Hospitaller", "Knights Templar", "Dismounted Knights Templar", "Templar Sergeant", "Canons of the Holy Sepulcher", "Merchant Cavalry Militia", "Mounted Crossbowmen"]},
+    "wales":    {"template": "england", "exclude": ["English Knights", "Dismounted English Knights", "Sherwood Archers", "Yeoman Archers", "Demi Lancers", "Billmen", "Heavy Billmen", "Bill Militia", "Heavy Bill Militia", "Canons of the Holy Sepulcher", "holk"]},
+    "bosnia":   {"template": "hungary", "exclude": ["Hungarian Nobles", "Royal Banderium", "Hussars", "Magyar Cavalry", "Transilvanian Peasants", "Battlefield Assassins", "Canons of the Holy Sepulcher", "war galley", "cog", "lanternas"]},
+    "serbia":   {"template": "hungary", "exclude": ["Hungarian Nobles", "Royal Banderium", "Hussars", "Magyar Cavalry", "Transilvanian Peasants", "Battlefield Assassins", "Canons of the Holy Sepulcher", "Bosnian Archers"]},
+    "zengids_aleppo": {"template": "rum", "exclude": ["Janissary Archers", "Janissary Heavy Inf", "Janissary Musketeers", "Ottoman Infantry", "Quapukulu", "Azabs", "baghlah", "lanternas", "war galley"]},
+    "zengids_mosul":  {"template": "rum", "exclude": ["Janissary Archers", "Janissary Heavy Inf", "Janissary Musketeers", "Ottoman Infantry", "Quapukulu", "Azabs", "baghlah", "lanternas", "war galley"]},
+    "abbasids": {"template": "ayyubids", "exclude": ["Royal Mamluks", "Nubian Archers", "Nubian Spearmen", "Sudanese Gunners", "Bedouin Camel Riders", "baghlah", "lanternas", "war galley"]}
+  }
+}
