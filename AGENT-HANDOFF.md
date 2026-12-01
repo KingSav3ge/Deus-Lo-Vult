@@ -6,6 +6,18 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-12-01T23:40Z — Claude — install: 1180 royal families (historical only)
+Status: released-partial
+Baseline: 1bce76fa19d85157ad148284a803ee1ee5e90bb1   Branch: claude/project-thread-1250qc   Head: branch tip
+Authority: Ian chose "Install historical only" on 2026-12-01 23:33Z in the project thread.
+Changed (installed mod Deus_Lo_Vult_Ascendance_Beta_1180 only): descr_strat.txt b0c98a8b -> d4480052; descr_names.txt fda78e85 -> 6ad74119; text/names.txt 8448a077 -> b712a89f; text/english/names.txt e284caa8 -> 1fefc654. 38 historical factions applied; 27 generic and 4 dormant (kyiv, vladimir, cilicia, khwarezm) skipped.
+Rollback: Documents/DLVA/work/royal-families-install-20261201/rollback/ (and rollback-flat/descr_strat.txt); RECEIPT.json and VALIDATION.json beside it. Installed bytes read back and match.
+Checks run: validate_output.py on the installed result with map_regions and descr_regions -> 0 problems.
+Not verified: game launch, campaign start, family tree display, succession, save/reload.
+Open issues: Lithuania (generic, skipped) still stands in Wizna, so that regions hold remains. Other threads must re-read the installed descr_strat (d4480052) before writing it.
+Next step for the next agent: native check as Byzantium: family tree visible, Manuel's death passes the crown to Renier, faction survives.
+For Codex to record in Forge: systems-1180-byzantine-succession-20261128 -> offline fix installed 2026-12-01, native check pending.
+
 ## 2026-12-01T23:45Z — Claude — campaigns: 1180 royal families and notables (release)
 Status: released-partial
 Baseline: 1bce76fa19d85157ad148284a803ee1ee5e90bb1   Branch: claude/project-thread-1250qc   Head: branch tip (see pull request)
