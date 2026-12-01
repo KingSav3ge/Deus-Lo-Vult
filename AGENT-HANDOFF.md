@@ -6,6 +6,14 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-12-01T23:26Z — Claude — AI: 1180 faction personalities v2 installed (release)
+Status: released-partial
+Branch: claude/project-thread-bce8ca
+Changed: on Ian's approval (thread, 2026-12-01T23:22Z), installed runtime descr_campaign_ai_db_ex.xml and descr_strat.txt (faction header pairs only) into the sole Steam install. Backups and hashes are in Ascendance_AI/design-1180-v2/INSTALL-RECEIPT.json; readback matches.
+Not verified: launch, campaign start, AI turns, end turn, save/reload.
+Next step for the next agent: Ian's launch test; if accepted, promote personalities-v2.json into personalities.json and source, and re-pin the build.py provider.
+For Codex to record in Forge: install receipt as above; no runtime validation yet.
+
 ## 2026-12-01T23:45Z — Claude — AI: 1180 faction personalities v2 (release, awaiting Ian's install approval)
 Status: released-partial
 Baseline: 1bce76fa19d85157ad148284a803ee1ee5e90bb1   Branch: claude/project-thread-bce8ca   Head: 2ba486f38dcbc2dd77062d3b03e0f5ca4da196e0
