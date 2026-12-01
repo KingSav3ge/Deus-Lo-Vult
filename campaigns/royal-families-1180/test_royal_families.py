@@ -1,0 +1,152 @@
+"""Tests for apply_royal_families.py and validate_output.py (synthetic fixtures)."""
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+APPLY = HERE / "apply_royal_families.py"
+VALIDATE = HERE / "validate_output.py"
+
+STRAT = """playable
+\tengland
+end
+faction england, balanced smith
+ai_label\t\tasc_england
+settlement
+{
+\tlevel town
+\tregion London_Province
+}
+
+character\tHenry of_Normandy, named character, male, leader, age 47, x 10, y 20
+army
+unit\t\tNE Bodyguard\t\t\t\texp 1 armour 0 weapon_lvl 0
+
+character\tRobert, general, male, age 30, x 11, y 21
+army
+unit\t\tPeasants\t\texp 0 armour 0 weapon_lvl 0
+
+faction france, balanced smith
+character\tLouis, named character, male, leader, age 59, x 30, y 40
+army
+unit\t\tNE Bodyguard\t\t\t\texp 1 armour 0 weapon_lvl 0
+
+script
+campaign_script.txt
+"""
+
+NAMES = """faction: england
+\tcharacters
+\t\tHenry
+\tsurnames
+\t\tof_Normandy
+\twomen
+\t\tMatilda
+
+faction: france
+\tcharacters
+\t\tLouis
+\tsurnames
+\t\tCapet
+\twomen
+\t\tAdele
+"""
+
+FAMILIES = {
+    "schema": "dlva-royal-families/1",
+    "display": {},
+    "factions": {
+        "england": {"members": [
+            {"name": "Henry Plantagenet", "role": "leader", "age": 47, "place": "leader"},
+            {"name": "Richard Plantagenet", "role": "heir", "age": 22, "place": "general"},
+            {"name": "Geoffrey Plantagenet", "role": "family", "age": 21, "place": "city"},
+            {"name": "Eleanor", "role": "record", "gender": "female", "age": 57},
+            {"name": "John Plantagenet", "role": "child", "age": 13},
+        ], "relatives": [["Henry Plantagenet", "Eleanor", "Richard Plantagenet", "Geoffrey Plantagenet", "John Plantagenet"]]},
+    },
+}
+
+
+def names_txt(keys):
+    return ("﻿" + "\r\n".join("{%s}%s" % (k, k) for k in keys)).encode("utf-16-le")
+
+
+class ApplyTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        (self.tmp / "descr_strat.txt").write_text(STRAT, encoding="latin-1")
+        (self.tmp / "descr_names.txt").write_text(NAMES, encoding="latin-1")
+        (self.tmp / "names.txt").write_bytes(names_txt(["Henry", "of_Normandy", "Louis"]))
+        (self.tmp / "F.json").write_text(json.dumps(FAMILIES))
+
+    def run_apply(self, out, fam="F.json", strat="descr_strat.txt"):
+        return subprocess.run([sys.executable, str(APPLY), "--families", str(self.tmp / fam),
+                               "--strat", str(self.tmp / strat), "--descr-names", str(self.tmp / "descr_names.txt"),
+                               "--names-txt", str(self.tmp / "names.txt"), "--out", str(self.tmp / out)],
+                              capture_output=True, text=True)
+
+    def test_apply_and_validate(self):
+        r = self.run_apply("out")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        s = (self.tmp / "out" / "descr_strat.txt").read_text(encoding="latin-1")
+        self.assertIn("character\tHenry Plantagenet, named character, male, leader, age 47, x 10, y 20", s)
+        self.assertIn("character\tRichard Plantagenet, named character, male, heir, age 22, x 11, y 21\narmy\nunit\t\tNE Bodyguard", s)
+        self.assertIn("character\tGeoffrey Plantagenet, named character, male, age 21, x 10, y 20", s)
+        self.assertIn("character_record\tJohn Plantagenet, male, age 13, alive, never_a_leader", s)
+        self.assertIn("relative\tHenry Plantagenet, Eleanor, Richard Plantagenet, Geoffrey Plantagenet, John Plantagenet, end", s)
+        # records come after every england character and before france
+        self.assertLess(s.index("Geoffrey Plantagenet, named"), s.index("character_record\tEleanor"))
+        self.assertLess(s.index("relative\t"), s.index("faction france"))
+        # france untouched
+        self.assertIn("character\tLouis, named character, male, leader, age 59, x 30, y 40", s)
+        n = (self.tmp / "out" / "descr_names.txt").read_text(encoding="latin-1")
+        self.assertIn("\t\tPlantagenet", n)
+        self.assertIn("\t\tEleanor", n)
+        t = (self.tmp / "out" / "names-0.txt").read_bytes().decode("utf-16")
+        self.assertIn("{Plantagenet}Plantagenet", t)
+        self.assertEqual(t.count("{Henry}"), 1)
+        v = subprocess.run([sys.executable, str(VALIDATE), str(self.tmp / "out"), "--families", str(self.tmp / "F.json")],
+                           capture_output=True, text=True)
+        self.assertEqual(v.returncode, 0, v.stdout + v.stderr)
+
+    def test_refuses_existing_output(self):
+        (self.tmp / "out").mkdir()
+        r = self.run_apply("out")
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("exists", r.stderr)
+
+    def test_refuses_second_application(self):
+        self.assertEqual(self.run_apply("out").returncode, 0)
+        (self.tmp / "again.txt").write_bytes((self.tmp / "out" / "descr_strat.txt").read_bytes())
+        r = self.run_apply("out2", strat="again.txt")
+        self.assertEqual(r.returncode, 2)
+
+    def test_refuses_relative_to_unknown_member(self):
+        bad = json.loads(json.dumps(FAMILIES))
+        bad["factions"]["england"]["relatives"][0].append("Nobody")
+        (self.tmp / "bad.json").write_text(json.dumps(bad))
+        r = self.run_apply("out", fam="bad.json")
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("Nobody", r.stderr)
+
+    def test_refuses_minor_on_map(self):
+        bad = json.loads(json.dumps(FAMILIES))
+        bad["factions"]["england"]["members"][1]["age"] = 14
+        (self.tmp / "bad.json").write_text(json.dumps(bad))
+        self.assertEqual(self.run_apply("out", fam="bad.json").returncode, 2)
+
+    def test_falls_back_to_city_when_no_general(self):
+        bad = json.loads(json.dumps(FAMILIES))
+        bad["factions"]["england"]["members"].insert(2, {"name": "William Marshal", "role": "notable", "age": 33, "place": "general"})
+        (self.tmp / "more.json").write_text(json.dumps(bad))
+        r = self.run_apply("out", fam="more.json")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        s = (self.tmp / "out" / "descr_strat.txt").read_text(encoding="latin-1")
+        self.assertIn("character\tWilliam Marshal, named character, male, age 33, x 10, y 20", s)
+
+
+if __name__ == "__main__":
+    unittest.main()

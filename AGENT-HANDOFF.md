@@ -6,6 +6,23 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-12-01T23:45Z — Claude — campaigns: 1180 royal families and notables (release)
+Status: released-partial
+Baseline: 1bce76fa19d85157ad148284a803ee1ee5e90bb1   Branch: claude/project-thread-1250qc   Head: branch tip (see pull request)
+Changed: `campaigns/royal-families-1180/` (new): family data and builder, FAMILIES.json, REVIEW.md, apply tool, validator, tests, README.
+Checks run: `test_royal_families.py` -> 6 tests OK. Apply on installed descr_strat sha256 b0c98a8b... (after the personalities header edit) and installed descr_names/names.txt -> 65 factions, validator 0 problems; apply on authoring/current-source36 descr_strat -> 65 factions, validator 0 problems. Linux, Python 3.
+Not verified: editor load; compilation; faction select; campaign start; family tree display; succession on death; coming of age; battle; end turn; save/reload. Nothing installed.
+Open issues: four factions keep a single adult (bosnia, georgia, antioch, abbasids); 27 factions use generic names (no documented 1180 ruler in this data); several ages are estimates (flagged in REVIEW.md); effective names.txt provider unconfirmed, so both are extended.
+Next step for the next agent: after Ian approves, re-run apply_royal_families.py on the then-current installed descr_strat/descr_names/names.txt, back up originals, install with the game closed, then start as Byzantium and confirm Manuel's succession to Renier.
+For Codex to record in Forge: systems-1180-byzantine-succession-20261128 -> root cause is the missing family tree in every faction; offline fix staged on claude/project-thread-1250qc, native check pending.
+
+## 2026-12-01T23:15Z — Claude — campaigns: 1180 royal families and notables
+Status: claimed
+Baseline: 1bce76fa19d85157ad148284a803ee1ee5e90bb1   Branch: claude/project-thread-1250qc
+Area: royal families, heirs and notables for the 1180 imperial campaign, including the Byzantine succession item.
+Files claimed: `campaigns/royal-families-1180/**` (new) and this record. Installed descr_strat/descr_names/names.txt are changed only through the tool's output, after Ian approves.
+Not claimed: settlements and ownership (regions thread), units (rosters thread), faction headers (personalities thread).
+
 ## 2026-11-13T11:20Z — Claude — independent review: source synchronization branch and overnight native evidence (release)
 Status: released-complete
 Baseline: 7b02538bc09df8cfa0f101d2ae77b183cbf6a31f   Branch: claude/review-source-sync-20261113   Head: branch tip (hash in Ian's relayed summary)

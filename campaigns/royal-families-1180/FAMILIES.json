@@ -1,0 +1,4491 @@
+{
+ "schema": "dlva-royal-families/1",
+ "as_of": "1180-04-14",
+ "built_by": "campaigns/royal-families-1180/build_families.py",
+ "display": {},
+ "factions": {
+  "byzantine_empire": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Manouil Komnenos",
+     "role": "leader",
+     "gender": "male",
+     "age": 61,
+     "confidence": "attested",
+     "place": "leader",
+     "note": "Manuel I, b. 28 Nov 1118; died 24 Sep 1180."
+    },
+    {
+     "name": "Renier Monferratos",
+     "role": "heir",
+     "gender": "male",
+     "age": 17,
+     "confidence": "attested",
+     "place": "general",
+     "note": "Renier of Montferrat, b. 1162, married Maria Porphyrogenita Feb 1180 and made Caesar; adult heir so the empire survives Manuel. Historically Alexios II succeeded under regency."
+    },
+    {
+     "name": "Andronikos Kontostephanos",
+     "role": "notable",
+     "gender": "male",
+     "age": 48,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Megas doux, Manuel's leading admiral and general; b. c.1132."
+    },
+    {
+     "name": "Ioannis Komnenos",
+     "role": "dead",
+     "gender": "male",
+     "age": 55,
+     "confidence": "attested",
+     "dead_years": 37,
+     "note": "John II, Manuel's father, d. 1143."
+    },
+    {
+     "name": "Eirini",
+     "role": "dead",
+     "gender": "female",
+     "age": 46,
+     "confidence": "attested",
+     "dead_years": 46,
+     "note": "Piroska/Eirene of Hungary, d. 1134."
+    },
+    {
+     "name": "Maria",
+     "role": "record",
+     "gender": "female",
+     "age": 35,
+     "confidence": "attested",
+     "note": "Maria of Antioch, empress, b. 1145."
+    },
+    {
+     "name": "Aleksios Komnenos",
+     "role": "child",
+     "gender": "male",
+     "age": 10,
+     "confidence": "attested",
+     "note": "Alexios II, b. 14 Sep 1169, co-emperor; married Agnes-Anna of France 2 Mar 1180 (she is 9 and omitted)."
+    },
+    {
+     "name": "Maria Porfyrogenniti",
+     "role": "record",
+     "gender": "female",
+     "age": 27,
+     "confidence": "attested",
+     "note": "Maria Komnene, b. 1152, Manuel's daughter by Bertha-Eirene."
+    }
+   ],
+   "relatives": [
+    [
+     "Ioannis Komnenos",
+     "Eirini",
+     "Manouil Komnenos"
+    ],
+    [
+     "Manouil Komnenos",
+     "Maria",
+     "Aleksios Komnenos",
+     "Maria Porfyrogenniti"
+    ],
+    [
+     "Renier Monferratos",
+     "Maria Porfyrogenniti"
+    ]
+   ],
+   "notes": "Fixes the open succession bug: Manuel no longer leaves an empty family. Maria Porphyrogenita was Manuel's daughter by his first wife, not by Maria of Antioch; the engine allows one wife per father line.",
+   "apply": true
+  },
+  "england": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Henry Plantagenet",
+     "role": "leader",
+     "gender": "male",
+     "age": 47,
+     "confidence": "attested",
+     "place": "leader",
+     "note": "Henry II, b. 5 Mar 1133."
+    },
+    {
+     "name": "Henry the_Young_King",
+     "role": "heir",
+     "gender": "male",
+     "age": 25,
+     "confidence": "attested",
+     "place": "general",
+     "note": "Henry the Young King, b. 28 Feb 1155, crowned co-king 1170."
+    },
+    {
+     "name": "Richard Plantagenet",
+     "role": "family",
+     "gender": "male",
+     "age": 22,
+     "confidence": "attested",
+     "place": "general",
+     "note": "Richard, Duke of Aquitaine, b. 8 Sep 1157."
+    },
+    {
+     "name": "William Marshal",
+     "role": "notable",
+     "gender": "male",
+     "age": 33,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "William Marshal, b. c.1146/47, the Young King's tutor in arms."
+    },
+    {
+     "name": "Ranulf de_Glanvill",
+     "role": "notable",
+     "gender": "male",
+     "age": 60,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Chief Justiciar from 1180; birth unknown, c.1120."
+    },
+    {
+     "name": "Eleanor",
+     "role": "record",
+     "gender": "female",
+     "age": 57,
+     "confidence": "estimate",
+     "note": "Eleanor of Aquitaine, b. c.1122/24, held in custody since 1174."
+    },
+    {
+     "name": "John Plantagenet",
+     "role": "child",
+     "gender": "male",
+     "age": 13,
+     "confidence": "attested",
+     "note": "John, b. 24 Dec 1166."
+    },
+    {
+     "name": "Marguerite",
+     "role": "record",
+     "gender": "female",
+     "age": 22,
+     "confidence": "attested",
+     "note": "Margaret of France, b. 1157/58, the Young King's wife."
+    }
+   ],
+   "relatives": [
+    [
+     "Henry Plantagenet",
+     "Eleanor",
+     "Henry the_Young_King",
+     "Richard Plantagenet",
+     "John Plantagenet"
+    ],
+    [
+     "Henry the_Young_King",
+     "Marguerite"
+    ]
+   ],
+   "notes": "Geoffrey (b. 1158) leads Brittany. Married daughters are with their husbands: Matilda (Saxony, not modelled), Eleanor (Castile), Joan (Sicily). The old key of_Normandy is replaced by Plantagenet.",
+   "apply": true
+  },
+  "france": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Louis the_Young",
+     "role": "leader",
+     "gender": "male",
+     "age": 59,
+     "confidence": "attested",
+     "place": "leader",
+     "note": "Louis VII, b. 1120; paralysed by a stroke late 1179, died 18 Sep 1180."
+    },
+    {
+     "name": "Robert of_Dreux",
+     "role": "family",
+     "gender": "male",
+     "age": 57,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Robert I of Dreux, Louis's brother, b. c.1123."
+    },
+    {
+     "name": "Pierre of_Courtenay",
+     "role": "family",
+     "gender": "male",
+     "age": 54,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Peter of Courtenay, Louis's brother, b. c.1126."
+    },
+    {
+     "name": "Louis the_Fat",
+     "role": "dead",
+     "gender": "male",
+     "age": 56,
+     "confidence": "estimate",
+     "dead_years": 43,
+     "note": "Louis VI, d. 1 Aug 1137."
+    },
+    {
+     "name": "Adelaide",
+     "role": "dead",
+     "gender": "female",
+     "age": 62,
+     "confidence": "estimate",
+     "dead_years": 26,
+     "note": "Adelaide of Maurienne, d. 1154."
+    },
+    {
+     "name": "Adele",
+     "role": "record",
+     "gender": "female",
+     "age": 40,
+     "confidence": "estimate",
+     "note": "Adela of Champagne, queen, b. c.1140."
+    },
+    {
+     "name": "Philippe Capet",
+     "role": "child",
+     "gender": "male",
+     "age": 14,
+     "confidence": "attested",
+     "note": "Philip II, b. 21 Aug 1165, crowned co-king 1 Nov 1179; marries Isabella of Hainaut 28 Apr 1180. Comes of age Aug 1181."
+    }
+   ],
+   "relatives": [
+    [
+     "Louis the_Fat",
+     "Adelaide",
+     "Louis the_Young",
+     "Robert of_Dreux",
+     "Pierre of_Courtenay"
+    ],
+    [
+     "Louis the_Young",
+     "Adele",
+     "Philippe Capet"
+    ]
+   ],
+   "notes": "Philip is 14, so an uncle holds the crown if Louis dies before Philip turns 16. No explicit heir is set so the engine picks the eldest adult.",
+   "apply": true
+  },
+  "holy_roman_empire": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Friedrich Barbarossa",
+     "role": "leader",
+     "gender": "male",
+     "age": 57,
+     "confidence": "attested",
+     "place": "leader",
+     "note": "Frederick I, b. Dec 1122."
+    },
+    {
+     "name": "Konrad von_Staufen",
+     "role": "family",
+     "gender": "male",
+     "age": 45,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Conrad, Count Palatine of the Rhine, Frederick's half-brother, b. c.1135."
+    },
+    {
+     "name": "Otto von_Wittelsbach",
+     "role": "notable",
+     "gender": "male",
+     "age": 63,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Otto of Wittelsbach, b. c.1117, enfeoffed with Bavaria Sep 1180."
+    },
+    {
+     "name": "Bernhard von_Anhalt",
+     "role": "notable",
+     "gender": "male",
+     "age": 40,
+     "confidence": "attested",
+     "place": "general",
+     "note": "Bernhard of Anhalt, b. 1140, enfeoffed with Saxony Apr 1180."
+    },
+    {
+     "name": "Friedrich der_Einaeugige",
+     "role": "dead",
+     "gender": "male",
+     "age": 57,
+     "confidence": "estimate",
+     "dead_years": 33,
+     "note": "Frederick II of Swabia, d. 1147."
+    },
+    {
+     "name": "Judith",
+     "role": "dead",
+     "gender": "female",
+     "age": 30,
+     "confidence": "estimate",
+     "dead_years": 50,
+     "note": "Judith of Bavaria, d. c.1130."
+    },
+    {
+     "name": "Beatrix",
+     "role": "record",
+     "gender": "female",
+     "age": 37,
+     "confidence": "estimate",
+     "note": "Beatrice of Burgundy, empress, b. c.1143."
+    },
+    {
+     "name": "Heinrich von_Staufen",
+     "role": "child",
+     "gender": "male",
+     "age": 14,
+     "confidence": "attested",
+     "note": "Henry VI, b. Nov 1165, King of the Romans since 1169."
+    },
+    {
+     "name": "Friedrich von_Schwaben",
+     "role": "child",
+     "gender": "male",
+     "age": 13,
+     "confidence": "attested",
+     "note": "Frederick VI of Swabia, b. Feb 1167."
+    },
+    {
+     "name": "Otto von_Staufen",
+     "role": "child",
+     "gender": "male",
+     "age": 9,
+     "confidence": "estimate",
+     "note": "Otto, later Count of Burgundy, b. 1170."
+    },
+    {
+     "name": "Konrad von_Rothenburg",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "attested",
+     "note": "Conrad, b. Feb 1172."
+    },
+    {
+     "name": "Philipp von_Schwaben",
+     "role": "child",
+     "gender": "male",
+     "age": 3,
+     "confidence": "estimate",
+     "note": "Philip of Swabia, b. 1177."
+    }
+   ],
+   "relatives": [
+    [
+     "Friedrich der_Einaeugige",
+     "Judith",
+     "Friedrich Barbarossa",
+     "Konrad von_Staufen"
+    ],
+    [
+     "Friedrich Barbarossa",
+     "Beatrix",
+     "Heinrich von_Staufen",
+     "Friedrich von_Schwaben",
+     "Otto von_Staufen",
+     "Konrad von_Rothenburg",
+     "Philipp von_Schwaben"
+    ]
+   ],
+   "notes": "Conrad's mother was Agnes of Saarbruecken, not Judith (one wife per father line). Henry the Lion, deposed Jan 1180, is not modelled.",
+   "apply": true
+  },
+  "hungary": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Bela Arpad",
+     "role": "leader",
+     "gender": "male",
+     "age": 32,
+     "confidence": "estimate",
+     "place": "leader",
+     "note": "Bela III, b. c.1148."
+    },
+    {
+     "name": "Geza Arpad",
+     "role": "family",
+     "gender": "male",
+     "age": 28,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Geza, Bela's brother, b. after 1150; imprisoned by Bela 1177-1189."
+    },
+    {
+     "name": "Geza II",
+     "role": "dead",
+     "gender": "male",
+     "age": 32,
+     "confidence": "attested",
+     "dead_years": 18,
+     "note": "Geza II, d. 31 May 1162."
+    },
+    {
+     "name": "Eufrozina",
+     "role": "record",
+     "gender": "female",
+     "age": 50,
+     "confidence": "estimate",
+     "note": "Euphrosyne of Kiev, queen mother, b. c.1130."
+    },
+    {
+     "name": "Agnes",
+     "role": "record",
+     "gender": "female",
+     "age": 26,
+     "confidence": "estimate",
+     "note": "Agnes (Anna) of Antioch, queen, b. 1154."
+    },
+    {
+     "name": "Imre Arpad",
+     "role": "child",
+     "gender": "male",
+     "age": 6,
+     "confidence": "estimate",
+     "note": "Emeric, b. 1174."
+    },
+    {
+     "name": "Andras Arpad",
+     "role": "child",
+     "gender": "male",
+     "age": 3,
+     "confidence": "estimate",
+     "note": "Andrew II, b. c.1177."
+    }
+   ],
+   "relatives": [
+    [
+     "Geza II",
+     "Eufrozina",
+     "Bela Arpad",
+     "Geza Arpad"
+    ],
+    [
+     "Bela Arpad",
+     "Agnes",
+     "Imre Arpad",
+     "Andras Arpad"
+    ]
+   ],
+   "notes": "",
+   "apply": true
+  },
+  "sicily": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Guglielmo of_Hauteville",
+     "role": "leader",
+     "gender": "male",
+     "age": 26,
+     "confidence": "attested",
+     "place": "leader",
+     "note": "William II, b. Dec 1153."
+    },
+    {
+     "name": "Tancredi of_Lecce",
+     "role": "family",
+     "gender": "male",
+     "age": 42,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Tancred of Lecce, b. c.1138, William's cousin; king 1189."
+    },
+    {
+     "name": "Margaritone of_Brindisi",
+     "role": "notable",
+     "gender": "male",
+     "age": 31,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Margaritus of Brindisi, admiral, b. c.1149."
+    },
+    {
+     "name": "Ruggero of_Sicily",
+     "role": "dead",
+     "gender": "male",
+     "age": 58,
+     "confidence": "attested",
+     "dead_years": 26,
+     "note": "Roger II, d. 26 Feb 1154."
+    },
+    {
+     "name": "Elvira",
+     "role": "dead",
+     "gender": "female",
+     "age": 35,
+     "confidence": "estimate",
+     "dead_years": 45,
+     "note": "Elvira of Castile, d. 1135."
+    },
+    {
+     "name": "Ruggero of_Apulia",
+     "role": "dead",
+     "gender": "male",
+     "age": 30,
+     "confidence": "estimate",
+     "dead_years": 32,
+     "note": "Roger III, Duke of Apulia, d. 1148, Tancred's father."
+    },
+    {
+     "name": "Guglielmo the_Bad",
+     "role": "dead",
+     "gender": "male",
+     "age": 46,
+     "confidence": "estimate",
+     "dead_years": 14,
+     "note": "William I, d. 7 May 1166."
+    },
+    {
+     "name": "Margherita",
+     "role": "record",
+     "gender": "female",
+     "age": 45,
+     "confidence": "estimate",
+     "note": "Margaret of Navarre, queen mother, b. c.1135."
+    },
+    {
+     "name": "Costanza",
+     "role": "record",
+     "gender": "female",
+     "age": 25,
+     "confidence": "attested",
+     "note": "Constance, Roger II's daughter, b. 2 Nov 1154; marries Henry VI 1186."
+    },
+    {
+     "name": "Emma",
+     "role": "dead",
+     "gender": "female",
+     "age": 30,
+     "confidence": "estimate",
+     "dead_years": 30,
+     "note": "Emma of Lecce, Tancred's mother; death date unknown."
+    },
+    {
+     "name": "Giovanna",
+     "role": "record",
+     "gender": "female",
+     "age": 14,
+     "confidence": "attested",
+     "note": "Joan of England, queen, b. Oct 1165, married 1177."
+    }
+   ],
+   "relatives": [
+    [
+     "Ruggero of_Sicily",
+     "Elvira",
+     "Ruggero of_Apulia",
+     "Guglielmo the_Bad",
+     "Costanza"
+    ],
+    [
+     "Ruggero of_Apulia",
+     "Emma",
+     "Tancredi of_Lecce"
+    ],
+    [
+     "Guglielmo the_Bad",
+     "Margherita",
+     "Guglielmo of_Hauteville"
+    ],
+    [
+     "Guglielmo of_Hauteville",
+     "Giovanna"
+    ]
+   ],
+   "notes": "Constance's mother was Beatrice of Rethel, not Elvira. Tancred was illegitimate.",
+   "apply": true
+  },
+  "aragon": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Alfonso of_Aragon",
+     "role": "leader",
+     "gender": "male",
+     "age": 23,
+     "confidence": "attested",
+     "place": "leader",
+     "note": "Alfonso II, b. Mar 1157."
+    },
+    {
+     "name": "Ramon Berenguer",
+     "role": "family",
+     "gender": "male",
+     "age": 22,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Ramon Berenguer III of Provence, Alfonso's brother, b. c.1158; killed 1181."
+    },
+    {
+     "name": "Sancho of_Aragon",
+     "role": "family",
+     "gender": "male",
+     "age": 19,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Sancho, Alfonso's brother, b. c.1161."
+    },
+    {
+     "name": "Ramon Berenguer_IV",
+     "role": "dead",
+     "gender": "male",
+     "age": 48,
+     "confidence": "estimate",
+     "dead_years": 18,
+     "note": "Ramon Berenguer IV of Barcelona, d. Aug 1162."
+    },
+    {
+     "name": "Petronila",
+     "role": "dead",
+     "gender": "female",
+     "age": 37,
+     "confidence": "attested",
+     "dead_years": 7,
+     "note": "Petronilla of Aragon, d. 15 Oct 1173."
+    },
+    {
+     "name": "Sancha",
+     "role": "record",
+     "gender": "female",
+     "age": 25,
+     "confidence": "estimate",
+     "note": "Sancha of Castile, queen, b. 1154/55."
+    },
+    {
+     "name": "Pedro of_Aragon",
+     "role": "child",
+     "gender": "male",
+     "age": 1,
+     "confidence": "estimate",
+     "note": "Peter II, b. 1178."
+    }
+   ],
+   "relatives": [
+    [
+     "Ramon Berenguer_IV",
+     "Petronila",
+     "Alfonso of_Aragon",
+     "Ramon Berenguer",
+     "Sancho of_Aragon"
+    ],
+    [
+     "Alfonso of_Aragon",
+     "Sancha",
+     "Pedro of_Aragon"
+    ]
+   ],
+   "notes": "",
+   "apply": true
+  },
+  "castile": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Alfonso of_Castile",
+     "role": "leader",
+     "gender": "male",
+     "age": 24,
+     "confidence": "attested",
+     "place": "leader",
+     "note": "Alfonso VIII, b. 11 Nov 1155."
+    },
+    {
+     "name": "Pedro Manrique_de_Lara",
+     "role": "notable",
+     "gender": "male",
+     "age": 40,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Pedro Manrique de Lara, lord of Molina; birth c.1140 estimated."
+    },
+    {
+     "name": "Diego Lopez_de_Haro",
+     "role": "notable",
+     "gender": "male",
+     "age": 28,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Diego Lopez II de Haro, b. c.1152."
+    },
+    {
+     "name": "Leonor",
+     "role": "record",
+     "gender": "female",
+     "age": 17,
+     "confidence": "attested",
+     "note": "Eleanor of England, queen, b. 13 Oct 1162."
+    }
+   ],
+   "relatives": [
+    [
+     "Alfonso of_Castile",
+     "Leonor"
+    ]
+   ],
+   "notes": "Alfonso had no adult male kin in 1180; two leading magnates stand in as adopted members so Castile cannot die with him.",
+   "apply": true
+  },
+  "leon": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Fernando of_Leon",
+     "role": "leader",
+     "gender": "male",
+     "age": 42,
+     "confidence": "estimate",
+     "place": "leader",
+     "note": "Ferdinand II, b. 1137; widowed 7 Feb 1180."
+    },
+    {
+     "name": "Fernando Rodriguez_de_Castro",
+     "role": "notable",
+     "gender": "male",
+     "age": 55,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Fernando Rodriguez de Castro 'el Castellano', d. 1185."
+    },
+    {
+     "name": "Urraca",
+     "role": "record",
+     "gender": "female",
+     "age": 31,
+     "confidence": "estimate",
+     "note": "Urraca of Portugal, b. c.1148/51; marriage annulled 1175."
+    },
+    {
+     "name": "Alfonso of_Leon",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "attested",
+     "note": "Alfonso IX, b. 15 Aug 1171."
+    }
+   ],
+   "relatives": [
+    [
+     "Fernando of_Leon",
+     "Urraca",
+     "Alfonso of_Leon"
+    ]
+   ],
+   "notes": "",
+   "apply": true
+  },
+  "portugal": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Afonso Henriques",
+     "role": "leader",
+     "gender": "male",
+     "age": 70,
+     "confidence": "estimate",
+     "place": "leader",
+     "note": "Afonso I, b. c.1109."
+    },
+    {
+     "name": "Sancho of_Portugal",
+     "role": "heir",
+     "gender": "male",
+     "age": 25,
+     "confidence": "attested",
+     "place": "city",
+     "note": "Sancho I, b. 11 Nov 1154, co-ruling."
+    },
+    {
+     "name": "Mafalda",
+     "role": "dead",
+     "gender": "female",
+     "age": 32,
+     "confidence": "estimate",
+     "dead_years": 22,
+     "note": "Mafalda of Savoy, d. 1157/58."
+    },
+    {
+     "name": "Teresa",
+     "role": "record",
+     "gender": "female",
+     "age": 23,
+     "confidence": "estimate",
+     "note": "Teresa (Matilda), b. 1157; marries Philip of Flanders 1184."
+    },
+    {
+     "name": "Dulce",
+     "role": "record",
+     "gender": "female",
+     "age": 20,
+     "confidence": "estimate",
+     "note": "Dulce of Aragon, b. 1160, Sancho's wife."
+    }
+   ],
+   "relatives": [
+    [
+     "Afonso Henriques",
+     "Mafalda",
+     "Sancho of_Portugal",
+     "Teresa"
+    ],
+    [
+     "Sancho of_Portugal",
+     "Dulce"
+    ]
+   ],
+   "notes": "The leader stands in the field; Sancho starts in Lisbon.",
+   "apply": true,
+   "city": [
+    2263,
+    905
+   ]
+  },
+  "navarre": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Sancho the_Wise",
+     "role": "leader",
+     "gender": "male",
+     "age": 47,
+     "confidence": "attested",
+     "place": "leader",
+     "note": "Sancho VI, b. 21 Apr 1132."
+    },
+    {
+     "name": "Sancho the_Strong",
+     "role": "heir",
+     "gender": "male",
+     "age": 25,
+     "confidence": "attested",
+     "place": "general",
+     "note": "Sancho VII, b. 17 Apr 1154."
+    },
+    {
+     "name": "Fernando of_Navarre",
+     "role": "family",
+     "gender": "male",
+     "age": 20,
+     "confidence": "estimate",
+     "place": "city",
+     "note": "Ferdinand, Sancho VI's son, d. 1207; birth estimated."
+    },
+    {
+     "name": "Sancha",
+     "role": "dead",
+     "gender": "female",
+     "age": 40,
+     "confidence": "estimate",
+     "dead_years": 1,
+     "note": "Sancha of Castile, d. Aug 1179."
+    },
+    {
+     "name": "Berenguela",
+     "role": "record",
+     "gender": "female",
+     "age": 15,
+     "confidence": "estimate",
+     "note": "Berengaria, b. c.1165."
+    },
+    {
+     "name": "Blanca",
+     "role": "child",
+     "gender": "female",
+     "age": 3,
+     "confidence": "estimate",
+     "note": "Blanche, b. c.1177."
+    }
+   ],
+   "relatives": [
+    [
+     "Sancho the_Wise",
+     "Sancha",
+     "Sancho the_Strong",
+     "Fernando of_Navarre",
+     "Berenguela",
+     "Blanca"
+    ]
+   ],
+   "notes": "",
+   "apply": true
+  },
+  "scotland": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "William Dunkeld",
+     "role": "leader",
+     "gender": "male",
+     "age": 37,
+     "confidence": "estimate",
+     "place": "leader",
+     "note": "William I the Lion, b. c.1142; unmarried until 1186."
+    },
+    {
+     "name": "David Dunkeld",
+     "role": "heir",
+     "gender": "male",
+     "age": 27,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "David, Earl of Huntingdon, b. 1152."
+    },
+    {
+     "name": "Henry of_Northumbria",
+     "role": "dead",
+     "gender": "male",
+     "age": 38,
+     "confidence": "estimate",
+     "dead_years": 28,
+     "note": "Henry, Earl of Northumbria, d. 1152."
+    },
+    {
+     "name": "Ada",
+     "role": "dead",
+     "gender": "female",
+     "age": 58,
+     "confidence": "estimate",
+     "dead_years": 2,
+     "note": "Ada de Warenne, d. 1178."
+    }
+   ],
+   "relatives": [
+    [
+     "Henry of_Northumbria",
+     "Ada",
+     "William Dunkeld",
+     "David Dunkeld"
+    ]
+   ],
+   "notes": "",
+   "apply": true
+  },
+  "wales": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Rhys ap_Gruffydd",
+     "role": "leader",
+     "gender": "male",
+     "age": 48,
+     "confidence": "attested",
+     "place": "leader",
+     "note": "The Lord Rhys of Deheubarth, b. 1132."
+    },
+    {
+     "name": "Gruffydd ap_Rhys",
+     "role": "heir",
+     "gender": "male",
+     "age": 28,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Gruffydd ap Rhys, Rhys's chosen heir; birth estimated."
+    },
+    {
+     "name": "Hywel Sais",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Hywel Sais, son of Rhys; birth estimated."
+    },
+    {
+     "name": "Dafydd ab_Owain",
+     "role": "notable",
+     "gender": "male",
+     "age": 35,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Dafydd ab Owain, ruler of Gwynedd, b. c.1145."
+    },
+    {
+     "name": "Gwenllian",
+     "role": "record",
+     "gender": "female",
+     "age": 40,
+     "confidence": "estimate",
+     "note": "Gwenllian ferch Madog of Powys, Rhys's wife."
+    }
+   ],
+   "relatives": [
+    [
+     "Rhys ap_Gruffydd",
+     "Gwenllian",
+     "Gruffydd ap_Rhys",
+     "Hywel Sais"
+    ]
+   ],
+   "notes": "Gwenllian was not the mother of all Rhys's sons.",
+   "apply": true
+  },
+  "ireland": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Ruaidhri Ua_Conchobhair",
+     "role": "leader",
+     "gender": "male",
+     "age": 64,
+     "confidence": "estimate",
+     "place": "leader",
+     "note": "Rory O'Connor, High King, b. c.1116; abdicated 1183."
+    },
+    {
+     "name": "Conchobhar Maenmaige",
+     "role": "heir",
+     "gender": "male",
+     "age": 30,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Conchobar Maenmaige, Rory's son; birth estimated."
+    },
+    {
+     "name": "Cathal Crobhdhearg",
+     "role": "family",
+     "gender": "male",
+     "age": 27,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Cathal Crobderg, Rory's half-brother, b. 1153."
+    },
+    {
+     "name": "Domhnall Ua_Briain",
+     "role": "notable",
+     "gender": "male",
+     "age": 40,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Domnall Mor Ua Briain, King of Thomond."
+    },
+    {
+     "name": "Diarmaid Mac_Carthaigh",
+     "role": "notable",
+     "gender": "male",
+     "age": 50,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Diarmait Mac Carthaig, King of Desmond."
+    },
+    {
+     "name": "Toirdhealbhach Ua_Conchobhair",
+     "role": "dead",
+     "gender": "male",
+     "age": 68,
+     "confidence": "attested",
+     "dead_years": 24,
+     "note": "Turlough O'Connor, d. 1156."
+    },
+    {
+     "name": "Tailtiu",
+     "role": "dead",
+     "gender": "female",
+     "age": 50,
+     "confidence": "estimate",
+     "dead_years": 30,
+     "note": "Tailtiu, Turlough's wife; Cathal's mother was another woman."
+    },
+    {
+     "name": "Dubhchobhlaigh",
+     "role": "record",
+     "gender": "female",
+     "age": 50,
+     "confidence": "generic",
+     "note": "Consort name not attested; Rory had several wives."
+    }
+   ],
+   "relatives": [
+    [
+     "Toirdhealbhach Ua_Conchobhair",
+     "Tailtiu",
+     "Ruaidhri Ua_Conchobhair",
+     "Cathal Crobhdhearg"
+    ],
+    [
+     "Ruaidhri Ua_Conchobhair",
+     "Dubhchobhlaigh",
+     "Conchobhar Maenmaige"
+    ]
+   ],
+   "notes": "",
+   "apply": true
+  },
+  "denmark": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Valdemar Estridsen",
+     "role": "leader",
+     "gender": "male",
+     "age": 49,
+     "confidence": "attested",
+     "place": "leader",
+     "note": "Valdemar I the Great, b. 14 Jan 1131."
+    },
+    {
+     "name": "Knud Estridsen",
+     "role": "heir",
+     "gender": "male",
+     "age": 16,
+     "confidence": "attested",
+     "place": "general",
+     "note": "Canute VI, b. 1163, co-king since 1170."
+    },
+    {
+     "name": "Absalon Hvide",
+     "role": "notable",
+     "gender": "male",
+     "age": 52,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Absalon, Archbishop of Lund and fleet commander, b. c.1128."
+    },
+    {
+     "name": "Esbern Snare",
+     "role": "notable",
+     "gender": "male",
+     "age": 53,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Esbern Snare, Absalon's brother, b. c.1127."
+    },
+    {
+     "name": "Sofia",
+     "role": "record",
+     "gender": "female",
+     "age": 39,
+     "confidence": "estimate",
+     "note": "Sophia of Minsk, queen, b. c.1141."
+    },
+    {
+     "name": "Valdemar Sejr",
+     "role": "child",
+     "gender": "male",
+     "age": 9,
+     "confidence": "attested",
+     "note": "Valdemar II, b. 28 Jun 1170."
+    }
+   ],
+   "relatives": [
+    [
+     "Valdemar Estridsen",
+     "Sofia",
+     "Knud Estridsen",
+     "Valdemar Sejr"
+    ]
+   ],
+   "notes": "",
+   "apply": true
+  },
+  "norway": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Magnus Erlingsson",
+     "role": "leader",
+     "gender": "male",
+     "age": 24,
+     "confidence": "attested",
+     "place": "leader",
+     "note": "Magnus V, b. 1156; king 1161-1184."
+    },
+    {
+     "name": "Orm Ivarsson",
+     "role": "notable",
+     "gender": "male",
+     "age": 45,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Orm Ivarsson, Magnus's commander, killed at Fimreite 1184."
+    },
+    {
+     "name": "Erling Skakke",
+     "role": "dead",
+     "gender": "male",
+     "age": 64,
+     "confidence": "estimate",
+     "dead_years": 1,
+     "note": "Erling Skakke, Magnus's father and regent, killed 19 Jun 1179."
+    },
+    {
+     "name": "Kristin",
+     "role": "dead",
+     "gender": "female",
+     "age": 45,
+     "confidence": "estimate",
+     "dead_years": 2,
+     "note": "Kristin Sigurdsdatter, d. 1178."
+    }
+   ],
+   "relatives": [
+    [
+     "Erling Skakke",
+     "Kristin",
+     "Magnus Erlingsson"
+    ]
+   ],
+   "notes": "Sverre Sigurdsson (Birkebeiner pretender) is not modelled here.",
+   "apply": true
+  },
+  "sweden": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Knut Eriksson",
+     "role": "leader",
+     "gender": "male",
+     "age": 32,
+     "confidence": "estimate",
+     "place": "leader",
+     "note": "Knut I, b. before 1150; king 1173-1195/96."
+    },
+    {
+     "name": "Birger Brosa",
+     "role": "notable",
+     "gender": "male",
+     "age": 40,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Birger Brosa, jarl 1174-1202."
+    },
+    {
+     "name": "Erik the_Saint",
+     "role": "dead",
+     "gender": "male",
+     "age": 40,
+     "confidence": "estimate",
+     "dead_years": 20,
+     "note": "Erik IX, d. 18 May 1160."
+    },
+    {
+     "name": "Kristina",
+     "role": "dead",
+     "gender": "female",
+     "age": 50,
+     "confidence": "estimate",
+     "dead_years": 10,
+     "note": "Christina Bjornsdotter; death date unknown."
+    },
+    {
+     "name": "Cecilia",
+     "role": "record",
+     "gender": "female",
+     "age": 25,
+     "confidence": "estimate",
+     "note": "Cecilia Johansdotter (name traditional), queen."
+    }
+   ],
+   "relatives": [
+    [
+     "Erik the_Saint",
+     "Kristina",
+     "Knut Eriksson"
+    ],
+    [
+     "Knut Eriksson",
+     "Cecilia"
+    ]
+   ],
+   "notes": "",
+   "apply": true
+  },
+  "poland": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Kazimierz the_Just",
+     "role": "leader",
+     "gender": "male",
+     "age": 42,
+     "confidence": "attested",
+     "place": "leader",
+     "note": "Casimir II, b. 1138; High Duke since 1177."
+    },
+    {
+     "name": "Mieszko the_Old",
+     "role": "family",
+     "gender": "male",
+     "age": 54,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Mieszko III, Casimir's deposed elder brother, b. c.1126."
+    },
+    {
+     "name": "Odon Piast",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Odon, Mieszko's son, b. c.1149/59."
+    },
+    {
+     "name": "Boleslaw Wrymouth",
+     "role": "dead",
+     "gender": "male",
+     "age": 52,
+     "confidence": "attested",
+     "dead_years": 42,
+     "note": "Boleslaw III, d. 28 Oct 1138."
+    },
+    {
+     "name": "Salomea",
+     "role": "dead",
+     "gender": "female",
+     "age": 45,
+     "confidence": "estimate",
+     "dead_years": 36,
+     "note": "Salomea of Berg, d. 1144."
+    },
+    {
+     "name": "Elzbieta",
+     "role": "dead",
+     "gender": "female",
+     "age": 25,
+     "confidence": "estimate",
+     "dead_years": 25,
+     "note": "Elisabeth of Hungary, Mieszko's first wife, d. c.1155."
+    },
+    {
+     "name": "Helena",
+     "role": "record",
+     "gender": "female",
+     "age": 35,
+     "confidence": "estimate",
+     "note": "Helen of Znojmo, Casimir's wife."
+    }
+   ],
+   "relatives": [
+    [
+     "Boleslaw Wrymouth",
+     "Salomea",
+     "Mieszko the_Old",
+     "Kazimierz the_Just"
+    ],
+    [
+     "Mieszko the_Old",
+     "Elzbieta",
+     "Odon Piast"
+    ],
+    [
+     "Kazimierz the_Just",
+     "Helena"
+    ]
+   ],
+   "notes": "",
+   "apply": true
+  },
+  "bohemia": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Bedrich Premyslid",
+     "role": "leader",
+     "gender": "male",
+     "age": 38,
+     "confidence": "estimate",
+     "place": "leader",
+     "note": "Duke Frederick, b. c.1142, restored 1178."
+    },
+    {
+     "name": "Premysl Otakar",
+     "role": "family",
+     "gender": "male",
+     "age": 25,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Ottokar I, Frederick's half-brother, b. c.1155."
+    },
+    {
+     "name": "Vladislav Jindrich",
+     "role": "family",
+     "gender": "male",
+     "age": 20,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Vladislaus Henry, half-brother, b. c.1160."
+    },
+    {
+     "name": "Konrad Ota",
+     "role": "notable",
+     "gender": "male",
+     "age": 44,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Conrad III Otto of Znojmo, b. c.1136; duke 1189."
+    },
+    {
+     "name": "Vladislav II",
+     "role": "dead",
+     "gender": "male",
+     "age": 64,
+     "confidence": "estimate",
+     "dead_years": 6,
+     "note": "Vladislaus II, d. 18 Jan 1174."
+    },
+    {
+     "name": "Judita",
+     "role": "record",
+     "gender": "female",
+     "age": 45,
+     "confidence": "estimate",
+     "note": "Judith of Thuringia; alive after 1174, exact death unknown."
+    },
+    {
+     "name": "Alzbeta",
+     "role": "record",
+     "gender": "female",
+     "age": 36,
+     "confidence": "estimate",
+     "note": "Elisabeth of Hungary, Frederick's wife."
+    }
+   ],
+   "relatives": [
+    [
+     "Vladislav II",
+     "Judita",
+     "Bedrich Premyslid",
+     "Premysl Otakar",
+     "Vladislav Jindrich"
+    ],
+    [
+     "Bedrich Premyslid",
+     "Alzbeta"
+    ]
+   ],
+   "notes": "Frederick's mother was Gertrude of Babenberg, not Judith.",
+   "apply": true
+  },
+  "serbia": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Stefan Nemanja",
+     "role": "leader",
+     "gender": "male",
+     "age": 66,
+     "confidence": "estimate",
+     "place": "leader",
+     "note": "Grand Prince Stefan Nemanja, b. c.1113/14."
+    },
+    {
+     "name": "Miroslav Zavidovic",
+     "role": "family",
+     "gender": "male",
+     "age": 55,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Miroslav, Prince of Hum, Nemanja's brother."
+    },
+    {
+     "name": "Stracimir Zavidovic",
+     "role": "family",
+     "gender": "male",
+     "age": 55,
+     "confidence": "estimate",
+     "place": "city",
+     "note": "Stracimir, Nemanja's brother."
+    },
+    {
+     "name": "Zavida",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "estimate",
+     "dead_years": 40,
+     "note": "Zavida, Nemanja's father."
+    },
+    {
+     "name": "Zavidina",
+     "role": "dead",
+     "gender": "female",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 40,
+     "note": "Zavida's wife is not attested; placeholder name."
+    },
+    {
+     "name": "Ana",
+     "role": "record",
+     "gender": "female",
+     "age": 50,
+     "confidence": "estimate",
+     "note": "Ana, Nemanja's wife."
+    },
+    {
+     "name": "Vukan Nemanjic",
+     "role": "child",
+     "gender": "male",
+     "age": 15,
+     "confidence": "estimate",
+     "note": "Vukan, b. 1160s."
+    },
+    {
+     "name": "Stefan Nemanjic",
+     "role": "child",
+     "gender": "male",
+     "age": 15,
+     "confidence": "estimate",
+     "note": "Stefan the First-Crowned, b. c.1165."
+    },
+    {
+     "name": "Rastko Nemanjic",
+     "role": "child",
+     "gender": "male",
+     "age": 5,
+     "confidence": "estimate",
+     "note": "Rastko (Saint Sava), b. 1174/75."
+    }
+   ],
+   "relatives": [
+    [
+     "Zavida",
+     "Zavidina",
+     "Stefan Nemanja",
+     "Miroslav Zavidovic",
+     "Stracimir Zavidovic"
+    ],
+    [
+     "Stefan Nemanja",
+     "Ana",
+     "Vukan Nemanjic",
+     "Stefan Nemanjic",
+     "Rastko Nemanjic"
+    ]
+   ],
+   "notes": "",
+   "apply": true
+  },
+  "bosnia": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Kulin Ban",
+     "role": "leader",
+     "gender": "male",
+     "age": 40,
+     "confidence": "estimate",
+     "place": "leader",
+     "note": "Ban Kulin, ruled 1180-1204; birth unknown."
+    },
+    {
+     "name": "Vojislava",
+     "role": "record",
+     "gender": "female",
+     "age": 35,
+     "confidence": "estimate",
+     "note": "Vojislava, Kulin's wife."
+    },
+    {
+     "name": "Stefan Kulinic",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "estimate",
+     "note": "Stefan, Kulin's son and successor; birth unknown."
+    }
+   ],
+   "relatives": [
+    [
+     "Kulin Ban",
+     "Vojislava",
+     "Stefan Kulinic"
+    ]
+   ],
+   "notes": "No adult kinsman is documented; Bosnia still has a single adult.",
+   "apply": true
+  },
+  "georgia": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Giorgi Bagrationi",
+     "role": "leader",
+     "gender": "male",
+     "age": 50,
+     "confidence": "estimate",
+     "place": "leader",
+     "note": "George III, king 1156-1184; birth year unknown."
+    },
+    {
+     "name": "Burdukhan",
+     "role": "record",
+     "gender": "female",
+     "age": 45,
+     "confidence": "estimate",
+     "note": "Burdukhan of Alania, queen."
+    },
+    {
+     "name": "Tamar",
+     "role": "record",
+     "gender": "female",
+     "age": 20,
+     "confidence": "estimate",
+     "note": "Tamar, b. c.1160, co-ruler since 1178 (women cannot lead in this engine)."
+    }
+   ],
+   "relatives": [
+    [
+     "Giorgi Bagrationi",
+     "Burdukhan",
+     "Tamar"
+    ]
+   ],
+   "notes": "No adult male Bagrationi survived in 1180 (Demna was blinded in 1177). Single adult; a magnate notable could be added once researched.",
+   "apply": true
+  },
+  "rum": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Kilij Arslan",
+     "role": "leader",
+     "gender": "male",
+     "age": 67,
+     "confidence": "estimate",
+     "place": "leader",
+     "note": "Kilij Arslan II, b. c.1113."
+    },
+    {
+     "name": "Malikshah ibn_Kilij_Arslan",
+     "role": "heir",
+     "gender": "male",
+     "age": 35,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Qutb al-Din Malikshah, lord of Sivas; birth estimated."
+    },
+    {
+     "name": "Suleimanshah ibn_Kilij_Arslan",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Rukn al-Din Suleiman II, lord of Tokat; birth estimated."
+    },
+    {
+     "name": "Khatun",
+     "role": "record",
+     "gender": "female",
+     "age": 50,
+     "confidence": "generic",
+     "note": "Consort not attested by name; placeholder."
+    },
+    {
+     "name": "Kaykhusraw ibn_Kilij_Arslan",
+     "role": "child",
+     "gender": "male",
+     "age": 15,
+     "confidence": "estimate",
+     "note": "Kaykhusraw I, the youngest son, b. c.1164-69."
+    }
+   ],
+   "relatives": [
+    [
+     "Kilij Arslan",
+     "Khatun",
+     "Malikshah ibn_Kilij_Arslan",
+     "Suleimanshah ibn_Kilij_Arslan",
+     "Kaykhusraw ibn_Kilij_Arslan"
+    ]
+   ],
+   "notes": "",
+   "apply": true
+  },
+  "ayyubids": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Salah_ad-Din",
+     "role": "leader",
+     "gender": "male",
+     "age": 42,
+     "confidence": "estimate",
+     "place": "leader",
+     "note": "Saladin, b. 1137/38."
+    },
+    {
+     "name": "al-Adil",
+     "role": "family",
+     "gender": "male",
+     "age": 35,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "al-Adil, Saladin's brother, governor of Egypt, b. 1145."
+    },
+    {
+     "name": "Turan-Shah",
+     "role": "family",
+     "gender": "male",
+     "age": 45,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Turan-Shah, Saladin's brother, died 27 Jun 1180 in Alexandria."
+    },
+    {
+     "name": "Taqi_ad-Din",
+     "role": "family",
+     "gender": "male",
+     "age": 35,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Taqi al-Din Umar, Saladin's nephew, lord of Hama."
+    },
+    {
+     "name": "Farrukh-Shah",
+     "role": "family",
+     "gender": "male",
+     "age": 35,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Farrukh-Shah, Saladin's nephew, governor of Damascus."
+    },
+    {
+     "name": "Najm_ad-Din",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "estimate",
+     "dead_years": 7,
+     "note": "Najm al-Din Ayyub, d. 1173."
+    },
+    {
+     "name": "Sitt_al-Sham",
+     "role": "dead",
+     "gender": "female",
+     "age": 50,
+     "confidence": "generic",
+     "dead_years": 20,
+     "note": "Ayyub's wife is not attested by name; placeholder (Sitt al-Sham was actually his daughter's name)."
+    },
+    {
+     "name": "Shahanshah",
+     "role": "dead",
+     "gender": "male",
+     "age": 30,
+     "confidence": "estimate",
+     "dead_years": 32,
+     "note": "Nur al-Dawla Shahanshah, killed 1148, father of Taqi al-Din and Farrukh-Shah."
+    },
+    {
+     "name": "Ismat_ad-Din",
+     "role": "record",
+     "gender": "female",
+     "age": 40,
+     "confidence": "estimate",
+     "note": "Ismat al-Din Khatun, Nur al-Din's widow, married Saladin 1176."
+    },
+    {
+     "name": "Sitt_al-Mulk",
+     "role": "dead",
+     "gender": "female",
+     "age": 30,
+     "confidence": "generic",
+     "dead_years": 20,
+     "note": "Shahanshah's wife is not attested; placeholder."
+    },
+    {
+     "name": "al-Afdal",
+     "role": "child",
+     "gender": "male",
+     "age": 10,
+     "confidence": "estimate",
+     "note": "al-Afdal Ali, b. 1169/70."
+    },
+    {
+     "name": "al-Aziz",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "estimate",
+     "note": "al-Aziz Uthman, b. 1171/72."
+    },
+    {
+     "name": "az-Zahir",
+     "role": "child",
+     "gender": "male",
+     "age": 7,
+     "confidence": "estimate",
+     "note": "al-Zahir Ghazi, b. 1172/73."
+    }
+   ],
+   "relatives": [
+    [
+     "Najm_ad-Din",
+     "Sitt_al-Sham",
+     "Salah_ad-Din",
+     "Turan-Shah",
+     "al-Adil",
+     "Shahanshah"
+    ],
+    [
+     "Shahanshah",
+     "Sitt_al-Mulk",
+     "Taqi_ad-Din",
+     "Farrukh-Shah"
+    ],
+    [
+     "Salah_ad-Din",
+     "Ismat_ad-Din",
+     "al-Afdal",
+     "al-Aziz",
+     "az-Zahir"
+    ]
+   ],
+   "notes": "Ismat al-Din was not the mother of Saladin's sons. Shahanshah is listed as a dead son of Ayyub in the same line.",
+   "apply": true
+  },
+  "jerusalem": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Baldwin of_Jerusalem",
+     "role": "leader",
+     "gender": "male",
+     "age": 19,
+     "confidence": "attested",
+     "place": "leader",
+     "note": "Baldwin IV the Leper, b. 1161."
+    },
+    {
+     "name": "Guy of_Lusignan",
+     "role": "notable",
+     "gender": "male",
+     "age": 30,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Guy of Lusignan, b. c.1150; married Sibylla around Easter (20 Apr) 1180."
+    },
+    {
+     "name": "Renaud of_Chatillon",
+     "role": "notable",
+     "gender": "male",
+     "age": 55,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Reynald of Chatillon, lord of Oultrejordain, b. c.1125."
+    },
+    {
+     "name": "Balian of_Ibelin",
+     "role": "notable",
+     "gender": "male",
+     "age": 37,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Balian of Ibelin, b. c.1143."
+    },
+    {
+     "name": "Joscelin of_Courtenay",
+     "role": "notable",
+     "gender": "male",
+     "age": 40,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Joscelin III of Courtenay, seneschal, the king's uncle."
+    },
+    {
+     "name": "Amaury of_Jerusalem",
+     "role": "dead",
+     "gender": "male",
+     "age": 38,
+     "confidence": "attested",
+     "dead_years": 6,
+     "note": "Amalric I, d. 11 Jul 1174."
+    },
+    {
+     "name": "Agnes",
+     "role": "record",
+     "gender": "female",
+     "age": 44,
+     "confidence": "estimate",
+     "note": "Agnes of Courtenay, the king's mother."
+    },
+    {
+     "name": "Sibylle",
+     "role": "record",
+     "gender": "female",
+     "age": 20,
+     "confidence": "estimate",
+     "note": "Sibylla, b. c.1160."
+    },
+    {
+     "name": "Isabelle",
+     "role": "child",
+     "gender": "female",
+     "age": 8,
+     "confidence": "attested",
+     "note": "Isabella, b. 1172 (daughter of Maria Komnene)."
+    },
+    {
+     "name": "Guillaume Longue-Epee",
+     "role": "dead",
+     "gender": "male",
+     "age": 30,
+     "confidence": "estimate",
+     "dead_years": 3,
+     "note": "William Longsword of Montferrat, d. 1177."
+    },
+    {
+     "name": "Baudouin of_Montferrat",
+     "role": "child",
+     "gender": "male",
+     "age": 2,
+     "confidence": "estimate",
+     "note": "Baldwin V, b. 1177."
+    }
+   ],
+   "relatives": [
+    [
+     "Amaury of_Jerusalem",
+     "Agnes",
+     "Baldwin of_Jerusalem",
+     "Sibylle",
+     "Isabelle"
+    ],
+    [
+     "Guillaume Longue-Epee",
+     "Sibylle",
+     "Baudouin of_Montferrat"
+    ]
+   ],
+   "notes": "Guy is an unlinked notable because Sibylla can appear as wife in only one relative line; her first husband carries Baldwin V.",
+   "apply": true
+  },
+  "tripoli": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Raymond of_Tripoli",
+     "role": "leader",
+     "gender": "male",
+     "age": 40,
+     "confidence": "attested",
+     "place": "leader",
+     "note": "Raymond III, b. 1140."
+    },
+    {
+     "name": "Hugues of_Tiberias",
+     "role": "notable",
+     "gender": "male",
+     "age": 30,
+     "confidence": "estimate",
+     "place": "city",
+     "note": "Hugh of Saint-Omer, Raymond's stepson."
+    },
+    {
+     "name": "Eschive",
+     "role": "record",
+     "gender": "female",
+     "age": 45,
+     "confidence": "estimate",
+     "note": "Eschiva of Bures, Princess of Galilee."
+    }
+   ],
+   "relatives": [
+    [
+     "Raymond of_Tripoli",
+     "Eschive"
+    ]
+   ],
+   "notes": "",
+   "apply": true,
+   "city": [
+    2942,
+    826
+   ]
+  },
+  "antioch": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Bohemond the_Stammerer",
+     "role": "leader",
+     "gender": "male",
+     "age": 32,
+     "confidence": "estimate",
+     "place": "leader",
+     "note": "Bohemond III, b. c.1148."
+    },
+    {
+     "name": "Orgueilleuse",
+     "role": "dead",
+     "gender": "female",
+     "age": 25,
+     "confidence": "estimate",
+     "dead_years": 5,
+     "note": "Orgueilleuse of Harenc, d. c.1175."
+    },
+    {
+     "name": "Raymond of_Antioch",
+     "role": "child",
+     "gender": "male",
+     "age": 11,
+     "confidence": "estimate",
+     "note": "Raymond IV, b. c.1169."
+    },
+    {
+     "name": "Bohemond of_Antioch",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "estimate",
+     "note": "Bohemond IV, b. c.1172."
+    }
+   ],
+   "relatives": [
+    [
+     "Bohemond the_Stammerer",
+     "Orgueilleuse",
+     "Raymond of_Antioch",
+     "Bohemond of_Antioch"
+    ]
+   ],
+   "notes": "No adult male kin; Raymond comes of age c.1185.",
+   "apply": true
+  },
+  "venice": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Orio Mastropiero",
+     "role": "leader",
+     "gender": "male",
+     "age": 70,
+     "confidence": "estimate",
+     "place": "leader",
+     "note": "Doge Orio Mastropiero (Malipiero), 1178-1192; birth unknown."
+    },
+    {
+     "name": "Enrico Dandolo",
+     "role": "notable",
+     "gender": "male",
+     "age": 73,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Enrico Dandolo, b. c.1107, envoy; doge 1192."
+    },
+    {
+     "name": "Pietro Ziani",
+     "role": "notable",
+     "gender": "male",
+     "age": 26,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Pietro Ziani, son of Doge Sebastiano, b. c.1154."
+    }
+   ],
+   "relatives": [],
+   "notes": "A republic: notables stand in for a dynasty.",
+   "apply": true
+  },
+  "papal_states": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Alexander_III",
+     "role": "leader",
+     "gender": "male",
+     "age": 77,
+     "confidence": "estimate",
+     "place": "leader",
+     "note": "Pope Alexander III, b. c.1100-05."
+    },
+    {
+     "name": "Ubaldo Allucingoli",
+     "role": "notable",
+     "gender": "male",
+     "age": 83,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Cardinal bishop of Ostia; Pope Lucius III 1181."
+    },
+    {
+     "name": "Alberto de_Morra",
+     "role": "notable",
+     "gender": "male",
+     "age": 70,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Cardinal chancellor; Pope Gregory VIII 1187."
+    },
+    {
+     "name": "Giacinto Bobone",
+     "role": "notable",
+     "gender": "male",
+     "age": 74,
+     "confidence": "attested",
+     "place": "general",
+     "note": "Cardinal deacon, b. 1106; Pope Celestine III 1191."
+    },
+    {
+     "name": "Paolo Scolari",
+     "role": "notable",
+     "gender": "male",
+     "age": 50,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Cardinal; Pope Clement III 1187."
+    }
+   ],
+   "relatives": [],
+   "notes": "Future popes stand in as the curia.",
+   "apply": true
+  },
+  "flanders": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Philippe of_Alsace",
+     "role": "leader",
+     "gender": "male",
+     "age": 37,
+     "confidence": "estimate",
+     "place": "leader",
+     "note": "Philip of Alsace, b. 1142/43; childless."
+    },
+    {
+     "name": "Baudouin of_Hainaut",
+     "role": "heir",
+     "gender": "male",
+     "age": 30,
+     "confidence": "attested",
+     "place": "general",
+     "note": "Baldwin V of Hainaut, b. 1150, Philip's brother-in-law; inherits Flanders 1191."
+    },
+    {
+     "name": "Thierry of_Alsace",
+     "role": "dead",
+     "gender": "male",
+     "age": 68,
+     "confidence": "estimate",
+     "dead_years": 12,
+     "note": "Thierry of Alsace, d. 1168."
+    },
+    {
+     "name": "Sibylle",
+     "role": "dead",
+     "gender": "female",
+     "age": 53,
+     "confidence": "estimate",
+     "dead_years": 15,
+     "note": "Sibylla of Anjou, d. 1165."
+    },
+    {
+     "name": "Elisabeth",
+     "role": "record",
+     "gender": "female",
+     "age": 37,
+     "confidence": "estimate",
+     "note": "Elisabeth of Vermandois, Philip's wife."
+    },
+    {
+     "name": "Marguerite",
+     "role": "record",
+     "gender": "female",
+     "age": 35,
+     "confidence": "estimate",
+     "note": "Margaret of Alsace, b. 1145, Baldwin's wife."
+    },
+    {
+     "name": "Isabelle",
+     "role": "child",
+     "gender": "female",
+     "age": 10,
+     "confidence": "attested",
+     "note": "Isabella of Hainaut, b. 5 Apr 1170; marries Philip II 28 Apr 1180."
+    },
+    {
+     "name": "Baudouin the_Younger",
+     "role": "child",
+     "gender": "male",
+     "age": 7,
+     "confidence": "attested",
+     "note": "Baldwin VI, b. Jul 1172."
+    },
+    {
+     "name": "Philippe of_Namur",
+     "role": "child",
+     "gender": "male",
+     "age": 4,
+     "confidence": "estimate",
+     "note": "Philip of Namur, b. 1175."
+    }
+   ],
+   "relatives": [
+    [
+     "Thierry of_Alsace",
+     "Sibylle",
+     "Philippe of_Alsace",
+     "Marguerite"
+    ],
+    [
+     "Philippe of_Alsace",
+     "Elisabeth"
+    ],
+    [
+     "Baudouin of_Hainaut",
+     "Marguerite",
+     "Isabelle",
+     "Baudouin the_Younger",
+     "Philippe of_Namur"
+    ]
+   ],
+   "notes": "Margaret appears as daughter of Thierry and wife of Baldwin, matching CA's in-law pattern.",
+   "apply": true
+  },
+  "brittany": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Geoffroy Plantagenet",
+     "role": "leader",
+     "gender": "male",
+     "age": 21,
+     "confidence": "attested",
+     "place": "leader",
+     "note": "Geoffrey, son of Henry II, b. 23 Sep 1158; marries Constance Jul 1181."
+    },
+    {
+     "name": "Raoul of_Fougeres",
+     "role": "notable",
+     "gender": "male",
+     "age": 55,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Raoul II de Fougeres, leading Breton baron."
+    },
+    {
+     "name": "Constance",
+     "role": "record",
+     "gender": "female",
+     "age": 19,
+     "confidence": "attested",
+     "note": "Constance, Duchess of Brittany, b. 1161; betrothed to Geoffrey."
+    }
+   ],
+   "relatives": [
+    [
+     "Geoffroy Plantagenet",
+     "Constance"
+    ]
+   ],
+   "notes": "Constance is linked as wife a year early.",
+   "apply": true
+  },
+  "toulouse": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Raimon of_Saint-Gilles",
+     "role": "leader",
+     "gender": "male",
+     "age": 46,
+     "confidence": "attested",
+     "place": "leader",
+     "note": "Raymond V, b. 1134."
+    },
+    {
+     "name": "Raimon of_Toulouse",
+     "role": "heir",
+     "gender": "male",
+     "age": 23,
+     "confidence": "attested",
+     "place": "general",
+     "note": "Raymond VI, b. 27 Oct 1156."
+    },
+    {
+     "name": "Alberic Taillefer",
+     "role": "family",
+     "gender": "male",
+     "age": 22,
+     "confidence": "estimate",
+     "place": "city",
+     "note": "Alberic Taillefer, b. c.1157, d. 1183."
+    },
+    {
+     "name": "Constance",
+     "role": "record",
+     "gender": "female",
+     "age": 54,
+     "confidence": "estimate",
+     "note": "Constance of France, separated 1165."
+    },
+    {
+     "name": "Baudouin of_Toulouse",
+     "role": "child",
+     "gender": "male",
+     "age": 15,
+     "confidence": "estimate",
+     "note": "Baldwin, b. 1165."
+    }
+   ],
+   "relatives": [
+    [
+     "Raimon of_Saint-Gilles",
+     "Constance",
+     "Raimon of_Toulouse",
+     "Alberic Taillefer",
+     "Baudouin of_Toulouse"
+    ]
+   ],
+   "notes": "",
+   "apply": true
+  },
+  "novgorod": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Mstislav Rostislavich",
+     "role": "leader",
+     "gender": "male",
+     "age": 37,
+     "confidence": "estimate",
+     "place": "leader",
+     "note": "Mstislav the Brave, prince of Novgorod 1179-80, died 13/14 Jun 1180."
+    },
+    {
+     "name": "Davyd Rostislavich",
+     "role": "heir",
+     "gender": "male",
+     "age": 40,
+     "confidence": "attested",
+     "place": "general",
+     "note": "David of Smolensk, Mstislav's brother, b. 1140."
+    },
+    {
+     "name": "Ryurik Rostislavich",
+     "role": "family",
+     "gender": "male",
+     "age": 40,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Ryurik, Mstislav's brother."
+    },
+    {
+     "name": "Rostislav Mstislavich",
+     "role": "dead",
+     "gender": "male",
+     "age": 57,
+     "confidence": "estimate",
+     "dead_years": 13,
+     "note": "Rostislav I of Kiev, d. 1167."
+    },
+    {
+     "name": "Rostislavna",
+     "role": "dead",
+     "gender": "female",
+     "age": 50,
+     "confidence": "generic",
+     "dead_years": 20,
+     "note": "Rostislav's wife is not attested by name; placeholder."
+    },
+    {
+     "name": "Mstislav Mstislavich",
+     "role": "child",
+     "gender": "male",
+     "age": 4,
+     "confidence": "estimate",
+     "note": "Mstislav the Bold, birth estimated."
+    },
+    {
+     "name": "Glebovna",
+     "role": "record",
+     "gender": "female",
+     "age": 30,
+     "confidence": "estimate",
+     "note": "Mstislav's wife, daughter of Gleb of Ryazan; given name unknown."
+    }
+   ],
+   "relatives": [
+    [
+     "Rostislav Mstislavich",
+     "Rostislavna",
+     "Mstislav Rostislavich",
+     "Davyd Rostislavich",
+     "Ryurik Rostislavich"
+    ],
+    [
+     "Mstislav Rostislavich",
+     "Glebovna",
+     "Mstislav Mstislavich"
+    ]
+   ],
+   "notes": "Mstislav dies in June 1180 historically; his brother David is the adult heir.",
+   "apply": true
+  },
+  "almohads": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Yusuf ibn_Abd_al-Mumin",
+     "role": "leader",
+     "gender": "male",
+     "age": 43,
+     "confidence": "estimate",
+     "place": "leader",
+     "note": "Caliph Abu Yaqub Yusuf I, b. 1135/38."
+    },
+    {
+     "name": "Yaqub ibn_Yusuf",
+     "role": "heir",
+     "gender": "male",
+     "age": 20,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Abu Yusuf Yaqub al-Mansur, b. c.1160."
+    },
+    {
+     "name": "Abd_al-Mumin",
+     "role": "dead",
+     "gender": "male",
+     "age": 70,
+     "confidence": "estimate",
+     "dead_years": 17,
+     "note": "Abd al-Mu'min, d. 1163."
+    },
+    {
+     "name": "Zaynab",
+     "role": "dead",
+     "gender": "female",
+     "age": 50,
+     "confidence": "generic",
+     "dead_years": 20,
+     "note": "Yusuf's mother is not attested in this data; placeholder."
+    },
+    {
+     "name": "Sahar",
+     "role": "record",
+     "gender": "female",
+     "age": 40,
+     "confidence": "generic",
+     "note": "Yaqub's mother is not attested in this data; placeholder."
+    }
+   ],
+   "relatives": [
+    [
+     "Abd_al-Mumin",
+     "Zaynab",
+     "Yusuf ibn_Abd_al-Mumin"
+    ],
+    [
+     "Yusuf ibn_Abd_al-Mumin",
+     "Sahar",
+     "Yaqub ibn_Yusuf"
+    ]
+   ],
+   "notes": "",
+   "apply": true
+  },
+  "abbasids": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "an-Nasir",
+     "role": "leader",
+     "gender": "male",
+     "age": 21,
+     "confidence": "attested",
+     "place": "leader",
+     "note": "Caliph al-Nasir li-Din Allah, b. 6 Aug 1158; succeeded 30 Mar 1180."
+    },
+    {
+     "name": "Zumurrud",
+     "role": "record",
+     "gender": "female",
+     "age": 40,
+     "confidence": "generic",
+     "note": "Placeholder consort name; the mother of az-Zahir is not given here."
+    },
+    {
+     "name": "Muhammad az-Zahir",
+     "role": "child",
+     "gender": "male",
+     "age": 4,
+     "confidence": "estimate",
+     "note": "Muhammad (later Caliph al-Zahir), b. 1176."
+    }
+   ],
+   "relatives": [
+    [
+     "an-Nasir",
+     "Zumurrud",
+     "Muhammad az-Zahir"
+    ]
+   ],
+   "notes": "Single adult.",
+   "apply": true
+  },
+  "zengids_aleppo": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "as-Salih_Ismail",
+     "role": "leader",
+     "gender": "male",
+     "age": 17,
+     "confidence": "attested",
+     "place": "leader",
+     "note": "al-Salih Ismail, b. 1163, d. Dec 1181."
+    },
+    {
+     "name": "Zengi Imad_ad-Din",
+     "role": "notable",
+     "gender": "male",
+     "age": 33,
+     "confidence": "estimate",
+     "place": "city",
+     "note": "Imad al-Din Zengi II of Sinjar, cousin; took Aleppo 1181."
+    }
+   ],
+   "relatives": [],
+   "notes": "as-Salih's mother is now Saladin's wife (Ayyubid tree).",
+   "apply": true
+  },
+  "zengids_mosul": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Ghazi Sayf_ad-Din",
+     "role": "leader",
+     "gender": "male",
+     "age": 31,
+     "confidence": "attested",
+     "place": "leader",
+     "note": "Sayf al-Din Ghazi II, b. 1149, d. 29 Jun 1180."
+    },
+    {
+     "name": "Masud Izz_ad-Din",
+     "role": "heir",
+     "gender": "male",
+     "age": 28,
+     "confidence": "estimate",
+     "place": "general",
+     "note": "Izz al-Din Mas'ud, younger brother and successor."
+    },
+    {
+     "name": "Mawdud Qutb_ad-Din",
+     "role": "dead",
+     "gender": "male",
+     "age": 45,
+     "confidence": "estimate",
+     "dead_years": 10,
+     "note": "Qutb al-Din Mawdud, d. 1170."
+    },
+    {
+     "name": "Khatun",
+     "role": "dead",
+     "gender": "female",
+     "age": 45,
+     "confidence": "generic",
+     "dead_years": 10,
+     "note": "Mawdud's wife; placeholder name."
+    }
+   ],
+   "relatives": [
+    [
+     "Mawdud Qutb_ad-Din",
+     "Khatun",
+     "Ghazi Sayf_ad-Din",
+     "Masud Izz_ad-Din"
+    ]
+   ],
+   "notes": "",
+   "apply": true
+  },
+  "iceland": {
+   "status": "historical",
+   "members": [
+    {
+     "name": "Jon Loftsson",
+     "role": "leader",
+     "gender": "male",
+     "age": 56,
+     "confidence": "attested",
+     "place": "leader",
+     "note": "Jon Loftsson of Oddi, b. 1124, the leading chieftain."
+    },
+    {
+     "name": "Saemundur Jonsson",
+     "role": "heir",
+     "gender": "male",
+     "age": 26,
+     "confidence": "attested",
+     "place": "city",
+     "note": "Saemundur, b. 1154."
+    },
+    {
+     "name": "Pall Jonsson",
+     "role": "family",
+     "gender": "male",
+     "age": 25,
+     "confidence": "attested",
+     "place": "city",
+     "note": "Pall, b. 1155, later bishop of Skalholt."
+    },
+    {
+     "name": "Halldora",
+     "role": "record",
+     "gender": "female",
+     "age": 50,
+     "confidence": "estimate",
+     "note": "Halldora Brandsdottir, Jon's wife (Pall's mother was Ragnheidur)."
+    }
+   ],
+   "relatives": [
+    [
+     "Jon Loftsson",
+     "Halldora",
+     "Saemundur Jonsson",
+     "Pall Jonsson"
+    ]
+   ],
+   "notes": "Iceland had no king; the Oddaverjar stand in as the leading house.",
+   "apply": true
+  },
+  "lithuania": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Algimantas",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Gedautas",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Vaiselga",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Agne",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Gentvilas",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Vaiva",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Gentvilas",
+     "Vaiva",
+     "Algimantas",
+     "Gedautas"
+    ],
+    [
+     "Algimantas",
+     "Agne",
+     "Vaiselga"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "lombard_league": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Adelmo",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Anselmo",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Virgilio",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Agnella",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Alberico",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Tommasa",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Alberico",
+     "Tommasa",
+     "Adelmo",
+     "Anselmo"
+    ],
+    [
+     "Adelmo",
+     "Agnella",
+     "Virgilio"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "genoa": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Alberto",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Almerico",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zusto",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Agnesina",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Aluysio",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Zaneta",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Aluysio",
+     "Zaneta",
+     "Alberto",
+     "Almerico"
+    ],
+    [
+     "Alberto",
+     "Agnesina",
+     "Zusto"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true,
+   "city": [
+    2494,
+    1006
+   ]
+  },
+  "pisa": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Alberto",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Almerico",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zusto",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Agnesina",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Aluysio",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Zaneta",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Aluysio",
+     "Zaneta",
+     "Alberto",
+     "Almerico"
+    ],
+    [
+     "Alberto",
+     "Agnesina",
+     "Zusto"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "florence": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Alberto",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Alessandro",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zusto",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Agnesina",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Almerico",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Zaneta",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Almerico",
+     "Zaneta",
+     "Alberto",
+     "Alessandro"
+    ],
+    [
+     "Alberto",
+     "Agnesina",
+     "Zusto"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "siena": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Alberto",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Alessandro",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zusto",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Agnesina",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Almerico",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Zaneta",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Almerico",
+     "Zaneta",
+     "Alberto",
+     "Alessandro"
+    ],
+    [
+     "Alberto",
+     "Agnesina",
+     "Zusto"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "mayans": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Acan",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Ac",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zotz",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Akhushtal",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Ah",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Zac-Kuk",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Ah",
+     "Zac-Kuk",
+     "Acan",
+     "Ac"
+    ],
+    [
+     "Acan",
+     "Akhushtal",
+     "Zotz"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "cahokia": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Acacitli",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Acamapichtli",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zolton",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acaxochitl",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acampichtli",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Xocoyotl",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Acampichtli",
+     "Xocoyotl",
+     "Acacitli",
+     "Acamapichtli"
+    ],
+    [
+     "Acacitli",
+     "Acaxochitl",
+     "Zolton"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "caddo_communities": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Acacitli",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Acamapichtli",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zolton",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acaxochitl",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acampichtli",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Xocoyotl",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Acampichtli",
+     "Xocoyotl",
+     "Acacitli",
+     "Acamapichtli"
+    ],
+    [
+     "Acacitli",
+     "Acaxochitl",
+     "Zolton"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "ancestral_wichita_communities": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Acacitli",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Acamapichtli",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zolton",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acaxochitl",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acampichtli",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Xocoyotl",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Acampichtli",
+     "Xocoyotl",
+     "Acacitli",
+     "Acamapichtli"
+    ],
+    [
+     "Acacitli",
+     "Acaxochitl",
+     "Zolton"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "ancestral_pawnee_communities": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Acacitli",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Acamapichtli",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zolton",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acaxochitl",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acampichtli",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Xocoyotl",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Acampichtli",
+     "Xocoyotl",
+     "Acacitli",
+     "Acamapichtli"
+    ],
+    [
+     "Acacitli",
+     "Acaxochitl",
+     "Zolton"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "ancestral_pueblo_communities": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Acacitli",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Acamapichtli",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zolton",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acaxochitl",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acampichtli",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Xocoyotl",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Acampichtli",
+     "Xocoyotl",
+     "Acacitli",
+     "Acamapichtli"
+    ],
+    [
+     "Acacitli",
+     "Acaxochitl",
+     "Zolton"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "iroquoian_communities": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Acacitli",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Acamapichtli",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zolton",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acaxochitl",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acampichtli",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Xocoyotl",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Acampichtli",
+     "Xocoyotl",
+     "Acacitli",
+     "Acamapichtli"
+    ],
+    [
+     "Acacitli",
+     "Acaxochitl",
+     "Zolton"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "mikmaq_communities": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Acacitli",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Acamapichtli",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zolton",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acaxochitl",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acampichtli",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Xocoyotl",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Acampichtli",
+     "Xocoyotl",
+     "Acacitli",
+     "Acamapichtli"
+    ],
+    [
+     "Acacitli",
+     "Acaxochitl",
+     "Zolton"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "abenaki_communities": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Acacitli",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Acamapichtli",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zolton",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acaxochitl",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acampichtli",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Xocoyotl",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Acampichtli",
+     "Xocoyotl",
+     "Acacitli",
+     "Acamapichtli"
+    ],
+    [
+     "Acacitli",
+     "Acaxochitl",
+     "Zolton"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "taino_chiefdoms": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Acacitli",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Acamapichtli",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zolton",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acaxochitl",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acampichtli",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Xocoyotl",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Acampichtli",
+     "Xocoyotl",
+     "Acacitli",
+     "Acamapichtli"
+    ],
+    [
+     "Acacitli",
+     "Acaxochitl",
+     "Zolton"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "timucua_communities": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Acacitli",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Acamapichtli",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zolton",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acaxochitl",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acampichtli",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Xocoyotl",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Acampichtli",
+     "Xocoyotl",
+     "Acacitli",
+     "Acamapichtli"
+    ],
+    [
+     "Acacitli",
+     "Acaxochitl",
+     "Zolton"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "cree_communities": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Acacitli",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Acamapichtli",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zolton",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acaxochitl",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acampichtli",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Xocoyotl",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Acampichtli",
+     "Xocoyotl",
+     "Acacitli",
+     "Acamapichtli"
+    ],
+    [
+     "Acacitli",
+     "Acaxochitl",
+     "Zolton"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "ancestral_anishinaabe_communities": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Acacitli",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Acamapichtli",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zolton",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acaxochitl",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acampichtli",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Xocoyotl",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Acampichtli",
+     "Xocoyotl",
+     "Acacitli",
+     "Acamapichtli"
+    ],
+    [
+     "Acacitli",
+     "Acaxochitl",
+     "Zolton"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "ottawa_valley_communities": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Acacitli",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Acamapichtli",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zolton",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acaxochitl",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acampichtli",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Xocoyotl",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Acampichtli",
+     "Xocoyotl",
+     "Acacitli",
+     "Acamapichtli"
+    ],
+    [
+     "Acacitli",
+     "Acaxochitl",
+     "Zolton"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "ancestral_innu_communities": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Acacitli",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Acapipilotzin",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zolton",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acaxochitl",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acatlotzin",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Xocoyotl",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Acatlotzin",
+     "Xocoyotl",
+     "Acacitli",
+     "Acapipilotzin"
+    ],
+    [
+     "Acacitli",
+     "Acaxochitl",
+     "Zolton"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "northern_plains_communities": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Acacitli",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Acamapichtli",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zolton",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acaxochitl",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acampichtli",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Xocoyotl",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Acampichtli",
+     "Xocoyotl",
+     "Acacitli",
+     "Acamapichtli"
+    ],
+    [
+     "Acacitli",
+     "Acaxochitl",
+     "Zolton"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "upper_mississippi_communities": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Acacitli",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Acamapichtli",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zolton",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acaxochitl",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acampichtli",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Xocoyotl",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Acampichtli",
+     "Xocoyotl",
+     "Acacitli",
+     "Acamapichtli"
+    ],
+    [
+     "Acacitli",
+     "Acaxochitl",
+     "Zolton"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "cundiboyacense_communities": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Acacitli",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Acamapichtli",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zolton",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acaxochitl",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acampichtli",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Xocoyotl",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Acampichtli",
+     "Xocoyotl",
+     "Acacitli",
+     "Acamapichtli"
+    ],
+    [
+     "Acacitli",
+     "Acaxochitl",
+     "Zolton"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "sierra_nevada_communities": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Acacitli",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Acamapichtli",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zolton",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acaxochitl",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acampichtli",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Xocoyotl",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Acampichtli",
+     "Xocoyotl",
+     "Acacitli",
+     "Acamapichtli"
+    ],
+    [
+     "Acacitli",
+     "Acaxochitl",
+     "Zolton"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "sinu_san_jorge_chiefdoms": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Acacitli",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Acamapichtli",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zolton",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acaxochitl",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acampichtli",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Xocoyotl",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Acampichtli",
+     "Xocoyotl",
+     "Acacitli",
+     "Acamapichtli"
+    ],
+    [
+     "Acacitli",
+     "Acaxochitl",
+     "Zolton"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  },
+  "marajoara_chiefdoms": {
+   "status": "generic",
+   "members": [
+    {
+     "name": "Acacitli",
+     "role": "leader",
+     "gender": "male",
+     "age": 35,
+     "confidence": "generic",
+     "place": "leader",
+     "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
+    },
+    {
+     "name": "Acamapichtli",
+     "role": "family",
+     "gender": "male",
+     "age": 30,
+     "confidence": "generic",
+     "place": "city",
+     "note": "Generic adult kinsman so the faction survives one death."
+    },
+    {
+     "name": "Zolton",
+     "role": "child",
+     "gender": "male",
+     "age": 8,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acaxochitl",
+     "role": "record",
+     "gender": "female",
+     "age": 32,
+     "confidence": "generic"
+    },
+    {
+     "name": "Acampichtli",
+     "role": "dead",
+     "gender": "male",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 10
+    },
+    {
+     "name": "Xocoyotl",
+     "role": "dead",
+     "gender": "female",
+     "age": 55,
+     "confidence": "generic",
+     "dead_years": 12
+    }
+   ],
+   "relatives": [
+    [
+     "Acampichtli",
+     "Xocoyotl",
+     "Acacitli",
+     "Acamapichtli"
+    ],
+    [
+     "Acacitli",
+     "Acaxochitl",
+     "Zolton"
+    ]
+   ],
+   "notes": "Generic: names from the faction's own list. Replace with documented people when research exists.",
+   "apply": true
+  }
+ }
+}

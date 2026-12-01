@@ -1,0 +1,375 @@
+#!/usr/bin/env python3
+"""Apply the 1180 royal families and notables to a DLVA imperial campaign.
+
+Reads FAMILIES.json and an existing descr_strat.txt, descr_names.txt and one or
+more names.txt files, and writes patched copies into a new output directory.
+It never edits its inputs in place and refuses an existing output directory.
+
+Scope of descr_strat changes, per faction listed in FAMILIES.json:
+  * the faction leader's character line (name, age; position and army kept);
+  * placeholder "general" lines named in the data are promoted to family
+    members or notables (position and army kept, a bodyguard unit copied from
+    the leader's army is put first);
+  * new family members placed in the leader's settlement get a new character
+    block with a bodyguard-only army, right after the leader's block;
+  * character_record and relative lines are appended at the end of the
+    faction block.
+Settlements, ownership, other units and the faction header are not touched,
+so the tool can be re-run on top of other threads' descr_strat changes.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+NAME_OK = re.compile(r"^[A-Za-z][A-Za-z0-9_'\-]*$")
+ROLES_ON_MAP = {"leader", "heir", "family", "notable"}
+ROLES_RECORD = {"child", "record", "dead"}
+
+
+class Refusal(Exception):
+    pass
+
+
+def need(cond, msg):
+    if not cond:
+        raise Refusal(msg)
+
+
+def sha(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def split_name(full: str):
+    parts = full.split(" ")
+    need(1 <= len(parts) <= 2, f"name {full!r}: expected 'Forename' or 'Forename Surname' keys")
+    for p in parts:
+        need(NAME_OK.match(p), f"name key {p!r} in {full!r} is not a plain ASCII key")
+    return parts[0], (parts[1] if len(parts) == 2 else None)
+
+
+def display_of(key: str, overrides: dict) -> str:
+    return overrides.get(key, key.replace("_", " "))
+
+
+# ----------------------------------------------------------------- strat model
+FACTION_RE = re.compile(r"^faction\s+([A-Za-z0-9_]+)\s*,")
+CHAR_RE = re.compile(r"^character\s+(?!sub_faction)([^,]+),\s*(named character|general)\s*,(.*)$")
+XY_RE = re.compile(r"x\s+(\d+)\s*,\s*y\s+(\d+)")
+
+
+def faction_spans(lines):
+    """Return {faction: (start, end)} line index spans (end exclusive)."""
+    starts = [(i, FACTION_RE.match(l).group(1)) for i, l in enumerate(lines) if FACTION_RE.match(l)]
+    spans = {}
+    for k, (i, f) in enumerate(starts):
+        end = starts[k + 1][0] if k + 1 < len(starts) else len(lines)
+        if k + 1 == len(starts):
+            for j in range(i + 1, len(lines)):
+                if lines[j].strip() == "script":
+                    end = j
+                    break
+        need(f not in spans, f"duplicate faction block {f}")
+        spans[f] = (i, end)
+    return spans
+
+
+def char_blocks(lines, start, end):
+    """List of dicts for each character in the span: line index, name, kind, block end."""
+    out = []
+    idx = [i for i in range(start, end) if lines[i].startswith("character") and not lines[i].startswith("character_record")]
+    for n, i in enumerate(idx):
+        m = CHAR_RE.match(lines[i].rstrip("\n"))
+        if not m:
+            continue
+        # block runs through traits/ancillaries/army/unit lines
+        j = i + 1
+        last = i
+        while j < end:
+            s = lines[j].strip()
+            if s.startswith(("traits", "ancillaries", "army", "unit")):
+                last = j
+                j += 1
+            elif s == "" or s.startswith(";"):
+                j += 1
+            else:
+                break
+        out.append(dict(line=i, name=m.group(1).strip(), kind=m.group(2), rest=m.group(3), last=last))
+    return out
+
+
+def first_unit_after(lines, blk):
+    for j in range(blk["line"] + 1, blk["last"] + 1):
+        if lines[j].strip().startswith("unit"):
+            return j
+    return None
+
+
+def apply_strat(text: str, families: dict, overrides: dict):
+    lines = text.split("\n")
+    spans = faction_spans(lines)
+    report = {}
+    inserts = []  # (index, [lines]) applied bottom-up
+    replaces = {}
+    for fac, spec in families.items():
+        need(fac in spans, f"{fac}: no faction block in descr_strat")
+        s, e = spans[fac]
+        for j in range(s, e):
+            need(not lines[j].startswith(("character_record", "relative")),
+                 f"{fac}: already has character_record/relative lines (line {j+1}); refusing to apply twice")
+        blocks = char_blocks(lines, s, e)
+        leaders = [b for b in blocks if b["kind"] == "named character" and re.search(r",\s*leader\s*(,|$)", "," + b["rest"])]
+        need(len(leaders) == 1, f"{fac}: expected one leader line, found {len(leaders)}")
+        lead = leaders[0]
+        lx, ly = map(int, XY_RE.search(lead["rest"]).groups())
+        bg_idx = first_unit_after(lines, lead)
+        need(bg_idx is not None, f"{fac}: leader has no army unit to copy a bodyguard from")
+        bodyguard = lines[bg_idx]
+        city = spec.get("city")
+        cx, cy = (city if city else (lx, ly))
+        generals = {b["name"]: b for b in blocks if b["kind"] == "general"}
+        members = spec["members"]
+        used = set()
+        explicit = {m["place"].split(":", 1)[1] for m in members if m.get("place", "").startswith("general:")}
+        pool = [b["name"] for b in blocks if b["kind"] == "general" and b["name"] not in explicit]
+        city_new = []
+        records = []
+        summary = []
+        for m in members:
+            role = m["role"]
+            fore, sur = split_name(m["name"])
+            if role in ROLES_ON_MAP:
+                need(m.get("gender", "male") == "male", f"{fac}: {m['name']} on-map members must be male")
+                need(m["age"] >= 16, f"{fac}: {m['name']} is under 16 and cannot be placed on the map")
+                flag = {"leader": "leader, ", "heir": "heir, "}.get(role, "")
+                place = m.get("place", "general" if role != "leader" else "leader")
+                if role == "leader":
+                    need(place == "leader", f"{fac}: the leader must use place 'leader'")
+                    tail = XY_RE.split(lead["rest"])  # keep anything after y
+                    after = lead["rest"][XY_RE.search(lead["rest"]).end():]
+                    replaces[lead["line"]] = f"character\t{m['name']}, named character, male, leader, age {m['age']}, x {lx}, y {ly}{after}"
+                    summary.append(f"leader {m['name']} (was {lead['name']})")
+                elif place == "general" and not pool:
+                    # no placeholder general left in this descr_strat: share the settlement
+                    city_new += ["", f"character\t{m['name']}, named character, male, {flag}age {m['age']}, x {cx}, y {cy}", "army", bodyguard]
+                    summary.append(f"{role} {m['name']} (new, at {cx},{cy}; no placeholder general left)")
+                elif place.startswith("general"):
+                    if place == "general":
+                        gname = pool.pop(0)
+                    else:
+                        gname = place.split(":", 1)[1]
+                        need(gname in generals, f"{fac}: placeholder general {gname!r} not found")
+                    need(gname not in used, f"{fac}: placeholder general {gname!r} used twice")
+                    used.add(gname)
+                    g = generals[gname]
+                    gx, gy = map(int, XY_RE.search(g["rest"]).groups())
+                    after = g["rest"][XY_RE.search(g["rest"]).end():]
+                    replaces[g["line"]] = f"character\t{m['name']}, named character, male, {flag}age {m['age']}, x {gx}, y {gy}{after}"
+                    # bodyguard first in its army
+                    army = None
+                    for j in range(g["line"] + 1, g["last"] + 1):
+                        if lines[j].strip() == "army":
+                            army = j
+                            break
+                    need(army is not None, f"{fac}: general {gname} has no army line")
+                    inserts.append((army + 1, 0, [bodyguard]))
+                    summary.append(f"{role} {m['name']} (promoted general {gname})")
+                elif place == "city":
+                    city_new += ["", f"character\t{m['name']}, named character, male, {flag}age {m['age']}, x {cx}, y {cy}", "army", bodyguard]
+                    summary.append(f"{role} {m['name']} (new, at {cx},{cy})")
+                else:
+                    raise Refusal(f"{fac}: unknown place {place!r} for {m['name']}")
+            elif role in ROLES_RECORD:
+                g = m.get("gender", "male")
+                need(g in ("male", "female"), f"{fac}: bad gender for {m['name']}")
+                state = f"dead {m['dead_years']}" if role == "dead" else "alive"
+                if role == "dead":
+                    need(isinstance(m.get("dead_years"), int) and m["dead_years"] >= 1, f"{fac}: {m['name']} needs dead_years >= 1")
+                records.append(f"character_record\t{m['name']}, {g}, age {m['age']}, {state}, never_a_leader")
+                summary.append(f"{role} {m['name']}")
+            else:
+                raise Refusal(f"{fac}: unknown role {role!r} for {m['name']}")
+        need(sum(1 for m in members if m["role"] == "leader") == 1, f"{fac}: data needs exactly one leader")
+        need(sum(1 for m in members if m["role"] == "heir") <= 1, f"{fac}: data has more than one heir")
+        # names in faction after apply must be unique where referenced
+        after_names = []
+        for b in blocks:
+            if b["line"] == lead["line"] or b["name"] in used:
+                continue
+            after_names.append(b["name"])
+        after_names += [m["name"] for m in members]
+        # pre-existing duplicate placeholder generals are left alone; only names
+        # this tool writes must be unique within the faction
+        mine = {m["name"] for m in members}
+        dup = {n for n in after_names if n in mine and after_names.count(n) > 1}
+        need(not dup, f"{fac}: duplicate character names after apply: {sorted(dup)}")
+        known = {m["name"]: m for m in members}
+        rel_lines = []
+        for rel in spec.get("relatives", []):
+            need(len(rel) >= 2, f"{fac}: relative line needs at least a father and a spouse: {rel}")
+            for n in rel:
+                need(n in known, f"{fac}: relative name {n!r} is not a member in the data")
+            need(known[rel[0]].get("gender", "male") == "male", f"{fac}: relative father {rel[0]} must be male")
+            need(known[rel[1]].get("gender") == "female", f"{fac}: relative spouse {rel[1]} must be female")
+            rel_lines.append("relative\t" + ", ".join(rel) + ", end")
+        if city_new:
+            inserts.append((lead["last"] + 1, 0, city_new))
+        tail = [""] + records + rel_lines if (records or rel_lines) else []
+        # append at end of faction span, after trailing blanks are skipped
+        k = e
+        while k - 1 > s and lines[k - 1].strip() == "":
+            k -= 1
+        if tail:
+            inserts.append((k, 1, tail + [""]))  # applied before same-index characters, so it ends up after them
+        report[fac] = summary
+    for i, new in replaces.items():
+        lines[i] = new
+    for idx, _prio, new in sorted(inserts, key=lambda t: (t[0], t[1]), reverse=True):
+        lines[idx:idx] = new
+    return "\n".join(lines), report
+
+
+# ----------------------------------------------------------------- names files
+NAMES_FAC = re.compile(r"^faction:\s*(\S+)\s*$")
+SECTION = re.compile(r"^\s*(characters|surnames|women|settlements)\s*$")
+
+
+def apply_descr_names(text: str, wanted: dict):
+    """wanted: {faction: {'characters': set, 'surnames': set, 'women': set}}"""
+    lines = text.split("\n")
+    added = {}
+    blocks = {}
+    for i, l in enumerate(lines):
+        m = NAMES_FAC.match(l)
+        if m:
+            blocks.setdefault(m.group(1).lower(), []).append(i)
+    starts = sorted(i for v in blocks.values() for i in v)
+    inserts = []
+    for fac, secs in wanted.items():
+        need(fac.lower() in blocks, f"descr_names: no faction block for {fac}")
+        for bstart in blocks[fac.lower()]:
+            nxt = [s for s in starts if s > bstart]
+            bend = nxt[0] if nxt else len(lines)
+            # map sections
+            sec_at = {}
+            cur = None
+            for j in range(bstart + 1, bend):
+                m = SECTION.match(lines[j])
+                if m:
+                    cur = m.group(1)
+                    sec_at[cur] = [j, j]
+                elif cur and re.match(r"^\s+\S", lines[j]) and not lines[j].strip().startswith(";"):
+                    sec_at[cur][1] = j
+            for sec, names in secs.items():
+                if not names:
+                    continue
+                present = set()
+                if sec in sec_at:
+                    for j in range(sec_at[sec][0] + 1, sec_at[sec][1] + 1):
+                        present.add(lines[j].strip())
+                    missing = sorted(n for n in names if n not in present)
+                    if missing:
+                        inserts.append((sec_at[sec][1] + 1, ["\t\t" + n for n in missing]))
+                else:
+                    missing = sorted(names)
+                    inserts.append((bend, ["", "\t" + sec] + ["\t\t" + n for n in missing]))
+                for n in missing:
+                    added.setdefault(fac, []).append(f"{sec}:{n}")
+    for idx, new in sorted(inserts, key=lambda t: t[0], reverse=True):
+        lines[idx:idx] = new
+    return "\n".join(lines), added
+
+
+def apply_names_txt(raw: bytes, keys: dict):
+    need(raw[:2] == b"\xff\xfe", "names.txt: expected UTF-16LE with BOM")
+    text = raw.decode("utf-16")
+    crlf = "\r\n" in text
+    present = set(re.findall(r"\{([^}]*)\}", text))
+    missing = {k: v for k, v in sorted(keys.items()) if k not in present}
+    if missing:
+        nl = "\r\n" if crlf else "\n"
+        add = nl.join("{%s}%s" % (k, v) for k, v in missing.items())
+        text = text.rstrip("\r\n") + nl + add + nl
+    return text.encode("utf-16"), sorted(missing)
+
+
+# ----------------------------------------------------------------- driver
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--families", required=True, type=Path)
+    ap.add_argument("--strat", required=True, type=Path)
+    ap.add_argument("--descr-names", required=True, type=Path)
+    ap.add_argument("--names-txt", action="append", default=[], type=Path,
+                    help="names.txt to extend; repeat for each provider (text/ and text/english/)")
+    ap.add_argument("--out", required=True, type=Path)
+    ap.add_argument("--only", nargs="*", help="limit to these factions")
+    a = ap.parse_args(argv)
+    try:
+        need(not a.out.exists(), f"output directory {a.out} exists; choose a new one")
+        data = json.loads(a.families.read_text(encoding="utf-8"))
+        need(data.get("schema") == "dlva-royal-families/1", "FAMILIES.json schema must be dlva-royal-families/1")
+        fams = {f: v for f, v in data["factions"].items() if v.get("apply", True)}
+        if a.only:
+            fams = {f: v for f, v in fams.items() if f in a.only}
+        overrides = data.get("display", {})
+        strat_raw = a.strat.read_bytes()
+        need(b"\r\n" not in strat_raw or strat_raw.count(b"\r\n") == strat_raw.count(b"\n"), "descr_strat mixes line endings")
+        crlf = b"\r\n" in strat_raw
+        text = strat_raw.decode("latin-1").replace("\r\n", "\n")
+        new_text, report = apply_strat(text, fams, overrides)
+        if crlf:
+            new_text = new_text.replace("\n", "\r\n")
+        wanted = {}
+        keys = {}
+        for f, v in fams.items():
+            w = wanted.setdefault(f, {"characters": set(), "surnames": set(), "women": set()})
+            for m in v["members"]:
+                fore, sur = split_name(m["name"])
+                w["women" if m.get("gender") == "female" else "characters"].add(fore)
+                keys[fore] = display_of(fore, overrides)
+                if sur:
+                    w["surnames"].add(sur)
+                    keys[sur] = display_of(sur, overrides)
+        names_raw = a.descr_names.read_bytes()
+        ncrlf = b"\r\n" in names_raw
+        ntext, added = apply_descr_names(names_raw.decode("latin-1").replace("\r\n", "\n"), wanted)
+        if ncrlf:
+            ntext = ntext.replace("\n", "\r\n")
+        a.out.mkdir(parents=True)
+        outs = {}
+        (a.out / "descr_strat.txt").write_bytes(new_text.encode("latin-1"))
+        (a.out / "descr_names.txt").write_bytes(ntext.encode("latin-1"))
+        outs["descr_strat.txt"] = (a.strat, strat_raw)
+        outs["descr_names.txt"] = (a.descr_names, names_raw)
+        names_added = {}
+        for n, p in enumerate(a.names_txt):
+            raw = p.read_bytes()
+            new, miss = apply_names_txt(raw, keys)
+            name = f"names-{n}.txt"
+            (a.out / name).write_bytes(new)
+            outs[name] = (p, raw)
+            names_added[str(p)] = miss
+        receipt = {
+            "tool": "campaigns/royal-families-1180/apply_royal_families.py",
+            "families_sha256": sha(a.families.read_bytes()),
+            "factions_applied": sorted(fams),
+            "files": {k: {"input": str(p), "input_sha256": sha(raw), "output_sha256": sha((a.out / k).read_bytes())}
+                      for k, (p, raw) in outs.items()},
+            "strat_changes": report,
+            "descr_names_added": added,
+            "names_txt_added": names_added,
+        }
+        (a.out / "RECEIPT.json").write_text(json.dumps(receipt, indent=1), encoding="utf-8")
+        print(f"applied {len(fams)} factions -> {a.out}")
+        return 0
+    except Refusal as r:
+        print(f"REFUSED: {r}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
