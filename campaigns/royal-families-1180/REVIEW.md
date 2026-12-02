@@ -450,6 +450,51 @@ Note: Placed at Kath; Gurganj, the capital, is not a settlement on this map.
 
 Note: Iceland had no king; the Oddaverjar stand in as the leading house.
 
+## makuria
+
+- **Moses Georgios**, Ruler, age 50 (est.). Moses George, King of Makuria (and Alodia), attested c.1155 to c.1190; birth unknown.
+
+Note: Seat: Dongola. No relative of Moses George is documented; Makuria has a single adult.
+
+## cumans
+
+- **Konchak Otrokovich**, Ruler, age 40 (est.). Konchak, khan of the Don Cumans, son of Otrok and grandson of Sharukan; active 1170s to c.1203; birth estimated.
+- **Gzak Burnovich**, Notable (on map), age 45 (est.). Gzak (Kza), khan, Konchak's ally in the 1185 campaign against Igor of Novgorod-Seversk; an allied khan, not kin.
+- **Kobyak Karlievich**, Notable (on map), age 45 (est.). Kobyak, khan of the Dnieper Cumans, captured by the Rus in 1184; an allied khan, not kin.
+
+Note: Seat: Sharukan, the town of Konchak's grandfather. The Cumans were a confederation of hordes, not one state; the other khans stand in as notables. Konchak's son Yuri and daughter Svoboda are not modelled (birth years unknown).
+
+## hejaz
+
+- **Mukthir ibn Isa**, Ruler, age 40 (est.). Mukthir ibn Isa, Hashemite Sharif of Mecca 1176-1189 (and again later); birth estimated.
+- **Daud ibn Isa**, Family (on map), age 45 (est.). Daud ibn Isa, his brother, sharif 1175-76 and again from 1189; birth estimated.
+- **Qasim ibn Muhanna**, Notable (on map), age 50 (est.). Qasim ibn Muhanna al-Husayni, Emir of Medina, who joined Saladin's campaigns; a separate Husaynid house, not kin.
+- **Isa ibn Fulayta**, Deceased (link only), age 60, died 5 yrs ago (est.). Isa ibn Fulayta, Sharif of Mecca, their father, d. 1175; age at death estimated.
+- **Sharifa**, Deceased (link only), age 55, died 10 yrs ago (generic). Isa's wife is not identified; placeholder name and invented death date, needed only to link the brothers.
+
+Note: Seat: Mecca. The sharifs acknowledged Ayyubid suzerainty. Medina had its own Husaynid emir, shown as a notable.
+
+## persians
+
+- **Muhammad Jahan Pahlavan**, Ruler, age 45 (est.). Muhammad Jahan Pahlavan, Eldiguzid atabeg 1175-1186, ruling at Hamadan for the Seljuk sultan Toghrul III; birth estimated.
+- **Uthman Qizil Arslan**, Family (on map), age 40 (est.). Uthman Qizil Arslan, his brother, governor of Azerbaijan, atabeg 1186-1191; birth estimated.
+- **Eldiguz**, Deceased (link only), age 75, died 5 yrs ago (est.). Shams al-Din Eldiguz, founder of the atabegate, d. 1175; birth estimated.
+- **Mumina Khatun**, Deceased (link only), age 60, died 5 yrs ago (est.). Mu'mina Khatun, widow of Sultan Toghrul II and Eldiguz's wife, mother of the brothers, d. c.1175/76; age estimated.
+- **Inanj Khatun**, Off map, age 30 (est.). Inanj Khatun, daughter of Inanj of Rayy, Jahan Pahlavan's wife; birth estimated.
+- **Qutlugh Inanj**, Child (off map), age 12 (est.). Qutlugh Inanj, Jahan Pahlavan's son by Inanj Khatun; birth estimated.
+
+Note: GAME DEVICE: the slot carries the Seljuk sultanate of Persian Iraq as actually run by the Eldiguzid atabegs. Sultan Toghrul III (b. c.1168/69, sultan 1176-1194) is a minor and not of this family, so he is not modelled. Pahlavan's son Abu Bakr (by a slave mother) is omitted.
+
+## berbers
+
+- **Ishaq ibn Ghaniya**, Ruler, age 55 (est.). Ishaq ibn Muhammad ibn Ghaniya, Almoravid emir of Mallorca c.1155/56-1183/84; birth estimated.
+- **Muhammad ibn Ishaq**, Heir (on map), age 25 (est.). Muhammad, Ishaq's son, emir from 1184; birth estimated.
+- **Ali ibn Ishaq**, Family (on map), age 25 (est.). Ali ibn Ghaniya, Ishaq's son, who invaded Ifriqiya in 1184, d. 1187/88; birth estimated.
+- **Yahya ibn Ishaq**, Child (off map), age 14 (est.). Yahya ibn Ghaniya, Ishaq's son, fought the Almohads until c.1237; birth estimated.
+- **Bahiyya**, Off map, age 45 (generic). Ishaq's wife is not identified; placeholder name.
+
+Note: The Berbers slot carries the Banu Ghaniya of the Balearics, the last Almoravids, chosen over undocumented Saharan communities. Seat: Madina Mayurqa (Palma).
+
 ## Generic families (no documented 1180 ruler in this data)
 
 Each keeps its current leader and gains an adult kinsman, a wife and a child named from its own list: lithuania, lombard_league, genoa, pisa, florence, siena, mayans, cahokia, caddo_communities, ancestral_wichita_communities, ancestral_pawnee_communities, ancestral_pueblo_communities, iroquoian_communities, mikmaq_communities, abenaki_communities, taino_chiefdoms, timucua_communities, cree_communities, ancestral_anishinaabe_communities, ottawa_valley_communities, ancestral_innu_communities, northern_plains_communities, upper_mississippi_communities, cundiboyacense_communities, sierra_nevada_communities, sinu_san_jorge_chiefdoms, marajoara_chiefdoms.

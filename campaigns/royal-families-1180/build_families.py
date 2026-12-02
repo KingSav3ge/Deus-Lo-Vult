@@ -527,6 +527,54 @@ FACTIONS = {
     M("Halldora", "record", 50, g="female", conf="estimate", note="Halldora Brandsdottir, Jon's wife (Pall's mother was Ragnheidur)."),
 ], [("Jon Loftsson", "Halldora", "Saemundur Jonsson", "Pall Jonsson")],
    notes="Iceland had no king; the Oddaverjar stand in as the leading house."),
+
+# Dormant slots woken for 1180 (2 Dec 2026). Lands come from the regions
+# thread's owners list (work/claude-regions-20261201/wake/owners-wake.txt);
+# each capital already holds the faction's converted garrison generals.
+"makuria": F([
+    M("Moses Georgios", "leader", 50, "leader", conf="estimate", note="Moses George, King of Makuria (and Alodia), attested c.1155 to c.1190; birth unknown."),
+], new_leader=((2921, 541), "ME Bodyguard"),
+   notes="Seat: Dongola. No relative of Moses George is documented; Makuria has a single adult."),
+
+"cumans": F([
+    M("Konchak Otrokovich", "leader", 40, "leader", conf="estimate", note="Konchak, khan of the Don Cumans, son of Otrok and grandson of Sharukan; active 1170s to c.1203; birth estimated."),
+    M("Gzak Burnovich", "notable", 45, C, conf="estimate", note="Gzak (Kza), khan, Konchak's ally in the 1185 campaign against Igor of Novgorod-Seversk; an allied khan, not kin."),
+    M("Kobyak Karlievich", "notable", 45, C, conf="estimate", note="Kobyak, khan of the Dnieper Cumans, captured by the Rus in 1184; an allied khan, not kin."),
+], new_leader=((2831, 1101), "ME Bodyguard"),
+   notes="Seat: Sharukan, the town of Konchak's grandfather. The Cumans were a confederation of hordes, not one state; the other khans stand in as notables. Konchak's son Yuri and daughter Svoboda are not modelled (birth years unknown)."),
+
+"hejaz": F([
+    M("Mukthir ibn_Isa", "leader", 40, "leader", conf="estimate", note="Mukthir ibn Isa, Hashemite Sharif of Mecca 1176-1189 (and again later); birth estimated."),
+    M("Daud ibn_Isa", "family", 45, C, conf="estimate", note="Daud ibn Isa, his brother, sharif 1175-76 and again from 1189; birth estimated."),
+    M("Qasim ibn_Muhanna", "notable", 50, "general:Youssef", conf="estimate", note="Qasim ibn Muhanna al-Husayni, Emir of Medina, who joined Saladin's campaigns; a separate Husaynid house, not kin."),
+    M("Isa ibn_Fulayta", "dead", 60, dead=5, conf="estimate", note="Isa ibn Fulayta, Sharif of Mecca, their father, d. 1175; age at death estimated."),
+    M("Sharifa", "dead", 55, g="female", dead=10, conf="generic", note="Isa's wife is not identified; placeholder name and invented death date, needed only to link the brothers."),
+], [("Isa ibn_Fulayta", "Sharifa", "Mukthir ibn_Isa", "Daud ibn_Isa")],
+   new_leader=((3053, 600), "ME Bodyguard"),
+   notes="Seat: Mecca. The sharifs acknowledged Ayyubid suzerainty. Medina had its own Husaynid emir, shown as a notable."),
+
+"persians": F([
+    M("Muhammad Jahan_Pahlavan", "leader", 45, "leader", conf="estimate", note="Muhammad Jahan Pahlavan, Eldiguzid atabeg 1175-1186, ruling at Hamadan for the Seljuk sultan Toghrul III; birth estimated."),
+    M("Uthman Qizil_Arslan", "family", 40, C, conf="estimate", note="Uthman Qizil Arslan, his brother, governor of Azerbaijan, atabeg 1186-1191; birth estimated."),
+    M("Eldiguz", "dead", 75, dead=5, conf="estimate", note="Shams al-Din Eldiguz, founder of the atabegate, d. 1175; birth estimated."),
+    M("Mumina_Khatun", "dead", 60, g="female", dead=5, conf="estimate", note="Mu'mina Khatun, widow of Sultan Toghrul II and Eldiguz's wife, mother of the brothers, d. c.1175/76; age estimated."),
+    M("Inanj_Khatun", "record", 30, g="female", conf="estimate", note="Inanj Khatun, daughter of Inanj of Rayy, Jahan Pahlavan's wife; birth estimated."),
+    M("Qutlugh_Inanj", "child", 12, conf="estimate", note="Qutlugh Inanj, Jahan Pahlavan's son by Inanj Khatun; birth estimated."),
+], [
+    ("Eldiguz", "Mumina_Khatun", "Muhammad Jahan_Pahlavan", "Uthman Qizil_Arslan"),
+    ("Muhammad Jahan_Pahlavan", "Inanj_Khatun", "Qutlugh_Inanj"),
+], new_leader=((3124, 836), "ME Bodyguard"),
+   notes="GAME DEVICE: the slot carries the Seljuk sultanate of Persian Iraq as actually run by the Eldiguzid atabegs. Sultan Toghrul III (b. c.1168/69, sultan 1176-1194) is a minor and not of this family, so he is not modelled. Pahlavan's son Abu Bakr (by a slave mother) is omitted."),
+
+"berbers": F([
+    M("Ishaq ibn_Ghaniya", "leader", 55, "leader", conf="estimate", note="Ishaq ibn Muhammad ibn Ghaniya, Almoravid emir of Mallorca c.1155/56-1183/84; birth estimated."),
+    M("Muhammad ibn_Ishaq", "heir", 25, C, conf="estimate", note="Muhammad, Ishaq's son, emir from 1184; birth estimated."),
+    M("Ali ibn_Ishaq", "family", 25, "general:Adil", conf="estimate", note="Ali ibn Ghaniya, Ishaq's son, who invaded Ifriqiya in 1184, d. 1187/88; birth estimated."),
+    M("Yahya ibn_Ishaq", "child", 14, conf="estimate", note="Yahya ibn Ghaniya, Ishaq's son, fought the Almohads until c.1237; birth estimated."),
+    M("Bahiyya", "record", 45, g="female", conf="generic", note="Ishaq's wife is not identified; placeholder name."),
+], [("Ishaq ibn_Ghaniya", "Bahiyya", "Muhammad ibn_Ishaq", "Ali ibn_Ishaq", "Yahya ibn_Ishaq")],
+   new_leader=((2431, 920), "ME Bodyguard"),
+   notes="The Berbers slot carries the Banu Ghaniya of the Balearics, the last Almoravids, chosen over undocumented Saharan communities. Seat: Madina Mayurqa (Palma)."),
 }
 
 # Factions with no documented 1180 ruler (or communes not yet researched):
