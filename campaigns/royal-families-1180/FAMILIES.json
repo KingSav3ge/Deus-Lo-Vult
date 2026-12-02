@@ -23,7 +23,7 @@
      "age": 17,
      "confidence": "attested",
      "place": "general",
-     "note": "Renier of Montferrat, b. 1162, married Maria Porphyrogenita Feb 1180 and made Caesar; adult heir so the empire survives Manuel. Historically Alexios II succeeded under regency."
+     "note": "Renier of Montferrat, b. 1162, married Maria Porphyrogenita Feb 1180 and made Caesar. GAME DIVERGENCE: he is heir only because the engine needs an adult; historically co-emperor Alexios II succeeded on 24 Sep 1180 under regency."
     },
     {
      "name": "Andronikos Kontostephanos",
@@ -66,7 +66,15 @@
      "gender": "male",
      "age": 10,
      "confidence": "attested",
-     "note": "Alexios II, b. 14 Sep 1169, co-emperor; married Agnes-Anna of France 2 Mar 1180 (she is 9 and omitted)."
+     "note": "Alexios II, b. 14 Sep 1169, co-emperor already; married Agnes-Anna of France 2 Mar 1180."
+    },
+    {
+     "name": "Anna",
+     "role": "record",
+     "gender": "female",
+     "age": 9,
+     "confidence": "estimate",
+     "note": "Agnes-Anna of France, b. 1171, daughter of Louis VII; married Alexios II 2 Mar 1180 (before the start)."
     },
     {
      "name": "Maria Porfyrogenniti",
@@ -92,6 +100,10 @@
     [
      "Renier Monferratos",
      "Maria Porfyrogenniti"
+    ],
+    [
+     "Aleksios Komnenos",
+     "Anna"
     ]
    ],
    "notes": "Fixes the open succession bug: Manuel no longer leaves an empty family. Maria Porphyrogenita was Manuel's daughter by his first wife, not by Maria of Antioch; the engine allows one wife per father line.",
@@ -265,7 +277,7 @@
      "Philippe Capet"
     ]
    ],
-   "notes": "Philip is 14, so an uncle holds the crown if Louis dies before Philip turns 16. No explicit heir is set so the engine picks the eldest adult.",
+   "notes": "GAME DIVERGENCE: Philip was already crowned junior king (1 Nov 1179), but he is 14 and off map, so an adult uncle takes the crown if Louis dies before Aug 1181. Historically Philip simply continued as king.",
    "apply": true
   },
   "holy_roman_empire": {
@@ -287,7 +299,15 @@
      "age": 45,
      "confidence": "estimate",
      "place": "general",
-     "note": "Conrad, Count Palatine of the Rhine, Frederick's half-brother, b. c.1135."
+     "note": "Conrad, Count Palatine of the Rhine, Frederick's half-brother, b. c.1135. His adult son Gottfried (by his first wife) is not modelled."
+    },
+    {
+     "name": "Irmgard",
+     "role": "record",
+     "gender": "female",
+     "age": 40,
+     "confidence": "estimate",
+     "note": "Irmgard of Henneberg, Conrad's second wife."
     },
     {
      "name": "Otto von_Wittelsbach",
@@ -382,6 +402,10 @@
      "Konrad von_Staufen"
     ],
     [
+     "Konrad von_Staufen",
+     "Irmgard"
+    ],
+    [
      "Friedrich Barbarossa",
      "Beatrix",
      "Heinrich von_Staufen",
@@ -391,7 +415,7 @@
      "Philipp von_Schwaben"
     ]
    ],
-   "notes": "Conrad's mother was Agnes of Saarbruecken, not Judith (one wife per father line). Henry the Lion, deposed Jan 1180, is not modelled.",
+   "notes": "Conrad's mother was Agnes of Saarbruecken, not Judith (one wife per father line). Henry VI was elected and crowned king in 1169 and comes of age in Nov 1181. Henry the Lion, outlawed Jan 1180 but still fighting into 1181, is a rival, not a family member, and is not modelled here.",
    "apply": true
   },
   "hungary": {
@@ -413,7 +437,7 @@
      "age": 28,
      "confidence": "estimate",
      "place": "general",
-     "note": "Geza, Bela's brother, b. after 1150; imprisoned by Bela 1177-1189."
+     "note": "Geza, Bela's brother, b. after 1150. GAME DIVERGENCE: historically Bela's prisoner (released 1189); kept on the map so Hungary has a second adult."
     },
     {
      "name": "Geza II",
@@ -496,6 +520,14 @@
      "note": "Tancred of Lecce, b. c.1138, William's cousin; king 1189."
     },
     {
+     "name": "Sibilla",
+     "role": "record",
+     "gender": "female",
+     "age": 27,
+     "confidence": "estimate",
+     "note": "Sibylla of Acerra (d'Aquino), Tancred's wife, married a few years after 1170."
+    },
+    {
      "name": "Margaritone of_Brindisi",
      "role": "notable",
      "gender": "male",
@@ -557,13 +589,13 @@
      "note": "Constance, Roger II's daughter, b. 2 Nov 1154; marries Henry VI 1186."
     },
     {
-     "name": "Emma",
+     "name": "Gemma",
      "role": "dead",
      "gender": "female",
      "age": 30,
-     "confidence": "estimate",
+     "confidence": "generic",
      "dead_years": 30,
-     "note": "Emma of Lecce, Tancred's mother; death date unknown."
+     "note": "Tancred's mother is unnamed in the sources (the abbess Emma was his aunt); placeholder name, invented death date."
     },
     {
      "name": "Giovanna",
@@ -584,8 +616,12 @@
     ],
     [
      "Ruggero of_Apulia",
-     "Emma",
+     "Gemma",
      "Tancredi of_Lecce"
+    ],
+    [
+     "Tancredi of_Lecce",
+     "Sibilla"
     ],
     [
      "Guglielmo the_Bad",
@@ -597,7 +633,7 @@
      "Giovanna"
     ]
    ],
-   "notes": "Constance's mother was Beatrice of Rethel, not Elvira. Tancred was illegitimate.",
+   "notes": "Constance's mother was Beatrice of Rethel (alive until 31 Mar 1185), not Elvira; one wife per father line. Tancred was illegitimate.",
    "apply": true
   },
   "aragon": {
@@ -727,7 +763,7 @@
      "Leonor"
     ]
    ],
-   "notes": "Alfonso had no adult male kin in 1180; two leading magnates stand in as adopted members so Castile cannot die with him.",
+   "notes": "Alfonso had no adult male kin inside Castile (his uncle Ferdinand II ruled Leon). GAME DEVICE: two leading magnates are adopted members so Castile cannot die with him; the adoption is fictional.",
    "apply": true
   },
   "leon": {
@@ -752,12 +788,13 @@
      "note": "Fernando Rodriguez de Castro 'el Castellano', d. 1185."
     },
     {
-     "name": "Urraca",
-     "role": "record",
+     "name": "Teresa",
+     "role": "dead",
      "gender": "female",
-     "age": 31,
+     "age": 30,
      "confidence": "estimate",
-     "note": "Urraca of Portugal, b. c.1148/51; marriage annulled 1175."
+     "dead_years": 1,
+     "note": "Teresa Fernandez de Traba, Ferdinand's second wife, d. 7 Feb 1180 (two months before the start)."
     },
     {
      "name": "Alfonso of_Leon",
@@ -765,17 +802,26 @@
      "gender": "male",
      "age": 8,
      "confidence": "attested",
-     "note": "Alfonso IX, b. 15 Aug 1171."
+     "note": "Alfonso IX, b. 15 Aug 1171, son of Urraca of Portugal (marriage annulled 1175)."
+    },
+    {
+     "name": "Fernando Fernandez",
+     "role": "child",
+     "gender": "male",
+     "age": 1,
+     "confidence": "attested",
+     "note": "Fernando, son of Ferdinand and Teresa, b. 1178, d. 1187."
     }
    ],
    "relatives": [
     [
      "Fernando of_Leon",
-     "Urraca",
-     "Alfonso of_Leon"
+     "Teresa",
+     "Alfonso of_Leon",
+     "Fernando Fernandez"
     ]
    ],
-   "notes": "",
+   "notes": "The line shows his last wife; Alfonso IX's mother was Urraca of Portugal (one wife per father line).",
    "apply": true
   },
   "portugal": {
@@ -823,6 +869,14 @@
      "age": 20,
      "confidence": "estimate",
      "note": "Dulce of Aragon, b. 1160, Sancho's wife."
+    },
+    {
+     "name": "Tareja",
+     "role": "child",
+     "gender": "female",
+     "age": 4,
+     "confidence": "estimate",
+     "note": "Teresa, Sancho and Dulce's daughter, b. c.1176 (Tareja here to keep her apart from her aunt Teresa)."
     }
    ],
    "relatives": [
@@ -834,7 +888,8 @@
     ],
     [
      "Sancho of_Portugal",
-     "Dulce"
+     "Dulce",
+     "Tareja"
     ]
    ],
    "notes": "The leader stands in the field; Sancho starts in Lisbon.",
@@ -861,9 +916,9 @@
      "role": "heir",
      "gender": "male",
      "age": 25,
-     "confidence": "attested",
+     "confidence": "estimate",
      "place": "general",
-     "note": "Sancho VII, b. 17 Apr 1154."
+     "note": "Sancho VII, b. 17 Apr 1154 in the older chronology. HOLD: Salazar y Acha (2021) puts his birth c.1170, which would make him a child."
     },
     {
      "name": "Fernando of_Navarre",
@@ -872,7 +927,7 @@
      "age": 20,
      "confidence": "estimate",
      "place": "city",
-     "note": "Ferdinand, Sancho VI's son, d. 1207; birth estimated."
+     "note": "Ferdinand, Sancho VI's son, d. 1207. HOLD: Salazar y Acha puts his birth c.1172."
     },
     {
      "name": "Sancha",
@@ -881,7 +936,7 @@
      "age": 40,
      "confidence": "estimate",
      "dead_years": 1,
-     "note": "Sancha of Castile, d. Aug 1179."
+     "note": "Sancha of Castile, d. Aug 1179 (some records say 1177)."
     },
     {
      "name": "Berenguela",
@@ -932,7 +987,7 @@
      "age": 27,
      "confidence": "estimate",
      "place": "general",
-     "note": "David, Earl of Huntingdon, b. 1152."
+     "note": "David, b. 1152; later Earl of Huntingdon again (forfeited 1174, restored 1185)."
     },
     {
      "name": "Henry of_Northumbria",
@@ -1005,7 +1060,15 @@
      "age": 35,
      "confidence": "estimate",
      "place": "general:Brockwell",
-     "note": "Dafydd ab Owain, ruler of Gwynedd, b. c.1145."
+     "note": "Dafydd ab Owain, ruler of eastern Gwynedd (Rhodri held the west), b. c.1145. An ally under the Welsh umbrella faction, not Rhys's subject."
+    },
+    {
+     "name": "Emma",
+     "role": "record",
+     "gender": "female",
+     "age": 40,
+     "confidence": "estimate",
+     "note": "Emma of Anjou, Henry II's half-sister, Dafydd's wife from 1174."
     },
     {
      "name": "Gwenllian",
@@ -1022,6 +1085,10 @@
      "Gwenllian",
      "Gruffydd ap_Rhys",
      "Hywel Sais"
+    ],
+    [
+     "Dafydd ab_Owain",
+     "Emma"
     ]
    ],
    "notes": "Gwenllian was not the mother of all Rhys's sons.",
@@ -1052,10 +1119,10 @@
      "name": "Cathal Crobhdhearg",
      "role": "family",
      "gender": "male",
-     "age": 27,
+     "age": 29,
      "confidence": "estimate",
      "place": "general",
-     "note": "Cathal Crobderg, Rory's half-brother, b. 1153."
+     "note": "Cathal Crobderg, Rory's half-brother, b. c.1150/51, son of Derbforgaill."
     },
     {
      "name": "Domhnall Ua_Briain",
@@ -1064,7 +1131,7 @@
      "age": 40,
      "confidence": "estimate",
      "place": "general",
-     "note": "Domnall Mor Ua Briain, King of Thomond."
+     "note": "Domnall Mor Ua Briain, King of Thomond in his own right; an umbrella-faction ally, not kin."
     },
     {
      "name": "Diarmaid Mac_Carthaigh",
@@ -1073,7 +1140,7 @@
      "age": 50,
      "confidence": "estimate",
      "place": "general",
-     "note": "Diarmait Mac Carthaig, King of Desmond."
+     "note": "Diarmait Mac Carthaig, King of Desmond in his own right; an umbrella-faction ally, not kin."
     },
     {
      "name": "Toirdhealbhach Ua_Conchobhair",
@@ -1085,27 +1152,27 @@
      "note": "Turlough O'Connor, d. 1156."
     },
     {
-     "name": "Tailtiu",
+     "name": "Caillech_De",
      "role": "dead",
      "gender": "female",
      "age": 50,
      "confidence": "estimate",
      "dead_years": 30,
-     "note": "Tailtiu, Turlough's wife; Cathal's mother was another woman."
+     "note": "Caillech De, Rory's mother; death date unknown (the number is a placeholder). Cathal's mother was Derbforgaill."
     },
     {
      "name": "Dubhchobhlaigh",
      "role": "record",
      "gender": "female",
      "age": 50,
-     "confidence": "generic",
-     "note": "Consort name not attested; Rory had several wives."
+     "confidence": "estimate",
+     "note": "HOLD: the DIB names a wife of Rory Dubhchobhlaigh; the Four Masters give that patronymic to Turlough's wife, d. 1168. Kept as Rory's wife."
     }
    ],
    "relatives": [
     [
      "Toirdhealbhach Ua_Conchobhair",
-     "Tailtiu",
+     "Caillech_De",
      "Ruaidhri Ua_Conchobhair",
      "Cathal Crobhdhearg"
     ],
@@ -1176,6 +1243,22 @@
      "age": 9,
      "confidence": "attested",
      "note": "Valdemar II, b. 28 Jun 1170."
+    },
+    {
+     "name": "Ingeborg",
+     "role": "child",
+     "gender": "female",
+     "age": 5,
+     "confidence": "estimate",
+     "note": "Ingeborg, b. c.1175; marries Philip II of France 1193."
+    },
+    {
+     "name": "Gertrud",
+     "role": "record",
+     "gender": "female",
+     "age": 25,
+     "confidence": "estimate",
+     "note": "Gertrud of Saxony, Henry the Lion's daughter, Knud's wife from 1177."
     }
    ],
    "relatives": [
@@ -1183,7 +1266,12 @@
      "Valdemar Estridsen",
      "Sofia",
      "Knud Estridsen",
-     "Valdemar Sejr"
+     "Valdemar Sejr",
+     "Ingeborg"
+    ],
+    [
+     "Knud Estridsen",
+     "Gertrud"
     ]
    ],
    "notes": "",
@@ -1236,7 +1324,7 @@
      "Magnus Erlingsson"
     ]
    ],
-   "notes": "Sverre Sigurdsson (Birkebeiner pretender) is not modelled here.",
+   "notes": "Sverre Sigurdsson already claimed the crown and held Trondelag after 1179; he is a rival, not family, and is not modelled in this household.",
    "apply": true
   },
   "sweden": {
@@ -1249,7 +1337,7 @@
      "age": 32,
      "confidence": "estimate",
      "place": "leader",
-     "note": "Knut I, b. before 1150; king 1173-1195/96."
+     "note": "Knut I, b. before 1150; king from 1167 (secure from 1172/73) to 1195/96."
     },
     {
      "name": "Birger Brosa",
@@ -1284,7 +1372,7 @@
      "gender": "female",
      "age": 25,
      "confidence": "estimate",
-     "note": "Cecilia Johansdotter (name traditional), queen."
+     "note": "Queen; her name is unknown, Cecilia Johansdotter is traditional."
     }
    ],
    "relatives": [
@@ -1320,7 +1408,7 @@
      "age": 54,
      "confidence": "estimate",
      "place": "general",
-     "note": "Mieszko III, Casimir's deposed elder brother, b. c.1126."
+     "note": "Mieszko III, Casimir's deposed elder brother, b. c.1126. GAME DIVERGENCE: historically in exile and opposed to Casimir; his second wife Eudoxia is not modelled."
     },
     {
      "name": "Odon Piast",
@@ -1329,7 +1417,7 @@
      "age": 30,
      "confidence": "estimate",
      "place": "general",
-     "note": "Odon, Mieszko's son, b. c.1149/59."
+     "note": "Odon, Mieszko's son, b. c.1149/59; historically opposed his father."
     },
     {
      "name": "Boleslaw Wrymouth",
@@ -1406,7 +1494,15 @@
      "age": 25,
      "confidence": "estimate",
      "place": "general",
-     "note": "Ottokar I, Frederick's half-brother, b. c.1155."
+     "note": "Ottokar I, Frederick's half-brother, b. c.1155. HOLD: the Czech National Archives use c.1165, which would make him about 15."
+    },
+    {
+     "name": "Adleta",
+     "role": "record",
+     "gender": "female",
+     "age": 20,
+     "confidence": "estimate",
+     "note": "Adleta (Adela) of Meissen, Ottokar's wife from c.1178."
     },
     {
      "name": "Vladislav Jindrich",
@@ -1463,6 +1559,10 @@
     [
      "Bedrich Premyslid",
      "Alzbeta"
+    ],
+    [
+     "Premysl Otakar",
+     "Adleta"
     ]
    ],
    "notes": "Frederick's mother was Gertrude of Babenberg, not Judith.",
@@ -1484,19 +1584,19 @@
      "name": "Miroslav Zavidovic",
      "role": "family",
      "gender": "male",
-     "age": 55,
+     "age": 68,
      "confidence": "estimate",
      "place": "general",
-     "note": "Miroslav, Prince of Hum, Nemanja's brother."
+     "note": "Miroslav, Prince of Hum, Nemanja's elder brother (Nemanja was the youngest); exact birth unknown."
     },
     {
      "name": "Stracimir Zavidovic",
      "role": "family",
      "gender": "male",
-     "age": 55,
+     "age": 67,
      "confidence": "estimate",
      "place": "city",
-     "note": "Stracimir, Nemanja's brother."
+     "note": "Stracimir, Nemanja's elder brother; exact birth unknown."
     },
     {
      "name": "Zavida",
@@ -1514,7 +1614,7 @@
      "age": 60,
      "confidence": "generic",
      "dead_years": 40,
-     "note": "Zavida's wife is not attested; placeholder name."
+     "note": "Zavida's wife is not attested; invented placeholder name and date."
     },
     {
      "name": "Ana",
@@ -1578,7 +1678,7 @@
      "age": 40,
      "confidence": "estimate",
      "place": "leader",
-     "note": "Ban Kulin, ruled 1180-1204; birth unknown."
+     "note": "Ban Kulin, first securely attested autumn 1180, ruled to 1204; birth unknown."
     },
     {
      "name": "Vojislava",
@@ -1594,7 +1694,7 @@
      "gender": "male",
      "age": 8,
      "confidence": "estimate",
-     "note": "Stefan, Kulin's son and successor; birth unknown."
+     "note": "Kulin's son; identifying him with the later Ban Stjepan is a hypothesis; birth unknown."
     }
    ],
    "relatives": [
@@ -1643,7 +1743,7 @@
      "Tamar"
     ]
    ],
-   "notes": "No adult male Bagrationi survived in 1180 (Demna was blinded in 1177). Single adult; a magnate notable could be added once researched.",
+   "notes": "Tamar is co-ruler but women cannot lead in this engine. No second adult man is in this roster yet; Georgia has a single adult. David Soslan married Tamar only in 1189.",
    "apply": true
   },
   "rum": {
@@ -1665,7 +1765,7 @@
      "age": 35,
      "confidence": "estimate",
      "place": "general",
-     "note": "Qutb al-Din Malikshah, lord of Sivas; birth estimated."
+     "note": "Qutb al-Din Malikshah, eldest son; birth estimated. His appanage (Sivas) is attested from 1181; the partition is probably 1184-85."
     },
     {
      "name": "Suleimanshah ibn_Kilij_Arslan",
@@ -1674,7 +1774,7 @@
      "age": 30,
      "confidence": "estimate",
      "place": "general",
-     "note": "Rukn al-Din Suleiman II, lord of Tokat; birth estimated."
+     "note": "Rukn al-Din Suleiman II; birth estimated. Tokat came with the later partition."
     },
     {
      "name": "Khatun",
@@ -1757,28 +1857,36 @@
      "name": "Najm_ad-Din",
      "role": "dead",
      "gender": "male",
-     "age": 60,
+     "age": 73,
      "confidence": "estimate",
      "dead_years": 7,
-     "note": "Najm al-Din Ayyub, d. 1173."
+     "note": "Najm al-Din Ayyub, d. 1173; birth unknown, c.1100 chosen so his eldest son is not born to a child."
+    },
+    {
+     "name": "Khatun",
+     "role": "dead",
+     "gender": "female",
+     "age": 60,
+     "confidence": "generic",
+     "dead_years": 20,
+     "note": "Ayyub's wife is not named in this data; placeholder name and invented death date."
     },
     {
      "name": "Sitt_al-Sham",
-     "role": "dead",
+     "role": "record",
      "gender": "female",
-     "age": 50,
-     "confidence": "generic",
-     "dead_years": 20,
-     "note": "Ayyub's wife is not attested by name; placeholder (Sitt al-Sham was actually his daughter's name)."
+     "age": 35,
+     "confidence": "estimate",
+     "note": "Sitt al-Sham, Saladin's sister, patron in Damascus, d. 1219/20; birth estimated."
     },
     {
      "name": "Shahanshah",
      "role": "dead",
      "gender": "male",
-     "age": 30,
+     "age": 28,
      "confidence": "estimate",
      "dead_years": 32,
-     "note": "Nur al-Dawla Shahanshah, killed 1148, father of Taqi al-Din and Farrukh-Shah."
+     "note": "Nur al-Dawla Shahanshah, Ayyub's eldest son, killed 1148; birth c.1120 estimated."
     },
     {
      "name": "Ismat_ad-Din",
@@ -1789,13 +1897,12 @@
      "note": "Ismat al-Din Khatun, Nur al-Din's widow, married Saladin 1176."
     },
     {
-     "name": "Sitt_al-Mulk",
-     "role": "dead",
+     "name": "Khutlu_Khayr",
+     "role": "record",
      "gender": "female",
-     "age": 30,
-     "confidence": "generic",
-     "dead_years": 20,
-     "note": "Shahanshah's wife is not attested; placeholder."
+     "age": 55,
+     "confidence": "estimate",
+     "note": "Khutlu-Khayr, Farrukh-Shah's mother, outlived him; Taqi al-Din was his half-brother by another mother."
     },
     {
      "name": "al-Afdal",
@@ -1825,15 +1932,16 @@
    "relatives": [
     [
      "Najm_ad-Din",
-     "Sitt_al-Sham",
-     "Salah_ad-Din",
+     "Khatun",
+     "Shahanshah",
      "Turan-Shah",
+     "Salah_ad-Din",
      "al-Adil",
-     "Shahanshah"
+     "Sitt_al-Sham"
     ],
     [
      "Shahanshah",
-     "Sitt_al-Mulk",
+     "Khutlu_Khayr",
      "Taqi_ad-Din",
      "Farrukh-Shah"
     ],
@@ -1845,7 +1953,7 @@
      "az-Zahir"
     ]
    ],
-   "notes": "Ismat al-Din was not the mother of Saladin's sons. Shahanshah is listed as a dead son of Ayyub in the same line.",
+   "notes": "Ismat al-Din was not the mother of Saladin's sons. Whether she was al-Salih of Aleppo's mother is disputed (HOLD). Turan-Shah dies 27 Jun 1180.",
    "apply": true
   },
   "jerusalem": {
@@ -1886,6 +1994,14 @@
      "confidence": "estimate",
      "place": "general",
      "note": "Balian of Ibelin, b. c.1143."
+    },
+    {
+     "name": "Maria_Komnene",
+     "role": "record",
+     "gender": "female",
+     "age": 26,
+     "confidence": "estimate",
+     "note": "Maria Komnene, Amalric's widow and Isabella's mother, Balian's wife from 1177."
     },
     {
      "name": "Joscelin of_Courtenay",
@@ -1959,9 +2075,13 @@
      "Guillaume Longue-Epee",
      "Sibylle",
      "Baudouin of_Montferrat"
+    ],
+    [
+     "Balian of_Ibelin",
+     "Maria_Komnene"
     ]
    ],
-   "notes": "Guy is an unlinked notable because Sibylla can appear as wife in only one relative line; her first husband carries Baldwin V.",
+   "notes": "HOLD: whether Guy and Sibylla were already married on 14 April is unsettled. Guy is an unlinked notable because Sibylla can appear as wife in only one relative line; her first husband carries Baldwin V.",
    "apply": true
   },
   "tripoli": {
@@ -2026,7 +2146,15 @@
      "age": 25,
      "confidence": "estimate",
      "dead_years": 5,
-     "note": "Orgueilleuse of Harenc, d. c.1175."
+     "note": "Orgueilleuse of Harenc, d. c.1175, mother of his sons."
+    },
+    {
+     "name": "Theodora",
+     "role": "record",
+     "gender": "female",
+     "age": 25,
+     "confidence": "estimate",
+     "note": "Theodora Komnene, Bohemond's wife in 1180; he repudiates her after Manuel's death."
     },
     {
      "name": "Raymond of_Antioch",
@@ -2048,12 +2176,12 @@
    "relatives": [
     [
      "Bohemond the_Stammerer",
-     "Orgueilleuse",
+     "Theodora",
      "Raymond of_Antioch",
      "Bohemond of_Antioch"
     ]
    ],
-   "notes": "No adult male kin; Raymond comes of age c.1185.",
+   "notes": "The line shows his living wife Theodora; the boys' mother was Orgueilleuse (one wife per father line). No adult male kin; Raymond comes of age c.1185.",
    "apply": true
   },
   "venice": {
@@ -2066,7 +2194,7 @@
      "age": 70,
      "confidence": "estimate",
      "place": "leader",
-     "note": "Doge Orio Mastropiero (Malipiero), 1178-1192; birth unknown."
+     "note": "Doge Orio Mastropiero, 1178-1192 (not a Malipiero); birth unknown, age is a guess."
     },
     {
      "name": "Enrico Dandolo",
@@ -2107,10 +2235,10 @@
      "name": "Ubaldo Allucingoli",
      "role": "notable",
      "gender": "male",
-     "age": 83,
+     "age": 67,
      "confidence": "estimate",
      "place": "general",
-     "note": "Cardinal bishop of Ostia; Pope Lucius III 1181."
+     "note": "Cardinal bishop of Ostia; Pope Lucius III 1181. No secure birth date; the 1110s are favoured."
     },
     {
      "name": "Alberto de_Morra",
@@ -2163,7 +2291,7 @@
      "age": 30,
      "confidence": "attested",
      "place": "general",
-     "note": "Baldwin V of Hainaut, b. 1150, Philip's brother-in-law; inherits Flanders 1191."
+     "note": "Baldwin V of Hainaut, b. 1150; with his wife Margaret, recognised as Philip's heir in 1177; inherits Flanders 1191."
     },
     {
      "name": "Thierry of_Alsace",
@@ -2222,6 +2350,22 @@
      "age": 4,
      "confidence": "estimate",
      "note": "Philip of Namur, b. 1175."
+    },
+    {
+     "name": "Yolande",
+     "role": "child",
+     "gender": "female",
+     "age": 5,
+     "confidence": "estimate",
+     "note": "Yolanda, b. c.1175."
+    },
+    {
+     "name": "Henri of_Hainaut",
+     "role": "child",
+     "gender": "male",
+     "age": 4,
+     "confidence": "estimate",
+     "note": "Henry, later Latin emperor, b. c.1176."
     }
    ],
    "relatives": [
@@ -2240,7 +2384,9 @@
      "Marguerite",
      "Isabelle",
      "Baudouin the_Younger",
-     "Philippe of_Namur"
+     "Yolande",
+     "Philippe of_Namur",
+     "Henri of_Hainaut"
     ]
    ],
    "notes": "Margaret appears as daughter of Thierry and wife of Baldwin, matching CA's in-law pattern. Philip starts in Flanders so Liege can pass to the Empire.",
@@ -2286,7 +2432,7 @@
      "Constance"
     ]
    ],
-   "notes": "Constance is linked as wife a year early.",
+   "notes": "GAME DEVICE: Constance was only betrothed in 1180 (married 1181) but is linked as wife.",
    "apply": true
   },
   "toulouse": {
@@ -2334,6 +2480,14 @@
      "age": 15,
      "confidence": "estimate",
      "note": "Baldwin, b. 1165."
+    },
+    {
+     "name": "Beatritz",
+     "role": "record",
+     "gender": "female",
+     "age": 20,
+     "confidence": "estimate",
+     "note": "Beatrice of Beziers, Raymond VI's wife (married 1176-79)."
     }
    ],
    "relatives": [
@@ -2343,6 +2497,10 @@
      "Raimon of_Toulouse",
      "Alberic Taillefer",
      "Baudouin of_Toulouse"
+    ],
+    [
+     "Raimon of_Toulouse",
+     "Beatritz"
     ]
    ],
    "notes": "",
@@ -2427,7 +2585,7 @@
      "Mstislav Mstislavich"
     ]
    ],
-   "notes": "Mstislav dies in June 1180 historically; his brother David is the adult heir.",
+   "notes": "GAME DIVERGENCE: Mstislav died 14 Jun 1180 and Novgorod installed Vladimir Svyatoslavich (Kyiv tree) on 17 Aug; David is heir here only so the faction survives.",
    "apply": true
   },
   "almohads": {
@@ -2465,17 +2623,18 @@
      "role": "dead",
      "gender": "female",
      "age": 50,
-     "confidence": "generic",
+     "confidence": "estimate",
      "dead_years": 20,
-     "note": "Yusuf's mother is not attested in this data; placeholder."
+     "note": "Zaynab bint Musa al-Darir, Yusuf's mother (Bennison); death date unknown, the number is a placeholder."
     },
     {
-     "name": "Sahar",
+     "name": "Sahir",
      "role": "record",
      "gender": "female",
      "age": 40,
-     "confidence": "generic",
-     "note": "Yaqub's mother is not attested in this data; placeholder."
+     "confidence": "estimate",
+     "was": "Sahar",
+     "note": "Sahir, Yaqub's mother (Bennison); age estimated."
     }
    ],
    "relatives": [
@@ -2486,7 +2645,7 @@
     ],
     [
      "Yusuf ibn_Abd_al-Mumin",
-     "Sahar",
+     "Sahir",
      "Yaqub ibn_Yusuf"
     ]
    ],
@@ -2506,26 +2665,48 @@
      "note": "Caliph al-Nasir li-Din Allah, b. 6 Aug 1158; succeeded 30 Mar 1180."
     },
     {
+     "name": "al-Mustadi",
+     "role": "dead",
+     "gender": "male",
+     "age": 38,
+     "confidence": "estimate",
+     "dead_years": 1,
+     "note": "Caliph al-Mustadi, an-Nasir's father, d. 30 Mar 1180 (two weeks before the start)."
+    },
+    {
      "name": "Zumurrud",
      "role": "record",
      "gender": "female",
      "age": 40,
+     "confidence": "estimate",
+     "note": "Zumurrud Khatun, an-Nasir's mother, d. 1203."
+    },
+    {
+     "name": "Khatun",
+     "role": "record",
+     "gender": "female",
+     "age": 30,
      "confidence": "generic",
-     "note": "Placeholder consort name; the mother of az-Zahir is not given here."
+     "note": "az-Zahir's mother is not identified here; placeholder."
     },
     {
      "name": "Muhammad az-Zahir",
      "role": "child",
      "gender": "male",
-     "age": 4,
+     "age": 5,
      "confidence": "estimate",
-     "note": "Muhammad (later Caliph al-Zahir), b. 1176."
+     "note": "Muhammad (later Caliph al-Zahir), b. 1174/75 or 1176."
     }
    ],
    "relatives": [
     [
-     "an-Nasir",
+     "al-Mustadi",
      "Zumurrud",
+     "an-Nasir"
+    ],
+    [
+     "an-Nasir",
+     "Khatun",
      "Muhammad az-Zahir"
     ]
    ],
@@ -2551,7 +2732,7 @@
      "age": 33,
      "confidence": "estimate",
      "place": "city",
-     "note": "Imad al-Din Zengi II of Sinjar, cousin; took Aleppo 1181."
+     "note": "Imad al-Din Zengi II of Sinjar, cousin; received Aleppo by exchange 22 May 1182."
     }
    ],
    "relatives": [],
@@ -2568,7 +2749,7 @@
      "age": 31,
      "confidence": "attested",
      "place": "leader",
-     "note": "Sayf al-Din Ghazi II, b. 1149, d. 29 Jun 1180."
+     "note": "Sayf al-Din Ghazi II, b. 1149, d. 29 Jun 1180. His son Sanjar Shah is not modelled (his mother is unknown)."
     },
     {
      "name": "Masud Izz_ad-Din",
@@ -2693,8 +2874,8 @@
      "gender": "female",
      "age": 40,
      "confidence": "estimate",
-     "dead_years": 20,
-     "note": "Vsevolod's mother, a Byzantine princess; name uncertain."
+     "dead_years": 15,
+     "note": "Vsevolod's mother; alive in 1162, death unknown (the number is a placeholder); name and Byzantine origin uncertain."
     },
     {
      "name": "Mariya",
@@ -2708,9 +2889,9 @@
      "name": "Sbyslava",
      "role": "child",
      "gender": "female",
-     "age": 2,
+     "age": 1,
      "confidence": "estimate",
-     "note": "Sbyslava, b. 1178."
+     "note": "Sbyslava, b. 26 Oct 1178 (or 1179)."
     }
    ],
    "relatives": [
@@ -2762,8 +2943,8 @@
      "gender": "male",
      "age": 50,
      "confidence": "estimate",
-     "dead_years": 15,
-     "note": "Stephen, their father, d. 1165."
+     "dead_years": 18,
+     "note": "Stephen, their father, d. 1162; age at death estimated."
     },
     {
      "name": "Rita",
@@ -2811,7 +2992,7 @@
      "age": 33,
      "confidence": "estimate",
      "place": "city",
-     "note": "Sultan Shah, Tekish's rival brother, ruling in Khurasan."
+     "note": "Sultan Shah, Tekish's brother. GAME DIVERGENCE: historically his rival ruling in Khurasan, not a loyal general."
     },
     {
      "name": "Il-Arslan",
@@ -2827,9 +3008,9 @@
      "role": "dead",
      "gender": "female",
      "age": 45,
-     "confidence": "generic",
-     "dead_years": 5,
-     "note": "Il-Arslan's wife; placeholder (Terken Khatun was Tekish's wife)."
+     "confidence": "estimate",
+     "dead_years": 6,
+     "note": "Terken Khatun, Il-Arslan's wife (a different woman from Tekish's wife of the same title), killed in 1174; age estimated."
     },
     {
      "name": "Terken_Khatun",
@@ -2899,7 +3080,7 @@
      "age": 25,
      "confidence": "attested",
      "place": "city",
-     "note": "Pall, b. 1155, later bishop of Skalholt."
+     "note": "Pall, b. 1155, later bishop of Skalholt; his whereabouts in April 1180 are not documented."
     },
     {
      "name": "Halldora",
@@ -2934,7 +3115,7 @@
      "note": "Existing placeholder leader kept; no documented 1180 ruler in this data."
     },
     {
-     "name": "Gedautas",
+     "name": "Algirdas",
      "role": "family",
      "gender": "male",
      "age": 30,
@@ -2957,7 +3138,7 @@
      "confidence": "generic"
     },
     {
-     "name": "Gentvilas",
+     "name": "Butigeidis",
      "role": "dead",
      "gender": "male",
      "age": 60,
@@ -2975,10 +3156,10 @@
    ],
    "relatives": [
     [
-     "Gentvilas",
+     "Butigeidis",
      "Vaiva",
      "Algimantas",
-     "Gedautas"
+     "Algirdas"
     ],
     [
      "Algimantas",

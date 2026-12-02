@@ -24,8 +24,10 @@ import re
 from pathlib import Path
 
 
-def M(name, role, age, place=None, g="male", dead=None, conf="attested", note=""):
+def M(name, role, age, place=None, g="male", dead=None, conf="attested", note="", was=None):
     d = {"name": name, "role": role, "gender": g, "age": age, "confidence": conf}
+    if was:
+        d["was"] = was
     if place:
         d["place"] = place
     if dead is not None:
@@ -52,17 +54,19 @@ C = "city"     # new character in the leader's settlement (or the faction's 'cit
 FACTIONS = {
 "byzantine_empire": F([
     M("Manouil Komnenos", "leader", 61, "leader", note="Manuel I, b. 28 Nov 1118; died 24 Sep 1180."),
-    M("Renier Monferratos", "heir", 17, G, note="Renier of Montferrat, b. 1162, married Maria Porphyrogenita Feb 1180 and made Caesar; adult heir so the empire survives Manuel. Historically Alexios II succeeded under regency."),
+    M("Renier Monferratos", "heir", 17, G, note="Renier of Montferrat, b. 1162, married Maria Porphyrogenita Feb 1180 and made Caesar. GAME DIVERGENCE: he is heir only because the engine needs an adult; historically co-emperor Alexios II succeeded on 24 Sep 1180 under regency."),
     M("Andronikos Kontostephanos", "notable", 48, G, conf="estimate", note="Megas doux, Manuel's leading admiral and general; b. c.1132."),
     M("Ioannis Komnenos", "dead", 55, dead=37, note="John II, Manuel's father, d. 1143."),
     M("Eirini", "dead", 46, g="female", dead=46, note="Piroska/Eirene of Hungary, d. 1134."),
     M("Maria", "record", 35, g="female", note="Maria of Antioch, empress, b. 1145."),
-    M("Aleksios Komnenos", "child", 10, note="Alexios II, b. 14 Sep 1169, co-emperor; married Agnes-Anna of France 2 Mar 1180 (she is 9 and omitted)."),
+    M("Aleksios Komnenos", "child", 10, note="Alexios II, b. 14 Sep 1169, co-emperor already; married Agnes-Anna of France 2 Mar 1180."),
+    M("Anna", "record", 9, g="female", conf="estimate", note="Agnes-Anna of France, b. 1171, daughter of Louis VII; married Alexios II 2 Mar 1180 (before the start)."),
     M("Maria Porfyrogenniti", "record", 27, g="female", note="Maria Komnene, b. 1152, Manuel's daughter by Bertha-Eirene."),
 ], [
     ("Ioannis Komnenos", "Eirini", "Manouil Komnenos"),
     ("Manouil Komnenos", "Maria", "Aleksios Komnenos", "Maria Porfyrogenniti"),
     ("Renier Monferratos", "Maria Porfyrogenniti"),
+    ("Aleksios Komnenos", "Anna"),
 ], notes="Fixes the open succession bug: Manuel no longer leaves an empty family. Maria Porphyrogenita was Manuel's daughter by his first wife, not by Maria of Antioch; the engine allows one wife per father line."),
 
 "england": F([
@@ -90,11 +94,12 @@ FACTIONS = {
 ], [
     ("Louis the_Fat", "Adelaide", "Louis the_Young", "Robert of_Dreux", "Pierre of_Courtenay"),
     ("Louis the_Young", "Adele", "Philippe Capet"),
-], notes="Philip is 14, so an uncle holds the crown if Louis dies before Philip turns 16. No explicit heir is set so the engine picks the eldest adult."),
+], notes="GAME DIVERGENCE: Philip was already crowned junior king (1 Nov 1179), but he is 14 and off map, so an adult uncle takes the crown if Louis dies before Aug 1181. Historically Philip simply continued as king."),
 
 "holy_roman_empire": F([
     M("Friedrich Barbarossa", "leader", 57, "leader", note="Frederick I, b. Dec 1122."),
-    M("Konrad von_Staufen", "family", 45, G, conf="estimate", note="Conrad, Count Palatine of the Rhine, Frederick's half-brother, b. c.1135."),
+    M("Konrad von_Staufen", "family", 45, G, conf="estimate", note="Conrad, Count Palatine of the Rhine, Frederick's half-brother, b. c.1135. His adult son Gottfried (by his first wife) is not modelled."),
+    M("Irmgard", "record", 40, g="female", conf="estimate", note="Irmgard of Henneberg, Conrad's second wife."),
     M("Otto von_Wittelsbach", "notable", 63, G, conf="estimate", note="Otto of Wittelsbach, b. c.1117, enfeoffed with Bavaria Sep 1180."),
     M("Bernhard von_Anhalt", "notable", 40, G, note="Bernhard of Anhalt, b. 1140, enfeoffed with Saxony Apr 1180."),
     M("Friedrich der_Einaeugige", "dead", 57, dead=33, conf="estimate", note="Frederick II of Swabia, d. 1147."),
@@ -107,12 +112,13 @@ FACTIONS = {
     M("Philipp von_Schwaben", "child", 3, conf="estimate", note="Philip of Swabia, b. 1177."),
 ], [
     ("Friedrich der_Einaeugige", "Judith", "Friedrich Barbarossa", "Konrad von_Staufen"),
+    ("Konrad von_Staufen", "Irmgard"),
     ("Friedrich Barbarossa", "Beatrix", "Heinrich von_Staufen", "Friedrich von_Schwaben", "Otto von_Staufen", "Konrad von_Rothenburg", "Philipp von_Schwaben"),
-], notes="Conrad's mother was Agnes of Saarbruecken, not Judith (one wife per father line). Henry the Lion, deposed Jan 1180, is not modelled."),
+], notes="Conrad's mother was Agnes of Saarbruecken, not Judith (one wife per father line). Henry VI was elected and crowned king in 1169 and comes of age in Nov 1181. Henry the Lion, outlawed Jan 1180 but still fighting into 1181, is a rival, not a family member, and is not modelled here."),
 
 "hungary": F([
     M("Bela Arpad", "leader", 32, "leader", conf="estimate", note="Bela III, b. c.1148."),
-    M("Geza Arpad", "family", 28, G, conf="estimate", note="Geza, Bela's brother, b. after 1150; imprisoned by Bela 1177-1189."),
+    M("Geza Arpad", "family", 28, G, conf="estimate", note="Geza, Bela's brother, b. after 1150. GAME DIVERGENCE: historically Bela's prisoner (released 1189); kept on the map so Hungary has a second adult."),
     M("Geza II", "dead", 32, dead=18, note="Geza II, d. 31 May 1162."),
     M("Eufrozina", "record", 50, g="female", conf="estimate", note="Euphrosyne of Kiev, queen mother, b. c.1130."),
     M("Agnes", "record", 26, g="female", conf="estimate", note="Agnes (Anna) of Antioch, queen, b. 1154."),
@@ -126,6 +132,7 @@ FACTIONS = {
 "sicily": F([
     M("Guglielmo of_Hauteville", "leader", 26, "leader", note="William II, b. Dec 1153."),
     M("Tancredi of_Lecce", "family", 42, G, conf="estimate", note="Tancred of Lecce, b. c.1138, William's cousin; king 1189."),
+    M("Sibilla", "record", 27, g="female", conf="estimate", note="Sibylla of Acerra (d'Aquino), Tancred's wife, married a few years after 1170."),
     M("Margaritone of_Brindisi", "notable", 31, G, conf="estimate", note="Margaritus of Brindisi, admiral, b. c.1149."),
     M("Ruggero of_Sicily", "dead", 58, dead=26, note="Roger II, d. 26 Feb 1154."),
     M("Elvira", "dead", 35, g="female", dead=45, conf="estimate", note="Elvira of Castile, d. 1135."),
@@ -133,14 +140,15 @@ FACTIONS = {
     M("Guglielmo the_Bad", "dead", 46, dead=14, conf="estimate", note="William I, d. 7 May 1166."),
     M("Margherita", "record", 45, g="female", conf="estimate", note="Margaret of Navarre, queen mother, b. c.1135."),
     M("Costanza", "record", 25, g="female", note="Constance, Roger II's daughter, b. 2 Nov 1154; marries Henry VI 1186."),
-    M("Emma", "dead", 30, g="female", dead=30, conf="estimate", note="Emma of Lecce, Tancred's mother; death date unknown."),
+    M("Gemma", "dead", 30, g="female", dead=30, conf="generic", note="Tancred's mother is unnamed in the sources (the abbess Emma was his aunt); placeholder name, invented death date."),
     M("Giovanna", "record", 14, g="female", note="Joan of England, queen, b. Oct 1165, married 1177."),
 ], [
     ("Ruggero of_Sicily", "Elvira", "Ruggero of_Apulia", "Guglielmo the_Bad", "Costanza"),
-    ("Ruggero of_Apulia", "Emma", "Tancredi of_Lecce"),
+    ("Ruggero of_Apulia", "Gemma", "Tancredi of_Lecce"),
+    ("Tancredi of_Lecce", "Sibilla"),
     ("Guglielmo the_Bad", "Margherita", "Guglielmo of_Hauteville"),
     ("Guglielmo of_Hauteville", "Giovanna"),
-], notes="Constance's mother was Beatrice of Rethel, not Elvira. Tancred was illegitimate."),
+], notes="Constance's mother was Beatrice of Rethel (alive until 31 Mar 1185), not Elvira; one wife per father line. Tancred was illegitimate."),
 
 "aragon": F([
     M("Alfonso of_Aragon", "leader", 23, "leader", note="Alfonso II, b. Mar 1157."),
@@ -161,14 +169,16 @@ FACTIONS = {
     M("Diego Lopez_de_Haro", "notable", 28, G, conf="estimate", note="Diego Lopez II de Haro, b. c.1152."),
     M("Leonor", "record", 17, g="female", note="Eleanor of England, queen, b. 13 Oct 1162."),
 ], [("Alfonso of_Castile", "Leonor")],
-   notes="Alfonso had no adult male kin in 1180; two leading magnates stand in as adopted members so Castile cannot die with him."),
+   notes="Alfonso had no adult male kin inside Castile (his uncle Ferdinand II ruled Leon). GAME DEVICE: two leading magnates are adopted members so Castile cannot die with him; the adoption is fictional."),
 
 "leon": F([
     M("Fernando of_Leon", "leader", 42, "leader", conf="estimate", note="Ferdinand II, b. 1137; widowed 7 Feb 1180."),
     M("Fernando Rodriguez_de_Castro", "notable", 55, G, conf="estimate", note="Fernando Rodriguez de Castro 'el Castellano', d. 1185."),
-    M("Urraca", "record", 31, g="female", conf="estimate", note="Urraca of Portugal, b. c.1148/51; marriage annulled 1175."),
-    M("Alfonso of_Leon", "child", 8, note="Alfonso IX, b. 15 Aug 1171."),
-], [("Fernando of_Leon", "Urraca", "Alfonso of_Leon")]),
+    M("Teresa", "dead", 30, g="female", dead=1, conf="estimate", note="Teresa Fernandez de Traba, Ferdinand's second wife, d. 7 Feb 1180 (two months before the start)."),
+    M("Alfonso of_Leon", "child", 8, note="Alfonso IX, b. 15 Aug 1171, son of Urraca of Portugal (marriage annulled 1175)."),
+    M("Fernando Fernandez", "child", 1, note="Fernando, son of Ferdinand and Teresa, b. 1178, d. 1187."),
+], [("Fernando of_Leon", "Teresa", "Alfonso of_Leon", "Fernando Fernandez")],
+   notes="The line shows his last wife; Alfonso IX's mother was Urraca of Portugal (one wife per father line)."),
 
 "portugal": F([
     M("Afonso Henriques", "leader", 70, "leader", conf="estimate", note="Afonso I, b. c.1109."),
@@ -176,23 +186,24 @@ FACTIONS = {
     M("Mafalda", "dead", 32, g="female", dead=22, conf="estimate", note="Mafalda of Savoy, d. 1157/58."),
     M("Teresa", "record", 23, g="female", conf="estimate", note="Teresa (Matilda), b. 1157; marries Philip of Flanders 1184."),
     M("Dulce", "record", 20, g="female", conf="estimate", note="Dulce of Aragon, b. 1160, Sancho's wife."),
+    M("Tareja", "child", 4, g="female", conf="estimate", note="Teresa, Sancho and Dulce's daughter, b. c.1176 (Tareja here to keep her apart from her aunt Teresa)."),
 ], [
     ("Afonso Henriques", "Mafalda", "Sancho of_Portugal", "Teresa"),
-    ("Sancho of_Portugal", "Dulce"),
+    ("Sancho of_Portugal", "Dulce", "Tareja"),
 ], city=(2263, 905), notes="The leader stands in the field; Sancho starts in Lisbon."),
 
 "navarre": F([
     M("Sancho the_Wise", "leader", 47, "leader", note="Sancho VI, b. 21 Apr 1132."),
-    M("Sancho the_Strong", "heir", 25, G, note="Sancho VII, b. 17 Apr 1154."),
-    M("Fernando of_Navarre", "family", 20, C, conf="estimate", note="Ferdinand, Sancho VI's son, d. 1207; birth estimated."),
-    M("Sancha", "dead", 40, g="female", dead=1, conf="estimate", note="Sancha of Castile, d. Aug 1179."),
+    M("Sancho the_Strong", "heir", 25, G, conf="estimate", note="Sancho VII, b. 17 Apr 1154 in the older chronology. HOLD: Salazar y Acha (2021) puts his birth c.1170, which would make him a child."),
+    M("Fernando of_Navarre", "family", 20, C, conf="estimate", note="Ferdinand, Sancho VI's son, d. 1207. HOLD: Salazar y Acha puts his birth c.1172."),
+    M("Sancha", "dead", 40, g="female", dead=1, conf="estimate", note="Sancha of Castile, d. Aug 1179 (some records say 1177)."),
     M("Berenguela", "record", 15, g="female", conf="estimate", note="Berengaria, b. c.1165."),
     M("Blanca", "child", 3, g="female", conf="estimate", note="Blanche, b. c.1177."),
 ], [("Sancho the_Wise", "Sancha", "Sancho the_Strong", "Fernando of_Navarre", "Berenguela", "Blanca")]),
 
 "scotland": F([
     M("William Dunkeld", "leader", 37, "leader", conf="estimate", note="William I the Lion, b. c.1142; unmarried until 1186."),
-    M("David Dunkeld", "heir", 27, G, conf="estimate", note="David, Earl of Huntingdon, b. 1152."),
+    M("David Dunkeld", "heir", 27, G, conf="estimate", note="David, b. 1152; later Earl of Huntingdon again (forfeited 1174, restored 1185)."),
     M("Henry of_Northumbria", "dead", 38, dead=28, conf="estimate", note="Henry, Earl of Northumbria, d. 1152."),
     M("Ada", "dead", 58, g="female", dead=2, conf="estimate", note="Ada de Warenne, d. 1178."),
 ], [("Henry of_Northumbria", "Ada", "William Dunkeld", "David Dunkeld")],
@@ -202,22 +213,23 @@ FACTIONS = {
     M("Rhys ap_Gruffydd", "leader", 48, "leader", note="The Lord Rhys of Deheubarth, b. 1132."),
     M("Gruffydd ap_Rhys", "heir", 28, G, conf="estimate", note="Gruffydd ap Rhys, Rhys's chosen heir; birth estimated."),
     M("Hywel Sais", "family", 30, C, conf="estimate", note="Hywel Sais, son of Rhys; birth estimated."),
-    M("Dafydd ab_Owain", "notable", 35, "general:Brockwell", conf="estimate", note="Dafydd ab Owain, ruler of Gwynedd, b. c.1145."),
+    M("Dafydd ab_Owain", "notable", 35, "general:Brockwell", conf="estimate", note="Dafydd ab Owain, ruler of eastern Gwynedd (Rhodri held the west), b. c.1145. An ally under the Welsh umbrella faction, not Rhys's subject."),
+    M("Emma", "record", 40, g="female", conf="estimate", note="Emma of Anjou, Henry II's half-sister, Dafydd's wife from 1174."),
     M("Gwenllian", "record", 40, g="female", conf="estimate", note="Gwenllian ferch Madog of Powys, Rhys's wife."),
-], [("Rhys ap_Gruffydd", "Gwenllian", "Gruffydd ap_Rhys", "Hywel Sais")],
+], [("Rhys ap_Gruffydd", "Gwenllian", "Gruffydd ap_Rhys", "Hywel Sais"), ("Dafydd ab_Owain", "Emma")],
    notes="Gwenllian was not the mother of all Rhys's sons."),
 
 "ireland": F([
     M("Ruaidhri Ua_Conchobhair", "leader", 64, "leader", conf="estimate", note="Rory O'Connor, High King, b. c.1116; abdicated 1183."),
     M("Conchobhar Maenmaige", "heir", 30, G, conf="estimate", note="Conchobar Maenmaige, Rory's son; birth estimated."),
-    M("Cathal Crobhdhearg", "family", 27, G, conf="estimate", note="Cathal Crobderg, Rory's half-brother, b. 1153."),
-    M("Domhnall Ua_Briain", "notable", 40, G, conf="estimate", note="Domnall Mor Ua Briain, King of Thomond."),
-    M("Diarmaid Mac_Carthaigh", "notable", 50, G, conf="estimate", note="Diarmait Mac Carthaig, King of Desmond."),
+    M("Cathal Crobhdhearg", "family", 29, G, conf="estimate", note="Cathal Crobderg, Rory's half-brother, b. c.1150/51, son of Derbforgaill."),
+    M("Domhnall Ua_Briain", "notable", 40, G, conf="estimate", note="Domnall Mor Ua Briain, King of Thomond in his own right; an umbrella-faction ally, not kin."),
+    M("Diarmaid Mac_Carthaigh", "notable", 50, G, conf="estimate", note="Diarmait Mac Carthaig, King of Desmond in his own right; an umbrella-faction ally, not kin."),
     M("Toirdhealbhach Ua_Conchobhair", "dead", 68, dead=24, note="Turlough O'Connor, d. 1156."),
-    M("Tailtiu", "dead", 50, g="female", dead=30, conf="estimate", note="Tailtiu, Turlough's wife; Cathal's mother was another woman."),
-    M("Dubhchobhlaigh", "record", 50, g="female", conf="generic", note="Consort name not attested; Rory had several wives."),
+    M("Caillech_De", "dead", 50, g="female", dead=30, conf="estimate", note="Caillech De, Rory's mother; death date unknown (the number is a placeholder). Cathal's mother was Derbforgaill."),
+    M("Dubhchobhlaigh", "record", 50, g="female", conf="estimate", note="HOLD: the DIB names a wife of Rory Dubhchobhlaigh; the Four Masters give that patronymic to Turlough's wife, d. 1168. Kept as Rory's wife."),
 ], [
-    ("Toirdhealbhach Ua_Conchobhair", "Tailtiu", "Ruaidhri Ua_Conchobhair", "Cathal Crobhdhearg"),
+    ("Toirdhealbhach Ua_Conchobhair", "Caillech_De", "Ruaidhri Ua_Conchobhair", "Cathal Crobhdhearg"),
     ("Ruaidhri Ua_Conchobhair", "Dubhchobhlaigh", "Conchobhar Maenmaige"),
 ], leader_xy=(2201, 1157), notes="Rory starts in Connacht, his own kingdom, so Dublin can pass to England."),
 
@@ -228,7 +240,9 @@ FACTIONS = {
     M("Esbern Snare", "notable", 53, G, conf="estimate", note="Esbern Snare, Absalon's brother, b. c.1127."),
     M("Sofia", "record", 39, g="female", conf="estimate", note="Sophia of Minsk, queen, b. c.1141."),
     M("Valdemar Sejr", "child", 9, note="Valdemar II, b. 28 Jun 1170."),
-], [("Valdemar Estridsen", "Sofia", "Knud Estridsen", "Valdemar Sejr")]),
+    M("Ingeborg", "child", 5, g="female", conf="estimate", note="Ingeborg, b. c.1175; marries Philip II of France 1193."),
+    M("Gertrud", "record", 25, g="female", conf="estimate", note="Gertrud of Saxony, Henry the Lion's daughter, Knud's wife from 1177."),
+], [("Valdemar Estridsen", "Sofia", "Knud Estridsen", "Valdemar Sejr", "Ingeborg"), ("Knud Estridsen", "Gertrud")]),
 
 "norway": F([
     M("Magnus Erlingsson", "leader", 24, "leader", note="Magnus V, b. 1156; king 1161-1184."),
@@ -236,14 +250,14 @@ FACTIONS = {
     M("Erling Skakke", "dead", 64, dead=1, conf="estimate", note="Erling Skakke, Magnus's father and regent, killed 19 Jun 1179."),
     M("Kristin", "dead", 45, g="female", dead=2, conf="estimate", note="Kristin Sigurdsdatter, d. 1178."),
 ], [("Erling Skakke", "Kristin", "Magnus Erlingsson")],
-   notes="Sverre Sigurdsson (Birkebeiner pretender) is not modelled here."),
+   notes="Sverre Sigurdsson already claimed the crown and held Trondelag after 1179; he is a rival, not family, and is not modelled in this household."),
 
 "sweden": F([
-    M("Knut Eriksson", "leader", 32, "leader", conf="estimate", note="Knut I, b. before 1150; king 1173-1195/96."),
+    M("Knut Eriksson", "leader", 32, "leader", conf="estimate", note="Knut I, b. before 1150; king from 1167 (secure from 1172/73) to 1195/96."),
     M("Birger Brosa", "notable", 40, G, conf="estimate", note="Birger Brosa, jarl 1174-1202."),
     M("Erik the_Saint", "dead", 40, dead=20, conf="estimate", note="Erik IX, d. 18 May 1160."),
     M("Kristina", "dead", 50, g="female", dead=10, conf="estimate", note="Christina Bjornsdotter; death date unknown."),
-    M("Cecilia", "record", 25, g="female", conf="estimate", note="Cecilia Johansdotter (name traditional), queen."),
+    M("Cecilia", "record", 25, g="female", conf="estimate", note="Queen; her name is unknown, Cecilia Johansdotter is traditional."),
 ], [
     ("Erik the_Saint", "Kristina", "Knut Eriksson"),
     ("Knut Eriksson", "Cecilia"),
@@ -251,8 +265,8 @@ FACTIONS = {
 
 "poland": F([
     M("Kazimierz the_Just", "leader", 42, "leader", note="Casimir II, b. 1138; High Duke since 1177."),
-    M("Mieszko the_Old", "family", 54, G, conf="estimate", note="Mieszko III, Casimir's deposed elder brother, b. c.1126."),
-    M("Odon Piast", "family", 30, G, conf="estimate", note="Odon, Mieszko's son, b. c.1149/59."),
+    M("Mieszko the_Old", "family", 54, G, conf="estimate", note="Mieszko III, Casimir's deposed elder brother, b. c.1126. GAME DIVERGENCE: historically in exile and opposed to Casimir; his second wife Eudoxia is not modelled."),
+    M("Odon Piast", "family", 30, G, conf="estimate", note="Odon, Mieszko's son, b. c.1149/59; historically opposed his father."),
     M("Boleslaw Wrymouth", "dead", 52, dead=42, note="Boleslaw III, d. 28 Oct 1138."),
     M("Salomea", "dead", 45, g="female", dead=36, conf="estimate", note="Salomea of Berg, d. 1144."),
     M("Elzbieta", "dead", 25, g="female", dead=25, conf="estimate", note="Elisabeth of Hungary, Mieszko's first wife, d. c.1155."),
@@ -265,7 +279,8 @@ FACTIONS = {
 
 "bohemia": F([
     M("Bedrich Premyslid", "leader", 38, "leader", conf="estimate", note="Duke Frederick, b. c.1142, restored 1178."),
-    M("Premysl Otakar", "family", 25, G, conf="estimate", note="Ottokar I, Frederick's half-brother, b. c.1155."),
+    M("Premysl Otakar", "family", 25, G, conf="estimate", note="Ottokar I, Frederick's half-brother, b. c.1155. HOLD: the Czech National Archives use c.1165, which would make him about 15."),
+    M("Adleta", "record", 20, g="female", conf="estimate", note="Adleta (Adela) of Meissen, Ottokar's wife from c.1178."),
     M("Vladislav Jindrich", "family", 20, G, conf="estimate", note="Vladislaus Henry, half-brother, b. c.1160."),
     M("Konrad Ota", "notable", 44, G, conf="estimate", note="Conrad III Otto of Znojmo, b. c.1136; duke 1189."),
     M("Vladislav II", "dead", 64, dead=6, conf="estimate", note="Vladislaus II, d. 18 Jan 1174."),
@@ -274,14 +289,15 @@ FACTIONS = {
 ], [
     ("Vladislav II", "Judita", "Bedrich Premyslid", "Premysl Otakar", "Vladislav Jindrich"),
     ("Bedrich Premyslid", "Alzbeta"),
+    ("Premysl Otakar", "Adleta"),
 ], notes="Frederick's mother was Gertrude of Babenberg, not Judith."),
 
 "serbia": F([
     M("Stefan Nemanja", "leader", 66, "leader", conf="estimate", note="Grand Prince Stefan Nemanja, b. c.1113/14."),
-    M("Miroslav Zavidovic", "family", 55, G, conf="estimate", note="Miroslav, Prince of Hum, Nemanja's brother."),
-    M("Stracimir Zavidovic", "family", 55, C, conf="estimate", note="Stracimir, Nemanja's brother."),
+    M("Miroslav Zavidovic", "family", 68, G, conf="estimate", note="Miroslav, Prince of Hum, Nemanja's elder brother (Nemanja was the youngest); exact birth unknown."),
+    M("Stracimir Zavidovic", "family", 67, C, conf="estimate", note="Stracimir, Nemanja's elder brother; exact birth unknown."),
     M("Zavida", "dead", 60, dead=40, conf="estimate", note="Zavida, Nemanja's father."),
-    M("Zavidina", "dead", 60, g="female", dead=40, conf="generic", note="Zavida's wife is not attested; placeholder name."),
+    M("Zavidina", "dead", 60, g="female", dead=40, conf="generic", note="Zavida's wife is not attested; invented placeholder name and date."),
     M("Ana", "record", 50, g="female", conf="estimate", note="Ana, Nemanja's wife."),
     M("Vukan Nemanjic", "child", 15, conf="estimate", note="Vukan, b. 1160s."),
     M("Stefan Nemanjic", "child", 15, conf="estimate", note="Stefan the First-Crowned, b. c.1165."),
@@ -292,9 +308,9 @@ FACTIONS = {
 ]),
 
 "bosnia": F([
-    M("Kulin Ban", "leader", 40, "leader", conf="estimate", note="Ban Kulin, ruled 1180-1204; birth unknown."),
+    M("Kulin Ban", "leader", 40, "leader", conf="estimate", note="Ban Kulin, first securely attested autumn 1180, ruled to 1204; birth unknown."),
     M("Vojislava", "record", 35, g="female", conf="estimate", note="Vojislava, Kulin's wife."),
-    M("Stefan Kulinic", "child", 8, conf="estimate", note="Stefan, Kulin's son and successor; birth unknown."),
+    M("Stefan Kulinic", "child", 8, conf="estimate", note="Kulin's son; identifying him with the later Ban Stjepan is a hypothesis; birth unknown."),
 ], [("Kulin Ban", "Vojislava", "Stefan Kulinic")],
    notes="No adult kinsman is documented; Bosnia still has a single adult."),
 
@@ -303,12 +319,12 @@ FACTIONS = {
     M("Burdukhan", "record", 45, g="female", conf="estimate", note="Burdukhan of Alania, queen."),
     M("Tamar", "record", 20, g="female", conf="estimate", note="Tamar, b. c.1160, co-ruler since 1178 (women cannot lead in this engine)."),
 ], [("Giorgi Bagrationi", "Burdukhan", "Tamar")],
-   notes="No adult male Bagrationi survived in 1180 (Demna was blinded in 1177). Single adult; a magnate notable could be added once researched."),
+   notes="Tamar is co-ruler but women cannot lead in this engine. No second adult man is in this roster yet; Georgia has a single adult. David Soslan married Tamar only in 1189."),
 
 "rum": F([
     M("Kilij Arslan", "leader", 67, "leader", conf="estimate", note="Kilij Arslan II, b. c.1113."),
-    M("Malikshah ibn_Kilij_Arslan", "heir", 35, G, conf="estimate", note="Qutb al-Din Malikshah, lord of Sivas; birth estimated."),
-    M("Suleimanshah ibn_Kilij_Arslan", "family", 30, G, conf="estimate", note="Rukn al-Din Suleiman II, lord of Tokat; birth estimated."),
+    M("Malikshah ibn_Kilij_Arslan", "heir", 35, G, conf="estimate", note="Qutb al-Din Malikshah, eldest son; birth estimated. His appanage (Sivas) is attested from 1181; the partition is probably 1184-85."),
+    M("Suleimanshah ibn_Kilij_Arslan", "family", 30, G, conf="estimate", note="Rukn al-Din Suleiman II; birth estimated. Tokat came with the later partition."),
     M("Khatun", "record", 50, g="female", conf="generic", note="Consort not attested by name; placeholder."),
     M("Kaykhusraw ibn_Kilij_Arslan", "child", 15, conf="estimate", note="Kaykhusraw I, the youngest son, b. c.1164-69."),
 ], [("Kilij Arslan", "Khatun", "Malikshah ibn_Kilij_Arslan", "Suleimanshah ibn_Kilij_Arslan", "Kaykhusraw ibn_Kilij_Arslan")]),
@@ -319,25 +335,27 @@ FACTIONS = {
     M("Turan-Shah", "family", 45, G, conf="estimate", note="Turan-Shah, Saladin's brother, died 27 Jun 1180 in Alexandria."),
     M("Taqi_ad-Din", "family", 35, G, conf="estimate", note="Taqi al-Din Umar, Saladin's nephew, lord of Hama."),
     M("Farrukh-Shah", "family", 35, G, conf="estimate", note="Farrukh-Shah, Saladin's nephew, governor of Damascus."),
-    M("Najm_ad-Din", "dead", 60, dead=7, conf="estimate", note="Najm al-Din Ayyub, d. 1173."),
-    M("Sitt_al-Sham", "dead", 50, g="female", dead=20, conf="generic", note="Ayyub's wife is not attested by name; placeholder (Sitt al-Sham was actually his daughter's name)."),
-    M("Shahanshah", "dead", 30, dead=32, conf="estimate", note="Nur al-Dawla Shahanshah, killed 1148, father of Taqi al-Din and Farrukh-Shah."),
+    M("Najm_ad-Din", "dead", 73, dead=7, conf="estimate", note="Najm al-Din Ayyub, d. 1173; birth unknown, c.1100 chosen so his eldest son is not born to a child."),
+    M("Khatun", "dead", 60, g="female", dead=20, conf="generic", note="Ayyub's wife is not named in this data; placeholder name and invented death date."),
+    M("Sitt_al-Sham", "record", 35, g="female", conf="estimate", note="Sitt al-Sham, Saladin's sister, patron in Damascus, d. 1219/20; birth estimated."),
+    M("Shahanshah", "dead", 28, dead=32, conf="estimate", note="Nur al-Dawla Shahanshah, Ayyub's eldest son, killed 1148; birth c.1120 estimated."),
     M("Ismat_ad-Din", "record", 40, g="female", conf="estimate", note="Ismat al-Din Khatun, Nur al-Din's widow, married Saladin 1176."),
-    M("Sitt_al-Mulk", "dead", 30, g="female", dead=20, conf="generic", note="Shahanshah's wife is not attested; placeholder."),
+    M("Khutlu_Khayr", "record", 55, g="female", conf="estimate", note="Khutlu-Khayr, Farrukh-Shah's mother, outlived him; Taqi al-Din was his half-brother by another mother."),
     M("al-Afdal", "child", 10, conf="estimate", note="al-Afdal Ali, b. 1169/70."),
     M("al-Aziz", "child", 8, conf="estimate", note="al-Aziz Uthman, b. 1171/72."),
     M("az-Zahir", "child", 7, conf="estimate", note="al-Zahir Ghazi, b. 1172/73."),
 ], [
-    ("Najm_ad-Din", "Sitt_al-Sham", "Salah_ad-Din", "Turan-Shah", "al-Adil", "Shahanshah"),
-    ("Shahanshah", "Sitt_al-Mulk", "Taqi_ad-Din", "Farrukh-Shah"),
+    ("Najm_ad-Din", "Khatun", "Shahanshah", "Turan-Shah", "Salah_ad-Din", "al-Adil", "Sitt_al-Sham"),
+    ("Shahanshah", "Khutlu_Khayr", "Taqi_ad-Din", "Farrukh-Shah"),
     ("Salah_ad-Din", "Ismat_ad-Din", "al-Afdal", "al-Aziz", "az-Zahir"),
-], notes="Ismat al-Din was not the mother of Saladin's sons. Shahanshah is listed as a dead son of Ayyub in the same line."),
+], notes="Ismat al-Din was not the mother of Saladin's sons. Whether she was al-Salih of Aleppo's mother is disputed (HOLD). Turan-Shah dies 27 Jun 1180."),
 
 "jerusalem": F([
     M("Baldwin of_Jerusalem", "leader", 19, "leader", note="Baldwin IV the Leper, b. 1161."),
     M("Guy of_Lusignan", "notable", 30, G, conf="estimate", note="Guy of Lusignan, b. c.1150; married Sibylla around Easter (20 Apr) 1180."),
     M("Renaud of_Chatillon", "notable", 55, G, conf="estimate", note="Reynald of Chatillon, lord of Oultrejordain, b. c.1125."),
     M("Balian of_Ibelin", "notable", 37, G, conf="estimate", note="Balian of Ibelin, b. c.1143."),
+    M("Maria_Komnene", "record", 26, g="female", conf="estimate", note="Maria Komnene, Amalric's widow and Isabella's mother, Balian's wife from 1177."),
     M("Joscelin of_Courtenay", "notable", 40, G, conf="estimate", note="Joscelin III of Courtenay, seneschal, the king's uncle."),
     M("Amaury of_Jerusalem", "dead", 38, dead=6, note="Amalric I, d. 11 Jul 1174."),
     M("Agnes", "record", 44, g="female", conf="estimate", note="Agnes of Courtenay, the king's mother."),
@@ -348,7 +366,8 @@ FACTIONS = {
 ], [
     ("Amaury of_Jerusalem", "Agnes", "Baldwin of_Jerusalem", "Sibylle", "Isabelle"),
     ("Guillaume Longue-Epee", "Sibylle", "Baudouin of_Montferrat"),
-], notes="Guy is an unlinked notable because Sibylla can appear as wife in only one relative line; her first husband carries Baldwin V."),
+    ("Balian of_Ibelin", "Maria_Komnene"),
+], notes="HOLD: whether Guy and Sibylla were already married on 14 April is unsettled. Guy is an unlinked notable because Sibylla can appear as wife in only one relative line; her first husband carries Baldwin V."),
 
 "tripoli": F([
     M("Raymond of_Tripoli", "leader", 40, "leader", note="Raymond III, b. 1140."),
@@ -358,21 +377,22 @@ FACTIONS = {
 
 "antioch": F([
     M("Bohemond the_Stammerer", "leader", 32, "leader", conf="estimate", note="Bohemond III, b. c.1148."),
-    M("Orgueilleuse", "dead", 25, g="female", dead=5, conf="estimate", note="Orgueilleuse of Harenc, d. c.1175."),
+    M("Orgueilleuse", "dead", 25, g="female", dead=5, conf="estimate", note="Orgueilleuse of Harenc, d. c.1175, mother of his sons."),
+    M("Theodora", "record", 25, g="female", conf="estimate", note="Theodora Komnene, Bohemond's wife in 1180; he repudiates her after Manuel's death."),
     M("Raymond of_Antioch", "child", 11, conf="estimate", note="Raymond IV, b. c.1169."),
     M("Bohemond of_Antioch", "child", 8, conf="estimate", note="Bohemond IV, b. c.1172."),
-], [("Bohemond the_Stammerer", "Orgueilleuse", "Raymond of_Antioch", "Bohemond of_Antioch")],
-   notes="No adult male kin; Raymond comes of age c.1185."),
+], [("Bohemond the_Stammerer", "Theodora", "Raymond of_Antioch", "Bohemond of_Antioch")],
+   notes="The line shows his living wife Theodora; the boys' mother was Orgueilleuse (one wife per father line). No adult male kin; Raymond comes of age c.1185."),
 
 "venice": F([
-    M("Orio Mastropiero", "leader", 70, "leader", conf="estimate", note="Doge Orio Mastropiero (Malipiero), 1178-1192; birth unknown."),
+    M("Orio Mastropiero", "leader", 70, "leader", conf="estimate", note="Doge Orio Mastropiero, 1178-1192 (not a Malipiero); birth unknown, age is a guess."),
     M("Enrico Dandolo", "notable", 73, G, conf="estimate", note="Enrico Dandolo, b. c.1107, envoy; doge 1192."),
     M("Pietro Ziani", "notable", 26, G, conf="estimate", note="Pietro Ziani, son of Doge Sebastiano, b. c.1154."),
 ], notes="A republic: notables stand in for a dynasty."),
 
 "papal_states": F([
     M("Alexander_III", "leader", 77, "leader", conf="estimate", note="Pope Alexander III, b. c.1100-05."),
-    M("Ubaldo Allucingoli", "notable", 83, G, conf="estimate", note="Cardinal bishop of Ostia; Pope Lucius III 1181."),
+    M("Ubaldo Allucingoli", "notable", 67, G, conf="estimate", note="Cardinal bishop of Ostia; Pope Lucius III 1181. No secure birth date; the 1110s are favoured."),
     M("Alberto de_Morra", "notable", 70, C, conf="estimate", note="Cardinal chancellor; Pope Gregory VIII 1187."),
     M("Giacinto Bobone", "notable", 74, C, note="Cardinal deacon, b. 1106; Pope Celestine III 1191."),
     M("Paolo Scolari", "notable", 50, "general:Benedictus XI", conf="estimate", note="Cardinal; Pope Clement III 1187."),
@@ -380,7 +400,7 @@ FACTIONS = {
 
 "flanders": F([
     M("Philippe of_Alsace", "leader", 37, "leader", conf="estimate", note="Philip of Alsace, b. 1142/43; childless."),
-    M("Baudouin of_Hainaut", "heir", 30, G, note="Baldwin V of Hainaut, b. 1150, Philip's brother-in-law; inherits Flanders 1191."),
+    M("Baudouin of_Hainaut", "heir", 30, G, note="Baldwin V of Hainaut, b. 1150; with his wife Margaret, recognised as Philip's heir in 1177; inherits Flanders 1191."),
     M("Thierry of_Alsace", "dead", 68, dead=12, conf="estimate", note="Thierry of Alsace, d. 1168."),
     M("Sibylle", "dead", 53, g="female", dead=15, conf="estimate", note="Sibylla of Anjou, d. 1165."),
     M("Elisabeth", "record", 37, g="female", conf="estimate", note="Elisabeth of Vermandois, Philip's wife."),
@@ -388,17 +408,19 @@ FACTIONS = {
     M("Isabelle", "child", 10, g="female", note="Isabella of Hainaut, b. 5 Apr 1170; marries Philip II 28 Apr 1180."),
     M("Baudouin the_Younger", "child", 7, note="Baldwin VI, b. Jul 1172."),
     M("Philippe of_Namur", "child", 4, conf="estimate", note="Philip of Namur, b. 1175."),
+    M("Yolande", "child", 5, g="female", conf="estimate", note="Yolanda, b. c.1175."),
+    M("Henri of_Hainaut", "child", 4, conf="estimate", note="Henry, later Latin emperor, b. c.1176."),
 ], [
     ("Thierry of_Alsace", "Sibylle", "Philippe of_Alsace", "Marguerite"),
     ("Philippe of_Alsace", "Elisabeth"),
-    ("Baudouin of_Hainaut", "Marguerite", "Isabelle", "Baudouin the_Younger", "Philippe of_Namur"),
+    ("Baudouin of_Hainaut", "Marguerite", "Isabelle", "Baudouin the_Younger", "Yolande", "Philippe of_Namur", "Henri of_Hainaut"),
 ], leader_xy=(2377, 1122), notes="Margaret appears as daughter of Thierry and wife of Baldwin, matching CA's in-law pattern. Philip starts in Flanders so Liege can pass to the Empire."),
 
 "brittany": F([
     M("Geoffroy Plantagenet", "leader", 21, "leader", note="Geoffrey, son of Henry II, b. 23 Sep 1158; marries Constance Jul 1181."),
     M("Raoul of_Fougeres", "notable", 55, G, conf="estimate", note="Raoul II de Fougeres, leading Breton baron."),
     M("Constance", "record", 19, g="female", note="Constance, Duchess of Brittany, b. 1161; betrothed to Geoffrey."),
-], [("Geoffroy Plantagenet", "Constance")], notes="Constance is linked as wife a year early."),
+], [("Geoffroy Plantagenet", "Constance")], notes="GAME DEVICE: Constance was only betrothed in 1180 (married 1181) but is linked as wife."),
 
 "toulouse": F([
     M("Raimon of_Saint-Gilles", "leader", 46, "leader", note="Raymond V, b. 1134."),
@@ -406,7 +428,8 @@ FACTIONS = {
     M("Alberic Taillefer", "family", 22, C, conf="estimate", note="Alberic Taillefer, b. c.1157, d. 1183."),
     M("Constance", "record", 54, g="female", conf="estimate", note="Constance of France, separated 1165."),
     M("Baudouin of_Toulouse", "child", 15, conf="estimate", note="Baldwin, b. 1165."),
-], [("Raimon of_Saint-Gilles", "Constance", "Raimon of_Toulouse", "Alberic Taillefer", "Baudouin of_Toulouse")]),
+    M("Beatritz", "record", 20, g="female", conf="estimate", note="Beatrice of Beziers, Raymond VI's wife (married 1176-79)."),
+], [("Raimon of_Saint-Gilles", "Constance", "Raimon of_Toulouse", "Alberic Taillefer", "Baudouin of_Toulouse"), ("Raimon of_Toulouse", "Beatritz")]),
 
 "novgorod": F([
     M("Mstislav Rostislavich", "leader", 37, "leader", conf="estimate", note="Mstislav the Brave, prince of Novgorod 1179-80, died 13/14 Jun 1180."),
@@ -419,32 +442,34 @@ FACTIONS = {
 ], [
     ("Rostislav Mstislavich", "Rostislavna", "Mstislav Rostislavich", "Davyd Rostislavich", "Ryurik Rostislavich"),
     ("Mstislav Rostislavich", "Glebovna", "Mstislav Mstislavich"),
-], notes="Mstislav dies in June 1180 historically; his brother David is the adult heir."),
+], notes="GAME DIVERGENCE: Mstislav died 14 Jun 1180 and Novgorod installed Vladimir Svyatoslavich (Kyiv tree) on 17 Aug; David is heir here only so the faction survives."),
 
 "almohads": F([
     M("Yusuf ibn_Abd_al-Mumin", "leader", 43, "leader", conf="estimate", note="Caliph Abu Yaqub Yusuf I, b. 1135/38."),
     M("Yaqub ibn_Yusuf", "heir", 20, G, conf="estimate", note="Abu Yusuf Yaqub al-Mansur, b. c.1160."),
     M("Abd_al-Mumin", "dead", 70, dead=17, conf="estimate", note="Abd al-Mu'min, d. 1163."),
-    M("Zaynab", "dead", 50, g="female", dead=20, conf="generic", note="Yusuf's mother is not attested in this data; placeholder."),
-    M("Sahar", "record", 40, g="female", conf="generic", note="Yaqub's mother is not attested in this data; placeholder."),
+    M("Zaynab", "dead", 50, g="female", dead=20, conf="estimate", note="Zaynab bint Musa al-Darir, Yusuf's mother (Bennison); death date unknown, the number is a placeholder."),
+    M("Sahir", "record", 40, g="female", conf="estimate", note="Sahir, Yaqub's mother (Bennison); age estimated.", was="Sahar"),
 ], [
     ("Abd_al-Mumin", "Zaynab", "Yusuf ibn_Abd_al-Mumin"),
-    ("Yusuf ibn_Abd_al-Mumin", "Sahar", "Yaqub ibn_Yusuf"),
+    ("Yusuf ibn_Abd_al-Mumin", "Sahir", "Yaqub ibn_Yusuf"),
 ]),
 
 "abbasids": F([
     M("an-Nasir", "leader", 21, "leader", note="Caliph al-Nasir li-Din Allah, b. 6 Aug 1158; succeeded 30 Mar 1180."),
-    M("Zumurrud", "record", 40, g="female", conf="generic", note="Placeholder consort name; the mother of az-Zahir is not given here."),
-    M("Muhammad az-Zahir", "child", 4, conf="estimate", note="Muhammad (later Caliph al-Zahir), b. 1176."),
-], [("an-Nasir", "Zumurrud", "Muhammad az-Zahir")], notes="Single adult."),
+    M("al-Mustadi", "dead", 38, dead=1, conf="estimate", note="Caliph al-Mustadi, an-Nasir's father, d. 30 Mar 1180 (two weeks before the start)."),
+    M("Zumurrud", "record", 40, g="female", conf="estimate", note="Zumurrud Khatun, an-Nasir's mother, d. 1203."),
+    M("Khatun", "record", 30, g="female", conf="generic", note="az-Zahir's mother is not identified here; placeholder."),
+    M("Muhammad az-Zahir", "child", 5, conf="estimate", note="Muhammad (later Caliph al-Zahir), b. 1174/75 or 1176."),
+], [("al-Mustadi", "Zumurrud", "an-Nasir"), ("an-Nasir", "Khatun", "Muhammad az-Zahir")], notes="Single adult."),
 
 "zengids_aleppo": F([
     M("as-Salih_Ismail", "leader", 17, "leader", note="al-Salih Ismail, b. 1163, d. Dec 1181."),
-    M("Zengi Imad_ad-Din", "notable", 33, C, conf="estimate", note="Imad al-Din Zengi II of Sinjar, cousin; took Aleppo 1181."),
+    M("Zengi Imad_ad-Din", "notable", 33, C, conf="estimate", note="Imad al-Din Zengi II of Sinjar, cousin; received Aleppo by exchange 22 May 1182."),
 ], notes="as-Salih's mother is now Saladin's wife (Ayyubid tree)."),
 
 "zengids_mosul": F([
-    M("Ghazi Sayf_ad-Din", "leader", 31, "leader", note="Sayf al-Din Ghazi II, b. 1149, d. 29 Jun 1180."),
+    M("Ghazi Sayf_ad-Din", "leader", 31, "leader", note="Sayf al-Din Ghazi II, b. 1149, d. 29 Jun 1180. His son Sanjar Shah is not modelled (his mother is unknown)."),
     M("Masud Izz_ad-Din", "heir", 28, G, conf="estimate", note="Izz al-Din Mas'ud, younger brother and successor."),
     M("Mawdud Qutb_ad-Din", "dead", 45, dead=10, conf="estimate", note="Qutb al-Din Mawdud, d. 1170."),
     M("Khatun", "dead", 45, g="female", dead=10, conf="generic", note="Mawdud's wife; placeholder name."),
@@ -463,9 +488,9 @@ FACTIONS = {
 "vladimir": F([
     M("Vsevolod Yurevich", "leader", 25, "leader", note="Vsevolod III Big Nest, Grand Prince of Vladimir 1176-1212, b. 1154."),
     M("Yuri Dolgorukiy", "dead", 67, dead=23, conf="estimate", note="Yuri Dolgorukiy, d. 15 May 1157."),
-    M("Olga", "dead", 40, g="female", dead=20, conf="estimate", note="Vsevolod's mother, a Byzantine princess; name uncertain."),
+    M("Olga", "dead", 40, g="female", dead=15, conf="estimate", note="Vsevolod's mother; alive in 1162, death unknown (the number is a placeholder); name and Byzantine origin uncertain."),
     M("Mariya", "record", 22, g="female", conf="estimate", note="Maria Shvarnovna, Vsevolod's wife."),
-    M("Sbyslava", "child", 2, g="female", conf="estimate", note="Sbyslava, b. 1178."),
+    M("Sbyslava", "child", 1, g="female", conf="estimate", note="Sbyslava, b. 26 Oct 1178 (or 1179)."),
 ], [
     ("Yuri Dolgorukiy", "Olga", "Vsevolod Yurevich"),
     ("Vsevolod Yurevich", "Mariya", "Sbyslava"),
@@ -474,16 +499,16 @@ FACTIONS = {
 "cilicia": F([
     M("Ruben Rubenian", "leader", 35, "leader", note="Roupen III, Lord of Armenian Cilicia 1175-1187, b. 1145."),
     M("Levon Rubenian", "heir", 30, C, note="Leo (Levon II), Roupen's brother and successor, b. 1150; king 1198."),
-    M("Stepane Rubenian", "dead", 50, dead=15, conf="estimate", note="Stephen, their father, d. 1165."),
+    M("Stepane Rubenian", "dead", 50, dead=18, conf="estimate", note="Stephen, their father, d. 1162; age at death estimated."),
     M("Rita", "record", 55, g="female", conf="estimate", note="Rita of Barbaron, their mother."),
 ], [("Stepane Rubenian", "Rita", "Ruben Rubenian", "Levon Rubenian")],
    new_leader=((2924, 879), "SE Bodyguard"), notes="Placed at Anazarba. Roupen married Isabella of Toron in 1181."),
 
 "khwarezm": F([
     M("Tekish Khwarazmshah", "leader", 35, "leader", conf="estimate", note="Ala al-Din Tekish, Khwarazm-Shah 1172-1200; birth estimated."),
-    M("Sultanshah Khwarazmshah", "family", 33, C, conf="estimate", note="Sultan Shah, Tekish's rival brother, ruling in Khurasan."),
+    M("Sultanshah Khwarazmshah", "family", 33, C, conf="estimate", note="Sultan Shah, Tekish's brother. GAME DIVERGENCE: historically his rival ruling in Khurasan, not a loyal general."),
     M("Il-Arslan", "dead", 50, dead=8, conf="estimate", note="Il-Arslan, their father, d. 1172."),
-    M("Terken", "dead", 45, g="female", dead=5, conf="generic", note="Il-Arslan's wife; placeholder (Terken Khatun was Tekish's wife)."),
+    M("Terken", "dead", 45, g="female", dead=6, conf="estimate", note="Terken Khatun, Il-Arslan's wife (a different woman from Tekish's wife of the same title), killed in 1174; age estimated."),
     M("Terken_Khatun", "record", 30, g="female", conf="estimate", note="Terken Khatun of the Qangli, Tekish's wife."),
     M("Muhammad Khwarazmshah", "child", 11, conf="estimate", note="Muhammad II, b. 1169."),
 ], [
@@ -494,7 +519,7 @@ FACTIONS = {
 "iceland": F([
     M("Jon Loftsson", "leader", 56, "leader", note="Jon Loftsson of Oddi, b. 1124, the leading chieftain."),
     M("Saemundur Jonsson", "heir", 26, C, note="Saemundur, b. 1154."),
-    M("Pall Jonsson", "family", 25, C, note="Pall, b. 1155, later bishop of Skalholt."),
+    M("Pall Jonsson", "family", 25, C, note="Pall, b. 1155, later bishop of Skalholt; his whereabouts in April 1180 are not documented."),
     M("Halldora", "record", 50, g="female", conf="estimate", note="Halldora Brandsdottir, Jon's wife (Pall's mother was Ragnheidur)."),
 ], [("Jon Loftsson", "Halldora", "Saemundur Jonsson", "Pall Jonsson")],
    notes="Iceland had no king; the Oddaverjar stand in as the leading house."),

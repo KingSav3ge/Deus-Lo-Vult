@@ -82,10 +82,10 @@ class ApplyTests(unittest.TestCase):
         (self.tmp / "names.txt").write_bytes(names_txt(["Henry", "of_Normandy", "Louis"]))
         (self.tmp / "F.json").write_text(json.dumps(FAMILIES))
 
-    def run_apply(self, out, fam="F.json", strat="descr_strat.txt"):
+    def run_apply(self, out, fam="F.json", strat="descr_strat.txt", extra=()):
         return subprocess.run([sys.executable, str(APPLY), "--families", str(self.tmp / fam),
                                "--strat", str(self.tmp / strat), "--descr-names", str(self.tmp / "descr_names.txt"),
-                               "--names-txt", str(self.tmp / "names.txt"), "--out", str(self.tmp / out)],
+                               "--names-txt", str(self.tmp / "names.txt"), "--out", str(self.tmp / out), *extra],
                               capture_output=True, text=True)
 
     def test_apply_and_validate(self):
@@ -146,6 +146,31 @@ class ApplyTests(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         s = (self.tmp / "out" / "descr_strat.txt").read_text(encoding="latin-1")
         self.assertIn("character\tWilliam Marshal, named character, male, age 33, x 10, y 20", s)
+
+    def test_refresh_rewrites_family_lines_only(self):
+        self.assertEqual(self.run_apply("out").returncode, 0)
+        (self.tmp / "installed.txt").write_bytes((self.tmp / "out" / "descr_strat.txt").read_bytes())
+        fix = json.loads(json.dumps(FAMILIES))
+        m = fix["factions"]["england"]["members"]
+        m[1]["age"] = 23
+        m.append({"name": "Joan", "role": "child", "gender": "female", "age": 14})
+        fix["factions"]["england"]["relatives"][0].append("Joan")
+        (self.tmp / "fix.json").write_text(json.dumps(fix))
+        r = self.run_apply("out2", fam="fix.json", strat="installed.txt", extra=["--refresh"])
+        self.assertEqual(r.returncode, 0, r.stderr)
+        s = (self.tmp / "out2" / "descr_strat.txt").read_text(encoding="latin-1")
+        self.assertIn("character\tRichard Plantagenet, named character, male, heir, age 23, x 11, y 21", s)
+        self.assertEqual(s.count("character_record\tEleanor"), 1)
+        self.assertIn("character_record\tJoan, female, age 14, alive, never_a_leader", s)
+        self.assertEqual(s.count("relative\t"), 1)
+        self.assertIn("John Plantagenet, Joan, end", s)
+        self.assertLess(s.index("relative\t"), s.index("faction france"))
+        # refresh never adds map characters
+        fix["factions"]["england"]["members"].append({"name": "Hugh Bigod", "role": "notable", "age": 40, "place": "general"})
+        (self.tmp / "fix2.json").write_text(json.dumps(fix))
+        r = self.run_apply("out3", fam="fix2.json", strat="installed.txt", extra=["--refresh"])
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("Hugh Bigod", r.stderr)
 
 
 if __name__ == "__main__":

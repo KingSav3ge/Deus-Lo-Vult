@@ -254,6 +254,92 @@ def apply_strat(text: str, families: dict, overrides: dict):
     return "\n".join(lines), report
 
 
+def apply_strat_refresh(text: str, families: dict):
+    """Re-apply corrected data to factions that already carry family lines.
+
+    Removes the faction's character_record and relative lines and writes them
+    again from the data. On-map members must already exist as named
+    characters (matched by name, or by the member's 'was' name); only their
+    name and age change. Position, army, flags and placement are kept, so no
+    character is created, moved or removed on the map.
+    """
+    lines = text.split("\n")
+    spans = faction_spans(lines)
+    report = {}
+    drop = set()
+    replaces = {}
+    inserts = []
+    for fac, spec in families.items():
+        need(fac in spans, f"{fac}: no faction block in descr_strat")
+        s, e = spans[fac]
+        old = [j for j in range(s, e) if lines[j].startswith(("character_record", "relative"))]
+        has_rec = any(m["role"] in ROLES_RECORD for m in spec["members"]) or spec.get("relatives")
+        need(old or not has_rec, f"{fac}: no family lines yet; use a normal apply, not --refresh")
+        drop.update(old)
+        blocks = [b for b in char_blocks(lines, s, e) if b["kind"] == "named character"]
+        by_name = {}
+        for b in blocks:
+            by_name.setdefault(b["name"], []).append(b)
+        summary, records = [], []
+        members = spec["members"]
+        for m in members:
+            split_name(m["name"])
+            role = m["role"]
+            if role in ROLES_ON_MAP:
+                need(m["age"] >= 16, f"{fac}: {m['name']} is under 16 and cannot stay on the map")
+                cand = by_name.get(m["name"], []) or by_name.get(m.get("was", ""), [])
+                need(len(cand) == 1, f"{fac}: on-map member {m['name']} matched {len(cand)} named characters; --refresh never adds or removes map characters")
+                b = cand[0]
+                line = lines[b["line"]]
+                new = re.sub(r"^character\s+[^,]+,", f"character\t{m['name']},", line, count=1)
+                new = re.sub(r"\bage\s+\d+", f"age {m['age']}", new, count=1)
+                if new != line:
+                    replaces[b["line"]] = new
+                    summary.append(f"{role} {m['name']}: {line.split(',')[0].split(None, 1)[1]} -> name/age updated")
+            elif role in ROLES_RECORD:
+                g = m.get("gender", "male")
+                need(g in ("male", "female"), f"{fac}: bad gender for {m['name']}")
+                if role == "dead":
+                    need(isinstance(m.get("dead_years"), int) and m["dead_years"] >= 1, f"{fac}: {m['name']} needs dead_years >= 1")
+                state = f"dead {m['dead_years']}" if role == "dead" else "alive"
+                records.append(f"character_record\t{m['name']}, {g}, age {m['age']}, {state}, never_a_leader")
+            else:
+                raise Refusal(f"{fac}: unknown role {role!r} for {m['name']}")
+        names = [m["name"] for m in members]
+        dup = {n for n in names if names.count(n) > 1}
+        need(not dup, f"{fac}: duplicate member names {sorted(dup)}")
+        known = {m["name"]: m for m in members}
+        rel_lines = []
+        for rel in spec.get("relatives", []):
+            need(len(rel) >= 2, f"{fac}: relative line needs at least a father and a spouse: {rel}")
+            for n in rel:
+                need(n in known, f"{fac}: relative name {n!r} is not a member in the data")
+            need(known[rel[0]].get("gender", "male") == "male", f"{fac}: relative father {rel[0]} must be male")
+            need(known[rel[1]].get("gender") == "female", f"{fac}: relative spouse {rel[1]} must be female")
+            rel_lines.append("relative\t" + ", ".join(rel) + ", end")
+        if old:
+            inserts.append((old[0], records + rel_lines))
+        summary.append(f"records/relatives rewritten: {len(old)} lines -> {len(records) + len(rel_lines)}")
+        report[fac] = summary
+    for i, new in replaces.items():
+        lines[i] = new
+    for idx, new in sorted(inserts, key=lambda t: t[0], reverse=True):
+        lines[idx:idx] = [("\0", l) for l in new]
+    # drop old family lines (indices shifted by inserts: rebuild by identity)
+    out = []
+    k = 0
+    for l in lines:
+        if isinstance(l, tuple):
+            out.append(l[1])
+            continue
+        if k in drop:
+            k += 1
+            continue
+        out.append(l)
+        k += 1
+    return "\n".join(out), report
+
+
 # ----------------------------------------------------------------- names files
 NAMES_FAC = re.compile(r"^faction:\s*(\S+)\s*$")
 SECTION = re.compile(r"^\s*(characters|surnames|women|settlements)\s*$")
@@ -329,6 +415,7 @@ def main(argv=None):
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--only", nargs="*", help="limit to these factions")
     ap.add_argument("--skip", nargs="*", default=[], help="leave these factions out (for example dormant slots whose settlements are not yet handed over)")
+    ap.add_argument("--refresh", action="store_true", help="rewrite family lines of factions that already have them (corrections); never adds, moves or removes map characters")
     a = ap.parse_args(argv)
     try:
         need(not a.out.exists(), f"output directory {a.out} exists; choose a new one")
@@ -343,7 +430,7 @@ def main(argv=None):
         need(b"\r\n" not in strat_raw or strat_raw.count(b"\r\n") == strat_raw.count(b"\n"), "descr_strat mixes line endings")
         crlf = b"\r\n" in strat_raw
         text = strat_raw.decode("latin-1").replace("\r\n", "\n")
-        new_text, report = apply_strat(text, fams, overrides)
+        new_text, report = (apply_strat_refresh(text, fams) if a.refresh else apply_strat(text, fams, overrides))
         if crlf:
             new_text = new_text.replace("\n", "\r\n")
         wanted = {}
@@ -380,6 +467,7 @@ def main(argv=None):
             "tool": "campaigns/royal-families-1180/apply_royal_families.py",
             "families_sha256": sha(a.families.read_bytes()),
             "factions_applied": sorted(fams),
+            "mode": "refresh" if a.refresh else "apply",
             "files": {k: {"input": str(p), "input_sha256": sha(raw), "output_sha256": sha((a.out / k).read_bytes())}
                       for k, (p, raw) in outs.items()},
             "strat_changes": report,

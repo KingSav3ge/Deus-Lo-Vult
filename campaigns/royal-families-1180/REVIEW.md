@@ -5,12 +5,13 @@ Generated from FAMILIES.json by build_families.py. Ages as of 14 April 1180. 'es
 ## byzantine_empire
 
 - **Manouil Komnenos**, Ruler, age 61. Manuel I, b. 28 Nov 1118; died 24 Sep 1180.
-- **Renier Monferratos**, Heir (on map), age 17. Renier of Montferrat, b. 1162, married Maria Porphyrogenita Feb 1180 and made Caesar; adult heir so the empire survives Manuel. Historically Alexios II succeeded under regency.
+- **Renier Monferratos**, Heir (on map), age 17. Renier of Montferrat, b. 1162, married Maria Porphyrogenita Feb 1180 and made Caesar. GAME DIVERGENCE: he is heir only because the engine needs an adult; historically co-emperor Alexios II succeeded on 24 Sep 1180 under regency.
 - **Andronikos Kontostephanos**, Notable (on map), age 48 (est.). Megas doux, Manuel's leading admiral and general; b. c.1132.
 - **Ioannis Komnenos**, Deceased (link only), age 55, died 37 yrs ago. John II, Manuel's father, d. 1143.
 - **Eirini**, Deceased (link only), age 46, died 46 yrs ago. Piroska/Eirene of Hungary, d. 1134.
 - **Maria**, Off map, age 35. Maria of Antioch, empress, b. 1145.
-- **Aleksios Komnenos**, Child (off map), age 10. Alexios II, b. 14 Sep 1169, co-emperor; married Agnes-Anna of France 2 Mar 1180 (she is 9 and omitted).
+- **Aleksios Komnenos**, Child (off map), age 10. Alexios II, b. 14 Sep 1169, co-emperor already; married Agnes-Anna of France 2 Mar 1180.
+- **Anna**, Off map, age 9 (est.). Agnes-Anna of France, b. 1171, daughter of Louis VII; married Alexios II 2 Mar 1180 (before the start).
 - **Maria Porfyrogenniti**, Off map, age 27. Maria Komnene, b. 1152, Manuel's daughter by Bertha-Eirene.
 
 Note: Fixes the open succession bug: Manuel no longer leaves an empty family. Maria Porphyrogenita was Manuel's daughter by his first wife, not by Maria of Antioch; the engine allows one wife per father line.
@@ -38,12 +39,13 @@ Note: Geoffrey (b. 1158) leads Brittany. Married daughters are with their husban
 - **Adele**, Off map, age 40 (est.). Adela of Champagne, queen, b. c.1140.
 - **Philippe Capet**, Child (off map), age 14. Philip II, b. 21 Aug 1165, crowned co-king 1 Nov 1179; marries Isabella of Hainaut 28 Apr 1180. Comes of age Aug 1181.
 
-Note: Philip is 14, so an uncle holds the crown if Louis dies before Philip turns 16. No explicit heir is set so the engine picks the eldest adult.
+Note: GAME DIVERGENCE: Philip was already crowned junior king (1 Nov 1179), but he is 14 and off map, so an adult uncle takes the crown if Louis dies before Aug 1181. Historically Philip simply continued as king.
 
 ## holy_roman_empire
 
 - **Friedrich Barbarossa**, Ruler, age 57. Frederick I, b. Dec 1122.
-- **Konrad von Staufen**, Family (on map), age 45 (est.). Conrad, Count Palatine of the Rhine, Frederick's half-brother, b. c.1135.
+- **Konrad von Staufen**, Family (on map), age 45 (est.). Conrad, Count Palatine of the Rhine, Frederick's half-brother, b. c.1135. His adult son Gottfried (by his first wife) is not modelled.
+- **Irmgard**, Off map, age 40 (est.). Irmgard of Henneberg, Conrad's second wife.
 - **Otto von Wittelsbach**, Notable (on map), age 63 (est.). Otto of Wittelsbach, b. c.1117, enfeoffed with Bavaria Sep 1180.
 - **Bernhard von Anhalt**, Notable (on map), age 40. Bernhard of Anhalt, b. 1140, enfeoffed with Saxony Apr 1180.
 - **Friedrich der Einaeugige**, Deceased (link only), age 57, died 33 yrs ago (est.). Frederick II of Swabia, d. 1147.
@@ -55,12 +57,12 @@ Note: Philip is 14, so an uncle holds the crown if Louis dies before Philip turn
 - **Konrad von Rothenburg**, Child (off map), age 8. Conrad, b. Feb 1172.
 - **Philipp von Schwaben**, Child (off map), age 3 (est.). Philip of Swabia, b. 1177.
 
-Note: Conrad's mother was Agnes of Saarbruecken, not Judith (one wife per father line). Henry the Lion, deposed Jan 1180, is not modelled.
+Note: Conrad's mother was Agnes of Saarbruecken, not Judith (one wife per father line). Henry VI was elected and crowned king in 1169 and comes of age in Nov 1181. Henry the Lion, outlawed Jan 1180 but still fighting into 1181, is a rival, not a family member, and is not modelled here.
 
 ## hungary
 
 - **Bela Arpad**, Ruler, age 32 (est.). Bela III, b. c.1148.
-- **Geza Arpad**, Family (on map), age 28 (est.). Geza, Bela's brother, b. after 1150; imprisoned by Bela 1177-1189.
+- **Geza Arpad**, Family (on map), age 28 (est.). Geza, Bela's brother, b. after 1150. GAME DIVERGENCE: historically Bela's prisoner (released 1189); kept on the map so Hungary has a second adult.
 - **Geza II**, Deceased (link only), age 32, died 18 yrs ago. Geza II, d. 31 May 1162.
 - **Eufrozina**, Off map, age 50 (est.). Euphrosyne of Kiev, queen mother, b. c.1130.
 - **Agnes**, Off map, age 26 (est.). Agnes (Anna) of Antioch, queen, b. 1154.
@@ -71,6 +73,7 @@ Note: Conrad's mother was Agnes of Saarbruecken, not Judith (one wife per father
 
 - **Guglielmo of Hauteville**, Ruler, age 26. William II, b. Dec 1153.
 - **Tancredi of Lecce**, Family (on map), age 42 (est.). Tancred of Lecce, b. c.1138, William's cousin; king 1189.
+- **Sibilla**, Off map, age 27 (est.). Sibylla of Acerra (d'Aquino), Tancred's wife, married a few years after 1170.
 - **Margaritone of Brindisi**, Notable (on map), age 31 (est.). Margaritus of Brindisi, admiral, b. c.1149.
 - **Ruggero of Sicily**, Deceased (link only), age 58, died 26 yrs ago. Roger II, d. 26 Feb 1154.
 - **Elvira**, Deceased (link only), age 35, died 45 yrs ago (est.). Elvira of Castile, d. 1135.
@@ -78,10 +81,10 @@ Note: Conrad's mother was Agnes of Saarbruecken, not Judith (one wife per father
 - **Guglielmo the Bad**, Deceased (link only), age 46, died 14 yrs ago (est.). William I, d. 7 May 1166.
 - **Margherita**, Off map, age 45 (est.). Margaret of Navarre, queen mother, b. c.1135.
 - **Costanza**, Off map, age 25. Constance, Roger II's daughter, b. 2 Nov 1154; marries Henry VI 1186.
-- **Emma**, Deceased (link only), age 30, died 30 yrs ago (est.). Emma of Lecce, Tancred's mother; death date unknown.
+- **Gemma**, Deceased (link only), age 30, died 30 yrs ago (generic). Tancred's mother is unnamed in the sources (the abbess Emma was his aunt); placeholder name, invented death date.
 - **Giovanna**, Off map, age 14. Joan of England, queen, b. Oct 1165, married 1177.
 
-Note: Constance's mother was Beatrice of Rethel, not Elvira. Tancred was illegitimate.
+Note: Constance's mother was Beatrice of Rethel (alive until 31 Mar 1185), not Elvira; one wife per father line. Tancred was illegitimate.
 
 ## aragon
 
@@ -100,14 +103,17 @@ Note: Constance's mother was Beatrice of Rethel, not Elvira. Tancred was illegit
 - **Diego Lopez de Haro**, Notable (on map), age 28 (est.). Diego Lopez II de Haro, b. c.1152.
 - **Leonor**, Off map, age 17. Eleanor of England, queen, b. 13 Oct 1162.
 
-Note: Alfonso had no adult male kin in 1180; two leading magnates stand in as adopted members so Castile cannot die with him.
+Note: Alfonso had no adult male kin inside Castile (his uncle Ferdinand II ruled Leon). GAME DEVICE: two leading magnates are adopted members so Castile cannot die with him; the adoption is fictional.
 
 ## leon
 
 - **Fernando of Leon**, Ruler, age 42 (est.). Ferdinand II, b. 1137; widowed 7 Feb 1180.
 - **Fernando Rodriguez de Castro**, Notable (on map), age 55 (est.). Fernando Rodriguez de Castro 'el Castellano', d. 1185.
-- **Urraca**, Off map, age 31 (est.). Urraca of Portugal, b. c.1148/51; marriage annulled 1175.
-- **Alfonso of Leon**, Child (off map), age 8. Alfonso IX, b. 15 Aug 1171.
+- **Teresa**, Deceased (link only), age 30, died 1 yrs ago (est.). Teresa Fernandez de Traba, Ferdinand's second wife, d. 7 Feb 1180 (two months before the start).
+- **Alfonso of Leon**, Child (off map), age 8. Alfonso IX, b. 15 Aug 1171, son of Urraca of Portugal (marriage annulled 1175).
+- **Fernando Fernandez**, Child (off map), age 1. Fernando, son of Ferdinand and Teresa, b. 1178, d. 1187.
+
+Note: The line shows his last wife; Alfonso IX's mother was Urraca of Portugal (one wife per father line).
 
 ## portugal
 
@@ -116,22 +122,23 @@ Note: Alfonso had no adult male kin in 1180; two leading magnates stand in as ad
 - **Mafalda**, Deceased (link only), age 32, died 22 yrs ago (est.). Mafalda of Savoy, d. 1157/58.
 - **Teresa**, Off map, age 23 (est.). Teresa (Matilda), b. 1157; marries Philip of Flanders 1184.
 - **Dulce**, Off map, age 20 (est.). Dulce of Aragon, b. 1160, Sancho's wife.
+- **Tareja**, Child (off map), age 4 (est.). Teresa, Sancho and Dulce's daughter, b. c.1176 (Tareja here to keep her apart from her aunt Teresa).
 
 Note: The leader stands in the field; Sancho starts in Lisbon.
 
 ## navarre
 
 - **Sancho the Wise**, Ruler, age 47. Sancho VI, b. 21 Apr 1132.
-- **Sancho the Strong**, Heir (on map), age 25. Sancho VII, b. 17 Apr 1154.
-- **Fernando of Navarre**, Family (on map), age 20 (est.). Ferdinand, Sancho VI's son, d. 1207; birth estimated.
-- **Sancha**, Deceased (link only), age 40, died 1 yrs ago (est.). Sancha of Castile, d. Aug 1179.
+- **Sancho the Strong**, Heir (on map), age 25 (est.). Sancho VII, b. 17 Apr 1154 in the older chronology. HOLD: Salazar y Acha (2021) puts his birth c.1170, which would make him a child.
+- **Fernando of Navarre**, Family (on map), age 20 (est.). Ferdinand, Sancho VI's son, d. 1207. HOLD: Salazar y Acha puts his birth c.1172.
+- **Sancha**, Deceased (link only), age 40, died 1 yrs ago (est.). Sancha of Castile, d. Aug 1179 (some records say 1177).
 - **Berenguela**, Off map, age 15 (est.). Berengaria, b. c.1165.
 - **Blanca**, Child (off map), age 3 (est.). Blanche, b. c.1177.
 
 ## scotland
 
 - **William Dunkeld**, Ruler, age 37 (est.). William I the Lion, b. c.1142; unmarried until 1186.
-- **David Dunkeld**, Heir (on map), age 27 (est.). David, Earl of Huntingdon, b. 1152.
+- **David Dunkeld**, Heir (on map), age 27 (est.). David, b. 1152; later Earl of Huntingdon again (forfeited 1174, restored 1185).
 - **Henry of Northumbria**, Deceased (link only), age 38, died 28 yrs ago (est.). Henry, Earl of Northumbria, d. 1152.
 - **Ada**, Deceased (link only), age 58, died 2 yrs ago (est.). Ada de Warenne, d. 1178.
 
@@ -142,7 +149,8 @@ Note: William starts in Edinburgh (Lothian) so Lerwick can pass to Norway.
 - **Rhys ap Gruffydd**, Ruler, age 48. The Lord Rhys of Deheubarth, b. 1132.
 - **Gruffydd ap Rhys**, Heir (on map), age 28 (est.). Gruffydd ap Rhys, Rhys's chosen heir; birth estimated.
 - **Hywel Sais**, Family (on map), age 30 (est.). Hywel Sais, son of Rhys; birth estimated.
-- **Dafydd ab Owain**, Notable (on map), age 35 (est.). Dafydd ab Owain, ruler of Gwynedd, b. c.1145.
+- **Dafydd ab Owain**, Notable (on map), age 35 (est.). Dafydd ab Owain, ruler of eastern Gwynedd (Rhodri held the west), b. c.1145. An ally under the Welsh umbrella faction, not Rhys's subject.
+- **Emma**, Off map, age 40 (est.). Emma of Anjou, Henry II's half-sister, Dafydd's wife from 1174.
 - **Gwenllian**, Off map, age 40 (est.). Gwenllian ferch Madog of Powys, Rhys's wife.
 
 Note: Gwenllian was not the mother of all Rhys's sons.
@@ -151,12 +159,12 @@ Note: Gwenllian was not the mother of all Rhys's sons.
 
 - **Ruaidhri Ua Conchobhair**, Ruler, age 64 (est.). Rory O'Connor, High King, b. c.1116; abdicated 1183.
 - **Conchobhar Maenmaige**, Heir (on map), age 30 (est.). Conchobar Maenmaige, Rory's son; birth estimated.
-- **Cathal Crobhdhearg**, Family (on map), age 27 (est.). Cathal Crobderg, Rory's half-brother, b. 1153.
-- **Domhnall Ua Briain**, Notable (on map), age 40 (est.). Domnall Mor Ua Briain, King of Thomond.
-- **Diarmaid Mac Carthaigh**, Notable (on map), age 50 (est.). Diarmait Mac Carthaig, King of Desmond.
+- **Cathal Crobhdhearg**, Family (on map), age 29 (est.). Cathal Crobderg, Rory's half-brother, b. c.1150/51, son of Derbforgaill.
+- **Domhnall Ua Briain**, Notable (on map), age 40 (est.). Domnall Mor Ua Briain, King of Thomond in his own right; an umbrella-faction ally, not kin.
+- **Diarmaid Mac Carthaigh**, Notable (on map), age 50 (est.). Diarmait Mac Carthaig, King of Desmond in his own right; an umbrella-faction ally, not kin.
 - **Toirdhealbhach Ua Conchobhair**, Deceased (link only), age 68, died 24 yrs ago. Turlough O'Connor, d. 1156.
-- **Tailtiu**, Deceased (link only), age 50, died 30 yrs ago (est.). Tailtiu, Turlough's wife; Cathal's mother was another woman.
-- **Dubhchobhlaigh**, Off map, age 50 (generic). Consort name not attested; Rory had several wives.
+- **Caillech De**, Deceased (link only), age 50, died 30 yrs ago (est.). Caillech De, Rory's mother; death date unknown (the number is a placeholder). Cathal's mother was Derbforgaill.
+- **Dubhchobhlaigh**, Off map, age 50 (est.). HOLD: the DIB names a wife of Rory Dubhchobhlaigh; the Four Masters give that patronymic to Turlough's wife, d. 1168. Kept as Rory's wife.
 
 Note: Rory starts in Connacht, his own kingdom, so Dublin can pass to England.
 
@@ -168,6 +176,8 @@ Note: Rory starts in Connacht, his own kingdom, so Dublin can pass to England.
 - **Esbern Snare**, Notable (on map), age 53 (est.). Esbern Snare, Absalon's brother, b. c.1127.
 - **Sofia**, Off map, age 39 (est.). Sophia of Minsk, queen, b. c.1141.
 - **Valdemar Sejr**, Child (off map), age 9. Valdemar II, b. 28 Jun 1170.
+- **Ingeborg**, Child (off map), age 5 (est.). Ingeborg, b. c.1175; marries Philip II of France 1193.
+- **Gertrud**, Off map, age 25 (est.). Gertrud of Saxony, Henry the Lion's daughter, Knud's wife from 1177.
 
 ## norway
 
@@ -176,21 +186,21 @@ Note: Rory starts in Connacht, his own kingdom, so Dublin can pass to England.
 - **Erling Skakke**, Deceased (link only), age 64, died 1 yrs ago (est.). Erling Skakke, Magnus's father and regent, killed 19 Jun 1179.
 - **Kristin**, Deceased (link only), age 45, died 2 yrs ago (est.). Kristin Sigurdsdatter, d. 1178.
 
-Note: Sverre Sigurdsson (Birkebeiner pretender) is not modelled here.
+Note: Sverre Sigurdsson already claimed the crown and held Trondelag after 1179; he is a rival, not family, and is not modelled in this household.
 
 ## sweden
 
-- **Knut Eriksson**, Ruler, age 32 (est.). Knut I, b. before 1150; king 1173-1195/96.
+- **Knut Eriksson**, Ruler, age 32 (est.). Knut I, b. before 1150; king from 1167 (secure from 1172/73) to 1195/96.
 - **Birger Brosa**, Notable (on map), age 40 (est.). Birger Brosa, jarl 1174-1202.
 - **Erik the Saint**, Deceased (link only), age 40, died 20 yrs ago (est.). Erik IX, d. 18 May 1160.
 - **Kristina**, Deceased (link only), age 50, died 10 yrs ago (est.). Christina Bjornsdotter; death date unknown.
-- **Cecilia**, Off map, age 25 (est.). Cecilia Johansdotter (name traditional), queen.
+- **Cecilia**, Off map, age 25 (est.). Queen; her name is unknown, Cecilia Johansdotter is traditional.
 
 ## poland
 
 - **Kazimierz the Just**, Ruler, age 42. Casimir II, b. 1138; High Duke since 1177.
-- **Mieszko the Old**, Family (on map), age 54 (est.). Mieszko III, Casimir's deposed elder brother, b. c.1126.
-- **Odon Piast**, Family (on map), age 30 (est.). Odon, Mieszko's son, b. c.1149/59.
+- **Mieszko the Old**, Family (on map), age 54 (est.). Mieszko III, Casimir's deposed elder brother, b. c.1126. GAME DIVERGENCE: historically in exile and opposed to Casimir; his second wife Eudoxia is not modelled.
+- **Odon Piast**, Family (on map), age 30 (est.). Odon, Mieszko's son, b. c.1149/59; historically opposed his father.
 - **Boleslaw Wrymouth**, Deceased (link only), age 52, died 42 yrs ago. Boleslaw III, d. 28 Oct 1138.
 - **Salomea**, Deceased (link only), age 45, died 36 yrs ago (est.). Salomea of Berg, d. 1144.
 - **Elzbieta**, Deceased (link only), age 25, died 25 yrs ago (est.). Elisabeth of Hungary, Mieszko's first wife, d. c.1155.
@@ -199,7 +209,8 @@ Note: Sverre Sigurdsson (Birkebeiner pretender) is not modelled here.
 ## bohemia
 
 - **Bedrich Premyslid**, Ruler, age 38 (est.). Duke Frederick, b. c.1142, restored 1178.
-- **Premysl Otakar**, Family (on map), age 25 (est.). Ottokar I, Frederick's half-brother, b. c.1155.
+- **Premysl Otakar**, Family (on map), age 25 (est.). Ottokar I, Frederick's half-brother, b. c.1155. HOLD: the Czech National Archives use c.1165, which would make him about 15.
+- **Adleta**, Off map, age 20 (est.). Adleta (Adela) of Meissen, Ottokar's wife from c.1178.
 - **Vladislav Jindrich**, Family (on map), age 20 (est.). Vladislaus Henry, half-brother, b. c.1160.
 - **Konrad Ota**, Notable (on map), age 44 (est.). Conrad III Otto of Znojmo, b. c.1136; duke 1189.
 - **Vladislav II**, Deceased (link only), age 64, died 6 yrs ago (est.). Vladislaus II, d. 18 Jan 1174.
@@ -211,10 +222,10 @@ Note: Frederick's mother was Gertrude of Babenberg, not Judith.
 ## serbia
 
 - **Stefan Nemanja**, Ruler, age 66 (est.). Grand Prince Stefan Nemanja, b. c.1113/14.
-- **Miroslav Zavidovic**, Family (on map), age 55 (est.). Miroslav, Prince of Hum, Nemanja's brother.
-- **Stracimir Zavidovic**, Family (on map), age 55 (est.). Stracimir, Nemanja's brother.
+- **Miroslav Zavidovic**, Family (on map), age 68 (est.). Miroslav, Prince of Hum, Nemanja's elder brother (Nemanja was the youngest); exact birth unknown.
+- **Stracimir Zavidovic**, Family (on map), age 67 (est.). Stracimir, Nemanja's elder brother; exact birth unknown.
 - **Zavida**, Deceased (link only), age 60, died 40 yrs ago (est.). Zavida, Nemanja's father.
-- **Zavidina**, Deceased (link only), age 60, died 40 yrs ago (generic). Zavida's wife is not attested; placeholder name.
+- **Zavidina**, Deceased (link only), age 60, died 40 yrs ago (generic). Zavida's wife is not attested; invented placeholder name and date.
 - **Ana**, Off map, age 50 (est.). Ana, Nemanja's wife.
 - **Vukan Nemanjic**, Child (off map), age 15 (est.). Vukan, b. 1160s.
 - **Stefan Nemanjic**, Child (off map), age 15 (est.). Stefan the First-Crowned, b. c.1165.
@@ -222,9 +233,9 @@ Note: Frederick's mother was Gertrude of Babenberg, not Judith.
 
 ## bosnia
 
-- **Kulin Ban**, Ruler, age 40 (est.). Ban Kulin, ruled 1180-1204; birth unknown.
+- **Kulin Ban**, Ruler, age 40 (est.). Ban Kulin, first securely attested autumn 1180, ruled to 1204; birth unknown.
 - **Vojislava**, Off map, age 35 (est.). Vojislava, Kulin's wife.
-- **Stefan Kulinic**, Child (off map), age 8 (est.). Stefan, Kulin's son and successor; birth unknown.
+- **Stefan Kulinic**, Child (off map), age 8 (est.). Kulin's son; identifying him with the later Ban Stjepan is a hypothesis; birth unknown.
 
 Note: No adult kinsman is documented; Bosnia still has a single adult.
 
@@ -234,13 +245,13 @@ Note: No adult kinsman is documented; Bosnia still has a single adult.
 - **Burdukhan**, Off map, age 45 (est.). Burdukhan of Alania, queen.
 - **Tamar**, Off map, age 20 (est.). Tamar, b. c.1160, co-ruler since 1178 (women cannot lead in this engine).
 
-Note: No adult male Bagrationi survived in 1180 (Demna was blinded in 1177). Single adult; a magnate notable could be added once researched.
+Note: Tamar is co-ruler but women cannot lead in this engine. No second adult man is in this roster yet; Georgia has a single adult. David Soslan married Tamar only in 1189.
 
 ## rum
 
 - **Kilij Arslan**, Ruler, age 67 (est.). Kilij Arslan II, b. c.1113.
-- **Malikshah ibn Kilij Arslan**, Heir (on map), age 35 (est.). Qutb al-Din Malikshah, lord of Sivas; birth estimated.
-- **Suleimanshah ibn Kilij Arslan**, Family (on map), age 30 (est.). Rukn al-Din Suleiman II, lord of Tokat; birth estimated.
+- **Malikshah ibn Kilij Arslan**, Heir (on map), age 35 (est.). Qutb al-Din Malikshah, eldest son; birth estimated. His appanage (Sivas) is attested from 1181; the partition is probably 1184-85.
+- **Suleimanshah ibn Kilij Arslan**, Family (on map), age 30 (est.). Rukn al-Din Suleiman II; birth estimated. Tokat came with the later partition.
 - **Khatun**, Off map, age 50 (generic). Consort not attested by name; placeholder.
 - **Kaykhusraw ibn Kilij Arslan**, Child (off map), age 15 (est.). Kaykhusraw I, the youngest son, b. c.1164-69.
 
@@ -251,16 +262,17 @@ Note: No adult male Bagrationi survived in 1180 (Demna was blinded in 1177). Sin
 - **Turan-Shah**, Family (on map), age 45 (est.). Turan-Shah, Saladin's brother, died 27 Jun 1180 in Alexandria.
 - **Taqi ad-Din**, Family (on map), age 35 (est.). Taqi al-Din Umar, Saladin's nephew, lord of Hama.
 - **Farrukh-Shah**, Family (on map), age 35 (est.). Farrukh-Shah, Saladin's nephew, governor of Damascus.
-- **Najm ad-Din**, Deceased (link only), age 60, died 7 yrs ago (est.). Najm al-Din Ayyub, d. 1173.
-- **Sitt al-Sham**, Deceased (link only), age 50, died 20 yrs ago (generic). Ayyub's wife is not attested by name; placeholder (Sitt al-Sham was actually his daughter's name).
-- **Shahanshah**, Deceased (link only), age 30, died 32 yrs ago (est.). Nur al-Dawla Shahanshah, killed 1148, father of Taqi al-Din and Farrukh-Shah.
+- **Najm ad-Din**, Deceased (link only), age 73, died 7 yrs ago (est.). Najm al-Din Ayyub, d. 1173; birth unknown, c.1100 chosen so his eldest son is not born to a child.
+- **Khatun**, Deceased (link only), age 60, died 20 yrs ago (generic). Ayyub's wife is not named in this data; placeholder name and invented death date.
+- **Sitt al-Sham**, Off map, age 35 (est.). Sitt al-Sham, Saladin's sister, patron in Damascus, d. 1219/20; birth estimated.
+- **Shahanshah**, Deceased (link only), age 28, died 32 yrs ago (est.). Nur al-Dawla Shahanshah, Ayyub's eldest son, killed 1148; birth c.1120 estimated.
 - **Ismat ad-Din**, Off map, age 40 (est.). Ismat al-Din Khatun, Nur al-Din's widow, married Saladin 1176.
-- **Sitt al-Mulk**, Deceased (link only), age 30, died 20 yrs ago (generic). Shahanshah's wife is not attested; placeholder.
+- **Khutlu Khayr**, Off map, age 55 (est.). Khutlu-Khayr, Farrukh-Shah's mother, outlived him; Taqi al-Din was his half-brother by another mother.
 - **al-Afdal**, Child (off map), age 10 (est.). al-Afdal Ali, b. 1169/70.
 - **al-Aziz**, Child (off map), age 8 (est.). al-Aziz Uthman, b. 1171/72.
 - **az-Zahir**, Child (off map), age 7 (est.). al-Zahir Ghazi, b. 1172/73.
 
-Note: Ismat al-Din was not the mother of Saladin's sons. Shahanshah is listed as a dead son of Ayyub in the same line.
+Note: Ismat al-Din was not the mother of Saladin's sons. Whether she was al-Salih of Aleppo's mother is disputed (HOLD). Turan-Shah dies 27 Jun 1180.
 
 ## jerusalem
 
@@ -268,6 +280,7 @@ Note: Ismat al-Din was not the mother of Saladin's sons. Shahanshah is listed as
 - **Guy of Lusignan**, Notable (on map), age 30 (est.). Guy of Lusignan, b. c.1150; married Sibylla around Easter (20 Apr) 1180.
 - **Renaud of Chatillon**, Notable (on map), age 55 (est.). Reynald of Chatillon, lord of Oultrejordain, b. c.1125.
 - **Balian of Ibelin**, Notable (on map), age 37 (est.). Balian of Ibelin, b. c.1143.
+- **Maria Komnene**, Off map, age 26 (est.). Maria Komnene, Amalric's widow and Isabella's mother, Balian's wife from 1177.
 - **Joscelin of Courtenay**, Notable (on map), age 40 (est.). Joscelin III of Courtenay, seneschal, the king's uncle.
 - **Amaury of Jerusalem**, Deceased (link only), age 38, died 6 yrs ago. Amalric I, d. 11 Jul 1174.
 - **Agnes**, Off map, age 44 (est.). Agnes of Courtenay, the king's mother.
@@ -276,7 +289,7 @@ Note: Ismat al-Din was not the mother of Saladin's sons. Shahanshah is listed as
 - **Guillaume Longue-Epee**, Deceased (link only), age 30, died 3 yrs ago (est.). William Longsword of Montferrat, d. 1177.
 - **Baudouin of Montferrat**, Child (off map), age 2 (est.). Baldwin V, b. 1177.
 
-Note: Guy is an unlinked notable because Sibylla can appear as wife in only one relative line; her first husband carries Baldwin V.
+Note: HOLD: whether Guy and Sibylla were already married on 14 April is unsettled. Guy is an unlinked notable because Sibylla can appear as wife in only one relative line; her first husband carries Baldwin V.
 
 ## tripoli
 
@@ -287,15 +300,16 @@ Note: Guy is an unlinked notable because Sibylla can appear as wife in only one 
 ## antioch
 
 - **Bohemond the Stammerer**, Ruler, age 32 (est.). Bohemond III, b. c.1148.
-- **Orgueilleuse**, Deceased (link only), age 25, died 5 yrs ago (est.). Orgueilleuse of Harenc, d. c.1175.
+- **Orgueilleuse**, Deceased (link only), age 25, died 5 yrs ago (est.). Orgueilleuse of Harenc, d. c.1175, mother of his sons.
+- **Theodora**, Off map, age 25 (est.). Theodora Komnene, Bohemond's wife in 1180; he repudiates her after Manuel's death.
 - **Raymond of Antioch**, Child (off map), age 11 (est.). Raymond IV, b. c.1169.
 - **Bohemond of Antioch**, Child (off map), age 8 (est.). Bohemond IV, b. c.1172.
 
-Note: No adult male kin; Raymond comes of age c.1185.
+Note: The line shows his living wife Theodora; the boys' mother was Orgueilleuse (one wife per father line). No adult male kin; Raymond comes of age c.1185.
 
 ## venice
 
-- **Orio Mastropiero**, Ruler, age 70 (est.). Doge Orio Mastropiero (Malipiero), 1178-1192; birth unknown.
+- **Orio Mastropiero**, Ruler, age 70 (est.). Doge Orio Mastropiero, 1178-1192 (not a Malipiero); birth unknown, age is a guess.
 - **Enrico Dandolo**, Notable (on map), age 73 (est.). Enrico Dandolo, b. c.1107, envoy; doge 1192.
 - **Pietro Ziani**, Notable (on map), age 26 (est.). Pietro Ziani, son of Doge Sebastiano, b. c.1154.
 
@@ -304,7 +318,7 @@ Note: A republic: notables stand in for a dynasty.
 ## papal_states
 
 - **Alexander III**, Ruler, age 77 (est.). Pope Alexander III, b. c.1100-05.
-- **Ubaldo Allucingoli**, Notable (on map), age 83 (est.). Cardinal bishop of Ostia; Pope Lucius III 1181.
+- **Ubaldo Allucingoli**, Notable (on map), age 67 (est.). Cardinal bishop of Ostia; Pope Lucius III 1181. No secure birth date; the 1110s are favoured.
 - **Alberto de Morra**, Notable (on map), age 70 (est.). Cardinal chancellor; Pope Gregory VIII 1187.
 - **Giacinto Bobone**, Notable (on map), age 74. Cardinal deacon, b. 1106; Pope Celestine III 1191.
 - **Paolo Scolari**, Notable (on map), age 50 (est.). Cardinal; Pope Clement III 1187.
@@ -314,7 +328,7 @@ Note: Future popes stand in as the curia.
 ## flanders
 
 - **Philippe of Alsace**, Ruler, age 37 (est.). Philip of Alsace, b. 1142/43; childless.
-- **Baudouin of Hainaut**, Heir (on map), age 30. Baldwin V of Hainaut, b. 1150, Philip's brother-in-law; inherits Flanders 1191.
+- **Baudouin of Hainaut**, Heir (on map), age 30. Baldwin V of Hainaut, b. 1150; with his wife Margaret, recognised as Philip's heir in 1177; inherits Flanders 1191.
 - **Thierry of Alsace**, Deceased (link only), age 68, died 12 yrs ago (est.). Thierry of Alsace, d. 1168.
 - **Sibylle**, Deceased (link only), age 53, died 15 yrs ago (est.). Sibylla of Anjou, d. 1165.
 - **Elisabeth**, Off map, age 37 (est.). Elisabeth of Vermandois, Philip's wife.
@@ -322,6 +336,8 @@ Note: Future popes stand in as the curia.
 - **Isabelle**, Child (off map), age 10. Isabella of Hainaut, b. 5 Apr 1170; marries Philip II 28 Apr 1180.
 - **Baudouin the Younger**, Child (off map), age 7. Baldwin VI, b. Jul 1172.
 - **Philippe of Namur**, Child (off map), age 4 (est.). Philip of Namur, b. 1175.
+- **Yolande**, Child (off map), age 5 (est.). Yolanda, b. c.1175.
+- **Henri of Hainaut**, Child (off map), age 4 (est.). Henry, later Latin emperor, b. c.1176.
 
 Note: Margaret appears as daughter of Thierry and wife of Baldwin, matching CA's in-law pattern. Philip starts in Flanders so Liege can pass to the Empire.
 
@@ -331,7 +347,7 @@ Note: Margaret appears as daughter of Thierry and wife of Baldwin, matching CA's
 - **Raoul of Fougeres**, Notable (on map), age 55 (est.). Raoul II de Fougeres, leading Breton baron.
 - **Constance**, Off map, age 19. Constance, Duchess of Brittany, b. 1161; betrothed to Geoffrey.
 
-Note: Constance is linked as wife a year early.
+Note: GAME DEVICE: Constance was only betrothed in 1180 (married 1181) but is linked as wife.
 
 ## toulouse
 
@@ -340,6 +356,7 @@ Note: Constance is linked as wife a year early.
 - **Alberic Taillefer**, Family (on map), age 22 (est.). Alberic Taillefer, b. c.1157, d. 1183.
 - **Constance**, Off map, age 54 (est.). Constance of France, separated 1165.
 - **Baudouin of Toulouse**, Child (off map), age 15 (est.). Baldwin, b. 1165.
+- **Beatritz**, Off map, age 20 (est.). Beatrice of Beziers, Raymond VI's wife (married 1176-79).
 
 ## novgorod
 
@@ -351,34 +368,36 @@ Note: Constance is linked as wife a year early.
 - **Mstislav Mstislavich**, Child (off map), age 4 (est.). Mstislav the Bold, birth estimated.
 - **Glebovna**, Off map, age 30 (est.). Mstislav's wife, daughter of Gleb of Ryazan; given name unknown.
 
-Note: Mstislav dies in June 1180 historically; his brother David is the adult heir.
+Note: GAME DIVERGENCE: Mstislav died 14 Jun 1180 and Novgorod installed Vladimir Svyatoslavich (Kyiv tree) on 17 Aug; David is heir here only so the faction survives.
 
 ## almohads
 
 - **Yusuf ibn Abd al-Mumin**, Ruler, age 43 (est.). Caliph Abu Yaqub Yusuf I, b. 1135/38.
 - **Yaqub ibn Yusuf**, Heir (on map), age 20 (est.). Abu Yusuf Yaqub al-Mansur, b. c.1160.
 - **Abd al-Mumin**, Deceased (link only), age 70, died 17 yrs ago (est.). Abd al-Mu'min, d. 1163.
-- **Zaynab**, Deceased (link only), age 50, died 20 yrs ago (generic). Yusuf's mother is not attested in this data; placeholder.
-- **Sahar**, Off map, age 40 (generic). Yaqub's mother is not attested in this data; placeholder.
+- **Zaynab**, Deceased (link only), age 50, died 20 yrs ago (est.). Zaynab bint Musa al-Darir, Yusuf's mother (Bennison); death date unknown, the number is a placeholder.
+- **Sahir**, Off map, age 40 (est.). Sahir, Yaqub's mother (Bennison); age estimated.
 
 ## abbasids
 
 - **an-Nasir**, Ruler, age 21. Caliph al-Nasir li-Din Allah, b. 6 Aug 1158; succeeded 30 Mar 1180.
-- **Zumurrud**, Off map, age 40 (generic). Placeholder consort name; the mother of az-Zahir is not given here.
-- **Muhammad az-Zahir**, Child (off map), age 4 (est.). Muhammad (later Caliph al-Zahir), b. 1176.
+- **al-Mustadi**, Deceased (link only), age 38, died 1 yrs ago (est.). Caliph al-Mustadi, an-Nasir's father, d. 30 Mar 1180 (two weeks before the start).
+- **Zumurrud**, Off map, age 40 (est.). Zumurrud Khatun, an-Nasir's mother, d. 1203.
+- **Khatun**, Off map, age 30 (generic). az-Zahir's mother is not identified here; placeholder.
+- **Muhammad az-Zahir**, Child (off map), age 5 (est.). Muhammad (later Caliph al-Zahir), b. 1174/75 or 1176.
 
 Note: Single adult.
 
 ## zengids_aleppo
 
 - **as-Salih Ismail**, Ruler, age 17. al-Salih Ismail, b. 1163, d. Dec 1181.
-- **Zengi Imad ad-Din**, Notable (on map), age 33 (est.). Imad al-Din Zengi II of Sinjar, cousin; took Aleppo 1181.
+- **Zengi Imad ad-Din**, Notable (on map), age 33 (est.). Imad al-Din Zengi II of Sinjar, cousin; received Aleppo by exchange 22 May 1182.
 
 Note: as-Salih's mother is now Saladin's wife (Ayyubid tree).
 
 ## zengids_mosul
 
-- **Ghazi Sayf ad-Din**, Ruler, age 31. Sayf al-Din Ghazi II, b. 1149, d. 29 Jun 1180.
+- **Ghazi Sayf ad-Din**, Ruler, age 31. Sayf al-Din Ghazi II, b. 1149, d. 29 Jun 1180. His son Sanjar Shah is not modelled (his mother is unknown).
 - **Masud Izz ad-Din**, Heir (on map), age 28 (est.). Izz al-Din Mas'ud, younger brother and successor.
 - **Mawdud Qutb ad-Din**, Deceased (link only), age 45, died 10 yrs ago (est.). Qutb al-Din Mawdud, d. 1170.
 - **Khatun**, Deceased (link only), age 45, died 10 yrs ago (generic). Mawdud's wife; placeholder name.
@@ -396,9 +415,9 @@ Note: Ryurik Rostislavich (Novgorod tree) shared Kiev with Sviatoslav from 1181.
 
 - **Vsevolod Yurevich**, Ruler, age 25. Vsevolod III Big Nest, Grand Prince of Vladimir 1176-1212, b. 1154.
 - **Yuri Dolgorukiy**, Deceased (link only), age 67, died 23 yrs ago (est.). Yuri Dolgorukiy, d. 15 May 1157.
-- **Olga**, Deceased (link only), age 40, died 20 yrs ago (est.). Vsevolod's mother, a Byzantine princess; name uncertain.
+- **Olga**, Deceased (link only), age 40, died 15 yrs ago (est.). Vsevolod's mother; alive in 1162, death unknown (the number is a placeholder); name and Byzantine origin uncertain.
 - **Mariya**, Off map, age 22 (est.). Maria Shvarnovna, Vsevolod's wife.
-- **Sbyslava**, Child (off map), age 2 (est.). Sbyslava, b. 1178.
+- **Sbyslava**, Child (off map), age 1 (est.). Sbyslava, b. 26 Oct 1178 (or 1179).
 
 Note: Single adult; his sons were born from 1186.
 
@@ -406,7 +425,7 @@ Note: Single adult; his sons were born from 1186.
 
 - **Ruben Rubenian**, Ruler, age 35. Roupen III, Lord of Armenian Cilicia 1175-1187, b. 1145.
 - **Levon Rubenian**, Heir (on map), age 30. Leo (Levon II), Roupen's brother and successor, b. 1150; king 1198.
-- **Stepane Rubenian**, Deceased (link only), age 50, died 15 yrs ago (est.). Stephen, their father, d. 1165.
+- **Stepane Rubenian**, Deceased (link only), age 50, died 18 yrs ago (est.). Stephen, their father, d. 1162; age at death estimated.
 - **Rita**, Off map, age 55 (est.). Rita of Barbaron, their mother.
 
 Note: Placed at Anazarba. Roupen married Isabella of Toron in 1181.
@@ -414,9 +433,9 @@ Note: Placed at Anazarba. Roupen married Isabella of Toron in 1181.
 ## khwarezm
 
 - **Tekish Khwarazmshah**, Ruler, age 35 (est.). Ala al-Din Tekish, Khwarazm-Shah 1172-1200; birth estimated.
-- **Sultanshah Khwarazmshah**, Family (on map), age 33 (est.). Sultan Shah, Tekish's rival brother, ruling in Khurasan.
+- **Sultanshah Khwarazmshah**, Family (on map), age 33 (est.). Sultan Shah, Tekish's brother. GAME DIVERGENCE: historically his rival ruling in Khurasan, not a loyal general.
 - **Il-Arslan**, Deceased (link only), age 50, died 8 yrs ago (est.). Il-Arslan, their father, d. 1172.
-- **Terken**, Deceased (link only), age 45, died 5 yrs ago (generic). Il-Arslan's wife; placeholder (Terken Khatun was Tekish's wife).
+- **Terken**, Deceased (link only), age 45, died 6 yrs ago (est.). Terken Khatun, Il-Arslan's wife (a different woman from Tekish's wife of the same title), killed in 1174; age estimated.
 - **Terken Khatun**, Off map, age 30 (est.). Terken Khatun of the Qangli, Tekish's wife.
 - **Muhammad Khwarazmshah**, Child (off map), age 11 (est.). Muhammad II, b. 1169.
 
@@ -426,7 +445,7 @@ Note: Placed at Kath; Gurganj, the capital, is not a settlement on this map.
 
 - **Jon Loftsson**, Ruler, age 56. Jon Loftsson of Oddi, b. 1124, the leading chieftain.
 - **Saemundur Jonsson**, Heir (on map), age 26. Saemundur, b. 1154.
-- **Pall Jonsson**, Family (on map), age 25. Pall, b. 1155, later bishop of Skalholt.
+- **Pall Jonsson**, Family (on map), age 25. Pall, b. 1155, later bishop of Skalholt; his whereabouts in April 1180 are not documented.
 - **Halldora**, Off map, age 50 (est.). Halldora Brandsdottir, Jon's wife (Pall's mother was Ragnheidur).
 
 Note: Iceland had no king; the Oddaverjar stand in as the leading house.
