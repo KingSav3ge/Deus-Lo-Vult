@@ -28,6 +28,10 @@ Open issues: four factions keep a single adult (bosnia, georgia, antioch, abbasi
 Next step for the next agent: after Ian approves, re-run apply_royal_families.py on the then-current installed descr_strat/descr_names/names.txt, back up originals, install with the game closed, then start as Byzantium and confirm Manuel's succession to Renier.
 For Codex to record in Forge: systems-1180-byzantine-succession-20261128 -> root cause is the missing family tree in every faction; offline fix staged on claude/project-thread-1250qc, native check pending.
 
+## 2026-12-02T01:10Z — Claude — install: dormant four royal families
+
+Kyiv (Sviatoslav III), Vladimir-Suzdal (Vsevolod III), Armenian Cilicia (Roupen III) and Khwarezm (Tekish) installed on Ian's typed approval, in one pass run by the regions thread: city transfer, then apply_royal_families.py --only kyiv vladimir cilicia khwarezm, then validate_output.py (0 problems). Live hashes: descr_strat f88b2d08, descr_names 0e504284, text/names.txt 1c35770a, text/english/names.txt 5d70d8cc. Backup: work/claude-regions-20261201/four/backup-20261201-210931. All 42 historical families are now installed; the 27 generic families are not, per Ian. Not launch-tested: the first native check is Byzantium succession from Manuel to Renier.
+
 ## 2026-12-01T23:15Z — Claude — campaigns: 1180 royal families and notables
 Status: claimed
 Baseline: 1bce76fa19d85157ad148284a803ee1ee5e90bb1   Branch: claude/project-thread-1250qc
