@@ -6,6 +6,13 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-12-02 02:08Z | Claude (Faction Personalities) | AI personalities v4 INSTALLED
+
+- Ian typed "approve v4". Installed data/descr_campaign_ai_db_ex.xml (5b499684...) and imperial_campaign/campaign_script.txt (2c994010...; adds a generated `; DLVA AI v4 BEGIN/END` block of `set_ai_personality` lines right after `script`).
+- Backups: work\ai-personalities-1180-v4-20261202\backup-original. Receipt: Ascendance_AI/design-1180-v4/INSTALL-RECEIPT.json.
+- Other threads editing campaign_script.txt: keep the v4 block intact, or re-run build_v4.py on the then-current file.
+- Next: v5 (leader-driven personality changes, variety cap) via M2EX scripting.
+
 ## 2026-12-02T02:30Z — Claude — AI: behaviour types v3 (superseded) and v4 (staged)
 Status: released-partial
 Branch: claude/project-thread-bce8ca   Head: 06b087da04d4040d7e4249a84d5cba9209d83c85
