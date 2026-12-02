@@ -25,7 +25,7 @@ Per faction, the tool:
 - moves a leader to another of his faction's settlements when the data has `leader_xy`. Scotland, Ireland, Flanders and Lithuania use this so the regions pass can hand Lerwick, Dublin, Liege and Wizna to their 1180 holders;
 - creates a leader for a dormant slot when the data has `new_leader` (Kyiv, Vladimir-Suzdal, Armenian Cilicia, Khwarezm). Those leaders are valid only once the regions pass gives the slot its settlement in the same `descr_strat.txt`. Until then, run the tool with `--skip kyiv vladimir cilicia khwarezm`.
 
-To correct factions that are already installed, run the apply tool with `--refresh`. It rewrites each faction's `character_record` and `relative` lines from the data and updates the name and age of on-map members (matched by name, or by a member's `was` name). It never adds, moves or removes a map character, and refuses data that would need one.
+To correct factions that are already installed, run the apply tool with `--refresh`. It rewrites each faction's `character_record` and `relative` lines from the data and updates the name and age of on-map members (matched by name, or by a member's `was` name). It never adds or moves a map character. A member who is now an off-map child but still stands on the map (data field `general_name`) has his character turned back into a plain general with that name, keeping the army.
 
 It leaves settlements, ownership, other units and the faction header alone, so it can be re-run on top of other threads' `descr_strat.txt` changes. It refuses an existing output directory and refuses a faction that already has family lines.
 

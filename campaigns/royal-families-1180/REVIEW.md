@@ -129,11 +129,11 @@ Note: The leader stands in the field; Sancho starts in Lisbon.
 ## navarre
 
 - **Sancho the Wise**, Ruler, age 47. Sancho VI, b. 21 Apr 1132.
-- **Sancho the Strong**, Heir (on map), age 25 (est.). Sancho VII, b. 17 Apr 1154 in the older chronology. HOLD: Salazar y Acha (2021) puts his birth c.1170, which would make him a child.
-- **Fernando of Navarre**, Family (on map), age 20 (est.). Ferdinand, Sancho VI's son, d. 1207. HOLD: Salazar y Acha puts his birth c.1172.
+- **Sancho the Strong**, Child (off map), age 10 (est.). Sancho VII, b. c.1170 (Salazar y Acha 2021, chosen by Ian); the older chronology gives 17 Apr 1154.
+- **Fernando of Navarre**, Child (off map), age 8 (est.). Ferdinand, Sancho VI's son, b. c.1172 (Salazar y Acha), d. 1207.
 - **Sancha**, Deceased (link only), age 40, died 1 yrs ago (est.). Sancha of Castile, d. Aug 1179 (some records say 1177).
 - **Berenguela**, Off map, age 15 (est.). Berengaria, b. c.1165.
-- **Blanca**, Child (off map), age 3 (est.). Blanche, b. c.1177.
+- **Blanca**, Child (off map), age 6 (est.). Blanche, b. c.1174 (Salazar y Acha).
 
 ## scotland
 
@@ -209,7 +209,7 @@ Note: Sverre Sigurdsson already claimed the crown and held Trondelag after 1179;
 ## bohemia
 
 - **Bedrich Premyslid**, Ruler, age 38 (est.). Duke Frederick, b. c.1142, restored 1178.
-- **Premysl Otakar**, Family (on map), age 25 (est.). Ottokar I, Frederick's half-brother, b. c.1155. HOLD: the Czech National Archives use c.1165, which would make him about 15.
+- **Premysl Otakar**, Child (off map), age 15 (est.). Ottokar I, Frederick's half-brother, b. c.1165 (Czech National Archives, chosen by Ian); older works give c.1155.
 - **Adleta**, Off map, age 20 (est.). Adleta (Adela) of Meissen, Ottokar's wife from c.1178.
 - **Vladislav Jindrich**, Family (on map), age 20 (est.). Vladislaus Henry, half-brother, b. c.1160.
 - **Konrad Ota**, Notable (on map), age 44 (est.). Conrad III Otto of Znojmo, b. c.1136; duke 1189.

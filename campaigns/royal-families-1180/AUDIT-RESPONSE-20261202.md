@@ -2,13 +2,15 @@
 
 Source: `DLVA_1180_Family_Review_Historical_Audit.md` (findings F01 to F63), sent by Ian. The corrections below are in `build_families.py` (and the regenerated `FAMILIES.json` and `REVIEW.md`). They are staged on the live descr_strat `ee40a5fc` with `apply_royal_families.py --refresh` for the 38 installed historical factions, at project files `royal-families-1180/audit-fixes-20261202/`. The validator reports 0 problems. Nothing is installed yet.
 
-What `--refresh` changes in descr_strat: each faction's `character_record` and `relative` lines are rewritten from the data, and four on-map characters change age. No map character is added, moved or removed. Staged hashes: descr_strat `01e3a42a`, descr_names `ea1302ac`, text/names.txt `66c9df29`, text/english/names.txt `958234a3`.
+What `--refresh` changes in descr_strat: each faction's `character_record` and `relative` lines are rewritten from the data, and four on-map characters change age and three leave the map (see F44 and F46). No map character is added or moved, and no army is removed. Staged hashes: descr_strat `6ed85124`, descr_names `01e3a42a`, text/names.txt `66c9df29`, text/english/names.txt `958234a3`.
 
 ## Changed in the game data
 
 | Finding | Faction | Change |
 |---|---|---|
 | F32 | Byzantium | Added Agnes-Anna of France (9), married to Alexios II on 2 Mar 1180. |
+| F44 | Navarre | Ian chose the later dates: Sancho VII is now 10 (b. c.1170), Fernando 8 (c.1172) and Blanca 6 (c.1174). Sancho VII and Fernando leave the map as children; their map characters become plain generals (Blasco, Domingo) and keep their armies. Navarre now has a single adult, Sancho VI, until Sancho VII comes of age in about 1186. |
+| F46 | Bohemia | Ian chose the later date: Ottokar is now 15 (b. c.1165) and leaves the map; his map character becomes the general Berthold. Note: his younger brother Vladislaus Henry is still 20 (b. c.1160), which may conflict with the later date for Ottokar. |
 | F43 | HRE | Added Irmgard of Henneberg as Conrad's wife. |
 | F22 | Sicily | "Emma" as Tancred's mother is replaced by a labelled placeholder (Gemma); the abbess Emma was his aunt. |
 | F35 | Sicily | Added Sibylla of Acerra as Tancred's wife. |
@@ -44,7 +46,6 @@ Note-only corrections (labels, holds and wording in REVIEW.md): F01, F02, F03, F
 - **F09, F10, F11 (Geza, Sultan Shah, Mieszko and Odon):** they stay as on-map family members, now labelled. Taking Geza off the map would leave Hungary with one adult. Rivals belong in events or rebel stacks, not in the family tree.
 - **F07, F08 (Henry the Lion, Sverre):** not added to the families, because they are enemies of the ruler. They need rebel armies or event work, which is outside this thread.
 - **F23, F41, F43 (Beatrice of Rethel, Eudoxia, Gottfried):** the engine allows one wife per father line. A second wife would push the existing children to the wrong mother, so these stay in the notes. Gottfried, an adult son, would also need a new map character.
-- **F44, F46 (Navarre's Sancho VII and Fernando, Ottokar):** these are holds. The older chronology (Sancho VII b. 1154) is still the standard one. Switching to c.1170 would turn the Navarrese heir into a child and leave Navarre with one adult. They are marked HOLD for Ian to decide.
 - **F52 (Sanjar Shah):** not added. He would need an invented mother, which goes against the audit's own point about invented wives.
 - **F60 (elapsed years):** the engine's `dead N` is a whole number and must be at least 1. I keep "1180 minus death year" as the convention, so deaths from early 1180 (Teresa of Leon, al-Mustadi) show as 1. The convention is now stated here; the numbers were not changed to completed anniversaries.
 - **Deaths the engine requires:** a dead ancestor needs a `dead N` value, even when the death date is unknown. Those numbers are kept, but each such note now says the number is a placeholder (F22, F25, F28, F29).

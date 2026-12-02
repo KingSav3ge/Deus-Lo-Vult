@@ -281,6 +281,7 @@ def apply_strat_refresh(text: str, families: dict):
         for b in blocks:
             by_name.setdefault(b["name"], []).append(b)
         summary, records = [], []
+        gen_names = set()
         members = spec["members"]
         for m in members:
             split_name(m["name"])
@@ -299,6 +300,20 @@ def apply_strat_refresh(text: str, families: dict):
             elif role in ROLES_RECORD:
                 g = m.get("gender", "male")
                 need(g in ("male", "female"), f"{fac}: bad gender for {m['name']}")
+                if m.get("general_name"):
+                    # installed on-map member who is now an off-map child
+                    gn = m["general_name"]
+                    split_name(gn)
+                    need(gn not in by_name and m["name"] != gn, f"{fac}: general name {gn!r} clashes")
+                    cand = by_name.get(m.get("was") or m["name"], [])
+                    need(len(cand) == 1, f"{fac}: {m['name']} to demote matched {len(cand)} named characters")
+                    b = cand[0]
+                    line = lines[b["line"]]
+                    xy = XY_RE.search(line)
+                    oldage = re.search(r"\bage\s+(\d+)", line).group(1)
+                    replaces[b["line"]] = f"character\t{gn}, general, male, age {oldage}, {xy.group(0)}{line[xy.end():]}"
+                    summary.append(f"{m['name']} leaves the map; his character becomes general {gn} (army kept)")
+                    gen_names.add(gn)
                 if role == "dead":
                     need(isinstance(m.get("dead_years"), int) and m["dead_years"] >= 1, f"{fac}: {m['name']} needs dead_years >= 1")
                 state = f"dead {m['dead_years']}" if role == "dead" else "alive"
@@ -320,6 +335,8 @@ def apply_strat_refresh(text: str, families: dict):
         if old:
             inserts.append((old[0], records + rel_lines))
         summary.append(f"records/relatives rewritten: {len(old)} lines -> {len(records) + len(rel_lines)}")
+        if gen_names:
+            report.setdefault("_general_names", {})[fac] = sorted(gen_names)
         report[fac] = summary
     for i, new in replaces.items():
         lines[i] = new
@@ -444,6 +461,9 @@ def main(argv=None):
                 if sur:
                     w["surnames"].add(sur)
                     keys[sur] = display_of(sur, overrides)
+                if m.get("general_name"):
+                    w["characters"].add(m["general_name"])
+                    keys[m["general_name"]] = display_of(m["general_name"], overrides)
         names_raw = a.descr_names.read_bytes()
         ncrlf = b"\r\n" in names_raw
         ntext, added = apply_descr_names(names_raw.decode("latin-1").replace("\r\n", "\n"), wanted)

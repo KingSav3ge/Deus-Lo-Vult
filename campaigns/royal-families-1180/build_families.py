@@ -24,10 +24,14 @@ import re
 from pathlib import Path
 
 
-def M(name, role, age, place=None, g="male", dead=None, conf="attested", note="", was=None):
+def M(name, role, age, place=None, g="male", dead=None, conf="attested", note="", was=None, general=None):
     d = {"name": name, "role": role, "gender": g, "age": age, "confidence": conf}
     if was:
         d["was"] = was
+    if general:
+        # an installed on-map member who becomes an off-map child: his map
+        # character turns back into a plain general with this name (army kept)
+        d["general_name"] = general
     if place:
         d["place"] = place
     if dead is not None:
@@ -194,11 +198,11 @@ FACTIONS = {
 
 "navarre": F([
     M("Sancho the_Wise", "leader", 47, "leader", note="Sancho VI, b. 21 Apr 1132."),
-    M("Sancho the_Strong", "heir", 25, G, conf="estimate", note="Sancho VII, b. 17 Apr 1154 in the older chronology. HOLD: Salazar y Acha (2021) puts his birth c.1170, which would make him a child."),
-    M("Fernando of_Navarre", "family", 20, C, conf="estimate", note="Ferdinand, Sancho VI's son, d. 1207. HOLD: Salazar y Acha puts his birth c.1172."),
+    M("Sancho the_Strong", "child", 10, conf="estimate", note="Sancho VII, b. c.1170 (Salazar y Acha 2021, chosen by Ian); the older chronology gives 17 Apr 1154.", was="Sancho the_Strong", general="Blasco"),
+    M("Fernando of_Navarre", "child", 8, conf="estimate", note="Ferdinand, Sancho VI's son, b. c.1172 (Salazar y Acha), d. 1207.", was="Fernando of_Navarre", general="Domingo"),
     M("Sancha", "dead", 40, g="female", dead=1, conf="estimate", note="Sancha of Castile, d. Aug 1179 (some records say 1177)."),
     M("Berenguela", "record", 15, g="female", conf="estimate", note="Berengaria, b. c.1165."),
-    M("Blanca", "child", 3, g="female", conf="estimate", note="Blanche, b. c.1177."),
+    M("Blanca", "child", 6, g="female", conf="estimate", note="Blanche, b. c.1174 (Salazar y Acha)."),
 ], [("Sancho the_Wise", "Sancha", "Sancho the_Strong", "Fernando of_Navarre", "Berenguela", "Blanca")]),
 
 "scotland": F([
@@ -279,7 +283,7 @@ FACTIONS = {
 
 "bohemia": F([
     M("Bedrich Premyslid", "leader", 38, "leader", conf="estimate", note="Duke Frederick, b. c.1142, restored 1178."),
-    M("Premysl Otakar", "family", 25, G, conf="estimate", note="Ottokar I, Frederick's half-brother, b. c.1155. HOLD: the Czech National Archives use c.1165, which would make him about 15."),
+    M("Premysl Otakar", "child", 15, conf="estimate", note="Ottokar I, Frederick's half-brother, b. c.1165 (Czech National Archives, chosen by Ian); older works give c.1155.", was="Premysl Otakar", general="Berthold"),
     M("Adleta", "record", 20, g="female", conf="estimate", note="Adleta (Adela) of Meissen, Ottokar's wife from c.1178."),
     M("Vladislav Jindrich", "family", 20, G, conf="estimate", note="Vladislaus Henry, half-brother, b. c.1160."),
     M("Konrad Ota", "notable", 44, G, conf="estimate", note="Conrad III Otto of Znojmo, b. c.1136; duke 1189."),
