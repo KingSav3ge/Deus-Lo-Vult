@@ -140,9 +140,8 @@ def main(argv=None):
             parts = [p.strip() for p in rl.split("\t", 1)[1].split(",")]
             if parts[-1] != "end":
                 problems.append(f"{fac}: relative line does not end with 'end': {rl}")
-            for n in parts[:-1]:
-                if n not in everyone:
-                    problems.append(f"{fac}: relative name {n!r} has no character or record")
+            # names are resolved by the engine-tree pass below (a reference may use the
+            # name the engine gives a child after attaching it)
         sec = names.get(fac.lower())
         member_names = {m["name"]: m for m in fams[fac]["members"]}
         for full, m in member_names.items():
@@ -170,7 +169,18 @@ def main(argv=None):
         adults = [n for n, _ in d["named"]]
         if len(adults) < 2:
             single.append(fac)
-    print(json.dumps({"problems": problems, "single_adult_factions": single,
+    # engine family-tree pass (renames on attach, child order, parent age, orphan records)
+    import family_order as fo
+    tree_warnings = []
+    starts = [i for i, l in enumerate(strat) if FAC.match(l)] + [len(strat)]
+    for s, e in zip(starts, starts[1:]):
+        fac = FAC.match(strat[s]).group(1)
+        chars, recs, rels = fo.parse_block(strat, s, e)
+        if not rels:
+            continue
+        for p in fo.simulate(fac, chars, recs, [r for _, r in rels], 14):
+            (tree_warnings if "ambiguous" in p else problems).append(p)
+    print(json.dumps({"problems": problems, "tree_warnings": tree_warnings, "single_adult_factions": single,
                       "factions_checked": len([f for f in fams if fams[f].get('apply', True)])}, indent=1))
     return 1 if problems else 0
 

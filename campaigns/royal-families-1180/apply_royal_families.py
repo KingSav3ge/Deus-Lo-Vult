@@ -109,6 +109,21 @@ def first_unit_after(lines, blk):
     return None
 
 
+def record_age(m):
+    """The data keeps a dead member's age at death; the engine wants years since birth
+    (it compares a dead record's age directly with living ages)."""
+    return m["age"] + (m.get("dead_years") or 0) if m.get("role") == "dead" else m["age"]
+
+
+def engine_family_order(text: str, factions):
+    """Order relative lines and children the way the engine reads them (see family_order.py)."""
+    import family_order
+    L = text.split("\n")
+    _before, problems, warns, renamed, _changed = family_order.fix_lines(L, only=set(factions))
+    need(not problems, "engine family-tree check failed: " + "; ".join(problems))
+    return "\n".join(L), warns, renamed
+
+
 def apply_strat(text: str, families: dict, overrides: dict):
     lines = text.split("\n")
     spans = faction_spans(lines)
@@ -209,7 +224,7 @@ def apply_strat(text: str, families: dict, overrides: dict):
                 state = f"dead {m['dead_years']}" if role == "dead" else "alive"
                 if role == "dead":
                     need(isinstance(m.get("dead_years"), int) and m["dead_years"] >= 1, f"{fac}: {m['name']} needs dead_years >= 1")
-                records.append(f"character_record\t{m['name']}, {g}, age {m['age']}, {state}, never_a_leader")
+                records.append(f"character_record\t{m['name']}, {g}, age {record_age(m)}, {state}, never_a_leader")
                 summary.append(f"{role} {m['name']}")
             else:
                 raise Refusal(f"{fac}: unknown role {role!r} for {m['name']}")
@@ -251,7 +266,10 @@ def apply_strat(text: str, families: dict, overrides: dict):
     for idx, _prio, new in sorted(inserts, key=lambda t: (t[0], t[1]), reverse=True):
         lines[idx:idx] = new
     lines = [l for l in lines if l is not None]
-    return "\n".join(lines), report
+    text, warns, renamed = engine_family_order("\n".join(lines), [f for f in report if not f.startswith("_")])
+    if warns or renamed:
+        report["_engine_tree"] = {"warnings": warns, "renamed_references": renamed}
+    return text, report
 
 
 def apply_strat_refresh(text: str, families: dict):
@@ -337,7 +355,7 @@ def apply_strat_refresh(text: str, families: dict):
                 if role == "dead":
                     need(isinstance(m.get("dead_years"), int) and m["dead_years"] >= 1, f"{fac}: {m['name']} needs dead_years >= 1")
                 state = f"dead {m['dead_years']}" if role == "dead" else "alive"
-                records.append(f"character_record\t{m['name']}, {g}, age {m['age']}, {state}, never_a_leader")
+                records.append(f"character_record\t{m['name']}, {g}, age {record_age(m)}, {state}, never_a_leader")
             else:
                 raise Refusal(f"{fac}: unknown role {role!r} for {m['name']}")
         names = [m["name"] for m in members]
@@ -374,7 +392,10 @@ def apply_strat_refresh(text: str, families: dict):
             continue
         out.append(l)
         k += 1
-    return "\n".join(out), report
+    text, warns, renamed = engine_family_order("\n".join(out), [f for f in report if not f.startswith("_")])
+    if warns or renamed:
+        report["_engine_tree"] = {"warnings": warns, "renamed_references": renamed}
+    return text, report
 
 
 # ----------------------------------------------------------------- names files

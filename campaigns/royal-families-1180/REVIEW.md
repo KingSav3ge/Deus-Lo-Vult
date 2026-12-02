@@ -228,7 +228,7 @@ Note: Frederick's mother was Gertrude of Babenberg, not Judith.
 - **Zavidina**, Deceased (link only), age 60, died 40 yrs ago (generic). Zavida's wife is not attested; invented placeholder name and date.
 - **Ana**, Off map, age 50 (est.). Ana, Nemanja's wife.
 - **Vukan Nemanjic**, Child (off map), age 15 (est.). Vukan, b. 1160s.
-- **Stefan Nemanjic**, Child (off map), age 15 (est.). Stefan the First-Crowned, b. c.1165.
+- **Stefan Nemanjic**, Child (off map), age 14 (est.). Stefan the First-Crowned, b. c.1165.
 - **Rastko Nemanjic**, Child (off map), age 5 (est.). Rastko (Saint Sava), b. 1174/75.
 
 ## bosnia
@@ -262,10 +262,10 @@ Note: Tamar is co-ruler but women cannot lead in this engine. The magnate Gamrek
 - **al-Adil**, Family (on map), age 35 (est.). al-Adil, Saladin's brother, governor of Egypt, b. 1145.
 - **Turan-Shah**, Family (on map), age 45 (est.). Turan-Shah, Saladin's brother, died 27 Jun 1180 in Alexandria.
 - **Taqi ad-Din**, Family (on map), age 35 (est.). Taqi al-Din Umar, Saladin's nephew, lord of Hama.
-- **Farrukh-Shah**, Family (on map), age 35 (est.). Farrukh-Shah, Saladin's nephew, governor of Damascus.
+- **Farrukh-Shah**, Family (on map), age 34 (est.). Farrukh-Shah, Saladin's nephew, governor of Damascus.
 - **Najm ad-Din**, Deceased (link only), age 73, died 7 yrs ago (est.). Najm al-Din Ayyub, d. 1173; birth unknown, c.1100 chosen so his eldest son is not born to a child.
 - **Khatun**, Deceased (link only), age 60, died 20 yrs ago (generic). Ayyub's wife is not named in this data; placeholder name and invented death date.
-- **Sitt al-Sham**, Off map, age 35 (est.). Sitt al-Sham, Saladin's sister, patron in Damascus, d. 1219/20; birth estimated.
+- **Sitt al-Sham**, Off map, age 34 (est.). Sitt al-Sham, Saladin's sister, patron in Damascus, d. 1219/20; birth estimated.
 - **Shahanshah**, Deceased (link only), age 28, died 32 yrs ago (est.). Nur al-Dawla Shahanshah, Ayyub's eldest son, killed 1148; birth c.1120 estimated.
 - **Ismat ad-Din**, Off map, age 40 (est.). Ismat al-Din Khatun, Nur al-Din's widow, married Saladin 1176.
 - **Khutlu Khayr**, Off map, age 55 (est.). Khutlu-Khayr, Farrukh-Shah's mother, outlived him; Taqi al-Din was his half-brother by another mother.
@@ -301,7 +301,6 @@ Note: HOLD: whether Guy and Sibylla were already married on 14 April is unsettle
 ## antioch
 
 - **Bohemond the Stammerer**, Ruler, age 32 (est.). Bohemond III, b. c.1148.
-- **Orgueilleuse**, Deceased (link only), age 25, died 5 yrs ago (est.). Orgueilleuse of Harenc, d. c.1175, mother of his sons.
 - **Theodora**, Off map, age 25 (est.). Theodora Komnene, Bohemond's wife in 1180; he repudiates her after Manuel's death.
 - **Renaud Masoir**, Notable (on map), age 60 (est.). Rainald II Masoir, lord of Margat c.1140-c.1185, attested as constable of Antioch in 1179; birth unknown. Not kin.
 - **Raymond of Antioch**, Child (off map), age 11 (est.). Raymond IV, b. c.1169.
@@ -337,8 +336,8 @@ Note: Future popes stand in as the curia.
 - **Marguerite**, Off map, age 35 (est.). Margaret of Alsace, b. 1145, Baldwin's wife.
 - **Isabelle**, Child (off map), age 10. Isabella of Hainaut, b. 5 Apr 1170; marries Philip II 28 Apr 1180.
 - **Baudouin the Younger**, Child (off map), age 7. Baldwin VI, b. Jul 1172.
-- **Philippe of Namur**, Child (off map), age 4 (est.). Philip of Namur, b. 1175.
-- **Yolande**, Child (off map), age 5 (est.). Yolanda, b. c.1175.
+- **Philippe of Namur**, Child (off map), age 5 (est.). Philip of Namur, b. 1175.
+- **Yolande**, Child (off map), age 6 (est.). Yolanda, b. c.1174/75; set a year older than Philip (b. 1175) because the engine needs strictly decreasing sibling ages.
 - **Henri of Hainaut**, Child (off map), age 4 (est.). Henry, later Latin emperor, b. c.1176.
 
 Note: Margaret appears as daughter of Thierry and wife of Baldwin, matching CA's in-law pattern. Philip starts in Flanders so Liege can pass to the Empire.
@@ -364,7 +363,7 @@ Note: GAME DEVICE: Constance was only betrothed in 1180 (married 1181) but is li
 
 - **Mstislav Rostislavich**, Ruler, age 37 (est.). Mstislav the Brave, prince of Novgorod 1179-80, died 13/14 Jun 1180.
 - **Davyd Rostislavich**, Heir (on map), age 40. David of Smolensk, Mstislav's brother, b. 1140.
-- **Ryurik Rostislavich**, Family (on map), age 40 (est.). Ryurik, Mstislav's brother.
+- **Ryurik Rostislavich**, Family (on map), age 39 (est.). Ryurik, Mstislav's brother.
 - **Rostislav Mstislavich**, Deceased (link only), age 57, died 13 yrs ago (est.). Rostislav I of Kiev, d. 1167.
 - **Rostislavna**, Deceased (link only), age 50, died 20 yrs ago (generic). Rostislav's wife is not attested by name; placeholder.
 - **Mstislav Mstislavich**, Child (off map), age 4 (est.). Mstislav the Bold, birth estimated.
@@ -491,7 +490,7 @@ Note: GAME DEVICE: the slot carries the Seljuk sultanate of Persian Iraq as actu
 
 - **Ishaq ibn Ghaniya**, Ruler, age 55 (est.). Ishaq ibn Muhammad ibn Ghaniya, Almoravid emir of Mallorca c.1155/56-1183/84; birth estimated.
 - **Muhammad ibn Ishaq**, Heir (on map), age 25 (est.). Muhammad, Ishaq's son, emir from 1184; birth estimated.
-- **Ali ibn Ishaq**, Family (on map), age 25 (est.). Ali ibn Ghaniya, Ishaq's son, who invaded Ifriqiya in 1184, d. 1187/88; birth estimated.
+- **Ali ibn Ishaq**, Family (on map), age 24 (est.). Ali ibn Ghaniya, Ishaq's son, who invaded Ifriqiya in 1184, d. 1187/88; birth estimated.
 - **Yahya ibn Ishaq**, Child (off map), age 14 (est.). Yahya ibn Ghaniya, Ishaq's son, fought the Almohads until c.1237; birth estimated.
 - **Bahiyya**, Off map, age 45 (generic). Ishaq's wife is not identified; placeholder name.
 

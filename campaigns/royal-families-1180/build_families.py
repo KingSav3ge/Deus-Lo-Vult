@@ -304,7 +304,7 @@ FACTIONS = {
     M("Zavidina", "dead", 60, g="female", dead=40, conf="generic", note="Zavida's wife is not attested; invented placeholder name and date."),
     M("Ana", "record", 50, g="female", conf="estimate", note="Ana, Nemanja's wife."),
     M("Vukan Nemanjic", "child", 15, conf="estimate", note="Vukan, b. 1160s."),
-    M("Stefan Nemanjic", "child", 15, conf="estimate", note="Stefan the First-Crowned, b. c.1165."),
+    M("Stefan Nemanjic", "child", 14, conf="estimate", note="Stefan the First-Crowned, b. c.1165."),
     M("Rastko Nemanjic", "child", 5, conf="estimate", note="Rastko (Saint Sava), b. 1174/75."),
 ], [
     ("Zavida", "Zavidina", "Stefan Nemanja", "Miroslav Zavidovic", "Stracimir Zavidovic"),
@@ -339,10 +339,10 @@ FACTIONS = {
     M("al-Adil", "family", 35, G, conf="estimate", note="al-Adil, Saladin's brother, governor of Egypt, b. 1145."),
     M("Turan-Shah", "family", 45, G, conf="estimate", note="Turan-Shah, Saladin's brother, died 27 Jun 1180 in Alexandria."),
     M("Taqi_ad-Din", "family", 35, G, conf="estimate", note="Taqi al-Din Umar, Saladin's nephew, lord of Hama."),
-    M("Farrukh-Shah", "family", 35, G, conf="estimate", note="Farrukh-Shah, Saladin's nephew, governor of Damascus."),
+    M("Farrukh-Shah", "family", 34, G, conf="estimate", note="Farrukh-Shah, Saladin's nephew, governor of Damascus."),
     M("Najm_ad-Din", "dead", 73, dead=7, conf="estimate", note="Najm al-Din Ayyub, d. 1173; birth unknown, c.1100 chosen so his eldest son is not born to a child."),
     M("Khatun", "dead", 60, g="female", dead=20, conf="generic", note="Ayyub's wife is not named in this data; placeholder name and invented death date."),
-    M("Sitt_al-Sham", "record", 35, g="female", conf="estimate", note="Sitt al-Sham, Saladin's sister, patron in Damascus, d. 1219/20; birth estimated."),
+    M("Sitt_al-Sham", "record", 34, g="female", conf="estimate", note="Sitt al-Sham, Saladin's sister, patron in Damascus, d. 1219/20; birth estimated."),
     M("Shahanshah", "dead", 28, dead=32, conf="estimate", note="Nur al-Dawla Shahanshah, Ayyub's eldest son, killed 1148; birth c.1120 estimated."),
     M("Ismat_ad-Din", "record", 40, g="female", conf="estimate", note="Ismat al-Din Khatun, Nur al-Din's widow, married Saladin 1176."),
     M("Khutlu_Khayr", "record", 55, g="female", conf="estimate", note="Khutlu-Khayr, Farrukh-Shah's mother, outlived him; Taqi al-Din was his half-brother by another mother."),
@@ -382,7 +382,6 @@ FACTIONS = {
 
 "antioch": F([
     M("Bohemond the_Stammerer", "leader", 32, "leader", conf="estimate", note="Bohemond III, b. c.1148."),
-    M("Orgueilleuse", "dead", 25, g="female", dead=5, conf="estimate", note="Orgueilleuse of Harenc, d. c.1175, mother of his sons."),
     M("Theodora", "record", 25, g="female", conf="estimate", note="Theodora Komnene, Bohemond's wife in 1180; he repudiates her after Manuel's death."),
     M("Renaud Masoir", "notable", 60, "xy:2935,849", conf="estimate", note="Rainald II Masoir, lord of Margat c.1140-c.1185, attested as constable of Antioch in 1179; birth unknown. Not kin."),
     M("Raymond of_Antioch", "child", 11, conf="estimate", note="Raymond IV, b. c.1169."),
@@ -413,8 +412,8 @@ FACTIONS = {
     M("Marguerite", "record", 35, g="female", conf="estimate", note="Margaret of Alsace, b. 1145, Baldwin's wife."),
     M("Isabelle", "child", 10, g="female", note="Isabella of Hainaut, b. 5 Apr 1170; marries Philip II 28 Apr 1180."),
     M("Baudouin the_Younger", "child", 7, note="Baldwin VI, b. Jul 1172."),
-    M("Philippe of_Namur", "child", 4, conf="estimate", note="Philip of Namur, b. 1175."),
-    M("Yolande", "child", 5, g="female", conf="estimate", note="Yolanda, b. c.1175."),
+    M("Philippe of_Namur", "child", 5, conf="estimate", note="Philip of Namur, b. 1175."),
+    M("Yolande", "child", 6, g="female", conf="estimate", note="Yolanda, b. c.1174/75; set a year older than Philip (b. 1175) because the engine needs strictly decreasing sibling ages."),
     M("Henri of_Hainaut", "child", 4, conf="estimate", note="Henry, later Latin emperor, b. c.1176."),
 ], [
     ("Thierry of_Alsace", "Sibylle", "Philippe of_Alsace", "Marguerite"),
@@ -440,7 +439,7 @@ FACTIONS = {
 "novgorod": F([
     M("Mstislav Rostislavich", "leader", 37, "leader", conf="estimate", note="Mstislav the Brave, prince of Novgorod 1179-80, died 13/14 Jun 1180."),
     M("Davyd Rostislavich", "heir", 40, G, note="David of Smolensk, Mstislav's brother, b. 1140."),
-    M("Ryurik Rostislavich", "family", 40, C, conf="estimate", note="Ryurik, Mstislav's brother."),
+    M("Ryurik Rostislavich", "family", 39, C, conf="estimate", note="Ryurik, Mstislav's brother."),
     M("Rostislav Mstislavich", "dead", 57, dead=13, conf="estimate", note="Rostislav I of Kiev, d. 1167."),
     M("Rostislavna", "dead", 50, g="female", dead=20, conf="generic", note="Rostislav's wife is not attested by name; placeholder."),
     M("Mstislav Mstislavich", "child", 4, conf="estimate", note="Mstislav the Bold, birth estimated."),
@@ -571,7 +570,7 @@ FACTIONS = {
 "berbers": F([
     M("Ishaq ibn_Ghaniya", "leader", 55, "leader", conf="estimate", note="Ishaq ibn Muhammad ibn Ghaniya, Almoravid emir of Mallorca c.1155/56-1183/84; birth estimated."),
     M("Muhammad ibn_Ishaq", "heir", 25, C, conf="estimate", note="Muhammad, Ishaq's son, emir from 1184; birth estimated."),
-    M("Ali ibn_Ishaq", "family", 25, "general:Adil", conf="estimate", note="Ali ibn Ghaniya, Ishaq's son, who invaded Ifriqiya in 1184, d. 1187/88; birth estimated."),
+    M("Ali ibn_Ishaq", "family", 24, "general:Adil", conf="estimate", note="Ali ibn Ghaniya, Ishaq's son, who invaded Ifriqiya in 1184, d. 1187/88; birth estimated."),
     M("Yahya ibn_Ishaq", "child", 14, conf="estimate", note="Yahya ibn Ghaniya, Ishaq's son, fought the Almohads until c.1237; birth estimated."),
     M("Bahiyya", "record", 45, g="female", conf="generic", note="Ishaq's wife is not identified; placeholder name."),
 ], [("Ishaq ibn_Ghaniya", "Bahiyya", "Muhammad ibn_Ishaq", "Ali ibn_Ishaq", "Yahya ibn_Ishaq")],

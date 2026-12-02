@@ -163,7 +163,7 @@ class ApplyTests(unittest.TestCase):
         self.assertEqual(s.count("character_record\tEleanor"), 1)
         self.assertIn("character_record\tJoan, female, age 14, alive, never_a_leader", s)
         self.assertEqual(s.count("relative\t"), 1)
-        self.assertIn("John Plantagenet, Joan, end", s)
+        self.assertIn("Geoffrey Plantagenet, Joan, John Plantagenet, end", s)  # eldest first
         self.assertLess(s.index("relative\t"), s.index("faction france"))
         # refresh never adds map characters
         fix["factions"]["england"]["members"].append({"name": "Hugh Bigod", "role": "notable", "age": 40, "place": "general"})
@@ -186,6 +186,27 @@ class ApplyTests(unittest.TestCase):
         o = (self.tmp / "out2" / "descr_strat.txt").read_text(encoding="latin-1")
         self.assertIn("character\tWilliam Marshal, named character, male, age 33, x 12, y 22\narmy\nunit\t\tNE Bodyguard", o)
         self.assertLess(o.index("William Marshal, named"), o.index("character_record"))
+
+
+
+
+class FamilyOrderTests(unittest.TestCase):
+    def test_bottom_up_and_dead_age(self):
+        import family_order
+        L = ["faction x, balanced smith",
+             "character\tBela Arpad, named character, male, leader, age 32, x 1, y 1",
+             "character_record\tGeza II, male, age 32, dead 18, never_a_leader",
+             "character_record\tEufrozina, female, age 44, dead 7, never_a_leader",
+             "character_record\tAgnes, female, age 26, alive, never_a_leader",
+             "character_record\tImre Arpad, male, age 6, alive, never_a_leader",
+             "relative\tGeza II, Eufrozina, Bela Arpad, end",
+             "relative\tBela Arpad, Agnes, Imre Arpad, end"]
+        before, after, warns, renamed, changed = family_order.fix_lines(L, dead_age_at_death=True)
+        self.assertTrue(any("Bela Arpad not found" in p for p in before))
+        self.assertEqual(after, [])
+        self.assertIn("age 50, dead 18", L[2])
+        self.assertEqual(L[6], "relative\tBela Arpad, Agnes, Imre Arpad, end")
+        self.assertEqual(L[7], "relative\tGeza II, Eufrozina, Bela Arpad, end")
 
 
 if __name__ == "__main__":
