@@ -29,6 +29,7 @@ class Sim:
         self.d, self.rng = data, random.Random(seed)
         self.names = sorted(data['factions'])[:living]
         self.trait_names = sorted(data['traits'])
+        self.anc_names = sorted(data['ancs'])
         self.era = self.rng.randrange(len(data['eras']))
         self.st = {}
 
@@ -44,10 +45,13 @@ class Sim:
         tot = a['command'] + a['authority'] + a['piety'] + a['management'] + a['chivalry'] + a['dread']
         a['weak'] = (0.6 - tot) * 1.5 if tot < 0.6 else 0
         q = defaultdict(float)
-        for t in r.sample(self.trait_names, r.randint(2, 7)):
-            lv = r.randint(1, 3)
-            for k, x in self.d['traits'][t].items():
-                q[k] += x * lv
+        for t in r.sample(self.trait_names, r.randint(4, 12)):
+            levels = self.d['traits'][t]['v']
+            for k, x in levels[r.randrange(len(levels))].items():
+                q[k] += x
+        for an in r.sample(self.anc_names, r.randint(0, 5)):
+            for k, x in self.d['ancs'][an]['v'].items():
+                q[k] += x
         return a, dict(q)
 
     def pick(self, f, field, keys, scorer, cap_div, cap_extra):
@@ -151,7 +155,8 @@ class Sim:
 def main():
     U = Path(sys.argv[1])
     data, problems, stats = build_v6.build_data((U / 'world/maps/campaign/imperial_campaign/descr_strat.txt').read_bytes().decode('latin-1'),
-                                                (U / 'export_descr_character_traits.txt').read_bytes().decode('latin-1'))
+                                                (U / 'export_descr_character_traits.txt').read_bytes().decode('latin-1'),
+                                                (U / 'export_descr_ancillaries.txt').read_bytes().decode('latin-1'))
     assert not problems, problems
     worst_all, starts = Counter(), defaultdict(set)
     n = int(sys.argv[2]) if len(sys.argv) > 2 else 20

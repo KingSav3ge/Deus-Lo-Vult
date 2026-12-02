@@ -187,23 +187,37 @@ local function leader_attrs(f) {
     return a
 }
 
-// the ruler's traits: quirk vector, hated/feared realms and faiths, the two strongest named traits
+// the ruler's traits, retinue and marriage: quirk vector and relationships with realms and faiths
+local REL_KINDS = ["hate", "fear", "feud", "contempt", "kin"]
+local function rel_add(q, rel, strength, why) {
+    foreach (t in rel.targets) {
+        local tbl = q[rel.kind]
+        tbl[t] <- (t in tbl ? tbl[t] : 0.0) + strength
+        if (!(t in q.why)) q.why[t] <- why
+    }
+    foreach (fa in rel.faiths) {
+        local key = rel.kind == "fear" ? "fear_faith" : "hate_faith"
+        local tbl = q[key]
+        tbl[fa] <- (fa in tbl ? tbl[fa] : 0.0) + strength
+    }
+}
 local function leader_traits(f) {
     local rec = leader_of(f)[1]
-    local q = { vec = vzero(), hates = {}, fears = {}, hate_faith = {}, top = [] }
+    local q = { vec = vzero(), hate = {}, fear = {}, feud = {}, contempt = {}, kin = {}, hate_faith = {}, fear_faith = {},
+                why = {}, top = [], spouse = "" }
     local held = []
     local t = get(rec, "firstTrait")
     local guard = 0
-    if (t != null) {
-        while (t != null && guard < 200) {
-            guard++
-            local nm = get(t, "name")
-            if (nm == null) nm = get(get(t, "traitType"), "name")
-            local lv = num(get(t, "level"), 1.0)
-            if (nm != null && lv > 0) held.append([nm, lv])
-            t = get(t, "next")
-        }
-    } else {
+    while (t != null && guard < 300) {
+        guard++
+        local nm = get(t, "name")
+        if (nm == null) nm = get(get(t, "traitType"), "name")
+        local lv = num(get(t, "level"), 1.0)
+        if (nm != null && !(nm in DATA.traits) && nm in DATA.trait_levels) { lv = DATA.trait_levels[nm][1] + 1.0; nm = DATA.trait_levels[nm][0] }
+        if (nm != null && lv > 0) held.append([nm, lv])
+        t = get(t, "next")
+    }
+    if (guard == 0) {
         foreach (nm, _ in DATA.traits) {
             local lv = null
             try { lv = rec.traitLevel(nm) } catch (e) {}
@@ -211,17 +225,32 @@ local function leader_traits(f) {
         }
     }
     foreach (h in held) {
-        local nm = h[0], lv = h[1]
-        if (nm in DATA.traits) { vadd(q.vec, DATA.traits[nm], lv); q.top.append(h) }
-        else if (nm.len() > 5 && nm.slice(0, 5) == "Hates") {
-            local x = nm.slice(5).tolower()
-            if (x in DATA.faiths) q.hate_faith[x] <- lv
-            else if (x in DATA.hates) foreach (d in DATA.hates[x]) q.hates[d] <- lv
-        } else if (nm.len() > 5 && nm.slice(0, 5) == "Fears") {
-            local x = nm.slice(5).tolower()
-            if (x in DATA.hates) foreach (d in DATA.hates[x]) q.fears[d] <- lv
-        }
+        local nm = h[0]
+        if (!(nm in DATA.traits)) continue
+        local tr = DATA.traits[nm]
+        local idx = clampi(h[1] - 1, 0, tr.v.len() - 1)
+        vadd(q.vec, tr.v[idx], 1.0)
+        if (tr.rel != null) rel_add(q, tr.rel, tr.rel.s[clampi(idx, 0, tr.rel.s.len() - 1)], pretty(nm).tolower())
+        else q.top.append([nm, vnorm(tr.v[idx])])
     }
+    // retinue
+    local na = clampi(num(get(rec, "ancillaryCount"), 0.0), 0, 16)
+    for (local i = 0; i < na; i++) {
+        local an = null
+        try { an = rec.getAncillary(i) } catch (e) {}
+        local nm = get(an, "name")
+        if (nm == null || !(nm in DATA.ancs)) continue
+        local ad = DATA.ancs[nm]
+        vadd(q.vec, ad.v, 1.0)
+        if (ad.rel != null) rel_add(q, ad.rel, ad.rel.s[0], "his retinue")
+    }
+    // marriage: kinship with the wife's homeland
+    local sp = get(rec, "spouse")
+    local home = get(sp, "originalFaction")
+    if (home == null) home = get(sp, "faction")
+    if (typeof home == "integer") home = faction_by_id(home)
+    local hn = fname(home)
+    if (hn != null && hn != fname(f) && hn in DATA.factions) { q.kin[hn] <- (hn in q.kin ? q.kin[hn] : 0.0) + 2.0; q.why[hn] <- "his marriage"; q.spouse = hn }
     q.top.sort(@(a, b) b[1] <=> a[1])
     if (q.top.len() > 2) q.top = q.top.slice(0, 2)
     return q
@@ -432,6 +461,21 @@ local function describe(f) {
         txt += " (" + parts[0] + (parts.len() > 1 ? ", " + parts[1] : "") + ")"
     }
     if (s.moods.len() > 0) txt += ", and " + DATA.moods[s.moods[0]].name
+    if (s.q != null) {
+        local words = { hate = "hates", fear = "fears", feud = "is in blood feud with", contempt = "looks down on", kin = "is kin to" }
+        local bits = []
+        foreach (kind in ["feud", "hate", "fear", "kin", "contempt"]) {
+            foreach (t, x in s.q[kind]) {
+                if (bits.len() >= 3) break
+                local tf = faction_by_name(t)
+                bits.append(words[kind] + " " + (tf == null ? pretty(t) : fdisplay(tf)))
+            }
+        }
+        if (bits.len() > 0) {
+            txt += ". He " + bits[0]
+            for (local i = 1; i < bits.len(); i++) txt += (i == bits.len() - 1 ? " and " : ", ") + bits[i]
+        }
+    }
     txt += ".\nAmbition: " + amb.name
     if (s.target != "") { local tf = faction_by_name(s.target); txt += " - " + (tf == null ? pretty(s.target) : fdisplay(tf)) }
     txt += ".\nWorld: " + DATA.eras[rg.era].name + "."
@@ -642,7 +686,7 @@ local function steer_ltgd(l) {
     local s = rg.st[nm], o = s.out, info = DATA.factions[nm]
     local myRel = get(f, "religionId"), myId = fid(f)
     local lastFoe = get(f, "lastOpponentId")
-    local q = s.q == null ? { hates = {}, fears = {}, hate_faith = {} } : s.q
+    local q = s.q == null ? { hate = {}, fear = {}, feud = {}, contempt = {}, kin = {}, hate_faith = {}, fear_faith = {} } : s.q
     local amb = DATA.ambitions[s.amb]
     local rows = [], wars = 0
     foreach (other in all_factions()) {
@@ -668,8 +712,24 @@ local function steer_ltgd(l) {
                 local rn = religion_name(other)
                 if (rn != null && rn in q.hate_faith) p += 60.0 * q.hate_faith[rn]
                 if (o.venge > 0 && lastFoe != null && lastFoe == oid) p += o.venge
-                if (on in q.hates) p += 80.0 * q.hates[on]
-                if (on in q.fears) p *= 0.6
+                if (on in q.hate) p += 80.0 * q.hate[on]
+                if (on in q.feud) p += 120.0 * q.feud[on]
+                if (on in q.contempt) p += 45.0 * q.contempt[on]
+                if (on in q.fear) p *= clampf(1.0 - 0.15 * q.fear[on], 0.3, 1.0)
+                if (rn != null && rn in q.fear_faith) p *= clampf(1.0 - 0.1 * q.fear_faith[rn], 0.4, 1.0)
+                if (on in q.kin) p *= clampf(1.0 - 0.15 * q.kin[on], 0.35, 1.0)
+                // the realm's memory of battles against this foe outlives any one ruler
+                local bs = null
+                try { bs = f.battleStatsVs(oid) } catch (e) {}
+                if (bs != null) {
+                    local won = num(get(bs, "battlesWon"), 0.0), lost = num(get(bs, "battlesLost"), 0.0)
+                    local edge = won - lost
+                    if (edge >= 2) p += 30.0 * clampf(edge, 0.0, 6.0)
+                    else if (edge <= -2) {
+                        if (o.inv >= 1.15 || o.venge >= 150) p += 40.0 * clampf(-edge, 0.0, 6.0)
+                        else p *= clampf(1.0 + 0.08 * edge, 0.5, 1.0)
+                    }
+                }
                 if (isTarget && amb.target == "rival") p += 150.0 + o.venge
                 if (o.oppo > 0) {
                     local st = null
@@ -680,7 +740,8 @@ local function steer_ltgd(l) {
                 att.invadePriority = clampi(p, 0, 1000)
             }
             if (atWar) {
-                local wantPeace = o.peace >= 1.2 || (o.peace >= 0.5 && wars >= 2) || (on in q.fears)
+                local wantPeace = o.peace >= 1.2 || (o.peace >= 0.5 && wars >= 2) || (on in q.fear) || (on in q.kin && q.kin[on] >= 2)
+                if (on in q.feud) wantPeace = false
                 if (isTarget && amb.target == "rival") wantPeace = false
                 if (o.peace <= -0.8) wantPeace = false
                 att.wantsPeace = wantPeace
@@ -688,9 +749,11 @@ local function steer_ltgd(l) {
                 if (o.raid >= 0.7 && num(get(att, "invadePriority"), 0.0) < 500) att.invasionType = 2
             } else {
                 if (o.diplo <= -0.8) att.wantsAlliance = false
-                else if ((o.diplo >= 0.6 && (partner || get(other, "religionId") == myRel)) || o.diplo >= 1.4 || (isTarget && amb.target == "partner"))
+                else if ((o.diplo >= 0.6 && (partner || get(other, "religionId") == myRel)) || o.diplo >= 1.4 || (isTarget && amb.target == "partner") ||
+                         (on in q.kin && o.diplo > -0.3))
                     att.wantsAlliance = true
-                if (o.depend >= 0.8 && partner) att.wantsProtection = true
+                if (o.depend >= 0.8 && (partner || on in q.kin)) att.wantsProtection = true
+                if (on in q.feud || on in q.hate) att.wantsAlliance = false
             }
         } catch (e) { warn_once("attw", "attitude write failed: " + e) }
     }

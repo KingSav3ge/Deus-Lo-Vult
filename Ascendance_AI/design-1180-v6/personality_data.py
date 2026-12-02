@@ -24,7 +24,7 @@ KNOBS = ['aggr', 'holy', 'venge', 'oppo', 'peace', 'diplo', 'depend', 'defend', 
          'spy', 'assn', 'dipl', 'merc', 'prie', 'admi', 'mil', 'fin', 'cult', 'grow']
 LEADER = ['command', 'chivalry', 'dread', 'piety', 'authority', 'management', 'disloyal', 'young', 'old', 'weak', 'sea']
 
-COMPOSE = dict(base=0.6, era=0.5, ambition=0.9, temperament=1.0, quirks=0.35, mood=0.8)
+COMPOSE = dict(base=0.6, era=0.5, ambition=0.9, temperament=1.0, quirks=0.25, mood=0.8)
 ERA_TURNS = 60
 
 # ------------------------------------------------------------------ base types (v4)
@@ -238,3 +238,54 @@ MOODS = {
 }
 
 CAPS = dict(ambition_div=36, ambition_extra=2, temperament_div=44, temperament_extra=2, per_pair=4, soft=0.3, noise=1.2)
+
+# ------------------------------------------------------------------ v6.1: every trait and ancillary, read from its game effects
+# One point of an in-game effect -> these knobs. Negative effect values invert the pull
+# (Chivalry -2 is dread). Hand-tuned TRAITS flavour is added on top, per level.
+EFFECT_KNOBS = {
+    'Command': dict(aggr=0.25, mil=0.1), 'Authority': dict(bureau=0.15, aggr=0.08), 'Piety': dict(piety=0.25, prie=0.1),
+    'Loyalty': dict(treach=-0.15), 'MovementPoints': dict(raid=0.02, cav=0.02), 'Charm': dict(dipl=0.2, diplo=0.05),
+    'PersonalSecurity': dict(defend=0.05, spy=0.05), 'Subterfuge': dict(spy=0.2, assn=0.1, treach=0.05),
+    'TaxCollection': dict(fin=0.15), 'Fertility': dict(grow=0.05), 'LocalPopularity': dict(comfort=0.1),
+    'Law': dict(bureau=0.15), 'Trading': dict(trade=0.25, merc=0.1), 'Influence': dict(diplo=0.15, dipl=0.1),
+    'Finance': dict(fin=0.1, trade=0.1), 'Violence': dict(aggr=0.1, venge=0.1), 'Purity': dict(piety=0.1),
+    'Unorthodoxy': dict(piety=-0.1), 'LineOfSight': dict(oppo=0.05), 'Attack': dict(aggr=0.2), 'Defence': dict(defend=0.2),
+    'BribeResistance': dict(treach=-0.05), 'NavalCommand': dict(naval=0.3, admi=0.2), 'SiegeEngineering': dict(aggr=0.08, craft=0.05),
+    'SiegeAttack': dict(aggr=0.12), 'SiegeDefence': dict(fort=0.2), 'Ambush': dict(raid=0.15, oppo=0.1),
+    'Construction': dict(craft=0.2), 'CavalryCommand': dict(cav=0.3), 'InfantryCommand': dict(mass=0.3),
+    'GunpowderCommand': dict(craft=0.1, elite=0.05), 'ArtilleryCommand': dict(craft=0.1), 'Farming': dict(grow=0.2),
+    'Mining': dict(craft=0.1, fin=0.1), 'TroopMorale': dict(aggr=0.05, mil=0.05), 'Looting': dict(raid=0.2),
+    'TrainingUnits': dict(mil=0.2), 'TrainingAgents': dict(spy=0.05, dipl=0.05), 'Assassination': dict(assn=0.2),
+    'Eligibility': dict(diplo=0.05), 'PublicSecurity': dict(defend=0.05), 'Bribery': dict(dipl=0.1), 'Health': dict(grow=0.05),
+    'Unrest': dict(peace=-0.03), 'Squalor': dict(comfort=-0.03), 'NightBattle': dict(oppo=0.1),
+}
+CHIVALRY_POS = dict(elite=0.12, diplo=0.08, treach=-0.1)
+CHIVALRY_NEG = dict(venge=0.12, treach=0.12, mass=0.08, aggr=0.05)
+ANC_TYPES = {
+    'Military': dict(aggr=0.15, mil=0.15), 'Relic': dict(piety=0.2, holy=0.1), 'Relic_Sword': dict(holy=0.15, elite=0.1),
+    'Religion': dict(piety=0.2, prie=0.15), 'pks_Religion': dict(piety=0.2), 'Security': dict(defend=0.1, spy=0.1),
+    'Academic': dict(bureau=0.15, cult=0.1), 'Money': dict(fin=0.15, trade=0.1), 'Court': dict(diplo=0.1, bureau=0.1),
+    'Entertain': dict(comfort=0.15), 'Sex': dict(comfort=0.1), 'office': dict(bureau=0.15), 'Steed': dict(cav=0.15),
+    'Naval': dict(naval=0.2), 'ZH_Naval': dict(naval=0.2), 'H_Naval': dict(naval=0.2, trade=0.1), 'Diplomacy': dict(dipl=0.2),
+    'Politics': dict(diplo=0.15), 'kingmaker': dict(treach=0.15, oppo=0.1), 'pks_chiv': dict(elite=0.15),
+    'royal_regalia': dict(elite=0.05, bureau=0.05), 'royal_banner_regalia': dict(elite=0.05, mil=0.05),
+}
+# Realm adjectives used by trait names (Royal_Blood_English, WifeisGreek, VanquisherMoors...) -> DLVA factions
+ADJ = {
+    'english': ['england'], 'england': ['england'], 'flemish': ['flanders'], 'flanders': ['flanders'], 'irish': ['ireland'],
+    'french': ['france'], 'france': ['france'], 'elo': ['jerusalem'], 'hre': ['holy_roman_empire'], 'spanish': ['castile'],
+    'spain': ['castile'], 'sicilian': ['sicily'], 'sicily': ['sicily'], 'venetian': ['venice'], 'venice': ['venice'],
+    'milanese': ['lombard_league'], 'milan': ['lombard_league'], 'scottish': ['scotland'], 'highlanders': ['scotland'],
+    'greek': ['byzantine_empire'], 'byzantine': ['byzantine_empire'], 'roman': ['papal_states'], 'armenian': ['cilicia'],
+    'armenia': ['cilicia'], 'russian': ['novgorod', 'vladimir'], 'russia': ['novgorod', 'vladimir'], 'kievan': ['kyiv'],
+    'kiev': ['kyiv'], 'lithuanian': ['lithuania'], 'moorish': ['almohads'], 'moors': ['almohads'], 'turkish': ['rum'],
+    'turks': ['rum'], 'egyptian': ['ayyubids'], 'fatamids': ['ayyubids'], 'danish': ['denmark'], 'denmark': ['denmark'],
+    'portuguese': ['portugal'], 'portugal': ['portugal'], 'polish': ['poland'], 'poland': ['poland'], 'hungarian': ['hungary'],
+    'hungary': ['hungary'], 'norwegian': ['norway'], 'norway': ['norway'], 'georgian': ['georgia'], 'georgia': ['georgia'],
+    'mongols': ['mongols'], 'aztecs': ['mexica'], 'aztec': ['mexica'], 'teutons': ['teutonic_order'], 'byzantium': ['byzantine_empire'],
+    'egypt': ['ayyubids'], 'milan_': ['lombard_league'], 'papal_states': ['papal_states'], 'scotland': ['scotland'],
+    'slave': [],
+}
+# trait-name prefix -> relationship kind (checked longest first)
+REL_PREFIX = [('SonVanquisher', 'contempt'), ('Vanquisher', 'contempt'), ('Vendetta', 'feud'), ('Hates', 'hate'),
+              ('Fears', 'fear'), ('Royal_Blood_', 'kin'), ('Royal_Relation_', 'kin'), ('Wifeis', 'kin'), ('WifeIs', 'kin')]
