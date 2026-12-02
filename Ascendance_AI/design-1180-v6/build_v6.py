@@ -31,6 +31,12 @@ def build_data(strat_text, traits_text, anc_text=''):
     pd = load('dlva_personality_data', HERE / 'personality_data.py')
     base_data, problems = v5.build_data(strat_text)
     factions = base_data['factions']
+    for f, (_, _, key) in v5.strat_factions(strat_text).items():
+        if f in factions and key:
+            factions[f]['label'] = 'asc_' + key
+    for f, info in factions.items():
+        if 'label' not in info:
+            problems.append('no native ai_label for ' + f)
     K = set(pd.KNOBS)
 
     def vec(d, where):
@@ -70,7 +76,7 @@ def build_data(strat_text, traits_text, anc_text=''):
                 base={k: vec(v, k) for k, v in pd.BASE.items()}, type_groups=pd.TYPE_GROUPS, eras=eras,
                 era_turns=pd.ERA_TURNS, ambitions=ambitions, temperaments=temps, traits=traits, trait_levels=trait_levels,
                 ancs=ancs, hates=hates,
-                faiths={f: True for f in faiths}, moods=moods, compose=pd.COMPOSE, caps=pd.CAPS)
+                faiths={f: True for f in faiths}, moods=moods, type_keys=sorted(pd.BASE), type_switch=pd.TYPE_SWITCH, compose=pd.COMPOSE, caps=pd.CAPS)
     stats = dict(factions=len(factions), types=len(pd.BASE), eras=len(eras), ambitions=len(ambitions),
                  temperaments=len(temps), moods=len(moods), **tstats)
     return data, problems, stats

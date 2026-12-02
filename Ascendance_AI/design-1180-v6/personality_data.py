@@ -289,3 +289,19 @@ ADJ = {
 # trait-name prefix -> relationship kind (checked longest first)
 REL_PREFIX = [('SonVanquisher', 'contempt'), ('Vanquisher', 'contempt'), ('Vendetta', 'feud'), ('Hates', 'hate'),
               ('Fears', 'fear'), ('Royal_Blood_', 'kin'), ('Royal_Relation_', 'kin'), ('Wifeis', 'kin'), ('WifeIs', 'kin')]
+
+# ------------------------------------------------------------------ v6.2: switching behaviour type mid-game
+# phrase shown to the player when a faction moves to this type (asc_type_<type> label); 'native' = back to its own
+TYPE_SWITCH = {
+    'embattled_empire': 'is beset on all sides and turns to defend what remains',
+    'successor_remnant': 'is breaking apart; what is left fights only to survive',
+    'client_survivor': 'is too weak to stand alone and looks for a protector',
+    'divided_realm': 'falls into a succession crisis; its great lords go their own ways',
+    'imperial_overlord': 'has grown into an empire and means to rule its neighbours',
+    'steppe_horde': 'has become a conquering horde',
+    'ascendant_monarchy': 'rises under an ambitious ruler, watching for weak neighbours',
+    'restive_vassal': 'defies the Church and anyone who would rule it',
+    'jihad_sultanate': 'proclaims a holy war',
+    'reconquista_crown': 'takes up the cross against its unbelieving neighbours',
+    'native': 'recovers and returns to its old ways',
+}

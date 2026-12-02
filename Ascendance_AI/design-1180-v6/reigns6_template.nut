@@ -362,7 +362,7 @@ local function moods_of(f, s) {
 local function compose(f) {
     local nm = fname(f), s = rg.st[nm], info = DATA.factions[nm], c = DATA.compose
     local v = vzero()
-    vadd(v, DATA.base[info.type], c.base)
+    vadd(v, DATA.base[("type" in s) ? s.type : info.type], c.base)
     local era = DATA.eras[rg.era]
     if (era_applies(era, f)) vadd(v, era.vec, c.era)
     vadd(v, DATA.ambitions[s.amb].vec, c.ambition)
@@ -490,6 +490,55 @@ local function player_cares(f) {
     return false
 }
 
+// ---------------------------------------------------------------- switching behaviour type
+local CRUSADING_TEMPS = ["zealot", "crusader_king", "pious_warrior", "glory_seeker", "avenging_saint"]
+local function cur_type(nm) { local s = rg.st[nm]; return ("type" in s) ? s.type : DATA.factions[nm].type }
+local function desired_type(f, s, why) {
+    local nm = fname(f), info = DATA.factions[nm], native = info.type, cur = cur_type(nm)
+    local sc = num(get(f, "settlementCount"), 0.0), start = num(get(f, "regionsAtStart"), 0.0)
+    local rel = religion_name(f)
+    if (start >= 2 && sc <= start * 0.5 && sc < start - 1) {
+        if (cur == "embattled_empire" && sc <= start * 0.3) return "successor_remnant"
+        if (in_group(native, "imperial") || start >= 6) return cur == "successor_remnant" ? cur : "embattled_empire"
+        return "client_survivor"
+    }
+    if (why == "new leader") {
+        if ((s.temp == "weakling" || s.temp == "puppet" || s.temp == "usurper") && sc >= 5) return "divided_realm"
+        if (cur == "divided_realm") return native
+        if (contains(CRUSADING_TEMPS, s.temp) && sc >= 4 && !in_group(native, "small")) {
+            if (rel == "islam" && !in_group(native, "jihad")) return "jihad_sultanate"
+            if (rel == "catholic" && !in_group(native, "crusading")) return "reconquista_crown"
+        }
+    }
+    if (cur == "divided_realm" || cur == "jihad_sultanate" || cur == "reconquista_crown") return cur   // lasts the reign
+    if (sc >= 8 && sc >= start * 2) return in_group(native, "steppe") ? "steppe_horde" : "imperial_overlord"
+    if (sc >= start + 4 && (s.temp == "conqueror" || s.temp == "expansionist" || s.temp == "grand_strategist")) return "ascendant_monarchy"
+    if (truthy(get(f, "isExcommunicated")) && rel == "catholic" && native != "papal_arbiter") return "restive_vassal"
+    return native
+}
+local function set_label(f, label) {
+    try { f.aiLabel = label; return true } catch (e) { warn_once("lbl", "aiLabel cannot be written (" + e + "); trying link_faction_ai") }
+    return run_cmd("link_faction_ai " + fname(f) + " " + label)
+}
+local function maybe_switch_type(f, why) {
+    local nm = fname(f), s = rg.st[nm], info = DATA.factions[nm], now = turn_now()
+    if (is_player(f)) return false
+    if (why != "new leader" && ("type_turn" in s) && now - s.type_turn < 20) return false
+    local want = desired_type(f, s, why), cur = cur_type(nm)
+    if (want == cur) return false
+    if (!set_label(f, want == info.type ? info.label : "asc_type_" + want)) return false
+    s.type <- want
+    s.type_turn <- now
+    counter_set("dlva6_ty_" + nm, index_of(DATA.type_keys, want) + 1)
+    counter_set("dlva6_tt_" + nm, now + 1)
+    rg_log(nm + ": behaviour type " + cur + " -> " + want + " (" + why + ")")
+    if (player_cares(f)) {
+        local phrase = DATA.type_switch[want == info.type ? "native" : want]
+        show(fdisplay(f) + " changes course", fdisplay(f) + " " + phrase + ".", [fid(player())], "historic_event")
+    }
+    return true
+}
+
 local function settle(f, why, announce) {
     local nm = fname(f), s = rg.st[nm]
     compose(f)
@@ -515,8 +564,10 @@ local function new_reign(f, why, announce) {
     s.q <- leader_traits(f)
     s.temp <- pick_temperament(f, a, s.q, nm + "|" + a.name + "|" + turn_now())
     snapshot(f, s)
+    if (why == "new leader") maybe_switch_type(f, why)
     settle(f, why, announce)
 }
+
 
 // ---------------------------------------------------------------- calibration and start-up
 local function calibrate() {
@@ -556,6 +607,13 @@ local function load_state(f) {
     if (sn < 0) sn = 0
     s.rl <- sn % 1000; s.rc <- (sn / 1000) % 1000; s.bl <- (sn / 1000000) % 1000; s.bw <- (sn / 1000000000) % 1000
     s.amb_turn <- counter_get("dlva6_ab_" + nm) - 1
+    local ty = counter_get("dlva6_ty_" + nm)
+    if (ty > 0 && ty <= DATA.type_keys.len()) {
+        s.type <- DATA.type_keys[ty - 1]
+        s.type_turn <- counter_get("dlva6_tt_" + nm) - 1
+        local info = DATA.factions[nm]
+        set_label(f, s.type == info.type ? info.label : "asc_type_" + s.type)
+    }
     s.q = leader_traits(f)
     rg.st[nm] <- s
     return true
@@ -785,6 +843,7 @@ listen("FactionTurnStart", function(e) {
     }
     if (nm == null || !(nm in rg.st) || is_player(f)) return
     maybe_shift_ambition(f)
+    if (maybe_switch_type(f, "turn")) { settle(f, "type changed", false); return }
     local before = rg.st[nm].moods.len()
     compose(f); outputs(f)
     apply(f, rg.st[nm].moods.len() != before)
