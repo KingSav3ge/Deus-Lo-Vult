@@ -458,7 +458,7 @@ FACTIONS = {
     M("Vladimir Svyatoslavich", "family", 30, C, conf="estimate", note="Vladimir, Sviatoslav's son, prince of Novgorod 1180-81."),
     M("Mariya", "record", 50, g="female", conf="estimate", note="Maria Vasilkovna of Polotsk, Sviatoslav's wife."),
 ], [("Svyatoslav Vsevolodovich", "Mariya", "Vsevolod Chermny", "Vladimir Svyatoslavich")],
-   new_leader=((2746, 1101), "EE Bodyguard"), notes="Ryurik Rostislavich (Novgorod tree) shared Kiev with Sviatoslav from 1181."),
+   new_leader=((2749, 1111), "EE Bodyguard"), notes="Ryurik Rostislavich (Novgorod tree) shared Kiev with Sviatoslav from 1181."),
 
 "vladimir": F([
     M("Vsevolod Yurevich", "leader", 25, "leader", note="Vsevolod III Big Nest, Grand Prince of Vladimir 1176-1212, b. 1154."),
@@ -469,7 +469,7 @@ FACTIONS = {
 ], [
     ("Yuri Dolgorukiy", "Olga", "Vsevolod Yurevich"),
     ("Vsevolod Yurevich", "Mariya", "Sbyslava"),
-], new_leader=((2840, 1219), "EE Bodyguard"), notes="Single adult; his sons were born from 1186."),
+], new_leader=((2823, 1205), "EE Bodyguard"), notes="Single adult; his sons were born from 1186."),
 
 "cilicia": F([
     M("Ruben Rubenian", "leader", 35, "leader", note="Roupen III, Lord of Armenian Cilicia 1175-1187, b. 1145."),
@@ -477,7 +477,7 @@ FACTIONS = {
     M("Stepane Rubenian", "dead", 50, dead=15, conf="estimate", note="Stephen, their father, d. 1165."),
     M("Rita", "record", 55, g="female", conf="estimate", note="Rita of Barbaron, their mother."),
 ], [("Stepane Rubenian", "Rita", "Ruben Rubenian", "Levon Rubenian")],
-   new_leader=((2929, 878), "SE Bodyguard"), notes="Placed at Anazarba. Roupen married Isabella of Toron in 1181."),
+   new_leader=((2924, 879), "SE Bodyguard"), notes="Placed at Anazarba. Roupen married Isabella of Toron in 1181."),
 
 "khwarezm": F([
     M("Tekish Khwarazmshah", "leader", 35, "leader", conf="estimate", note="Ala al-Din Tekish, Khwarazm-Shah 1172-1200; birth estimated."),
@@ -489,7 +489,7 @@ FACTIONS = {
 ], [
     ("Il-Arslan", "Terken", "Tekish Khwarazmshah", "Sultanshah Khwarazmshah"),
     ("Tekish Khwarazmshah", "Terken_Khatun", "Muhammad Khwarazmshah"),
-], new_leader=((3240, 980), "ME Bodyguard"), notes="Placed at Kath; Gurganj, the capital, is not a settlement on this map."),
+], new_leader=((3248, 957), "ME Bodyguard"), notes="Placed at Kath; Gurganj, the capital, is not a settlement on this map."),
 
 "iceland": F([
     M("Jon Loftsson", "leader", 56, "leader", note="Jon Loftsson of Oddi, b. 1124, the leading chieftain."),
