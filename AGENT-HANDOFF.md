@@ -28,6 +28,10 @@ Open issues: four factions keep a single adult (bosnia, georgia, antioch, abbasi
 Next step for the next agent: after Ian approves, re-run apply_royal_families.py on the then-current installed descr_strat/descr_names/names.txt, back up originals, install with the game closed, then start as Byzantium and confirm Manuel's succession to Renier.
 For Codex to record in Forge: systems-1180-byzantine-succession-20261128 -> root cause is the missing family tree in every faction; offline fix staged on claude/project-thread-1250qc, native check pending.
 
+## 2026-12-02T13:08Z — Claude (families, installed by the Novgorod thread) — family-tree fix + distinct general names
+
+Live descr_strat is now 68937d83 (built on e022a9f4), installed together with campaign_script 598e1dad. It gives 15 placeholder generals new names, so none shares a ruler's name (dedupe_generals.py). It also reorders the relative lines to how the engine reads them (family_order.py): bottom-up, children eldest first, and dead ages counted from birth. The engine renames an attached child to his father's surname. Staged at royal-families-1180/distinct-names-20261202/ (see its README). Not yet checked with a native load.
+
 ## 2026-12-02T11:17Z — Claude — install: five woken 1180 factions (families)
 
 On Ian's typed "approved" (11:09Z). Installed `campaigns/royal-families-1180` wake-five, new-with-notables variant: Makuria, Cumans, Hejaz, Persians (Eldiguzid atabegs) and Berbers (Banu Ghaniya) get leaders and families, `dead_until_resurrected` is removed, and Antioch (Renaud Masoir) and Georgia (Gamrekeli Toreli) get second adults. The strat is built on regions wake lands 90e525ad (ports 777e1496), with the regions `wake_garrisons.py` units and the AI v7 faction header lines from the live 4cd5726e.
