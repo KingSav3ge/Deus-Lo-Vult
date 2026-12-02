@@ -28,6 +28,13 @@ Open issues: four factions keep a single adult (bosnia, georgia, antioch, abbasi
 Next step for the next agent: after Ian approves, re-run apply_royal_families.py on the then-current installed descr_strat/descr_names/names.txt, back up originals, install with the game closed, then start as Byzantium and confirm Manuel's succession to Renier.
 For Codex to record in Forge: systems-1180-byzantine-succession-20261128 -> root cause is the missing family tree in every faction; offline fix staged on claude/project-thread-1250qc, native check pending.
 
+## 2026-12-02T11:17Z — Claude — install: five woken 1180 factions (families)
+
+On Ian's typed "approved" (11:09Z). Installed `campaigns/royal-families-1180` wake-five, new-with-notables variant: Makuria, Cumans, Hejaz, Persians (Eldiguzid atabegs) and Berbers (Banu Ghaniya) get leaders and families, `dead_until_resurrected` is removed, and Antioch (Renaud Masoir) and Georgia (Gamrekeli Toreli) get second adults. The strat is built on regions wake lands 90e525ad (ports 777e1496), with the regions `wake_garrisons.py` units and the AI v7 faction header lines from the live 4cd5726e.
+- Before: descr_strat 4cd5726e, descr_names 01e3a42a, text/names.txt 66c9df29, text/english/names.txt 958234a3. Rollback: project files `royal-families-1180/wake-install-20261202/rollback/`.
+- After (verified on the PC): descr_strat 215dc166, descr_names 45677b76, text/names.txt 4f0fe162, text/english/names.txt 828d3197.
+- Checks: validator 0, character-order 0, 1955 strat units checked against the live wake EDU 12cd9197 with 0 ownership problems. Not launch-tested.
+
 ## 2026-12-02T03:45Z — Claude — install: 1180 family audit corrections
 
 Ian's historical audit (F01-F63) applied in `campaigns/royal-families-1180/build_families.py`; response and disagreements in `AUDIT-RESPONSE-20261202.md`. Installed on Ian's typed approval (03:33Z), on top of the crash fix (descr_strat 321c59b5), with `apply_royal_families.py --refresh` (rewrites family lines; on-map changes are 4 ages and 3 boys turned back into generals: Navarre's Sancho VII and Fernando, Bohemia's Ottokar, per Ian's "accurate dates"). Validator 0 problems, character-before-family-lines order checked (now part of validate_output.py). Live hashes: descr_strat 47c12743, descr_names 01e3a42a, text/names.txt 66c9df29, text/english/names.txt 958234a3. Rollback: Documents\DLVA\work\royal-families-audit-20261202\rollback\. Not launch-tested.
