@@ -289,7 +289,27 @@ def apply_strat_refresh(text: str, families: dict):
             if role in ROLES_ON_MAP:
                 need(m["age"] >= 16, f"{fac}: {m['name']} is under 16 and cannot stay on the map")
                 cand = by_name.get(m["name"], []) or by_name.get(m.get("was", ""), [])
-                need(len(cand) == 1, f"{fac}: on-map member {m['name']} matched {len(cand)} named characters; --refresh never adds or removes map characters")
+                place = m.get("place", "")
+                if not cand and place.startswith("xy:"):
+                    # new notable: promote the placeholder general standing on that tile
+                    gx, gy = map(int, place[3:].split(","))
+                    gens = [g for g in char_blocks(lines, s, e) if g["kind"] == "general"
+                            and tuple(map(int, XY_RE.search(g["rest"]).groups())) == (gx, gy)]
+                    need(len(gens) == 1, f"{fac}: {m['name']}: expected one placeholder general at {gx},{gy}, found {len(gens)}")
+                    g = gens[0]
+                    lead = [b for b in blocks if re.search(r",\s*leader\s*(,|$)", "," + b["rest"])]
+                    need(len(lead) == 1, f"{fac}: expected one leader to copy a bodyguard from")
+                    bg = first_unit_after(lines, lead[0])
+                    need(bg is not None, f"{fac}: leader has no unit to copy")
+                    flag = {"heir": "heir, "}.get(role, "")
+                    after = g["rest"][XY_RE.search(g["rest"]).end():]
+                    replaces[g["line"]] = f"character\t{m['name']}, named character, male, {flag}age {m['age']}, x {gx}, y {gy}{after}"
+                    army = next((j for j in range(g["line"] + 1, g["last"] + 1) if lines[j].strip() == "army"), None)
+                    need(army is not None, f"{fac}: general at {gx},{gy} has no army line")
+                    inserts.append((army + 1, [lines[bg]]))
+                    summary.append(f"{role} {m['name']} (promoted general {g['name']} at {gx},{gy})")
+                    continue
+                need(len(cand) == 1, f"{fac}: on-map member {m['name']} matched {len(cand)} named characters; --refresh adds a map character only by promoting a general (place 'xy:X,Y')")
                 b = cand[0]
                 line = lines[b["line"]]
                 new = re.sub(r"^character\s+[^,]+,", f"character\t{m['name']},", line, count=1)

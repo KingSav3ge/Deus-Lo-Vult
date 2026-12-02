@@ -244,8 +244,9 @@ Note: No adult kinsman is documented; Bosnia still has a single adult.
 - **Giorgi Bagrationi**, Ruler, age 50 (est.). George III, king 1156-1184; birth year unknown.
 - **Burdukhan**, Off map, age 45 (est.). Burdukhan of Alania, queen.
 - **Tamar**, Off map, age 20 (est.). Tamar, b. c.1160, co-ruler since 1178 (women cannot lead in this engine).
+- **Gamrekeli Toreli**, Notable (on map), age 40 (est.). Gamrekeli Toreli, eristavi of Akhalkalaki and Tori; backed Demna in 1177, then sided with George III; later amirspasalar under Tamar. Birth unknown. Not kin.
 
-Note: Tamar is co-ruler but women cannot lead in this engine. No second adult man is in this roster yet; Georgia has a single adult. David Soslan married Tamar only in 1189.
+Note: Tamar is co-ruler but women cannot lead in this engine. The magnate Gamrekeli Toreli is the second adult (an adopted notable, not kin). David Soslan married Tamar only in 1189.
 
 ## rum
 
@@ -302,10 +303,11 @@ Note: HOLD: whether Guy and Sibylla were already married on 14 April is unsettle
 - **Bohemond the Stammerer**, Ruler, age 32 (est.). Bohemond III, b. c.1148.
 - **Orgueilleuse**, Deceased (link only), age 25, died 5 yrs ago (est.). Orgueilleuse of Harenc, d. c.1175, mother of his sons.
 - **Theodora**, Off map, age 25 (est.). Theodora Komnene, Bohemond's wife in 1180; he repudiates her after Manuel's death.
+- **Renaud Masoir**, Notable (on map), age 60 (est.). Rainald II Masoir, lord of Margat c.1140-c.1185, attested as constable of Antioch in 1179; birth unknown. Not kin.
 - **Raymond of Antioch**, Child (off map), age 11 (est.). Raymond IV, b. c.1169.
 - **Bohemond of Antioch**, Child (off map), age 8 (est.). Bohemond IV, b. c.1172.
 
-Note: The line shows his living wife Theodora; the boys' mother was Orgueilleuse (one wife per father line). No adult male kin; Raymond comes of age c.1185.
+Note: The line shows his living wife Theodora; the boys' mother was Orgueilleuse (one wife per father line). No adult male kin; the constable Rainald Masoir is an adopted notable so Antioch survives one death. Raymond comes of age c.1185.
 
 ## venice
 

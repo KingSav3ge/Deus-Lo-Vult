@@ -322,8 +322,9 @@ FACTIONS = {
     M("Giorgi Bagrationi", "leader", 50, "leader", conf="estimate", note="George III, king 1156-1184; birth year unknown."),
     M("Burdukhan", "record", 45, g="female", conf="estimate", note="Burdukhan of Alania, queen."),
     M("Tamar", "record", 20, g="female", conf="estimate", note="Tamar, b. c.1160, co-ruler since 1178 (women cannot lead in this engine)."),
+    M("Gamrekeli Toreli", "notable", 40, "xy:2973,967", conf="estimate", note="Gamrekeli Toreli, eristavi of Akhalkalaki and Tori; backed Demna in 1177, then sided with George III; later amirspasalar under Tamar. Birth unknown. Not kin."),
 ], [("Giorgi Bagrationi", "Burdukhan", "Tamar")],
-   notes="Tamar is co-ruler but women cannot lead in this engine. No second adult man is in this roster yet; Georgia has a single adult. David Soslan married Tamar only in 1189."),
+   notes="Tamar is co-ruler but women cannot lead in this engine. The magnate Gamrekeli Toreli is the second adult (an adopted notable, not kin). David Soslan married Tamar only in 1189."),
 
 "rum": F([
     M("Kilij Arslan", "leader", 67, "leader", conf="estimate", note="Kilij Arslan II, b. c.1113."),
@@ -383,10 +384,11 @@ FACTIONS = {
     M("Bohemond the_Stammerer", "leader", 32, "leader", conf="estimate", note="Bohemond III, b. c.1148."),
     M("Orgueilleuse", "dead", 25, g="female", dead=5, conf="estimate", note="Orgueilleuse of Harenc, d. c.1175, mother of his sons."),
     M("Theodora", "record", 25, g="female", conf="estimate", note="Theodora Komnene, Bohemond's wife in 1180; he repudiates her after Manuel's death."),
+    M("Renaud Masoir", "notable", 60, "xy:2935,849", conf="estimate", note="Rainald II Masoir, lord of Margat c.1140-c.1185, attested as constable of Antioch in 1179; birth unknown. Not kin."),
     M("Raymond of_Antioch", "child", 11, conf="estimate", note="Raymond IV, b. c.1169."),
     M("Bohemond of_Antioch", "child", 8, conf="estimate", note="Bohemond IV, b. c.1172."),
 ], [("Bohemond the_Stammerer", "Theodora", "Raymond of_Antioch", "Bohemond of_Antioch")],
-   notes="The line shows his living wife Theodora; the boys' mother was Orgueilleuse (one wife per father line). No adult male kin; Raymond comes of age c.1185."),
+   notes="The line shows his living wife Theodora; the boys' mother was Orgueilleuse (one wife per father line). No adult male kin; the constable Rainald Masoir is an adopted notable so Antioch survives one death. Raymond comes of age c.1185."),
 
 "venice": F([
     M("Orio Mastropiero", "leader", 70, "leader", conf="estimate", note="Doge Orio Mastropiero, 1178-1192 (not a Malipiero); birth unknown, age is a guess."),

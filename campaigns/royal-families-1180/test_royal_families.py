@@ -172,6 +172,21 @@ class ApplyTests(unittest.TestCase):
         self.assertEqual(r.returncode, 2)
         self.assertIn("Hugh Bigod", r.stderr)
 
+    def test_refresh_promotes_general_by_tile(self):
+        self.assertEqual(self.run_apply("out", fam="F.json").returncode, 0)
+        # fixture: Robert (general at 11,21) is promoted by the first apply; add another general
+        s = (self.tmp / "out" / "descr_strat.txt").read_text(encoding="latin-1")
+        s = s.replace("character_record", "character\tOdo, general, male, age 20, x 12, y 22\narmy\nunit\t\tPeasants\t\texp 0 armour 0 weapon_lvl 0\n\ncharacter_record", 1)
+        (self.tmp / "inst.txt").write_text(s, encoding="latin-1")
+        fix = json.loads(json.dumps(FAMILIES))
+        fix["factions"]["england"]["members"].append({"name": "William Marshal", "role": "notable", "age": 33, "place": "xy:12,22"})
+        (self.tmp / "fx.json").write_text(json.dumps(fix))
+        r = self.run_apply("out2", fam="fx.json", strat="inst.txt", extra=["--refresh"])
+        self.assertEqual(r.returncode, 0, r.stderr)
+        o = (self.tmp / "out2" / "descr_strat.txt").read_text(encoding="latin-1")
+        self.assertIn("character\tWilliam Marshal, named character, male, age 33, x 12, y 22\narmy\nunit\t\tNE Bodyguard", o)
+        self.assertLess(o.index("William Marshal, named"), o.index("character_record"))
+
 
 if __name__ == "__main__":
     unittest.main()
