@@ -1,5 +1,7 @@
 # DLVA AI v6: living personalities
 
+> **Superseded by design-1180-v7.** The v6 template uses `base` (a Squirrel reserved word) and does not compile in M2EX. Build the module with design-1180-v7/build_reigns_v7.py.
+
 v6 is built so that every campaign plays out differently. Each faction's behaviour is the sum of six layers. Every layer is a vector over 30 knobs, all defined in `personality_data.py`:
 
 | Layer | Count | When it changes |
