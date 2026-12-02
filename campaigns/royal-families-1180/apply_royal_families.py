@@ -129,6 +129,12 @@ def apply_strat(text: str, families: dict, overrides: dict):
             # regions pass is activating): the leader is created in new_leader.city
             need(not leaders, f"{fac}: new_leader given but the faction already has a leader")
             lead = dict(line=-1, name=None, last=None)
+            # a dormant slot is flagged dead_until_resurrected; a faction that
+            # starts with a leader and a settlement must not carry the flag
+            for j in range(s, e):
+                if lines[j].strip() == "dead_until_resurrected":
+                    replaces[j] = None
+                    report.setdefault("_removed_flags", []).append(f"{fac}: dead_until_resurrected")
             lx, ly = new_leader["city"]
             bodyguard = f"unit\t\t{new_leader['bodyguard']}\t\t\t\texp 1 armour 0 weapon_lvl 0"
         else:
@@ -244,6 +250,7 @@ def apply_strat(text: str, families: dict, overrides: dict):
         lines[i] = new
     for idx, _prio, new in sorted(inserts, key=lambda t: (t[0], t[1]), reverse=True):
         lines[idx:idx] = new
+    lines = [l for l in lines if l is not None]
     return "\n".join(lines), report
 
 
