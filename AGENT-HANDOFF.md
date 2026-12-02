@@ -6,6 +6,12 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-12-02T11:17Z — Claude — AI personalities v7 installed
+Status: released-complete (launch test pending)
+Changed (install, on Ian's typed approval): AI database 6aaa6db8, campaign_script 85998704, descr_strat 4cd5726e (8 waking factions' header lines only, on ports 777e1496), dlva_ai_reigns.nut dadcd3de. Backups: Documents\DLVA\work\ai-personalities-1180-v7-20261202\backup-original.
+Source: Ascendance_AI/design-1180-v7 (README, INSTALL-RECEIPT.json).
+Next step for the next agent: any later descr_strat (wake, families) must keep or re-apply the 8 header lines: tools/apply_native_ai_types.py --design Ascendance_AI/design-1180-v7/design-wake.json.
+
 ## 2026-12-02 02:59Z | Claude (Faction Personalities) | AI v6.2 INSTALLED (AI database + script)
 
 - descr_campaign_ai_db_ex.xml now e104d814... (v4 plus 30 asc_type_<type> labels, built by design-1180-v6/type_labels.py; keep them if regenerating the DB). dlva_ai_reigns.nut now 357b6a2a... (mid-game type switching). Backups: work\ai-personalities-1180-v6-2-20261202\backup-original. Not launch-tested.
