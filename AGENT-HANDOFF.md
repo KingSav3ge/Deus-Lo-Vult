@@ -28,6 +28,10 @@ Open issues: four factions keep a single adult (bosnia, georgia, antioch, abbasi
 Next step for the next agent: after Ian approves, re-run apply_royal_families.py on the then-current installed descr_strat/descr_names/names.txt, back up originals, install with the game closed, then start as Byzantium and confirm Manuel's succession to Renier.
 For Codex to record in Forge: systems-1180-byzantine-succession-20261128 -> root cause is the missing family tree in every faction; offline fix staged on claude/project-thread-1250qc, native check pending.
 
+## 2026-12-02T03:45Z — Claude — install: 1180 family audit corrections
+
+Ian's historical audit (F01-F63) applied in `campaigns/royal-families-1180/build_families.py`; response and disagreements in `AUDIT-RESPONSE-20261202.md`. Installed on Ian's typed approval (03:33Z), on top of the crash fix (descr_strat 321c59b5), with `apply_royal_families.py --refresh` (rewrites family lines; on-map changes are 4 ages and 3 boys turned back into generals: Navarre's Sancho VII and Fernando, Bohemia's Ottokar, per Ian's "accurate dates"). Validator 0 problems, character-before-family-lines order checked (now part of validate_output.py). Live hashes: descr_strat 47c12743, descr_names 01e3a42a, text/names.txt 66c9df29, text/english/names.txt 958234a3. Rollback: Documents\DLVA\work\royal-families-audit-20261202\rollback\. Not launch-tested.
+
 ## 2026-12-02T01:10Z — Claude — install: dormant four royal families
 
 Kyiv (Sviatoslav III), Vladimir-Suzdal (Vsevolod III), Armenian Cilicia (Roupen III) and Khwarezm (Tekish) installed on Ian's typed approval, in one pass run by the regions thread: city transfer, then apply_royal_families.py --only kyiv vladimir cilicia khwarezm, then validate_output.py (0 problems). Live hashes: descr_strat f88b2d08, descr_names 0e504284, text/names.txt 1c35770a, text/english/names.txt 5d70d8cc. Backup: work/claude-regions-20261201/four/backup-20261201-210931. All 42 historical families are now installed; the 27 generic families are not, per Ian. Not launch-tested: the first native check is Byzantium succession from Manuel to Renier.

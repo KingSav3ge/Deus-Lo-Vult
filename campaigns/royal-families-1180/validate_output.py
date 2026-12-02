@@ -97,6 +97,21 @@ def main(argv=None):
         if mm and cur:
             owner[mm.group(1)] = cur
     problems, single = [], []
+    # engine rule: in every faction block, all character lines come before
+    # character_record/relative lines, or the engine stops reading descr_strat
+    cur, seen = None, False
+    for i, l in enumerate(strat):
+        m = FAC.match(l)
+        if m:
+            cur, seen = m.group(1), False
+        elif l.strip() == "script":
+            cur = None
+        if cur is None:
+            continue
+        if l.startswith(("character_record", "relative")):
+            seen = True
+        elif l.startswith("character") and seen:
+            problems.append(f"{cur}: character after family lines at line {i + 1}: {l[:60]}")
     per = {}
     cur = None
     for l in strat:
