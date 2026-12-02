@@ -42,7 +42,7 @@ local rg = {
     ready = false, calibrated = false, counters_ok = false,
     st = {},            // faction -> state
     troop_index = {},   // troop persona word -> engine index
-    base = {},          // "faction|field" -> production bias read this session
+    bias0 = {},         // "faction|field" -> production bias read this session
     warned = {},
     era = 0, era_turn = 0, turn = 0
 }
@@ -281,13 +281,13 @@ local function pick_ambition(f, seed) {
     local nm = fname(f), info = DATA.factions[nm]
     local hc = held_counts(nm, "amb"), held = hc[0]
     local cap = (hc[1] + 1) / DATA.caps.ambition_div + DATA.caps.ambition_extra
-    local base = DATA.base[info.type]
+    local bvec = DATA.base_vec[info.type]
     local best = null, bs = -1000.0
     foreach (k in AMB_KEYS) {
         local a = DATA.ambitions[k]
         local s = 0.0
         foreach (g, w in a.aff) if (in_group(info.type, g)) s += w
-        s += 0.15 * vdot(base, a.vec) / vnorm(a.vec)
+        s += 0.15 * vdot(bvec, a.vec) / vnorm(a.vec)
         if (a.target == "rival" && info.rivals.len() > 0) s += 0.15
         if (a.target == "partner" && info.partners.len() > 0) s += 0.1
         s += roll(seed + "|" + k) * DATA.caps.noise
@@ -325,14 +325,14 @@ local function pick_temperament(f, a, q, seed) {
     local nm = fname(f), info = DATA.factions[nm]
     local hc = held_counts(nm, "temp"), held = hc[0]
     local cap = (hc[1] + 1) / DATA.caps.temperament_div + DATA.caps.temperament_extra
-    local base = DATA.base[info.type]
+    local bvec = DATA.base_vec[info.type]
     local best = null, bs = -1000.0
     foreach (k in TEMP_KEYS) {
         local tp = DATA.temperaments[k]
         local s = 0.0
         foreach (ak, w in tp.w) s += w * (ak in a ? a[ak] : 0.0)
         s += 0.25 * vdot(q.vec, tp.vec) / vnorm(tp.vec)
-        s += 0.08 * vdot(base, tp.vec) / vnorm(tp.vec)
+        s += 0.08 * vdot(bvec, tp.vec) / vnorm(tp.vec)
         s += roll(seed + "|" + k) * DATA.caps.noise
         local h = k in held ? held[k] : 0
         s -= h * DATA.caps.soft
@@ -365,7 +365,7 @@ local function no_horses(info) { return ("nohorse" in info) && info.nohorse }
 local function compose(f) {
     local nm = fname(f), s = rg.st[nm], info = DATA.factions[nm], c = DATA.compose
     local v = vzero()
-    vadd(v, DATA.base[("type" in s) ? s.type : info.type], c.base)
+    vadd(v, DATA.base_vec[("type" in s) ? s.type : info.type], c.base_w)
     local era = DATA.eras[rg.era]
     if (era_applies(era, f)) vadd(v, era.vec, c.era)
     vadd(v, DATA.ambitions[s.amb].vec, c.ambition)
@@ -643,14 +643,14 @@ local function roll_era(seed) {
 local function init() {
     if (rg.ready || !is_dlva()) return
     rg.ready = true
-    rg.st = {}; rg.base = {}; rg.troop_index = {}
+    rg.st = {}; rg.bias0 = {}; rg.troop_index = {}
     if (!load_calibration()) calibrate()
     rg.calibrated = rg.troop_index.len() > 0
     local ev = counter_get("dlva6_era")
     if (!rg.counters_ok) rg_log("no event-counter reader found: personalities are re-rolled on every load")
     local seed = "dlva6|" + turn_now() + "|" + (player() == null ? "" : fname(player()))
     try { seed += "|" + ::campaign.currentYear } catch (e) {}
-    try { seed += "|" + clock() } catch (e) {}
+    try { local rt = getroottable(); if ("clock" in rt) seed += "|" + rt.clock() } catch (e) {}
     if (ev > 0 && ev <= DATA.eras.len()) { rg.era = ev - 1; rg.era_turn = counter_get("dlva6_era_turn") - 1 }
     else roll_era(seed)
     local fresh = []
@@ -720,7 +720,7 @@ local function maybe_new_era() {
 }
 
 // ---------------------------------------------------------------- per-turn steering
-local function base_bias(nm, key, cur) { local k = nm + "|" + key; if (!(k in rg.base)) rg.base[k] <- cur; return rg.base[k] }
+local function base_bias(nm, key, cur) { local k = nm + "|" + key; if (!(k in rg.bias0)) rg.bias0[k] <- cur; return rg.bias0[k] }
 local AGENT_FIELDS = { spy = "spyBias", assassin = "assassinBias", diplomat = "diplomatBias",
                        merchant = "merchantBias", priest = "priestBias", admiral = "admiralBias" }
 local REGION_FIELDS = { military = "militaryRegionCount", financial = "financialRegionCount",
@@ -831,7 +831,7 @@ local function steer_ltgd(l) {
 // ---------------------------------------------------------------- events
 local function listen(name, handler) { try { ::events.on(name, handler) } catch (e) { rg_log("events.on(" + name + ") failed: " + e) } }
 listen("campaignMapLoaded", @(...) init())
-listen("unloadCampaign", function(...) { rg.ready = false; rg.calibrated = false; rg.st = {}; rg.base = {}; rg.troop_index = {} })
+listen("unloadCampaign", function(...) { rg.ready = false; rg.calibrated = false; rg.st = {}; rg.bias0 = {}; rg.troop_index = {} })
 listen("BecomesFactionLeader", function(e) {
     init()
     if (!rg.ready) return

@@ -77,6 +77,9 @@ def main():
                 problems.append('%s has no horses but a cavalry header (%s)' % (f, info['mil']))
     if problems:
         raise SystemExit('\n'.join(problems))
+    # 'base' is a Squirrel keyword: DATA.base and c.base do not compile (playtest 2026-12-02)
+    data['base_vec'] = data.pop('base')
+    data['compose'] = dict(data['compose']); data['compose']['base_w'] = data['compose'].pop('base')
     nut = (HERE / 'reigns7_template.nut').read_text(encoding='utf-8').replace(
         '@@DATA@@', json.dumps(data, ensure_ascii=False, indent=1))
     out = a.output / 'runtime/script/modules/dlva_ai_reigns.nut'

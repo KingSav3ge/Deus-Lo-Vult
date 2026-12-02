@@ -39,6 +39,9 @@ def read_data(nut):
     t = Path(nut).read_text(encoding='utf-8')
     start = t.index('local DATA = ') + len('local DATA = ')
     obj, _ = json.JSONDecoder().raw_decode(t[start:])
+    if 'base_vec' in obj:          # the built module renames 'base' (a Squirrel keyword)
+        obj['base'] = obj.pop('base_vec')
+        obj['compose']['base'] = obj['compose'].pop('base_w')
     return obj
 
 
