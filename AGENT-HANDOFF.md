@@ -6,6 +6,10 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-12-02 02:59Z | Claude (Faction Personalities) | AI v6.2 INSTALLED (AI database + script)
+
+- descr_campaign_ai_db_ex.xml now e104d814... (v4 plus 30 asc_type_<type> labels, built by design-1180-v6/type_labels.py; keep them if regenerating the DB). dlva_ai_reigns.nut now 357b6a2a... (mid-game type switching). Backups: work\ai-personalities-1180-v6-2-20261202\backup-original. Not launch-tested.
+
 ## 2026-12-02 02:53Z | Claude (Faction Personalities) | AI v6.1 INSTALLED
 
 - dlva_ai_reigns.nut v6 -> v6.1 (7b9a3c63...): all leader traits/ancillaries from game effects, realm relationships, battle memory, marriage kinship. v6 backup: work\ai-personalities-1180-v6-1-20261202\backup-v6. Not launch-tested.
