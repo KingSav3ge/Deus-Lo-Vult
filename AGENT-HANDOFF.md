@@ -6,6 +6,15 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-12-02T02:30Z — Claude — AI: behaviour types v3 (superseded) and v4 (staged)
+Status: released-partial
+Branch: claude/project-thread-bce8ca   Head: 06b087da04d4040d7e4249a84d5cba9209d83c85
+Changed: Ascendance_AI/design-1180-v3/ (9 archetypes, superseded, never installed); Ascendance_AI/design-1180-v4/ (30 behaviour types for every family, M2EX set_ai_personality betrayal tags as a generated campaign_script block, build_v4.py, check_types.py, README with M2EX.exe findings).
+Checks run: check_types.py 38/38 on source and installed-epoch databases; validate.py PASS; all labels/targets/tagged factions exist in the installed roster (descr_strat 590391 bytes at check time).
+Not verified: engine load; M2EX acceptance of set_ai_personality lines; AI behaviour; save/reload; whether the top-level script commands re-run on save load.
+Next step for the next agent: on Ian's approval install runtime descr_campaign_ai_db_ex.xml and the campaign_script.txt (rebuild with --runtime-script against the then-current installed file), backing up both.
+For Codex to record in Forge: v4 staged, offline checks only.
+
 ## 2026-12-01T23:26Z — Claude — AI: 1180 faction personalities v2 installed (release)
 Status: released-partial
 Branch: claude/project-thread-bce8ca
