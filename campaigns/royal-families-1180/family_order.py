@@ -17,6 +17,19 @@ usage: family_order.py <in strat> <out strat> [--dead-age-at-death] [--min-paren
 """
 import argparse, re, sys
 
+def sections_end(L):
+    """Index where faction sections stop: the ;;;; banner of the per-region section (watchtowers), else 'script'."""
+    for i, l in enumerate(L):
+        if "start of regions section" in l:
+            while i > 0 and L[i - 1].startswith(";"):
+                i -= 1
+            return i
+    for i, l in enumerate(L):
+        if l.strip() == "script":
+            return i
+    return len(L)
+
+
 def surname(n):
     return n.split(' ', 1)[1] if ' ' in n else None
 
@@ -190,7 +203,7 @@ def best_order(fac, chars, recs, lines, gap):
 
 def fix_lines(L, dead_age_at_death=False, gap=14, only=None):
     """Fix family lines in place. Returns (before, after, warnings, renamed, changed)."""
-    starts = [i for i, l in enumerate(L) if re.match(r'^faction\s+\w+\s*,', l)] + [len(L)]
+    starts = [i for i, l in enumerate(L) if re.match(r'^faction\s+\w+\s*,', l)] + [sections_end(L)]
     allp, before, changed, renamed, warns = [], [], [], [], []
     for s, e in zip(starts, starts[1:]):
         fac = re.match(r'^faction\s+(\w+)', L[s]).group(1)

@@ -62,17 +62,25 @@ CHAR_RE = re.compile(r"^character\s+(?!sub_faction)([^,]+),\s*(named character|g
 XY_RE = re.compile(r"x\s+(\d+)\s*,\s*y\s+(\d+)")
 
 
+def sections_end(L):
+    """Index where faction sections stop: the ;;;; banner of the per-region section (watchtowers), else 'script'."""
+    for i, l in enumerate(L):
+        if "start of regions section" in l:
+            while i > 0 and L[i - 1].startswith(";"):
+                i -= 1
+            return i
+    for i, l in enumerate(L):
+        if l.strip() == "script":
+            return i
+    return len(L)
+
+
 def faction_spans(lines):
     """Return {faction: (start, end)} line index spans (end exclusive)."""
     starts = [(i, FACTION_RE.match(l).group(1)) for i, l in enumerate(lines) if FACTION_RE.match(l)]
     spans = {}
     for k, (i, f) in enumerate(starts):
-        end = starts[k + 1][0] if k + 1 < len(starts) else len(lines)
-        if k + 1 == len(starts):
-            for j in range(i + 1, len(lines)):
-                if lines[j].strip() == "script":
-                    end = j
-                    break
+        end = starts[k + 1][0] if k + 1 < len(starts) else sections_end(lines)
         need(f not in spans, f"duplicate faction block {f}")
         spans[f] = (i, end)
     return spans

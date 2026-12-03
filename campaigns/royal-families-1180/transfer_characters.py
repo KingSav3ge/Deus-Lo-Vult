@@ -29,8 +29,22 @@ CHAR = re.compile(r"^character\t([^,]+),\s*(named character|general)\s*,\s*(.*)$
 XY = re.compile(r"x\s+\d+\s*,\s*y\s+\d+")
 
 
+def sections_end(L):
+    """Index where faction sections stop: the ;;;; banner of the per-region section (watchtowers), else 'script'."""
+    for i, l in enumerate(L):
+        if "start of regions section" in l:
+            while i > 0 and L[i - 1].startswith(";"):
+                i -= 1
+            return i
+    for i, l in enumerate(L):
+        if l.strip() == "script":
+            return i
+    return len(L)
+
+
 def spans(L):
-    st = [i for i, l in enumerate(L) if FAC.match(l)] + [len(L)]
+    st = [i for i, l in enumerate(L) if FAC.match(l)]
+    st = [i for i in st if i < sections_end(L)] + [sections_end(L)]
     return {FAC.match(L[s]).group(1): (s, e) for s, e in zip(st, st[1:])}
 
 
@@ -88,6 +102,8 @@ def main():
         i, last = block(L, s, e, mv["name"])
         blk = L[i:last + 1]
         blk[0] = retype(blk[0], mv.get("as", "named"), mv.get("xy"))
+        if mv.get("drop_ancillaries"):
+            blk = [l for l in blk if not l.strip().startswith("ancillaries")]
         if mv.get("drop_bodyguard"):
             # apply_royal_families re-inserts the faction's bodyguard when it promotes the general
             bg = [k for k, l in enumerate(blk) if re.match(r"^unit\s.*Bodyguard", l.strip())]

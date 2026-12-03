@@ -99,6 +99,11 @@ def main(argv=None):
         if mm and cur:
             owner[mm.group(1)] = cur
     problems, single = [], []
+    _reg = next((i for i, l in enumerate(strat) if "start of regions section" in l), None)
+    if _reg is not None:
+        for _j in range(_reg, len(strat)):
+            if strat[_j].startswith(("character", "relative")):
+                problems.append(f"line {_j+1}: character/relative line after the regions section: {strat[_j][:60]!r}")
     # engine rule: in every faction block, all character lines come before
     # character_record/relative lines, or the engine stops reading descr_strat
     cur, seen = None, False

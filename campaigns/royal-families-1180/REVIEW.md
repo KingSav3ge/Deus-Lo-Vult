@@ -323,17 +323,11 @@ Note: Future popes stand in as the curia.
 ## flanders
 
 - **Philippe of Alsace**, Ruler, age 37 (est.). Philip of Alsace, b. 1142/43; childless.
-- **Baudouin of Hainaut**, Heir (on map), age 30. Baldwin V of Hainaut, b. 1150; with his wife Margaret, recognised as Philip's heir in 1177; inherits Flanders 1191.
 - **Thierry of Alsace**, Deceased (link only), age 68, died 12 yrs ago (est.). Thierry of Alsace, d. 1168.
 - **Sibylle**, Deceased (link only), age 53, died 15 yrs ago (est.). Sibylla of Anjou, d. 1165.
 - **Elisabeth**, Off map, age 37 (est.). Elisabeth of Vermandois, Philip's wife.
-- **Marguerite**, Off map, age 35 (est.). Margaret of Alsace, b. 1145, Baldwin's wife.
-- **Isabelle**, Child (off map), age 10. Isabella of Hainaut, b. 5 Apr 1170; marries Philip II 28 Apr 1180.
-- **Baudouin the Younger**, Child (off map), age 7. Baldwin VI, b. Jul 1172.
-- **Yolande**, Child (off map), age 6 (est.). Yolanda, b. c.1174/75; set a year older than Philip (b. 1175) because the engine needs strictly decreasing sibling ages.
-- **Henri of Hainaut**, Child (off map), age 4 (est.). Henry, later Latin emperor, b. c.1176.
 
-Note: Margaret appears as daughter of Thierry and wife of Baldwin, matching CA's in-law pattern. Philip starts in Flanders so Liege can pass to the Empire.
+Note: Baldwin V and Margaret, Philip's heirs (recognised 1177, inherit 1191), moved to the Hainaut faction in batch 2 (3 Dec 2026), so Flanders has a single adult. Margaret appears as daughter of Thierry and wife of Baldwin, matching CA's in-law pattern. Philip starts in Flanders so Liege can pass to the Empire.
 
 ## brittany
 
@@ -423,13 +417,12 @@ Note: Placed at Anazarba. Roupen married Isabella of Toron in 1181.
 ## khwarezm
 
 - **Tekish Khwarazmshah**, Ruler, age 35 (est.). Ala al-Din Tekish, Khwarazm-Shah 1172-1200; birth estimated.
-- **Sultanshah Khwarazmshah**, Family (on map), age 33 (est.). Sultan Shah, Tekish's brother. GAME DIVERGENCE: historically his rival ruling in Khurasan, not a loyal general.
 - **Il-Arslan Khwarazmshah**, Deceased (link only), age 50, died 8 yrs ago (est.). Il-Arslan, their father, d. 1172. GAME DEVICE: dynasty surname in descr_strat; shown as Il-Arslan via dlva_family_names.nut.
 - **Terken**, Deceased (link only), age 45, died 6 yrs ago (est.). Terken Khatun, Il-Arslan's wife (a different woman from Tekish's wife of the same title), killed in 1174; age estimated.
 - **Terken Khatun**, Off map, age 30 (est.). Terken Khatun of the Qangli, Tekish's wife.
 - **Muhammad Khwarazmshah**, Child (off map), age 11 (est.). Muhammad II, b. 1169.
 
-Note: Placed at Kath; Gurganj, the capital, is not a settlement on this map.
+Note: Placed at Kath. Sultan Shah, Tekish's rival brother, leads his own faction (sultan_shah, batch 2, 3 Dec 2026).
 
 ## iceland
 
@@ -646,6 +639,84 @@ Note: Seat in this game: Tralee (historically Cork). His son Cormac Liathanach r
 
 Note: Seat in this game: Linz (historically Vienna). Helena is Bela III's sister and Theodora Manuel's niece: kin to Hungary and Byzantium.
 
+## carinthia
+
+- **Hermann Spanheim**, Ruler, age 50 (est.). Hermann II of Spanheim, Duke of Carinthia 1161-1181 (d. 4 Oct 1181); birth estimated.
+- **Agnes**, Off map, age 26 (est.). Agnes of Babenberg, b. c.1154, daughter of Henry Jasomirgott (Leopold V of Austria's sister); widow of Stephen III of Hungary, married Hermann 1173.
+- **Ulrich Spanheim**, Child (off map), age 4 (est.). Ulrich II, b. c.1176, duke 1181-1202.
+- **Bernhard Spanheim**, Child (off map), age 1 (est.). Bernhard, b. c.1176/80, duke 1202-1256.
+
+Note: Single adult; both sons are small children. Seat in game: Klagenfurt (historically St. Veit).
+
+## hainaut
+
+- **Baudouin of Hainaut**, Ruler, age 30. Baldwin V, Count of Hainaut 1171-1195 (b. 1150), heir to Flanders through his wife Margaret (inherits 1191). Moves here from the Flanders faction.
+- **Marguerite**, Off map, age 35 (est.). Margaret of Alsace, b. 1145, Philip of Flanders' sister. Moves here from the Flanders tree.
+- **Isabelle**, Child (off map), age 10. Isabella of Hainaut, b. 5 Apr 1170; marries Philip II 28 Apr 1180.
+- **Baudouin the Younger**, Child (off map), age 7. Baldwin VI, b. Jul 1172.
+- **Yolande**, Child (off map), age 6 (est.). Yolanda, b. c.1174/75.
+- **Henri of Hainaut**, Child (off map), age 4 (est.). Henry, later Latin emperor, b. c.1176.
+
+Note: His father Baldwin IV (d. 1171) is not modelled (a father of the same name would clash in the engine). Baldwin rules his own county; his origin marker (heir to Flanders) is dropped since Hainaut is his father's realm. Flanders keeps Philip of Alsace.
+
+## sinjar
+
+- **Zangi Imad ad-Din**, Ruler, age 35 (est.). Imad al-Din Zangi II, lord of Sinjar 1171-1197 (Aleppo 1181-83), son of Qutb al-Din Mawdud of Mosul; brother of Ghazi II and Mas'ud. ORIGIN: dlva_origin_zengids_mosul.
+
+Note: Own tree under Ian's origin rule: his father belongs to the Mosul faction's tree. His son Qutb al-Din Muhammad (mother unknown) is not modelled. Seat: Sinjar (from Mosul).
+
+## saltuqids
+
+- **Muhammad ibn Saltuq**, Ruler, age 40 (est.). Nasir al-Din Muhammad, Saltuqid emir of Erzurum 1168-1191, son of Izz al-Din Saltuq II; birth estimated.
+
+Note: Single adult. Seat: Erzurum.
+
+## mengujekids
+
+- **Bahram-Shah ibn Dawud**, Ruler, age 30 (est.). Fakhr al-Din Bahram Shah, Mengujekid lord of Erzincan c.1168-1225, patron of Nizami (Makhzan al-Asrar). Birth estimated.
+
+Note: Single adult. Seat: Erzincan.
+
+## nishapur
+
+- **Toghan-Shah Abu Bakr**, Ruler, age 30 (est.). Toghan Shah Abu Bakr, Mu'ayyidid ruler of Nishapur 1174-1185, son of Mu'ayyid al-Din Ay-Aba (d. 1174); birth estimated.
+
+Note: His son Sanjar Shah (ruler 1185-87) was young and his mother unknown; not modelled. Single adult. Seat: Nishapur.
+
+## sultan_shah
+
+- **Sultanshah Khwarazmshah**, Ruler, age 33 (est.). Sultan Shah Mahmud, son of Il-Arslan, Tekish's rival brother; ruled Merv and Khurasan from 1181 until 1193. Moves here from the Khwarezm faction. ORIGIN: dlva_origin_khwarazmian.
+
+Note: Own tree under Ian's origin rule: his father belongs to the Khwarezm tree. Single adult. Seat: Merv.
+
+## hamdanids
+
+- **Ali ibn Hatim**, Ruler, age 45 (est.). Ali b. Hatim al-Hamdani, Hamdanid sultan of Sana'a c.1161-1189 (until the Ayyubid conquest); birth estimated.
+
+Note: Single adult. Seat: Sanaa.
+
+## turov_pinsk
+
+- **Svyatopolk Yurevich**, Ruler, age 35 (est.). Sviatopolk Yurievich, prince of Turov c.1167-1190; birth estimated.
+- **Gleb Yurevich**, Family (on map), age 30 (est.). Gleb Yurievich, his brother, prince of Dubrovitsa (d. c.1196); birth estimated.
+- **Yuri Yaroslavich**, Deceased (link only), age 52, died 13 yrs ago (est.). Yuri Yaroslavich, prince of Turov, d. 1167; their father. Also father of Anna, Ryurik of Smolensk's wife. GAME DEVICE: dynasty surname Yuri Yurevich in descr_strat; restored by the script.
+- **Yurevna**, Deceased (link only), age 50, died 10 yrs ago (generic). Yuri's wife is not attested by name; placeholder.
+
+Note: Seat: Turov.
+
+## pereyaslavl
+
+- **Vladimir Glebovich**, Ruler, age 23. Vladimir Glebovich, prince of Pereyaslavl 1169-1187, b. 1157; grandson of Yuri Dolgorukiy, fought the Cumans (Lay of Igor).
+
+Note: Single adult. His father Gleb Yurievich ruled Pereyaslavl too, so no origin marker.
+
+## fezzan
+
+- **Qaraqush al-Taqawi**, Ruler, age 45 (est.). Sharaf al-Din Qaraqush, Armenian mamluk of Taqi al-Din, campaigning in Libya and Fezzan from 1172 to c.1190; birth estimated.
+- **Ibrahim ibn Qaraqush**, Family (on map), age 22 (generic). GENERIC adult kinsman so the faction survives one death.
+
+Note: Ayyubid-connected freebooting commander, nominally serving Saladin's family. Seat: Sabha.
+
 ## Generic families (no documented 1180 ruler in this data)
 
-Each keeps its current leader and gains an adult kinsman, a wife and a child named from its own list: volga_bulgaria, ghana, lithuania, lombard_league, genoa, pisa, florence, siena, mayans, cahokia, caddo_communities, ancestral_wichita_communities, ancestral_pawnee_communities, ancestral_pueblo_communities, iroquoian_communities, mikmaq_communities, abenaki_communities, taino_chiefdoms, timucua_communities, cree_communities, ancestral_anishinaabe_communities, ottawa_valley_communities, ancestral_innu_communities, northern_plains_communities, upper_mississippi_communities, cundiboyacense_communities, sierra_nevada_communities, sinu_san_jorge_chiefdoms, marajoara_chiefdoms.
+Each keeps its current leader and gains an adult kinsman, a wife and a child named from its own list: volga_bulgaria, ghana, khuzestan, kish, hormuz, uyunids_qatif, hadramawt, ancona, gao, ife, daju, mixtec, tututepec, zapotecs, cholula, cihuatan, etowah, moundville, santarem, lithuania, lombard_league, genoa, pisa, florence, siena, mayans, cahokia, caddo_communities, ancestral_wichita_communities, ancestral_pawnee_communities, ancestral_pueblo_communities, iroquoian_communities, mikmaq_communities, abenaki_communities, taino_chiefdoms, timucua_communities, cree_communities, ancestral_anishinaabe_communities, ottawa_valley_communities, ancestral_innu_communities, northern_plains_communities, upper_mississippi_communities, cundiboyacense_communities, sierra_nevada_communities, sinu_san_jorge_chiefdoms, marajoara_chiefdoms.

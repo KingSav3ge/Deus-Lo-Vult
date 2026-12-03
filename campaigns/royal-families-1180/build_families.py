@@ -401,21 +401,13 @@ FACTIONS = {
 
 "flanders": F([
     M("Philippe of_Alsace", "leader", 37, "leader", conf="estimate", note="Philip of Alsace, b. 1142/43; childless."),
-    M("Baudouin of_Hainaut", "heir", 30, G, note="Baldwin V of Hainaut, b. 1150; with his wife Margaret, recognised as Philip's heir in 1177; inherits Flanders 1191."),
     M("Thierry of_Alsace", "dead", 68, dead=12, conf="estimate", note="Thierry of Alsace, d. 1168."),
     M("Sibylle", "dead", 53, g="female", dead=15, conf="estimate", note="Sibylla of Anjou, d. 1165."),
     M("Elisabeth", "record", 37, g="female", conf="estimate", note="Elisabeth of Vermandois, Philip's wife."),
-    M("Marguerite", "record", 35, g="female", conf="estimate", note="Margaret of Alsace, b. 1145, Baldwin's wife."),
-    M("Isabelle", "child", 10, g="female", note="Isabella of Hainaut, b. 5 Apr 1170; marries Philip II 28 Apr 1180."),
-    M("Baudouin the_Younger", "child", 7, note="Baldwin VI, b. Jul 1172."),
-    # dropped 3 Dec 2026: Philippe of_Namur (the engine drops a fifth child in a relative line).
-    M("Yolande", "child", 6, g="female", conf="estimate", note="Yolanda, b. c.1174/75; set a year older than Philip (b. 1175) because the engine needs strictly decreasing sibling ages."),
-    M("Henri of_Hainaut", "child", 4, conf="estimate", note="Henry, later Latin emperor, b. c.1176."),
 ], [
-    ("Thierry of_Alsace", "Sibylle", "Philippe of_Alsace", "Marguerite"),
+    ("Thierry of_Alsace", "Sibylle", "Philippe of_Alsace"),
     ("Philippe of_Alsace", "Elisabeth"),
-    ("Baudouin of_Hainaut", "Marguerite", "Isabelle", "Baudouin the_Younger", "Yolande", "Henri of_Hainaut"),
-], leader_xy=(2377, 1122), notes="Margaret appears as daughter of Thierry and wife of Baldwin, matching CA's in-law pattern. Philip starts in Flanders so Liege can pass to the Empire."),
+], leader_xy=(2377, 1122), notes="Baldwin V and Margaret, Philip's heirs (recognised 1177, inherit 1191), moved to the Hainaut faction in batch 2 (3 Dec 2026), so Flanders has a single adult. Margaret appears as daughter of Thierry and wife of Baldwin, matching CA's in-law pattern. Philip starts in Flanders so Liege can pass to the Empire."),
 
 "brittany": F([
     M("Geoffroy Plantagenet", "leader", 21, "leader", note="Geoffrey, son of Henry II, b. 23 Sep 1158; marries Constance Jul 1181."),
@@ -502,15 +494,14 @@ FACTIONS = {
 
 "khwarezm": F([
     M("Tekish Khwarazmshah", "leader", 35, "leader", conf="estimate", note="Ala al-Din Tekish, Khwarazm-Shah 1172-1200; birth estimated."),
-    M("Sultanshah Khwarazmshah", "family", 33, C, conf="estimate", note="Sultan Shah, Tekish's brother. GAME DIVERGENCE: historically his rival ruling in Khurasan, not a loyal general."),
     M("Il-Arslan Khwarazmshah", "dead", 50, dead=8, conf="estimate", note="Il-Arslan, their father, d. 1172. GAME DEVICE: dynasty surname in descr_strat; shown as Il-Arslan via dlva_family_names.nut."),
     M("Terken", "dead", 45, g="female", dead=6, conf="estimate", note="Terken Khatun, Il-Arslan's wife (a different woman from Tekish's wife of the same title), killed in 1174; age estimated."),
     M("Terken_Khatun", "record", 30, g="female", conf="estimate", note="Terken Khatun of the Qangli, Tekish's wife."),
     M("Muhammad Khwarazmshah", "child", 11, conf="estimate", note="Muhammad II, b. 1169."),
 ], [
-    ("Il-Arslan Khwarazmshah", "Terken", "Tekish Khwarazmshah", "Sultanshah Khwarazmshah"),
+    ("Il-Arslan Khwarazmshah", "Terken", "Tekish Khwarazmshah"),
     ("Tekish Khwarazmshah", "Terken_Khatun", "Muhammad Khwarazmshah"),
-], new_leader=((3248, 957), "ME Bodyguard"), notes="Placed at Kath; Gurganj, the capital, is not a settlement on this map."),
+], new_leader=((3248, 957), "ME Bodyguard"), notes="Placed at Kath. Sultan Shah, Tekish's rival brother, leads his own faction (sultan_shah, batch 2, 3 Dec 2026)."),
 
 "iceland": F([
     M("Jon Loftsson", "leader", 56, "leader", note="Jon Loftsson of Oddi, b. 1124, the leading chieftain."),
@@ -681,6 +672,8 @@ def main():
     fams = dict(FACTIONS)
     from new_factions_1180 import NEW_FACTIONS  # batch-1 new 1180 factions (3 Dec 2026)
     fams.update(NEW_FACTIONS)
+    from new_factions_b2 import NEW_FACTIONS_B2  # batch-2 (42 Minor factions)
+    fams.update(NEW_FACTIONS_B2)
     for fac in GENERIC:
         fams[fac] = generic_family(fac, lists, leaders[fac], taken.get(fac, ()))
     data = {

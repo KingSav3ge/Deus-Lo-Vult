@@ -17,7 +17,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     spec = json.load(open(a.spec))
     raw = open(a.src, 'rb').read().decode('latin-1'); nl = '\r\n' if '\r\n' in raw else '\n'; L = raw.split(nl)
-    starts = [i for i, l in enumerate(L) if re.match(r'^faction\s+\w+\s*,', l)] + [len(L)]
+    starts = [i for i, l in enumerate(L) if re.match(r'^faction\s+\w+\s*,', l)] + [fo.sections_end(L)]
     span = {re.match(r'^faction\s+(\w+)', L[s]).group(1): (s, e) for s, e in zip(starts, starts[1:])}
     drop = set(); log = []
     def rel_parts(l): return [x.strip() for x in l[len('relative\t'):].split(',')][:-1]
@@ -56,7 +56,7 @@ def main(argv=None):
             historical[(fac, new)] = old; log.append(f'{fac}: {old} -> {new} (nickname restores {old})')
     L = [l for i, l in enumerate(L) if i not in drop]
     # engine order, with final names
-    starts = [i for i, l in enumerate(L) if re.match(r'^faction\s+\w+\s*,', l)] + [len(L)]
+    starts = [i for i, l in enumerate(L) if re.match(r'^faction\s+\w+\s*,', l)] + [fo.sections_end(L)]
     problems, warns, table = [], [], []
     for s, e in zip(starts, starts[1:]):
         fac = re.match(r'^faction\s+(\w+)', L[s]).group(1)

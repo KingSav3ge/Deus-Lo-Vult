@@ -32,6 +32,10 @@ ANCILLARIES = {
         "A son of Rostislav Mstislavich of Smolensk and Kiev. Novgorod called him in as its prince; his brothers rule Smolensk."),
     "dlva_origin_olgovichi": ("Olgovich of Chernigov",
         "Of the Olgovichi, the house of Chernigov. His father is Sviatoslav of Kiev, and Novgorod is a prize of his house, not its home."),
+    "dlva_origin_zengids_mosul": ("Zengid of Mosul",
+        "A son of Qutb al-Din Mawdud of Mosul. His brothers rule Mosul; he holds Sinjar as his own."),
+    "dlva_origin_khwarazmian": ("Son of Il-Arslan",
+        "A son of the Khwarazm-Shah Il-Arslan. His brother Tekish holds the throne of Khwarazm; he claims it for himself."),
     "dlva_origin_qarakhanid": ("Qarakhanid Khan",
         "Of the Qarakhanid house, khans of Transoxiana, who rule Samarkand as vassals of the Gurkhan."),
 }
@@ -40,13 +44,16 @@ ANCILLARIES = {
 # only once their faction section exists (use --only to pick).
 ORIGINS = [
     ("byzantine_empire", "Renier Monferratos", "dlva_origin_montferrat"),
-    ("flanders", "Baudouin of_Hainaut", "dlva_origin_hainaut"),
+    # ("flanders", "Baudouin of_Hainaut", "dlva_origin_hainaut") retired 3 Dec 2026: Baldwin now leads Hainaut, his father's county.
     ("brittany", "Geoffroy Plantagenet", "dlva_origin_plantagenet"),
     ("jerusalem", "Guy of_Lusignan", "dlva_origin_lusignan"),
     # with the batch-1 stage (Smolensk slot):
     ("novgorod", "Mstislav Rostislavich", "dlva_origin_rostislavichi"),
     ("novgorod", "Vladimir Svyatoslavich", "dlva_origin_olgovichi"),
     ("qara_khitai", "Ibrahim ibn_Husayn", "dlva_origin_qarakhanid"),
+    # batch 2
+    ("sinjar", "Zangi Imad_ad-Din", "dlva_origin_zengids_mosul"),
+    ("sultan_shah", "Sultanshah Khwarazmshah", "dlva_origin_khwarazmian"),
 ]
 
 
@@ -99,7 +106,8 @@ def patch_strat(text, origins):
         if fs is None:
             missing.append((fac, name, "no faction"))
             continue
-        fe = next((i for i in range(fs + 1, len(lines)) if re.match(r"^faction\s+\S+\s*,", lines[i])), len(lines))
+        stop = next((i for i, l in enumerate(lines) if "start of regions section" in l), len(lines))
+        fe = next((i for i in range(fs + 1, stop) if re.match(r"^faction\s+\S+\s*,", lines[i])), stop)
         ci = next((i for i in range(fs, fe) if re.match(rf"^character\s+{re.escape(name)},", lines[i])), None)
         if ci is None:
             missing.append((fac, name, "no character"))
