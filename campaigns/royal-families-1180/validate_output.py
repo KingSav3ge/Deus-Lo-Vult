@@ -93,7 +93,9 @@ def main(argv=None):
         m = FAC.match(l)
         if m:
             cur = m.group(1)
-        mm = re.match(r"^\s*region\s+(\w+)", l)
+        if "start of regions section" in l:
+            cur = None  # the per-region section (watchtowers, forts) is not ownership
+        mm = re.match(r"^\s+region\s+(\w+)", l)  # settlement blocks indent their region line
         if mm and cur:
             owner[mm.group(1)] = cur
     problems, single = [], []

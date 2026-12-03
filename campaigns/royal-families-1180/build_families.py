@@ -225,8 +225,6 @@ FACTIONS = {
     M("Ruaidhri Ua_Conchobhair", "leader", 64, "leader", conf="estimate", note="Rory O'Connor, High King, b. c.1116; abdicated 1183."),
     M("Conchobhar Maenmaige", "heir", 30, G, conf="estimate", note="Conchobar Maenmaige, Rory's son; birth estimated."),
     M("Cathal Crobhdhearg", "family", 29, G, conf="estimate", note="Cathal Crobderg, Rory's half-brother, b. c.1150/51, son of Derbforgaill."),
-    M("Domhnall Ua_Briain", "notable", 40, G, conf="estimate", note="Domnall Mor Ua Briain, King of Thomond in his own right; an umbrella-faction ally, not kin."),
-    M("Diarmaid Mac_Carthaigh", "notable", 50, G, conf="estimate", note="Diarmait Mac Carthaig, King of Desmond in his own right; an umbrella-faction ally, not kin."),
     M("Toirdhealbhach Ua_Conchobhair", "dead", 68, dead=24, note="Turlough O'Connor, d. 1156."),
     M("Caillech_De", "dead", 50, g="female", dead=30, conf="estimate", note="Caillech De, Rory's mother; death date unknown (the number is a placeholder). Cathal's mother was Derbforgaill."),
     M("Dubhchobhlaigh", "record", 50, g="female", conf="estimate", note="HOLD: the DIB names a wife of Rory Dubhchobhlaigh; the Four Masters give that patronymic to Turlough's wife, d. 1168. Kept as Rory's wife."),
@@ -436,16 +434,12 @@ FACTIONS = {
 
 "novgorod": F([
     M("Mstislav Rostislavich", "leader", 37, "leader", conf="estimate", note="Mstislav the Brave, prince of Novgorod 1179-80, died 13/14 Jun 1180."),
-    M("Davyd Rostislavich", "heir", 40, G, note="David of Smolensk, Mstislav's brother, b. 1140."),
-    M("Ryurik Rostislavich", "family", 39, C, conf="estimate", note="Ryurik, Mstislav's brother."),
-    M("Rostislav Rostislavich", "dead", 57, dead=13, conf="estimate", note="Rostislav I of Kiev, d. 1167. GAME DEVICE: dynasty surname in descr_strat; shown as Rostislav Mstislavich via dlva_family_names.nut."),
-    M("Rostislavna", "dead", 50, g="female", dead=20, conf="generic", note="Rostislav's wife is not attested by name; placeholder."),
+    M("Vladimir Svyatoslavich", "heir", 30, C, conf="estimate", note="Vladimir, son of Sviatoslav of Kiev, prince of Novgorod from 17 Aug 1180. ORIGIN: dlva_origin_olgovichi (moved here from Kyiv, Dec 2026)."),
     M("Mstislav Mstislavich", "child", 4, conf="estimate", note="Mstislav the Bold, birth estimated."),
     M("Glebovna", "record", 30, g="female", conf="estimate", note="Mstislav's wife, daughter of Gleb of Ryazan; given name unknown."),
 ], [
-    ("Rostislav Rostislavich", "Rostislavna", "Mstislav Rostislavich", "Davyd Rostislavich", "Ryurik Rostislavich"),
     ("Mstislav Rostislavich", "Glebovna", "Mstislav Mstislavich"),
-], notes="GAME DIVERGENCE: Mstislav died 14 Jun 1180 and Novgorod installed Vladimir Svyatoslavich (Kyiv tree) on 17 Aug; David is heir here only so the faction survives."),
+], notes="Ian's origin rule (3 Dec 2026): Mstislav, a Rostislavich of Smolensk, keeps his own tree here with the dlva_origin_rostislavichi marker; his brothers and father are in the Smolensk faction. Vladimir Svyatoslavich, Novgorod's next prince (17 Aug 1180), is heir with the Olgovichi marker."),
 
 "almohads": F([
     M("Yusuf ibn_Abd_al-Mumin", "leader", 43, "leader", conf="estimate", note="Caliph Abu Yaqub Yusuf I, b. 1135/38."),
@@ -483,10 +477,9 @@ FACTIONS = {
 "kyiv": F([
     M("Svyatoslav Vsevolodovich", "leader", 57, "leader", conf="estimate", note="Sviatoslav III, Grand Prince of Kiev 1176-1194, b. c.1123."),
     M("Vsevolod Chermny", "heir", 27, C, conf="estimate", note="Vsevolod the Red, Sviatoslav's son, later Grand Prince; b. c.1153."),
-    M("Vladimir Svyatoslavich", "family", 30, C, conf="estimate", note="Vladimir, Sviatoslav's son, prince of Novgorod 1180-81."),
     M("Mariya", "record", 50, g="female", conf="estimate", note="Maria Vasilkovna of Polotsk, Sviatoslav's wife."),
-], [("Svyatoslav Vsevolodovich", "Mariya", "Vsevolod Chermny", "Vladimir Svyatoslavich")],
-   new_leader=((2749, 1111), "EE Bodyguard"), notes="Ryurik Rostislavich (Novgorod tree) shared Kiev with Sviatoslav from 1181."),
+], [("Svyatoslav Vsevolodovich", "Mariya", "Vsevolod Chermny")],
+   new_leader=((2749, 1111), "EE Bodyguard"), notes="Vladimir Svyatoslavich moved to Novgorod (its prince from Aug 1180); Yaroslav of Chernigov and Igor are in the Chernihiv faction. Ryurik Rostislavich (Smolensk tree) shared Kiev with Sviatoslav from 1181."),
 
 "vladimir": F([
     M("Vsevolod Yurevich", "leader", 25, "leader", note="Vsevolod III Big Nest, Grand Prince of Vladimir 1176-1212, b. 1154."),
@@ -686,6 +679,8 @@ def main():
         if m and cur:
             leaders[cur] = m.group(1).strip()
     fams = dict(FACTIONS)
+    from new_factions_1180 import NEW_FACTIONS  # batch-1 new 1180 factions (3 Dec 2026)
+    fams.update(NEW_FACTIONS)
     for fac in GENERIC:
         fams[fac] = generic_family(fac, lists, leaders[fac], taken.get(fac, ()))
     data = {

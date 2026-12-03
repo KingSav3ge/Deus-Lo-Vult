@@ -50,6 +50,8 @@ def main(argv=None):
                 if L[i].startswith('relative\t'):
                     p = rel_parts(L[i]); q = [new if x == old else x for x in p]
                     if q != p: L[i] = 'relative\t' + ', '.join(q) + ', end'
+            if hits == 0:  # already renamed by an earlier stage: just register the historical name
+                hits = sum(1 for i in range(s, e) if re.match(rf'^character_record\t{re.escape(new)},.*, dead ', L[i]))
             if hits != 1: sys.exit(f'{fac}: dead record {old} not found')
             historical[(fac, new)] = old; log.append(f'{fac}: {old} -> {new} (nickname restores {old})')
     L = [l for i, l in enumerate(L) if i not in drop]

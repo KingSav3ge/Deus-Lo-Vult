@@ -157,8 +157,6 @@ Note: Gwenllian was not the mother of all Rhys's sons.
 - **Ruaidhri Ua Conchobhair**, Ruler, age 64 (est.). Rory O'Connor, High King, b. c.1116; abdicated 1183.
 - **Conchobhar Maenmaige**, Heir (on map), age 30 (est.). Conchobar Maenmaige, Rory's son; birth estimated.
 - **Cathal Crobhdhearg**, Family (on map), age 29 (est.). Cathal Crobderg, Rory's half-brother, b. c.1150/51, son of Derbforgaill.
-- **Domhnall Ua Briain**, Notable (on map), age 40 (est.). Domnall Mor Ua Briain, King of Thomond in his own right; an umbrella-faction ally, not kin.
-- **Diarmaid Mac Carthaigh**, Notable (on map), age 50 (est.). Diarmait Mac Carthaig, King of Desmond in his own right; an umbrella-faction ally, not kin.
 - **Toirdhealbhach Ua Conchobhair**, Deceased (link only), age 68, died 24 yrs ago. Turlough O'Connor, d. 1156.
 - **Caillech De**, Deceased (link only), age 50, died 30 yrs ago (est.). Caillech De, Rory's mother; death date unknown (the number is a placeholder). Cathal's mother was Derbforgaill.
 - **Dubhchobhlaigh**, Off map, age 50 (est.). HOLD: the DIB names a wife of Rory Dubhchobhlaigh; the Four Masters give that patronymic to Turlough's wife, d. 1168. Kept as Rory's wife.
@@ -357,14 +355,11 @@ Note: GAME DEVICE: Constance was only betrothed in 1180 (married 1181) but is li
 ## novgorod
 
 - **Mstislav Rostislavich**, Ruler, age 37 (est.). Mstislav the Brave, prince of Novgorod 1179-80, died 13/14 Jun 1180.
-- **Davyd Rostislavich**, Heir (on map), age 40. David of Smolensk, Mstislav's brother, b. 1140.
-- **Ryurik Rostislavich**, Family (on map), age 39 (est.). Ryurik, Mstislav's brother.
-- **Rostislav Rostislavich**, Deceased (link only), age 57, died 13 yrs ago (est.). Rostislav I of Kiev, d. 1167. GAME DEVICE: dynasty surname in descr_strat; shown as Rostislav Mstislavich via dlva_family_names.nut.
-- **Rostislavna**, Deceased (link only), age 50, died 20 yrs ago (generic). Rostislav's wife is not attested by name; placeholder.
+- **Vladimir Svyatoslavich**, Heir (on map), age 30 (est.). Vladimir, son of Sviatoslav of Kiev, prince of Novgorod from 17 Aug 1180. ORIGIN: dlva_origin_olgovichi (moved here from Kyiv, Dec 2026).
 - **Mstislav Mstislavich**, Child (off map), age 4 (est.). Mstislav the Bold, birth estimated.
 - **Glebovna**, Off map, age 30 (est.). Mstislav's wife, daughter of Gleb of Ryazan; given name unknown.
 
-Note: GAME DIVERGENCE: Mstislav died 14 Jun 1180 and Novgorod installed Vladimir Svyatoslavich (Kyiv tree) on 17 Aug; David is heir here only so the faction survives.
+Note: Ian's origin rule (3 Dec 2026): Mstislav, a Rostislavich of Smolensk, keeps his own tree here with the dlva_origin_rostislavichi marker; his brothers and father are in the Smolensk faction. Vladimir Svyatoslavich, Novgorod's next prince (17 Aug 1180), is heir with the Olgovichi marker.
 
 ## almohads
 
@@ -402,10 +397,9 @@ Note: as-Salih's mother is now Saladin's wife (Ayyubid tree).
 
 - **Svyatoslav Vsevolodovich**, Ruler, age 57 (est.). Sviatoslav III, Grand Prince of Kiev 1176-1194, b. c.1123.
 - **Vsevolod Chermny**, Heir (on map), age 27 (est.). Vsevolod the Red, Sviatoslav's son, later Grand Prince; b. c.1153.
-- **Vladimir Svyatoslavich**, Family (on map), age 30 (est.). Vladimir, Sviatoslav's son, prince of Novgorod 1180-81.
 - **Mariya**, Off map, age 50 (est.). Maria Vasilkovna of Polotsk, Sviatoslav's wife.
 
-Note: Ryurik Rostislavich (Novgorod tree) shared Kiev with Sviatoslav from 1181.
+Note: Vladimir Svyatoslavich moved to Novgorod (its prince from Aug 1180); Yaroslav of Chernigov and Igor are in the Chernihiv faction. Ryurik Rostislavich (Smolensk tree) shared Kiev with Sviatoslav from 1181.
 
 ## vladimir
 
@@ -491,6 +485,167 @@ Note: GAME DEVICE: the slot carries the Seljuk sultanate of Persian Iraq as actu
 
 Note: The Berbers slot carries the Banu Ghaniya of the Balearics, the last Almoravids, chosen over undocumented Saharan communities. Seat: Madina Mayurqa (Palma).
 
+## qara_khitai
+
+- **Zhilugu Yelu**, Ruler, age 40 (est.). Yelu Zhilugu, Gurkhan of the Western Liao 1178-1211, d. 1213; son of Yelu Yilie. Birth unknown.
+- **Ibrahim ibn Husayn**, Notable (on map), age 35 (est.). Ibrahim b. Husayn (Nusrat al-Din Qilich Arslan Khan), Western Qarakhanid khan at Samarkand c.1178-1204, the Gurkhan's vassal. ORIGIN: dlva_origin_qarakhanid. Dates of accession uncertain.
+
+Note: Seat: Samarkand (the Gurkhan's own capital, Balasagun, is the eastern heartland). Zhilugu's daughter (married Kuchlug 1208) and the Gurkhan's generals are not modelled; single adult of the house.
+
+## ghurids
+
+- **Ghiyath al-Din ibn Sam**, Ruler, age 40 (est.). Ghiyath al-Din Muhammad, Ghurid sultan at Firuzkuh 1163-1203, b. c.1139/40.
+- **Muizz al-Din ibn Sam**, Heir (on map), age 36 (est.). Mu'izz al-Din Muhammad of Ghor, his brother, ruling Ghazni since 1173/74; b. 1144 (some say 1149). Co-ruler in practice.
+- **Shams al-Din of Bamiyan**, Notable (on map), age 35 (est.). Shams al-Din Muhammad b. Mas'ud, Ghurid king of Bamiyan c.1163-1192, their cousin (son of Fakhr al-Din Mas'ud). Birth unknown.
+- **Sam ibn Husayn**, Deceased (link only), age 40, died 31 yrs ago (est.). Baha al-Din Sam I, their father, d. 1149; age estimated. GAME DEVICE: may be shown with the dynasty surname; the restore script gives the historical name.
+- **Hurra**, Deceased (link only), age 50, died 20 yrs ago (generic). Sam's wife is not identified; placeholder name and dates, needed only to link the brothers.
+
+Note: The two brothers shared rule: Ghiyath in Ghor and the west, Mu'izz in Ghazni and the Indian campaigns. Ghiyath's son Mahmud (birth unknown) is not modelled.
+
+## kanem
+
+- **Abd Allah ibn Bir**, Ruler, age 40 (est.). Abd Allah I b. Bir, Sayfawa mai of Kanem c.1176-1193 (Girgam dates approximate).
+- **Salmama ibn Abd Allah**, Heir (on map), age 20 (est.). Salmama (Abd al-Jalil) b. Abd Allah, his son and successor c.1193-1210, father of Dunama Dabbalemi. Birth estimated.
+- **Magira**, Off map, age 38 (generic). Abd Allah's wife is not identified. Placeholder named after the queen mother's title (magira).
+
+Note: Seat: Njimi. Chronology from the Girgam king list, approximate to a decade.
+
+## halych
+
+- **Yaroslav Osmomysl**, Ruler, age 45 (est.). Yaroslav Osmomysl, prince of Halych 1153-1187, b. c.1135.
+- **Volodymyr Yaroslavich**, Heir (on map), age 29. Volodymyr, his son by Olga, b. 1151; prince 1187-88 and 1189-99. Often at odds with his father.
+- **Olga**, Off map, age 50 (est.). Olga Yurievna, daughter of Yuri Dolgorukiy, b. c.1130; fled to Poland 1173 and d. 1182 as the nun Euphrosyne.
+
+Note: Yaroslav's favoured son Oleg 'Nastasich' (by his mistress Nastasia, a child in 1180) cannot share Olga's line and is not modelled. Daughter Euphrosyne is Igor's wife in Chernihiv.
+
+## smolensk
+
+- **Roman Rostislavich**, Ruler, age 48 (est.). Roman Rostislavich, prince of Smolensk 1160-1180 (and of Kiev 1171-76), b. c.1132; d. 14 Jun 1180.
+- **Davyd Rostislavich**, Heir (on map), age 40. David, b. 1140, prince of Smolensk 1180-1197. Moves here from Novgorod.
+- **Ryurik Rostislavich**, Family (on map), age 39 (est.). Ryurik, prince of Belgorod/Ovruch, co-ruler of Kiev from 1181. Moves here from Novgorod.
+- **Mstislav Romanovich**, Family (on map), age 25 (est.). Mstislav Romanovich (the Old), Roman's son, prince of Pskov then Smolensk 1197, Kiev 1214-1223. Birth estimated.
+- **Rostislav Rostislavich**, Deceased (link only), age 57, died 13 yrs ago (est.). Rostislav I of Kiev, d. 1167. GAME DEVICE: dynasty surname Rostislav Rostislavich in descr_strat (family spec); historical name restored by dlva_family_names.nut.
+- **Rostislavna**, Deceased (link only), age 50, died 20 yrs ago (generic). Rostislav's wife is not attested by name; placeholder.
+- **Svyatoslavna**, Off map, age 45 (est.). Roman's wife, a daughter of Sviatoslav Olgovich of Novgorod-Seversky; given name unknown.
+- **Anna**, Off map, age 32 (est.). Anna Yurievna of Turov, Ryurik's wife.
+- **Rostislav Ryurikovich**, Child (off map), age 8. Rostislav, Ryurik's son, b. 1172.
+
+Note: The Rostislavichi's home realm. Mstislav the Brave (Novgorod) is Rostislav's son too, but keeps his own tree in Novgorod with the Rostislavich origin marker (Ian's origin rule). Ryurik's daughter Predslava (Roman of Volhynia's wife) is a minor in 1180 and not modelled.
+
+## volhynia
+
+- **Roman Mstislavich**, Ruler, age 28 (est.). Roman the Great, prince of Volodymyr 1170-1199 (Halych from 1199), b. c.1152.
+- **Vsevolod Mstislavich**, Family (on map), age 25 (est.). Vsevolod, his brother, prince of Belz, d. 1196. Birth estimated.
+- **Mstislav Mstislavich**, Deceased (link only), age 45, died 10 yrs ago (est.). Mstislav II of Kiev, their father, d. 19 Aug 1170; birth c.1125. GAME DEVICE: dynasty surname Mstislav Mstislavich in descr_strat; historical name restored by the script.
+- **Agnieszka**, Off map, age 43. Agnes of Poland, daughter of Boleslaw III, b. 1137; their mother.
+
+Note: Roman's first wife Predslava, daughter of Ryurik of Smolensk, was a minor in 1180 (the engine refuses a minor wife), so Roman is unmarried here. Brothers Sviatoslav and Vladimir are not modelled.
+
+## chernihiv
+
+- **Yaroslav Vsevolodovich**, Ruler, age 41. Yaroslav, prince of Chernigov 1176/80-1198, b. 1139; brother of Sviatoslav of Kiev.
+- **Igor Svyatoslavich**, Notable (on map), age 29. Igor, prince of Novgorod-Seversky 1180-1198, b. 1151; hero of the Lay of Igor's Campaign (1185). Yaroslav's cousin.
+- **Vsevolod Svyatoslavich**, Notable (on map), age 25 (est.). Vsevolod 'Bui-Tur', Igor's brother, prince of Trubchevsk and Kursk, d. 1196. Birth estimated.
+- **Yefrosinia**, Off map, age 25 (est.). Euphrosyne Yaroslavna of Halych, Igor's wife (Yaroslavna of the Lay).
+- **Vladimir Igorevich**, Child (off map), age 9. Vladimir, Igor's son, b. 8 Oct 1170; later prince of Putivl and of Halych.
+
+Note: Olgovichi of Chernigov; Sviatoslav of Kiev (Kyiv faction) is Yaroslav's brother. Igor and Vsevolod are cousins of the senior line; their father Sviatoslav Olgovich (d. 1164) is not modelled, so they are notables. Whether Euphrosyne or Igor's first wife bore Vladimir is debated.
+
+## ryazan
+
+- **Roman Glebovich**, Ruler, age 30 (est.). Roman Glebovich, prince of Ryazan 1180-1207, d. c.1216 in Vladimir captivity. Birth estimated.
+- **Igor Glebovich**, Family (on map), age 28 (est.). Igor, his brother, d. 1195. Birth estimated.
+- **Vsevolod Glebovich**, Family (on map), age 26 (est.). Vsevolod, his brother, prince of Pronsk, d. 1207. Birth estimated.
+- **Gleb Glebovich**, Deceased (link only), age 58, died 2 yrs ago (est.). Gleb, prince of Ryazan, d. 30 Jun 1178 as a prisoner in Vladimir; birth estimated. GAME DEVICE: dynasty surname Gleb Glebovich in descr_strat; historical name restored by the script.
+- **Yefrosinia**, Deceased (link only), age 50, died 1 yrs ago (generic). Gleb's wife; name and dates uncertain (placeholder).
+
+Note: Ryazan was under Vsevolod III of Vladimir's pressure. Mstislav the Brave of Novgorod's wife ('Glebovna') is Gleb's daughter. Brothers Vladimir and Sviatoslav are not modelled.
+
+## salghurids
+
+- **Takla ibn Zangi**, Ruler, age 35 (est.). Muzaffar al-Din Takla b. Zangi, Salghurid atabeg of Fars 1175-1194; birth estimated.
+- **Sad ibn Zangi**, Family (on map), age 20 (est.). Sa'd I b. Zangi, his brother, atabeg c.1195/1203-1226, patron of Sa'di. Birth estimated.
+- **Tughril ibn Sunqur**, Notable (on map), age 30 (est.). Tughril b. Sunqur, their cousin and rival claimant (fought Takla, then Sa'd). Birth estimated.
+- **Zangi ibn Mawdud**, Deceased (link only), age 55, died 5 yrs ago (est.). Muzaffar al-Din Zangi b. Mawdud, atabeg 1161-1175, their father; age estimated.
+- **Khatun**, Deceased (link only), age 50, died 10 yrs ago (generic). Zangi's wife is not identified; placeholder, needed only to link the brothers.
+
+Note: Seat: Shiraz. Nominal vassals of the Seljuk sultan (in practice of the Eldiguzids).
+
+## kerman_seljuks
+
+- **Turan-Shah ibn Toghrul**, Ruler, age 35 (est.). Turan Shah II, Seljuk of Kerman 1176/77-1183, killed by his nephew; birth estimated.
+- **Muhammad-Shah ibn Bahram**, Family (on map), age 18 (est.). Muhammad Shah, son of Bahram Shah, the last Seljuk of Kerman (1183-1186). Birth estimated.
+- **Toghrul-Shah ibn Muhammad**, Deceased (link only), age 50, died 10 yrs ago (est.). Toghrul Shah, d. 1170, father of the warring brothers; age estimated.
+- **Khatun**, Deceased (link only), age 50, died 15 yrs ago (generic). Toghrul Shah's wife is not identified; placeholder.
+- **Bahram-Shah ibn Toghrul**, Deceased (link only), age 34, died 6 yrs ago (est.). Bahram Shah, d. c.1174/75 in the civil war; age estimated.
+- **Bahramiyya**, Deceased (link only), age 30, died 8 yrs ago (generic). Bahram's wife is not identified; placeholder.
+
+Note: Kerman was wrecked by the brothers' civil war and fell to Oghuz Turks in 1186. Their brother Arslan Shah II (d. 1177) is not modelled.
+
+## ahlatshahs
+
+- **Sokmen Shah-Armen**, Ruler, age 60 (est.). Nasir al-Din Sokmen II, Shah-Armen of Ahlat 1128-1185, son of Ibrahim and Inanj Khatun; childless. Birth estimated (succeeded young).
+- **Begtimur**, Notable (on map), age 40 (est.). Saif al-Din Begtimur, Sokmen's mamluk and successor 1185-1193; not kin.
+
+Note: Seat in this game: Van (historically Ahlat). Sokmen died without children; his mamluk Begtimur took power, so he is a notable.
+
+## bavandids
+
+- **Ardashir Bavandi**, Ruler, age 40 (est.). Husam al-Dawla Ardashir I, Bavandid ispahbad of Tabaristan 1173-1206, son of Ala al-Dawla Hasan; birth estimated.
+
+Note: Seat: Amol. His sons (Shams al-Muluk Rustam, later ruler) have unknown birth years; single adult.
+
+## shirvan
+
+- **Akhsitan Shirvanshah**, Ruler, age 45 (est.). Akhsitan I, Shirvanshah c.1160-1197, son of Manuchihr III and Tamar of Georgia; patron of Khaqani and Nizami. Birth estimated.
+
+Note: Seat: Shamakhi. Allied to Georgia (George III is his cousin through Tamar). Single adult.
+
+## kilwa
+
+- **Sulayman ibn al-Hasan**, Ruler, age 40 (est.). Sulayman b. al-Hasan b. Dawud, sultan of Kilwa in the late 12th century (Kilwa Chronicle; dates approximate).
+
+Note: Seat: Kilwa Kisiwani. The Kilwa Chronicle's reigns are uncertain by decades; single adult.
+
+## pomerania
+
+- **Bogislaw Gryf**, Ruler, age 50 (est.). Bogislaw I, Duke of Pomerania (Szczecin), b. c.1130, d. 1187; became a vassal of the Emperor in 1181.
+- **Kazimierz Gryf**, Family (on map), age 45 (est.). Casimir I, his brother, duke at Demmin, d. 1180. Birth estimated.
+- **Wartislaw Gryf**, Deceased (link only), age 35, died 45 yrs ago (est.). Wartislaw I, their father, d. c.1135; birth estimated. GAME DEVICE: dynasty surname Wartislaw Gryf in descr_strat; restored by the script.
+- **Ida**, Deceased (link only), age 50, died 40 yrs ago (generic). Wartislaw's wife is uncertain (Ida is a guess); placeholder.
+- **Anastazja**, Off map, age 16 (est.). Anastasia of Greater Poland, daughter of Mieszko III, Bogislaw's second wife (m. 1177), b. c.1164.
+- **Bogislaw Bogislawowic**, Child (off map), age 2 (est.). Bogislaw II, b. c.1178.
+
+Note: House of Griffins. Bogislaw's sons by his first wife Walburgis (Ratibor, Wartislaw) cannot share Anastasia's line and are not modelled. Szczecin passes from Poland to this faction (placement thread).
+
+## thomond
+
+- **Domhnall Ua Briain**, Ruler, age 40 (est.). Domnall Mor Ua Briain, King of Thomond 1168-1194; birth estimated. Moves here from the Ireland faction, where he was a notable.
+- **Muirchertach Ua Briain**, Heir (on map), age 20 (est.). Muirchertach Finn, his son and successor (1194), d. 1239. Birth estimated.
+- **Orlaith**, Off map, age 35 (est.). Orlaith, daughter of Diarmait Mac Murchada, Domnall's wife; dates uncertain.
+
+Note: Seat in this game: Cashel (historically Limerick). Takes land from the Ireland (Connacht) faction per the placement thread.
+
+## desmond
+
+- **Diarmaid Mac Carthaigh**, Ruler, age 50 (est.). Diarmait Mor Mac Carthaig, King of Desmond 1151-1185 (briefly deposed 1175-76), killed 1185. Birth estimated. Moves here from the Ireland faction, where he was a notable.
+- **Domhnall Mac Carthaigh**, Heir (on map), age 30 (est.). Domnall Mor na Curra, his son, king 1185-1206. Birth estimated.
+- **Mor**, Off map, age 45 (generic). Diarmait's wife is not securely identified; placeholder.
+
+Note: Seat in this game: Tralee (historically Cork). His son Cormac Liathanach rebelled and was killed in 1177; not modelled.
+
+## austria
+
+- **Leopold von Babenberg**, Ruler, age 23. Leopold V, Duke of Austria 1177-1194, b. 1157.
+- **Heinrich von Moedling**, Family (on map), age 22. Henry the Elder of Moedling, his brother, b. 1158.
+- **Heinrich von Babenberg**, Deceased (link only), age 70, died 3 yrs ago. Henry II Jasomirgott, b. 1107, d. 13 Jan 1177. GAME DEVICE: dynasty surname Heinrich von_Babenberg in descr_strat; restored by the script.
+- **Theodora**, Off map, age 46 (est.). Theodora Komnene, Manuel I's niece, Henry's widow, d. 1184.
+- **Helena**, Off map, age 22 (est.). Helena of Hungary, Leopold's wife (m. 1174), daughter of Geza II.
+- **Friedrich von Babenberg**, Child (off map), age 5 (est.). Frederick I, b. c.1175.
+- **Leopold the Glorious**, Child (off map), age 3. Leopold VI, b. 15 Oct 1176.
+
+Note: Seat in this game: Linz (historically Vienna). Helena is Bela III's sister and Theodora Manuel's niece: kin to Hungary and Byzantium.
+
 ## Generic families (no documented 1180 ruler in this data)
 
-Each keeps its current leader and gains an adult kinsman, a wife and a child named from its own list: lithuania, lombard_league, genoa, pisa, florence, siena, mayans, cahokia, caddo_communities, ancestral_wichita_communities, ancestral_pawnee_communities, ancestral_pueblo_communities, iroquoian_communities, mikmaq_communities, abenaki_communities, taino_chiefdoms, timucua_communities, cree_communities, ancestral_anishinaabe_communities, ottawa_valley_communities, ancestral_innu_communities, northern_plains_communities, upper_mississippi_communities, cundiboyacense_communities, sierra_nevada_communities, sinu_san_jorge_chiefdoms, marajoara_chiefdoms.
+Each keeps its current leader and gains an adult kinsman, a wife and a child named from its own list: volga_bulgaria, ghana, lithuania, lombard_league, genoa, pisa, florence, siena, mayans, cahokia, caddo_communities, ancestral_wichita_communities, ancestral_pawnee_communities, ancestral_pueblo_communities, iroquoian_communities, mikmaq_communities, abenaki_communities, taino_chiefdoms, timucua_communities, cree_communities, ancestral_anishinaabe_communities, ottawa_valley_communities, ancestral_innu_communities, northern_plains_communities, upper_mississippi_communities, cundiboyacense_communities, sierra_nevada_communities, sinu_san_jorge_chiefdoms, marajoara_chiefdoms.
