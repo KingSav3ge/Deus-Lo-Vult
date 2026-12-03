@@ -209,3 +209,7 @@ for _f, _d in NEW_FACTIONS_B2.items():
 DYNASTY_B2 = {
     "turov_pinsk": {"Yuri Yaroslavich": "Georgy Yurevich"},
 }
+
+
+import heir_links as _hl  # launch-test heir links (3 Dec 2026)
+_hl.apply(NEW_FACTIONS_B2)

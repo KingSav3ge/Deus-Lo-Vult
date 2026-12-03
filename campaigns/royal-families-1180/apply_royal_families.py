@@ -300,7 +300,7 @@ def apply_strat_refresh(text: str, families: dict):
         s, e = spans[fac]
         old = [j for j in range(s, e) if lines[j].startswith(("character_record", "relative"))]
         has_rec = any(m["role"] in ROLES_RECORD for m in spec["members"]) or spec.get("relatives")
-        need(old or not has_rec, f"{fac}: no family lines yet; use a normal apply, not --refresh")
+        # a faction with no family lines yet gets them after its last character block (heir fix, 3 Dec 2026)
         drop.update(old)
         blocks = [b for b in char_blocks(lines, s, e) if b["kind"] == "named character"]
         by_name = {}
@@ -340,6 +340,8 @@ def apply_strat_refresh(text: str, families: dict):
                 line = lines[b["line"]]
                 new = re.sub(r"^character\s+[^,]+,", f"character\t{m['name']},", line, count=1)
                 new = re.sub(r"\bage\s+\d+", f"age {m['age']}", new, count=1)
+                if role == "heir" and not re.search(r",\s*heir\s*,", new):
+                    new = re.sub(r"(named character,\s*(?:male|female)),\s*", r"\1, heir, ", new, count=1)
                 if new != line:
                     replaces[b["line"]] = new
                     summary.append(f"{role} {m['name']}: {line.split(',')[0].split(None, 1)[1]} -> name/age updated")
@@ -380,6 +382,10 @@ def apply_strat_refresh(text: str, families: dict):
             rel_lines.append("relative\t" + ", ".join(rel) + ", end")
         if old:
             inserts.append((old[0], records + rel_lines))
+        elif records or rel_lines:
+            allb = char_blocks(lines, s, e)
+            need(allb, f"{fac}: no character block to put family lines after")
+            inserts.append((max(b["last"] for b in allb) + 1, records + rel_lines))
         summary.append(f"records/relatives rewritten: {len(old)} lines -> {len(records) + len(rel_lines)}")
         if gen_names:
             report.setdefault("_general_names", {})[fac] = sorted(gen_names)

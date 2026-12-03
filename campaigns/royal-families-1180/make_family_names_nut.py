@@ -67,6 +67,43 @@ local function trim(s) {{
     return s.slice(a, b)
 }}
 
+// Launch test 3 Dec 2026: record.label was empty for every record (0 of 95 matched), so match on
+// every name field the engine may expose, with '_' read as a space, and log what the first record shows.
+local FIELDS = ["label", "fullName", "displayName", "localizedName", "name"]
+local function norm(s) {{
+    s = trim(s)
+    local out = ""
+    foreach (c in s) out += (c == 95 ? " " : c.tochar())
+    return out.tolower()
+}}
+local function names_of(r) {{
+    local out = []
+    foreach (k in FIELDS) {{ local v = get(r, k); if (v != null && trim(v) != "") out.append(norm(v)) }}
+    foreach (k in ["shortName", "firstName"]) {{
+        local a = get(r, k), b = get(r, "lastName")
+        if (a != null && b != null) out.append(norm(trim(a) + " " + trim(b)))
+    }}
+    return out
+}}
+local function matches(r, want) {{
+    local w = norm(want), ws = " " + w
+    foreach (n in names_of(r)) {{
+        if (n == w) return true
+        if (n.len() > ws.len() && n.slice(n.len() - ws.len()) == ws) return true
+    }}
+    return false
+}}
+local seen = {{ shown = false }}
+local function show(r, fname) {{
+    if (seen.shown) return
+    seen.shown = true
+    local line = ""
+    foreach (k in ["label", "fullName", "displayName", "localizedName", "name", "shortName", "firstName", "lastName", "age"]) {{
+        local v = get(r, k); line += k + "=" + (v == null ? "null" : v.tostring()) + "; "
+    }}
+    log("first record of " + fname + ": " + line)
+}}
+
 function dlva_family_names_run(force = false) {{
     local turn = turn_now(), year = year_now()
     if (!force && !((turn <= 1) && (year == -1 || year <= 1181))) {{ log("not the start of a new campaign (turn " + turn + ", year " + year + "); nothing to do"); return 0 }}
@@ -80,15 +117,16 @@ function dlva_family_names_run(force = false) {{
         try {{ f = ::campaign.factionByName(fname) }} catch (e) {{}}
         if (f == null) {{ missed += rows.len(); continue }}
         local recs = records_of(f)
+        if (recs.len() > 0) show(recs[0], fname)
         foreach (row in rows) {{
             local hit = null
             foreach (r in recs) {{
-                if (trim(get(r, "label")) != row[1]) continue
+                if (!matches(r, row[1])) continue
                 local a = get(r, "age")
                 if (a != null && a.tointeger() != row[2]) continue
                 hit = r; break
             }}
-            if (hit == null) {{ missed++; continue }}
+            if (hit == null) {{ if (missed < 5) log("not found: " + fname + " " + row[1] + " age " + row[2] + " (" + recs.len() + " records)"); missed++; continue }}
             try {{ hit.lastName = row[3]; done++ }} catch (e) {{ log("could not rename " + row[1] + " (" + fname + "): " + e); missed++ }}
         }}
     }}

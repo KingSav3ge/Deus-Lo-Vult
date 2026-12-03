@@ -647,6 +647,10 @@ def render_review(data):
     return "\n".join(out)
 
 
+import heir_links as _hl  # launch-test heir links (3 Dec 2026)
+_hl.apply(FACTIONS)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--descr-names", required=True, type=Path)

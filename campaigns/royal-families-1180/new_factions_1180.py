@@ -230,3 +230,7 @@ DYNASTY = {
     "pomerania": {"Wartislaw I": "Wartislaw Gryf"},
     "austria": {"Heinrich Jasomirgott": "Heinrich von_Babenberg"},
 }
+
+
+import heir_links as _hl  # launch-test heir links (3 Dec 2026)
+_hl.apply(NEW_FACTIONS)
