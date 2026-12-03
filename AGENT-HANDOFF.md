@@ -6,6 +6,58 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-12-01T23:40Z — Claude — install: 1180 royal families (historical only)
+Status: released-partial
+Baseline: 1bce76fa19d85157ad148284a803ee1ee5e90bb1   Branch: claude/project-thread-1250qc   Head: branch tip
+Authority: Ian chose "Install historical only" on 2026-12-01 23:33Z in the project thread.
+Changed (installed mod Deus_Lo_Vult_Ascendance_Beta_1180 only): descr_strat.txt b0c98a8b -> d4480052; descr_names.txt fda78e85 -> 6ad74119; text/names.txt 8448a077 -> b712a89f; text/english/names.txt e284caa8 -> 1fefc654. 38 historical factions applied; 27 generic and 4 dormant (kyiv, vladimir, cilicia, khwarezm) skipped.
+Rollback: Documents/DLVA/work/royal-families-install-20261201/rollback/ (and rollback-flat/descr_strat.txt); RECEIPT.json and VALIDATION.json beside it. Installed bytes read back and match.
+Checks run: validate_output.py on the installed result with map_regions and descr_regions -> 0 problems.
+Not verified: game launch, campaign start, family tree display, succession, save/reload.
+Open issues: Lithuania (generic, skipped) still stands in Wizna, so that regions hold remains. Other threads must re-read the installed descr_strat (d4480052) before writing it.
+Next step for the next agent: native check as Byzantium: family tree visible, Manuel's death passes the crown to Renier, faction survives.
+For Codex to record in Forge: systems-1180-byzantine-succession-20261128 -> offline fix installed 2026-12-01, native check pending.
+
+## 2026-12-01T23:45Z — Claude — campaigns: 1180 royal families and notables (release)
+Status: released-partial
+Baseline: 1bce76fa19d85157ad148284a803ee1ee5e90bb1   Branch: claude/project-thread-1250qc   Head: branch tip (see pull request)
+Changed: `campaigns/royal-families-1180/` (new): family data and builder, FAMILIES.json, REVIEW.md, apply tool, validator, tests, README.
+Checks run: `test_royal_families.py` -> 6 tests OK. Apply on installed descr_strat sha256 b0c98a8b... (after the personalities header edit) and installed descr_names/names.txt -> 65 factions, validator 0 problems; apply on authoring/current-source36 descr_strat -> 65 factions, validator 0 problems. Linux, Python 3.
+Not verified: editor load; compilation; faction select; campaign start; family tree display; succession on death; coming of age; battle; end turn; save/reload. Nothing installed.
+Open issues: four factions keep a single adult (bosnia, georgia, antioch, abbasids); 27 factions use generic names (no documented 1180 ruler in this data); several ages are estimates (flagged in REVIEW.md); effective names.txt provider unconfirmed, so both are extended.
+Next step for the next agent: after Ian approves, re-run apply_royal_families.py on the then-current installed descr_strat/descr_names/names.txt, back up originals, install with the game closed, then start as Byzantium and confirm Manuel's succession to Renier.
+For Codex to record in Forge: systems-1180-byzantine-succession-20261128 -> root cause is the missing family tree in every faction; offline fix staged on claude/project-thread-1250qc, native check pending.
+
+## 2026-12-03T00:37Z — Claude (families) — install: dynasty surnames + historical-name restore + engine tree limits
+
+On Ian's typed "approved". Live descr_strat 0dceb1e6 -> 5ab973a7, plus the new <game>/script/modules/dlva_family_names.nut (e75a3fec). Dead ancestors now carry the ruling dynasty surname, and the module writes 76 historical surnames back once, at the start of a new campaign. Also fixed: ages capped at 90, at most 4 children per relative line, no minor wives (this includes the Byzantine thread's Anna fix), and the Serbia order. Source: campaigns/royal-families-1180/family_patch.py, make_family_names_nut.py, project files royal-families-1180/dynasty-names-20261203/ (with rollback). Not launch-tested.
+
+## 2026-12-02T13:08Z — Claude (families, installed by the Novgorod thread) — family-tree fix + distinct general names
+
+Live descr_strat is now 68937d83 (built on e022a9f4), installed together with campaign_script 598e1dad. It gives 15 placeholder generals new names, so none shares a ruler's name (dedupe_generals.py). It also reorders the relative lines to how the engine reads them (family_order.py): bottom-up, children eldest first, and dead ages counted from birth. The engine renames an attached child to his father's surname. Staged at royal-families-1180/distinct-names-20261202/ (see its README). Not yet checked with a native load.
+
+## 2026-12-02T11:17Z — Claude — install: five woken 1180 factions (families)
+
+On Ian's typed "approved" (11:09Z). Installed `campaigns/royal-families-1180` wake-five, new-with-notables variant: Makuria, Cumans, Hejaz, Persians (Eldiguzid atabegs) and Berbers (Banu Ghaniya) get leaders and families, `dead_until_resurrected` is removed, and Antioch (Renaud Masoir) and Georgia (Gamrekeli Toreli) get second adults. The strat is built on regions wake lands 90e525ad (ports 777e1496), with the regions `wake_garrisons.py` units and the AI v7 faction header lines from the live 4cd5726e.
+- Before: descr_strat 4cd5726e, descr_names 01e3a42a, text/names.txt 66c9df29, text/english/names.txt 958234a3. Rollback: project files `royal-families-1180/wake-install-20261202/rollback/`.
+- After (verified on the PC): descr_strat 215dc166, descr_names 45677b76, text/names.txt 4f0fe162, text/english/names.txt 828d3197.
+- Checks: validator 0, character-order 0, 1955 strat units checked against the live wake EDU 12cd9197 with 0 ownership problems. Not launch-tested.
+
+## 2026-12-02T03:45Z — Claude — install: 1180 family audit corrections
+
+Ian's historical audit (F01-F63) applied in `campaigns/royal-families-1180/build_families.py`; response and disagreements in `AUDIT-RESPONSE-20261202.md`. Installed on Ian's typed approval (03:33Z), on top of the crash fix (descr_strat 321c59b5), with `apply_royal_families.py --refresh` (rewrites family lines; on-map changes are 4 ages and 3 boys turned back into generals: Navarre's Sancho VII and Fernando, Bohemia's Ottokar, per Ian's "accurate dates"). Validator 0 problems, character-before-family-lines order checked (now part of validate_output.py). Live hashes: descr_strat 47c12743, descr_names 01e3a42a, text/names.txt 66c9df29, text/english/names.txt 958234a3. Rollback: Documents\DLVA\work\royal-families-audit-20261202\rollback\. Not launch-tested.
+
+## 2026-12-02T01:10Z — Claude — install: dormant four royal families
+
+Kyiv (Sviatoslav III), Vladimir-Suzdal (Vsevolod III), Armenian Cilicia (Roupen III) and Khwarezm (Tekish) installed on Ian's typed approval, in one pass run by the regions thread: city transfer, then apply_royal_families.py --only kyiv vladimir cilicia khwarezm, then validate_output.py (0 problems). Live hashes: descr_strat f88b2d08, descr_names 0e504284, text/names.txt 1c35770a, text/english/names.txt 5d70d8cc. Backup: work/claude-regions-20261201/four/backup-20261201-210931. All 42 historical families are now installed; the 27 generic families are not, per Ian. Not launch-tested: the first native check is Byzantium succession from Manuel to Renier.
+
+## 2026-12-01T23:15Z — Claude — campaigns: 1180 royal families and notables
+Status: claimed
+Baseline: 1bce76fa19d85157ad148284a803ee1ee5e90bb1   Branch: claude/project-thread-1250qc
+Area: royal families, heirs and notables for the 1180 imperial campaign, including the Byzantine succession item.
+Files claimed: `campaigns/royal-families-1180/**` (new) and this record. Installed descr_strat/descr_names/names.txt are changed only through the tool's output, after Ian approves.
+Not claimed: settlements and ownership (regions thread), units (rosters thread), faction headers (personalities thread).
+
 ## 2026-11-13T11:20Z — Claude — independent review: source synchronization branch and overnight native evidence (release)
 Status: released-complete
 Baseline: 7b02538bc09df8cfa0f101d2ae77b183cbf6a31f   Branch: claude/review-source-sync-20261113   Head: branch tip (hash in Ian's relayed summary)
