@@ -65,6 +65,42 @@ def main():
     data, problems, stats = b6.build_data(a.runtime_strat.read_bytes().decode('latin-1'),
                                           a.traits.read_bytes().decode('latin-1'),
                                           a.ancillaries.read_bytes().decode('latin-1'))
+    # v7.2: factions added to descr_strat after the source build (wave-2 realms) borrow an existing
+    # asc_ label. They inherit that profile's behaviour type, betrayal tag, rivals and partners, and keep
+    # their own header pair, so the living-personality layers run for them too.
+    v5 = load_shimmed('dlva_build_v5', HERE.parent / 'design-1180-v5/build_v5.py')
+    rt = v5.strat_factions(a.runtime_strat.read_bytes().decode('latin-1'))
+    profiles = json.loads((shim / 'personalities-v2.json').read_text(encoding='utf-8'))
+    types = json.loads((shim / 'type-assignments.json').read_text(encoding='utf-8'))['types']
+    fam_type = {k: t for t, ks in types.items() for k in ks}
+    key_to_factions = {}
+    for f, (_, _, key) in rt.items():
+        if key:
+            key_to_factions.setdefault(key, []).append(f)
+    inherited = {}
+    for f, (econ, mil, key) in sorted(rt.items()):
+        if f in data['factions'] or f in ('slave', 'independents'):
+            continue
+        if not key or key not in profiles:
+            problems.append('new faction %s has no usable asc_ label (%s)' % (f, key))
+            continue
+        p = profiles[key]
+        donor = next((x for x in key_to_factions[key] if x in data['factions']), None)
+        tag = data['factions'][donor]['tag'] if donor else 'neutral'
+
+        def names(keys, me=f):
+            return sorted({x for k in keys for x in key_to_factions.get(k, [])} - {me})
+        data['factions'][f] = dict(type=fam_type[p['family']], tag=tag, econ=econ, mil=mil, label='asc_' + key,
+                                   partners=names(p.get('partners', [])), rivals=names(p.get('rivals', [])),
+                                   inherited_from=key)
+        inherited[f] = key
+    # rivals and partners name every live faction that carries the rival or partner profile's label
+    for f, info in data['factions'].items():
+        key = info.get('inherited_from') or rt.get(f, (None, None, None))[2]
+        if key in profiles:
+            p = profiles[key]
+            info['partners'] = sorted({x for k in p.get('partners', []) for x in key_to_factions.get(k, [])} - {f})
+            info['rivals'] = sorted({x for k in p.get('rivals', []) for x in key_to_factions.get(k, [])} - {f})
     cult = cultures(a.sm_factions.read_bytes().decode('latin-1'))
     nohorse = []
     for f, info in data['factions'].items():
@@ -85,7 +121,8 @@ def main():
     out = a.output / 'runtime/script/modules/dlva_ai_reigns.nut'
     out.parent.mkdir(parents=True)
     out.write_bytes(nut.encode('utf-8'))
-    stats['nohorse_factions'] = sorted(nohorse)
+    stats["nohorse_factions"] = sorted(nohorse)
+    stats["inherited_factions"] = inherited
     receipt = {'inputs': {'runtime_strat': sha(a.runtime_strat), 'traits': sha(a.traits), 'ancillaries': sha(a.ancillaries),
                           'sm_factions': sha(a.sm_factions), 'v7_personalities': sha(a.v7 / 'personalities-v7.json'),
                           'personality_data_py': sha(V6 / 'personality_data.py'), 'template': sha(HERE / 'reigns7_template.nut')},

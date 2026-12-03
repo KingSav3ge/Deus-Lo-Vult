@@ -92,20 +92,69 @@ local function fname(f) {
 }
 local function fdisplay(f) { local d = get(f, "displayName"); return d == null ? pretty(fname(f)) : d }
 local function fid(f) { local i = get(f, "id"); if (i == null) i = get(f, "index"); return i }
-local function faction_by_name(n) { try { return ::campaign.factionByName(n) } catch (e) {} return null }
-local function faction_by_id(i) { try { return ::campaign.factionById(i) } catch (e) {} return null }
+// v7.2: M2EX has no root `campaign` table. The running campaign is the Campaign singleton
+// (Campaign.current(), check isOpen) and game-wide calls live on `game` (factionCount, religionName,
+// localFaction). Same pattern as the shipped raze_settlement.nut.
+local function camp() {
+    try { local c = ::Campaign.current(); if (c != null && truthy(get(c, "isOpen"))) return c } catch (e) {}
+    try { local c = ::game.campaign; if (typeof c == "function") c = c.call(::game); if (c != null) return c } catch (e) {}
+    try { local c = getroottable().campaign; if (c != null) return c } catch (e) {}
+    return null
+}
+local function game_get(k) { try { local v = ::game[k]; if (typeof v == "function") v = v.call(::game); return v } catch (e) {} return null }
+local fidx = { byName = {}, byId = {}, built = false }
+local function rebuild_factions() {
+    local c = camp()
+    fidx.byName = {}; fidx.byId = {}; fidx.built = false
+    if (c == null) return
+    local n = num(game_get("factionCount"), 0.0).tointeger()
+    local limit = n > 0 ? n : 200
+    for (local i = 0; i < limit; i++) {
+        local f = null, failed = false
+        try { f = c.factionByOrder(i) } catch (e) { failed = true }
+        if (f == null || failed) { if (n <= 0) break; continue }
+        local nm = fname(f)
+        if (nm == null) continue
+        fidx.byName[nm] <- f
+        local id = fid(f)
+        if (id != null) fidx.byId[id.tostring()] <- f
+    }
+    fidx.built = fidx.byName.len() > 0
+}
+local function faction_by_name(n) {
+    local c = camp()
+    if (c == null) return null
+    try { local f = c.factionByName(n); if (f != null) return f } catch (e) {}
+    if (!fidx.built) rebuild_factions()
+    return n in fidx.byName ? fidx.byName[n] : null
+}
+local function faction_by_id(i) {
+    local c = camp()
+    if (c == null || i == null) return null
+    try { local f = c.factionById(i); if (f != null) return f } catch (e) {}
+    if (!fidx.built) rebuild_factions()
+    local k = i.tostring()
+    return k in fidx.byId ? fidx.byId[k] : null
+}
 local function is_dlva() { return faction_by_name("zengids_mosul") != null }
 local function is_player(f) { return truthy(get(f, "isPlayerControlled")) }
 local function alive(f) { local s = get(f, "status"); return s == null || s == 0 }
 local function player() {
-    try { local f = ::campaign.playerFaction; if (typeof f == "function") f = ::campaign.playerFaction(); if (f != null) return f } catch (e) {}
-    try { local f = ::game.localFaction; if (typeof f == "function") f = ::game.localFaction(); if (f != null) return f } catch (e) {}
+    local c = camp()
+    if (c != null) {
+        try { local f = c.playerFaction(0); if (f != null) return f } catch (e) {}
+        try { local f = c.playerFaction; if (typeof f != "function" && f != null) return f } catch (e) {}
+    }
+    local lf = game_get("localFaction")
+    if (lf != null && typeof lf != "integer") return lf
+    if (!fidx.built) rebuild_factions()
+    foreach (nm, f in fidx.byName) if (is_player(f)) return f
     return null
 }
 local function religion_name(f) {
     local r = get(f, "religionId")
     if (r == null) return null
-    try { return ::campaign.religionName(r) } catch (e) {}
+    try { local n = ::game.religionName(r); if (n != null) return n } catch (e) {}
     return r.tostring()
 }
 
@@ -117,11 +166,13 @@ local function all_factions() {
 
 // ---------------------------------------------------------------- engine bridges
 local function bridge(names) {
-    foreach (tbl in ["campaign", "game", "scripting"]) {
+    foreach (tbl in ["game", "scripting"]) {
         local t = null
         try { t = getroottable()[tbl] } catch (e) { continue }
         foreach (n in names) { try { if (n in t) return [t, t[n]] } catch (e) {} }
     }
+    local c = camp()
+    if (c != null) foreach (n in names) { try { local m = c[n]; if (m != null) return [c, m] } catch (e) {} }
     return null
 }
 local function run_cmd(line) {
@@ -151,8 +202,9 @@ local function show(title, body, factionIds, picture) {
     try { b[1].call(b[0], picture, title, body); return } catch (e) { warn_once("msge", "showHistoricEvent failed: " + e) }
 }
 local function turn_now() {
-    foreach (n in ["turnNumber", "currentTurn"]) {
-        try { local v = ::campaign[n]; if (typeof v == "function") v = v.call(::campaign); if (v != null) return v.tointeger() } catch (e) {}
+    local c = camp()
+    if (c != null) foreach (n in ["turnNumber", "currentTurn", "turn"]) {
+        try { local v = c[n]; if (typeof v == "function") v = v.call(c); if (v != null) return v.tointeger() } catch (e) {}
     }
     return rg.turn
 }
@@ -642,13 +694,16 @@ local function roll_era(seed) {
 
 local function init_body() {
     rg.ready = true
+    rebuild_factions()
+    rg.turn = counter_get("dlva6_turn") - 1
+    if (rg.turn < 0) rg.turn = 0
     rg.st = {}; rg.bias0 = {}; rg.troop_index = {}
     if (!load_calibration()) calibrate()
     rg.calibrated = rg.troop_index.len() > 0
     local ev = counter_get("dlva6_era")
     if (!rg.counters_ok) rg_log("no event-counter reader found: personalities are re-rolled on every load")
     local seed = "dlva6|" + turn_now() + "|" + (player() == null ? "" : fname(player()))
-    try { seed += "|" + ::campaign.currentYear } catch (e) {}
+    try { local c = camp(); seed += "|" + get(c, "startYear") + "|" + get(c, "millisecondCount") } catch (e) {}
     try { local rt = getroottable(); if ("clock" in rt) seed += "|" + rt.clock() } catch (e) {}
     if (ev > 0 && ev <= DATA.eras.len()) { rg.era = ev - 1; rg.era_turn = counter_get("dlva6_era_turn") - 1 }
     else roll_era(seed)
@@ -848,7 +903,7 @@ local function steer_ltgd(l) {
 // ---------------------------------------------------------------- events
 local function listen(name, handler) { try { ::events.on(name, handler) } catch (e) { rg_log("events.on(" + name + ") failed: " + e) } }
 listen("campaignMapLoaded", @(...) init())
-listen("unloadCampaign", function(...) { rg.ready = false; rg.calibrated = false; rg.st = {}; rg.bias0 = {}; rg.troop_index = {} })
+listen("unloadCampaign", function(...) { fidx.built = false; rg.ready = false; rg.calibrated = false; rg.st = {}; rg.bias0 = {}; rg.troop_index = {} })
 listen("BecomesFactionLeader", function(e) {
     try { init() } catch (err) { warn_once("init", "init: " + err) }
     if (!rg.ready) return
@@ -863,7 +918,7 @@ listen("FactionTurnStart", function(e) {
     try { init() } catch (err) { warn_once("init", "init: " + err) }
     if (!rg.ready) return
     local f = get(e, "faction"), nm = fname(f)
-    if (is_player(f)) { rg.turn++; maybe_new_era() }
+    if (is_player(f)) { rg.turn++; counter_set("dlva6_turn", rg.turn + 1); rebuild_factions(); maybe_new_era() }
     if (!rg.calibrated && calibrate()) {
         rg.calibrated = true
         foreach (o in all_factions()) { local on = fname(o); if (on in rg.st) settle(o, "personas calibrated", false) }
@@ -894,6 +949,6 @@ getroottable().dlva_reigns_probe <- function(i) {
     }
 }
 
-// v7.1: start now if a campaign is already up (main.nut requires modules inside campaignMapLoaded)
+// v7.1/v7.2: start now if a campaign is already up (main.nut requires modules inside campaignMapLoaded)
 try { init() } catch (err) { rg_log("init at load failed: " + err) }
-rg_log("module loaded (v7.1)")
+rg_log("module loaded (v7.2): campaign " + (camp() == null ? "not open yet" : "open") + ", " + fidx.byName.len() + " factions indexed")
