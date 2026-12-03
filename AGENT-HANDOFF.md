@@ -28,6 +28,10 @@ Open issues: four factions keep a single adult (bosnia, georgia, antioch, abbasi
 Next step for the next agent: after Ian approves, re-run apply_royal_families.py on the then-current installed descr_strat/descr_names/names.txt, back up originals, install with the game closed, then start as Byzantium and confirm Manuel's succession to Renier.
 For Codex to record in Forge: systems-1180-byzantine-succession-20261128 -> root cause is the missing family tree in every faction; offline fix staged on claude/project-thread-1250qc, native check pending.
 
+## 2026-12-03T00:37Z — Claude (families) — install: dynasty surnames + historical-name restore + engine tree limits
+
+On Ian's typed "approved". Live descr_strat 0dceb1e6 -> 5ab973a7, plus the new <game>/script/modules/dlva_family_names.nut (e75a3fec). Dead ancestors now carry the ruling dynasty surname, and the module writes 76 historical surnames back once, at the start of a new campaign. Also fixed: ages capped at 90, at most 4 children per relative line, no minor wives (this includes the Byzantine thread's Anna fix), and the Serbia order. Source: campaigns/royal-families-1180/family_patch.py, make_family_names_nut.py, project files royal-families-1180/dynasty-names-20261203/ (with rollback). Not launch-tested.
+
 ## 2026-12-02T13:08Z — Claude (families, installed by the Novgorod thread) — family-tree fix + distinct general names
 
 Live descr_strat is now 68937d83 (built on e022a9f4), installed together with campaign_script 598e1dad. It gives 15 placeholder generals new names, so none shares a ruler's name (dedupe_generals.py). It also reorders the relative lines to how the engine reads them (family_order.py): bottom-up, children eldest first, and dead ages counted from birth. The engine renames an attached child to his father's surname. Staged at royal-families-1180/distinct-names-20261202/ (see its README). Not yet checked with a native load.
