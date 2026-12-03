@@ -640,8 +640,7 @@ local function roll_era(seed) {
     counter_set("dlva6_era_turn", rg.era_turn + 1)
 }
 
-local function init() {
-    if (rg.ready || !is_dlva()) return
+local function init_body() {
     rg.ready = true
     rg.st = {}; rg.bias0 = {}; rg.troop_index = {}
     if (!load_calibration()) calibrate()
@@ -688,6 +687,16 @@ local function init() {
             show("The world in this age", lines, [fid(p)], "historic_event")
         }
     }
+    rg_log("ready: " + rg.st.len() + " factions (" + fresh.len() + " new), era " + DATA.eras[rg.era].key +
+           ", troop personas " + (rg.calibrated ? "calibrated" : "not yet calibrated") + (rg.counters_ok ? "" : ", no saved state"))
+}
+// v7.1: one guarded entry point. The module is required during the first campaignMapLoaded, after that
+// event has fired, so it must also start itself at load (see the bottom of this file).
+local function init() {
+    if (rg.ready || ("initing" in rg) || !is_dlva()) return
+    rg.initing <- true
+    try { init_body() } catch (err) { rg.ready = false; rg_log("init failed: " + err) }
+    rg.rawdelete("initing")
 }
 
 // ---------------------------------------------------------------- living changes
@@ -806,6 +815,14 @@ local function steer_ltgd(l) {
                     if (num(get(st, "enemyFactionCount"), 0.0) >= 2) p += o.oppo
                 }
                 if (partner && o.diplo > 0.3) p *= 0.4
+                // v7.1: the engine applies set_ai_personality only to faction ids 0-30 (playtest log:
+                // 30 of 92 commands took effect), so the betrayal disposition is emulated for the rest
+                if (myId != null && myId > 30 && !atWar) {
+                    local rk = index_of(RANKS, o.tag)
+                    if (rk == null) rk = 2
+                    if (rk >= 3 && !partner) p *= (rk == 4 ? 1.35 : 1.15)
+                    else if (rk <= 1) p *= (rk == 0 ? 0.6 : 0.8)
+                }
                 att.invadePriority = clampi(p, 0, 1000)
             }
             if (atWar) {
@@ -833,7 +850,7 @@ local function listen(name, handler) { try { ::events.on(name, handler) } catch 
 listen("campaignMapLoaded", @(...) init())
 listen("unloadCampaign", function(...) { rg.ready = false; rg.calibrated = false; rg.st = {}; rg.bias0 = {}; rg.troop_index = {} })
 listen("BecomesFactionLeader", function(e) {
-    init()
+    try { init() } catch (err) { warn_once("init", "init: " + err) }
     if (!rg.ready) return
     local f = get(e, "faction")
     if (f == null) f = get(get(e, "character"), "faction")
@@ -843,7 +860,7 @@ listen("BecomesFactionLeader", function(e) {
     new_reign(f, "new leader", true)
 })
 listen("FactionTurnStart", function(e) {
-    init()
+    try { init() } catch (err) { warn_once("init", "init: " + err) }
     if (!rg.ready) return
     local f = get(e, "faction"), nm = fname(f)
     if (is_player(f)) { rg.turn++; maybe_new_era() }
@@ -876,3 +893,7 @@ getroottable().dlva_reigns_probe <- function(i) {
         return
     }
 }
+
+// v7.1: start now if a campaign is already up (main.nut requires modules inside campaignMapLoaded)
+try { init() } catch (err) { rg_log("init at load failed: " + err) }
+rg_log("module loaded (v7.1)")
