@@ -112,7 +112,7 @@ def first_unit_after(lines, blk):
 def record_age(m):
     """The data keeps a dead member's age at death; the engine wants years since birth
     (it compares a dead record's age directly with living ages)."""
-    return m["age"] + (m.get("dead_years") or 0) if m.get("role") == "dead" else m["age"]
+    return min(m["age"] + (m.get("dead_years") or 0), 90) if m.get("role") == "dead" else m["age"]
 
 
 def engine_family_order(text: str, factions):

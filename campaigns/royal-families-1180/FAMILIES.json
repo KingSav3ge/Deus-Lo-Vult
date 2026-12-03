@@ -69,14 +69,6 @@
      "note": "Alexios II, b. 14 Sep 1169, co-emperor already; married Agnes-Anna of France 2 Mar 1180."
     },
     {
-     "name": "Anna",
-     "role": "record",
-     "gender": "female",
-     "age": 9,
-     "confidence": "estimate",
-     "note": "Agnes-Anna of France, b. 1171, daughter of Louis VII; married Alexios II 2 Mar 1180 (before the start)."
-    },
-    {
      "name": "Maria Porfyrogenniti",
      "role": "record",
      "gender": "female",
@@ -100,10 +92,6 @@
     [
      "Renier Monferratos",
      "Maria Porfyrogenniti"
-    ],
-    [
-     "Aleksios Komnenos",
-     "Anna"
     ]
    ],
    "notes": "Fixes the open succession bug: Manuel no longer leaves an empty family. Maria Porphyrogenita was Manuel's daughter by his first wife, not by Maria of Antioch; the engine allows one wife per father line.",
@@ -229,13 +217,13 @@
      "note": "Peter of Courtenay, Louis's brother, b. c.1126."
     },
     {
-     "name": "Louis the_Fat",
+     "name": "Louis Capet",
      "role": "dead",
      "gender": "male",
      "age": 56,
      "confidence": "estimate",
      "dead_years": 43,
-     "note": "Louis VI, d. 1 Aug 1137."
+     "note": "Louis VI, d. 1 Aug 1137. GAME DEVICE: dynasty surname in descr_strat; shown as Louis the Fat via dlva_family_names.nut."
     },
     {
      "name": "Adelaide",
@@ -265,7 +253,7 @@
    ],
    "relatives": [
     [
-     "Louis the_Fat",
+     "Louis Capet",
      "Adelaide",
      "Louis the_Young",
      "Robert of_Dreux",
@@ -328,13 +316,13 @@
      "note": "Bernhard of Anhalt, b. 1140, enfeoffed with Saxony Apr 1180."
     },
     {
-     "name": "Friedrich der_Einaeugige",
+     "name": "Friedrich von_Staufen",
      "role": "dead",
      "gender": "male",
      "age": 57,
      "confidence": "estimate",
      "dead_years": 33,
-     "note": "Frederick II of Swabia, d. 1147."
+     "note": "Frederick II of Swabia, d. 1147. GAME DEVICE: dynasty surname in descr_strat; shown as Friedrich der Einaeugige via dlva_family_names.nut."
     },
     {
      "name": "Judith",
@@ -360,14 +348,6 @@
      "age": 14,
      "confidence": "attested",
      "note": "Henry VI, b. Nov 1165, King of the Romans since 1169."
-    },
-    {
-     "name": "Friedrich von_Schwaben",
-     "role": "child",
-     "gender": "male",
-     "age": 13,
-     "confidence": "attested",
-     "note": "Frederick VI of Swabia, b. Feb 1167."
     },
     {
      "name": "Otto von_Staufen",
@@ -396,7 +376,7 @@
    ],
    "relatives": [
     [
-     "Friedrich der_Einaeugige",
+     "Friedrich von_Staufen",
      "Judith",
      "Friedrich Barbarossa",
      "Konrad von_Staufen"
@@ -409,7 +389,6 @@
      "Friedrich Barbarossa",
      "Beatrix",
      "Heinrich von_Staufen",
-     "Friedrich von_Schwaben",
      "Otto von_Staufen",
      "Konrad von_Rothenburg",
      "Philipp von_Schwaben"
@@ -596,14 +575,6 @@
      "confidence": "generic",
      "dead_years": 30,
      "note": "Tancred's mother is unnamed in the sources (the abbess Emma was his aunt); placeholder name, invented death date."
-    },
-    {
-     "name": "Giovanna",
-     "role": "record",
-     "gender": "female",
-     "age": 14,
-     "confidence": "attested",
-     "note": "Joan of England, queen, b. Oct 1165, married 1177."
     }
    ],
    "relatives": [
@@ -627,10 +598,6 @@
      "Guglielmo the_Bad",
      "Margherita",
      "Guglielmo of_Hauteville"
-    ],
-    [
-     "Guglielmo of_Hauteville",
-     "Giovanna"
     ]
    ],
    "notes": "Constance's mother was Beatrice of Rethel (alive until 31 Mar 1185), not Elvira; one wife per father line. Tancred was illegitimate.",
@@ -667,13 +634,13 @@
      "note": "Sancho, Alfonso's brother, b. c.1161."
     },
     {
-     "name": "Ramon Berenguer_IV",
+     "name": "Ramon of_Aragon",
      "role": "dead",
      "gender": "male",
      "age": 48,
      "confidence": "estimate",
      "dead_years": 18,
-     "note": "Ramon Berenguer IV of Barcelona, d. Aug 1162."
+     "note": "Ramon Berenguer IV of Barcelona, d. Aug 1162. GAME DEVICE: dynasty surname in descr_strat; shown as Ramon Berenguer IV via dlva_family_names.nut."
     },
     {
      "name": "Petronila",
@@ -703,7 +670,7 @@
    ],
    "relatives": [
     [
-     "Ramon Berenguer_IV",
+     "Ramon of_Aragon",
      "Petronila",
      "Alfonso of_Aragon",
      "Ramon Berenguer",
@@ -992,13 +959,13 @@
      "note": "David, b. 1152; later Earl of Huntingdon again (forfeited 1174, restored 1185)."
     },
     {
-     "name": "Henry of_Northumbria",
+     "name": "Henry Dunkeld",
      "role": "dead",
      "gender": "male",
      "age": 38,
      "confidence": "estimate",
      "dead_years": 28,
-     "note": "Henry, Earl of Northumbria, d. 1152."
+     "note": "Henry, Earl of Northumbria, d. 1152. GAME DEVICE: dynasty surname in descr_strat; shown as Henry of Northumbria via dlva_family_names.nut."
     },
     {
      "name": "Ada",
@@ -1012,7 +979,7 @@
    ],
    "relatives": [
     [
-     "Henry of_Northumbria",
+     "Henry Dunkeld",
      "Ada",
      "William Dunkeld",
      "David Dunkeld"
@@ -1351,13 +1318,13 @@
      "note": "Birger Brosa, jarl 1174-1202."
     },
     {
-     "name": "Erik the_Saint",
+     "name": "Erik Eriksson",
      "role": "dead",
      "gender": "male",
      "age": 40,
      "confidence": "estimate",
      "dead_years": 20,
-     "note": "Erik IX, d. 18 May 1160."
+     "note": "Erik IX, d. 18 May 1160. GAME DEVICE: dynasty surname in descr_strat; shown as Erik the Saint via dlva_family_names.nut."
     },
     {
      "name": "Kristina",
@@ -1379,7 +1346,7 @@
    ],
    "relatives": [
     [
-     "Erik the_Saint",
+     "Erik Eriksson",
      "Kristina",
      "Knut Eriksson"
     ],
@@ -1422,13 +1389,13 @@
      "note": "Odon, Mieszko's son, b. c.1149/59; historically opposed his father."
     },
     {
-     "name": "Boleslaw Wrymouth",
+     "name": "Boleslaw Piast",
      "role": "dead",
      "gender": "male",
      "age": 52,
      "confidence": "attested",
      "dead_years": 42,
-     "note": "Boleslaw III, d. 28 Oct 1138."
+     "note": "Boleslaw III, d. 28 Oct 1138. GAME DEVICE: dynasty surname in descr_strat; shown as Boleslaw Wrymouth via dlva_family_names.nut."
     },
     {
      "name": "Salomea",
@@ -1459,7 +1426,7 @@
    ],
    "relatives": [
     [
-     "Boleslaw Wrymouth",
+     "Boleslaw Piast",
      "Salomea",
      "Mieszko the_Old",
      "Kazimierz the_Just"
@@ -1526,13 +1493,13 @@
      "note": "Conrad III Otto of Znojmo, b. c.1136; duke 1189."
     },
     {
-     "name": "Vladislav II",
+     "name": "Vladislav Premyslid",
      "role": "dead",
      "gender": "male",
      "age": 64,
      "confidence": "estimate",
      "dead_years": 6,
-     "note": "Vladislaus II, d. 18 Jan 1174."
+     "note": "Vladislaus II, d. 18 Jan 1174. GAME DEVICE: dynasty surname in descr_strat; shown as Vladislav II via dlva_family_names.nut."
     },
     {
      "name": "Judita",
@@ -1553,7 +1520,7 @@
    ],
    "relatives": [
     [
-     "Vladislav II",
+     "Vladislav Premyslid",
      "Judita",
      "Bedrich Premyslid",
      "Premysl Otakar",
@@ -1884,14 +1851,6 @@
      "note": "Ayyub's wife is not named in this data; placeholder name and invented death date."
     },
     {
-     "name": "Sitt_al-Sham",
-     "role": "record",
-     "gender": "female",
-     "age": 34,
-     "confidence": "estimate",
-     "note": "Sitt al-Sham, Saladin's sister, patron in Damascus, d. 1219/20; birth estimated."
-    },
-    {
      "name": "Shahanshah",
      "role": "dead",
      "gender": "male",
@@ -1948,8 +1907,7 @@
      "Shahanshah",
      "Turan-Shah",
      "Salah_ad-Din",
-     "al-Adil",
-     "Sitt_al-Sham"
+     "al-Adil"
     ],
     [
      "Shahanshah",
@@ -2058,13 +2016,13 @@
      "note": "Isabella, b. 1172 (daughter of Maria Komnene)."
     },
     {
-     "name": "Guillaume Longue-Epee",
+     "name": "Guillaume of_Montferrat",
      "role": "dead",
      "gender": "male",
      "age": 30,
      "confidence": "estimate",
      "dead_years": 3,
-     "note": "William Longsword of Montferrat, d. 1177."
+     "note": "William Longsword of Montferrat, d. 1177. GAME DEVICE: dynasty surname in descr_strat; shown as Guillaume Longue-Epee via dlva_family_names.nut."
     },
     {
      "name": "Baudouin of_Montferrat",
@@ -2084,7 +2042,7 @@
      "Isabelle"
     ],
     [
-     "Guillaume Longue-Epee",
+     "Guillaume of_Montferrat",
      "Sibylle",
      "Baudouin of_Montferrat"
     ],
@@ -2356,14 +2314,6 @@
      "note": "Baldwin VI, b. Jul 1172."
     },
     {
-     "name": "Philippe of_Namur",
-     "role": "child",
-     "gender": "male",
-     "age": 5,
-     "confidence": "estimate",
-     "note": "Philip of Namur, b. 1175."
-    },
-    {
      "name": "Yolande",
      "role": "child",
      "gender": "female",
@@ -2397,7 +2347,6 @@
      "Isabelle",
      "Baudouin the_Younger",
      "Yolande",
-     "Philippe of_Namur",
      "Henri of_Hainaut"
     ]
    ],
@@ -2549,13 +2498,13 @@
      "note": "Ryurik, Mstislav's brother."
     },
     {
-     "name": "Rostislav Mstislavich",
+     "name": "Rostislav Rostislavich",
      "role": "dead",
      "gender": "male",
      "age": 57,
      "confidence": "estimate",
      "dead_years": 13,
-     "note": "Rostislav I of Kiev, d. 1167."
+     "note": "Rostislav I of Kiev, d. 1167. GAME DEVICE: dynasty surname in descr_strat; shown as Rostislav Mstislavich via dlva_family_names.nut."
     },
     {
      "name": "Rostislavna",
@@ -2585,7 +2534,7 @@
    ],
    "relatives": [
     [
-     "Rostislav Mstislavich",
+     "Rostislav Rostislavich",
      "Rostislavna",
      "Mstislav Rostislavich",
      "Davyd Rostislavich",
@@ -2622,13 +2571,13 @@
      "note": "Abu Yusuf Yaqub al-Mansur, b. c.1160."
     },
     {
-     "name": "Abd_al-Mumin",
+     "name": "Abd_al-Mumin ibn_Ali",
      "role": "dead",
      "gender": "male",
      "age": 70,
      "confidence": "estimate",
      "dead_years": 17,
-     "note": "Abd al-Mu'min, d. 1163."
+     "note": "Abd al-Mu'min, d. 1163. GAME DEVICE: dynasty surname in descr_strat; shown as Abd al-Mumin via dlva_family_names.nut."
     },
     {
      "name": "Zaynab",
@@ -2651,7 +2600,7 @@
    ],
    "relatives": [
     [
-     "Abd_al-Mumin",
+     "Abd_al-Mumin ibn_Ali",
      "Zaynab",
      "Yusuf ibn_Abd_al-Mumin"
     ],
@@ -2872,13 +2821,13 @@
      "note": "Vsevolod III Big Nest, Grand Prince of Vladimir 1176-1212, b. 1154."
     },
     {
-     "name": "Yuri Dolgorukiy",
+     "name": "Yuri Yurevich",
      "role": "dead",
      "gender": "male",
      "age": 67,
      "confidence": "estimate",
      "dead_years": 23,
-     "note": "Yuri Dolgorukiy, d. 15 May 1157."
+     "note": "Yuri Dolgorukiy, d. 15 May 1157. GAME DEVICE: dynasty surname in descr_strat; shown as Yuri Dolgorukiy via dlva_family_names.nut."
     },
     {
      "name": "Olga",
@@ -2908,7 +2857,7 @@
    ],
    "relatives": [
     [
-     "Yuri Dolgorukiy",
+     "Yuri Yurevich",
      "Olga",
      "Vsevolod Yurevich"
     ],
@@ -3007,13 +2956,13 @@
      "note": "Sultan Shah, Tekish's brother. GAME DIVERGENCE: historically his rival ruling in Khurasan, not a loyal general."
     },
     {
-     "name": "Il-Arslan",
+     "name": "Il-Arslan Khwarazmshah",
      "role": "dead",
      "gender": "male",
      "age": 50,
      "confidence": "estimate",
      "dead_years": 8,
-     "note": "Il-Arslan, their father, d. 1172."
+     "note": "Il-Arslan, their father, d. 1172. GAME DEVICE: dynasty surname in descr_strat; shown as Il-Arslan via dlva_family_names.nut."
     },
     {
      "name": "Terken",
@@ -3043,7 +2992,7 @@
    ],
    "relatives": [
     [
-     "Il-Arslan",
+     "Il-Arslan Khwarazmshah",
      "Terken",
      "Tekish Khwarazmshah",
      "Sultanshah Khwarazmshah"

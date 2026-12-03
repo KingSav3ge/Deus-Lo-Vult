@@ -23,6 +23,24 @@ def surname(n):
 def first(n):
     return n.split(' ', 1)[0]
 
+MAX_AGE = 90        # "age(99) is greater than the maximum permitted age(90)"
+MAX_CHILDREN = 4    # a fifth child in a relative line is dropped ("has no father")
+MIN_WIFE_AGE = 16   # a minor as wife is refused (Giovanna 14, Anna 9 in the 2 Dec log)
+
+def renamed_name(child, father_surname):
+    """what the engine calls a child after attaching it: first name + father's surname
+    (a father without a surname blanks it: "couldn't find Stefan Nemanja's character_record")"""
+    return first(child) + (' ' + father_surname if father_surname else '')
+
+def static_checks(fac, age, lines):
+    probs = []
+    for n, a in age.items():
+        if a > MAX_AGE: probs.append(f"{fac}: {n} age {a} is over the engine maximum {MAX_AGE}")
+    for r in lines:
+        if len(r) - 2 > MAX_CHILDREN: probs.append(f"{fac}: {r[0]} has {len(r) - 2} children in one line (max {MAX_CHILDREN})")
+        if r[1] in age and age[r[1]] < MIN_WIFE_AGE: probs.append(f"{fac}: wife {r[1]} is {age[r[1]]}, under {MIN_WIFE_AGE}")
+    return probs
+
 def parse_block(L, s, e):
     chars, recs, rels = {}, {}, []
     for i in range(s, e):
@@ -72,6 +90,7 @@ def simulate(fac, chars, recs, rels_in_order, gap):
     age.update({n: a for n, (_, a, _) in recs.items()})
     from collections import Counter
     names = Counter(list(age))  # current record names (with multiplicity)
+    probs += static_checks(fac, age, rels_in_order)
     linked = {x for r in rels_in_order for x in r}
     for n in recs:
         if n not in linked: probs.append(f"{fac}: record {n} is in no relative line (engine omits it)")
@@ -90,11 +109,28 @@ def simulate(fac, chars, recs, rels_in_order, gap):
             prev = c
         sn = surname(f)
         for c in kids:
-            if names[c] and sn and surname(c) != sn:
-                new = first(c) + ' ' + sn
+            if names[c] and surname(c) != sn:
+                new = renamed_name(c, sn)
                 names[c] -= 1; names[new] += 1; age.setdefault(new, age[c])
     return probs
 
+
+def resolve_identities(chars, recs, rels):
+    """Lines as written may name someone by the name the engine gave them after an earlier
+    attach. Replay the lines in file order and map every reference back to the original name."""
+    made = {n: i for n, (i, _) in chars.items()}; made.update({n: v[0] for n, v in recs.items()})
+    cur = {n: n for n in made}
+    out = []
+    for r in rels:
+        ids = []
+        for x in r:
+            hold = sorted((made[i], i) for i, v in cur.items() if v == x)
+            ids.append(hold[0][1] if hold else x)
+        out.append(ids)
+        sn = surname(cur.get(ids[0], ids[0]))
+        for c in ids[2:]:
+            if c in cur and surname(cur[c]) != sn: cur[c] = renamed_name(cur[c], sn)
+    return out
 
 def run_order(fac, chars, recs, lines, order, gap):
     """simulate engine on lines (lists of ORIGINAL names) in the given order, by identity.
@@ -128,12 +164,14 @@ def run_order(fac, chars, recs, lines, order, gap):
             prev = c
         sn = surname(cur.get(f, f))
         for c in kids:
-            if c in cur and sn and surname(cur[c]) != sn:
-                cur[c] = first(cur[c]) + ' ' + sn
+            if c in cur and surname(cur[c]) != sn:
+                cur[c] = renamed_name(cur[c], sn)
         emitted.append(out)
+    probs += static_checks(fac, age, lines)
     linked = {x for r in lines for x in r}
     for n in recs:
         if n not in linked: probs.append(f"{fac}: record {n} is in no relative line (engine omits it)")
+    run_order.final = dict(cur)
     return emitted, probs, renamed_refs + 0.5 * len(soft), soft
 
 def best_order(fac, chars, recs, lines, gap):
@@ -145,8 +183,9 @@ def best_order(fac, chars, recs, lines, gap):
     for order in itertools.chain([pref], perms):
         em, pr, rr, soft = run_order(fac, chars, recs, lines, list(order), gap)
         key = (len(pr), rr, 0 if list(order) == pref else 1)
-        if best is None or key < best[0]: best = (key, em, pr + ['WARN ' + s for s in soft])
+        if best is None or key < best[0]: best = (key, em, pr + ['WARN ' + s for s in soft], dict(run_order.final))
         if key == (0, 0, 0): break
+    best_order.final = best[3]
     return best[1], best[2], best[0][1]
 
 def fix_lines(L, dead_age_at_death=False, gap=14, only=None):
@@ -162,9 +201,9 @@ def fix_lines(L, dead_age_at_death=False, gap=14, only=None):
         if dead_age_at_death:
             for n, (i, ag, d) in list(recs.items()):
                 if d:
-                    L[i] = re.sub(r', age \d+,', f', age {ag + d},', L[i], count=1); recs[n] = (i, ag + d, d)
+                    na = min(ag + d, MAX_AGE); L[i] = re.sub(r', age \d+,', f', age {na},', L[i], count=1); recs[n] = (i, na, d)
         age = {n: v[1] for n, v in chars.items()}; age.update({n: v[1] for n, v in recs.items()})
-        new = [r[:2] + sorted(r[2:], key=lambda c: -age.get(c, 0)) for _, r in rels]
+        new = [r[:2] + sorted(r[2:], key=lambda c: -age.get(c, 0)) for r in resolve_identities(chars, recs, [r for _, r in rels])]
         ordered, probs, rr = best_order(fac, chars, recs, new, gap)
         if rr: renamed.append((fac, rr))
         for (i, _), r in zip(rels, ordered):
