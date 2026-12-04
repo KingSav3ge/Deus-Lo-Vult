@@ -65,6 +65,15 @@ def main():
     data, problems, stats = b6.build_data(a.runtime_strat.read_bytes().decode('latin-1'),
                                           a.traits.read_bytes().decode('latin-1'),
                                           a.ancillaries.read_bytes().decode('latin-1'))
+    # v7.4: a realm folded into another (FOLDED_INTO, e.g. Leon into Castile in factions batch 4) may be gone from
+    # descr_strat altogether; that is a note, not a problem. Its rivals and partners are rebuilt from the live labels below.
+    FOLDED_INTO = {'leon': 'castile'}
+    early_notes = []
+    for pr in list(problems):
+        m = re.match(r'not in installed descr_strat: (\w+)$', pr)
+        if m and m.group(1) in FOLDED_INTO:
+            problems.remove(pr)
+            early_notes.append('%s is not in descr_strat (folded into %s); no entry' % (m.group(1), FOLDED_INTO[m.group(1)]))
     # v7.2: factions added to descr_strat after the source build (wave-2 realms) borrow an existing
     # asc_ label. They inherit that profile's behaviour type, betrayal tag, rivals and partners, and keep
     # their own header pair, so the living-personality layers run for them too.
@@ -109,7 +118,7 @@ def main():
     # v7.4: the batch-3 realms the same way (design-batch3.json), and the batch-4 realms (design-batch4.json),
     # which are optional: a batch-4 faction not yet in descr_strat is skipped, and so is a batch-4 rival or
     # partner that is not there yet, each with a note.
-    w2, wave, notes = {}, {}, []
+    w2, wave, notes = {}, {}, list(early_notes)
     OPTIONAL = {'batch4'}
     for fn, tag in (('design-wave2.json', 'wave2'), ('design-batch3.json', 'batch3'), ('design-batch4.json', 'batch4')):
         if not (HERE / fn).exists():
@@ -159,7 +168,7 @@ def main():
     # character in descr_strat is redirected to its successor in other realms' rivals and partners (dropped where the
     # successor is the realm itself). Other landless factions are dormant realms that wake or spawn later (Mexica,
     # Bulgaria, Moscow ...); they keep their place, and the script skips them while they are dead.
-    SUCCESSOR = {'leon': 'castile'}
+    SUCCESSOR = FOLDED_INTO
     landless = set()
     for block in re.split(r'(?m)^faction[ \t]+', a.runtime_strat.read_bytes().decode('latin-1'))[1:]:
         nm = re.match(r'[A-Za-z0-9_]+', block).group(0)
