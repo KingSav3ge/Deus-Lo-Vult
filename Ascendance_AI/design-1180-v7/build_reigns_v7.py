@@ -81,6 +81,9 @@ def main():
     for f, (econ, mil, key) in sorted(rt.items()):
         if f in data['factions'] or f in ('slave', 'independents'):
             continue
+        if key and key.startswith('type_'):
+            data['factions'][f] = dict(type=key[5:], tag='neutral', econ=econ, mil=mil, label='asc_' + key, partners=[], rivals=[])
+            continue
         if not key or key not in profiles:
             problems.append('new faction %s has no usable asc_ label (%s)' % (f, key))
             continue
@@ -101,6 +104,30 @@ def main():
             p = profiles[key]
             info['partners'] = sorted({x for k in p.get('partners', []) for x in key_to_factions.get(k, [])} - {f})
             info['rivals'] = sorted({x for k in p.get('rivals', []) for x in key_to_factions.get(k, [])} - {f})
+    # v7.3: the wave-2 realms get their own type, rivals and partners (design-wave2.json) and the
+    # generic asc_type_<type> label (descr_strat ai_label set by apply_wave2_labels.py)
+    w2 = {k: v for k, v in json.loads((HERE / 'design-wave2.json').read_text(encoding='utf-8')).items() if not k.startswith('_')}
+    bt = load('dlva_behaviour_types', HERE.parent / 'design-1180-v4/behaviour_types.py')
+    for f, spec in w2.items():
+        if f not in data['factions']:
+            problems.append('design-wave2 names %s, which is not in descr_strat' % f)
+            continue
+        live_label = rt[f][2]
+        want = 'type_' + spec['type']
+        if live_label != want:
+            problems.append('%s: descr_strat ai_label is asc_%s, expected asc_%s (run apply_wave2_labels.py)' % (f, live_label, want))
+        for x in spec['rivals'] + spec['partners']:
+            if x not in data['factions']:
+                problems.append('%s names unknown faction %s' % (f, x))
+        info = data['factions'][f]
+        info.update(type=spec['type'], tag=bt.TYPES[spec['type']][1], label='asc_' + want,
+                    rivals=sorted(spec['rivals']), partners=sorted(spec['partners']), inherited_from=None, design='wave2')
+    # rivalry and partnership run both ways: an older faction named by a wave-2 realm names it back
+    for f, spec in w2.items():
+        for kind in ('rivals', 'partners'):
+            for x in spec[kind]:
+                if x in data['factions'] and f not in data['factions'][x][kind]:
+                    data['factions'][x][kind] = sorted(data['factions'][x][kind] + [f])
     cult = cultures(a.sm_factions.read_bytes().decode('latin-1'))
     nohorse = []
     for f, info in data['factions'].items():
