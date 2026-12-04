@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Point each wave-2 realm's descr_strat ai_label at its generic behaviour-type label (v7.3).
+"""Point each designed realm's descr_strat ai_label at its generic behaviour-type label (v7.3; --design in v7.4).
 
 Only the 'ai_label' line inside the named factions changes; everything else is preserved byte for byte.
 The asc_type_<type> labels are already in the installed AI database (added in v6.2/v7).
 
     python -I -B apply_wave2_labels.py --strat <live descr_strat.txt> --db <live descr_campaign_ai_db_ex.xml> --output <out.txt>
+        [--design design-wave2.json] [--design design-batch3.json]
+
+With no --design it applies design-wave2.json. Each --design is a file name in this folder or a path.
 """
 import argparse, json, re
 from pathlib import Path
@@ -19,8 +22,17 @@ def main():
     ap.add_argument('--strat', type=Path, required=True)
     ap.add_argument('--db', type=Path, required=True)
     ap.add_argument('--output', type=Path, required=True)
+    ap.add_argument('--design', action='append', default=None)
     a = ap.parse_args()
-    design = {k: v for k, v in json.loads((HERE / 'design-wave2.json').read_text(encoding='utf-8')).items() if not k.startswith('_')}
+    design = {}
+    for d in a.design or ['design-wave2.json']:
+        dp = Path(d) if Path(d).is_absolute() or Path(d).exists() else HERE / d
+        for k, v in json.loads(dp.read_text(encoding='utf-8')).items():
+            if k.startswith('_'):
+                continue
+            if k in design:
+                raise SystemExit('%s is designed twice' % k)
+            design[k] = v
     labels = set(re.findall(r'<faction_ai_label name="([^"]+)"', a.db.read_bytes().decode('latin-1')))
     text = a.strat.read_bytes().decode('latin-1')
     heads = list(HEAD.finditer(text))

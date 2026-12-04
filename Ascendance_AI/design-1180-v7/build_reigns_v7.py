@@ -105,15 +105,27 @@ def main():
             info['partners'] = sorted({x for k in p.get('partners', []) for x in key_to_factions.get(k, [])} - {f})
             info['rivals'] = sorted({x for k in p.get('rivals', []) for x in key_to_factions.get(k, [])} - {f})
     # v7.3: the wave-2 realms get their own type, rivals and partners (design-wave2.json) and the
-    # generic asc_type_<type> label (descr_strat ai_label set by apply_wave2_labels.py)
-    w2 = {k: v for k, v in json.loads((HERE / 'design-wave2.json').read_text(encoding='utf-8')).items() if not k.startswith('_')}
+    # generic asc_type_<type> label (descr_strat ai_label set by apply_wave2_labels.py).
+    # v7.4: the batch-3 realms the same way (design-batch3.json).
+    w2, wave = {}, {}
+    for fn, tag in (('design-wave2.json', 'wave2'), ('design-batch3.json', 'batch3')):
+        for k, v in json.loads((HERE / fn).read_text(encoding='utf-8')).items():
+            if k.startswith('_'):
+                continue
+            if k in w2:
+                problems.append('%s is designed in both %s and %s' % (k, wave[k], tag))
+            w2[k] = v
+            wave[k] = tag
     bt = load('dlva_behaviour_types', HERE.parent / 'design-1180-v4/behaviour_types.py')
     for f, spec in w2.items():
         if f not in data['factions']:
-            problems.append('design-wave2 names %s, which is not in descr_strat' % f)
+            problems.append('design-%s names %s, which is not in descr_strat' % (wave[f], f))
             continue
         live_label = rt[f][2]
         want = 'type_' + spec['type']
+        if spec['type'] not in bt.TYPES:
+            problems.append('%s: unknown behaviour type %s' % (f, spec['type']))
+            continue
         if live_label != want:
             problems.append('%s: descr_strat ai_label is asc_%s, expected asc_%s (run apply_wave2_labels.py)' % (f, live_label, want))
         for x in spec['rivals'] + spec['partners']:
@@ -121,7 +133,7 @@ def main():
                 problems.append('%s names unknown faction %s' % (f, x))
         info = data['factions'][f]
         info.update(type=spec['type'], tag=bt.TYPES[spec['type']][1], label='asc_' + want,
-                    rivals=sorted(spec['rivals']), partners=sorted(spec['partners']), inherited_from=None, design='wave2')
+                    rivals=sorted(spec['rivals']), partners=sorted(spec['partners']), inherited_from=None, design=wave[f])
     # rivalry and partnership run both ways: an older faction named by a wave-2 realm names it back
     for f, spec in w2.items():
         for kind in ('rivals', 'partners'):
@@ -144,7 +156,7 @@ def main():
     data['base_vec'] = data.pop('base')
     data['compose'] = dict(data['compose']); data['compose']['base_w'] = data['compose'].pop('base')
     nut = (HERE / 'reigns7_template.nut').read_text(encoding='utf-8').replace(
-        '@@DATA@@', json.dumps(data, ensure_ascii=False, indent=1))
+        '@@DATA@@', json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True))  # v7.4: byte-deterministic
     out = a.output / 'runtime/script/modules/dlva_ai_reigns.nut'
     out.parent.mkdir(parents=True)
     out.write_bytes(nut.encode('utf-8'))
@@ -152,9 +164,10 @@ def main():
     stats["inherited_factions"] = inherited
     receipt = {'inputs': {'runtime_strat': sha(a.runtime_strat), 'traits': sha(a.traits), 'ancillaries': sha(a.ancillaries),
                           'sm_factions': sha(a.sm_factions), 'v7_personalities': sha(a.v7 / 'personalities-v7.json'),
-                          'personality_data_py': sha(V6 / 'personality_data.py'), 'template': sha(HERE / 'reigns7_template.nut')},
+                          'personality_data_py': sha(V6 / 'personality_data.py'), 'template': sha(HERE / 'reigns7_template.nut'),
+                          'design_wave2': sha(HERE / 'design-wave2.json'), 'design_batch3': sha(HERE / 'design-batch3.json')},
                'outputs': {'runtime/script/modules/dlva_ai_reigns.nut': sha(out)}, 'stats': stats,
-               'install_to': r'<Medieval II Total War>\script\modules\dlva_ai_reigns.nut (replaces v6.2)',
+               'install_to': r'<Medieval II Total War>\script\modules\dlva_ai_reigns.nut (replaces v7.3)',
                'not_verified': 'Quirrel compile, engine load, hasSeaAccess, and everything listed for v6.2.'}
     (a.output / 'RECEIPT.json').write_text(json.dumps(receipt, indent=1) + '\n')
     print(json.dumps({'outputs': receipt['outputs'], 'nohorse': len(nohorse), 'factions': stats['factions']}, indent=1))

@@ -92,6 +92,13 @@ local function fname(f) {
 }
 local function fdisplay(f) { local d = get(f, "displayName"); return d == null ? pretty(fname(f)) : d }
 local function fid(f) { local i = get(f, "id"); if (i == null) i = get(f, "index"); return i }
+// v7.4: Faction.isNeighbourFaction(other) takes the Faction object (api.d.nut); v7.3 passed the id
+local function borders(a, b) {
+    if (a == null || b == null) return false
+    try { return a.isNeighbourFaction(b) == true } catch (e) {}
+    try { return a.isNeighbourFaction(fid(b)) == true } catch (e) {}
+    return false
+}
 // v7.2: M2EX has no root `campaign` table. The running campaign is the Campaign singleton
 // (Campaign.current(), check isOpen) and game-wide calls live on `game` (factionCount, religionName,
 // localFaction). Same pattern as the shipped raze_settlement.nut.
@@ -154,9 +161,19 @@ local function player() {
 local function religion_name(f) {
     local r = get(f, "religionId")
     if (r == null) return null
-    try { local n = ::game.religionName(r); if (n != null) return n } catch (e) {}
+    try { local n = ::game.religionName(r); if (n != null && n != "") return n } catch (e) {}   // v7.4: "" means unknown
     return r.tostring()
 }
+// v7.4: faith families. A sect or kindred church counts as its parent faith wherever the script compares
+// two realms' faiths, matches rel:<faith> eras, keys Hates/Fears-faith quirks or picks the jihad and
+// crusade switches. Logs still show the raw religion.
+local FAITH_FAMILY = { shia = "islam", ibadi = "islam", oriental = "orthodox", tengriism = "pagan", african = "pagan" }
+local function faith_family(r) {
+    if (r == null) return null
+    local k = r.tostring()
+    return (k in FAITH_FAMILY) ? FAITH_FAMILY[k] : k
+}
+local function family_of(f) { return faith_family(religion_name(f)) }
 
 local function all_factions() {
     local out = []
@@ -249,8 +266,8 @@ local function rel_add(q, rel, strength, why) {
     }
     foreach (fa in rel.faiths) {
         local key = rel.kind == "fear" ? "fear_faith" : "hate_faith"
-        local tbl = q[key]
-        tbl[fa] <- (fa in tbl ? tbl[fa] : 0.0) + strength
+        local tbl = q[key], fk = faith_family(fa)
+        tbl[fk] <- (fk in tbl ? tbl[fk] : 0.0) + strength
     }
 }
 local function leader_traits(f) {
@@ -314,7 +331,7 @@ local function era_applies(era, f) {
     local flt = era.filter
     if (flt == "") return true
     local info = DATA.factions[fname(f)]
-    if (flt.slice(0, 4) == "rel:") return religion_name(f) == flt.slice(4)
+    if (flt.slice(0, 4) == "rel:") return family_of(f) == faith_family(flt.slice(4))
     if (flt.slice(0, 5) == "type:") return in_group(info.type, flt.slice(5))
     return false
 }
@@ -357,14 +374,12 @@ local function pick_target(f, kind, seed) {
     local pool = []
     foreach (o in (kind == "rival" ? info.rivals : info.partners)) { local of = faction_by_name(o); if (of != null && alive(of)) pool.append(o) }
     if (pool.len() == 0) {
-        local myRel = get(f, "religionId")
+        local myFam = family_of(f)
         foreach (o in all_factions()) {
             local on = fname(o)
             if (on == nm) continue
-            local nb = false
-            try { nb = f.isNeighbourFaction(fid(o)) } catch (e) {}
-            if (!nb) continue
-            if (kind == "partner" && get(o, "religionId") != myRel) continue
+            if (!borders(f, o)) continue
+            if (kind == "partner" && family_of(o) != myFam) continue
             pool.append(on)
         }
     }
@@ -549,8 +564,7 @@ local function player_cares(f) {
     local p = player()
     if (p == null) return false
     if (fname(p) == fname(f)) return true
-    try { return p.isNeighbourFaction(fid(f)) } catch (e) {}
-    return false
+    return borders(p, f)
 }
 
 // ---------------------------------------------------------------- switching behaviour type
@@ -559,7 +573,7 @@ local function cur_type(nm) { local s = rg.st[nm]; return ("type" in s) ? s.type
 local function desired_type(f, s, why) {
     local nm = fname(f), info = DATA.factions[nm], native = info.type, cur = cur_type(nm)
     local sc = num(get(f, "settlementCount"), 0.0), start = num(get(f, "regionsAtStart"), 0.0)
-    local rel = religion_name(f)
+    local rel = family_of(f)   // v7.4: shia and ibadi rulers can turn to jihad too
     if (start >= 2 && sc <= start * 0.5 && sc < start - 1) {
         if (cur == "embattled_empire" && sc <= start * 0.3) return "successor_remnant"
         if (in_group(native, "imperial") || start >= 6) return cur == "successor_remnant" ? cur : "embattled_empire"
@@ -817,7 +831,7 @@ local function steer_ltgd(l) {
     local nm = fname(f)
     if (nm == null || !(nm in rg.st) || is_player(f) || !("out" in rg.st[nm])) return
     local s = rg.st[nm], o = s.out, info = DATA.factions[nm]
-    local myRel = get(f, "religionId"), myId = fid(f)
+    local myRel = get(f, "religionId"), myFam = family_of(f), myId = fid(f)
     local lastFoe = get(f, "lastOpponentId")
     local q = s.q == null ? { hate = {}, fear = {}, feud = {}, contempt = {}, kin = {}, hate_faith = {}, fear_faith = {} } : s.q
     local amb = DATA.ambitions[s.amb]
@@ -841,15 +855,16 @@ local function steer_ltgd(l) {
             local p = num(get(att, "invadePriority"), 0.0)
             if (p > 0 || (isTarget && amb.target == "rival")) {
                 p = p * o.inv
-                if (o.holy > 0 && myRel != null && get(other, "religionId") != myRel) p += o.holy
-                local rn = religion_name(other)
-                if (rn != null && rn in q.hate_faith) p += 60.0 * q.hate_faith[rn]
+                // v7.4: full holy-war weight against another faith family, half against a sister sect
+                local rn = religion_name(other), rf = faith_family(rn)
+                if (o.holy > 0 && myRel != null && get(other, "religionId") != myRel) p += (rf == myFam ? 0.5 : 1.0) * o.holy
+                if (rf != null && rf in q.hate_faith) p += 60.0 * q.hate_faith[rf]
                 if (o.venge > 0 && lastFoe != null && lastFoe == oid) p += o.venge
                 if (on in q.hate) p += 80.0 * q.hate[on]
                 if (on in q.feud) p += 120.0 * q.feud[on]
                 if (on in q.contempt) p += 45.0 * q.contempt[on]
                 if (on in q.fear) p *= clampf(1.0 - 0.15 * q.fear[on], 0.3, 1.0)
-                if (rn != null && rn in q.fear_faith) p *= clampf(1.0 - 0.1 * q.fear_faith[rn], 0.4, 1.0)
+                if (rf != null && rf in q.fear_faith) p *= clampf(1.0 - 0.1 * q.fear_faith[rf], 0.4, 1.0)
                 if (on in q.kin) p *= clampf(1.0 - 0.15 * q.kin[on], 0.35, 1.0)
                 // the realm's memory of battles against this foe outlives any one ruler
                 local bs = null
@@ -866,7 +881,8 @@ local function steer_ltgd(l) {
                 if (isTarget && amb.target == "rival") p += 150.0 + o.venge
                 if (o.oppo > 0) {
                     local st = null
-                    try { st = other.aiStats } catch (e) {}
+                    // v7.4: aiStats is a method (api.d.nut); v7.3 read it as a field and always got 0 enemies
+                    try { st = other.aiStats() } catch (e) { st = get(other, "aiStats") }
                     if (num(get(st, "enemyFactionCount"), 0.0) >= 2) p += o.oppo
                 }
                 if (partner && o.diplo > 0.3) p *= 0.4
@@ -890,7 +906,7 @@ local function steer_ltgd(l) {
                 if (o.raid >= 0.7 && num(get(att, "invadePriority"), 0.0) < 500) att.invasionType = 2
             } else {
                 if (o.diplo <= -0.8) att.wantsAlliance = false
-                else if ((o.diplo >= 0.6 && (partner || get(other, "religionId") == myRel)) || o.diplo >= 1.4 || (isTarget && amb.target == "partner") ||
+                else if ((o.diplo >= 0.6 && (partner || (myFam != null && family_of(other) == myFam))) || o.diplo >= 1.4 || (isTarget && amb.target == "partner") ||
                          (on in q.kin && o.diplo > -0.3))
                     att.wantsAlliance = true
                 if (o.depend >= 0.8 && (partner || on in q.kin)) att.wantsProtection = true
@@ -951,4 +967,4 @@ getroottable().dlva_reigns_probe <- function(i) {
 
 // v7.1/v7.2: start now if a campaign is already up (main.nut requires modules inside campaignMapLoaded)
 try { init() } catch (err) { rg_log("init at load failed: " + err) }
-rg_log("module loaded (v7.2): campaign " + (camp() == null ? "not open yet" : "open") + ", " + fidx.byName.len() + " factions indexed")
+rg_log("module loaded (v7.4): campaign " + (camp() == null ? "not open yet" : "open") + ", " + fidx.byName.len() + " factions indexed")
