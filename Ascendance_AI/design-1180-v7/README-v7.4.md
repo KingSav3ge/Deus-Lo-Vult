@@ -16,7 +16,10 @@
     partners, and the player-cares check, failed silently.
   - `game.religionName` returns "" rather than null for an unknown index. An empty name is now treated as unknown.
 - **Byte-deterministic build** (`sort_keys`). Two builds give the same hash.
-- `apply_wave2_labels.py --design ...` takes any design file. `build_reigns_v7.py` merges wave2 and batch3.
+- **Batch 4 (optional).** `design-batch4.json` holds savoy, montferrat, brandenburg, champagne, burgundy, chimor, wanka
+  and cajamarca. The builder and installer apply each design once its faction is in descr_strat, and skip it with a note until then.
+- **Folded realms.** If leon is landless, its place in other realms' rivals and partners goes to castile.
+- `apply_wave2_labels.py --design ... --optional ...` takes any design file. `build_reigns_v7.py` merges wave2 and batch3.
 
 ## Not changed
 - AI database 6aaa6db8 (all asc_type_ labels already exist).

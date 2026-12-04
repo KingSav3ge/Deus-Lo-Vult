@@ -5,9 +5,10 @@ Only the 'ai_label' line inside the named factions changes; everything else is p
 The asc_type_<type> labels are already in the installed AI database (added in v6.2/v7).
 
     python -I -B apply_wave2_labels.py --strat <live descr_strat.txt> --db <live descr_campaign_ai_db_ex.xml> --output <out.txt>
-        [--design design-wave2.json] [--design design-batch3.json]
+        [--design design-wave2.json] [--design design-batch3.json] [--optional design-batch4.json]
 
 With no --design it applies design-wave2.json. Each --design is a file name in this folder or a path.
+An --optional design is applied only to its factions that are in descr_strat; absent ones are listed as skipped.
 """
 import argparse, json, re
 from pathlib import Path
@@ -23,9 +24,10 @@ def main():
     ap.add_argument('--db', type=Path, required=True)
     ap.add_argument('--output', type=Path, required=True)
     ap.add_argument('--design', action='append', default=None)
+    ap.add_argument('--optional', action='append', default=[])
     a = ap.parse_args()
-    design = {}
-    for d in a.design or ['design-wave2.json']:
+    design, optional = {}, set()
+    for d, opt in [(x, False) for x in (a.design or (['design-wave2.json'] if not a.optional else []))] + [(x, True) for x in a.optional]:
         dp = Path(d) if Path(d).is_absolute() or Path(d).exists() else HERE / d
         for k, v in json.loads(dp.read_text(encoding='utf-8')).items():
             if k.startswith('_'):
@@ -33,6 +35,8 @@ def main():
             if k in design:
                 raise SystemExit('%s is designed twice' % k)
             design[k] = v
+            if opt:
+                optional.add(k)
     labels = set(re.findall(r'<faction_ai_label name="([^"]+)"', a.db.read_bytes().decode('latin-1')))
     text = a.strat.read_bytes().decode('latin-1')
     heads = list(HEAD.finditer(text))
@@ -52,12 +56,13 @@ def main():
         pos = lab.end(2)
         changes[f] = (lab.group(2), want)
     out.append(text[pos:])
-    missing = sorted(set(design) - set(changes))
+    skipped = sorted((set(design) - set(changes)) & optional)
+    missing = sorted(set(design) - set(changes) - optional)
     if missing:
         raise SystemExit('not in descr_strat: ' + ', '.join(missing))
     a.output.parent.mkdir(parents=True, exist_ok=True)
     a.output.write_bytes(''.join(out).encode('latin-1'))
-    print(json.dumps({'changed': len(changes), 'changes': changes}, indent=1))
+    print(json.dumps({'changed': len(changes), 'changes': changes, 'skipped_absent': skipped}, indent=1))
 
 
 if __name__ == '__main__':

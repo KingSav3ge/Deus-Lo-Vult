@@ -106,14 +106,29 @@ def main():
             info['rivals'] = sorted({x for k in p.get('rivals', []) for x in key_to_factions.get(k, [])} - {f})
     # v7.3: the wave-2 realms get their own type, rivals and partners (design-wave2.json) and the
     # generic asc_type_<type> label (descr_strat ai_label set by apply_wave2_labels.py).
-    # v7.4: the batch-3 realms the same way (design-batch3.json).
-    w2, wave = {}, {}
-    for fn, tag in (('design-wave2.json', 'wave2'), ('design-batch3.json', 'batch3')):
+    # v7.4: the batch-3 realms the same way (design-batch3.json), and the batch-4 realms (design-batch4.json),
+    # which are optional: a batch-4 faction not yet in descr_strat is skipped, and so is a batch-4 rival or
+    # partner that is not there yet, each with a note.
+    w2, wave, notes = {}, {}, []
+    OPTIONAL = {'batch4'}
+    for fn, tag in (('design-wave2.json', 'wave2'), ('design-batch3.json', 'batch3'), ('design-batch4.json', 'batch4')):
+        if not (HERE / fn).exists():
+            continue
         for k, v in json.loads((HERE / fn).read_text(encoding='utf-8')).items():
             if k.startswith('_'):
                 continue
             if k in w2:
                 problems.append('%s is designed in both %s and %s' % (k, wave[k], tag))
+            if tag in OPTIONAL and k not in data['factions']:
+                notes.append('%s: %s is not in descr_strat yet; skipped' % (tag, k))
+                continue
+            v = dict(v)
+            if tag in OPTIONAL:
+                for kind in ('rivals', 'partners'):
+                    gone = [x for x in v[kind] if x not in data['factions']]
+                    if gone:
+                        notes.append('%s: %s %s %s not in descr_strat yet; dropped' % (tag, k, kind, ', '.join(gone)))
+                    v[kind] = [x for x in v[kind] if x in data['factions']]
             w2[k] = v
             wave[k] = tag
     bt = load('dlva_behaviour_types', HERE.parent / 'design-1180-v4/behaviour_types.py')
@@ -140,6 +155,33 @@ def main():
             for x in spec[kind]:
                 if x in data['factions'] and f not in data['factions'][x][kind]:
                     data['factions'][x][kind] = sorted(data['factions'][x][kind] + [f])
+    # v7.4: a faction folded into another (SUCCESSOR, e.g. Leon into Castile) that has no settlement and no
+    # character in descr_strat is redirected to its successor in other realms' rivals and partners (dropped where the
+    # successor is the realm itself). Other landless factions are dormant realms that wake or spawn later (Mexica,
+    # Bulgaria, Moscow ...); they keep their place, and the script skips them while they are dead.
+    SUCCESSOR = {'leon': 'castile'}
+    landless = set()
+    for block in re.split(r'(?m)^faction[ \t]+', a.runtime_strat.read_bytes().decode('latin-1'))[1:]:
+        nm = re.match(r'[A-Za-z0-9_]+', block).group(0)
+        body = block.split('\n', 1)[1] if '\n' in block else ''
+        if nm not in ('slave', 'independents') and not re.search(r'(?m)^[ \t]*(settlement|character)\b', body):
+            landless.add(nm)
+    folded = {x: y for x, y in SUCCESSOR.items() if x in landless and y in data['factions'] and y not in landless}
+    for f, info in data['factions'].items():
+        for kind in ('rivals', 'partners'):
+            out = []
+            for x in info[kind]:
+                if x in folded:
+                    y = folded[x]
+                    notes.append('%s: %s %s has folded into %s; %s' % (f, kind, x, y, 'dropped (self)' if y == f else 'redirected'))
+                    x = None if y == f else y
+                if x and x not in out:
+                    out.append(x)
+            info[kind] = sorted(out)
+    stats['folded'] = folded
+    stats['landless'] = sorted(landless)
+    stats['notes'] = notes
+    stats['designs'] = {t: sorted(k for k in w2 if wave[k] == t) for t in sorted(set(wave.values()))}
     cult = cultures(a.sm_factions.read_bytes().decode('latin-1'))
     nohorse = []
     for f, info in data['factions'].items():
@@ -165,12 +207,15 @@ def main():
     receipt = {'inputs': {'runtime_strat': sha(a.runtime_strat), 'traits': sha(a.traits), 'ancillaries': sha(a.ancillaries),
                           'sm_factions': sha(a.sm_factions), 'v7_personalities': sha(a.v7 / 'personalities-v7.json'),
                           'personality_data_py': sha(V6 / 'personality_data.py'), 'template': sha(HERE / 'reigns7_template.nut'),
-                          'design_wave2': sha(HERE / 'design-wave2.json'), 'design_batch3': sha(HERE / 'design-batch3.json')},
+                          'design_wave2': sha(HERE / 'design-wave2.json'), 'design_batch3': sha(HERE / 'design-batch3.json'),
+                          'design_batch4': sha(HERE / 'design-batch4.json')},
                'outputs': {'runtime/script/modules/dlva_ai_reigns.nut': sha(out)}, 'stats': stats,
                'install_to': r'<Medieval II Total War>\script\modules\dlva_ai_reigns.nut (replaces v7.3)',
                'not_verified': 'Quirrel compile, engine load, hasSeaAccess, and everything listed for v6.2.'}
     (a.output / 'RECEIPT.json').write_text(json.dumps(receipt, indent=1) + '\n')
-    print(json.dumps({'outputs': receipt['outputs'], 'nohorse': len(nohorse), 'factions': stats['factions']}, indent=1))
+    print(json.dumps({'outputs': receipt['outputs'], 'nohorse': len(nohorse), 'factions': stats['factions'],
+                      'data_factions': len(data['factions']), 'designs': {k: len(v) for k, v in stats['designs'].items()},
+                      'folded': folded, 'notes': notes}, indent=1))
 
 
 if __name__ == '__main__':
