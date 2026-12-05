@@ -119,8 +119,9 @@ def main():
     # which are optional: a batch-4 faction not yet in descr_strat is skipped, and so is a batch-4 rival or
     # partner that is not there yet, each with a note.
     w2, wave, notes = {}, {}, list(early_notes)
-    OPTIONAL = {'batch4'}
-    for fn, tag in (('design-wave2.json', 'wave2'), ('design-batch3.json', 'batch3'), ('design-batch4.json', 'batch4')):
+    OPTIONAL = {'batch4', 'batch5'}
+    for fn, tag in (('design-wave2.json', 'wave2'), ('design-batch3.json', 'batch3'), ('design-batch4.json', 'batch4'),
+                    ('design-batch5.json', 'batch5')):
         if not (HERE / fn).exists():
             continue
         for k, v in json.loads((HERE / fn).read_text(encoding='utf-8')).items():
@@ -196,7 +197,7 @@ def main():
     for f, info in data['factions'].items():
         if f not in cult:
             problems.append('no culture for ' + f)
-        elif cult[f] in NO_HORSE_CULTURES:
+        elif cult[f] in NO_HORSE_CULTURES and not (f in w2 and w2[f].get('horses') is True):   # v7.4: "horses": true overrides
             info['nohorse'] = True
             nohorse.append(f)
             if info['mil'] in ('genghis', 'henry'):
@@ -217,7 +218,8 @@ def main():
                           'sm_factions': sha(a.sm_factions), 'v7_personalities': sha(a.v7 / 'personalities-v7.json'),
                           'personality_data_py': sha(V6 / 'personality_data.py'), 'template': sha(HERE / 'reigns7_template.nut'),
                           'design_wave2': sha(HERE / 'design-wave2.json'), 'design_batch3': sha(HERE / 'design-batch3.json'),
-                          'design_batch4': sha(HERE / 'design-batch4.json')},
+                          'design_batch4': sha(HERE / 'design-batch4.json'),
+                          'design_batch5': sha(HERE / 'design-batch5.json')},
                'outputs': {'runtime/script/modules/dlva_ai_reigns.nut': sha(out)}, 'stats': stats,
                'install_to': r'<Medieval II Total War>\script\modules\dlva_ai_reigns.nut (replaces v7.3)',
                'not_verified': 'Quirrel compile, engine load, hasSeaAccess, and everything listed for v6.2.'}
