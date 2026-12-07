@@ -950,6 +950,12 @@ listen("FactionTurnStart", function(e) {
 listen("aiTurn", function(ai, ...) { if (rg.ready) try { steer_production(ai) } catch (e) { warn_once("aiTurn", "aiTurn: " + e) } })
 listen("calculateLtgd", function(l, ...) { if (rg.ready) try { steer_ltgd(l) } catch (e) { warn_once("ltgd", "calculateLtgd: " + e) } })
 
+// v7.5: read-only accessor for dlva_ai_armies (army templates lean on the ruler's temperament); returns a copy
+getroottable().dlva_reigns_state <- function(nm) {
+    if (!rg.ready || !(nm in rg.st)) return null
+    local s = rg.st[nm]
+    return { type = cur_type(nm), temp = ("temp" in s) ? s.temp : null, amb = ("amb" in s) ? s.amb : null, era = DATA.eras[rg.era].key }
+}
 getroottable().dlva_reigns_list <- function() {
     rg_log("era: " + DATA.eras[rg.era].key)
     foreach (nm, s in rg.st) rg_log(nm + ": " + s.temp + " / " + s.amb + (s.target != "" ? " (" + s.target + ")" : "") +
@@ -967,4 +973,4 @@ getroottable().dlva_reigns_probe <- function(i) {
 
 // v7.1/v7.2: start now if a campaign is already up (main.nut requires modules inside campaignMapLoaded)
 try { init() } catch (err) { rg_log("init at load failed: " + err) }
-rg_log("module loaded (v7.4): campaign " + (camp() == null ? "not open yet" : "open") + ", " + fidx.byName.len() + " factions indexed")
+rg_log("module loaded (v7.5): campaign " + (camp() == null ? "not open yet" : "open") + ", " + fidx.byName.len() + " factions indexed")
