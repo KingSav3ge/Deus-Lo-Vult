@@ -30,3 +30,13 @@
 ## Install
 `work\ai-personalities-v7-4\install_v74.py` rebuilds all three files on whatever is live at install time and checks every
 diff (see INSTALL.md there).
+
+## Batch 6: the nine community factions (2026-12-07, staged)
+`design-batch6.json` designs the nine community factions Codex added (196 slots, 195 in DATA). Each keeps Codex's own
+AI database label (`"keep_label": true`, `asc_dlva_<faction>`), so the reigns script returns to that label whenever the
+faction is in its own type; the type follows the base Codex tuned that label from. `"header"` sets the descr_strat
+economic/military pair on the header line only (install_v74.py `apply_headers`): it refuses genghis/henry for horseless
+factions (mesoamerican and nativeindian unless `"horses": true`) and sailor for factions with no port, read from
+map_regions.tga white pixels next to the region colour. Only Musqueam (trader to comfortable) and Guayabo (trader to
+craftsman) change. Dry run 12-07 22:03Z on live strat 227871a0: 0 problems, 2 header lines, 9 set_ai_personality lines,
+20-campaign simulation clean (simulate-v74-b6.txt).

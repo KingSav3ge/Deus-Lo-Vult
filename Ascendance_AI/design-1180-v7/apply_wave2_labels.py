@@ -9,6 +9,7 @@ The asc_type_<type> labels are already in the installed AI database (added in v6
 
 With no --design it applies design-wave2.json. Each --design is a file name in this folder or a path.
 An --optional design is applied only to its factions that are in descr_strat; absent ones are listed as skipped.
+A design entry with "keep_label": true (batch 6) keeps its own label, which must be in the AI database.
 """
 import argparse, json, re
 from pathlib import Path
@@ -40,7 +41,7 @@ def main():
     labels = set(re.findall(r'<faction_ai_label name="([^"]+)"', a.db.read_bytes().decode('latin-1')))
     text = a.strat.read_bytes().decode('latin-1')
     heads = list(HEAD.finditer(text))
-    out, pos, changes = [], 0, {}
+    out, pos, changes, kept = [], 0, {}, {}
     for i, m in enumerate(heads):
         f = m.group(1)
         if f not in design:
@@ -49,6 +50,11 @@ def main():
         lab = LABEL.search(text, m.end(), end)
         if lab is None:
             raise SystemExit('no ai_label line for ' + f)
+        if design[f].get('keep_label'):   # batch 6: keep the faction's own database label (Codex's asc_dlva_<faction>)
+            if lab.group(2) not in labels:
+                raise SystemExit('%s keeps ai_label %s, which the AI database does not have' % (f, lab.group(2)))
+            kept[f] = lab.group(2)
+            continue
         want = 'asc_type_' + design[f]['type']
         if want not in labels:
             raise SystemExit('the AI database has no label ' + want)
@@ -56,13 +62,13 @@ def main():
         pos = lab.end(2)
         changes[f] = (lab.group(2), want)
     out.append(text[pos:])
-    skipped = sorted((set(design) - set(changes)) & optional)
-    missing = sorted(set(design) - set(changes) - optional)
+    skipped = sorted((set(design) - set(changes) - set(kept)) & optional)
+    missing = sorted(set(design) - set(changes) - set(kept) - optional)
     if missing:
         raise SystemExit('not in descr_strat: ' + ', '.join(missing))
     a.output.parent.mkdir(parents=True, exist_ok=True)
     a.output.write_bytes(''.join(out).encode('latin-1'))
-    print(json.dumps({'changed': len(changes), 'changes': changes, 'skipped_absent': skipped}, indent=1))
+    print(json.dumps({'changed': len(changes), 'changes': changes, 'kept': kept, 'skipped_absent': skipped}, indent=1))
 
 
 if __name__ == '__main__':

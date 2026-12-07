@@ -87,8 +87,17 @@ def main():
         if key:
             key_to_factions.setdefault(key, []).append(f)
     inherited = {}
+    # batch 6: designed factions that keep their own database label (keep_label) need no asc_ profile to inherit
+    keep = {}
+    if (HERE / 'design-batch6.json').exists():
+        keep = {k: v for k, v in json.loads((HERE / 'design-batch6.json').read_text(encoding='utf-8')).items()
+                if not k.startswith('_') and v.get('keep_label')}
     for f, (econ, mil, key) in sorted(rt.items()):
         if f in data['factions'] or f in ('slave', 'independents'):
+            continue
+        if f in keep and key:
+            data['factions'][f] = dict(type=keep[f]['type'], tag='neutral', econ=econ, mil=mil, label='asc_' + key,
+                                       partners=[], rivals=[])
             continue
         if key and key.startswith('type_'):
             data['factions'][f] = dict(type=key[5:], tag='neutral', econ=econ, mil=mil, label='asc_' + key, partners=[], rivals=[])
@@ -119,9 +128,9 @@ def main():
     # which are optional: a batch-4 faction not yet in descr_strat is skipped, and so is a batch-4 rival or
     # partner that is not there yet, each with a note.
     w2, wave, notes = {}, {}, list(early_notes)
-    OPTIONAL = {'batch4', 'batch5'}
+    OPTIONAL = {'batch4', 'batch5', 'batch6'}
     for fn, tag in (('design-wave2.json', 'wave2'), ('design-batch3.json', 'batch3'), ('design-batch4.json', 'batch4'),
-                    ('design-batch5.json', 'batch5')):
+                    ('design-batch5.json', 'batch5'), ('design-batch6.json', 'batch6')):
         if not (HERE / fn).exists():
             continue
         for k, v in json.loads((HERE / fn).read_text(encoding='utf-8')).items():
@@ -147,7 +156,7 @@ def main():
             problems.append('design-%s names %s, which is not in descr_strat' % (wave[f], f))
             continue
         live_label = rt[f][2]
-        want = 'type_' + spec['type']
+        want = live_label if spec.get('keep_label') and live_label else 'type_' + spec['type']
         if spec['type'] not in bt.TYPES:
             problems.append('%s: unknown behaviour type %s' % (f, spec['type']))
             continue
@@ -219,7 +228,8 @@ def main():
                           'personality_data_py': sha(V6 / 'personality_data.py'), 'template': sha(HERE / 'reigns7_template.nut'),
                           'design_wave2': sha(HERE / 'design-wave2.json'), 'design_batch3': sha(HERE / 'design-batch3.json'),
                           'design_batch4': sha(HERE / 'design-batch4.json'),
-                          'design_batch5': sha(HERE / 'design-batch5.json')},
+                          'design_batch5': sha(HERE / 'design-batch5.json'),
+                          'design_batch6': sha(HERE / 'design-batch6.json') if (HERE / 'design-batch6.json').exists() else None},
                'outputs': {'runtime/script/modules/dlva_ai_reigns.nut': sha(out)}, 'stats': stats,
                'install_to': r'<Medieval II Total War>\script\modules\dlva_ai_reigns.nut (replaces v7.3)',
                'not_verified': 'Quirrel compile, engine load, hasSeaAccess, and everything listed for v6.2.'}
