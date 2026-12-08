@@ -192,10 +192,12 @@ local function bridge(names) {
     if (c != null) foreach (n in names) { try { local m = c[n]; if (m != null) return [c, m] } catch (e) {} }
     return null
 }
-local function run_cmd(line) {
+// v7.5: game.runScriptCommand(command, args) takes the bare token and the rest of the line as two strings
+// (api.d.nut) and returns true when the command parsed and ran. v6-v7.4 passed one string, which always threw.
+local function run_cmd(cmd, args) {
     local b = bridge(["runScriptCommand"])
-    if (b == null) { warn_once("cmd", "runScriptCommand is unavailable; '" + line + "' not run"); return false }
-    try { b[1].call(b[0], line); return true } catch (e) { warn_once("cmde", "runScriptCommand failed: " + e) }
+    if (b == null) { warn_once("cmd", "runScriptCommand is unavailable; '" + cmd + " " + args + "' not run"); return false }
+    try { return b[1].call(b[0], cmd, args) != false } catch (e) { warn_once("cmde", "runScriptCommand " + cmd + " failed: " + e) }
     return false
 }
 local function counter_get(name) {
@@ -209,7 +211,7 @@ local function counter_get(name) {
 local function counter_set(name, v) {
     local b = bridge(["setEventCounter"])
     if (b != null) { try { b[1].call(b[0], name, v); return true } catch (e) {} }
-    return run_cmd("set_event_counter " + name + " " + v)
+    return run_cmd("set_event_counter", name + " " + v)
 }
 local function show(title, body, factionIds, picture) {
     if (!SHOW_MESSAGES) return
@@ -510,7 +512,7 @@ local function apply(f, betrayal) {
     local ei = index_of(ECON, s.e)
     try { if (ei != null) f.aiBuildingPersona = ei } catch (e) { warn_once("bp", "aiBuildingPersona cannot be written: " + e) }
     if (s.m in rg.troop_index) { try { f.aiTroopPersona = rg.troop_index[s.m] } catch (e) { warn_once("tp", "aiTroopPersona cannot be written: " + e) } }
-    if (betrayal) run_cmd("set_ai_personality " + nm + " " + s.out.tag)
+    if (betrayal) run_cmd("set_ai_personality", nm + " " + s.out.tag)
 }
 
 local function save_state(nm) {
@@ -595,7 +597,7 @@ local function desired_type(f, s, why) {
 }
 local function set_label(f, label) {
     try { f.aiLabel = label; return true } catch (e) { warn_once("lbl", "aiLabel cannot be written (" + e + "); trying link_faction_ai") }
-    return run_cmd("link_faction_ai " + fname(f) + " " + label)
+    return run_cmd("link_faction_ai", fname(f) + " " + label)
 }
 local function maybe_switch_type(f, why) {
     local nm = fname(f), s = rg.st[nm], info = DATA.factions[nm], now = turn_now()
