@@ -812,12 +812,17 @@ local function steer_production(ai) {
     local o = rg.st[nm].out
     local p = get(ai, "productionAi")
     if (p == null) { warn_once("pai", "productionAi not readable in aiTurn"); return }
+    // v7.6: the *Bias fields are on the per-region controllers; the faction-wide ones are agentBias(type) / setAgentBias(type, value)
     foreach (agent, x in o.agents) {
         local field = AGENT_FIELDS[agent]
-        local cur = get(p, field)
-        if (cur == null) { warn_once("ab" + field, field + " not readable"); continue }
+        local at = null
+        try { at = ::Enum.CharacterType[agent] } catch (e) {}
+        if (at == null) { warn_once("ab" + field, "CharacterType." + agent + " unknown"); continue }
+        local cur = null
+        try { cur = p.agentBias(at) } catch (e) {}
+        if (cur == null) { warn_once("ab" + field, field + " not readable (agentBias " + at + ")"); continue }
         local b = base_bias(nm, field, cur)
-        try { p[field] = (b * clampf(1.0 + 0.45 * x, 0.3, 3.0)).tointeger() } catch (e) { warn_once("abw" + field, field + " not writable: " + e) }
+        try { if (p.setAgentBias(at, (b * clampf(1.0 + 0.45 * x, 0.3, 3.0)).tointeger()) != true) warn_once("abw" + field, "setAgentBias refused " + agent) } catch (e) { warn_once("abw" + field, "setAgentBias(" + agent + ") failed: " + e) }
     }
     foreach (kind, field in REGION_FIELDS) {
         local cur = get(p, field)
@@ -975,4 +980,4 @@ getroottable().dlva_reigns_probe <- function(i) {
 
 // v7.1/v7.2: start now if a campaign is already up (main.nut requires modules inside campaignMapLoaded)
 try { init() } catch (err) { rg_log("init at load failed: " + err) }
-rg_log("module loaded (v7.5): campaign " + (camp() == null ? "not open yet" : "open") + ", " + fidx.byName.len() + " factions indexed")
+rg_log("module loaded (v7.6): campaign " + (camp() == null ? "not open yet" : "open") + ", " + fidx.byName.len() + " factions indexed")
