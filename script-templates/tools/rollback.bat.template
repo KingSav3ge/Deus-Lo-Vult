@@ -1,0 +1,9 @@
+@echo off
+rem TEMPLATE: one-command rollback shipped next to a script-module stage.
+rem Restores replaced modules from .\backup and deletes modules the stage added. Run with the game closed.
+set M=<C:\Program Files (x86)\Steam\steamapps\common\Medieval II Total War>\script\modules
+set W=%~dp0
+rem files the stage REPLACED (a copy of the old one is in backup\):
+for %%F in (<replaced_module_1> <replaced_module_2>) do copy /Y "%W%backup\%%F.nut" "%M%\%%F.nut" && echo %%F.nut restored
+rem files the stage ADDED:
+for %%F in (<new_module_1> <new_module_2>) do if exist "%M%\%%F.nut" (del "%M%\%%F.nut" && echo Removed %%F.nut)

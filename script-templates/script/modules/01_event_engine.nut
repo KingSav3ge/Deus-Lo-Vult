@@ -1,0 +1,317 @@
+// ############################################################################
+// TEMPLATE: 01_event_engine.nut   (from Deus Lo Vult: Ascendance, M2EX, Dec 2026)
+// Category: core
+//
+// WHAT IT DOES
+//   Shared services for event modules: engine-clock quarters, once-per-save receipts, an accept/decline
+//   card queue (one player card at a time, AI answers at once), a chronicle, news routing and promises
+//   with due dates.
+//
+// CHANGE THESE FOR YOUR MOD
+//   MOD folder gate, START year/season mapping (turn 0 = your start quarter), card picture names.
+//   Register handlers by type name (persistent state cannot hold functions).
+//   Data tables marked TEMPLATE-DATA were cut to two example entries; DLVA names in them are examples only.
+//   Rename the dlva_ prefix, log prefix, console names (::dlva_*) and ::persistent namespace to your own.
+//
+// LOAD
+//   Copy to <Medieval II Total War>\script\modules\  (game root, NOT the mod folder). The stock
+//   script\main.nut require()s every .nut there on the first campaignMapLoaded/battleTick, under every mod,
+//   so keep (or adapt) the mod gate in this file. Errors show in system.log as "script: MOD FAILED [name]".
+//
+// HOOKS:  FactionTurnStart, campaignTick, turnChanged
+//
+// M2EX API USED
+//   .displayName, .eventCounter, .faction, .factionCount, .isOpen, .isPlayerControlled, .localFaction,
+//   .modName, .raiseEvent, .region, .regionCount, .season, .setStandingTowards, .settlement,
+//   .settlementCount, .showHistoricEvent, .standingTowards, .year, ::events.on, ::game.eventCounter,
+//   ::game.faction, ::game.factionCount, ::game.localFaction, ::game.modName, ::game.showHistoricEvent,
+//   ::persistent.dlvaInc, ::stratMap.region, ::stratMap.regionCount, c.season, c.year
+//
+// DEPENDS ON / SHARES:  ::dlvaInc, ::dlvaIncVolatile, ::persistent.dlvaInc
+//
+// PITFALLS: see M2EX-NOTES.md (base reserved, no hoisting, no .find, no delete, no ::campaign,
+//   runtime edits are not saved, persistent holds no functions/nulls).
+// ############################################################################
+
+// ============================================================================
+// DLVA Incidents core - shared services for the donor-mechanics modules
+// (MECHANICS-FROM-DONORS.md). Loads before them (name sorts first).
+//
+//   Clock      engine year/season; winter Q1 .. autumn Q4; turn 0 = 1180-Q3.
+//   Receipts   ::dlvaInc.once(key) is true exactly once per save.
+//   Cards      ::dlvaInc.ask(...) queues an accept/decline card. Only ONE player
+//              card is outstanding at a time (choice counters are shared), at
+//              most one is raised per quarter, and an unanswered card takes its
+//              default at the next quarter. AI owners answer at once through
+//              the handler's ai() function. Handlers are registered by type
+//              name, because persistent state cannot hold functions.
+//   Chronicle  mechanic 6: dated record of what occurred, what was promised and
+//              what was delivered; ::dlvaInc.chronicle(text, regionId).
+//   News       mechanic 5: ::dlvaInc.news(...) reaches the player when the
+//              player is a party, or the place borders the player's land.
+//              Everything else goes to the chronicle only.
+//   Promises   mechanic 10: debtor, creditor, term and fulfilment; keeping or
+//              breaking one moves the creditor's standing towards the debtor.
+//
+// Every module runs its quarterly step from ::dlvaInc.onQuarter(fn), called
+// once per new quarter (re-ending a turn after a reload never repeats it).
+// Console: sq ::dlva_inc_probe()      Log lines: "[INC]".  State: ::persistent.dlvaInc
+// ============================================================================
+
+local P = "[INC] "
+local MOD = "YOUR_MOD_FOLDER"
+local CARD_PIC = "POINTS"                  // shared choice picture: counters POINTS_accepted / POINTS_declined
+local LAST_Q = 1699 * 4 + 3
+local function log(m) { try { println(P + m) } catch (e) {} }
+local function S(v) { try { return v == null ? "null" : v.tostring() } catch (e) { return "?" } }
+
+local RNG = { f = null, seed = 15485863 }
+try { RNG.f = require("math").rand } catch (e) {}
+local function roll100() {
+    if (RNG.f != null) { try { return RNG.f() % 100 } catch (e) {} }
+    RNG.seed = (RNG.seed * 1103515245 + 12345) & 0x7FFFFFFF
+    return (RNG.seed >> 8) % 100
+}
+
+local function root() {
+    local s = null
+    try {
+        if (!("dlvaInc" in ::persistent)) ::persistent.dlvaInc <- {}
+        s = ::persistent.dlvaInc
+    } catch (e) {
+        if (!("dlvaIncVolatile" in getroottable())) ::dlvaIncVolatile <- {}
+        s = ::dlvaIncVolatile
+    }
+    local def = { lastQ = -1, receipts = {}, queue = [], open = {}, chronicle = [], promises = {}, seq = 0, ns = {}, lastCardQ = -1 }
+    foreach (k, v in def) if (!(k in s)) s[k] <- v
+    return s
+}
+
+local function campaign() { try { return ::Campaign.current() } catch (e) { return null } }
+local function quarter() {
+    local c = campaign()
+    if (c == null) return -1
+    try { return c.year.tointeger() * 4 + c.season } catch (e) { return -1 }
+}
+local function label(q) { return q < 0 ? "-" : S(q / 4) + "-Q" + S(q % 4 + 1) }
+local function isPlayer(f) { try { return f != null && (f.isPlayerControlled == 1 || f.isPlayerControlled == true) } catch (e) { return false } }
+local function factions() {
+    local out = []
+    try { local n = ::game.factionCount(); for (local i = 0; i < n; i++) { local f = ::game.faction(i); if (f != null) out.append(f) } } catch (e) {}
+    return out
+}
+local function factionById(id) {
+    foreach (f in factions()) { try { if (f.id == id) return f } catch (e) {} }
+    return null
+}
+local function player() {
+    try { local f = ::game.localFaction(); if (f != null) return f } catch (e) {}
+    foreach (f in factions()) if (isPlayer(f)) return f
+    return null
+}
+local function alive(f) { try { return f != null && f.status == 0 && f.settlementCount > 0 } catch (e) { return false } }
+local function counter(name) { try { local v = ::game.eventCounter(name); return v == null ? 0 : v } catch (e) { return 0 } }
+
+local CACHE = { q = -2, regions = null, byName = null }
+local function regions() {
+    local q = quarter()
+    if (CACHE.regions == null || CACHE.q != q) {
+        CACHE.q = q; CACHE.regions = []; CACHE.byName = {}
+        try {
+            local n = ::stratMap.regionCount()
+            for (local i = 0; i < n; i++) {
+                local r = ::stratMap.region(i)
+                if (r == null) continue
+                CACHE.regions.append(r)
+                try { CACHE.byName[r.name] <- r } catch (e) {}
+            }
+        } catch (e) { log("region scan failed: " + e) }
+    }
+    return CACHE.regions
+}
+local function region(nameOrId) {
+    if (typeof nameOrId == "integer") { try { return ::stratMap.region(nameOrId) } catch (e) { return null } }
+    regions()
+    return nameOrId in CACHE.byName ? CACHE.byName[nameOrId] : null
+}
+local function settlementOf(r) { if (r == null) return null; try { return r.settlement } catch (e) { return null } }
+local function townName(st) { try { return st.displayName } catch (e) {} try { return st.name } catch (e) {} return "?" }
+local function ownerId(st) { try { return st.owner.id } catch (e) { return -1 } }
+local function fname(f) { try { return f.displayName } catch (e) {} try { return f.name } catch (e) {} return "?" }
+
+local function show(pic, title, body, choice, x, y, ids) {
+    try { if (campaign().raiseEvent(pic, title, body, choice, x, y, ids)) return true } catch (e) { log("raiseEvent failed: " + e) }
+    if (!choice) try { ::game.showHistoricEvent(pic, title, body); return true } catch (e) { log("notice failed: " + e) }
+    return false
+}
+
+// ---------------------------------------------------------------- public API
+::dlvaInc <- {
+    LAST_Q = LAST_Q,
+    handlers = {},
+    quarterFns = [],
+    log = log,
+    S = S,
+    roll100 = roll100,
+    quarter = quarter,
+    label = label,
+    isPlayer = isPlayer,
+    factions = factions,
+    factionById = factionById,
+    player = player,
+    alive = alive,
+    regions = regions,
+    region = region,
+    settlementOf = settlementOf,
+    townName = townName,
+    ownerId = ownerId,
+    fname = fname,
+    show = show,
+    // A module's own persistent table (no nulls, no functions).
+    function store(name, defaults) {
+        local r = root()
+        if (!(name in r.ns)) r.ns[name] <- {}
+        local t = r.ns[name]
+        foreach (k, v in defaults) if (!(k in t)) t[k] <- v
+        return t
+    },
+    function once(key) {
+        local r = root()
+        if (key in r.receipts) return false
+        r.receipts[key] <- quarter()
+        return true
+    },
+    function done(key) { return key in root().receipts },
+    function nextId(prefix) { local r = root(); r.seq = r.seq + 1; return prefix + "-" + r.seq },
+    function chronicle(text, regionId = -1) {
+        local r = root()
+        r.chronicle.insert(0, { q = quarter(), text = text, region = regionId })
+        while (r.chronicle.len() > 300) r.chronicle.pop()
+        log("chronicle " + label(quarter()) + ": " + text)
+    },
+    // Mechanic 5. parties: array of faction ids. regionId -1 when placeless.
+    function news(title, text, parties, regionId = -1, pic = "POINTS") {
+        ::dlvaInc.chronicle(text, regionId)
+        local p = player()
+        if (p == null) return
+        local reach = false
+        foreach (id in parties) if (id == p.id) reach = true
+        local x = -1, y = -1
+        if (regionId >= 0) {
+            local r = region(regionId)
+            try { x = r.settlementX; y = r.settlementY } catch (e) {}
+            if (!reach) { try { reach = p.isNeighbourRegion(regionId) } catch (e) {} }   // known contact: a region on the player's border
+        }
+        if (reach) show(pic, title, text, false, x, y, [p.id])
+    },
+    // Mechanic 10. Returns the promise id.
+    function promise(kind, debtor, creditor, dueQ, terms) {
+        local id = ::dlvaInc.nextId("promise")
+        root().promises[id] <- { kind = kind, debtor = debtor, creditor = creditor, madeQ = quarter(), dueQ = dueQ, terms = terms, state = "open" }
+        ::dlvaInc.chronicle("Promise (" + kind + "): " + terms + " Due " + label(dueQ) + ".")
+        return id
+    },
+    function settlePromise(id, kept) {
+        local r = root()
+        if (!(id in r.promises)) return
+        local pr = r.promises[id]
+        if (pr.state != "open" || !::dlvaInc.once("promise:" + id)) return
+        pr.state = kept ? "kept" : "broken"
+        local c = factionById(pr.creditor), d = factionById(pr.debtor)
+        if (c != null && d != null && pr.creditor != pr.debtor) {
+            try { local s = c.standingTowards(d); if (s != null) c.setStandingTowards(d, s + (kept ? 0.1 : -0.2)) } catch (e) {}
+        }
+        ::dlvaInc.chronicle("Promise " + (kept ? "kept" : "broken") + ": " + pr.terms)
+    },
+    function promisesOf(kind) {
+        local out = []
+        foreach (id, pr in root().promises) if (pr.kind == kind && pr.state == "open") out.append(id)
+        return out
+    },
+    function promiseData(id) { local r = root(); return id in r.promises ? r.promises[id] : null },
+    // Register a card type: { accept = function(data), decline = function(data), ai = function(data) -> bool }
+    function handle(type, h) { ::dlvaInc.handlers[type] <- h },
+    // Queue a card for a faction. data: a plain table (no nulls).
+    function ask(type, fid, title, body, data) {
+        local f = factionById(fid)
+        if (f == null) return
+        local h = type in ::dlvaInc.handlers ? ::dlvaInc.handlers[type] : null
+        if (h == null) { log("no handler for " + type); return }
+        if (!isPlayer(f)) {
+            local yes = false
+            try { yes = h.ai(data) } catch (e) { log(type + " ai failed: " + e) }
+            try { if (yes) h.accept(data); else h.decline(data) } catch (e) { log(type + " ai outcome failed: " + e) }
+            return
+        }
+        root().queue.append({ type = type, fid = fid, title = title, body = body, data = data, q = quarter() })
+    },
+    function onQuarter(fn) { ::dlvaInc.quarterFns.append(fn) }
+}
+
+// ---------------------------------------------------------------- card queue
+local function resolveOpen(accepted) {
+    local r = root(), o = r.open
+    if (!("type" in o)) return
+    r.open = {}
+    local h = o.type in ::dlvaInc.handlers ? ::dlvaInc.handlers[o.type] : null
+    if (h == null) return
+    if (!::dlvaInc.once("card:" + o.id)) return
+    try { if (accepted) h.accept(o.data); else h.decline(o.data) } catch (e) { log(o.type + " outcome failed: " + e) }
+}
+local function pumpCards(newQuarter) {
+    local r = root(), q = quarter()
+    if ("type" in r.open) {
+        if (counter(CARD_PIC + "_accepted") > r.open.acc) { resolveOpen(true); return }
+        if (counter(CARD_PIC + "_declined") > r.open.dec) { resolveOpen(false); return }
+        if (newQuarter && q > r.open.q) { log("card " + r.open.type + " unanswered, default decline"); resolveOpen(false) }
+        if ("type" in r.open) return
+    }
+    if (r.queue.len() == 0 || r.lastCardQ == q) return
+    // Drop cards that have waited four quarters: their default applies.
+    while (r.queue.len() > 0 && q - r.queue[0].q > 4) {
+        local c = r.queue.remove(0)
+        local h = c.type in ::dlvaInc.handlers ? ::dlvaInc.handlers[c.type] : null
+        if (h != null) try { h.decline(c.data) } catch (e) { log(c.type + " expiry failed: " + e) }
+    }
+    if (r.queue.len() == 0) return
+    local c = r.queue.remove(0)
+    local f = factionById(c.fid)
+    if (f == null || !isPlayer(f)) return
+    r.open = { id = ::dlvaInc.nextId("card"), type = c.type, data = c.data, q = q,
+        acc = counter(CARD_PIC + "_accepted"), dec = counter(CARD_PIC + "_declined") }
+    r.lastCardQ = q
+    show(CARD_PIC, c.title, c.body, true, -1, -1, [c.fid])
+    log("card raised: " + c.type + " (" + r.queue.len() + " waiting)")
+}
+
+local function quarterly() {
+    local c = campaign()
+    if (c == null) return
+    try { if (!c.isOpen) return } catch (e) {}
+    try { if (::game.modName() != MOD) return } catch (e) {}
+    local r = root(), q = quarter()
+    if (q < 0 || q == r.lastQ) return
+    r.lastQ = q
+    CACHE.regions = null
+    foreach (fn in ::dlvaInc.quarterFns) { try { fn(q) } catch (e) { log("module step failed: " + e) } }
+    pumpCards(true)
+}
+
+local ticks = 0
+::events.on("turnChanged", function(...) { try { quarterly() } catch (e) { log("turn failed: " + e) } })
+::events.on("FactionTurnStart", function(e) { try { if (isPlayer(e.faction)) quarterly() } catch (x) { log("turn start failed: " + x) } })
+::events.on("campaignTick", function(...) {
+    if (++ticks % 30 != 0) return
+    try { pumpCards(false) } catch (e) { log("card check failed: " + e) }
+})
+
+::dlva_inc_probe <- function() {
+    local r = root()
+    log("now " + label(quarter()) + " open card " + ("type" in r.open ? r.open.type : "none") + ", queued " + r.queue.len() + ", receipts " + r.receipts.len())
+    foreach (id, pr in r.promises) log("  " + id + " " + pr.kind + " " + pr.state + " due " + label(pr.dueQ) + ": " + pr.terms)
+    local n = 0
+    foreach (e in r.chronicle) { if (++n > 25) break; log("  " + label(e.q) + " " + e.text) }
+}
+::dlva_inc_tick <- function() { root().lastQ = -1; quarterly() }
+
+log("loaded")

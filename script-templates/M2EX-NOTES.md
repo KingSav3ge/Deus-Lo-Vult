@@ -1,0 +1,88 @@
+# M2EX scripting notes from building DLVA
+
+What DLVA learned writing ~35 Quirrel modules for M2EX (Medieval II: Total War), Dec 2026.
+Tags: **seen** = observed in a DLVA launch or log; **doc** = from M2EX's own api.d.nut / docstrings,
+used by DLVA code but not proven in a launch. Corrections welcome; we may have misread some of it.
+
+## 1. How modules load
+
+- The root script world is `<game>\script\manifest.nut` (plugin `base`, entry `main.nut`), in the **game
+  root**, not the mod folder. So everything in `<game>\script\modules\` runs under **every** mod. Each
+  DLVA module gates itself (`::game.modName() == "<mod folder>"`, or a check for a mod-only faction). (seen)
+- Stock `main.nut` calls `require()` on every `script/modules/*.nut`, once, on the first `campaignMapLoaded`
+  or `battleTick`, in name order. A module that fails to compile logs `script: MOD FAILED [modules.x]`
+  and the rest still load. (seen) DLVA uses the order on purpose: `00_panel_kit` and
+  `01_event_engine` sort first because other modules use them.
+- Consequence: modules miss build-phase hooks (`pluginLoad`, `gameDbsRead`, `unitDbParsed`,
+  `newGameStart`...). A module must **self-start at require time**: read state, then register handlers.
+  DLVA's AI v7 loaded but never ran until it did this. (seen) Unit cloning (`::units.clone`) is only allowed in
+  `unitDbParsed`, so script cannot add unit types. (doc)
+- `campaignMapLoaded` fires again after every battle; guard one-time work. (seen)
+- Console: `sq <one line>` runs Squirrel in the live VM. Every DLVA module exposes `sq ::<name>_probe()`
+  and logs with its own prefix (`[INC]`, `[REIGN]`...) to `system.log`. (seen)
+
+## 2. Language pitfalls that broke DLVA modules
+
+| Pitfall | What happened | Do this |
+| --- | --- | --- |
+| `base` is reserved | Whole module fails to compile. Hit twice: as a local name (AI v7) and as a **table key** `base = ...` (grain v4), which simple checkers miss. | Never use `base` as identifier, parameter or key. `tools/quirrel_pitfalls.py` checks it. |
+| No hoisting | Calling a local function above its definition fails. | Define helpers first. |
+| No `.find` | Quirrel strings/arrays have `.indexof()`. `.find()` throws, and inside a `try` it fails silently. | `s.indexof(x) != null`. |
+| `delete` refused | `delete t[k]` stopped a module from compiling. | `t.$rawdelete(k)`. New slots with `<-`. |
+| No root `::campaign` | Code reading `::campaign.x` silently got nothing for days. | `::Campaign.current()` (check `.isOpen`). |
+| `UnitType.name` is the save key | Renaming it made saves fail to load. | Write `UnitType.displayName`. |
+| `f.aiStats` is a method | Reading it as a field gives a function. | `f.aiStats()`. (doc) |
+
+## 3. State and saving
+
+- `::persistent.<namespace>` is saved inside the campaign save. No functions, no nulls, references
+  used as keys are dropped, max 100,000 entries per namespace. (doc; DLVA modules use it, seen loading)
+- DLVA pattern: `root()` returns `::persistent.<ns>`, falls back to a `::<ns>Volatile` table if
+  persistent is unavailable, and fills missing default keys every call (old saves upgrade themselves).
+- Runtime database edits are **not saved**: unit ownership grants, `displayName`, ancillary renames,
+  hidden resources, colours. Re-apply them on `campaignMapLoaded` (and `GameReloaded`) from persistent. (doc)
+- Event counters (`::game.eventCounter`, `::game.setEventCounter`) are global, one value per name, saved,
+  and fire campaign-script monitors. `declare_counter` counters live in the campaign script and are not
+  the same namespace. (seen)
+- Reload safety: anything random that matters is rolled once and stored (a receipt / a saved roll),
+  so reloading cannot re-roll it. Quarter steps run once per new quarter (`year*4+season`), not per
+  `turnChanged`, so re-ending a turn after a reload never repeats them.
+
+## 4. Reaching the game
+
+- Factions: `::game.factionCount()` + `::game.faction(i)`, or `Campaign.factionByOrder(i)` (turn order).
+  Ids are a fixed space; the count shrinks as factions die. `factionByName` on `Campaign.current()` is
+  documented; the old "unreliable" note came from calling it on the non-existent `::campaign`.
+- Map: `::stratMap.regionCount()`, `region(i)`, `tile(x,y)` (`.regionId`, `.settlement`), `findRegion(name)`.
+- Calendar: `Campaign.year`, `Campaign.season` (DLVA maps winter Q1 .. autumn Q4).
+- Messages: `::game.showHistoricEvent(picture, title, body)`; `Campaign.raiseEvent(pic, title, body,
+  isChoice, x, y, factionIds)` raises a choice event whose answer bumps `<pic>_accepted` / `<pic>_declined`
+  event counters. Those counters are shared by picture, so DLVA keeps **one** player choice open at a time.
+- Campaign-script bridge: `::game.runScriptCommand(cmd, args)` runs one descr_campaign_script command (no
+  if/while/monitor); `::game.runConsoleCommand(verb, args)`.
+- AI: hooks `aiTurn`, `calculateLtgd` (long-term goals: `attitudeTowards(id)`), `setProductionControllers`
+  (`setRecruitBias`, `setBuildBias`). `set_ai_personality` only reached faction ids 0-30 in testing;
+  `Faction.aiLabel` switches a faction's entry in descr_campaign_ai_db and is DLVA's route past that. (seen/doc)
+- Masks like `neighbourFactionMask` hold 32 bits; use per-id calls (`isNeighbourFaction(id)`) past id 31. (doc)
+- API spelling fallback: DLVA modules often try several spellings in a row
+  (`try { a() } catch(e) { try { b() } ... }`) and remember the one that worked (see `API.own` in
+  technology_spread). Some fallbacks (`::campaign.*`) are dead; they are harmless but can be removed.
+
+## 5. UI
+
+- The 2026-12-04 M2EX build removed the old immediate-mode `::UI`. DLVA re-created the subset it needs as
+  `::dlvaUI` (modules/00_panel_kit.nut) and draws it on the daRg overlay through `::uiTools`
+  (ui/panel_kit_renderer.nut). The stock `ui/tools.nut` loads registered tools. (seen)
+- In the classic UI the daRg scene only runs while something holds it: `hud.keepScene(true)` in
+  ui/main.nut (docs/ui_main_patch.md). (seen)
+- Native UI cannot be created by script, only read and repositioned. (doc)
+
+## 6. Data-file switches DLVA needed
+
+- `data/descr_ex.txt`: `max_factions N` (DLVA: 196), `client_status_enable true` (starting vassals).
+- `data/descr_caps_ex.txt`: `sprite_format xml` (otherwise every .sd.xml sprite sheet is ignored) and
+  `enable_file_toggles true` (otherwise Extended Options, incl. the HD interface, stay locked). (seen)
+- One army per settlement tile; extra stacks sit on top and log a warning. (seen)
+- EDCT is parsed before EDAN: traits must not name ancillaries; use `HasAncType`. (seen)
+- The engine looks up a trait named `immortality` at births and marriages. (seen in log)
+- M2EX falls back to vanilla packs for missing files, not Kingdoms. (seen)
