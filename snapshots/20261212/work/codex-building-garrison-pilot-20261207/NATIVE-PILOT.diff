@@ -1,0 +1,36 @@
+--- before/descr_strat.txt
++++ after/descr_strat.txt
+@@ -7261,8 +7261,10 @@
+ character	Arnolf, general, male, age 20, x 2958, y 775
+ traits GoodCommander 2 , Loyal 2 , LoyaltyStarter 1 , ReligionStarter 1
+ army
+-unit		Peasants		exp 0 armour 0 weapon_lvl 0
+-unit		Peasants		exp 0 armour 0 weapon_lvl 0
++unit		Town Militia		exp 0 armour 0 weapon_lvl 0
++unit		Spear Militia		exp 0 armour 0 weapon_lvl 0
++unit		Crossbow Militia		exp 0 armour 0 weapon_lvl 0
++unit		Sergeant Spearmen		exp 0 armour 0 weapon_lvl 0
+ 
+ character	Arnolf, general, male, age 20, x 2938, y 818
+ traits LoyaltyStarter 1 , ReligionStarter 1
+@@ -8272,7 +8274,9 @@
+ character	Robert, general, male, age 30, x 2347, y 1123
+ traits GoodCommander 2 , Handsome 4 , LoyaltyStarter 1 , ReligionStarter 1
+ army
+-unit		Peasants		exp 0 armour 0 weapon_lvl 0
++unit		Town Militia		exp 0 armour 0 weapon_lvl 0
++unit		Town Militia		exp 0 armour 0 weapon_lvl 0
++unit		Archer Militia		exp 0 armour 0 weapon_lvl 0
+ 
+ character	Roger, general, male, age 30, x 2289, y 1113
+ traits BadCommander 2 , LoyaltyStarter 1 , ReligionStarter 1
+--- before/dlva_realm.nut
++++ after/dlva_realm.nut
+@@ -472,6 +472,7 @@
+     local s = store(), t = turnNow(), fn = fname(f)
+     local cap = null; try { cap = f.capital } catch (e) {}
+     foreach (st in settlements(f)) {
++        if ("dlvaBuildingReservePilotOwns" in getroottable() && ::dlvaBuildingReservePilotOwns(st)) continue
+         local sieged = 0; try { sieged = st.siegeCount } catch (e) {}
+         if (sieged <= 0) continue
+         local key = "r" + st.regionId

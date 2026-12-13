@@ -1,0 +1,149 @@
+cities 950
+tech RTILE 950 more than 2 tiles from the live city 0 [] not live [] live regions lacking 0
+== dlva_community_homelands 11
+    4 3171 1524 CITY | home = [3171, 1524, "DLVA8_EA_Angola_Zambia_01_Region"],
+    19 2053 214 CITY | home = [2053, 214, "DLVA8_EA_Congo_Basin_07_Region"],
+    35 2655 129 CITY | home = [2655, 129, "DLVA8_EA_African_Great_Lakes_02_Region"],
+    51 3236 912 CITY | home = [3236, 912, "DLVA8_Fraser_Interior_South_District_Region"],
+    66 3292 1494 CITY | home = [3292, 1494, "DLVA8_Northern_Pacific_Offshore_Region"],
+    82 3150 1413 CITY | home = [3150, 1413, "DLVA8_Columbia_Uplands_West_District_Region"],
+    96 641 1283 CITY | home = [641, 1283, "DLVA8_Illinois_Wabash_Region"],
+    113 529 497 CITY | home = [529, 497, "Region_774_province"],
+    127 3389 1542 CITY | home = [3389, 1542, "DLVA9_SA_Upper_Xingu_Headwaters_Region"],
+    139 1636 61 SEA | seats = [[1636, 61, "DLVA8_Upper_Xingu_Region"], [1575, 19, "DLVA9_SA_Upper_Tapajos_Headwaters_Region"]]
+    139 1575 19 SEA | seats = [[1636, 61, "DLVA8_Upper_Xingu_Region"], [1575, 19, "DLVA9_SA_Upper_Tapajos_Headwaters_Region"]]
+== dlva_breakaways 34
+    43 116 440 SEA | tiles = [[116, 440, 652, 1161], [328, 597, 591, 839]],
+    43 652 1161 Tequesta_Lu_province | tiles = [[116, 440, 652, 1161], [328, 597, 591, 839]],
+    43 328 597 SEA | tiles = [[116, 440, 652, 1161], [328, 597, 591, 839]],
+    43 591 839 SEA | tiles = [[116, 440, 652, 1161], [328, 597, 591, 839]],
+    47 525 965 SEA | tiles = [[525, 965, -208, 178]],
+    47 208 178 SEA | tiles = [[525, 965, -208, 178]],
+    51 432 1053 Wupatki_Bikeyand_province | tiles = [[432, 1053, 765, 1414]],
+    51 765 1414 DLVA8_Ontario_Interior_East_District_Region_179 | tiles = [[432, 1053, 765, 1414]],
+    55 535 1152 Kin_Kletso_Bikeyand_province | tiles = [[535, 1152, 384, 814]],
+    55 384 814 SEA | tiles = [[535, 1152, 384, 814]],
+    59 542 1121 Matsaki_Bikeyand_province | tiles = [[542, 1121, 29, 549]],
+    59 29 549 SEA | tiles = [[542, 1121, 29, 549]],
+    63 958 1612 SEA | tiles = [[958, 1612, -365, 281], [695, 954, 12, 94]],
+    63 365 281 SEA | tiles = [[958, 1612, -365, 281], [695, 954, 12, 94]],
+    63 695 954 Guacata_Lu_province | tiles = [[958, 1612, -365, 281], [695, 954, 12, 94]],
+    63 12 94 SEA | tiles = [[958, 1612, -365, 281], [695, 954, 12, 94]],
+    67 432 1053 Wupatki_Bikeyand_province | tiles = [[432, 1053, 765, 1414]],
+    67 765 1414 DLVA8_Ontario_Interior_East_District_Region_179 | tiles = [[432, 1053, 765, 1414]],
+    71 801 959 SEA | tiles = [[801, 959, 594, 694]],
+    71 594 694 SEA | tiles = [[801, 959, 594, 694]],
+    75 116 440 SEA | tiles = [[116, 440, 652, 1161], [328, 466, 626, 839], [440, 597, 673, 813]],
+    75 652 1161 Tequesta_Lu_province | tiles = [[116, 440, 652, 1161], [328, 466, 626, 839], [440, 597, 673, 813]],
+    75 328 466 SEA | tiles = [[116, 440, 652, 1161], [328, 466, 626, 839], [440, 597, 673, 813]],
+    75 626 839 SEA | tiles = [[116, 440, 652, 1161], [328, 466, 626, 839], [440, 597, 673, 813]],
+== dlva_faiths 83
+    675 16 90 SEA | k.image("faith_catholic", x + (w - 90) / 2, y + 16, 90, 90)
+    676 28 26 SEA | k.label("The Pope", x + 14, y + 112, w - 28, 26, 19, k.C.gold, 0, true)
+    678 36 64 SEA | k.para("The Papacy is unavailable in this campaign.", x + 18, y + 154, w - 36, 64, 15, k.C.muted)
+    683 36 59 SEA | k.para(title, x + 18, y + 148, w - 36, 59, 23, k.C.body)
+    689 24 16 SEA | k.label(excommunicated ? "Excommunicated" : "In communion with Rome", bx, y + 281, bw, 24, 16,
+    725 33 23 SEA | k.label("College of Cardinals", x, a.y, w, 33, 23, k.C.gold, -1, true)
+    727 25 16 SEA | k.label(summary, x, a.y + 37, w, 25, 16, k.C.muted, -1)
+    729 34 14 SEA | x, a.y + 67, w, 34, 14, k.C.warn)
+    730 32 16 SEA | if (members.len() == 0) k.label("No cardinals currently hold office.", x, a.y + 105, w, 32, 16, k.C.muted, -1)
+    737 167 26 SEA | k.label(m.name, x + 14, y + 3, rw - 167, 26, 17, k.C.body, -1, true)
+    738 28 20 SEA | k.label(m.faction, x + 14, y + 29, rw - 28, 20, 14, k.C.muted, -1)
+    740 139 25 SEA | k.label(m.candidate ? "Papal candidate" : "Your faction", x + rw - 154, y + 4, 139, 25, 14, k.C.gold, 1)
+    752 18 128 SEA | k.image(k.faithIcon(myFaith), x + 86, y + 18, 128, 128)
+    753 152 300 SEA | k.label(fnm, x, y + 152, 300, 34, 24, k.C.gold, 0, true)
+    753 34 24 SEA | k.label(fnm, x, y + 152, 300, 34, 24, k.C.gold, 0, true)
+    754 196 260 SEA | if (d == null) { k.para("Your faith keeps no leader's seat, so it has no favour to win or lose.", x + 20, y + 
+    754 80 14 SEA | if (d == null) { k.para("Your faith keeps no leader's seat, so it has no favour to win or lose.", x + 20, y + 
+    760 188 300 SEA | k.label(d.title, x, y + 188, 300, 24, 16, k.C.body, 0)
+    760 24 16 SEA | k.label(d.title, x, y + 188, 300, 24, 16, k.C.body, 0)
+    761 210 300 SEA | k.label(l == null ? "The seat stands vacant" : (fname(l) + ", at " + regionLabel(seat)), x, y + 210, 300, 22, 
+    761 22 14 SEA | k.label(l == null ? "The seat stands vacant" : (fname(l) + ", at " + regionLabel(seat)), x, y + 210, 300, 22, 
+    762 240 240 SEA | k.rule(x + 30, y + 240, 240)
+    765 262 300 SEA | k.label("You hold the office.", x, y + 262, 300, 26, 17, k.C.gold, 0, true)
+    765 26 17 SEA | k.label("You hold the office.", x, y + 262, 300, 26, 17, k.C.gold, 0, true)
+== dlva_cultures 25
+    74 1195 1247 SEA | local NEW_FIRE = [1195, 1247, 1299, 1351, 1403, 1455, 1507, 1559, 1611, 1663]
+    74 1299 1351 SEA | local NEW_FIRE = [1195, 1247, 1299, 1351, 1403, 1455, 1507, 1559, 1611, 1663]
+    74 1403 1455 SEA | local NEW_FIRE = [1195, 1247, 1299, 1351, 1403, 1455, 1507, 1559, 1611, 1663]
+    74 1507 1559 SEA | local NEW_FIRE = [1195, 1247, 1299, 1351, 1403, 1455, 1507, 1559, 1611, 1663]
+    74 1611 1663 SEA | local NEW_FIRE = [1195, 1247, 1299, 1351, 1403, 1455, 1507, 1559, 1611, 1663]
+    498 30 15 SEA | if (me == null) { k.label("No player faction.", a.x, a.y, a.w, 30, 15, k.C.muted, -1); return }
+    503 16 340 SEA | k.label((c != null && c in CULTURE_NAME) ? CULTURE_NAME[c] : S(c), x, y + 16, 340, 34, 24, k.C.gold, 0, true)
+    503 34 24 SEA | k.label((c != null && c in CULTURE_NAME) ? CULTURE_NAME[c] : S(c), x, y + 16, 340, 34, 24, k.C.gold, 0, true)
+    504 70 300 SEA | if (info == null) { k.para("Your culture has no special ways yet.", x + 20, y + 70, 300, 60, 14, k.C.muted); r
+    504 60 14 SEA | if (info == null) { k.para("Your culture has no special ways yet.", x + 20, y + 70, 300, 60, 14, k.C.muted); r
+    505 52 340 SEA | k.label(info[0], x, y + 52, 340, 26, 17, k.C.body, 0)
+    505 26 17 SEA | k.label(info[0], x, y + 52, 340, 26, 17, k.C.body, 0)
+    506 84 280 SEA | k.rule(x + 30, y + 84, 280)
+    507 100 300 SEA | k.para(info[1], x + 20, y + 100, 300, 180, 14, k.C.muted)
+    507 180 14 SEA | k.para(info[1], x + 20, y + 100, 300, 180, 14, k.C.muted)
+    518 46 340 SEA | k.label("Mamluk regiments bought: " + m, x, by + 46, 340, 22, 13, m > settlements(me).len() / 2 ? k.C.warn : k
+    518 22 13 SEA | k.label("Mamluk regiments bought: " + m, x, by + 46, 340, 22, 13, m > settlements(me).len() / 2 ? k.C.warn : k
+    530 340 24 SEA | k.label("Buy peace (" + CFG.peaceCost + " florins)", x, by, 340, 24, 15, k.C.gold, 0, true)
+    535 34 32 SEA | if (k.button(n, x + 20, yy, bw - 34, 32, money(me) >= CFG.peaceCost, "Gold and silk for peace with " + n))
+    538 30 14 SEA | if (ui.peaceList.len() == 0) k.para("You are at war with no one.", x + 20, top, bw, 30, 14, k.C.muted)
+    547 30 15 SEA | k.para("No decisions awaiting your response.", rx, top, rw, 30, 15, k.C.muted)
+    554 262 41 SEA | k.para(p.text, rx + 12, cy + 8, cw - 262, 41, 14)
+    555 262 20 SEA | k.label((8 - (turn() - p.turn)) + " turns to respond", rx + 12, cy + 50, cw - 262, 20, 13, k.C.warn, -1)
+    558 22 104 SEA | local accepted = k.button(yesL, rx + cw - 232, cy + 22, 104, 34, true, null, false, decision)
+== dlva_realm 31
+    44 100 300 SEA | levels = [100, 300, 600, 1000],
+    44 600 1000 Mescalero_Bikeyand_province | levels = [100, 300, 600, 1000],
+    46 100 200 SEA | settlementCost = [0, 100, 200, 500, 1000, 2000],
+    46 500 1000 Navajoland_Bikeyand_province | settlementCost = [0, 100, 200, 500, 1000, 2000],
+    359 50 0 SEA | else if (inf == 2) news("Money floods the realm: high inflation doubles settlement and field costs. Bring the 
+    360 100 0 SEA | else news("Inflation is exploding: settlement and field costs triple. Bring the treasury under 100,000.", true
+    692 24 15 SEA | k.label(label, x, y, labelW, 24, 15, k.C.muted, -1)
+    693 24 15 SEA | k.label(value, x + labelW + 8, y, w - labelW - 8, 24, 15, col == null ? k.C.body : col, 1)
+    700 30 20 SEA | k.label("The Purse", x, y + 8, cw, 30, 20, k.C.gold, 0, true)
+    718 60 14 SEA | } else k.para("No bill yet: the realm's costs are paid at the start of each turn.", lx, yy, lw, 60, 14, k.C.mu
+    722 30 20 SEA | k.label("Bankers and Merchants", rx, y + 8, cw, 30, 20, k.C.gold, 0, true)
+    750 30 20 SEA | k.label(d.name, cx, y + 8, cw, 30, 20, k.C.gold, 0, true)
+    751 34 26 SEA | k.label("Level " + d.lvl, cx, y + 42, cw, 34, 26, k.C.body, 0, true)
+    753 48 20 SEA | k.bar(cx + 24, y + 86, cw - 48, 20, lf[0], k.C.gold)
+    754 24 13 SEA | k.label(d.pts + " points" + (d.lvl < CFG.levels.len() ? ", next level at " + lf[1] : ", highest level"), cx, y
+    758 30 20 SEA | k.label("Defence spending", x, yy + 8, w, 30, 20, k.C.gold, 0, true)
+    759 24 15 SEA | k.label("Level " + s.defence + ", " + defenceCost(s.usage, s.defence) + " florins a turn", x, yy + 40, w, 24, 
+    768 120 50 SEA | k.para(TIPS[s.defence - 1], x + 60, yy + 130, w - 120, 50, 14, k.C.muted)
+    769 24 15 SEA | if (s.turmoilEnd > turnNow()) k.label("Black Death turmoil: " + (s.turmoilEnd - turnNow()) + " turns left", x,
+    774 30 20 SEA | k.label("Troops under arms", x, y + 8, cw, 30, 20, k.C.gold, 0, true)
+    775 40 30 SEA | k.label(s.usage + " of " + s.capacity, x, y + 44, cw, 40, 30, s.frozen ? k.C.bad : k.C.body, 0, true)
+    776 48 22 SEA | k.bar(x + 24, y + 96, cw - 48, 22, s.capacity > 0 ? s.usage.tofloat() / s.capacity : 0.0, s.frozen ? k.C.bad :
+    777 48 22 SEA | k.hover(x + 24, y + 96, cw - 48, 22, "Capacity grows with your settlements: 5 points for each level of each to
+    778 48 60 SEA | k.para(s.frozen ? "The realm cannot feed more troops: recruitment is frozen until you are under the limit." : 
+== dlva_faith_ways 16
+    86 10 0 SEA | judaism    = ["Financiers and the Radhanites", "The community's bankers will lend 10,000 florins, to be repaid
+    449 30 15 SEA | if (me == null) { k.label("No player faction.", a.x, a.y, a.w, 30, 15, k.C.muted, -1); return }
+    453 16 340 SEA | k.label((faith != null && faith in FAITH_NAME) ? FAITH_NAME[faith] : S(faith), x, y + 16, 340, 34, 24, k.C.gol
+    453 34 24 SEA | k.label((faith != null && faith in FAITH_NAME) ? FAITH_NAME[faith] : S(faith), x, y + 16, 340, 34, 24, k.C.gol
+    454 70 300 SEA | if (info == null) { k.para("Your faith has no special practice yet.", x + 20, y + 70, 300, 60, 14, k.C.muted);
+    454 60 14 SEA | if (info == null) { k.para("Your faith has no special practice yet.", x + 20, y + 70, 300, 60, 14, k.C.muted);
+    455 52 340 SEA | k.label(info[0], x, y + 52, 340, 26, 17, k.C.body, 0)
+    455 26 17 SEA | k.label(info[0], x, y + 52, 340, 26, 17, k.C.body, 0)
+    456 84 280 SEA | k.rule(x + 30, y + 84, 280)
+    457 100 300 SEA | k.para(info[1], x + 20, y + 100, 300, 180, 14, k.C.muted)
+    457 180 14 SEA | k.para(info[1], x + 20, y + 100, 300, 180, 14, k.C.muted)
+    468 46 340 SEA | k.label("Endowed towns: " + cnt, x, by + 46, 340, 22, 13, k.C.muted, 0)
+    468 22 13 SEA | k.label("Endowed towns: " + cnt, x, by + 46, 340, 22, 13, k.C.muted, 0)
+    475 340 24 SEA | k.label("Send the Da'wa (" + CFG.dawaCost + ")" + (left > 0 ? "  - ready in " + left + " turns" : ""), x, by, 
+    480 34 32 SEA | if (k.button(fo, x + 20, yy, bw - 34, 32, left <= 0 && money(me) >= CFG.dawaCost, "Stir unrest in two towns of
+    483 30 14 SEA | if (ui.foes.len() == 0) k.para("You are at war with no one.", x + 20, top, bw, 30, 14, k.C.muted)
+== dlva_purse 1
+    17 600 400 SEA | local STIPEND = [0, 600, 400, 200]
+== dlva_ai_armies 9469
+reveal centres on sea Counter({True: 29263, False: 21964})
+strip display names [('Adelaide Coast', 'Utkuhiksalik'), ('Tsimshian Coast', 'Metlakatla'), ('Upper Tocantins', 'Xerente'), ('Kasai Highlands', 'Luba'), ('Copper Basin', 'Ahtna'), ('Great Slave South', 'Tlicho'), ('Araguaia Basin', 'Karaja'), ('Secwepemc', 'Kamloops'), ('Klamath Basin', 'Klamath'), ('Puget Sound', 'Duwamish'), ('Bristol Bay', 'Bristol Bay Yupik'), ('Bemba Plateau', 'Bemba'), ('Prince William Coast', 'Chugach'), ('Snake River Shoshone', 'Snake River')]
+placeholder-looking display names 0 []
+same settlement display name on 2+ live regions 0 []
+tech lacks ['aztalan_communities', 'guayabo_communities', 'haida_communities', 'igbo_ukwu_communities', 'mowachaht_yuquot', 'musqueam_communities', 'ntusi_communities', 'upemba_communities', 'upper_xingu_communities']
+levels missing icon for a culture that can build them 11 [('port', ['nativeindian']), ('c_port', ['nativeindian']), ('corn_exchange', ['mesoamerican', 'nativeindian']), ('market', ['mesoamerican', 'nativeindian']), ('paved_roads', ['mesoamerican']), ('c_roads', ['mesoamerican']), ('well', ['mesoamerican']), ('sewers', ['mesoamerican']), ('public_baths', ['mesoamerican']), ('aqueduct', ['mesoamerican']), ('city_plumbing', ['mesoamerican'])]
+event images table mentions [] of 17
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Description file for the event image paths
+;;
+;;  Syntax was simple:  choose an event from the following list and follow it with:
+;;		icon  {icon type}
+;;		heading_items	{no of items}		(optional)
+;;		footer_items	{no of items}		(optional)
+;;		importance		{high/normal}		(option

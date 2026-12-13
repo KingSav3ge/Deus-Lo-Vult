@@ -1,0 +1,682 @@
+{
+  "inputs": {
+    "world/maps/campaign/imperial_campaign/descr_strat.txt": "bfd287cb771de42aca029c87ad452a83002b949b061196982d08697d0bd9093a",
+    "export_descr_buildings.txt": "da66d2c1c27757c679df75966241f4f754204b795daa83757e72ebd6a4518db4",
+    "export_descr_unit.txt": "97794884dbfe895866b0130030424f50cd4afcbd44ead4c95ad3259671f307cf",
+    "descr_sm_factions.txt": "569ce2897ffb0ca4aa9484783db02a16ed7456c2ec7a6cee27f3198d411cfef0"
+  },
+  "candidate": "fb40908fc0d100d28bdc49d86336617fbab0075adb4a20d295a86b461a2cb0d3",
+  "playable": 156,
+  "edb_rows": 4173,
+  "opening_zero_before": 44,
+  "opening_zero_after": 0,
+  "dispositions": {
+    "opening role conditional: verify live gates": 59,
+    "preserve starter and test distinct builds": 26,
+    "opening mirror: preserve until faction test": 27,
+    "scoped starter candidate (existing battle role)": 44
+  },
+  "proposed": {
+    "vladimir": {
+      "unit": "EE Spear Militia",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 1559,
+      "gate": "",
+      "regions": [
+        "Arimphaei_Province",
+        "Salium_Province"
+      ],
+      "recruit_cost": 590,
+      "upkeep": 88
+    },
+    "cumans": {
+      "unit": "Turkish Horse Archers",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 825,
+      "gate": "",
+      "regions": [
+        "Bucharest_Province",
+        "Campus_Sarmatae_Province",
+        "Campus_Scythii_Province",
+        "Cercinitis_Province",
+        "Corusia_Province",
+        "Craiova_Province",
+        "Eractum_Province",
+        "Gelonus_Province",
+        "Iasi_Province",
+        "Idrae_Province",
+        "Navaris_Province",
+        "Niossum_Province",
+        "Ojum_Province",
+        "Olbia_Province",
+        "Olondae_Province",
+        "Ophioussa_Province",
+        "Ophlones_Province",
+        "Oudae_Province",
+        "Perierbidi_Province",
+        "Ramidava_Province",
+        "Sarbacum_Province",
+        "Scythian_Metropolis_Province",
+        "Tanais_Province"
+      ],
+      "recruit_cost": 1215,
+      "upkeep": 182
+    },
+    "zagwe": {
+      "unit": "ME Spear Militia",
+      "key": [
+        "core_building",
+        "wooden_wall"
+      ],
+      "donor_line": 1571,
+      "gate": "",
+      "regions": [
+        "Axum_Province",
+        "Lalibela_Province"
+      ],
+      "recruit_cost": 590,
+      "upkeep": 88
+    },
+    "kanem": {
+      "unit": "ME Town Militia",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 1524,
+      "gate": "",
+      "regions": [
+        "Geva_Province",
+        "Ischeri_Province"
+      ],
+      "recruit_cost": 468,
+      "upkeep": 69
+    },
+    "halych": {
+      "unit": "EE Spear Militia",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 1558,
+      "gate": "and region_religion orthodox 60",
+      "regions": [
+        "Arsonium_Province",
+        "Costobocum_Province",
+        "Suceava_Province"
+      ],
+      "recruit_cost": 590,
+      "upkeep": 88
+    },
+    "polotsk": {
+      "unit": "EE Spear Militia",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 1558,
+      "gate": "and region_religion orthodox 60",
+      "regions": [
+        "Region_269_province",
+        "Region_320_province",
+        "Region_328_province"
+      ],
+      "recruit_cost": 590,
+      "upkeep": 88
+    },
+    "smolensk": {
+      "unit": "EE Spear Militia",
+      "key": [
+        "core_building",
+        "wooden_wall"
+      ],
+      "donor_line": 1558,
+      "gate": "and region_religion orthodox 60",
+      "regions": [
+        "Savari_Province"
+      ],
+      "recruit_cost": 590,
+      "upkeep": 88
+    },
+    "volhynia": {
+      "unit": "EE Spear Militia",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 1558,
+      "gate": "and region_religion orthodox 60",
+      "regions": [
+        "Region_321_province",
+        "Riga_Province"
+      ],
+      "recruit_cost": 590,
+      "upkeep": 88
+    },
+    "chernihiv": {
+      "unit": "EE Spear Militia",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 1558,
+      "gate": "and region_religion orthodox 60",
+      "regions": [
+        "Scythian_Camp_Province",
+        "Stavanium_Province"
+      ],
+      "recruit_cost": 590,
+      "upkeep": 88
+    },
+    "ryazan": {
+      "unit": "EE Spear Militia",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 1558,
+      "gate": "and region_religion orthodox 60",
+      "regions": [
+        "Chaenides_Province"
+      ],
+      "recruit_cost": 590,
+      "upkeep": 88
+    },
+    "shirvan": {
+      "unit": "ME Spear Militia",
+      "key": [
+        "core_building",
+        "wooden_wall"
+      ],
+      "donor_line": 1569,
+      "gate": "",
+      "regions": [
+        "Chadacha_Province"
+      ],
+      "recruit_cost": 590,
+      "upkeep": 88
+    },
+    "kilwa": {
+      "unit": "ME Spear Militia",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 1571,
+      "gate": "",
+      "regions": [
+        "DLVA8_EA_Tanzania_Mozambique_04_Region",
+        "DLVA8_EA_Tanzania_Mozambique_12_Region"
+      ],
+      "recruit_cost": 590,
+      "upkeep": 88
+    },
+    "ghana": {
+      "unit": "ME Town Militia",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 1524,
+      "gate": "",
+      "regions": [
+        "DLVA8_EA_Upper_Guinea_02_Region"
+      ],
+      "recruit_cost": 468,
+      "upkeep": 69
+    },
+    "mengujekids": {
+      "unit": "ME Town Militia",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 1520,
+      "gate": "and region_religion islam 60",
+      "regions": [
+        "Erzincan_Province"
+      ],
+      "recruit_cost": 468,
+      "upkeep": 69
+    },
+    "derbent": {
+      "unit": "ME Spear Militia",
+      "key": [
+        "core_building",
+        "wooden_wall"
+      ],
+      "donor_line": 1569,
+      "gate": "",
+      "regions": [
+        "Derbent_Province"
+      ],
+      "recruit_cost": 590,
+      "upkeep": 88
+    },
+    "ahmadilis": {
+      "unit": "ME Spear Militia",
+      "key": [
+        "core_building",
+        "wooden_wall"
+      ],
+      "donor_line": 1569,
+      "gate": "",
+      "regions": [
+        "Maragheh_Province"
+      ],
+      "recruit_cost": 590,
+      "upkeep": 88
+    },
+    "uyunids": {
+      "unit": "ME Spear Militia",
+      "key": [
+        "core_building",
+        "wooden_wall"
+      ],
+      "donor_line": 1575,
+      "gate": "",
+      "regions": [
+        "Al_Hasa_Province"
+      ],
+      "recruit_cost": 590,
+      "upkeep": 88
+    },
+    "uyunids_qatif": {
+      "unit": "ME Spear Militia",
+      "key": [
+        "core_building",
+        "wooden_wall"
+      ],
+      "donor_line": 1575,
+      "gate": "",
+      "regions": [
+        "Bahrain_Province"
+      ],
+      "recruit_cost": 590,
+      "upkeep": 88
+    },
+    "alania": {
+      "unit": "Kartlian Spearmen",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 3057,
+      "gate": "and region_religion orthodox 60",
+      "regions": [
+        "Abunis_Province"
+      ],
+      "recruit_cost": 1180,
+      "upkeep": 177
+    },
+    "turov_pinsk": {
+      "unit": "EE Spear Militia",
+      "key": [
+        "core_building",
+        "wooden_wall"
+      ],
+      "donor_line": 1558,
+      "gate": "and region_religion orthodox 60",
+      "regions": [
+        "Igyllionium_Province"
+      ],
+      "recruit_cost": 590,
+      "upkeep": 88
+    },
+    "pereyaslavl": {
+      "unit": "EE Spear Militia",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 1558,
+      "gate": "and region_religion orthodox 60",
+      "regions": [
+        "Amadoca_Province"
+      ],
+      "recruit_cost": 590,
+      "upkeep": 88
+    },
+    "fezzan": {
+      "unit": "ME Spear Militia",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 2210,
+      "gate": "",
+      "regions": [
+        "Ghadames_Province",
+        "Sabae_Africa_Province",
+        "Uddita_Province"
+      ],
+      "recruit_cost": 590,
+      "upkeep": 88
+    },
+    "gao": {
+      "unit": "ME Town Militia",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 1524,
+      "gate": "",
+      "regions": [
+        "Nigira_Province"
+      ],
+      "recruit_cost": 468,
+      "upkeep": 69
+    },
+    "soso": {
+      "unit": "ME Town Militia",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 1524,
+      "gate": "",
+      "regions": [
+        "DLVA8_EA_Upper_Guinea_04_Region"
+      ],
+      "recruit_cost": 468,
+      "upkeep": 69
+    },
+    "kano": {
+      "unit": "ME Town Militia",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 1524,
+      "gate": "",
+      "regions": [
+        "DLVA8_EA_Cameroon_Chad_01_Region"
+      ],
+      "recruit_cost": 468,
+      "upkeep": 69
+    },
+    "ife": {
+      "unit": "ME Spear Militia",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 1571,
+      "gate": "",
+      "regions": [
+        "DLVA8R_Ife_Core_Region"
+      ],
+      "recruit_cost": 590,
+      "upkeep": 88
+    },
+    "benin": {
+      "unit": "ME Spear Militia",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 1571,
+      "gate": "",
+      "regions": [
+        "DLVA8R_Benin_Core_Region"
+      ],
+      "recruit_cost": 590,
+      "upkeep": 88
+    },
+    "daju": {
+      "unit": "ME Spear Militia",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 1571,
+      "gate": "",
+      "regions": [
+        "DLVA8_EA_Sudan_Fringe_02_Region"
+      ],
+      "recruit_cost": 590,
+      "upkeep": 88
+    },
+    "mixtec": {
+      "unit": "Aztec Spearmen",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 9747,
+      "gate": "",
+      "regions": [
+        "Moncaes_region"
+      ],
+      "recruit_cost": 270,
+      "upkeep": 188
+    },
+    "tututepec": {
+      "unit": "Aztec Spearmen",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 9747,
+      "gate": "",
+      "regions": [
+        "Region_640_province"
+      ],
+      "recruit_cost": 270,
+      "upkeep": 188
+    },
+    "zapotecs": {
+      "unit": "Aztec Spearmen",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 9747,
+      "gate": "",
+      "regions": [
+        "Tetzco_Milli_province"
+      ],
+      "recruit_cost": 270,
+      "upkeep": 188
+    },
+    "culhuacan": {
+      "unit": "Aztec Spearmen",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 9747,
+      "gate": "",
+      "regions": [
+        "Chiapan_Milli_province",
+        "Cuauh_Milli_province"
+      ],
+      "recruit_cost": 270,
+      "upkeep": 188
+    },
+    "cholula": {
+      "unit": "Aztec Spearmen",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 9747,
+      "gate": "",
+      "regions": [
+        "Amaxac_Tlalli_province",
+        "Teotlal_Milli_province"
+      ],
+      "recruit_cost": 270,
+      "upkeep": 188
+    },
+    "norse_greenland": {
+      "unit": "Town Militia",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 1508,
+      "gate": "and region_religion catholic 60",
+      "regions": [
+        "DLVA8_Cape_Farewell_Coast_Region",
+        "DLVA8_Eiriksfjord_District_Region",
+        "DLVA8_Paamiut_Coast_Region"
+      ],
+      "recruit_cost": 496,
+      "upkeep": 74
+    },
+    "estonians": {
+      "unit": "Baltic Raiders",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 2006,
+      "gate": "and region_religion pagan 60",
+      "regions": [
+        "Narva_Province",
+        "Tartu_Province"
+      ],
+      "recruit_cost": 620,
+      "upkeep": 120
+    },
+    "prussians": {
+      "unit": "Baltic Raiders",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 2006,
+      "gate": "and region_religion pagan 60",
+      "regions": [
+        "Gepidae_Kome_Province"
+      ],
+      "recruit_cost": 620,
+      "upkeep": 120
+    },
+    "perm": {
+      "unit": "Baltic Spearmen",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 1757,
+      "gate": "and region_religion pagan 60",
+      "regions": [
+        "DLVA8_EA_Eastern_Highland_Fringe_01_Region",
+        "DLVA8_EA_Northern_Russia_15_Region"
+      ],
+      "recruit_cost": 645,
+      "upkeep": 96
+    },
+    "mordvins": {
+      "unit": "Baltic Spearmen",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 1757,
+      "gate": "and region_religion pagan 60",
+      "regions": [
+        "Androphagi_Province",
+        "Boudini_Province"
+      ],
+      "recruit_cost": 645,
+      "upkeep": 96
+    },
+    "damot": {
+      "unit": "Abbysini Tribesmen",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 2651,
+      "gate": "and region_religion african 60",
+      "regions": [
+        "DLVA8_EA_Horn_01_Region"
+      ],
+      "recruit_cost": 1260,
+      "upkeep": 150
+    },
+    "shewa": {
+      "unit": "ME Spear Militia",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 1571,
+      "gate": "",
+      "regions": [
+        "DLVA8_EA_Horn_06_Region",
+        "DLVA8_EA_Horn_10_Region"
+      ],
+      "recruit_cost": 590,
+      "upkeep": 88
+    },
+    "manden": {
+      "unit": "Berber Spearmen",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 2594,
+      "gate": "",
+      "regions": [
+        "DLVA8_EA_Upper_Guinea_03_Region",
+        "DLVA8_EA_Upper_Guinea_10_Region"
+      ],
+      "recruit_cost": 645,
+      "upkeep": 96
+    },
+    "djenne": {
+      "unit": "ME Town Militia",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 1524,
+      "gate": "",
+      "regions": [
+        "DLVA8_EA_Gold_Coast_Bight_01_Region"
+      ],
+      "recruit_cost": 468,
+      "upkeep": 69
+    },
+    "montferrat": {
+      "unit": "Italian Militia",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 1514,
+      "gate": "and region_religion catholic 60",
+      "regions": [
+        "Montferrat_Province"
+      ],
+      "recruit_cost": 700,
+      "upkeep": 105
+    },
+    "brandenburg": {
+      "unit": "Town Militia",
+      "key": [
+        "core_building",
+        "wooden_pallisade"
+      ],
+      "donor_line": 1508,
+      "gate": "and region_religion catholic 60",
+      "regions": [
+        "Brandenburg_Province"
+      ],
+      "recruit_cost": 496,
+      "upkeep": 74
+    }
+  },
+  "installed": false,
+  "engine_test": false
+}

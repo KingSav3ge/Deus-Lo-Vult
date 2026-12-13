@@ -1,0 +1,40 @@
+--- 
+
++++ 
+
+@@ -12,6 +12,7 @@
+
+         {
+             capability
+             {
++                recruit_pool "ME Archer Militia" 1 0.20 1 0 requires factions { upemba_communities, }
+                 recruit_pool "Kartlian Spearmen" 1 0.20 1 0 requires factions { alania, }
+                 recruit_pool "Americas Spear Warriors" 1 0.35 2 0 requires factions { zapotecs, }
+                 recruit_pool "Americas Spear Warriors" 1 0.30 2 0 requires factions { culhuacan, }
+@@ -115,6 +116,7 @@
+
+         {
+             capability
+             {
++                recruit_pool "ME Spear Militia" 1 0.35 2 0 requires factions { benin, }
+                 recruit_pool "Americas Bowmen" 1 0.25 1 0 requires factions { zapotecs, }
+                 recruit_pool "Americas Spear Warriors" 1 0.50 3 0 requires factions { culhuacan, }
+                 recruit_pool "Americas Dart Throwers" 1 0.25 1 0 requires factions { mixtec, }
+@@ -4719,6 +4721,7 @@
+
+             convert_to 1
+             capability
+             {
++                recruit_pool "ME Spear Militia" 0 0.25 1 0 requires factions { upemba_communities, }
+                 armour 2
+             }
+             material wooden
+@@ -5393,6 +5396,7 @@
+
+         {
+             capability
+             {
++                recruit_pool "ME Archer Militia" 1 0.25 1 0 requires factions { ife, }
+ 		agent merchant  0  requires factions { byzantine_empire, }  and region_religion judaism 3  and event_counter introduction_byzantium 1
+ 		agent merchant  0  requires factions { denmark, }  and region_religion judaism 3  and event_counter introduction_denmark 1
+ 		agent merchant  0  requires factions { ayyubids, }  and region_religion judaism 3  and event_counter introduction_egypt 1

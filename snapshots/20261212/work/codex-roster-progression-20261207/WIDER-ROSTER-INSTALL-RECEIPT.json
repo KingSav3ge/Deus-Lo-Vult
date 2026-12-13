@@ -1,0 +1,394 @@
+{
+  "inputs": {
+    "world/maps/campaign/imperial_campaign/descr_strat.txt": "a0e882077aa0bc9afe0d376e12d62d8159bfadbd395bb595268e6d65bb40e8d2",
+    "export_descr_buildings.txt": "1a19c0327fec849ecc65ecfb4418cd73b934c4dedf97c9b9d68816e456ecb71b",
+    "export_descr_unit.txt": "c2fe74896999d7955b751887d27fbf9a74252bcaabbac9a4a1dcc5666ed502a1",
+    "descr_sm_factions.txt": "02717b8037ec9d2b5e04dd712a73dfdf1725eeb4188e593414202cb27096fc75"
+  },
+  "outputs": {
+    "export_descr_buildings.txt": "4a64a5b70506aab99f4bb5b9948bd2c04820bba963a6c6d2a5b7994a22cf24ae",
+    "export_descr_unit.txt": "fda043cdf32a09e001e8936a19dfbb1b809abcdedaff4ef4c6ff8bb5c9365685"
+  },
+  "factions_reviewed": 158,
+  "recipe_changes": [
+    {
+      "faction": "aragon",
+      "unit": "DLVA aragon Almughavars",
+      "key": "castle_barracks/garrison_quarters",
+      "stock": "1 0.30 2 0",
+      "conditions": "and region_religion catholic 60",
+      "prior_line": null,
+      "opening_regions": [],
+      "reason": "Earlier castle-based light infantry route; later trained stock unchanged."
+    },
+    {
+      "faction": "toulouse",
+      "unit": "DLVA toulouse Aventurier",
+      "key": "missiles/archery_range",
+      "stock": "1 0.25 1 0",
+      "conditions": "and region_religion catholic 60",
+      "prior_line": null,
+      "opening_regions": [],
+      "reason": "One limited specialist slot before the final archery range."
+    },
+    {
+      "faction": "genoa",
+      "unit": "DLVA genoa Genoese Crossbowmen",
+      "key": "port/shipwright",
+      "stock": "1 0.30 1 0",
+      "conditions": "and region_religion catholic 60",
+      "prior_line": 3512,
+      "opening_regions": [],
+      "reason": "Move the first slot to shipwrights; advanced range route remains."
+    },
+    {
+      "faction": "novgorod",
+      "unit": "DLVA novgorod Woodsmen",
+      "key": "sea_trade/merchants_wharf",
+      "stock": "1 0.25 1 0",
+      "conditions": "and region_religion orthodox 60",
+      "prior_line": null,
+      "opening_regions": [],
+      "reason": "Small commercial river-raiding branch alongside the castle path."
+    },
+    {
+      "faction": "perm",
+      "unit": "Woodsmen",
+      "key": "core_building/wooden_pallisade",
+      "stock": "1 0.30 2 0",
+      "conditions": "",
+      "prior_line": null,
+      "opening_regions": [
+        "DLVA8_EA_Eastern_Highland_Fringe_01_Region",
+        "DLVA8_EA_Northern_Russia_15_Region"
+      ],
+      "reason": "Existing neutral woodland infantry, not Baltic-labelled troops."
+    },
+    {
+      "faction": "mordvins",
+      "unit": "Woodsmen",
+      "key": "core_building/wooden_pallisade",
+      "stock": "1 0.30 2 0",
+      "conditions": "",
+      "prior_line": null,
+      "opening_regions": [
+        "Androphagi_Province",
+        "Boudini_Province"
+      ],
+      "reason": "Existing neutral woodland infantry, not Baltic-labelled troops."
+    },
+    {
+      "faction": "mixtec",
+      "unit": "Americas Spear Warriors",
+      "key": "core_building/wooden_pallisade",
+      "stock": "1 0.30 2 0",
+      "conditions": "",
+      "prior_line": null,
+      "opening_regions": [
+        "Moncaes_region"
+      ],
+      "reason": "Neutral regional spear foundation; existing local spear assets, with the Aztec-named line unchanged."
+    },
+    {
+      "faction": "tututepec",
+      "unit": "Americas Spear Warriors",
+      "key": "core_building/wooden_pallisade",
+      "stock": "1 0.30 2 0",
+      "conditions": "",
+      "prior_line": null,
+      "opening_regions": [
+        "Region_640_province"
+      ],
+      "reason": "Neutral regional spear foundation; existing local spear assets, with the Aztec-named line unchanged."
+    }
+  ],
+  "paths_removed": 1,
+  "art": {
+    "ui\\units\\mixtec\\#DLVA_Americas_Spearmen.tga": [
+      "ui\\units\\mixtec\\#Aztec_Spearmen.tga",
+      "79ea3f1d231fa0a8dedbe5d06e8b58191c7affc35eb9cba2ff311aaaa48373ee"
+    ],
+    "ui\\unit_info\\mixtec\\DLVA_Americas_Spearmen_info.tga": [
+      "ui\\unit_info\\mixtec\\Aztec_Spearmen_info.tga",
+      "0e8b99bdec25945e77783f07c84d7f6c761a517c56b1ec553c4ecc6ff16fe869"
+    ],
+    "ui\\units\\tututepec\\#DLVA_Americas_Spearmen.tga": [
+      "ui\\units\\tututepec\\#Aztec_Spearmen.tga",
+      "79ea3f1d231fa0a8dedbe5d06e8b58191c7affc35eb9cba2ff311aaaa48373ee"
+    ],
+    "ui\\unit_info\\tututepec\\DLVA_Americas_Spearmen_info.tga": [
+      "ui\\unit_info\\tututepec\\Aztec_Spearmen_info.tga",
+      "0e8b99bdec25945e77783f07c84d7f6c761a517c56b1ec553c4ecc6ff16fe869"
+    ],
+    "ui\\units\\england\\#DLVA_Sig_england_Peasant_Archers.tga": [
+      "ui\\units\\england\\#Peasant_Archers.tga",
+      "97d4c49c4774cb968379d80933d28657efda2ba2a7f769758f75102f00301985"
+    ],
+    "ui\\unit_info\\england\\DLVA_Sig_england_Peasant_Archers_info.tga": [
+      "ui\\unit_info\\england\\Peasant_Archers_info.tga",
+      "e1232c632406b5331f0cf12c33f9c33e2b0901dded7b97a65c821a2256faba7e"
+    ],
+    "ui\\units\\england\\#DLVA_Sig_england_Mailed_Knights.tga": [
+      "ui\\units\\england\\#Mailed_Knights.tga",
+      "19b1a8eff8f80a03a3ed28af6b2982d33e37d0f8d7f6dc3243a9767fc1f25c9b"
+    ],
+    "ui\\unit_info\\england\\DLVA_Sig_england_Mailed_Knights_info.tga": [
+      "ui\\unit_info\\england\\Mailed_Knights_info.tga",
+      "a4e5183d457ff6ad99436fcfd264aebf37b49c1f0ffdf8f82d7a5cb9d779fb1a"
+    ],
+    "ui\\units\\france\\#DLVA_Sig_france_Armored_Sergeants.tga": [
+      "ui\\units\\france\\#Armored_Sergeants.tga",
+      "21f5c32a3d67b490b118d489a4eedda895e66b79dba8502129eae41f3c83ab17"
+    ],
+    "ui\\unit_info\\france\\DLVA_Sig_france_Armored_Sergeants_info.tga": [
+      "ui\\unit_info\\france\\Armored_Sergeants_info.tga",
+      "a752b560f19fa94cc8c56e9e60fa2987c34e4fd1e3aad453344b4c733ffa1f01"
+    ],
+    "ui\\units\\france\\#DLVA_Sig_france_Feudal_Knights.tga": [
+      "ui\\units\\france\\#Feudal_Knights.tga",
+      "eb9fd22300c582e176468aa022e2a16a124d15863189ad5df5da60c8013fbf3e"
+    ],
+    "ui\\unit_info\\france\\DLVA_Sig_france_Feudal_Knights_info.tga": [
+      "ui\\unit_info\\france\\Feudal_Knights_info.tga",
+      "05c7087ec7b3a1c8e34469596ab00ae01c9391373d4bf9c7a53097026085432e"
+    ],
+    "ui\\units\\holy_roman_empire\\#DLVA_Sig_holy_roman_empire_Mailed_Knights.tga": [
+      "ui\\units\\holy_roman_empire\\#Mailed_Knights.tga",
+      "6df9557131375287ce10c538508ae9efa111efe0ffe9bddff4d52801957b6625"
+    ],
+    "ui\\unit_info\\holy_roman_empire\\DLVA_Sig_holy_roman_empire_Mailed_Knights_info.tga": [
+      "ui\\unit_info\\holy_roman_empire\\Mailed_Knights_info.tga",
+      "a4e5183d457ff6ad99436fcfd264aebf37b49c1f0ffdf8f82d7a5cb9d779fb1a"
+    ],
+    "ui\\units\\castile\\#DLVA_Sig_castile_Merchant_Cavalry_Militia.tga": [
+      "ui\\units\\castile\\#Merchant_Cavalry_Militia.tga",
+      "296efeca600561f5a3af1a34af41f9e992967bc0c75316298441c75c9e50f064"
+    ],
+    "ui\\unit_info\\castile\\DLVA_Sig_castile_Merchant_Cavalry_Militia_info.tga": [
+      "ui\\unit_info\\castile\\Merchant_Cavalry_Militia_info.tga",
+      "2797f4d8c17c838cdd08d6299acbd85310f8b291b0e0e0e592c16e637d8515fb"
+    ],
+    "ui\\units\\leon\\#DLVA_Sig_leon_Town_Militia.tga": [
+      "ui\\units\\leon\\#Town_Militia.tga",
+      "665aa6f3c87316786b8850517019caa256603dfd6c35d336fdc257937e3a403e"
+    ],
+    "ui\\unit_info\\leon\\DLVA_Sig_leon_Town_Militia_info.tga": [
+      "ui\\unit_info\\leon\\Town_Militia_info.tga",
+      "076d41dd95899ac058d4bd2c16f05ab84b5545e15b50e4504f72fb3560240022"
+    ],
+    "ui\\units\\leon\\#DLVA_Sig_leon_Knights_of_Santiago.tga": [
+      "ui\\units\\leon\\#Knights_of_Santiago.tga",
+      "f5ffac8ed672fc79a6c1d482006cc2b158610fc942d7c52fdba05b3be1be3cc6"
+    ],
+    "ui\\unit_info\\leon\\DLVA_Sig_leon_Knights_of_Santiago_info.tga": [
+      "ui\\unit_info\\leon\\Knights_of_Santiago_info.tga",
+      "b9fbbe63bcd77a3d95eef5abf26c979f68a08df0ef58b0a48fd620270ef70941"
+    ],
+    "ui\\units\\aragon\\#DLVA_Sig_aragon_Almughavars.tga": [
+      "ui\\units\\aragon\\#Almughavars.tga",
+      "acd425e4cd762c77476e0c50c6e91f104c2c27f5286067c332b80a4192d6da13"
+    ],
+    "ui\\unit_info\\aragon\\DLVA_Sig_aragon_Almughavars_info.tga": [
+      "ui\\unit_info\\aragon\\Almughavars_info.tga",
+      "e1f88e0f380247c405278d3c1aaa6b73fdaa50c1943b4c248afb3b9c463cc298"
+    ],
+    "ui\\units\\aragon\\#DLVA_Sig_aragon_Crossbow_Militia.tga": [
+      "ui\\units\\aragon\\#Crossbow_Militia.tga",
+      "8d8ccc328a4420678d808a302d7813b4fe78df7d0a7b73c2e191473a33fe6610"
+    ],
+    "ui\\unit_info\\aragon\\DLVA_Sig_aragon_Crossbow_Militia_info.tga": [
+      "ui\\unit_info\\aragon\\Crossbow_Militia_info.tga",
+      "d014c4a27d3bbbc4fd2d5c8074f84f36f01bdb5352243782898d090050b3b699"
+    ],
+    "ui\\units\\portugal\\#DLVA_Sig_portugal_Crossbow_Militia.tga": [
+      "ui\\units\\portugal\\#Crossbow_Militia.tga",
+      "8d8ccc328a4420678d808a302d7813b4fe78df7d0a7b73c2e191473a33fe6610"
+    ],
+    "ui\\unit_info\\portugal\\DLVA_Sig_portugal_Crossbow_Militia_info.tga": [
+      "ui\\unit_info\\portugal\\Crossbow_Militia_info.tga",
+      "d014c4a27d3bbbc4fd2d5c8074f84f36f01bdb5352243782898d090050b3b699"
+    ],
+    "ui\\units\\venice\\#DLVA_Sig_venice_Pavise_Crossbow_Militia.tga": [
+      "ui\\units\\venice\\#Pavise_Crossbow_Militia.tga",
+      "83272d2192b328d3e55154260e96691eb9d4efc946601eae6fded62a58c7a91c"
+    ],
+    "ui\\unit_info\\venice\\DLVA_Sig_venice_Pavise_Crossbow_Militia_info.tga": [
+      "ui\\unit_info\\venice\\Pavise_Crossbow_Militia_info.tga",
+      "781b3c2785d12ca54872655951b696d91b85e2b42de2af378b64b24595a3a143"
+    ],
+    "ui\\units\\sicily\\#DLVA_Sig_sicily_Sergeant_Spearmen.tga": [
+      "ui\\units\\sicily\\#Sergeant_Spearmen.tga",
+      "e1bf8971c0e7cf04055376aab7a88e8354bd0b8f4f717ab2beeb8401fda931ae"
+    ],
+    "ui\\unit_info\\sicily\\DLVA_Sig_sicily_Sergeant_Spearmen_info.tga": [
+      "ui\\unit_info\\sicily\\Sergeant_Spearmen_info.tga",
+      "72943802e0e951e61d8be8330da9344455b4a58aac912573124aa2e1eeb7539b"
+    ],
+    "ui\\units\\lombard_league\\#DLVA_Sig_lombard_league_Italian_Militia.tga": [
+      "ui\\units\\lombard_league\\#Italian_Militia.tga",
+      "ce10a94deafe3bb49448e7496be4b3137da38234ef05fd5f9cca698bc6073003"
+    ],
+    "ui\\unit_info\\lombard_league\\DLVA_Sig_lombard_league_Italian_Militia_info.tga": [
+      "ui\\unit_info\\lombard_league\\Italian_Militia_info.tga",
+      "5abbf2d46d6061569e1148c3188d23181375706386fa73e3cbfe8f19c707be8a"
+    ],
+    "ui\\units\\papal_states\\#DLVA_Sig_papal_states_Feudal_Knights.tga": [
+      "ui\\units\\papal_states\\#Feudal_Knights.tga",
+      "28ede647a51ce9a66acf467f5184a4f715e9470366de0380652b861cc8e17491"
+    ],
+    "ui\\unit_info\\papal_states\\DLVA_Sig_papal_states_Feudal_Knights_info.tga": [
+      "ui\\unit_info\\papal_states\\Feudal_Knights_info.tga",
+      "05c7087ec7b3a1c8e34469596ab00ae01c9391373d4bf9c7a53097026085432e"
+    ],
+    "ui\\units\\genoa\\#DLVA_Sig_genoa_Genoese_Crossbowmen.tga": [
+      "ui\\units\\genoa\\#Genoese_Crossbowmen.tga",
+      "c55e27e302d27a4e5d297d3f6f33c93fecbe85265399a056542ab41be05ed5fe"
+    ],
+    "ui\\unit_info\\genoa\\DLVA_Sig_genoa_Genoese_Crossbowmen_info.tga": [
+      "ui\\unit_info\\genoa\\Genoese_Crossbowmen_info.tga",
+      "b500df47a92145c3217d6e629746d26ac6d0c269de04ceaa8fb43a2526f158d9"
+    ],
+    "ui\\units\\pisa\\#DLVA_Sig_pisa_Pisan_and_Geonese_sailors.tga": [
+      "ui\\units\\pisa\\#Pisan_and_Geonese_sailors.tga",
+      "827fd6afb493c4d1be0073480e8c5a2a24f7d9c2dd3cde6bea1f16ba72a3d2b2"
+    ],
+    "ui\\unit_info\\pisa\\DLVA_Sig_pisa_Pisan_and_Geonese_sailors_info.tga": [
+      "ui\\unit_info\\pisa\\Pisan_and_Geonese_sailors_info.tga",
+      "01255dc09a3371fe72032a5d04e817c005be73e05ea69383f021d65b8d913e88"
+    ],
+    "ui\\units\\florence\\#DLVA_Sig_florence_Italian_Cavalry_Militia.tga": [
+      "ui\\units\\florence\\#Italian_Cavalry_Militia.tga",
+      "99fa7933acf2530f00c851084d4773b6cb1fc87a03043976cb89c04b1b317a02"
+    ],
+    "ui\\unit_info\\florence\\DLVA_Sig_florence_Italian_Cavalry_Militia_info.tga": [
+      "ui\\unit_info\\florence\\Italian_Cavalry_Militia_info.tga",
+      "4a1690239fa1ce090eeac2d74e9fe1cc90ff6b2dbafaad1678f8d7a8938c343e"
+    ],
+    "ui\\units\\siena\\#DLVA_Sig_siena_Italian_Spear_Militia.tga": [
+      "ui\\units\\siena\\#Italian_Spear_Militia.tga",
+      "431bfbc793e7b99be455ed9548887247b822055f75c571512f216d178e9fa37b"
+    ],
+    "ui\\unit_info\\siena\\DLVA_Sig_siena_Italian_Spear_Militia_info.tga": [
+      "ui\\unit_info\\siena\\Italian_Spear_Militia_info.tga",
+      "e3dac26bdc9dcfe265ec5258bb146882f4d4df92e37344e8dbf46a5a199ffb22"
+    ],
+    "ui\\units\\scotland\\#DLVA_Sig_scotland_Highland_Rabble.tga": [
+      "ui\\units\\scotland\\#Highland_Rabble.tga",
+      "2067e1ac1b34ba05247880bc7c0acc4ca703a9eeba4ffd009a1e8478566ce952"
+    ],
+    "ui\\unit_info\\scotland\\DLVA_Sig_scotland_Highland_Rabble_info.tga": [
+      "ui\\unit_info\\scotland\\Highland_Rabble_info.tga",
+      "653a250a4172e0f136c5f49d0bf8af4d66f12b7cf5d822f0df6a3feae1992782"
+    ],
+    "ui\\units\\wales\\#DLVA_Sig_wales_Peasant_Archers.tga": [
+      "ui\\units\\wales\\#Peasant_Archers.tga",
+      "97d4c49c4774cb968379d80933d28657efda2ba2a7f769758f75102f00301985"
+    ],
+    "ui\\unit_info\\wales\\DLVA_Sig_wales_Peasant_Archers_info.tga": [
+      "ui\\unit_info\\wales\\Peasant_Archers_info.tga",
+      "e1232c632406b5331f0cf12c33f9c33e2b0901dded7b97a65c821a2256faba7e"
+    ],
+    "ui\\units\\brittany\\#DLVA_Sig_brittany_Peasant_Archers.tga": [
+      "ui\\units\\brittany\\#Peasant_Archers.tga",
+      "225456cfe168d7ebb5345749e8c27464ea0772ec005d2920c65727b88083c6b3"
+    ],
+    "ui\\unit_info\\brittany\\DLVA_Sig_brittany_Peasant_Archers_info.tga": [
+      "ui\\unit_info\\brittany\\Peasant_Archers_info.tga",
+      "e1232c632406b5331f0cf12c33f9c33e2b0901dded7b97a65c821a2256faba7e"
+    ],
+    "ui\\units\\toulouse\\#DLVA_Sig_toulouse_Aventurier.tga": [
+      "ui\\units\\toulouse\\#Aventurier.tga",
+      "00b479aa8725268be29562012b87313a2384221654a5869c96f6220569c4dc25"
+    ],
+    "ui\\unit_info\\toulouse\\DLVA_Sig_toulouse_Aventurier_info.tga": [
+      "ui\\unit_info\\toulouse\\Aventurier_info.tga",
+      "ec430333db3a6dfc6d255f826d44f7bf2484a8e710983733ff2e6bf2ff68a65f"
+    ],
+    "ui\\units\\bohemia\\#DLVA_Sig_bohemia_Mailed_Knights.tga": [
+      "ui\\units\\bohemia\\#Mailed_Knights.tga",
+      "6df9557131375287ce10c538508ae9efa111efe0ffe9bddff4d52801957b6625"
+    ],
+    "ui\\unit_info\\bohemia\\DLVA_Sig_bohemia_Mailed_Knights_info.tga": [
+      "ui\\unit_info\\bohemia\\Mailed_Knights_info.tga",
+      "a4e5183d457ff6ad99436fcfd264aebf37b49c1f0ffdf8f82d7a5cb9d779fb1a"
+    ],
+    "ui\\units\\denmark\\#DLVA_Sig_denmark_Spear_Militia.tga": [
+      "ui\\units\\denmark\\#Spear_Militia.tga",
+      "bd4772f5c8e68a9ca843c378a2b9b92dec8f82de15b0b580ed6b19b17a6d4e07"
+    ],
+    "ui\\unit_info\\denmark\\DLVA_Sig_denmark_Spear_Militia_info.tga": [
+      "ui\\unit_info\\denmark\\Spear_Militia_info.tga",
+      "3b1f7d934b274afdc8874488fb649752e69382f646d6598a9cb1f43a99ed55cc"
+    ],
+    "ui\\units\\norway\\#DLVA_Sig_norway_Svenner.tga": [
+      "ui\\units\\norway\\#Svenner.tga",
+      "54612856e8ac5d28572aa2cdf55ed3c0fb32909272f7ea21f4866a9def2ec185"
+    ],
+    "ui\\unit_info\\norway\\DLVA_Sig_norway_Svenner_info.tga": [
+      "ui\\unit_info\\norway\\Svenner_info.tga",
+      "b56ee32f84f2d0d264133ff71e8414051ca80228e74ffe452a7d8ba68a301d61"
+    ],
+    "ui\\units\\sweden\\#DLVA_Sig_sweden_Peasant_Spearmen.tga": [
+      "ui\\units\\sweden\\#Peasant_Spearmen.tga",
+      "6b9985a5bcec8e81feedf3975c35152fc2729b5c03a2268babe78e6f147e7f35"
+    ],
+    "ui\\unit_info\\sweden\\DLVA_Sig_sweden_Peasant_Spearmen_info.tga": [
+      "ui\\unit_info\\sweden\\Peasant_Spearmen_info.tga",
+      "635f4e396fcd88e2525ce8673f091cbb8ec8eff13bfb805a38f9195dbba08a5f"
+    ],
+    "ui\\units\\novgorod\\#DLVA_Sig_novgorod_Woodsmen.tga": [
+      "ui\\units\\novgorod\\#Woodsmen.tga",
+      "546c9c831af3ed0cbac8b29d6b6a04c832d722fa5fe5f568a30b6a53f0db5f6c"
+    ],
+    "ui\\unit_info\\novgorod\\DLVA_Sig_novgorod_Woodsmen_info.tga": [
+      "ui\\unit_info\\novgorod\\Woodsmen_info.tga",
+      "098dba790d79ad22f4180d742004d82312ca8cee51f1f0422bb1413593646802"
+    ],
+    "ui\\units\\jerusalem\\#DLVA_Sig_jerusalem_Christian_Guard.tga": [
+      "ui\\units\\jerusalem\\#Christian_Guard.tga",
+      "5f8c90228eccea912f151e694d6819e4d7496943eb77404520f0ec5332f7c828"
+    ],
+    "ui\\unit_info\\jerusalem\\DLVA_Sig_jerusalem_Christian_Guard_info.tga": [
+      "ui\\unit_info\\jerusalem\\Christian_Guard_info.tga",
+      "a1e127cbffe8f19ced5e85786f2ea9b185507eb27b98bfb7b598c5e0e7d77628"
+    ],
+    "ui\\units\\antioch\\#DLVA_Sig_antioch_Feudal_Knights.tga": [
+      "ui\\units\\antioch\\#Feudal_Knights.tga",
+      "3c9fe3b0bdb5d18dc678ca6dbf11f5c72a9c5ad2dd78b0c6cb06e657e7e25ed0"
+    ],
+    "ui\\unit_info\\antioch\\DLVA_Sig_antioch_Feudal_Knights_info.tga": [
+      "ui\\unit_info\\antioch\\Feudal_Knights_info.tga",
+      "05c7087ec7b3a1c8e34469596ab00ae01c9391373d4bf9c7a53097026085432e"
+    ],
+    "ui\\units\\tripoli\\#DLVA_Sig_tripoli_Sergeant_Spearmen.tga": [
+      "ui\\units\\tripoli\\#Sergeant_Spearmen.tga",
+      "50176fb568eedfcdea41c2d1a2ea2ee0cc90b311c31d2e8d84b964d663f0a0d8"
+    ],
+    "ui\\unit_info\\tripoli\\DLVA_Sig_tripoli_Sergeant_Spearmen_info.tga": [
+      "ui\\unit_info\\tripoli\\Sergeant_Spearmen_info.tga",
+      "103aaa688b17b16d114b93ea5f4be968c7334a4b5459d281bfd72d322c7eb193"
+    ],
+    "ui\\units\\abbasids\\#DLVA_Sig_abbasids_Saracen_Militia.tga": [
+      "ui\\units\\abbasids\\#Saracen_Militia.tga",
+      "ecb8c255ab418582224d9b09cff135d79db0ff98fe581201f7a3151f566c514d"
+    ],
+    "ui\\unit_info\\abbasids\\DLVA_Sig_abbasids_Saracen_Militia_info.tga": [
+      "ui\\unit_info\\abbasids\\Saracen_Militia_info.tga",
+      "8a41acc7233112b6fae2c7fbb31729784e04b22a20e850ecbef843de65dcc878"
+    ],
+    "ui\\units\\mayans\\#DLVA_Sig_mayans_DLVA_Americas_Veterans.tga": [
+      "ui\\units\\mayans\\#DLVA_Americas_Veterans.tga",
+      "24ed7123c07405aa1e30fe9d60c9f9c534bada32eae375af02756cbf1f04198e"
+    ],
+    "ui\\unit_info\\mayans\\DLVA_Sig_mayans_DLVA_Americas_Veterans_info.tga": [
+      "ui\\unit_info\\mayans\\DLVA_Americas_Veterans_info.tga",
+      "2799b5822db1aaa1ed79abed93f84b64d1c81fae3c20ed87efa15cb236e286c9"
+    ]
+  },
+  "status": "installed",
+  "utc": "20261207T020920Z",
+  "rollback": "C:\\Users\\ian_c\\Documents\\DLVA\\work\\codex-roster-progression-20261207\\rollback-20261207T020920Z",
+  "unchanged_saves": 9,
+  "asset_paths_completed": 70,
+  "runtime_test": "not run"
+}

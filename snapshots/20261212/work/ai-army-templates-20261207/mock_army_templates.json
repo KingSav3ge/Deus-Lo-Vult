@@ -1,0 +1,40 @@
+{
+ "_about": "MOCK for the AI consumer only, until Builds and Units' work/claude-roster-parity-20261207/templates/army_templates.json exists. Shape: faction -> [{id, kind core|quick, era, purpose, units:[{type,count}]}]. Unit names are real EDU types each faction recruits today (from that thread's faction_roles.csv), but the mixes are placeholders, not a design. Keys starting x_ are the extra fields this consumer asks for (see DESIGN.md, Schema requests); the consumer works without them.",
+ "england": [
+  {"id": "longbow_line", "kind": "core", "era": 1, "purpose": "field", "units": [
+   {"type": "Longbowmen", "count": 6, "x_role": "missile_inf", "x_fallback": ["Yeoman Archers", "Archer Militia"]},
+   {"type": "Dismounted Feudal Knights", "count": 4, "x_role": "melee_inf", "x_fallback": ["Billmen", "Sergeant Swordsmen"]},
+   {"type": "Armored Sergeants", "count": 4, "x_role": "spear", "x_fallback": ["Spear Militia"]},
+   {"type": "Feudal Knights", "count": 3, "x_role": "shock_cav", "x_fallback": ["Merchant Cavalry Militia"]},
+   {"type": "Hobilars", "count": 2, "x_role": "light_cav"}]},
+  {"id": "siege_train", "kind": "core", "era": 1, "purpose": "siege", "units": [
+   {"type": "NE Trebuchet", "count": 2, "x_role": "siege", "x_fallback": ["NE Catapult"]},
+   {"type": "Billmen", "count": 6, "x_role": "melee_inf", "x_fallback": ["Bill Militia"]},
+   {"type": "Longbowmen", "count": 4, "x_role": "missile_inf", "x_fallback": ["Archer Militia"]},
+   {"type": "Armored Sergeants", "count": 4, "x_role": "spear"}]},
+  {"id": "county_levy", "kind": "quick", "era": 0, "purpose": "levy", "units": [
+   {"type": "Spear Militia", "count": 4, "x_role": "spear", "x_fallback": ["Town Militia", "Peasants"]},
+   {"type": "Archer Militia", "count": 4, "x_role": "missile_inf"}]}
+ ],
+ "holy_roman_empire": [
+  {"id": "imperial_knights", "kind": "core", "era": 1, "purpose": "shock", "units": [
+   {"type": "Feudal Knights", "count": 6, "x_role": "shock_cav", "x_fallback": ["Mounted Sergeants"]},
+   {"type": "Dismounted Feudal Knights", "count": 4, "x_role": "melee_inf"},
+   {"type": "Sergeant Spearmen", "count": 4, "x_role": "spear", "x_fallback": ["Spear Militia"]},
+   {"type": "Pavise Crossbowmen", "count": 4, "x_role": "missile_inf", "x_fallback": ["Crossbow Militia", "Peasant Crossbowmen"]}]},
+  {"id": "town_garrison", "kind": "quick", "era": 0, "purpose": "relief", "units": [
+   {"type": "Spear Militia", "count": 4, "x_role": "spear", "x_fallback": ["Town Militia"]},
+   {"type": "Crossbow Militia", "count": 3, "x_role": "missile_inf", "x_fallback": ["Peasant Crossbowmen"]}]}
+ ],
+ "ayyubids": [
+  {"id": "mamluk_host", "kind": "core", "era": 1, "purpose": "field", "units": [
+   {"type": "Mamluks", "count": 4, "x_role": "shock_cav", "x_fallback": ["Ghulams"]},
+   {"type": "Mamluk Archers", "count": 4, "x_role": "missile_cav", "x_fallback": ["Desert Cavalry"]},
+   {"type": "Saracen Militia", "count": 4, "x_role": "spear", "x_fallback": ["ME Spear Militia"]},
+   {"type": "Desert Archers", "count": 4, "x_role": "missile_inf", "x_fallback": ["ME Archer Militia"]},
+   {"type": "Arab Cavalry", "count": 2, "x_role": "light_cav"}]},
+  {"id": "desert_raid", "kind": "quick", "era": 0, "purpose": "raid", "units": [
+   {"type": "Arab Cavalry", "count": 4, "x_role": "light_cav"},
+   {"type": "Desert Cavalry", "count": 3, "x_role": "missile_cav"}]}
+ ]
+}

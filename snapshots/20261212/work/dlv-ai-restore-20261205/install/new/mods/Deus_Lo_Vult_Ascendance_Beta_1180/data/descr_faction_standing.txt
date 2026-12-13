@@ -1,0 +1,2533 @@
+; faction standing parameters
+; ===========================
+
+; initialisation parameters
+
+min_faction_standing	-1.0
+max_faction_standing	1.0
+
+relations_improved_thresholds
+{
+    0.18
+    0.54
+    0.9
+}
+
+relations_worsened_thresholds
+{
+    -0.9
+    -0.54
+    -0.18
+}
+
+; trigger information
+; faction_standing updated with the command:
+;   FactionStanding [AFFECTED_HANDLE] [affected_handle_parameters] opt:[MODIFER_HANDLE] opt:[modifier_handle_parameter_1] opt:[modifier_handle_parameter_1]
+;
+; Available AFFECTED_HANDLE's and their parameters are as follows:
+;
+;    factions { [faction_label_1] [faction_label_2] [etc] }		--> A list of factions to be affected, (own faction automatically excluded)
+;    target_faction							--> the target_faction attached to the event, (own faction automatically excluded)
+;    religion [religion_label]						--> all factions of the specified religion, (own faction automatically excluded)
+;    own_religion							--> all factions of the same religion as the faction of the event, (own faction automatically excluded)
+;    target_religion							--> all factions of the same religion as the target faction of the event, (own faction automatically excluded)
+;    global								--> the faction of the event (i.e. own faction)
+;    exclude_factions { [faction_label_1] [faction_label_2] [etc] }	--> A list of factions not to be affected, (own faction automatically excluded)
+;    allies								--> all factions allied with the faction attached to the trigger
+;    enemies								--> all factions at war with the faction attached to the trigger
+;    target_allies							--> all factions allied with the target faction attached to the trigger
+;    target_enemies							--> all factions at war with the target_faction attached to the trigger
+;
+; Available MODIFIER_HANDLE's and their corresponding parameters
+;
+;    [value]					--> add this 'value' to the affected faction standings
+;    amount [divisor] [value]			--> for every 'divisor' unit of the event amount, add 'value' to the affected faction standings
+;    income [divisor] [value]			--> for every 'divisor' unit of the event factions income, add 'value' to the affected faction standings
+;    normalise [target_core_attitude] [divisor]	--> for each affected faction standing, add (target_faction_standing - faction_standing)/divisor
+;    per_unit [value]				--> for each unit in the events army, add 'value' to the affected faction standings
+
+
+;RULES with religious buildings
+;Same religion factions will like you a little more, but all other will like you less as you are a threat to their "gods"
+;Huge catholic/muslim buildings will make your own religion mates to like you less.., yes.. they are jealows.. / Orthodox will act the opposite.
+;There should be more rules when you reach X buildings.. (under work)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; BUILD RELIGIOUS STRUCTURE CATHOLICS;;
+;;;;;;;;;;;;;;;;;;;;
+;------------------------------------------
+Trigger 0001_C_Build_Small_Church
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = small_church
+
+    FactionStanding factions { papal_states } 0.02
+    FactionStanding religion catholic  0.001
+    FactionStanding religion orthodox -0.001
+    FactionStanding religion oriental -0.001
+    FactionStanding religion islam -0.003
+    FactionStanding religion shia -0.003
+    FactionStanding religion ibadi -0.003
+
+;------------------------------------------
+Trigger 0002_C_Build_Church
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = church
+
+    FactionStanding factions { papal_states } 0.04
+    FactionStanding religion catholic  0.002
+    FactionStanding religion orthodox -0.002
+    FactionStanding religion oriental -0.002
+    FactionStanding religion islam -0.006
+    FactionStanding religion shia -0.006
+    FactionStanding religion ibadi -0.006
+
+;------------------------------------------
+Trigger 0003_C_Build_Abbey
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = abbey
+
+    FactionStanding factions { papal_states } 0.08
+    FactionStanding religion catholic  0.004
+    FactionStanding religion orthodox -0.004
+    FactionStanding religion oriental -0.004
+    FactionStanding religion islam -0.012
+    FactionStanding religion shia -0.012
+    FactionStanding religion ibadi -0.012
+
+;------------------------------------------
+Trigger 0004_C_Build_Cathedral
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = cathedral
+
+    FactionStanding factions { papal_states } 0.16
+    FactionStanding religion catholic 0.008
+    FactionStanding religion orthodox -0.008
+    FactionStanding religion oriental -0.008
+    FactionStanding religion islam -0.024
+    FactionStanding religion shia -0.024
+    FactionStanding religion ibadi -0.024
+
+;------------------------------------------
+Trigger 0005_C_Build_Huge_Cathedral
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = huge_cathedral
+
+    FactionStanding factions { papal_states } 0.32
+    FactionStanding religion catholic 0.016
+    FactionStanding religion orthodox -0.016
+    FactionStanding religion oriental -0.016
+    FactionStanding religion islam -0.048
+    FactionStanding religion shia -0.048
+    FactionStanding religion ibadi -0.048
+
+
+;------------------------------------------
+Trigger 0006_C_Build_Small_Chapel
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = small_chapel
+    
+    FactionStanding factions { papal_states } 0.02
+    FactionStanding religion catholic 0.001
+    FactionStanding religion orthodox -0.001
+    FactionStanding religion oriental -0.001
+    FactionStanding religion islam -0.003
+    FactionStanding religion shia -0.003
+    FactionStanding religion ibadi -0.003
+
+
+;------------------------------------------
+Trigger 0007_C_Build_Chapel
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = chapel
+
+    FactionStanding factions { papal_states } 0.04
+    FactionStanding religion catholic 0.002
+    FactionStanding religion orthodox -0.002
+    FactionStanding religion oriental -0.002
+    FactionStanding religion islam -0.006
+    FactionStanding religion shia -0.006
+    FactionStanding religion ibadi -0.006
+
+
+;------------------------------------------
+Trigger 0008_C_Build_hermit_dom
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = hermit_dom
+
+    FactionStanding factions { papal_states } 0.04
+    FactionStanding religion catholic  0.001
+    FactionStanding religion orthodox -0.002
+    FactionStanding religion oriental -0.002
+    FactionStanding religion islam -0.006
+    FactionStanding religion shia -0.006
+    FactionStanding religion ibadi -0.006
+
+;------------------------------------------
+Trigger 0009_C_Build_monast_dom
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = monast_dom
+
+    FactionStanding factions { papal_states } 0.08
+    FactionStanding religion catholic  0.002
+    FactionStanding religion orthodox -0.004
+    FactionStanding religion oriental -0.004
+    FactionStanding religion islam -0.012
+    FactionStanding religion shia -0.012
+    FactionStanding religion ibadi -0.012
+
+;------------------------------------------
+Trigger 0010_C_Build_abbey_dom
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = abbey_dom
+
+    FactionStanding factions { papal_states } 0.12
+    FactionStanding religion catholic  0.004
+    FactionStanding religion orthodox -0.008
+    FactionStanding religion oriental -0.008
+    FactionStanding religion islam -0.024
+    FactionStanding religion shia -0.024
+    FactionStanding religion ibadi -0.024
+
+;------------------------------------------
+Trigger 0011_C_Build_hermit_franc
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = hermit_franc
+
+    FactionStanding factions { papal_states } 0.02
+    FactionStanding religion catholic  0.001
+    FactionStanding religion orthodox -0.001
+    FactionStanding religion oriental -0.001
+    FactionStanding religion islam -0.003
+    FactionStanding religion shia -0.003
+    FactionStanding religion ibadi -0.003
+
+;------------------------------------------
+Trigger 0012_C_Build_monast_franc
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = monast_franc
+
+    FactionStanding factions { papal_states } 0.04
+    FactionStanding religion catholic  0.002
+    FactionStanding religion orthodox -0.002
+    FactionStanding religion oriental -0.002
+    FactionStanding religion islam -0.006
+    FactionStanding religion shia -0.006
+    FactionStanding religion ibadi -0.006
+
+;------------------------------------------
+Trigger 0013_C_Build_abbey_franc
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = abbey_franc
+
+    FactionStanding factions { papal_states } 0.08
+    FactionStanding religion catholic  0.004
+    FactionStanding religion orthodox -0.004
+    FactionStanding religion oriental -0.004
+    FactionStanding religion islam -0.012
+    FactionStanding religion shia -0.012
+    FactionStanding religion ibadi -0.012
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; BUILD RELIGIOUS STRUCTURE ORTHODOX	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;------------------------------------------
+Trigger 0001_O_Build_Small_Church
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = small_church_o
+
+    FactionStanding factions { papal_states } -0.01
+    FactionStanding religion catholic -0.002
+    FactionStanding religion orthodox 0.001
+    FactionStanding religion oriental 0.001
+    FactionStanding religion islam -0.003
+    FactionStanding religion shia -0.003
+    FactionStanding religion ibadi -0.003
+
+;------------------------------------------
+Trigger 0002_O_Build_Church
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = church_o
+
+    FactionStanding factions { papal_states } -0.02
+    FactionStanding religion catholic -0.005
+    FactionStanding religion orthodox 0.002
+    FactionStanding religion oriental 0.002
+    FactionStanding religion islam -0.006
+    FactionStanding religion shia -0.006
+    FactionStanding religion ibadi -0.006
+
+;------------------------------------------
+Trigger 0003_O_Build_Abbey
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = abbey_o
+
+    FactionStanding factions { papal_states } -0.04
+    FactionStanding religion catholic -0.0075
+    FactionStanding religion orthodox 0.006
+    FactionStanding religion oriental 0.006
+    FactionStanding religion islam -0.012
+    FactionStanding religion shia -0.012
+    FactionStanding religion ibadi -0.012
+
+;------------------------------------------
+Trigger 0004_O_Build_Cathedral
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = cathedral_o
+
+    FactionStanding factions { papal_states } -0.08
+    FactionStanding religion catholic -0.0125
+    FactionStanding religion orthodox 0.012
+    FactionStanding religion oriental 0.012
+    FactionStanding religion islam -0.030
+    FactionStanding religion shia -0.030
+    FactionStanding religion ibadi -0.030
+
+;------------------------------------------
+Trigger 0005_O_Build_Huge_Cathedral
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = huge_cathedral_o
+
+    FactionStanding factions { papal_states } -0.15
+    FactionStanding religion catholic -0.02
+    FactionStanding religion orthodox 0.02
+    FactionStanding religion oriental 0.02
+    FactionStanding religion islam -0.05
+    FactionStanding religion shia -0.05
+    FactionStanding religion ibadi -0.05
+
+
+;------------------------------------------
+Trigger 0006_O_Build_Small_Chapel
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = small_chapel_o
+    
+    FactionStanding factions { papal_states } -0.002
+    FactionStanding religion catholic -0.002
+    FactionStanding religion orthodox 0.005
+    FactionStanding religion oriental 0.005
+    FactionStanding religion islam -0.004
+    FactionStanding religion shia -0.004
+    FactionStanding religion ibadi -0.004
+
+
+;------------------------------------------
+Trigger 0007_O_Build_Chapel
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = chapel_o
+
+    FactionStanding factions { papal_states } -0.006
+    FactionStanding religion catholic -0.004
+    FactionStanding religion orthodox 0.0075
+    FactionStanding religion oriental 0.0075
+    FactionStanding religion islam -0.0085
+    FactionStanding religion shia -0.0085
+    FactionStanding religion ibadi -0.0085
+
+;------------------------------------------
+
+Trigger 0008_O_Build_hermit_cenobit
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = hermit_cenobit
+
+    FactionStanding factions { papal_states } -0.01
+    FactionStanding religion catholic -0.002
+    FactionStanding religion orthodox 0.001
+    FactionStanding religion oriental 0.001
+    FactionStanding religion islam -0.003
+    FactionStanding religion shia -0.003
+    FactionStanding religion ibadi -0.003
+
+;------------------------------------------
+Trigger 0009_O_Build_monast_cenobit
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = monast_cenobit
+
+    FactionStanding factions { papal_states } -0.02
+    FactionStanding religion catholic -0.005
+    FactionStanding religion orthodox 0.002
+    FactionStanding religion oriental 0.002
+    FactionStanding religion islam -0.006
+    FactionStanding religion shia -0.006
+    FactionStanding religion ibadi -0.006
+
+;------------------------------------------
+Trigger 0010_O_Build_abbey_cenobit
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = abbey_cenobit
+
+    FactionStanding factions { papal_states } -0.04
+    FactionStanding religion catholic -0.0075
+    FactionStanding religion orthodox 0.006
+    FactionStanding religion oriental 0.006
+    FactionStanding religion islam -0.012
+    FactionStanding religion shia -0.012
+    FactionStanding religion ibadi -0.012
+
+;------------------------------------------
+
+Trigger 0011_O_Build_hermit_anchorit
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = hermit_anchorit
+
+    FactionStanding factions { papal_states } -0.01
+    FactionStanding religion catholic -0.002
+    FactionStanding religion orthodox 0.001
+    FactionStanding religion oriental 0.001
+    FactionStanding religion islam -0.003
+    FactionStanding religion shia -0.003
+    FactionStanding religion ibadi -0.003
+
+;------------------------------------------
+Trigger 0012_O_Build_monast_anchorit
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = monast_anchorit
+
+    FactionStanding factions { papal_states } -0.02
+    FactionStanding religion catholic -0.005
+    FactionStanding religion orthodox 0.002
+    FactionStanding religion oriental 0.002
+    FactionStanding religion islam -0.006
+    FactionStanding religion shia -0.006
+    FactionStanding religion ibadi -0.006
+
+;------------------------------------------
+Trigger 0013_O_Build_abbey_anchorit
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = abbey_anchorit
+
+    FactionStanding factions { papal_states } -0.04
+    FactionStanding religion catholic -0.0075
+    FactionStanding religion orthodox 0.006
+    FactionStanding religion oriental 0.006
+    FactionStanding religion islam -0.012
+    FactionStanding religion shia -0.012
+    FactionStanding religion ibadi -0.012
+
+;------------------------------------------
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; BUILD RELIGIOUS STRUCTURE MUSLIM;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;*******************************************************************************
+;;;;;;;;;;;;;;;;;;;;;------------------------------------------
+Trigger 0001_M_Build_Small_Church
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = small_masjid
+
+    FactionStanding factions { papal_states } -0.02
+    FactionStanding religion catholic -0.001
+    FactionStanding religion orthodox -0.001
+    FactionStanding religion oriental -0.001
+    FactionStanding religion islam 0.005
+    FactionStanding religion shia 0.005
+    FactionStanding religion ibadi 0.005
+
+;------------------------------------------
+Trigger 0002_M_Build_Church
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = masjid
+
+    FactionStanding factions { papal_states } -0.04
+    FactionStanding religion catholic -0.002
+    FactionStanding religion orthodox -0.002
+    FactionStanding religion oriental -0.002
+    FactionStanding religion islam 0.0075
+    FactionStanding religion shia 0.0075
+    FactionStanding religion ibadi 0.0075
+
+;------------------------------------------
+Trigger 0003_M_Build_Abbey
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = minareted_masjid
+
+    FactionStanding factions { papal_states } -0.08
+    FactionStanding religion catholic -0.004
+    FactionStanding religion orthodox -0.004
+    FactionStanding religion oriental -0.004
+    FactionStanding religion islam 0.01
+    FactionStanding religion shia 0.01
+    FactionStanding religion ibadi 0.01
+
+;------------------------------------------
+Trigger 0004_M_Build_Cathedral
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = jama
+
+    FactionStanding factions { papal_states } -0.16
+    FactionStanding religion catholic -0.008
+    FactionStanding religion orthodox -0.008
+    FactionStanding religion oriental -0.008
+    FactionStanding religion islam 0.025
+    FactionStanding religion shia 0.025
+    FactionStanding religion ibadi 0.025
+
+;------------------------------------------
+Trigger 0005_M_Build_Huge_Cathedral
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = great_jama
+
+    FactionStanding factions { papal_states } -0.32
+    FactionStanding religion catholic -0.016
+    FactionStanding religion orthodox -0.016
+    FactionStanding religion oriental -0.016
+    FactionStanding religion islam 0.05
+    FactionStanding religion shia 0.05
+    FactionStanding religion ibadi 0.05
+
+
+;------------------------------------------
+Trigger 0006_M_Build_Small_Chapel
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = c_small_masjid
+    
+    FactionStanding factions { papal_states } -0.02
+    FactionStanding religion catholic -0.001
+    FactionStanding religion orthodox -0.001
+    FactionStanding religion oriental -0.001
+    FactionStanding religion islam 0.005
+    FactionStanding religion shia 0.005
+    FactionStanding religion ibadi 0.005
+
+
+;------------------------------------------
+Trigger 0007_M_Build_Chapel
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = c_masjid
+
+    FactionStanding factions { papal_states } -0.04
+    FactionStanding religion catholic -0.002
+    FactionStanding religion orthodox -0.002
+    FactionStanding religion oriental -0.002
+    FactionStanding religion islam 0.0075
+    FactionStanding religion shia 0.0075
+    FactionStanding religion ibadi 0.0075
+
+;------------------------------------------
+Trigger 0008_M_Build_hermit_sunnit
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = hermit_sunnit
+
+    FactionStanding factions { papal_states } -0.02
+    FactionStanding religion catholic -0.001
+    FactionStanding religion orthodox -0.001
+    FactionStanding religion oriental -0.001
+    FactionStanding religion islam 0.005
+    FactionStanding religion shia 0.005
+    FactionStanding religion ibadi 0.005
+
+;------------------------------------------
+Trigger 0009_M_Build_monast_sunnit
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = monast_sunnit
+
+    FactionStanding factions { papal_states } -0.04
+    FactionStanding religion catholic -0.002
+    FactionStanding religion orthodox -0.002
+    FactionStanding religion oriental -0.002
+    FactionStanding religion islam 0.0075
+    FactionStanding religion shia 0.0075
+    FactionStanding religion ibadi 0.0075
+
+;------------------------------------------
+Trigger 0010_M_Build_abbey_sunnit
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = abbey_sunnit
+
+    FactionStanding factions { papal_states } -0.08
+    FactionStanding religion catholic -0.004
+    FactionStanding religion orthodox -0.004
+    FactionStanding religion oriental -0.004
+    FactionStanding religion islam 0.01
+    FactionStanding religion shia 0.01
+    FactionStanding religion ibadi 0.01
+
+;------------------------------------------
+
+Trigger 0011_M_Build_hermit_sufi
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = hermit_sufi
+
+    FactionStanding factions { papal_states } -0.02
+    FactionStanding religion catholic -0.001
+    FactionStanding religion orthodox -0.001
+    FactionStanding religion oriental -0.001
+    FactionStanding religion islam 0.005
+    FactionStanding religion shia 0.005
+    FactionStanding religion ibadi 0.005
+
+;------------------------------------------
+Trigger 0012_M_Build_monast_sufi
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = monast_sufi
+
+    FactionStanding factions { papal_states } -0.04
+    FactionStanding religion catholic -0.002
+    FactionStanding religion orthodox -0.002
+    FactionStanding religion oriental -0.002
+    FactionStanding religion islam 0.0075
+    FactionStanding religion shia 0.0075
+    FactionStanding religion ibadi 0.0075
+
+;------------------------------------------
+Trigger 0013_M_Build_abbey_sufi
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = abbey_sufi
+
+    FactionStanding factions { papal_states } -0.08
+    FactionStanding religion catholic -0.004
+    FactionStanding religion orthodox -0.004
+    FactionStanding religion oriental -0.004
+    FactionStanding religion islam 0.01
+    FactionStanding religion shia 0.01
+    FactionStanding religion ibadi 0.01
+
+;------------------------------------------
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; BUILD RELIGIOUS STRUCTURE Judaism;;
+;;;;;;;;;;;;;;;;;;;;
+;------------------------------------------
+Trigger 0001_C_Build_Synagogue
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = synagogue
+
+    FactionStanding factions { papal_states } -0.02
+    FactionStanding religion catholic -0.001
+
+;------------------------------------------
+Trigger 0002_C_Build_M_Synagogue
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = m_synagogue
+
+    FactionStanding factions { papal_states } -0.04
+    FactionStanding religion catholic -0.002
+  
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; BUILD RELIGIOUS STRUCTURE Pagan;;
+;;;;;;;;;;;;;;;;;;;;
+;------------------------------------------
+Trigger 0001_C_Build_Temple_Velnias
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = temple_velnias
+
+    FactionStanding factions { papal_states teutonic_order } -0.02
+    FactionStanding religion catholic -0.001
+    FactionStanding religion orthodox -0.001
+    FactionStanding religion oriental -0.001
+    FactionStanding religion islam -0.001
+    FactionStanding religion shia -0.001
+    FactionStanding religion ibadi -0.001
+    FactionStanding religion pagan 0.005
+    FactionStanding religion tengriism 0.005
+
+;------------------------------------------
+Trigger 0002_C_Build_M_Temple_Velnias
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = m_temple_velnias
+
+    FactionStanding factions { papal_states teutonic_order } -0.04
+    FactionStanding religion catholic -0.002
+    FactionStanding religion orthodox -0.002
+    FactionStanding religion oriental -0.002
+    FactionStanding religion islam -0.002
+    FactionStanding religion shia -0.002
+    FactionStanding religion ibadi -0.002
+    FactionStanding religion pagan 0.0075
+    FactionStanding religion tengriism 0.0075
+
+;------------------------------------------
+Trigger 0002_C_Build_M_Temple_Velnias_2
+    WhenToTest BuildingCompleted
+
+    Condition SettlementBuildingFinished = gm_temple_velnias
+
+    FactionStanding factions { papal_states teutonic_order } -0.08
+    FactionStanding religion catholic -0.004
+    FactionStanding religion orthodox -0.004
+    FactionStanding religion oriental -0.004
+    FactionStanding religion islam -0.004
+    FactionStanding religion shia -0.004
+    FactionStanding religion ibadi -0.004
+    FactionStanding religion pagan 0.01
+    FactionStanding religion tengriism 0.01
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; DESTROY RELIGIOUS STRUCTURE ;;CATHOLICS;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;------------------------------------------
+Trigger 0001_C_Destroy_Small_Church
+ WhenToTest BuildingDestroyed
+
+    Condition BuildingName = small_church
+
+    FactionStanding factions { papal_states } -0.05
+    FactionStanding religion catholic -0.005
+    FactionStanding religion orthodox 0.001
+    FactionStanding religion oriental 0.001
+    FactionStanding religion islam 0.001
+    FactionStanding religion shia 0.001
+    FactionStanding religion ibadi 0.001
+
+;------------------------------------------
+Trigger 0002_C_Destroy_Church
+ WhenToTest BuildingDestroyed
+
+    Condition BuildingName = church
+
+    FactionStanding factions { papal_states } -0.075
+    FactionStanding religion catholic -0.008
+    FactionStanding religion orthodox 0.002
+    FactionStanding religion oriental 0.002
+    FactionStanding religion islam 0.002
+    FactionStanding religion shia 0.002
+    FactionStanding religion ibadi 0.002
+
+;------------------------------------------
+Trigger 0003_C_Destroy_Abbey
+ WhenToTest BuildingDestroyed
+
+    Condition BuildingName = abbey
+
+    FactionStanding factions { papal_states } -0.1
+    FactionStanding religion catholic -0.016
+    FactionStanding religion orthodox 0.004
+    FactionStanding religion oriental 0.004
+    FactionStanding religion islam 0.004
+    FactionStanding religion shia 0.004
+    FactionStanding religion ibadi 0.004
+
+;------------------------------------------
+Trigger 0004_C_Destroy_Cathedral
+ WhenToTest BuildingDestroyed
+
+    Condition BuildingName = cathedral
+
+    FactionStanding factions { papal_states } -0.125
+    FactionStanding religion catholic 0.032
+    FactionStanding religion orthodox 0.008
+    FactionStanding religion oriental 0.008
+    FactionStanding religion islam 0.008
+    FactionStanding religion shia 0.008
+    FactionStanding religion ibadi 0.008
+
+;------------------------------------------
+Trigger 0005_C_Destroy_Huge_Cathedral
+ WhenToTest BuildingDestroyed
+
+    Condition BuildingName = huge_cathedral
+
+    FactionStanding factions { papal_states } -0.2
+    FactionStanding religion catholic -0.064
+    FactionStanding religion orthodox 0.016
+    FactionStanding religion oriental 0.016
+    FactionStanding religion islam 0.016
+    FactionStanding religion shia 0.016
+    FactionStanding religion ibadi 0.016
+
+
+;------------------------------------------
+Trigger 0006_C_Destroy_Small_Chapel
+ WhenToTest BuildingDestroyed
+
+    Condition BuildingName = small_chapel
+    
+    FactionStanding factions { papal_states } -0.05
+    FactionStanding religion catholic -0.005
+    FactionStanding religion orthodox 0.001
+    FactionStanding religion oriental 0.001
+    FactionStanding religion islam 0.001
+    FactionStanding religion shia 0.001
+    FactionStanding religion ibadi 0.001
+
+
+;------------------------------------------
+Trigger 0007_C_Destroy_Chapel
+ WhenToTest BuildingDestroyed
+
+    Condition BuildingName = chapel
+
+    FactionStanding factions { papal_states } -0.075
+    FactionStanding religion catholic -0.008
+    FactionStanding religion orthodox 0.002
+    FactionStanding religion oriental 0.002
+    FactionStanding religion islam 0.002
+    FactionStanding religion shia 0.002
+    FactionStanding religion ibadi 0.002
+
+;------------------------------------------
+Trigger 0008_C_Destroy_hermit_dom
+    WhenToTest BuildingDestroyed
+
+    Condition BuildingName = hermit_dom
+
+    FactionStanding factions { papal_states } -0.04
+    FactionStanding religion catholic -0.001
+    FactionStanding religion orthodox 0.002
+    FactionStanding religion oriental 0.002
+    FactionStanding religion islam 0.006
+    FactionStanding religion shia 0.006
+    FactionStanding religion ibadi 0.006
+
+;------------------------------------------
+Trigger 0009_C_Destroy_monast_dom
+    WhenToTest BuildingDestroyed
+
+    Condition BuildingName = monast_dom
+
+    FactionStanding factions { papal_states } -0.08
+    FactionStanding religion catholic -0.002
+    FactionStanding religion orthodox 0.004
+    FactionStanding religion oriental 0.004
+    FactionStanding religion islam 0.012
+    FactionStanding religion shia 0.012
+    FactionStanding religion ibadi 0.012
+
+;------------------------------------------
+Trigger 0010_C_Destroy_abbey_dom
+    WhenToTest BuildingDestroyed
+
+    Condition BuildingName = abbey_dom
+
+    FactionStanding factions { papal_states } -0.12
+    FactionStanding religion catholic -0.004
+    FactionStanding religion orthodox 0.008
+    FactionStanding religion oriental 0.008
+    FactionStanding religion islam 0.024
+    FactionStanding religion shia 0.024
+    FactionStanding religion ibadi 0.024
+
+;------------------------------------------
+Trigger 0011_C_Destroy_hermit_franc
+    WhenToTest BuildingDestroyed
+
+    Condition BuildingName = hermit_franc
+
+    FactionStanding factions { papal_states } -0.02
+    FactionStanding religion catholic -0.001
+    FactionStanding religion orthodox 0.001
+    FactionStanding religion oriental 0.001
+    FactionStanding religion islam 0.003
+    FactionStanding religion shia 0.003
+    FactionStanding religion ibadi 0.003
+
+;------------------------------------------
+Trigger 0012_C_Destroy_monast_franc
+    WhenToTest BuildingDestroyed
+
+    Condition BuildingName = monast_franc
+
+    FactionStanding factions { papal_states } -0.04
+    FactionStanding religion catholic -0.002
+    FactionStanding religion orthodox 0.002
+    FactionStanding religion oriental 0.002
+    FactionStanding religion islam 0.006
+    FactionStanding religion shia 0.006
+    FactionStanding religion ibadi 0.006
+
+;------------------------------------------
+Trigger 0013_C_Destroy_abbey_franc
+    WhenToTest BuildingDestroyed
+
+    Condition BuildingName = abbey_franc
+
+    FactionStanding factions { papal_states } -0.08
+    FactionStanding religion catholic -0.004
+    FactionStanding religion orthodox 0.004
+    FactionStanding religion oriental 0.004
+    FactionStanding religion islam 0.012
+    FactionStanding religion shia 0.012
+    FactionStanding religion ibadi 0.012
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;DESTROY RELIGIOUS STRUCTURE ORTHODOX	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;************************************************************************
+;;;;;;;;;;;;;;;;;;;;;------------------------------------------
+Trigger 0001_O_Destroy_Small_Church
+ WhenToTest BuildingDestroyed
+
+    Condition BuildingName = small_church_o
+
+    FactionStanding factions { papal_states } 0.01
+    FactionStanding religion catholic 0.002
+    FactionStanding religion orthodox -0.002
+    FactionStanding religion oriental -0.002
+    FactionStanding religion islam 0.002
+    FactionStanding religion shia 0.002
+    FactionStanding religion ibadi 0.002
+
+;------------------------------------------
+Trigger 0002_O_Destroy_Church
+ WhenToTest BuildingDestroyed
+
+    Condition BuildingName = church_o
+
+    FactionStanding factions { papal_states } 0.02
+    FactionStanding religion catholic 0.004
+    FactionStanding religion orthodox -0.004
+    FactionStanding religion oriental -0.004
+    FactionStanding religion islam 0.004
+    FactionStanding religion shia 0.004
+    FactionStanding religion ibadi 0.004
+
+;------------------------------------------
+Trigger 0003_O_Destroy_Abbey
+ WhenToTest BuildingDestroyed
+
+    Condition BuildingName = abbey_o
+
+    FactionStanding factions { papal_states } 0.04
+    FactionStanding religion catholic 0.008
+    FactionStanding religion orthodox -0.008
+    FactionStanding religion oriental -0.008
+    FactionStanding religion islam 0.008
+    FactionStanding religion shia 0.008
+    FactionStanding religion ibadi 0.008
+
+;------------------------------------------
+Trigger 0004_O_Destroy_Cathedral
+ WhenToTest BuildingDestroyed
+
+    Condition BuildingName = cathedral_o
+
+    FactionStanding factions { papal_states } 0.08
+    FactionStanding religion catholic 0.016
+    FactionStanding religion orthodox -0.016
+    FactionStanding religion oriental -0.016
+    FactionStanding religion islam 0.016
+    FactionStanding religion shia 0.016
+    FactionStanding religion ibadi 0.016
+
+;------------------------------------------
+Trigger 0005_O_Destroy_Huge_Cathedral
+ WhenToTest BuildingDestroyed
+
+    Condition BuildingName = huge_cathedral_o
+
+    FactionStanding factions { papal_states } 0.16
+    FactionStanding religion catholic 0.032
+    FactionStanding religion orthodox -0.032
+    FactionStanding religion oriental -0.032
+    FactionStanding religion islam 0.032
+    FactionStanding religion shia 0.032
+    FactionStanding religion ibadi 0.032
+
+;------------------------------------------
+Trigger 0006_O_Destroy_Small_Chapel
+ WhenToTest BuildingDestroyed
+
+    Condition BuildingName = small_chapel_o
+    
+    FactionStanding factions { papal_states } 0.01
+    FactionStanding religion catholic 0.002
+    FactionStanding religion orthodox -0.002
+    FactionStanding religion oriental -0.002
+    FactionStanding religion islam 0.002
+    FactionStanding religion shia 0.002
+    FactionStanding religion ibadi 0.002
+
+;------------------------------------------
+Trigger 0007_O_Destroy_Chapel
+ WhenToTest BuildingDestroyed
+
+    Condition BuildingName = chapel_o
+
+    FactionStanding factions { papal_states } 0.02
+    FactionStanding religion catholic 0.004
+    FactionStanding religion orthodox -0.004
+    FactionStanding religion oriental -0.004
+    FactionStanding religion islam 0.004
+    FactionStanding religion shia 0.004
+    FactionStanding religion ibadi 0.004
+
+;------------------------------------------
+
+Trigger 0008_O_Destroy_hermit_cenobit
+    WhenToTest BuildingDestroyed
+
+    Condition BuildingName = hermit_cenobit
+
+    FactionStanding factions { papal_states } 0.01
+    FactionStanding religion catholic 0.002
+    FactionStanding religion orthodox -0.001
+    FactionStanding religion oriental -0.001
+    FactionStanding religion islam 0.003
+    FactionStanding religion shia 0.003
+    FactionStanding religion ibadi 0.003
+
+;------------------------------------------
+Trigger 0009_O_Destroy_monast_cenobit
+    WhenToTest BuildingDestroyed
+
+    Condition BuildingName = monast_cenobit
+
+    FactionStanding factions { papal_states } 0.02
+    FactionStanding religion catholic 0.005
+    FactionStanding religion orthodox -0.002
+    FactionStanding religion oriental -0.002
+    FactionStanding religion islam 0.006
+    FactionStanding religion shia 0.006
+    FactionStanding religion ibadi 0.006
+
+;------------------------------------------
+Trigger 0010_O_Destroy_abbey_cenobit
+    WhenToTest BuildingDestroyed
+
+    Condition BuildingName = abbey_cenobit
+
+    FactionStanding factions { papal_states } 0.04
+    FactionStanding religion catholic 0.0075
+    FactionStanding religion orthodox -0.006
+    FactionStanding religion oriental -0.006
+    FactionStanding religion islam 0.012
+    FactionStanding religion shia 0.012
+    FactionStanding religion ibadi 0.012
+
+;------------------------------------------
+
+Trigger 0011_O_Destroy_hermit_anchorit
+    WhenToTest BuildingDestroyed
+
+    Condition BuildingName = hermit_anchorit
+
+    FactionStanding factions { papal_states } 0.01
+    FactionStanding religion catholic 0.002
+    FactionStanding religion orthodox -0.001
+    FactionStanding religion oriental -0.001
+    FactionStanding religion islam 0.003
+    FactionStanding religion shia 0.003
+    FactionStanding religion ibadi 0.003
+
+;------------------------------------------
+Trigger 0012_O_Destroy_monast_anchorit
+    WhenToTest BuildingDestroyed
+
+    Condition BuildingName = monast_anchorit
+
+    FactionStanding factions { papal_states } 0.02
+    FactionStanding religion catholic 0.005
+    FactionStanding religion orthodox -0.002
+    FactionStanding religion oriental -0.002
+    FactionStanding religion islam 0.006
+    FactionStanding religion shia 0.006
+    FactionStanding religion ibadi 0.006
+
+;------------------------------------------
+Trigger 0013_O_Destroy_abbey_anchorit
+    WhenToTest BuildingDestroyed
+
+    Condition BuildingName = abbey_anchorit
+
+    FactionStanding factions { papal_states } 0.04
+    FactionStanding religion catholic 0.0075
+    FactionStanding religion orthodox -0.006
+    FactionStanding religion oriental -0.006
+    FactionStanding religion islam 0.012
+    FactionStanding religion shia 0.012
+    FactionStanding religion ibadi 0.012
+
+;------------------------------------------
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; DESTROY RELIGIOUS STRUCTURE MUSLIM;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;************************************************************************************
+;;;;;;;;;;;;;;;;;;;;;------------------------------------------
+Trigger 0001_M_Destroy_Small_Church
+ WhenToTest BuildingDestroyed
+
+    Condition BuildingName = small_masjid
+
+    FactionStanding factions { papal_states } 0.02
+    FactionStanding religion catholic 0.001
+    FactionStanding religion orthodox 0.001
+    FactionStanding religion oriental 0.001
+    FactionStanding religion islam -0.003
+    FactionStanding religion shia -0.003
+    FactionStanding religion ibadi -0.003
+
+;------------------------------------------
+Trigger 0002_M_Destroy_Church
+ WhenToTest BuildingDestroyed
+
+    Condition BuildingName = masjid
+
+    FactionStanding factions { papal_states } 0.04
+    FactionStanding religion catholic 0.002
+    FactionStanding religion orthodox 0.002
+    FactionStanding religion oriental 0.002
+    FactionStanding religion islam -0.006
+    FactionStanding religion shia -0.006
+    FactionStanding religion ibadi -0.006
+
+;------------------------------------------
+Trigger 0003_M_Destroy_Abbey
+ WhenToTest BuildingDestroyed
+
+    Condition BuildingName = minareted_masjid
+
+    FactionStanding factions { papal_states } 0.08
+    FactionStanding religion catholic 0.004
+    FactionStanding religion orthodox 0.004
+    FactionStanding religion oriental 0.004
+    FactionStanding religion islam -0.015
+    FactionStanding religion shia -0.015
+    FactionStanding religion ibadi -0.015
+
+;------------------------------------------
+Trigger 0004_M_Destroy_Cathedral
+ WhenToTest BuildingDestroyed
+
+    Condition BuildingName = jama
+
+    FactionStanding factions { papal_states } 0.16
+    FactionStanding religion catholic 0.008
+    FactionStanding religion orthodox 0.008
+    FactionStanding religion oriental 0.008
+    FactionStanding religion islam -0.032
+    FactionStanding religion shia -0.032
+    FactionStanding religion ibadi -0.032
+
+;------------------------------------------
+Trigger 0005_M_Destroy_Huge_Cathedral
+ WhenToTest BuildingDestroyed
+
+    Condition BuildingName = great_jama
+
+    FactionStanding factions { papal_states } 0.32
+    FactionStanding religion catholic 0.016
+    FactionStanding religion orthodox 0.016
+    FactionStanding religion oriental 0.016
+    FactionStanding religion islam -0.075
+    FactionStanding religion shia -0.075
+    FactionStanding religion ibadi -0.075
+
+
+;------------------------------------------
+Trigger 0006_M_Destroy_Small_Chapel
+ WhenToTest BuildingDestroyed
+
+    Condition BuildingName = c_small_masjid
+    
+    FactionStanding factions { papal_states } 0.02
+    FactionStanding religion catholic 0.001
+    FactionStanding religion orthodox 0.001
+    FactionStanding religion oriental 0.001
+    FactionStanding religion islam -0.005
+    FactionStanding religion shia -0.005
+    FactionStanding religion ibadi -0.005
+
+
+;------------------------------------------
+Trigger 0007_M_Destroy_Chapel
+ WhenToTest BuildingDestroyed
+
+    Condition BuildingName = c_masjid
+
+    FactionStanding factions { papal_states } 0.04
+    FactionStanding religion catholic 0.002
+    FactionStanding religion orthodox 0.002
+    FactionStanding religion oriental 0.002
+    FactionStanding religion islam -0.015
+    FactionStanding religion shia -0.015
+    FactionStanding religion ibadi -0.015
+
+;------------------------------------------
+Trigger 0008_M_Destroy_hermit_sunnit
+    WhenToTest BuildingDestroyed
+
+    Condition BuildingName = hermit_sunnit
+
+    FactionStanding factions { papal_states } 0.02
+    FactionStanding religion catholic 0.001
+    FactionStanding religion orthodox 0.001
+    FactionStanding religion oriental 0.001
+    FactionStanding religion islam -0.005
+    FactionStanding religion shia -0.005
+    FactionStanding religion ibadi -0.005
+
+;------------------------------------------
+Trigger 0009_M_Destroy_monast_sunnit
+    WhenToTest BuildingDestroyed
+
+    Condition BuildingName = monast_sunnit
+
+    FactionStanding factions { papal_states } 0.04
+    FactionStanding religion catholic 0.002
+    FactionStanding religion orthodox 0.002
+    FactionStanding religion oriental 0.002
+    FactionStanding religion islam -0.0075
+    FactionStanding religion shia -0.0075
+    FactionStanding religion ibadi -0.0075
+
+;------------------------------------------
+Trigger 0010_M_Destroy_abbey_sunnit
+    WhenToTest BuildingDestroyed
+
+    Condition BuildingName = abbey_sunnit
+
+    FactionStanding factions { papal_states } 0.08
+    FactionStanding religion catholic 0.004
+    FactionStanding religion orthodox 0.004
+    FactionStanding religion oriental 0.004
+    FactionStanding religion islam -0.01
+    FactionStanding religion shia -0.01
+    FactionStanding religion ibadi -0.01
+
+;------------------------------------------
+
+Trigger 0011_M_Destroy_hermit_sufi
+    WhenToTest BuildingDestroyed
+
+    Condition BuildingName = hermit_sufi
+
+    FactionStanding factions { papal_states } 0.02
+    FactionStanding religion catholic 0.001
+    FactionStanding religion orthodox 0.001
+    FactionStanding religion oriental 0.001
+    FactionStanding religion islam -0.005
+    FactionStanding religion shia -0.005
+    FactionStanding religion ibadi -0.005
+
+;------------------------------------------
+Trigger 0012_M_Destroy_monast_sufi
+    WhenToTest BuildingDestroyed
+
+    Condition BuildingName = monast_sufi
+
+    FactionStanding factions { papal_states } 0.04
+    FactionStanding religion catholic 0.002
+    FactionStanding religion orthodox 0.002
+    FactionStanding religion oriental 0.002
+    FactionStanding religion islam -0.0075
+    FactionStanding religion shia -0.0075
+    FactionStanding religion ibadi -0.0075
+
+;------------------------------------------
+Trigger 0013_M_Destroy_abbey_sufi
+    WhenToTest BuildingDestroyed
+
+    Condition BuildingName = abbey_sufi
+
+    FactionStanding factions { papal_states } 0.08
+    FactionStanding religion catholic 0.004
+    FactionStanding religion orthodox 0.004
+    FactionStanding religion oriental 0.004
+    FactionStanding religion islam -0.01
+    FactionStanding religion shia -0.01
+    FactionStanding religion ibadi -0.01
+
+;------------------------------------------
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Destroy RELIGIOUS STRUCTURE Judaism;;
+;;;;;;;;;;;;;;;;;;;;
+;------------------------------------------
+Trigger 0001_C_Destroy_Synagogue
+    WhenToTest BuildingDestroyed
+
+    Condition BuildingName = synagogue
+
+    FactionStanding factions { papal_states } 0.02
+    FactionStanding religion catholic 0.001
+
+;------------------------------------------
+Trigger 0002_C_Destroy_M_Synagogue
+    WhenToTest BuildingDestroyed
+
+    Condition BuildingName = m_synagogue
+
+    FactionStanding factions { papal_states } 0.04
+    FactionStanding religion catholic 0.002
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Destroy RELIGIOUS STRUCTURE Pagan;;
+;;;;;;;;;;;;;;;;;;;;
+;------------------------------------------
+Trigger 0001_C_Destroy_Temple_Velnias
+    WhenToTest BuildingDestroyed
+
+    Condition BuildingName = temple_velnias
+
+    FactionStanding factions { papal_states teutonic_order } 0.02
+    FactionStanding religion catholic 0.001
+    FactionStanding religion orthodox 0.001
+    FactionStanding religion oriental 0.001
+    FactionStanding religion islam 0.001
+    FactionStanding religion shia 0.001
+    FactionStanding religion ibadi 0.001
+    FactionStanding religion pagan -0.005
+    FactionStanding religion tengriism -0.005
+
+;------------------------------------------
+Trigger 0002_C_Destroy_M_Temple_Velnias
+    WhenToTest BuildingDestroyed
+
+    Condition BuildingName = m_temple_velnias
+
+    FactionStanding factions { papal_states teutonic_order } 0.04
+    FactionStanding religion catholic 0.002
+    FactionStanding religion orthodox 0.002
+    FactionStanding religion oriental 0.002
+    FactionStanding religion islam 0.002
+    FactionStanding religion shia 0.002
+    FactionStanding religion ibadi 0.002
+    FactionStanding religion pagan -0.0075
+    FactionStanding religion tengriism -0.0075
+
+;------------------------------------------
+Trigger 0002_C_Destroy_M_Temple_Velnias_2
+    WhenToTest BuildingDestroyed
+
+    Condition BuildingName = gm_temple_velnias
+
+    FactionStanding factions { papal_states teutonic_order } 0.08
+    FactionStanding religion catholic 0.004
+    FactionStanding religion orthodox 0.004
+    FactionStanding religion oriental 0.004
+    FactionStanding religion islam 0.004
+    FactionStanding religion shia 0.004
+    FactionStanding religion ibadi 0.004
+    FactionStanding religion pagan -0.01
+    FactionStanding religion tengriism -0.01
+
+
+
+;
+;;;; TBD buildings destroyed in battle
+
+
+;;;;;;;;;;;;;;
+;; CRUSADES ;;
+;;;;;;;;;;;;;;
+
+;------------------------------------------
+Trigger 0050_P_General_Arrives_Crusade_Target
+    WhenToTest GeneralArrivesCrusadeTargetRegion
+
+    Condition IsCrusade
+
+    FactionStanding factions { papal_states } 0.06
+    FactionStanding factions { papal_states } per_unit 0.007
+    FactionStanding target_faction per_unit -0.004
+    FactionStanding target_allies -0.01
+    FactionStanding target_enemies 0.01
+
+;------------------------------------------
+Trigger 0051_P_Heir_Arrives_Crusade_Target
+    WhenToTest GeneralArrivesCrusadeTargetRegion
+
+    Condition IsCrusade
+              and IsFactionHeir
+
+    FactionStanding factions { papal_states } 0.1
+
+;------------------------------------------
+Trigger 0052_P_King_Arrives_Crusade_Target
+    WhenToTest GeneralArrivesCrusadeTargetRegion
+
+    Condition IsCrusade
+              and IsFactionLeader
+
+    FactionStanding factions { papal_states } 0.2
+
+;------------------------------------------
+Trigger 0053_P_General_Takes_Crusade_Target
+    WhenToTest GeneralTakesCrusadeTarget
+
+    Condition IsCrusade
+
+    FactionStanding factions { papal_states } 0.3
+    FactionStanding target_faction per_unit -0.0025
+    FactionStanding target_allies -0.012
+    FactionStanding target_enemies 0.01
+
+;------------------------------------------
+Trigger 0054_P_Heir_Takes_Crusade_Target
+    WhenToTest GeneralTakesCrusadeTarget
+
+    Condition IsCrusade
+              and IsFactionHeir
+
+    FactionStanding factions { papal_states } 0.4
+
+;------------------------------------------
+Trigger 0055_P_King_Takes_Crusade_Target
+    WhenToTest GeneralTakesCrusadeTarget
+
+    Condition IsCrusade
+              and IsFactionLeader
+
+    FactionStanding factions { papal_states } 0.5
+
+;------------------------------------------
+Trigger 0057_P_Character_Attacks_Crusading_General
+    WhenToTest CharacterAttacksCrusadingGeneral
+
+    Condition IsTargetOnCrusade
+		  and FactionReligion catholic
+		  and not IsCrusadeTargetFaction
+
+    FactionStanding factions { papal_states teutonic_order } -0.4
+
+;------------------------------------------
+Trigger 0058_P_Crusade_Attacks_Orthodox_General
+	WhenToTest GeneralAssaultsGeneral
+	
+	Condition IsOnCrusade
+			  and TargetFactionReligion orthodox
+	
+	FactionStanding factions { papal_states teutonic_order } -0.2
+
+;------------------------------------------
+Trigger 0058_P_Crusade_Attacks_Orthodox_General_Oriental
+	WhenToTest GeneralAssaultsGeneral
+	
+	Condition IsOnCrusade
+			  and TargetFactionReligion oriental
+	
+	FactionStanding factions { papal_states teutonic_order } -0.2
+
+;------------------------------------------
+Trigger 0059_P_Crusade_Attacks_Orthodox_Residence
+	WhenToTest GeneralAssaultsResidence
+	
+	Condition IsOnCrusade
+			  and TargetFactionReligion orthodox
+	
+	FactionStanding factions { papal_states } -0.2
+
+
+;;;;;;;;;;;;;;
+;; jihad ;;
+;;;;;;;;;;;;;;
+
+;------------------------------------------
+Trigger 0059_P_Crusade_Attacks_Orthodox_Residence_Oriental
+	WhenToTest GeneralAssaultsResidence
+	
+	Condition IsOnCrusade
+			  and TargetFactionReligion oriental
+	
+	FactionStanding factions { papal_states } -0.2
+
+
+;;;;;;;;;;;;;;
+;; jihad ;;
+;;;;;;;;;;;;;;
+
+;------------------------------------------
+Trigger 0050_P_General_Arrives_Jihad_Target
+    WhenToTest GeneralArrivesCrusadeTargetRegion
+
+    Condition IsJihad
+	and TargetFactionReligion catholic
+
+    FactionStanding factions { papal_states } 0.06
+    FactionStanding factions { papal_states } per_unit 0.007
+    FactionStanding target_faction per_unit -0.004
+    FactionStanding target_allies -0.01
+    FactionStanding target_enemies 0.01
+
+;------------------------------------------
+Trigger 0051_P_Heir_Arrives_Jihad_Target
+    WhenToTest GeneralArrivesCrusadeTargetRegion
+
+    Condition IsJihad
+        and IsFactionHeir
+	and TargetFactionReligion catholic
+
+    FactionStanding factions { papal_states } 0.1
+
+;------------------------------------------
+Trigger 0052_P_King_Arrives_Jihad_Target
+    WhenToTest GeneralArrivesCrusadeTargetRegion
+
+    Condition IsJihad
+	and IsFactionLeader
+	and TargetFactionReligion catholic
+
+    FactionStanding factions { papal_states } 0.2
+
+;------------------------------------------
+Trigger 0053_P_General_Takes_Jihad_Target
+    WhenToTest GeneralTakesCrusadeTarget
+
+    Condition IsJihad
+	and TargetFactionReligion catholic
+
+    FactionStanding factions { papal_states } 0.3
+    FactionStanding target_faction per_unit -0.0025
+    FactionStanding target_allies -0.012
+    FactionStanding target_enemies 0.01
+
+;------------------------------------------
+Trigger 0054_P_Heir_Takes_Jihad_Target
+    WhenToTest GeneralTakesCrusadeTarget
+
+    Condition IsJihad
+        and IsFactionHeir
+	and TargetFactionReligion catholic
+
+    FactionStanding factions { papal_states } 0.4
+
+;------------------------------------------
+Trigger 0055_P_King_Takes_Jihad_Target
+    WhenToTest GeneralTakesCrusadeTarget
+
+    Condition IsJihad
+        and IsFactionLeader
+	and TargetFactionReligion catholic
+
+    FactionStanding factions { papal_states } 0.5
+
+;------------------------------------------
+Trigger 0057_P_Character_Attacks_Jihading_General
+    WhenToTest CharacterAttacksCrusadingGeneral
+
+    Condition IsTargetOnJihad
+		  and FactionReligion catholic
+		  and not IsJihadTargetFaction
+
+    FactionStanding factions { papal_states teutonic_order } 0.4
+
+;------------------------------------------
+Trigger 0058_P_Jihad_Attacks_Orthodox_General
+	WhenToTest GeneralAssaultsGeneral
+	
+	Condition IsOnJihad
+			  and TargetFactionReligion orthodox
+	
+	FactionStanding factions { papal_states teutonic_order } 0.2
+
+	
+;;;;;;;;;;;;;;;;
+;; CHARACTERS ;;
+;;;;;;;;;;;;;;;;
+
+;------------------------------------------
+Trigger 0058_P_Jihad_Attacks_Orthodox_General_Oriental
+	WhenToTest GeneralAssaultsGeneral
+	
+	Condition IsOnJihad
+			  and TargetFactionReligion oriental
+	
+	FactionStanding factions { papal_states teutonic_order } 0.2
+
+	
+;;;;;;;;;;;;;;;;
+;; CHARACTERS ;;
+;;;;;;;;;;;;;;;;
+
+;------------------------------------------
+Trigger 0030_P_Recruit_Priest_Papal
+    WhenToTest AgentCreated
+
+    Condition TrainedAgentType = priest
+        and FactionReligion catholic
+
+    FactionStanding factions { papal_states } 0.02
+
+;------------------------------------------
+Trigger 0031_P_Faction_Excommunicated
+    WhenToTest FactionExcommunicated
+
+    FactionStanding factions { papal_states } -0.6
+    FactionStanding religion catholic -0.2
+    FactionStanding global -0.2
+
+
+
+;;;;;;;;;;;;;;
+;; MISSIONS ;;
+;;;;;;;;;;;;;;
+
+;------------------------------------------
+Trigger 0100_Success_Pope_Min_Reward_Only
+    WhenToTest LeaderMissionSuccess
+
+    Condition PaybackID pope_min_reward_only
+	
+    FactionStanding factions { papal_states } 0.1
+
+;------------------------------------------
+Trigger 0101_Success_Pope_Min_Penalty_Min_Reward
+    WhenToTest LeaderMissionSuccess
+
+    Condition PaybackID pope_min_penalty_min_reward
+	
+    FactionStanding factions { papal_states } 0.1
+
+;------------------------------------------
+Trigger 0102_Success_Pope_Mod_Penalty_Min_Reward
+    WhenToTest LeaderMissionSuccess
+
+    Condition PaybackID pope_mod_penalty_min_reward
+	
+    FactionStanding factions { papal_states } 0.1
+
+;------------------------------------------
+Trigger 0103_Success_Pope_Rome_Min_Penalty_Min_Reward
+    WhenToTest LeaderMissionSuccess
+
+    Condition PaybackID pope_rome_min_penalty_min_reward
+
+    FactionStanding factions { papal_states } 0.1
+
+;------------------------------------------
+Trigger 0104_Success_Pope_Cardinal_Mod_Penalty_Min_Reward
+    WhenToTest LeaderMissionSuccess
+
+    Condition PaybackID pope_cardinal_mod_penalty_min_reward
+
+    FactionStanding factions { papal_states } 0.1
+
+;------------------------------------------
+Trigger 0104_Success_Pope_Cardinal_Min_Penalty_Min_Reward
+    WhenToTest LeaderMissionSuccess
+
+    Condition PaybackID pope_cardinal_min_penalty_min_reward
+
+    FactionStanding factions { papal_states } 0.1
+
+;------------------------------------------
+Trigger 0105_Success_Pope_Mod_Reward_Only
+    WhenToTest LeaderMissionSuccess
+
+    Condition PaybackID pope_mod_reward_only
+
+    FactionStanding factions { papal_states } 0.2
+
+;------------------------------------------
+Trigger 0106_Success_Pope_Min_Penalty_Mod_Reward
+    WhenToTest LeaderMissionSuccess
+
+    Condition PaybackID pope_min_penalty_mod_reward
+
+    FactionStanding factions { papal_states } 0.2
+
+;------------------------------------------
+Trigger 0107_Success_Pope_Rome_Min_Penalty_Mod_Reward
+    WhenToTest LeaderMissionSuccess
+
+    Condition PaybackID pope_rome_min_penalty_mod_reward
+
+    FactionStanding factions { papal_states } 0.2
+
+;------------------------------------------
+Trigger 0108_Success_Pope_Cardinal_Min_Penalty_Mod_Reward
+    WhenToTest LeaderMissionSuccess
+
+    Condition PaybackID pope_cardinal_min_penalty_mod_reward
+
+    FactionStanding factions { papal_states } 0.2
+
+;------------------------------------------
+Trigger 0109_Success_Pope_Cardinal_Mod_Reward_Only
+    WhenToTest LeaderMissionSuccess
+
+    Condition PaybackID pope_cardinal_mod_reward_only
+
+    FactionStanding factions { papal_states } 0.2
+
+;------------------------------------------
+Trigger 0110_Success_Pope_Major_Reward_Only
+    WhenToTest LeaderMissionSuccess
+
+    Condition PaybackID pope_major_reward_only
+
+    FactionStanding factions { papal_states } 0.3
+
+;------------------------------------------
+Trigger 0111_Success_Pope_Rome_Min_Penalty_Major_Reward
+    WhenToTest LeaderMissionSuccess
+
+    Condition PaybackID pope_rome_min_penalty_major_reward
+
+    FactionStanding factions { papal_states } 0.3
+
+;------------------------------------------
+Trigger 0112_Success_Pope_Cardinal_Major_Reward_Only
+    WhenToTest LeaderMissionSuccess
+
+    Condition PaybackID pope_cardinal_major_reward_only
+
+    FactionStanding factions { papal_states } 0.3
+
+;------------------------------------------
+Trigger 0113_Success_Pope_Cardinal_Min_Penalty_Major_Reward
+    WhenToTest LeaderMissionSuccess
+
+    Condition PaybackID pope_cardinal_min_penalty_major_reward
+
+    FactionStanding factions { papal_states } 0.3
+
+;------------------------------------------
+Trigger 0120_Fail_Pope_Min_Penalty_Only
+    WhenToTest LeaderMissionFailed
+
+    Condition PaybackID pope_min_penalty_only
+
+    FactionStanding factions { papal_states } -0.1
+
+;------------------------------------------
+Trigger 0121_Fail_Pope_Min_Penalty_Min_Reward
+    WhenToTest LeaderMissionFailed
+
+    Condition PaybackID pope_min_penalty_min_reward
+
+    FactionStanding factions { papal_states } -0.1
+
+;------------------------------------------
+Trigger 0122_Fail_Pope_Min_Penalty_Mod_Reward
+    WhenToTest LeaderMissionFailed
+
+    Condition PaybackID pope_min_penalty_mod_reward
+
+    FactionStanding factions { papal_states } -0.1
+
+;------------------------------------------
+Trigger 0123_Fail_Pope_Rome_Min_Penalty_Only
+    WhenToTest LeaderMissionFailed
+
+    Condition PaybackID pope_rome_min_penalty_only
+
+    FactionStanding factions { papal_states } -0.1
+
+;------------------------------------------
+Trigger 0124_Fail_Pope_Rome_Min_Penalty_Min_Reward
+    WhenToTest LeaderMissionFailed
+
+    Condition PaybackID pope_rome_min_penalty_min_reward
+
+    FactionStanding factions { papal_states } -0.1
+
+;------------------------------------------
+Trigger 0125_Fail_Pope_Rome_Min_Penalty_Mod_Reward
+    WhenToTest LeaderMissionFailed
+
+    Condition PaybackID pope_rome_min_penalty_mod_reward
+
+    FactionStanding factions { papal_states } -0.1
+
+;------------------------------------------
+Trigger 0126_Fail_Pope_Rome_Min_Penalty_Major_Reward
+    WhenToTest LeaderMissionFailed
+
+    Condition PaybackID pope_rome_min_penalty_major_reward
+
+    FactionStanding factions { papal_states } -0.1
+
+;------------------------------------------
+Trigger 0127_Fail_Pope_Cardinal_Min_Penalty_Min_Reward
+    WhenToTest LeaderMissionFailed
+
+    Condition PaybackID pope_cardinal_min_penalty_min_reward
+
+    FactionStanding factions { papal_states } -0.1
+
+;------------------------------------------
+Trigger 0128_Fail_Pope_Cardinal_Min_Penalty_Only
+    WhenToTest LeaderMissionFailed
+
+    Condition PaybackID pope_cardinal_min_penalty_only
+
+    FactionStanding factions { papal_states } -0.1
+
+;------------------------------------------
+Trigger 0129_Fail_Pope_Cardinal_Min_Penalty_Mod_Reward
+    WhenToTest LeaderMissionFailed
+
+    Condition PaybackID pope_cardinal_min_penalty_mod_reward
+
+    FactionStanding factions { papal_states } -0.1
+
+;------------------------------------------
+Trigger 0130_Fail_Pope_Cardinal_Min_Penalty_Major_Reward
+    WhenToTest LeaderMissionFailed
+
+    Condition PaybackID pope_cardinal_min_penalty_major_reward
+
+    FactionStanding factions { papal_states } -0.1
+
+;------------------------------------------
+Trigger 0131_Fail_Pope_Mod_Penalty_Only
+    WhenToTest LeaderMissionFailed
+
+    Condition PaybackID pope_mod_penalty_only
+
+    FactionStanding factions { papal_states } -0.2
+
+;------------------------------------------
+Trigger 0132_Fail_Pope_Mod_Penalty_Min_Reward
+    WhenToTest LeaderMissionFailed
+
+    Condition PaybackID pope_mod_penalty_min_reward
+
+    FactionStanding factions { papal_states } -0.2
+
+;------------------------------------------
+Trigger 0133_Fail_Pope_Rome_Mod_Penalty_Only
+    WhenToTest LeaderMissionFailed
+
+    Condition PaybackID pope_rome_mod_penalty_only
+
+    FactionStanding factions { papal_states } -0.2
+
+;------------------------------------------
+Trigger 0134_Fail_Pope_Cardinal_Mod_Penalty_Only
+    WhenToTest LeaderMissionFailed
+
+    Condition PaybackID pope_cardinal_mod_penalty_only
+
+    FactionStanding factions { papal_states } -0.2
+
+;------------------------------------------
+Trigger 0135_Fail_Pope_Cardinal_Mod_Penalty_Min_Reward
+    WhenToTest LeaderMissionFailed
+
+    Condition PaybackID pope_cardinal_mod_penalty_min_reward
+
+    FactionStanding factions { papal_states } -0.2
+
+;------------------------------------------
+Trigger 0136_Fail_Pope_Major_Penalty_Only
+    WhenToTest LeaderMissionFailed
+
+    Condition PaybackID pope_major_penalty_only
+
+    FactionStanding factions { papal_states } -0.3
+
+;------------------------------------------
+Trigger 0137_Fail_Pope_Rome_Major_Penalty_Only
+    WhenToTest LeaderMissionFailed
+
+    Condition PaybackID pope_rome_major_penalty_only
+
+    FactionStanding factions { papal_states } -0.3
+
+    
+
+;;;;;;;;;;;;;;;
+;; DIPLOMACY ;;
+;;;;;;;;;;;;;;;
+
+
+;------------------------------------------
+Trigger 0033_P_Give_Money
+    WhenToTest GiveMoney
+
+    Condition  TargetFactionType papal_states
+	  and  DiplomaticStanceFromFaction papal_states < AtWar
+
+    FactionStanding factions { papal_states } amount 100 0.001
+
+;------------------------------------------
+Trigger 0034_P_Give_Settlement
+    WhenToTest GiveSettlement
+
+    Condition  TargetFactionType papal_states
+	  and  DiplomaticStanceFromFaction papal_states < AtWar
+
+    FactionStanding factions { papal_states } income 1000 0.1
+
+;------------------------------------------
+Trigger 0035_P_Give_Rome
+    WhenToTest GiveSettlement
+
+    Condition  TargetFactionType papal_states
+          and  SettlementName Rome
+	  and  DiplomaticStanceFromFaction papal_states < AtWar
+
+    FactionStanding factions { papal_states } 1.0
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; CARDINALS AND ELECTIONS ;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+;------------------------------------------
+Trigger 0040_P_Cardinal_Promoted
+    WhenToTest CardinalPromoted
+
+    FactionStanding factions { papal_states } 0.1
+
+;------------------------------------------
+Trigger 0041_P_Cardinal_Removed
+    WhenToTest CardinalRemoved
+
+    FactionStanding factions { papal_states } -0.1
+
+;------------------------------------------
+Trigger 0042_P_Own_Pope_Elected
+    WhenToTest PopeElected
+
+    Condition FactionEqualsTarget
+
+    FactionStanding factions { papal_states } 0.4
+    FactionStanding religion catholic 0.2
+    FactionStanding global 0.4
+
+;------------------------------------------
+Trigger 0043_P_Allied_Pope_Elected
+    WhenToTest PopeElected
+
+    Condition DiplomaticStanceWithNewPope = Allied
+          and not FactionEqualsTarget
+
+    FactionStanding factions { papal_states } 0.2
+
+;------------------------------------------
+Trigger 0044_P_At_War_Pope_Elected
+    WhenToTest PopeElected
+
+    Condition DiplomaticStanceWithNewPope = AtWar
+          and not FactionEqualsTarget
+
+    FactionStanding factions { papal_states } -0.4
+
+;------------------------------------------
+Trigger 0045_P_Voted_For_Pope
+    WhenToTest VotedForPope
+
+    FactionStanding factions { papal_states } 0.1
+
+
+;;;;;;;;;;
+;; MISC ;;
+;;;;;;;;;;
+
+;------------------------------------------
+Trigger 0047_P_Inquisitor_Appointed
+    WhenToTest InquisitorAppointed
+
+    FactionStanding factions { papal_states } -0.2
+
+;------------------------------------------
+Trigger 0048_P_Assassin_Caught_Attacking_Pope
+    WhenToTest AssassinCaughtAttackingPope
+
+    FactionStanding factions { papal_states } -0.8
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; TRANSGRESSIONS AGAINST CATHOLICS ;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;------------------------------------------
+Trigger 0100_T_Invaded_Settlement
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_INVADED_SETTLEMENT
+		and TargetFactionReligion catholic
+		and not TargetFactionExcommunicated
+
+    FactionStanding factions { papal_states } -0.1
+
+;------------------------------------------
+Trigger 0101_T_Invaded_Fort
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_INVADED_FORT
+		and TargetFactionReligion catholic
+		and not TargetFactionExcommunicated
+
+    FactionStanding factions { papal_states } -0.04
+
+;------------------------------------------
+Trigger 0102_T_Invaded_Watchtower
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_INVADED_WATCHTOWER
+		and TargetFactionReligion catholic
+		and not TargetFactionExcommunicated
+
+    FactionStanding factions { papal_states } -0.02
+
+;------------------------------------------
+Trigger 0103_T_Declared_War
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_DECLARED_WAR
+		and TargetFactionReligion catholic
+		and not TargetFactionExcommunicated
+
+    FactionStanding factions { papal_states } -0.1
+
+;------------------------------------------
+Trigger 0105_T_Threaten_War
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_THREATEN_WAR
+		and TargetFactionReligion catholic
+		and not TargetFactionExcommunicated
+
+    FactionStanding factions { papal_states } -0.05
+    
+  
+;;;;;;;;;;;;;;;;;;;;
+;; TRANSGRESSIONS ;;
+;;;;;;;;;;;;;;;;;;;;
+
+;------------------------------------------
+Trigger 0055_T_Invasion_Neutral
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_INVASION
+	  and DiplomaticStanceFactions = Neutral
+        and not DiplomaticStanceFactions = Allied
+
+    FactionStanding target_faction -0.05
+
+;------------------------------------------
+Trigger 0055a_T_Invasion
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_INVASION
+        and DiplomaticStanceFactions = Allied
+
+    FactionStanding target_faction -0.01
+
+;------------------------------------------
+Trigger 0055b_T_Invasion_Flee
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_FLEE_INVASION
+
+    FactionStanding target_faction -0.005
+
+;------------------------------------------
+Trigger 0055c_T_Invasion_Crusade
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_CRUSADE_INVASION
+		and FactionReligion catholic
+		and not TargetFactionReligion catholic
+		and not TargetFactionReligion orthodox
+		and not TargetFactionReligion oriental
+		and not IsCrusadeTargetFaction
+
+    FactionStanding target_faction -0.05
+	FactionStanding target_religion -0.025
+
+;------------------------------------------
+Trigger 0055d_T_Invasion_Jihad
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_CRUSADE_INVASION
+		and FactionReligion islam
+		and not TargetFactionReligion islam
+		and not IsCrusadeTargetFaction
+
+    FactionStanding target_faction -0.05
+	FactionStanding target_religion -0.025
+
+;------------------------------------------
+Trigger 0056_T_Nullified_Alliance
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_NULLIFIED_ALLIANCE
+
+    FactionStanding target_faction -0.2
+	FactionStanding target_allies -0.1
+	FactionStanding target_enemies 0.1
+
+;------------------------------------------
+Trigger 0057_T_Broke_Treaty_terms
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_BROKE_TREATY_TERMS
+
+    FactionStanding target_faction -0.1
+
+;------------------------------------------
+Trigger 0058_T_Diplomatic_Insult	; fired for every 1000 gold diplomacy proposal under balanced - 1
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_DIPLOMATIC_INSULT
+
+    FactionStanding target_faction -0.025
+
+;------------------------------------------
+Trigger 0059_T_Dishonour
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_DISHONOUR
+
+    FactionStanding target_faction -0.2
+
+;------------------------------------------
+Trigger 0060_T_Declared_War
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_DECLARED_WAR
+
+    FactionStanding target_faction -0.2
+    FactionStanding target_allies -0.2
+    FactionStanding target_enemies 0.2
+    FactionStanding global -0.1
+
+;------------------------------------------
+Trigger 0061_T_Major_Assassination_Attempt
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_MAJOR_ASSASSINATION_ATTEMPT
+
+    FactionStanding target_faction -0.3
+	FactionStanding target_allies -0.15
+	FactionStanding target_enemies 0.15
+
+;------------------------------------------
+Trigger 0062_T_Minor_Assassination_Attempt
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_MINOR_ASSASSINATION_ATTEMPT
+
+    FactionStanding target_faction -0.15
+
+;------------------------------------------
+Trigger 0063_T_Sabotage
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_SABOTAGE
+
+    FactionStanding target_faction -0.2
+
+;------------------------------------------
+Trigger 0064_T_Bribed_Away_Army
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_BRIBED_AWAY_ARMY
+
+    FactionStanding target_faction -0.1
+
+;------------------------------------------
+Trigger 0065_T_Bribed_Away_Character
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_BRIBED_AWAY_CHARACTER
+
+    FactionStanding target_faction -0.2
+
+;------------------------------------------
+Trigger 0066_T_Bribed_Away_Settlement
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_BRIBED_AWAY_SETTLEMENT
+
+    FactionStanding target_faction -0.4
+
+;------------------------------------------
+Trigger 0067_T_Bribed_Away_Fort
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_BRIBED_AWAY_FORT
+
+    FactionStanding target_faction -0.1
+
+;------------------------------------------
+Trigger 0070_T_Spying
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_SPYING
+
+    FactionStanding target_faction -0.02
+
+;------------------------------------------
+Trigger 0071_T_Threaten_War
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_THREATEN_WAR
+
+    FactionStanding target_faction -0.05
+
+;------------------------------------------
+Trigger 0072_T_Undeclared_Attack
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_UNDECLARED_ATTACK
+         and not TargetFactionType slave
+
+    FactionStanding target_faction -0.2
+    FactionStanding target_allies -0.1
+    FactionStanding target_enemies 0.1
+
+;------------------------------------------
+Trigger 0072_T_Undeclared_Attack_Withdraw
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_UNDECLARED_ATTACK_WITHDRAW
+
+    FactionStanding target_faction -0.05
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; DISHONEST TRANSGRESSIONS ;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;------------------------------------------
+Trigger 0075_DT_Stole_Back_Settlement
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_STOLE_BACK_SETTLEMENT
+
+    FactionStanding global -0.2
+
+;------------------------------------------
+Trigger 0076_DT_Bribed_Away_Settlement
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_BRIBED_AWAY_SETTLEMENT
+
+    FactionStanding global -0.05
+
+;------------------------------------------
+Trigger 0077_DT_Nullified_Alliance
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_NULLIFIED_ALLIANCE
+
+    FactionStanding global -0.1
+
+;------------------------------------------
+Trigger 0078_DT_BROKE_TREATY_TERMS
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_BROKE_TREATY_TERMS
+
+    FactionStanding global -0.2
+
+;------------------------------------------
+Trigger 0078b_DT_Break_Alliance_War
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_BROKE_ALLIANCE
+        and DiplomaticStanceFactions = AtWar
+
+    FactionStanding global -0.4
+
+;------------------------------------------
+Trigger 0078c_DT_Break_Alliance_Neutral
+    WhenToTest Transgression
+
+    Condition TransgressionName = TC_BROKE_ALLIANCE
+        and DiplomaticStanceFactions = Neutral
+
+    FactionStanding global -0.1
+
+
+;;;;;;;;;;;;;;;;;
+;; FORGIVENESS ;;
+;;;;;;;;;;;;;;;;;
+
+;------------------------------------------
+Trigger 0079_F_Trade_Treaty
+    WhenToTest FactionTradeAgreementMade
+
+
+    FactionStanding target_faction 0.1
+
+;------------------------------------------
+Trigger 0080_F_Military_Assistance
+    WhenToTest Forgiveness
+
+    Condition ForgivenessName = FC_MILITARY_ASSISTANCE
+
+    FactionStanding global 0.1
+    FactionStanding target_faction 0.2
+
+;------------------------------------------
+Trigger 0081_F_Obvious_Bribe	; fired for every 100 gold given as gift
+    WhenToTest Forgiveness
+
+    Condition ForgivenessName = FC_OBVIOUS_BRIBE
+
+    FactionStanding target_faction 0.01
+
+
+;;;;;;;;;;;;;;;
+;; DEMEANOUR ;;
+;;;;;;;;;;;;;;;
+
+;------------------------------------------
+Trigger 0083_Demeanour
+    WhenToTest Demeanour
+
+    FactionStanding target_faction amount 1.0 0.001
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;
+;; AI Relationships ;;
+;;;;;;;;;;;;;;;;;;;;;;
+
+
+; Make other Catholic factions like the pope a bit more
+;------------------------------------------
+;Trigger 0084_Update_Papal
+;    WhenToTest FactionTurnStart
+;
+;    Condition FactionType Papal_States
+;
+;    FactionStanding own_religion normalise 1.0 80
+
+
+; Make other factions like factions of the same religion a bit more
+;------------------------------------------
+;Trigger 0085_Update_Religion
+;    WhenToTest FactionTurnStart
+;
+;    FactionStanding own_religion normalise 1.0 160
+
+
+; Make factions get a case of the 'tall poppy' syndrome.  get narky about the larger factions
+;------------------------------------------
+Trigger 0086_Update_Tall_Poppy1
+    WhenToTest FactionTurnStart
+
+    Condition FactionHasRank
+        and FactionScorePercent overall > 90
+        and FactionScoreRank overall <= 1
+
+    FactionStanding exclude_factions { } normalise -1.0 60
+
+;------------------------------------------
+Trigger 0087_Update_Tall_Poppy2
+    WhenToTest FactionTurnStart
+
+    Condition FactionHasRank
+        and FactionScorePercent overall > 80
+        and FactionScoreRank overall <= 3
+
+    FactionStanding exclude_factions { } normalise -1.0 90
+
+;------------------------------------------
+Trigger 0088_Update_Tall_Poppy3
+    WhenToTest FactionTurnStart
+
+    Condition FactionHasRank
+        and FactionScorePercent overall > 70
+        and FactionScoreRank overall <= 5
+
+    FactionStanding exclude_factions { } normalise -1.0 120
+
+
+; Make factions try and band up with smaller factions
+;------------------------------------------
+Trigger 0089_Update_Band_Together1
+    WhenToTest FactionTurnStart
+
+    Condition FactionHasRank
+        and FactionScorePercent overall < 30
+        and FactionScoreRank overall > 3
+	  and not FactionIsLocal
+
+    FactionStanding exclude_factions { slave } normalise 1.0 60
+
+;------------------------------------------
+Trigger 0090_Update_Band_Together2
+    WhenToTest FactionTurnStart
+
+    Condition FactionHasRank
+        and FactionScorePercent overall < 20
+        and FactionScoreRank overall > 4
+	  and not FactionIsLocal
+
+    FactionStanding exclude_factions { slave } normalise 1.0 90
+    FactionStanding global normalise 1.0 160
+
+;------------------------------------------
+Trigger 0091_Update_BandTogether3
+    WhenToTest FactionTurnStart
+
+    Condition FactionHasRank
+        and FactionScorePercent overall < 10
+        and FactionScoreRank overall > 5
+	  and not FactionIsLocal
+
+    FactionStanding exclude_factions { slave } normalise 1.0 120
+    FactionStanding global normalise 1.0 120
+
+;------------------------------------------
+Trigger 0096_Increase_Global_Standing_New_Turn
+    WhenToTest FactionTurnStart
+
+    FactionStanding global normalise 0.0 120
+
+;------------------------------------------
+Trigger 0098_Decrease_Global_Standing_When_War
+    WhenToTest UpdateAttitude
+
+    Condition DiplomaticStanceFactions = AtWar
+        and not TargetFactionType slave
+
+    FactionStanding global normalise -1.0 160
+
+;------------------------------------------
+Trigger 0099_prisoners_released_increase_global
+    WhenToTest FactionLeaderPrisonersRansomedCaptor
+
+    Condition RansomType release
+          and NumCapturedSoldiers > 240
+	  and not TargetFactionType slave
+
+    FactionStanding global 0.1
+    FactionStanding target_faction 0.1
+
+;------------------------------------------
+Trigger 0099b_prisoners_released_increase_global
+    WhenToTest FactionLeaderPrisonersRansomedCaptor
+
+    Condition RansomType release
+          and NumCapturedSoldiers > 80
+	  and not TargetFactionType slave
+
+    FactionStanding global 0.05
+	FactionStanding target_faction 0.05
+
+;------------------------------------------
+Trigger 0100_prisoners_executed_decrease_global
+    WhenToTest FactionLeaderPrisonersRansomedCaptor
+
+    Condition RansomType execute
+          and NumCapturedSoldiers > 240
+	  and not TargetFactionType slave
+
+    FactionStanding global -0.1
+	FactionStanding target_faction -0.1
+
+;------------------------------------------
+Trigger 0100b_prisoners_executed_decrease_global
+    WhenToTest FactionLeaderPrisonersRansomedCaptor
+
+    Condition RansomType execute
+          and NumCapturedSoldiers > 80
+	  and not TargetFactionType slave
+
+    FactionStanding global -0.05
+    FactionStanding target_faction -0.05
+
+;------------------------------------------
+Trigger 0101_sack_settlement_decrease_global
+    WhenToTest SackSettlement
+
+    FactionStanding global -0.15
+
+;------------------------------------------
+Trigger 0102_extermination_decrease_global
+    WhenToTest ExterminatePopulation
+
+    FactionStanding global -0.3
+
+;------------------------------------------
+Trigger 0103_occupy_settlement_increase_global
+    WhenToTest OccupySettlement
+
+    FactionStanding global 0.1
+
+;------------------------------------------
+Trigger 0104_Increase_Faction_Standing_When_Allied
+    WhenToTest UpdateAttitude
+
+    Condition DiplomaticStanceFactions = Allied
+
+    FactionStanding target_faction normalise 1.0 40
+    FactionStanding target_allies normalise 1.0 40
+    FactionStanding target_enemies normalise -1.0 40
+
+;------------------------------------------
+Trigger 0105_Decrease_Faction_Standing_When_War
+    WhenToTest UpdateAttitude
+
+    Condition DiplomaticStanceFactions = AtWar
+        and not TargetFactionType slave
+
+    FactionStanding target_faction normalise -1.0 40
+    FactionStanding target_allies normalise -1.0 40
+    FactionStanding target_enemies normalise 1.0 40
+
+;---------------------------------------------
+Trigger 0106_Update_Marriages
+    WhenToTest UpdateAttitude
+
+    Condition NumFactionMarriages > 0
+
+    FactionStanding target_faction normalise 1.0 40
+
+;------------  DLV Changes -------------------
+
+;New faction leader greatly effects all relations (Has greater effect with AI factions)
+;------------------------------------------
+Trigger 1001_Update_Leader_Dies
+    WhenToTest BecomesFactionLeader
+
+    FactionStanding exclude_factions { slave } normalise 0.25 3
+    FactionStanding global normalise 0.25 3
+
+;------------------------------------------			
+Trigger 0108_Alliance_Declared_Catholics_NonCatholic
+    WhenToTest FactionAllianceDeclared
+
+    Condition  FactionReligion catholic
+		and not TargetFactionReligion catholic
+
+    FactionStanding factions { papal_states } -0.05
+    FactionStanding religion catholic -0.05
+
+;------------------------------------------			
+Trigger 0109_Alliance_Broken_Catholics_NonCatholic
+    WhenToTest FactionBreakAlliance
+
+    Condition  FactionReligion catholic
+		and not TargetFactionReligion catholic
+
+    FactionStanding factions { papal_states } 0.05
+    FactionStanding religion catholic 0.05

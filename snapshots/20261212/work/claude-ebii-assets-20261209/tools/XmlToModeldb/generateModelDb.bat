@@ -1,0 +1,1 @@
+XmlToModeldb.exe %CD%\..\..\..\mods\EBII\data\ModeldbXml

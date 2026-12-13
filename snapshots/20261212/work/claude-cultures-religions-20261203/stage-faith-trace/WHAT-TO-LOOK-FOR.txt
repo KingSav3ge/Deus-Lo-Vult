@@ -1,0 +1,13 @@
+5-turn test: what the faith scripts should write to system.log.txt (grep "[FAITHS]" and "[FAITHWAYS]")
+
+Turn 0 (first player turn)
+  [FAITHS] turn 0: the <council> seats <faction> as <title> (...)  - one line per faith that has a realm
+  [FAITHS] turn 0: the <title> of the <faith> is protected by <faction>  - Judaism, Church of the East, Cathars
+  [FAITHS] turn 0 leaders orthodox=..., oriental=..., ... | holy wars none | next elections from turn 40
+  [FAITHWAYS] turn 0 season 0 | factions by faith: ...
+  [FAITHWAYS] spring rites: Tengri omens (cumans etc.), Timkat, Ashura, Ibadi lines (player-only lines are toasts)
+Every later turn: one [FAITHS] "turn N leaders ..." line and one [FAITHWAYS] "turn N season S" line.
+Holy wars: AI faith leaders declare at 3% a turn each, at most 2 at once; in 5 turns expect 0-2. A declaration logs
+  "[FAITHS] The <title> calls a holy war ...", joins log "<faction> joins the holy war ...".
+Elections after turn 0 only when a leader dies out, loses every seat, or at turn 40.
+Faction leaders carry DLVA_FaithHead (the head realm) or DLVA_FaithFavour (others) from turn 0: check a leader's traits.

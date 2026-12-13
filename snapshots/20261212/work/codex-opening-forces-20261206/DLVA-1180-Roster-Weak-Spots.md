@@ -1,0 +1,13 @@
+# DLVA 1180 roster weak spots
+**Current MSI data audit, not a native gameplay or historical roster certification.** 552 unit definitions; 187 registered factions; 156 active named owners. A unit listed in ownership is not necessarily recruitable at opening.
+
+## Highest-value gaps
+1. **38 factions have no matched literal recruitment pool in any of their opening buildings**, even allowing conditional pools. Prioritize isolated and small factions first: Mixtec, Tututepec, Zapotecs, Ife, Benin, Kilwa; also check the Cumans, who have 23 settlements and 29 literal pool-linked units somewhere in the building data, but no matching opening pool. Confirm recruitment UI before adding a pool; governor, faith and script restrictions are separate.
+2. **98 active factions lack an owned unit actually labelled Town Militia.** Byzantine Empire and Kerman are examples. Correct matching low-tier roles and localized names per culture rather than granting someone else's model. A reserve archer may be useful without qualifying as the regular militia floor.
+3. **53 have no matched non-peasant line infantry pool in opening buildings; 88 have no matched missile pool.** These overlap and include the 38 above. For historically appropriate rosters, take one eligible line unit and one eligible missile unit through a start, recruit and replenish test. Check whether limited access is an intended scenario choice before changing.
+4. **101 active factions form 23 groups with identical owned land unit IDs**, excluding fleets, siege and bodyguards. The largest group is 17 American factions sharing nine land IDs. Shared foundations are useful, but differentiate local weapons, functions and a few signature units once their real art and descriptors are matched. Avoid inventing cavalry or siege obligations for cultures that should not field them.
+
+All 156 have some non-peasant line unit and some missile unit on paper, so the first bottleneck is often actual opening access or distinct identity, not adding more definitions. Track ownership, actual starting-building references and live recruitment as separate checks.
+
+## How to read the coverage tables
+The script bound all 4,170 literal recruit pool lines and all starting building level keys. Of those lines, 2,118 have no residual unit clause beyond a faction/culture filter (or no clause), and 2,052 carry other conditions. Both numbers are static: a parsed pool can still be gated by recruitment state, building capability, date, faith or runtime script. No inferred unavailable unit is described as definitively broken. Era, equipment and battle balance were not certified. Shared IDs are a differentiation signal, not 101 individual bugs.

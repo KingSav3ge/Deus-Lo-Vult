@@ -1,0 +1,22 @@
+# Regional culture keys in geographic order (codes depend on this order: append only)
+RC = {  # key: display name
+    'english': 'English', 'celtic': 'Gaelic and Brythonic', 'norse': 'Norse', 'sami': 'Sami', 'finnic': 'Finnic',
+    'baltic': 'Baltic', 'high_german': 'High German', 'low_german': 'Low German and Dutch', 'french': 'French',
+    'occitan': 'Occitan', 'castilian': 'Castilian', 'leonese': 'Leonese', 'galician_portuguese': 'Galician-Portuguese',
+    'catalan': 'Catalan', 'aragonese': 'Aragonese and Navarrese', 'basque': 'Basque', 'andalusi': 'Andalusi',
+    'north_italian': 'Northern Italian', 'south_italian': 'Southern Italian and Island', 'west_slavic': 'West Slavic',
+    'czech': 'Czech and Moravian', 'south_slavic': 'South Slavic', 'bulgarian': 'Bulgarian', 'rus_north': 'Northern Rus',
+    'rus_south': 'Southern Rus', 'magyar': 'Magyar', 'vlach': 'Vlach', 'greek': 'Greek',
+    'armenian': 'Armenian', 'georgian': 'Georgian', 'north_caucasian': 'North Caucasian', 'levantine': 'Levantine Arab',
+    'syriac': 'Syriac', 'iraqi': 'Iraqi Arab', 'egyptian': 'Egyptian', 'bedouin': 'Bedouin Arab', 'south_arabian': 'South Arabian',
+    'maghrebi_arab': 'Ifriqiyan Arab', 'persian': 'Persian', 'kurdish': 'Kurdish', 'khwarazmian': 'Khwarazmian',
+    'turkmen': 'Turkmen', 'kipchak': 'Kipchak', 'volga_bulgar': 'Volga Bulgar', 'volga_finnic': 'Volga Finnic',
+    'ugric': 'Ugric', 'samoyed': 'Samoyedic and Siberian', 'amazigh': 'Amazigh', 'tuareg': 'Saharan Amazigh',
+    'nubian': 'Nubian', 'habesha': 'Habesha', 'cushitic': 'Cushitic', 'nilo_saharan': 'Nilo-Saharan', 'mande': 'Mande and Songhai',
+    'hausa_kanuri': 'Hausa and Kanuri', 'voltaic': 'Volta and Guinea Coast', 'yoruba_edo': 'Yoruba and Edo', 'atlantic': 'Atlantic West African',
+    'nilotic': 'Nilotic', 'central_african': 'Central African', 'bantu': 'Central Bantu', 'swahili': 'East African Bantu',
+    'nahua': 'Nahua', 'maya': 'Maya', 'oaxacan': 'Oaxacan and Tarascan', 'southwest': 'Southwestern', 'mississippian': 'Mississippian',
+    'eastern_woodlands': 'Eastern Woodlands', 'plains': 'Plains', 'subarctic': 'Subarctic', 'pacific_nw': 'Pacific Northwest',
+    'arctic': 'Arctic', 'caribbean': 'Caribbean', 'chibchan': 'Chibchan', 'andean': 'Andean', 'amazonian': 'Amazonian',
+    'polynesian': 'Polynesian',
+}

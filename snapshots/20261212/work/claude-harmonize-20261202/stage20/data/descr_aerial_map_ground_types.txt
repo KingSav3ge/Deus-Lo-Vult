@@ -1,0 +1,260 @@
+;
+;
+;
+;	cultivated_low
+;	cultivated_medium
+;	cultivated_high
+;	fertility_low
+;	fertility_medium
+;	fertility_high
+;	forest_dense
+;	forest_sparse
+;	hills
+;	mountains_high
+;	mountains_low
+;	swamp				
+;	beach
+;	scorched
+;
+;
+;
+
+climate default
+{
+	cultivated_low			fertility_4.tga			snow_thick.tga
+	cultivated_medium		temperate_grassland_farm.tga	snow_thick.tga
+	cultivated_high			temperate_grassland_farm.tga	snow_thick.tga
+	fertility_low			fertility_4.tga			snow_thick.tga
+	fertility_medium		fertility_3.tga			snow_thick.tga
+	fertility_high			fertility_2.tga			snow_thick.tga
+	forest_dense			fertility_4.tga			snow_thick.tga
+	forest_sparse			fertility_4.tga			snow_thick.tga
+	hills				texture1_hilly.tga		arctic.tga
+	mountains_high			temperate_mountain_small.tga	snow_mountain.tga
+	mountains_low			temperate_hills_small.tga	snow_mountain.tga
+	swamp				swamp.tga			arctic.tga
+	beach				beach.tga
+	scorched			scorched.tga
+	impassable_land			impassable_land.tga
+	impassable_sea			impassable_sea.tga
+}
+
+climate temperate_deciduous_forest
+{
+	cultivated_low			lightly_farmed_north.tga	snow_thick.tga
+	cultivated_medium		medium_farmed_north.tga	snow_thick.tga
+	cultivated_high			heavy_farmed_north.tga  	snow_thick.tga
+	fertility_low			fertility_3.tga			snow_thick.tga
+	fertility_medium		fertility_4.tga			snow_thick.tga
+	fertility_high			fertility_2.tga			snow_thick.tga
+	forest_dense			fertility_4.tga			snow_thin.tga
+	forest_sparse			fertility_4.tga			snow_thick.tga
+	hills				texture1_hilly_k.tga		arctic.tga
+	mountains_high			texture1_hilly_d.tga		snow_mountain.tga
+	mountains_low			texture1_hilly_h.tga		snow_mountain.tga
+	swamp				swamp.tga			arctic.tga
+	beach				beach.tga
+	scorched			scorched.tga
+	impassable_land			impassable_land.tga
+	impassable_sea			impassable_sea.tga
+}
+
+climate temperate_coniferous_forest
+{
+	cultivated_low			lightly_farmed_north.tga	snow_thick.tga
+	cultivated_medium		medium_farmed_north.tga		snow_thick.tga
+	cultivated_high			heavy_farmed_north.tga  	snow_thick.tga
+	fertility_low			fertility_3.tga			snow_thick.tga
+	fertility_medium		fertility_4.tga			snow_thick.tga
+	fertility_high			fertility_1.tga			snow_thick.tga
+	forest_dense			fertility_4.tga			snow_thin.tga
+	forest_sparse			fertility_4.tga			snow_thick.tga
+	hills				texture1_hilly.tga		arctic.tga
+	mountains_high			texture1_hilly_i.tga		snow_mountain.tga
+	mountains_low			texture1_hilly_k.tga		snow_mountain.tga
+	swamp				swamp.tga			arctic.tga
+	beach				beach.tga
+	scorched			scorched.tga
+	impassable_land			impassable_land.tga
+	impassable_sea			impassable_sea.tga
+}
+
+climate highland
+{
+	cultivated_low			fertility_9.tga			snow_thick.tga
+	cultivated_medium		temperate_grassland_farm.tga	snow_thick.tga
+	cultivated_high			west_farm.tga			snow_thick.tga
+	fertility_low			fertility_9.tga			snow_thick.tga
+	fertility_medium		fertility_5.tga			snow_thick.tga
+	fertility_high			fertility_10.tga		snow_thick.tga
+	forest_dense			fertility_4.tga			snow_thin.tga
+	forest_sparse			fertility_4.tga			snow_thin.tga
+	hills				temperate_mountain_small.tga	snow_thin.tga
+	mountains_high			texture1_hilly_J.tga		snow_mountain.tga
+	mountains_low			texture1_hilly_J.tga		snow_mountain.tga
+	swamp				swamp.tga			arctic.tga
+	beach				beach.tga
+	scorched			scorched.tga
+	impassable_land			impassable_land.tga
+	impassable_sea			impassable_sea.tga
+}
+
+climate alpine	;; DLVA: high mountains (EB highland textures; EB used this slot for beech forest)
+{
+	cultivated_low			fertility_9.tga			snow_thick.tga
+	cultivated_medium		temperate_grassland_farm.tga	snow_thick.tga
+	cultivated_high			west_farm.tga			snow_thick.tga
+	fertility_low			fertility_9.tga			snow_thick.tga
+	fertility_medium		fertility_5.tga			snow_thick.tga
+	fertility_high			fertility_10.tga		snow_thick.tga
+	forest_dense			fertility_4.tga			snow_thick.tga
+	forest_sparse			fertility_4.tga			snow_thick.tga
+	hills				temperate_mountain_small.tga	snow_thin.tga
+	mountains_high			texture1_hilly_J.tga		snow_mountain.tga
+	mountains_low			texture1_hilly_J.tga		snow_mountain.tga
+	swamp				swamp.tga			arctic.tga
+	beach				beach.tga
+	scorched			scorched.tga
+	impassable_land			impassable_land.tga
+	impassable_sea			impassable_sea.tga
+}
+
+climate steppe 
+{
+	cultivated_low			fertility_3.tga			snow_thick.tga
+	cultivated_medium		medium_farmed_steppe.tga	snow_thick.tga
+	cultivated_high			heavy_farmed_steppe.tga		snow_thick.tga
+	fertility_low			fertility_6.tga			snow_thick.tga
+	fertility_medium		fertility_9.tga			snow_thick.tga
+	fertility_high			fertility_5.tga			snow_thick.tga
+	forest_dense			fertility_5.tga			snow_thick.tga
+	forest_sparse			fertility_5.tga			snow_thick.tga
+	hills				temperate_hills_small.tga	arctic.tga
+	mountains_high			texture1_hilly_j.tga		snow_mountain.tga
+	mountains_low			texture1_hilly_j.tga		snow_mountain.tga
+	swamp				swamp.tga			arctic.tga
+	beach				beach.tga
+	scorched			scorched.tga
+	impassable_land			impassable_land.tga
+	impassable_sea			impassable_sea.tga
+}
+
+climate tropical	;; DLVA: jungle and rainforest, from EB's tropical textures (EB used this slot for floodland desert)
+{
+	cultivated_low			common_Tropical_CulHigh.tga	common_Tropical_FerHigh_winter.tga
+	cultivated_medium		common_Tropical_CulHigh.tga	common_Tropical_FerHigh_winter.tga
+	cultivated_high			common_Tropical_CulHigh.tga	common_Tropical_FerHigh_winter.tga
+	fertility_low			common_Tropical_FerHigh.tga	common_Tropical_FerHigh_winter.tga
+	fertility_medium		common_Tropical_FerHigh.tga	common_Tropical_FerHigh_winter.tga
+	fertility_high			common_Tropical_FerHigh.tga	common_Tropical_FerHigh_winter.tga
+	forest_dense			common_Tropical_FerHigh.tga	common_Tropical_FerHigh_winter.tga
+	forest_sparse			common_Tropical_FerHigh.tga	common_Tropical_FerHigh_winter.tga
+	hills				texture1_hilly_D.tga
+	mountains_high			texture1_hilly_d.tga		snow_mountain.tga
+	mountains_low			texture1_hilly_D.tga
+	swamp				unique_Tropical_Swamp.tga	unique_Tropical_Swamp_winter.tga
+	beach				beach.tga
+	scorched			scorched.tga
+	impassable_land			impassable_land.tga
+	impassable_sea			impassable_sea.tga
+}
+
+climate semi_arid
+{
+	cultivated_low			desert_rocky_low_fertility.tga
+	cultivated_medium		medium_farmed_dry_and_mediteran.tga
+	cultivated_high			heavy_farmed_dry.tga
+	fertility_low			desert_rocky_low_fertility.tga
+	fertility_medium		fertility_9.tga
+	fertility_high			fertility_1.tga
+	forest_dense			fertility_5.tga
+	forest_sparse			fertility_5.tga
+	hills				texture1_hilly_g.tga
+	mountains_high			desert_mountains.tga
+	mountains_low			desert_mountains.tga
+	swamp				swamp.tga
+	beach				beach.tga
+	scorched			scorched.tga
+	impassable_land			impassable_land.tga
+	impassable_sea			impassable_sea.tga
+}
+
+climate mediterranean
+{
+	cultivated_low			fertility_3.tga
+	cultivated_medium		medium_farmed_dry_and_mediteran.tga
+	cultivated_high			heavy_farmed_mediteran.tga
+	fertility_low			fertility_9.tga
+	fertility_medium		fertility_10.tga
+	fertility_high			fertility_1.tga
+	forest_dense			fertility_5.tga
+	forest_sparse			fertility_5.tga
+	hills				texture1_hilly_j.tga
+	mountains_high			temperate_mountain_small.tga
+	mountains_low			temperate_mountain_small.tga
+	swamp				swamp.tga
+	beach				beach.tga
+	scorched			scorched.tga
+	impassable_land			impassable_land.tga
+	impassable_sea			impassable_sea.tga
+}
+
+climate rocky_desert
+{
+	cultivated_low		common_DesertRocky_CulLow.tga		; desert_sandy_medium_fertility.tga
+	cultivated_medium	common_DesertRocky_CulMed.tga		; desert_rocky_medium_fertility.tga
+	cultivated_high			heavy_farmed_dry.tga
+	fertility_low		common_DesertRocky_FerLow.tga		; desert_sandy_medium_fertility.tga
+	fertility_medium	common_DesertRocky_FerMed.tga		; desert_rocky_medium_fertility.tga
+	fertility_high			texture4.tga
+	forest_dense			texture6.tga
+	forest_sparse		common_DesertRocky_Hills.tga		; texture6.tga
+	hills			common_DesertRocky_Hills.tga		; desert_impassable.tga
+	mountains_high			desert_hills.tga
+	mountains_low		common_DesertRocky_MountainsLow.tga	; desert_hills.tga
+	swamp				swamp.tga
+	beach				beach.tga
+	scorched			scorched.tga
+	impassable_land			desert_hills.tga
+	impassable_sea			impassable_sea.tga
+}
+
+climate sandy_desert
+{
+	cultivated_low		common_DesertSandy_CulLow.tga		; texture3.tga
+	cultivated_medium	common_DesertSandy_CulLow.tga		; texture5.tga
+	cultivated_high		common_DesertSandy_FerHigh.tga		; heavy_farmed_dry.tga
+	fertility_low		common_DesertSandy_FerLow.tga		; texture3.tga
+	fertility_medium	common_DesertSandy_FerMed.tga		; texture5.tga
+	fertility_high		common_DesertSandy_FerHigh.tga		; texture6.tga
+	forest_dense			texture6.tga
+	forest_sparse		common_DesertSandy_CulLow.tga		; texture6.tga
+	hills			common_DesertSandy_Hills.tga		; desert_mountains.tga
+	mountains_high			desert_impassable.tga
+	mountains_low		common_DesertSandy_MountainLow.tga	; desert_impassable.tga
+	swamp				swamp.tga
+	beach				beach.tga
+	scorched			scorched.tga
+	impassable_land			texture3.tga
+	impassable_sea			impassable_sea.tga
+}
+
+climate unused1 ;; = dunes_desert
+{
+	cultivated_low		common_DesertDunes_CulLow.tga		; texture3.tga
+	cultivated_medium		texture5.tga
+	cultivated_high		unique_DesertDunes_CulHigh.tga		; heavy_farmed_dry.tga
+	fertility_low		common_DesertDunes_CulLow.tga		; texture3.tga
+	fertility_medium		texture5.tga
+	fertility_high		unique_DesertDunes_CulHigh.tga		; texture6.tga				; Oases
+	forest_dense			texture6.tga
+	forest_sparse			common_DesertSandy_FerHigh.tga	; texture6.tga
+	hills				desert_mountains.tga
+	mountains_high			desert_impassable.tga
+	mountains_low			desert_impassable.tga
+	swamp				swamp.tga
+	beach				beach.tga
+	scorched			scorched.tga
+	impassable_land			texture3.tga
+	impassable_sea			impassable_sea.tga
+}

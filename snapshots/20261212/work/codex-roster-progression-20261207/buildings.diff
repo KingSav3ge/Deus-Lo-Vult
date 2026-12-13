@@ -1,0 +1,53 @@
+--- before/buildings
++++ after/buildings
+@@ -12,6 +12,10 @@
+         {
+             capability
+             {
++                recruit_pool "Woodsmen" 1 0.30 2 0 requires factions { perm, }
++                recruit_pool "Woodsmen" 1 0.30 2 0 requires factions { mordvins, }
++                recruit_pool "Americas Spear Warriors" 1 0.30 2 0 requires factions { mixtec, }
++                recruit_pool "Americas Spear Warriors" 1 0.30 2 0 requires factions { tututepec, }
+                 recruit_pool "Turkish Horse Archers" 1 0.20 1 0 requires factions { cumans, } and hidden_resource rcg_3 and hidden_resource rcs_7
+                 recruit_pool "ME Spear Militia" 1 0.30 2 0 requires factions { benin, }
+                 recruit_pool "Town Militia" 1 0.30 2 0 requires factions { brandenburg, } and region_religion catholic 60
+@@ -2602,6 +2606,7 @@
+             convert_to 0
+             capability
+             {
++                recruit_pool "DLVA aragon Almughavars" 1 0.30 2 0 requires factions { aragon, } and region_religion catholic 60
+                 recruit_pool "Levy Spearmen"  1   0.5   4  0  requires factions { wales, england, }  and region_religion catholic 60  
+                 recruit_pool "Levy Spearmen"  1   0.5   4  0  requires factions { barons_alliance, }  
+                 recruit_pool "Highlanders"  1   0.5   4  0  requires factions { scotland, }  and region_religion catholic 60  
+@@ -3509,7 +3514,6 @@
+             capability
+             {
+                 recruit_pool "Genoese Crossbowmen"  1   0.7   6  0  requires factions { florence, siena, pisa, lombard_league, ancona, }  and region_religion catholic 60  
+-                recruit_pool "DLVA genoa Genoese Crossbowmen"  1   0.7   6  0  requires factions { genoa, }  and region_religion catholic 60  
+ ;               recruit_pool "Dismounted Lithuanian Cavalry"  1   0.7   6  0  requires factions { poland, }  and region_religion catholic 60  
+                 recruit_pool "Longbowmen"  1   0.7   6  0  requires factions { wales, england, }  and region_religion catholic 60    
+                 recruit_pool "Longbowmen"  1   0.7   6  0  requires factions { barons_alliance, }    
+@@ -3588,6 +3592,7 @@
+         {
+             capability
+             {
++                recruit_pool "DLVA toulouse Aventurier" 1 0.25 1 0 requires factions { toulouse, } and region_religion catholic 60
+                 recruit_pool "Ruthenian Archers"  1   0.7   6  0  requires factions { lithuania, estonians, semigallians, prussians, perm, mordvins, }  and region_religion pagan 60   
+ ;               recruit_pool "Dismounted Lithuanian Cavalry"  1   0.7   6  0  requires factions { poland, }  and region_religion catholic 60 
+                 recruit_pool "Yeoman Archers"  1   0.7   6  0  requires factions { england, }  and region_religion catholic 60  
+@@ -4935,6 +4940,7 @@
+             convert_to 1
+             capability
+             {
++                recruit_pool "DLVA genoa Genoese Crossbowmen" 1 0.30 1 0 requires factions { genoa, } and region_religion catholic 60
+                 recruit_pool "Pisan and Geonese sailors"  1   0.5   4  0  requires factions { genoa, lombard_league, venice, papal_states, sicily, }  and region_religion catholic 60  
+                 recruit_pool "DLVA pisa Pisan and Geonese sailors"  1   0.5   4  0  requires factions { pisa, }  and region_religion catholic 60  
+                 recruit_pool "cog"  1   0.2   1  0  requires factions { brittany, toulouse, antioch, tripoli, wales, holy_roman_empire, teutonic_order, france, jerusalem, scotland, england, flanders, austria, carinthia, hainaut, champagne, burgundy, brandenburg, } 
+@@ -5269,6 +5275,7 @@
+         {
+             capability
+             {
++                recruit_pool "DLVA novgorod Woodsmen" 1 0.25 1 0 requires factions { novgorod, } and region_religion orthodox 60
+                 recruit_pool "Pisan and Geonese sailors"  1   0.25   2  0  requires factions { genoa, lombard_league, venice, papal_states, sicily, }  and region_religion catholic 60  
+                 recruit_pool "DLVA pisa Pisan and Geonese sailors"  1   0.25   2  0  requires factions { pisa, }  and region_religion catholic 60  
+                 trade_fleet 1

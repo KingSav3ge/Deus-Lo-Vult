@@ -1,0 +1,31 @@
+{
+  "status": "REVIEW_ONLY_NOT_INSTALLED",
+  "before": "f3a1e185fab0fd033c24f569c2db98e578a6220c9a4583aad9f0bf61e5f4178d",
+  "candidate": "d4c69da6cfad295b40988915327dcc3ea2efd21a161eeb8caccab3a197c77260",
+  "region": "Jiroft_Province",
+  "existing_owner": "hormuz",
+  "proposed_owner": "kerman_seljuks",
+  "preserved_both_capitals": true,
+  "moved_existing_hormuz_general_from": [
+    3299,
+    723
+  ],
+  "moved_existing_hormuz_general_to": [
+    3294,
+    702
+  ],
+  "checks": [
+    "city/port/geometry unchanged",
+    "950 distinct settlement IDs unchanged",
+    "exact settlement payload preserved",
+    "all armies and character records preserved except one actor relocation",
+    "destination in Hormuz raster, ground (128,128,64), positive height sample, no feature, no start actor/watchtower at point",
+    "regions/watchtower/diplomacy tail byte identical"
+  ],
+  "hold": [
+    "Require exact receiving-source claim and confirm no concurrent faction/family work",
+    "Provide a Kerman-side starting Jiroft garrison meeting approved faction/unit rules before installation",
+    "Verify candidate tile access and pathfinding with 1180 fresh starts for Kerman and Hormuz",
+    "Validate both faction capitals, actor/army presence, Jiroft ownership, objective reference resolution, end-turn and isolated save/reload"
+  ]
+}

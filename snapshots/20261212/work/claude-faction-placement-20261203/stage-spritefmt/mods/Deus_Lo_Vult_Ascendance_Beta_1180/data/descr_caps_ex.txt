@@ -1,0 +1,15 @@
+; descr_caps_ex.txt - DLVA (only the keys DLVA sets; every other key keeps the engine default)
+;
+; fog_of_war_shroud - how unexplored campaign-map tiles are drawn:
+;   black   = opaque black void over never-seen tiles
+;   vanilla = see-through grey shroud (terrain stays visible, dimmed)
+;   cloudy  = uniform grey haze that hides terrain detail
+fog_of_war_shroud  black
+
+; enable_file_toggles - unlocks Options > Extended Options (campaign sea, battle water, army size, HD interface).
+;   Without it every row is locked ('this mod has not enabled file toggles'). DLVA has no descr_toggles_ex.txt
+;   of its own, so the game's data/descr_toggles_ex.txt sections and defaults apply.
+enable_file_toggles  true
+
+; sprite_format - xml = load the v7 .sd.xml sheets (DLVA logos and pages); the mod default (sd) ignores them
+sprite_format  xml

@@ -1,0 +1,83 @@
+{
+  "upemba_communities": {
+    "home": [2871, 70, "DLVA8_EA_Angola_Zambia_01_Region"],
+    "ai": ["asc_type_highland_defender", 0.92, 460],
+    "description": "At Sanga, fishing communities work the channels and marshes of Lake Kisale. Iron tools help sustain life around the wetlands, while copper travels along inland routes. Develop the farms that represent the wetland food economy, keep a three-unit guard in Sanga, and use the autumn surplus to fund local defence.",
+    "strength": "Upemba farms give extra population growth. A healthy farm at Sanga brings in an autumn fishing surplus.",
+    "weakness": "Sanga depends on its inland routes and has no seaport.",
+    "annual": {"title": "Lake Kisale surplus", "season": 3, "reward": 140, "buildings": ["hinterland_farms"]},
+    "goal": {"title": "Guard the Kisale stores", "reward": 600, "buildings": ["hinterland_farms"], "garrison": 3}
+  },
+  "igbo_ukwu_communities": {
+    "home": [2570, 333, "DLVA8_EA_Congo_Basin_07_Region"],
+    "ai": ["asc_type_trade_republic", 0.90, 315],
+    "description": "Igbo-Ukwu's buried textiles, copper-alloy objects and glass beads show the value of skilled craft and distant materials. Patronise craft specialists through a market at Igbo-Ukwu and seek trade rights from Ife or Benin. A regular exchange gives patrons a summer return.",
+    "strength": "Markets yield extra trade income. A market and a regional trade agreement support craft patrons.",
+    "weakness": "The craft network needs a trade agreement with Ife or Benin to earn its seasonal return.",
+    "annual": {"title": "Workshop patronage", "season": 2, "reward": 190, "buildings": ["market"], "partners": ["ife", "benin"]},
+    "goal": {"title": "A market for skilled hands", "reward": 700, "buildings": ["market"], "partners": ["ife", "benin"]}
+  },
+  "ntusi_communities": {
+    "home": [2952, 222, "DLVA8_EA_African_Great_Lakes_02_Region"],
+    "ai": ["asc_type_highland_defender", 0.98, 345],
+    "description": "Cattle and sorghum sustain Ntusi. Protect access to grazing and water so the settlement can keep grain in reserve. Develop the local farms and hold a treasury of 1,800 florins to complete the reserve. Planned stocks support a winter return.",
+    "strength": "Farm buildings improve population health. Ntusi's farms yield a winter return while the reserve is funded.",
+    "weakness": "If the treasury falls below 1,800 florins, the reserve provides no winter return.",
+    "annual": {"title": "Sorghum reserve", "season": 0, "reward": 180, "buildings": ["hinterland_farms"], "reserve": 1800},
+    "goal": {"title": "Water and grain for Ntusi", "reward": 650, "buildings": ["hinterland_farms"], "reserve": 1800}
+  },
+  "mowachaht_yuquot": {
+    "home": [626, 1093, "DLVA8_Fraser_Interior_South_District_Region"],
+    "ai": ["asc_dlva_mikmaq", 0.88, 415],
+    "description": "Yuquot's sheltered harbour serves a community that moves between seasonal harvesting places. Build a plaza market to support a summer gathering. Keep a port at Yuquot and make trade rights with the Haida or Musqueam to establish a wider gathering place.",
+    "strength": "Plaza markets improve happiness. Yuquot's market supports a summer gathering.",
+    "weakness": "Completing the gathering objective needs a working port and a Pacific coast trade partner.",
+    "annual": {"title": "Summer gathering at Yuquot", "season": 2, "reward": 150, "buildings": ["meso_market"]},
+    "goal": {"title": "Welcome across the harbour", "reward": 750, "buildings": ["meso_market", "port"], "partners": ["haida_communities", "musqueam_communities"]}
+  },
+  "haida_communities": {
+    "home": [578, 1156, "DLVA8_Northern_Pacific_Offshore_Region"],
+    "ai": ["asc_dlva_mikmaq", 0.82, 495],
+    "description": "Haida communities use the shore and waterways of Haida Gwaii. Skidegate is the campaign seat for a scattered island setting. Develop the harbour and arrange trade with Yuquot or Musqueam. An active connection brings a spring return.",
+    "strength": "Ports give extra trade income. A harbour and a Pacific coast trade agreement support island exchange.",
+    "weakness": "Skidegate has no land neighbour. Access to mainland exchange depends on the harbour and trading partners.",
+    "annual": {"title": "Island crossing", "season": 1, "reward": 210, "buildings": ["port"], "partners": ["mowachaht_yuquot", "musqueam_communities"]},
+    "goal": {"title": "A route from Haida Gwaii", "reward": 800, "buildings": ["port"], "partners": ["mowachaht_yuquot", "musqueam_communities"]}
+  },
+  "musqueam_communities": {
+    "home": [670, 1087, "DLVA8_Columbia_Uplands_West_District_Region"],
+    "ai": ["asc_dlva_mikmaq", 0.91, 335],
+    "description": "At the Fraser estuary, fishing and stored salmon sustain households through the year. Develop the local food economy to build an autumn surplus. Add a plaza market at Musqueam to support gathering and exchange along the river.",
+    "strength": "The food chain improves population health. A healthy food building at Musqueam provides an autumn return.",
+    "weakness": "Both a food building and a plaza market are needed to complete the estuary objective.",
+    "annual": {"title": "Fraser salmon stores", "season": 3, "reward": 170, "buildings": ["mayan_farms"]},
+    "goal": {"title": "Stores of the Fraser", "reward": 650, "buildings": ["mayan_farms", "meso_market"]}
+  },
+  "aztalan_communities": {
+    "home": [1126, 979, "DLVA8_Illinois_Wabash_Region"],
+    "ai": ["asc_type_community", 0.76, 425],
+    "description": "Aztalan is a fortified river settlement with local and Mississippian traditions. Keep four units behind its palisade and trade with Cahokia or the Upper Mississippi Communities. A strong local guard earns a winter contribution toward its upkeep.",
+    "strength": "Palisades and walls provide extra public order. Four units guarding Aztalan earn an annual contribution.",
+    "weakness": "Moving the guard out of Aztalan removes that contribution. The objective also needs a trade partner.",
+    "annual": {"title": "Palisade contribution", "season": 0, "reward": 160, "buildings": ["core_building"], "garrison": 4},
+    "goal": {"title": "Palisade and river ties", "reward": 750, "buildings": ["core_building"], "garrison": 4, "partners": ["cahokia", "upper_mississippi_communities"]}
+  },
+  "guayabo_communities": {
+    "home": [1161, 398, "Region_774_province"],
+    "ai": ["asc_type_trade_republic", 0.95, 300],
+    "description": "Guayabo's stone paths, terraces and channels reflect coordinated work in the foothills. Improve the paths to support spring exchange. Build both roads and a water-supply building at Guayabo to complete the public works objective.",
+    "strength": "Roads improve trade and water-supply buildings give extra population health.",
+    "weakness": "The works need investment in two inland building chains.",
+    "annual": {"title": "The maintained paths", "season": 1, "reward": 165, "buildings": ["hinterland_roads"]},
+    "goal": {"title": "Paths and water at Guayabo", "reward": 800, "buildings": ["hinterland_roads", "health"]}
+  },
+  "upper_xingu_communities": {
+    "home": [1633, 2, "DLVA9_SA_Upper_Xingu_Headwaters_Region"],
+    "ai": ["asc_type_community", 0.93, 350],
+    "description": "Begin with a small settlement at Kuhikugu. Forest gardens support a summer return. From 1250, maintain gardens at home and bring a second seat in the Upper Xingu or the Upper Tapajos Headwaters into the settlement network.",
+    "strength": "Gardens give extra population growth and support Kuhikugu's summer return.",
+    "weakness": "The regional network objective opens in 1250 and needs a second settlement.",
+    "annual": {"title": "Kuhikugu garden harvest", "season": 2, "reward": 145, "buildings": ["mayan_farms"]},
+    "goal": {"title": "Villages of the headwaters", "reward": 1050, "buildings": ["mayan_farms"], "year": 1250, "seats": [[1636, 61, "DLVA8_Upper_Xingu_Region"], [1575, 19, "DLVA9_SA_Upper_Tapajos_Headwaters_Region"]]}
+  }
+}

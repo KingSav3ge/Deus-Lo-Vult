@@ -1,0 +1,79 @@
+;------------------------------------------
+; DLVA faiths module (script/modules/dlva_faiths.nut) sets these by script
+;------------------------------------------
+Trait DLVA_FaithHead
+    Characters family
+
+    Level DLVA_FaithHead_1
+        Description DLVA_FaithHead_1_desc
+        EffectsDescription DLVA_FaithHead_1_effects_desc
+        Threshold  1
+
+        Effect Authority  2
+        Effect Piety  3
+        Effect Influence  2
+
+;------------------------------------------
+Trait DLVA_FaithFavour
+    Characters family
+
+    Level DLVA_Anathema
+        Description DLVA_Anathema_desc
+        EffectsDescription DLVA_Anathema_effects_desc
+        Threshold  1
+
+        Effect Authority  -2
+        Effect Piety  -2
+        Effect Influence  -1
+
+    Level DLVA_Disfavoured
+        Description DLVA_Disfavoured_desc
+        EffectsDescription DLVA_Disfavoured_effects_desc
+        Threshold  2
+
+        Effect Authority  -1
+        Effect Piety  -1
+
+    Level DLVA_Favoured
+        Description DLVA_Favoured_desc
+        EffectsDescription DLVA_Favoured_effects_desc
+        Threshold  3
+
+        Effect Piety  1
+        Effect Influence  1
+
+    Level DLVA_Blessed
+        Description DLVA_Blessed_desc
+        EffectsDescription DLVA_Blessed_effects_desc
+        Threshold  4
+
+        Effect Authority  1
+        Effect Piety  2
+        Effect Influence  1
+
+;------------------------------------------
+Trait DLVA_HolyWarrior
+    Characters family
+
+    Level DLVA_HolyWarrior_1
+        Description DLVA_HolyWarrior_1_desc
+        EffectsDescription DLVA_HolyWarrior_1_effects_desc
+        Threshold  1
+
+        Effect TroopMorale  2
+        Effect Piety  1
+        Effect Loyalty  2
+
+;------------------------------------------
+Trait DLVA_HolyVictor
+    Characters family
+
+    Level DLVA_HolyVictor_1
+        Description DLVA_HolyVictor_1_desc
+        EffectsDescription DLVA_HolyVictor_1_effects_desc
+        Threshold  1
+
+        Effect Piety  2
+        Effect Chivalry  1
+        Effect Authority  1
+

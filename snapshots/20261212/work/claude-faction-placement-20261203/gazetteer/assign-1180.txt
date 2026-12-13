@@ -1,0 +1,199 @@
+# Rebel-settlement placement from Ian's gazetteer "DLVA 1180 Map Factions and Political Geography" (Nov 2026).
+# settlement display name | gazetteer polity or pool | treatment | target | rebel type
+# treatment: OWN = an existing faction held it on 14 Apr 1180 (Tier 1 move)
+#            TRIM = moved to rebels by the empire trim; gazetteer view noted, left to Ian
+#            NEW = named polity proposed for a new faction slot (Tier 2)
+#            LORD = named independent polity or lordship, stays rebel but named (Tier 3)
+#            COMM = community grouping, stays rebel (Tier 3)
+#            EMPTY = uninhabited in 1180; settlement should not exist at the opening
+# --- Atlantic, Europe ---
+Galdar|Indigenous Canary Island communities|COMM||Island_Rebels
+Funchal|Madeira (uninhabited until c.1420)|EMPTY||Island_Rebels
+Terceira|Azores (uninhabited until 1430s)|EMPTY||Island_Rebels
+Santiago|Cape Verde (uninhabited until 1460s)|EMPTY||Island_Rebels
+Independence West|Arctic regional communities|COMM||Native_Rebels
+Grosseto|Aldobrandeschi Maremma, Tuscan communes|LORD|Aldobrandeschi|Italian_Rebels
+Ancona|Italian communes (Ancona, Byzantine ally)|LORD|Commune of Ancona|Italian_Rebels
+Spoleto|Imperial Italy, Duchy of Spoleto|TRIM|holy_roman_empire|Italian_Rebels
+Linz|Duchy of Austria (Leopold V)|TRIM|holy_roman_empire|German_Rebels
+Klagenfurt|Duchy of Carinthia (Hermann II)|TRIM|holy_roman_empire|German_Rebels
+Lyon|Imperial Burgundy, archbishop of Lyon|TRIM|holy_roman_empire|French_Rebels
+Mons|Hainaut (Baldwin V), separate county|TRIM|holy_roman_empire|Flemish_Rebels
+Forcalquier|Toulouse and southern lordships|LORD|County of Forcalquier|French_Rebels
+Split|Byzantine Dalmatia until after Manuel's death|TRIM|byzantine_empire|Croatian_Rebels
+Kotor|Zeta and Hum, Byzantine client lordships|TRIM|byzantine_empire|Croatian_Rebels
+# --- Baltic, Rus, steppe ---
+Tvangste|Prussian communities|COMM|Prussians|Livonian_Rebels
+Tervete|Semigallian communities|COMM|Semigallians|Livonian_Rebels
+Koknese|Latgalian communities|COMM|Latgalians|Livonian_Rebels
+Tarbatu|Estonian communities|COMM|Estonians|Livonian_Rebels
+Narva|Estonian communities (Vironia)|COMM|Estonians|Livonian_Rebels
+Turku|Finnish communities|COMM|Finns|Livonian_Rebels
+Kokemaki|Finnish communities (Satakunta)|COMM|Finns|Livonian_Rebels
+Drohiczyn|Volhynia frontier (Roman Mstyslavych)|NEW|Volhynia|Rus_Rebels
+Volodymyr|Principality of Volhynia (Roman Mstyslavych)|NEW|Volhynia|Rus_Rebels
+Halych|Principality of Halych (Yaroslav Osmomysl)|NEW|Halych|Rus_Rebels
+Przemysl|Principality of Halych|NEW|Halych|Rus_Rebels
+Bakota|Principality of Halych (Podolia)|NEW|Halych|Rus_Rebels
+Polotsk|Principality of Polotsk|NEW|Polotsk|Rus_Rebels
+Vitebsk|Principality of Polotsk|NEW|Polotsk|Rus_Rebels
+Minsk|Principality of Polotsk|NEW|Polotsk|Rus_Rebels
+Smolensk|Principality of Smolensk (Roman Rostislavich)|NEW|Smolensk|Rus_Rebels
+Turov|Turov-Pinsk principality|LORD|Turov-Pinsk|Rus_Rebels
+Pereyaslavl|Principality of Pereyaslavl|LORD|Pereyaslavl|Rus_Rebels
+Yelets|Chernihiv-Ryazan steppe frontier|LORD|Chernihiv frontier|Rus_Rebels
+Ltava|Cuman-Kipchak coalitions (Vorskla)|OWN|cumans|Steppe_Rebels
+Targoviste|Cuman-Kipchak coalitions (Wallachian plain)|OWN|cumans|Steppe_Rebels
+Suceava|Halych frontier (Berlad, upper Moldavia)|NEW|Halych|Rus_Rebels
+Orhei|Cuman-Kipchak coalitions|OWN|cumans|Steppe_Rebels
+Turla|Cuman-Kipchak coalitions (Dniester mouth)|OWN|cumans|Steppe_Rebels
+Noviodunum|Byzantine Paristrion (lower Danube)|TRIM|byzantine_empire|Bulgarian_Rebels
+Kalamita|Byzantine Cherson and Gothia|TRIM|byzantine_empire|Greek_Rebels
+Doros|Byzantine Gothia|TRIM|byzantine_empire|Greek_Rebels
+Kerch|Bosporus, Byzantine-Cuman frontier|COMM|Bosporus towns|Greek_Rebels
+Mapa|Zikh and Circassian communities|COMM|Zikhs|Steppe_Rebels
+Kuban|Zikh and Circassian communities|COMM|Zikhs|Steppe_Rebels
+Zikhia|Alania|LORD|Alania|Steppe_Rebels
+Samandar|Eastern Kipchak coalitions|COMM|Kipchaks|Steppe_Rebels
+Moksha|Mordvin communities|COMM|Mordvins|Rus_Rebels
+Burtas|Burtas communities|COMM|Burtas|Steppe_Rebels
+Bulgar|Volga Bulgaria|NEW|Volga Bulgaria|Seljuk_Rebels
+Bilyar|Volga Bulgaria|NEW|Volga Bulgaria|Seljuk_Rebels
+Ufa|Bashkir communities (Volga Bulgar tributaries)|COMM|Bashkirs|Steppe_Rebels
+Uzen|Eastern Kipchak coalitions|COMM|Kipchaks|Steppe_Rebels
+Buzuluk|Eastern Kipchak coalitions|COMM|Kipchaks|Steppe_Rebels
+Ilek|Eastern Kipchak coalitions|COMM|Kipchaks|Steppe_Rebels
+Iremel|Bashkir communities|COMM|Bashkirs|Steppe_Rebels
+Mangyshlak|Oghuz-Turkmen communities|COMM|Oghuz|Steppe_Rebels
+Barchkent|Kipchak and Kangly communities|COMM|Kipchaks|Steppe_Rebels
+Kimek Ordu|Kimek-Kipchak communities|COMM|Kimeks|Steppe_Rebels
+Uy|Trans-Ural communities|COMM|Ugrians|Native_Rebels
+Tobol|Trans-Ural communities|COMM|Ugrians|Native_Rebels
+Chimgi-Tura|Trans-Ural communities|COMM|Ugrians|Native_Rebels
+# --- Anatolia, Caucasus ---
+Trebizond|Byzantine Anatolia (Chaldia)|TRIM|byzantine_empire|Greek_Rebels
+Kotyora|Byzantine Anatolia (Chaldia)|TRIM|byzantine_empire|Greek_Rebels
+Sinope|Byzantine Anatolia (Paphlagonia)|TRIM|byzantine_empire|Greek_Rebels
+Seleukeia|Byzantine Anatolia (Seleukeia)|TRIM|byzantine_empire|Armenian_Rebels
+Kalonoros|Rough Cilicia, Armenian-Byzantine lords|LORD|Rough Cilicia lords|Armenian_Rebels
+Kyrenia|Byzantine Cyprus (not yet Isaac Komnenos)|TRIM|byzantine_empire|Greek_Rebels
+Limassol|Byzantine Cyprus|TRIM|byzantine_empire|Greek_Rebels
+Erzincan|Mengujekids of Erzincan and Kemah|LORD|Mengujekids|Anatolian_Rebels
+Erzurum|Saltuqid Erzurum|LORD|Saltuqids|Anatolian_Rebels
+Malazgirt|Ahlatshahs|NEW|Ahlatshahs|Armenian_Rebels
+Van|Ahlatshahs (Lake Van core)|NEW|Ahlatshahs|Armenian_Rebels
+Amid|Inalid lordship and Banu Nisan government|LORD|Inalids of Amid|Seljuk_Rebels
+Ani|Ani and the Shaddadid-Georgian frontier (held)|LORD|Ani (held)|Armenian_Rebels
+Derbent|Derbent emirate|LORD|Derbent|Seljuk_Rebels
+Shamakhi|Shirvan (Akhsitan I)|LORD|Shirvanshahs|Seljuk_Rebels
+# --- Levant, Iraq, Iran, Arabia ---
+Tadmur|Ayyubid Syria|TRIM|ayyubids|Arab_Rebels
+Tabuk|Ayyubid route forts|TRIM|ayyubids|Arab_Rebels
+Dumat al-Jandal|Arabian tribal communities|COMM|Arabian tribes|Arab_Rebels
+Fayd|Arabian tribal communities (Darb Zubayda)|COMM|Arabian tribes|Arab_Rebels
+Hajr|Arabian tribal communities (Yamama)|COMM|Arabian tribes|Arab_Rebels
+Najran|Northern Yemeni Zaydi communities|COMM|Zaydis|Arab_Rebels
+Tabriz|Eldiguzid atabegate (Tabriz ceded to the Eldiguzids)|OWN|persians|Seljuk_Rebels
+Maragheh|Ahmadilis of Maragha|LORD|Ahmadilis|Seljuk_Rebels
+Ahvaz|Shumla's successor regime in Khuzestan|LORD|Khuzestan atabegs|Seljuk_Rebels
+Amol|Bavandids of Mazandaran|LORD|Bavandids|Seljuk_Rebels
+Jurjan|Bavandids (Astarabad recovered after 1174)|LORD|Bavandids|Seljuk_Rebels
+Shiraz|Salghurids of Fars|NEW|Salghurids|Seljuk_Rebels
+Istakhr|Salghurids of Fars|NEW|Salghurids|Seljuk_Rebels
+Darabjird|Salghurids of Fars|NEW|Salghurids|Seljuk_Rebels
+Siraf|Kish or Qays|LORD|Kish|Arab_Rebels
+Kish|Kish or Qays|LORD|Kish|Arab_Rebels
+Hormuz|Old Hormuz|LORD|Old Hormuz|Arab_Rebels
+Yazd|Yazd atabegs (Kakuyid line)|LORD|Atabegs of Yazd|Seljuk_Rebels
+Kerman|Kerman Seljuks (Turan Shah II)|NEW|Kerman Seljuks|Seljuk_Rebels
+Tiz|Makran coast communities|COMM|Makran|Seljuk_Rebels
+Nishapur|Khurasan Oghuz and Mu'ayyidid lords|LORD|Khurasan lords|Seljuk_Rebels
+Tus|Khurasan Oghuz and Mu'ayyidid lords|LORD|Khurasan lords|Seljuk_Rebels
+Merv|Khurasan (Sultan Shah's rival Khwarazmian realm)|LORD|Sultan Shah|Seljuk_Rebels
+Herat|Ghurids|NEW|Ghurids|Seljuk_Rebels
+Firuzkuh|Ghurids|NEW|Ghurids|Seljuk_Rebels
+Bust|Ghurids|NEW|Ghurids|Seljuk_Rebels
+Balkh|Qarakhanids under Qara-Khitai|NEW|Qara-Khitai|Steppe_Rebels
+Bukhara|Qarakhanids under Qara-Khitai|NEW|Qara-Khitai|Steppe_Rebels
+Samarkand|Qarakhanids under Qara-Khitai|NEW|Qara-Khitai|Steppe_Rebels
+Otrar|Qara-Khitai frontier|NEW|Qara-Khitai|Steppe_Rebels
+Hajar|Uyunid al-Hasa|LORD|Uyunids of al-Hasa|Arab_Rebels
+Awal|Uyunid Qatif and Awal|LORD|Uyunids of Qatif|Arab_Rebels
+Tawam|Nabhani Oman|LORD|Nabhani Oman|Arab_Rebels
+Sohar|Nabhani Oman (coast checked separately)|LORD|Nabhani Oman|Arab_Rebels
+Masirah|Omani coastal communities|COMM|Oman coast|Arab_Rebels
+Dhofar|Dhofar coastal lordship|COMM|Dhofar|Arab_Rebels
+Shihr|Rashidid Hadramawt (held)|LORD|Hadramawt|Arab_Rebels
+Tarim|Rashidid Hadramawt (held)|LORD|Hadramawt|Arab_Rebels
+Marib|Northern Yemeni communities|COMM|Yemeni tribes|Arab_Rebels
+Sanaa|Hamdanids of Sana'a (Ali ibn Hatim)|LORD|Hamdanids|Arab_Rebels
+Zabid|Ayyubid Yemen governors (Hittan ibn Munqidh)|TRIM|ayyubids|Arab_Rebels
+Aden|Ayyubid Yemen governors (Uthman al-Zanjari)|TRIM|ayyubids|Arab_Rebels
+Ta'izz|Ayyubid Yemen governors (Yaqut)|TRIM|ayyubids|Arab_Rebels
+Qalansiyah|Socotra communities|COMM|Socotra|Arab_Rebels
+# --- North Africa, Sahara ---
+Tarabulus|Tripoli under Almohad allegiance (Ibn Matruh)|TRIM|almohads|Arab_Rebels
+Gabes|Almohad Ifriqiya|TRIM|almohads|Arab_Rebels
+Houmt Souk|Almohad Ifriqiya|TRIM|almohads|Arab_Rebels
+Kerkennah|Almohad Ifriqiya|TRIM|almohads|Arab_Rebels
+Tebessa|Almohad Ifriqiya (Gafsa region in revolt)|TRIM|almohads|Arab_Rebels
+Ghadames|Saharan oasis communities|COMM|Saharan oases|Saharan_Rebels
+Ghardaia|Mzab Ibadi oasis communities|COMM|Mzab|Saharan_Rebels
+Touat|Saharan oasis communities|COMM|Saharan oases|Saharan_Rebels
+Taghaza|Saharan pastoral communities|COMM|Saharan oases|Saharan_Rebels
+Abalessa|Saharan pastoral communities (Hoggar)|COMM|Tuareg|Saharan_Rebels
+Ghat|Saharan pastoral communities|COMM|Tuareg|Saharan_Rebels
+Assode|Saharan pastoral communities (Air)|COMM|Tuareg|Saharan_Rebels
+Araouane|Saharan pastoral communities|COMM|Tuareg|Saharan_Rebels
+Chinguetti|Saharan pastoral communities (Adrar)|COMM|Sanhaja|Saharan_Rebels
+Tichitt|Awdaghust region, held owner|COMM|Sanhaja|Saharan_Rebels
+Sabha|Qaraqush and Fezzan commanders|LORD|Qaraqush in Fezzan|Saharan_Rebels
+Waddan|Qaraqush and Fezzan commanders|LORD|Qaraqush in Fezzan|Saharan_Rebels
+Bilma|Kanem (Kawar route)|NEW|Kanem|Saharan_Rebels
+Ounianga|Saharan pastoral communities (Ennedi)|COMM|Tubu|Saharan_Rebels
+Kufra|Saharan oasis communities|COMM|Saharan oases|Saharan_Rebels
+Ajdabiya|Cyrenaican Arab tribes|TRIM|ayyubids|Arab_Rebels
+Al Marj|Cyrenaican Arab tribes|TRIM|ayyubids|Arab_Rebels
+Derna|Cyrenaican Arab tribes|TRIM|ayyubids|Arab_Rebels
+Siwa|Ayyubid Egypt oases|TRIM|ayyubids|Arab_Rebels
+Kharga|Ayyubid Egypt oases|TRIM|ayyubids|Arab_Rebels
+# --- Nubia, Horn, East Africa ---
+Maris|Makuria (Nobadia)|OWN|makuria|Saharan_Rebels
+Butana|Makuria-Alodia (Dotawo union)|OWN|makuria|Saharan_Rebels
+Wad Medani|Makuria-Alodia (Soba)|OWN|makuria|Saharan_Rebels
+Suakin|Beja regional communities|COMM|Beja|Saharan_Rebels
+Kordofan|Kordofan communities|COMM|Kordofan|Saharan_Rebels
+Uri|Daju or Tajuwa (qualified)|LORD|Daju|Saharan_Rebels
+Aksum|Zagwe Ethiopia (Tigray)|NEW|Zagwe|Saharan_Rebels
+Roha|Zagwe Ethiopia (Lasta seat)|NEW|Zagwe|Saharan_Rebels
+Dembiya|Zagwe Ethiopia|NEW|Zagwe|Saharan_Rebels
+Damot|Damot highland communities|COMM|Damot|Saharan_Rebels
+Hadiya|Muslim town polities of Shewa|COMM|Shewan Muslim towns|Arab_Rebels
+Bale|Muslim town polities of Shewa|COMM|Shewan Muslim towns|Arab_Rebels
+Berbera|Zeila and Berbera coastal communities|COMM|Somali coast|Arab_Rebels
+Bandar Qasim|Northern Somali coastal communities|COMM|Somali coast|Arab_Rebels
+Luuq|Mogadishu hinterland|COMM|Benadir|Arab_Rebels
+Lamu|Swahili coast communities|COMM|Swahili towns|Arab_Rebels
+Pemba|Swahili coast communities|COMM|Swahili towns|Arab_Rebels
+Mafia|Kilwa|LORD|Kilwa|Arab_Rebels
+Kilwa|Kilwa (Sulayman b. al-Hasan, qualified)|NEW|Kilwa|Arab_Rebels
+# --- West and Central Africa ---
+Njimi|Kanem (Abd Allah b. Bir)|NEW|Kanem|Saharan_Rebels
+Massenya|Sao related settlements|COMM|Sao|Saharan_Rebels
+Mandara|Sao and Mandara communities|COMM|Sao|Saharan_Rebels
+Koumbi Saleh|Ghana or Wagadu|LORD|Ghana|Saharan_Rebels
+Sosso|Soso or Kaniaga (qualified)|LORD|Soso|Saharan_Rebels
+Niani|Mande local chiefdoms|COMM|Mande|Saharan_Rebels
+Kouroussa|Mande local chiefdoms|COMM|Mande|Saharan_Rebels
+Djenne|Inner Niger Delta communities|COMM|Jenne|Saharan_Rebels
+Gao|Gao kingdom|LORD|Gao|Saharan_Rebels
+Jolof|Takrur frontier communities|COMM|Wolof|Saharan_Rebels
+Kano|Kano (Yusa/Tsaraki, qualified)|LORD|Kano|Saharan_Rebels
+Gobir|Other Hausa centres|COMM|Hausa|Saharan_Rebels
+Turunku|Other Hausa centres (Zazzau)|COMM|Hausa|Saharan_Rebels
+Ile-Ife|Ile-Ife|LORD|Ife|Saharan_Rebels
+Oyo-Ile|Yoruba communities|COMM|Yoruba|Saharan_Rebels
+Edo|Edo or Benin polity (qualified)|LORD|Benin|Saharan_Rebels
+Igbo-Ukwu|Igbo communities|COMM|Igbo|Saharan_Rebels
+Ntusi|Ntusi (Great Lakes)|COMM|Great Lakes|Saharan_Rebels
+Kongo|Lower Congo communities (no Kongo kingdom yet)|COMM|Lower Congo|Saharan_Rebels

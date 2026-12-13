@@ -1,0 +1,152 @@
+{
+  "inputs": {
+    "world/maps/campaign/imperial_campaign/descr_strat.txt": "a0e882077aa0bc9afe0d376e12d62d8159bfadbd395bb595268e6d65bb40e8d2",
+    "export_descr_buildings.txt": "4a64a5b70506aab99f4bb5b9948bd2c04820bba963a6c6d2a5b7994a22cf24ae",
+    "export_descr_unit.txt": "fda043cdf32a09e001e8936a19dfbb1b809abcdedaff4ef4c6ff8bb5c9365685",
+    "descr_sm_factions.txt": "02717b8037ec9d2b5e04dd712a73dfdf1725eeb4188e593414202cb27096fc75"
+  },
+  "outputs": {
+    "export_descr_unit.txt": "2ba89aee8299bb41834044374b6e54cb6e56231bacd85e887aec91ac837ec5b9",
+    "export_descr_buildings.txt": "a29775723f9f05c9c19746bafc8c79e39e65a59d807ea4edc8ab572f3d4d17da"
+  },
+  "rules": [
+    [
+      "alania",
+      "Eri Militia",
+      "wooden_pallisade",
+      "1 0.30 2 0",
+      "Existing affordable Caucasus militia; no high-tier cavalry acceleration."
+    ],
+    [
+      "zapotecs",
+      "Americas Spear Warriors",
+      "wooden_pallisade",
+      "1 0.35 2 0",
+      "Shared regional spear foundation."
+    ],
+    [
+      "culhuacan",
+      "Americas Spear Warriors",
+      "wooden_pallisade",
+      "1 0.30 2 0",
+      "Shared regional spear foundation."
+    ],
+    [
+      "cholula",
+      "Americas Spear Warriors",
+      "wooden_pallisade",
+      "1 0.25 2 0",
+      "Shared regional spear foundation."
+    ],
+    [
+      "zapotecs",
+      "Americas Bowmen",
+      "wooden_wall",
+      "1 0.25 1 0",
+      "Defensive bow option after civic upgrade; no earlier dart or assault branch."
+    ],
+    [
+      "culhuacan",
+      "Americas Spear Warriors",
+      "wooden_wall",
+      "1 0.50 3 0",
+      "More sustainable spear line; no earlier missile branch."
+    ],
+    [
+      "cholula",
+      "Americas Club Warriors",
+      "stone_wall",
+      "1 0.35 2 0",
+      "Later, deeper assault infantry option; no early long-range unlock."
+    ],
+    [
+      "mixtec",
+      "Americas Dart Throwers",
+      "wooden_wall",
+      "1 0.25 1 0",
+      "Limited close-range skirmish option after civic upgrade, not an opening elite."
+    ],
+    [
+      "tututepec",
+      "Americas Club Warriors",
+      "wooden_wall",
+      "1 0.20 1 0",
+      "Earlier but smaller assault contingent, no parallel ranged unlock."
+    ]
+  ],
+  "ownership": {
+    "Americas Spear Warriors": [
+      "cholula",
+      "culhuacan",
+      "zapotecs"
+    ],
+    "Americas Bowmen": [
+      "zapotecs"
+    ],
+    "Americas Club Warriors": [
+      "cholula",
+      "tututepec"
+    ],
+    "Americas Dart Throwers": [
+      "mixtec"
+    ]
+  },
+  "art": {
+    "ui\\units\\zapotecs\\#DLVA_Americas_Spearmen.tga": [
+      "ui\\units\\zapotecs\\#Aztec_Spearmen.tga",
+      "79ea3f1d231fa0a8dedbe5d06e8b58191c7affc35eb9cba2ff311aaaa48373ee"
+    ],
+    "ui\\unit_info\\zapotecs\\DLVA_Americas_Spearmen_info.tga": [
+      "ui\\unit_info\\zapotecs\\Aztec_Spearmen_info.tga",
+      "0e8b99bdec25945e77783f07c84d7f6c761a517c56b1ec553c4ecc6ff16fe869"
+    ],
+    "ui\\units\\culhuacan\\#DLVA_Americas_Spearmen.tga": [
+      "ui\\units\\culhuacan\\#Aztec_Spearmen.tga",
+      "79ea3f1d231fa0a8dedbe5d06e8b58191c7affc35eb9cba2ff311aaaa48373ee"
+    ],
+    "ui\\unit_info\\culhuacan\\DLVA_Americas_Spearmen_info.tga": [
+      "ui\\unit_info\\culhuacan\\Aztec_Spearmen_info.tga",
+      "0e8b99bdec25945e77783f07c84d7f6c761a517c56b1ec553c4ecc6ff16fe869"
+    ],
+    "ui\\units\\cholula\\#DLVA_Americas_Spearmen.tga": [
+      "ui\\units\\cholula\\#Aztec_Spearmen.tga",
+      "79ea3f1d231fa0a8dedbe5d06e8b58191c7affc35eb9cba2ff311aaaa48373ee"
+    ],
+    "ui\\unit_info\\cholula\\DLVA_Americas_Spearmen_info.tga": [
+      "ui\\unit_info\\cholula\\Aztec_Spearmen_info.tga",
+      "0e8b99bdec25945e77783f07c84d7f6c761a517c56b1ec553c4ecc6ff16fe869"
+    ],
+    "ui\\units\\zapotecs\\#DLVA_Americas_Bowmen.tga": [
+      "ui\\units\\zapotecs\\#Aztec_Archers.tga",
+      "c0d6f4c6f868f07f8237a6c28b19ea9ad5acac0df1d13c02f303e8111c8e785b"
+    ],
+    "ui\\unit_info\\zapotecs\\DLVA_Americas_Bowmen_info.tga": [
+      "ui\\unit_info\\zapotecs\\Aztec_Archers_info.tga",
+      "6d215fd07788c42a2ce040fd93a62acdde09cb0933f9f1f04ca4122c8185c48a"
+    ],
+    "ui\\units\\cholula\\#DLVA_Americas_Warriors.tga": [
+      "ui\\units\\cholula\\#Aztec_Warriors.tga",
+      "2df935fcd1f4129aa8f430d394e622c12bdbf7c3d2ba0101e1253eb275103416"
+    ],
+    "ui\\unit_info\\cholula\\DLVA_Americas_Warriors_info.tga": [
+      "ui\\unit_info\\cholula\\Aztec_Warriors_info.tga",
+      "64bcd52d96e45db7cb4183db0c55fa3fb28c77a69aadd06c01fe3d030b78991a"
+    ],
+    "ui\\units\\mixtec\\#DLVA_Americas_Dart_Throwers.tga": [
+      "ui\\units\\mixtec\\#Aztec_Spear_Throwers.tga",
+      "4ef92a1e7218fbfa3eb87181364349654f0facdec95b6fe62c7c80a0ddbced60"
+    ],
+    "ui\\unit_info\\mixtec\\DLVA_Americas_Dart_Throwers_info.tga": [
+      "ui\\unit_info\\mixtec\\Aztec_Spear_Throwers_info.tga",
+      "24cf8218be9d40c5802adbcd71dd2ac0a27cf2d84337c875e143cfd7596a150c"
+    ],
+    "ui\\units\\tututepec\\#DLVA_Americas_Warriors.tga": [
+      "ui\\units\\tututepec\\#Aztec_Warriors.tga",
+      "2df935fcd1f4129aa8f430d394e622c12bdbf7c3d2ba0101e1253eb275103416"
+    ],
+    "ui\\unit_info\\tututepec\\DLVA_Americas_Warriors_info.tga": [
+      "ui\\unit_info\\tututepec\\Aztec_Warriors_info.tga",
+      "64bcd52d96e45db7cb4183db0c55fa3fb28c77a69aadd06c01fe3d030b78991a"
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+--- live/descr_strat.txt
++++ review-only/descr_strat.txt
+@@ -32849,6 +32849,40 @@
+ 	}
+ }
+ 
++settlement
++{
++	level large_town
++	region Jiroft_Province
++	year_founded 0
++	population 4500
++	plan_set default_set
++	faction_creator mongols
++	building
++	{
++		type core_building wooden_wall
++	}
++	building
++	{
++		type hinterland_farms farms+1
++	}
++	building
++	{
++		type hinterland_roads roads
++	}
++	building
++	{
++		type market corn_exchange
++	}
++	building
++	{
++		type barracks town_watch
++	}
++	building
++	{
++		type city_hall town_hall
++	}
++}
++
+ character	Turan-Shah ibn_Toghrul, named character, male, leader, age 35, x 3279, y 756
+ traits Factionleader 1 , GoodCommander 2 , BattleChivalry 1 , Gregarious 4 , LoyaltyStarter 1 , ReligionStarter 1
+ army
+@@ -34245,39 +34279,6 @@
+ 		type port port
+ 	}
+ }
+-settlement
+-{
+-	level large_town
+-	region Jiroft_Province
+-	year_founded 0
+-	population 4500
+-	plan_set default_set
+-	faction_creator mongols
+-	building
+-	{
+-		type core_building wooden_wall
+-	}
+-	building
+-	{
+-		type hinterland_farms farms+1
+-	}
+-	building
+-	{
+-		type hinterland_roads roads
+-	}
+-	building
+-	{
+-		type market corn_exchange
+-	}
+-	building
+-	{
+-		type barracks town_watch
+-	}
+-	building
+-	{
+-		type city_hall town_hall
+-	}
+-}
+ 
+ character	Ali Hurmuzi, named character, male, leader, age 40, x 3294, y 700
+ traits Factionleader 1 , GoodCommander 2 , GoodAdministrator 3 , BattleDread 1 , PublicFaith 4 , LoyaltyStarter 1 , ReligionStarter 1
+@@ -34289,7 +34290,7 @@
+ army
+ unit		ME Bodyguard				exp 1 armour 0 weapon_lvl 0
+ 
+-character	Ali Hurmuzi, general, male, age 30, x 3299, y 723
++character	Ali Hurmuzi, general, male, age 30, x 3294, y 702
+ traits StrategyDread 1 , LoyaltyStarter 1 , ReligionStarter 1
+ army
+ unit		ME Bodyguard				exp 1 armour 0 weapon_lvl 0

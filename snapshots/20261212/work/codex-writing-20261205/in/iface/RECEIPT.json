@@ -1,0 +1,70 @@
+{
+  "source_git_head": "cde69128bc8901c61a4f41e60672cd47dbb0aed2",
+  "provider_pins": {
+    "cursor_action_tooltips.txt": {
+      "sha256": "fd0bd0693709426e7af7172891f2204977e78260ae0439aaae70dd10083030cf",
+      "bytes": 6328,
+      "path": "data/text/cursor_action_tooltips.txt"
+    },
+    "building_battle.txt": {
+      "sha256": "d16fb49949e0c516e2cec6d8ebe9f89429f27fcaad4105d0adea7d700c562c8e",
+      "bytes": 14376,
+      "path": "data/text/building_battle.txt"
+    },
+    "rebel_faction_descr.txt": {
+      "sha256": "2a262c16a60c73e7b171772dc94a5c13b25785a37382aab41cdfe9afbd2219dd",
+      "bytes": 2738,
+      "path": "data/text/rebel_faction_descr.txt"
+    },
+    "historic_events.txt": {
+      "sha256": "35636a60fc825ac2794389c0fa90de4919cbbdaed2bc3896769088e8841f9a87",
+      "bytes": 1729542,
+      "path": "data/text/historic_events.txt"
+    },
+    "strat.txt": {
+      "sha256": "f078370f398688b6245bafb36b8395d949b8f41226eca3a4dc63a3199e55a5ae",
+      "bytes": 191458,
+      "path": "runtime-overlay/files/data/text/english/strat.txt"
+    },
+    "export_advice.txt": {
+      "sha256": "fdc440f3040d05faedf1701937b37c6fc35663a4b7ed488406b113e3886b8adc",
+      "bytes": 429862,
+      "path": "runtime-overlay/files/data/text/english/export_advice.txt"
+    }
+  },
+  "rows": 141,
+  "counts": {
+    "cursor_action_tooltips.txt": {
+      "rows": 43,
+      "held": 1
+    },
+    "building_battle.txt": {
+      "rows": 12,
+      "held": 0
+    },
+    "rebel_faction_descr.txt": {
+      "rows": 34,
+      "held": 3
+    },
+    "historic_events.txt": {
+      "rows": 44,
+      "held": 22
+    },
+    "strat.txt": {
+      "rows": 4,
+      "held": 0
+    },
+    "export_advice.txt": {
+      "rows": 4,
+      "held": 2
+    }
+  },
+  "state": "OFFLINE_DRAFTS_NOT_APPLIED",
+  "checks": [
+    "Case-exact unique on selected source; no overlap with earlier 39 MSI edits or 170 character/court keys.",
+    "Ordered substitutions and escaped markers are byte-identical as strings. No physical line breaks added.",
+    "Missing body edits held. Root source and English runtime providers cannot be equated without MSI proof.",
+    "The active callback or consumer for each historical message and embedded script provider is not verified."
+  ],
+  "unbound_script_copy": 16
+}
