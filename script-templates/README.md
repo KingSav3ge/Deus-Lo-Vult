@@ -64,6 +64,7 @@ The files were renamed for this pack to say what they do. In DLVA's own install 
 | `unit_upgrades.nut` | `dlva_upgrades.nut` |
 | `unions_by_agreement.nut` | `dlva_unions.nut` |
 | `realm_tidings_and_last_stands.nut` | `dlva_tidings.nut` |
+| `great_people.nut` | `dlva_people.nut` |
 | `ui/panel_kit_renderer.nut` | `ui/dlva_ui_compat.nut` |
 
 `00_panel_kit` and `01_event_engine` start with numbers on purpose: modules load in name order and the
@@ -144,6 +145,7 @@ It does not mean every feature was played through. The templates themselves, wit
 | `generals_and_climate.nut` | Hidden clime labels on campaigning lords from the climate/ground of their tile; EDCT triggers turn them into acclimatisation traits and Hard Country / Familiar Ground modifiers. Idea from EB II, code written for DLVA. | yes |
 | `military_offices.nut` | Three military offices per faction (commander, marshal, admiral) as ancillaries named by culture group; vacancies go to the best general by command/career. | yes |
 | `provincial_great_offices.nut` | Great provincial offices (Duke of X, Strategos of Y) held for the faction that holds the key city, given to the lord governing it, named by culture group. | yes |
+| `great_people.nut` | Historical scholars, builders, poets, captains and others seek a patron in their own lifetimes. A ruler takes them in for a price and a pension; they leave a court in debt, and leave a legacy at death. | not yet (written 14 Dec) |
 | `succession_guard.nut` | Names an heir when a faction has none, and crowns the best living lord when it has no living leader, so a realm does not fall while a grown lord is left. Raises a young kinsman when an ageing leader has nobody to follow him. | not yet (written 14 Dec) |
 | `starting_access.nut` | Military access on turn one between vassals and lords and between listed pairs, which `descr_strat` cannot express. | not yet (written 14 Dec) |
 | `settlement_lordships.nut` | A lordship ancillary per settlement given to its governor, renamed by culture/faith/size (Count of Paris, Emir of Aleppo); ruler and heir titles follow succession; raises ancillary limit. | yes |
@@ -219,6 +221,7 @@ It does not mean every feature was played through. The templates themselves, wit
 - New: `story_events.nut`, `opening_book.nut`, `succession_guard.nut` (untested in game), `docs/holy-war-traits.txt`.
 - New: `faction_revival.nut`, `unit_upgrades.nut`, `unions_by_agreement.nut`, `realm_tidings_and_last_stands.nut`, `tools/build_upgrade_paths.py`
   (all written from scratch, untested in game).
+- New: `great_people.nut` (written from scratch, untested in game).
 - New: `starting_access.nut`; `succession_guard.nut` can raise a young kinsman as a last resort (both untested in game).
 - `technology_spread.nut`: finds units through `::units`; a technology outside a faction's sphere no longer locks its
   units; each unit change is read back and only counted if it took (the read-back is not yet seen in game).
