@@ -10,6 +10,10 @@
 // CHANGE THESE FOR YOUR MOD
 //   TECHS table, spheres, regions (COAST, AMERICAS, homelands), unit grants, CFG switches. Grants are
 //   not saved: re-applied on load from ::persistent.
+//   CODE: one short code per technique. The script sets the event counter dt_<code>_<faction> to 1 on
+//   learning and on every load, so recruit lines in export_descr_buildings.txt can ask for
+//   "and event_counter dt_<code>_<faction> 1". Install the script before such lines.
+//   The tech counters were added on 14 Dec 2026 and are NOT YET TESTED IN GAME.
 //   Data tables marked TEMPLATE-DATA were cut to two example entries; DLVA names in them are examples only.
 //   Rename the dlva_ prefix, log prefix, console names (::dlva_*) and ::persistent namespace to your own.
 //
@@ -331,6 +335,17 @@ local function wants(fn, u) {
     foreach (tid in m.ret) if (hasTech(fn, tid)) return false
     return true
 }
+// the units of a list that the files give this realm, under their shown names
+local function listFor(fn, units) {
+    local o = ""
+    foreach (u in units) {
+        if ((u in OWN.orig) ? !(fn in OWN.orig[u]) : (u.indexof("DLVA ") == 0)) continue
+        local nm = u, rec = findUnit(u)
+        if (rec != null) try { if (rec.displayName != null && rec.displayName != "") nm = rec.displayName } catch (e) {}
+        o += (o == "" ? "" : ", ") + nm
+    }
+    return o
+}
 local function applyOwnership(onlyFaction = null) {
     if (API.units == null) return
     local fs = factions(), changed = 0
@@ -355,6 +370,38 @@ local function applyOwnership(onlyFaction = null) {
     if (changed > 0) log("ownership changes: " + changed + (onlyFaction != null ? (" for " + onlyFaction) : ""))
 }
 
+// ---------------------------------------------------------------- tech counters for the building file
+// export_descr_buildings.txt gates recruit lines on dt_<code>_<faction> = 1 (one counter per realm and technique).
+// A technique without a code here opens no units. Set on learning and again on every load.
+local CODE = {
+    // TEMPLATE-DATA: one short code for each technique that opens or retires units
+    tech_counterweight_siege = "trebuchet"
+}
+local function techCounter(fn, tid) {
+    if (!(tid in CODE)) return true
+    local name = "dt_" + CODE[tid] + "_" + fn
+    try { if (::game.eventCounter(name) == 1) return true } catch (e) {}
+    if (!setCounter(name, 1)) return false
+    try { return ::game.eventCounter(name) == 1 } catch (e) { return false }
+}
+local function techCounters() {
+    local held = 0, bad = 0
+    foreach (fn, list in store().has) foreach (tid, _ in list) if (tid in CODE) { held++; if (!techCounter(fn, tid)) bad++ }
+    log("tech counters: " + held + " held, " + bad + " not readable")
+}
+// Do long counter names survive? Sets the longest one for a moment and looks for a cut-off twin.
+local function testCounterNames() {
+    local a = "dt_example_a_faction_with_a_very_long_name", twin = "dt_example_a_faction_with_a_very_long_namz", was = 0
+    try { local v = ::game.eventCounter(a); was = v == null ? 0 : v } catch (e) {}
+    setCounter(a, 1)
+    local got = null, other = null
+    try { got = ::game.eventCounter(a); other = ::game.eventCounter(twin) } catch (e) { log("counter name test: " + e) }
+    setCounter(a, was)
+    local back = null; try { back = ::game.eventCounter(a) } catch (e) {}
+    local ok = got == 1 && (other == null || other == 0) && (back == null ? 0 : back) == was
+    log("counter name test, 42 characters: " + (ok ? "ok" : "FAILED") + " (set " + S(got) + ", twin " + S(other) + ", back " + S(back) + ")")
+}
+
 // ---------------------------------------------------------------- learning
 local POWDER = ["tech_early_gunpowder", "tech_eu_gunpowder_bombards"]
 local function counterNow(name) { try { local v = ::game.eventCounter(name); return v == null ? 0 : v } catch (e) { return -1 } }
@@ -369,6 +416,7 @@ local function learn(f, tid, why) {
     if (!(fn in s.has)) s.has[fn] <- {}
     if (tid in s.has[fn]) return
     s.has[fn][tid] <- turnNo()
+    if (!techCounter(fn, tid)) log("tech counter for " + tid + " of " + fn + " could not be confirmed")
     if (!(tid in s.first)) {
         s.first[tid] <- fn
         news(yearNow() + ": " + displayName(f) + " is the first to master " + t.name + ".")
@@ -380,8 +428,9 @@ local function learn(f, tid, why) {
     local content = t.unlocks.len() + t.retires.len() > 0
     if (fn == mfn) {
         local body = t.desc
-        if (t.unlocks.len() > 0) { body += "\n\nNow available: "; foreach (i, u in t.unlocks) body += (i > 0 ? ", " : "") + u; body += "." }
-        if (t.retires.len() > 0) { body += "\nNo longer raised: "; foreach (i, u in t.retires) body += (i > 0 ? ", " : "") + u; body += "." }
+        local opened = listFor(fn, t.unlocks), closed = listFor(fn, t.retires)
+        if (opened != "") body += "\n\nNow available: " + opened + "."
+        if (closed != "") body += "\nNo longer raised: " + closed + "."
         if (!content) body += "\n\n(The buildings and units of this technique are still being made.)"
         try { if ("showHistoricEvent" in ::game) ::game.showHistoricEvent(CFG.eventPicture, t.name, body) } catch (e) { log("popup failed: " + e) }
         try { ::dlvaUI.kit.toast("New technique: " + t.name, 600) } catch (e) {}
@@ -576,6 +625,8 @@ local function onLoad() {
         scanMap()
         applyOwnership()
         worldCounters()
+        testCounterNames()
+        techCounters()
         log("loaded: " + TECHS.len() + " techs; " + store().has.len() + " factions with techs")
     } catch (e) { log("load: " + e) }
 }
@@ -601,7 +652,6 @@ local function act(fn) { try { K().pending.append(fn) } catch (e) { try { fn() }
 local ERAS = [ { name = "High Middle Ages", to = 1250 }, { name = "Late Middle Ages", to = 1400 }, { name = "Age of Discovery", to = 9999 } ]
 if (!("era" in ui)) ui.era <- 0
 if (!("selected" in ui)) ui.selected <- {}
-local function listOf(arr) { local o = ""; foreach (i, u in arr) o += (i > 0 ? ", " : "") + u; return o }
 local function rows(me) {
     local fn = fname(me), out = [], y = yearNow()
     foreach (t in TECHS) {
@@ -617,8 +667,9 @@ local function rows(me) {
         }
         local first = (t.id in store().first) ? store().first[t.id] : null
         local tip = t.name + " (" + t.year + "). " + t.desc
-        if (t.unlocks.len() > 0) tip += " Brings: " + listOf(t.unlocks) + "."
-        if (t.retires.len() > 0) tip += " Retires: " + listOf(t.retires) + "."
+        local opened = listFor(fn, t.unlocks), closed = listFor(fn, t.retires)
+        if (opened != "") tip += " Brings: " + opened + "."
+        if (closed != "") tip += " Retires: " + closed + "."
         if (t.unlocks.len() + t.retires.len() == 0) tip += " (Its buildings and units are still being made.)"
         if (first != null) tip += " First learned by " + first + "."
         if (e != "full") tip += " Your sphere learns this only from neighbours."
