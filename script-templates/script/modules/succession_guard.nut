@@ -6,13 +6,16 @@
 //   Keeps a faction alive while it still has a grown lord. At each faction's turn start it names an heir if
 //   there is none, and crowns the best living lord if there is no living leader. An heir already chosen by
 //   the player or the engine is never replaced.
+//   Last resort: when a leader of 50 or more has no grown lord under 60 to follow him, a kinsman of 20 is
+//   raised beside the capital, with the leader's surname and a first name the realm already uses.
 //
 // NOT YET TESTED IN GAME
 //   Written on 14 Dec 2026 and not launched since. Least certain: Faction.setLeader on a leaderless faction,
-//   and whether the turn start comes before the engine removes that faction.
+//   whether the turn start comes before the engine removes that faction, and whether Faction.spawnArmy keeps the names it is given.
 //
 // CHANGE THESE FOR YOUR MOD
-//   SKIP (factions to leave alone), MIN_AGE, BEST_AGE, KIN_WEIGHT.
+//   the faction names skipped in check(), the ages and weights in best(), and the KINSMAN table
+//   (on = false turns the last resort off).
 //   There is no mod gate, so it runs under every mod you start with this engine. Add one if you do not want that.
 //   Rename the dlva_ prefix, log prefix and console name (::dlva_*) to your own.
 //
@@ -25,7 +28,9 @@
 //
 // M2EX API USED
 //   .character, .characterCount, .heir, .isGeneral, .leader, .markedForDeath, .parent, .record, .setAsHeir,
-//   .setLeader, .settlementCount, .spouse, .status, ::events.on, ::game.faction, ::game.factionCount
+//   .setLeader, .settlementCount, .spouse, .status, .bodyguard, .capital, .characterRecord, .child, .spawnArmy,
+//   ::events.on, ::game.faction, ::game.factionCount, ::game.isTileFree, ::game.showHistoricEvent, ::units.indexOf,
+//   ::persistent.dlvaKinsmen (turn of the last kinsman per faction)
 //
 // DEPENDS ON / SHARES:  nothing
 //
@@ -40,16 +45,16 @@
 // killed the faction, although Pietro Ziani (26) was alive in Trieste.
 //   - no living leader: the best living lord is crowned (Faction.setLeader).
 //   - no living heir: the best living lord is named heir (setAsHeir).
+//   - nobody to follow an ageing leader: when he is 50 or older and has no grown lord
+//     under 60 left, a young kinsman (20) joins the court beside the capital. This has to
+//     happen while the leader lives, because the engine ends the realm the moment he dies.
+//     A son who will soon come of age is waited for. At most once every 20 turns.
 // A heir the player or the engine has already chosen is never replaced.
 // Best = blood of the leader first, then the one nearest 35 years old.
-// Factions in SKIP are left alone: the rebels, and the Papacy, which elects its popes.
+// Rebels and the Papacy (which elects its popes) are left alone.
+// Our own code throughout; the idea of a last-resort heir is common to several mods.
 // Console: sq ::dlva_succession_probe()   Log: "[HEIR]".
 // ============================================================================
-
-// ---- settings ----
-local SKIP = ["slave", "papal_states"]     // factions this script never touches
-local MIN_AGE = 16, BEST_AGE = 35          // youngest lord to crown, and the age it likes best
-local KIN_WEIGHT = 20                      // how many years of age one step of kinship is worth
 
 local P = "[HEIR] "
 local function log(m) { try { println(P + m) } catch (e) {} }
@@ -96,17 +101,98 @@ local function best(f, L, skip) {
         if (!lives(r) || same(r, skip)) continue
         local age = 99
         try { age = r.age } catch (e) {}
-        if (age < MIN_AGE) continue
-        local gap = age > BEST_AGE ? age - BEST_AGE : BEST_AGE - age
-        local score = kin(r, L) * KIN_WEIGHT - gap
+        if (age < 16) continue
+        local gap = age > 35 ? age - 35 : 35 - age
+        local score = kin(r, L) * 20 - gap
         if (score > top) { top = score; out = r }
     }
     return out
 }
 
+// ---------------------------------------------------------------- the last resort
+local KINSMAN = { on = true, leaderAge = 50, tooOld = 60, age = 20, waitForSonFrom = 12, lastChance = 70, pauseTurns = 20 }
+local AROUND = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1], [2, 0], [-2, 0], [0, 2], [0, -2]]
+local VOLATILE = {}
+local function memory() {
+    try {
+        if (!("dlvaKinsmen" in ::persistent)) ::persistent.dlvaKinsmen <- {}
+        return ::persistent.dlvaKinsmen
+    } catch (e) { return VOLATILE }
+}
+local function turnNow() { try { return ::Campaign.current().turnNumber } catch (e) { return 0 } }
+
+local function hasSuccessor(f, L) {
+    local n = 0
+    try { n = f.characterCount } catch (e) {}
+    for (local i = 0; i < n; i++) {
+        local c = null, r = null
+        try { c = f.character(i) } catch (e) {}
+        if (c == null || !isNamed(c)) continue
+        try { r = c.record } catch (e) {}
+        if (!lives(r) || same(r, L)) continue
+        try { if (r.age >= 16 && r.age < KINSMAN.tooOld) return true } catch (e) {}
+    }
+    return false
+}
+local function hasGrowingSon(L) {
+    local n = 0
+    try { n = L.childCount } catch (e) {}
+    for (local i = 0; i < n; i++) {
+        try {
+            local k = L.child(i)
+            if (k != null && k.isAlive && k.isMale && k.age >= KINSMAN.waitForSonFrom) return true
+        } catch (e) {}
+    }
+    return false
+}
+// A first name the realm already uses, so the game knows how to write it.
+local function firstName(f, L) {
+    local pool = [], n = 0
+    try { n = f.characterRecordCount } catch (e) {}
+    for (local i = 0; i < n; i++) {
+        try {
+            local r = f.characterRecord(i)
+            if (r != null && r.isMale && r.shortName != "" && r.shortName != L.shortName && pool.indexof(r.shortName) == null) pool.append(r.shortName)
+        } catch (e) {}
+    }
+    if (pool.len() > 0) return pool[turnNow() % pool.len()]
+    try { return L.shortName } catch (e) { return "" }
+}
+local function bodyguardOf(L) {
+    try { return ::units.indexOf(L.character.bodyguard.type.name) } catch (e) { return -1 }
+}
+local function callKinsman(f, L) {
+    if (!KINSMAN.on || L == null) return null
+    local n = fname(f), age = 0
+    try { age = L.age } catch (e) { return null }
+    if (age < KINSMAN.leaderAge || hasSuccessor(f, L)) return null
+    if (age < KINSMAN.lastChance && hasGrowingSon(L)) return null
+    local mem = memory(), now = turnNow()
+    if ((n in mem) && now >= mem[n] && now - mem[n] < KINSMAN.pauseTurns) return null
+    local cap = null, unit = bodyguardOf(L), first = firstName(f, L), last = ""
+    try { cap = f.capital } catch (e) {}
+    try { last = L.lastName } catch (e) {}
+    if (cap == null || unit < 0 || first == "") { log(n + ": no young kinsman, capital, bodyguard or name missing"); return null }
+    local x = 0, y = 0, kind = null
+    try { x = cap.tileX; y = cap.tileY; kind = ::Enum.CharacterType.namedCharacter } catch (e) { log(n + ": kinsman: " + e); return null }
+    local army = null
+    foreach (d in AROUND) {
+        if (army != null) break
+        try { if (!::game.isTileFree(x + d[0], y + d[1])) continue } catch (e) {}
+        try { army = f.spawnArmy(first, last, kind, "", "", x + d[0], y + d[1], KINSMAN.age, true, -1, unit, 1, 0, 0, -1) } catch (e) { log(n + ": spawnArmy failed: " + e); return null }
+    }
+    local r = null
+    try { r = army.leader.record } catch (e) {}
+    if (r == null) { log(n + ": no room for a young kinsman near the capital"); return null }
+    mem[n] <- now
+    log(n + ": " + nameOf(L) + " (" + age + ") had nobody to follow him, " + nameOf(r) + " joins the court")
+    try { if (f.isPlayerControlled) ::game.showHistoricEvent("points", "A young kinsman", "Our ruler grows old with no grown lord to follow him. A young kinsman has come to court and is ready to serve the realm.") } catch (e) { log("message failed: " + e) }
+    return r
+}
+
 local function check(f) {
     local n = fname(f)
-    if (n == "" || SKIP.indexof(n) != null) return
+    if (n == "" || n == "slave" || n == "papal_states") return
     try { if (f.status != 0 || f.settlementCount < 1) return } catch (e) { return }
     local L = null, H = null
     try { L = f.leader } catch (e) {}
@@ -122,6 +208,7 @@ local function check(f) {
         H = null
         try { H = f.heir } catch (e) {}
     }
+    callKinsman(f, L)
     if (holds(H) && !same(H, L)) return
     local next = best(f, L, L)
     if (next == null) return
