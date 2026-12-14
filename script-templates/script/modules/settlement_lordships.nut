@@ -89,7 +89,7 @@ local T = {
 local ARMS = {
     ["Adrianople"] = "your_arms_adrianople.tga",
     ["Ajaccio"] = "your_arms_ajaccio.tga",
-    // TEMPLATE-DATA: 65 more entries removed from the DLVA build; add yours in the same shape.
+    // TEMPLATE-DATA: 117 more entries removed from the DLVA build; add yours in the same shape.
 }
 local ARMS_GROUPS = ["latin", "nordic", "central", "south_slav", "rus", "greek", "caucasus", "armenian"]
 local BY_FACTION = {

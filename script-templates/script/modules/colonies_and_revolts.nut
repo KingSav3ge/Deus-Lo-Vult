@@ -7,6 +7,9 @@
 //   enough of a zone, hand the slot those settlements, make it a client (vassal), raise an army, rename
 //   it; later revolts turn the slot against its crown and defect local generals.
 //
+// NOT YET TESTED IN GAME (14 Dec 2026)
+//   The rename code (Faction.displayName first, then rename_faction) and the check that spawn_army was accepted.
+//
 // CHANGE THESE FOR YOUR MOD
 //   EVENTS table (zone regions, year, minHeld, chance, slot faction, display name). Slots must exist in
 //   descr_sm_factions and descr_strat as dormant factions.
@@ -174,9 +177,11 @@ local function tryWays(slot, ways, what) {
 local function rename(f, text) {
     local fn = fname(f)
     return tryWays("rename", [
-        ["changeFactionName", @() f.changeFactionName(text)],
-        ["script rename_faction", @() ::game.runScriptCommand("rename_faction", fn + " \"" + text + "\"")],
-        ["console rename_faction", @() ::game.runConsoleCommand("rename_faction", fn + " \"" + text + "\"")]], "rename " + fn)
+        // 12-14: displayName is the engine's own setter. The script form needs a comma, and both commands report a refusal
+        // in their return value instead of throwing, so check it.
+        ["displayName", function() { f.displayName = text; if (f.displayName != text) throw "not kept" }],
+        ["script rename_faction", function() { if (::game.runScriptCommand("rename_faction", fn + ", \"" + text + "\"") == false) throw "refused" }],
+        ["console rename_faction", function() { local m = ::game.runConsoleCommand("rename_faction", fn + " \"" + text + "\""); if (m != null && m.tostring().indexof("rename_faction:") != null) throw m }]], "rename " + fn)
 }
 local function give(s, f) {
     local sn = null; try { sn = s.name } catch (e) {}
@@ -213,7 +218,7 @@ local function spawnArmy(f, b, x, y) {
     local block = "faction " + fn + "\ncharacter\t" + b.general + ", named character, age " + CFG.generalAge + ", x " + x + ", y " + y + ", family\n" +
                   "unit\t\t" + b.units[0] + "\t\texp 2 armour 0 weapon_lvl 0\n" + units + "end"
     return tryWays("spawn", [
-        ["script spawn_army", @() ::game.runScriptCommand("spawn_army", "\n" + block)],
+        ["script spawn_army", function() { if (::game.runScriptCommand("spawn_army", "\n" + block) == false) throw "refused" }],
         ["spawnArmy(type,x,y,bodyguard)", function() { if (f.spawnArmy("named character", x, y, b.units[0]) == null) throw "null" }],
         ["spawnArmy(x,y,bodyguard)", function() { if (f.spawnArmy(x, y, b.units[0]) == null) throw "null" }]], "army for " + fn)
 }

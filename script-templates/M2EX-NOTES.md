@@ -33,6 +33,8 @@ used by DLVA code but not proven in a launch. Corrections welcome; we may have m
 | `UnitType.name` is the save key | Renaming it made saves fail to load. | Write `UnitType.displayName`. |
 | `Faction.hasSeaAccess` | Read false for every faction over four launches. | Check `hasPort` on the settlements and `seaConnectedCount` on their regions. |
 | `runScriptCommand` with one string | `::game.runScriptCommand("set_religion x catholic")` always threw. | Two strings: `::game.runScriptCommand("set_religion", "x catholic")`. |
+| `rename_faction` without a comma | The script command wants `rename_faction <faction>, "Name"`. (untested) | `::game.runScriptCommand("rename_faction", fn + ", \"" + text + "\"")`, or write `Faction.displayName`, which is writable. (untested) |
+| Trusting `runScriptCommand` not to throw | A refused command returns `false` instead of throwing, so a `try` alone counts it as done. (untested) | Compare the result with `false`. |
 | `change_population_religion` order | It takes settlement, faith to take **from**, percent, faith to give **to**. The other way round converts the wrong people. | `lit.name + " pagan " + pct + " catholic"`. |
 | `UnitType.setOwnership` | Documented with a faction **id**. Passing a Faction object raised no error. | Pass the id, then read it back with `hasOwnership`. |
 | `f.aiStats` is a method | Reading it as a field gives a function. | `f.aiStats()`. (doc) |

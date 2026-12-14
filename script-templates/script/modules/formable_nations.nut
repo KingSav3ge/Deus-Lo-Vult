@@ -7,6 +7,9 @@
 //   required region group, it is renamed in place (re-applied every load), juniors hand over their last
 //   towns, treasury grant, event counter formed_<id>.
 //
+// NOT YET TESTED IN GAME (14 Dec 2026)
+//   The rename code: Faction.displayName first, then rename_faction. Each way is checked before it counts.
+//
 // CHANGE THESE FOR YOUR MOD
 //   FORMABLES rows (id, name, formers, after, groups of regions, absorb list, absorbMax, money).
 //   Generated from a pipe table by tools/build_from_table.py.
@@ -155,10 +158,11 @@ local API = { rename = null, give = null, probed = false }
 local function rename(f, text) {
     local fn = fname(f)
     local ways = [
-        ["changeFactionName", @() f.changeFactionName(text)],
-        ["localizedName", function() { f.localizedName = text }],
-        ["script rename_faction", @() ::game.runScriptCommand("rename_faction", fn + " \"" + text + "\"")],
-        ["console rename_faction", @() ::game.runConsoleCommand("rename_faction", fn + " \"" + text + "\"")]]
+        // 12-14: displayName is the engine's own setter. The script form needs a comma, and both commands report a refusal
+        // in their return value instead of throwing, so check it.
+        ["displayName", function() { f.displayName = text; if (f.displayName != text) throw "not kept" }],
+        ["script rename_faction", function() { if (::game.runScriptCommand("rename_faction", fn + ", \"" + text + "\"") == false) throw "refused" }],
+        ["console rename_faction", function() { local m = ::game.runConsoleCommand("rename_faction", fn + " \"" + text + "\""); if (m != null && m.tostring().indexof("rename_faction:") != null) throw m }]]
     foreach (w in ways) {
         if (API.rename != null && API.rename != w[0]) continue
         try { w[1](); if (API.rename == null) { API.rename = w[0]; log("rename via " + w[0]) } return true } catch (e) {}

@@ -216,6 +216,8 @@ It does not mean every feature was played through. The templates themselves, wit
 - `settlement_lordships.nut`: a picture per title size and people, and arms for named places. Picture names are placeholders.
 - `00_panel_kit.nut`: the launcher is a bar in the top-right corner and hides under the game's large scrolls.
 - `tools/quirrel_pitfalls.py`: also flags `hasSeaAccess` and one-string `runScriptCommand` calls.
+- `formable_nations.nut` and `colonies_and_revolts.nut`: renaming goes through `Faction.displayName` first, and refused script
+  commands are noticed (untested in game).
 
 ## Working rules that kept DLVA installable
 
