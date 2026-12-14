@@ -9,7 +9,8 @@
 //   start a crusade and pay a reward for reuniting an old realm.
 //
 // CHANGE THESE FOR YOUR MOD
-//   The stories, region names, unit lists and picture names (dlva_story_*). Cut to a few example stories;
+//   The stories, region names, unit lists and picture names (your_story_* are
+//   placeholders, no pictures come with this pack). Cut to a few example stories;
 //   tables marked TEMPLATE-DATA were cut to two entries. DLVA names in them are examples only.
 //   Rename the dlva_ prefix, log prefix, console names (::dlva_*) and ::persistent namespace to your own.
 //
@@ -243,7 +244,7 @@ local function raiseBulgaria() {
     if (!isSlave(z)) { stance(b, z, "war"); stand(b, z, -0.4) }
     local cum = live("cumans")
     if (cum != null) { stance(b, cum, "peace"); stand(b, cum, 0.4) }
-    tellAll("The Asen brothers rise", "Peter and Asen have raised the Bulgarians and Vlachs at " + label(TARNOVO) + ". Almost two centuries after Basil II, Bulgaria has a tsar again, and Cuman riders cross the Danube to help him.", TARNOVO, "dlva_story_bulgaria")
+    tellAll("The Asen brothers rise", "Peter and Asen have raised the Bulgarians and Vlachs at " + label(TARNOVO) + ". Almost two centuries after Basil II, Bulgaria has a tsar again, and Cuman riders cross the Danube to help him.", TARNOVO, "your_story_bulgaria")
     log("Bulgaria alive " + I().alive(b))
     return true
 }
@@ -260,13 +261,13 @@ local function handlers() {
             foreach (n in ["venice", "genoa", "pisa"]) stand(b, live(n), -0.3)
             fieldArmy(b, CPLE, ["Andronikos", "Komnenos"], 62, false, GREEK_LOYAL)
             later("andronikos_falls", Q(1185, 2))
-            tell(b, "The Latin quarter burns", "The mob empties the Italian wharves. Trade worth 3,000 florins is gone, and Venice, Genoa and Pisa will remember it. Andronikos enters the city with his troops.", CPLE, "dlva_story_latins", [live("venice"), live("genoa"), live("pisa")])
+            tell(b, "The Latin quarter burns", "The mob empties the Italian wharves. Trade worth 3,000 florins is gone, and Venice, Genoa and Pisa will remember it. Andronikos enters the city with his troops.", CPLE, "your_story_latins", [live("venice"), live("genoa"), live("pisa")])
         },
         decline = function(d) {
             local b = F(d)
             setFlag("andronikos", "rebel")
             rebels(CPLE, "byzantine_empire", ["Andronikos", "Komnenos"], GREEK_REBELS)
-            tell(b, "Andronikos marches", "The palace shuts its gates on Andronikos. He answers by leading his Paphlagonian troops against " + label(CPLE) + ".", CPLE, "dlva_story_revolt")
+            tell(b, "Andronikos marches", "The palace shuts its gates on Andronikos. He answers by leading his Paphlagonian troops against " + label(CPLE) + ".", CPLE, "your_story_revolt")
         },
         ai = function(d) { return I().roll100() < 75 }
     })
@@ -285,7 +286,7 @@ local function handlers() {
         accept = function(d) {
             pay(F(d), -6000)
             later("tarain1", I().quarter() + 2)
-            tell(F(d), "The road to Delhi", "Muizz al-Din rides for the Indus with your money and volunteers. Word will reach you when there is news.", "", "dlva_story_delhi")
+            tell(F(d), "The road to Delhi", "Muizz al-Din rides for the Indus with your money and volunteers. Word will reach you when there is news.", "", "your_story_delhi")
         },
         decline = function(d) { pay(F(d), 2000); tell(F(d), "The realm comes first", "The army stays in the hills. The caravans are safer for it, and tolls bring 2,000 florins.") },
         ai = function(d) { return money(F(d)) > 12000 }
@@ -297,8 +298,8 @@ local function handlers() {
                 pay(F(d), 15000)
                 setFlag("delhi")
                 troops(F(d), "", ["Ghulams", "Dismounted Ghulams", "Turkomans"])
-                tell(F(d), "Victory at Tarain", "The Chahamana army is broken and the road to Delhi is open. Plunder worth 15,000 florins and three companies of veterans come home.", "", "dlva_story_delhi")
-            } else tell(F(d), "Lost beyond the Indus", "The second army fares no better than the first. Few come back, and no one speaks of Delhi for a while.", "", "dlva_story_delhi")
+                tell(F(d), "Victory at Tarain", "The Chahamana army is broken and the road to Delhi is open. Plunder worth 15,000 florins and three companies of veterans come home.", "", "your_story_delhi")
+            } else tell(F(d), "Lost beyond the Indus", "The second army fares no better than the first. Few come back, and no one speaks of Delhi for a while.", "", "your_story_delhi")
         },
         decline = function(d) { I().chronicle("The Ghurids gave up the march on Delhi.") },
         ai = function(d) { return money(F(d)) > 8000 }
@@ -316,7 +317,7 @@ local function byzantium(q) {
             "The Italian merchants of Constantinople have grown rich on their privileges, and the city hates them for it. Andronikos Komnenos has come out of exile and is calling for them to be driven out.\n\nAccept: back him. You lose 3,000 florins of trade and the goodwill of Venice, Genoa and Pisa, and he joins you with troops.\nDecline: refuse, and he marches on the city.", {})
     if (due("andronikos_falls", q)) {
         unrest(CPLE, 3)
-        tell(b, "The death of Andronikos", "Three years of fear end in the Hippodrome, where the mob that once cheered Andronikos tears him apart. The city will be restless for a while.", CPLE, "dlva_story_revolt")
+        tell(b, "The death of Andronikos", "Three years of fear end in the Hippodrome, where the mob that once cheered Andronikos tears him apart. The city will be restless for a while.", CPLE, "your_story_revolt")
     }
     // A rebel Andronikos who took the city is overthrown two quarters later.
     if (flag("andronikos") && st().flags.andronikos == "rebel" && q < Q(1187, 0) && ownerName(CPLE) == "slave") {
@@ -325,7 +326,7 @@ local function byzantium(q) {
             try { town(CPLE).changeOwner(b, true) } catch (e) { log("city not returned: " + e) }
             if (ownerName(CPLE) == b.name) {
                 troops(b, CPLE, GREEK_LOYAL)
-                tell(b, "The death of Andronikos", "Andronikos held " + label(CPLE) + " for one hard season. The people rose, opened the gates, and the city is yours again.", CPLE, "dlva_story_revolt")
+                tell(b, "The death of Andronikos", "Andronikos held " + label(CPLE) + " for one hard season. The people rose, opened the gates, and the city is yours again.", CPLE, "your_story_revolt")
             }
         }
     }
@@ -340,7 +341,7 @@ local function bulgaria(q) {
             "Peter and Asen ask for an estate in the Haemus and an end to the tax. Scouts say Cuman riders are waiting across the Danube.\n\nAccept: agree, at a cost of 5,000 florins. They may still rise later.\nDecline: refuse. " + label(TARNOVO) + " revolts and Bulgaria becomes a realm at war with you.", {})
     if (due("asen_anyway", q)) {
         rebels(TARNOVO, "", ["", ""], BULGAR_REBELS)
-        tell(b, "Moesia rises after all", "The money is spent and the anger is not. Rebels are camped outside " + label(TARNOVO) + ".", TARNOVO, "dlva_story_revolt")
+        tell(b, "Moesia rises after all", "The money is spent and the anger is not. Rebels are camped outside " + label(TARNOVO) + ".", TARNOVO, "your_story_revolt")
     }
 }
 local function ghurids(q) {
@@ -351,19 +352,19 @@ local function ghurids(q) {
             "The elders want peace and governors for your cities. The ghazis want India: Delhi, they say, is three weeks beyond the Indus.\n\nAccept: pay 6,000 florins for Muizz al-Din's army. The campaign is fought beyond the edge of the map.\nDecline: stay home and take 2,000 florins in tolls.", {})
     if (due("tarain1", q)) {
         later("tarain_again", q + 3)
-        tell(g, "Defeat at Tarain", "Prithviraj Chauhan of Ajmer met the army at Tarain. Muizz al-Din was carried wounded from the field, and swears he will be back.", "", "dlva_story_delhi")
+        tell(g, "Defeat at Tarain", "Prithviraj Chauhan of Ajmer met the army at Tarain. Muizz al-Din was carried wounded from the field, and swears he will be back.", "", "your_story_delhi")
     }
     if (due("tarain_again", q))
         card("st_tarain2", g, "Back to Tarain",
             "Muizz al-Din cannot forget his defeat, and asks for one more army.\n\nAccept: pay 4,000 florins. The odds are good and the plunder is great.\nDecline: call him home.", {})
     if (flag("delhi") && win("sultanate", q, Q(1206, 1), Q(1212, 0)) && take("sultanate")) {
         pay(g, 5000)
-        tell(g, "The Sultanate of Delhi", "Your governor Qutb al-Din Aybak now rules Hindustan in his own name. He sends 5,000 florins as a parting gift.", "", "dlva_story_delhi")
+        tell(g, "The Sultanate of Delhi", "Your governor Qutb al-Din Aybak now rules Hindustan in his own name. He sends 5,000 florins as a parting gift.", "", "your_story_delhi")
     }
 }
 local KINGS = [
-    { id = "c1189", a = Q(1188, 1), b = Q(1190, 2), pic = "dlva_story_barbarossa", title = "The kings take the cross", text = "Frederick Barbarossa, Philip of France and Richard of England swear to win back Jerusalem. The old emperor will march overland and the kings will go by sea." },
-    { id = "c1228", a = Q(1227, 1), b = Q(1229, 0), pic = "dlva_story_frederick", title = "The emperor's crusade", text = "Frederick II, in trouble with the Pope for his delays, sails at last for the Holy Land." },
+    { id = "c1189", a = Q(1188, 1), b = Q(1190, 2), pic = "your_story_barbarossa", title = "The kings take the cross", text = "Frederick Barbarossa, Philip of France and Richard of England swear to win back Jerusalem. The old emperor will march overland and the kings will go by sea." },
+    { id = "c1228", a = Q(1227, 1), b = Q(1229, 0), pic = "your_story_frederick", title = "The emperor's crusade", text = "Frederick II, in trouble with the Pope for his delays, sails at last for the Holy Land." },
     // TEMPLATE-DATA: 1 more entry removed
 ]
 local function crusades(q) {
@@ -384,8 +385,8 @@ local function crusades(q) {
 
 // ---------------------------------------------------------------- great cities
 local CITIES = [
-    { rn = "Constantinople_Province", latin = ["The Queen of Cities has fallen to the Latins", "dlva_story_latin_city"], muslim = ["The walls of Theodosius are breached, and the call to prayer is heard from Hagia Sophia", "dlva_story_fateh"], eastern = ["The Greek liturgy is sung again in Hagia Sophia", "POINTS"] },
-    { rn = "Jerusalem_Province", latin = ["The cross stands again over the Dome of the Rock", "dlva_story_barbarossa"], muslim = ["The crescent stands again over the Dome of the Rock", "dlva_story_jerusalem"], eastern = ["The Eastern churches keep the Holy Sepulchre", "POINTS"] },
+    { rn = "Constantinople_Province", latin = ["The Queen of Cities has fallen to the Latins", "your_story_latin_city"], muslim = ["The walls of Theodosius are breached, and the call to prayer is heard from Hagia Sophia", "your_story_fateh"], eastern = ["The Greek liturgy is sung again in Hagia Sophia", "POINTS"] },
+    { rn = "Jerusalem_Province", latin = ["The cross stands again over the Dome of the Rock", "your_story_barbarossa"], muslim = ["The crescent stands again over the Dome of the Rock", "your_story_jerusalem"], eastern = ["The Eastern churches keep the Holy Sepulchre", "POINTS"] },
     // TEMPLATE-DATA: 3 more entries removed
 ]
 local function cities(q) {

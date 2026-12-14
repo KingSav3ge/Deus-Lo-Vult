@@ -4,7 +4,9 @@ Not a parser: it reports lines to look at. Run nut_lint.py and freevars.py too.
 Checks:
   base       'base' as identifier, parameter or table key (reserved word; the whole module fails to compile;
              DLVA's grain v4 died on 'base = ...' inside a table, which older checks missed)
-  find       .find( on a string (Quirrel has .indexof; .find throws, often silently inside try)
+  find       .find( on a string or array (Quirrel has .indexof; .find throws, often silently inside try)
+  seaaccess  Faction.hasSeaAccess (read false for every faction in DLVA; test the settlements for a port)
+  onestring  runScriptCommand("one string") (it takes two: the command, and the rest of the line)
   delete     'delete t[k]' (refused by M2EX; use t.$rawdelete(k))
   campaign   ::campaign.<x> (there is no root campaign table; use ::Campaign.current())
   unitname   writing <unitType>.name = ... (the EDU key the save stores; write displayName)
@@ -35,6 +37,8 @@ for path in sys.argv[1:]:
         hits = []
         if re.search(r'(?<![\w.$])base\b(?!\s*\.)', l) and not re.search(r'\bbase_\w', l): hits.append('base')
         if re.search(r'\.find\s*\(', l): hits.append('find')
+        if re.search(r'\bhasSeaAccess\b', lines[n - 1].split('//')[0]): hits.append('seaaccess')
+        if re.search(r'runScriptCommand\s*\([^(),]*\)', l): hits.append('onestring')
         if re.search(r'(?<![\w$])delete\s', l): hits.append('delete')
         if re.search(r'::campaign\.', l): hits.append('campaign')
         if re.search(r'\b(?:ut|unitType|utype|type|t)\.name\s*=(?!=)', l): hits.append('unitname')

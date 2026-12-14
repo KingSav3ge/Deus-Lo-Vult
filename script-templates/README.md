@@ -58,6 +58,7 @@ The files were renamed for this pack to say what they do. In DLVA's own install 
 | `siege_reserves_pilot.nut` | `dlva_building_reserve_pilot.nut` |
 | `story_events.nut` | `dlva_stories.nut` |
 | `opening_book.nut` | `dlva_prologue.nut` |
+| `succession_guard.nut` | `dlva_succession.nut` |
 | `ui/panel_kit_renderer.nut` | `ui/dlva_ui_compat.nut` |
 
 `00_panel_kit` and `01_event_engine` start with numbers on purpose: modules load in name order and the
@@ -137,6 +138,7 @@ It does not mean every feature was played through. The templates themselves, wit
 | `generals_and_climate.nut` | Hidden clime labels on campaigning lords from the climate/ground of their tile; EDCT triggers turn them into acclimatisation traits and Hard Country / Familiar Ground modifiers. Idea from EB II, code written for DLVA. | yes |
 | `military_offices.nut` | Three military offices per faction (commander, marshal, admiral) as ancillaries named by culture group; vacancies go to the best general by command/career. | yes |
 | `provincial_great_offices.nut` | Great provincial offices (Duke of X, Strategos of Y) held for the faction that holds the key city, given to the lord governing it, named by culture group. | yes |
+| `succession_guard.nut` | Names an heir when a faction has none, and crowns the best living lord when it has no living leader, so a realm does not fall while a grown lord is left. | not yet (written 14 Dec) |
 | `settlement_lordships.nut` | A lordship ancillary per settlement given to its governor, renamed by culture/faith/size (Count of Paris, Emir of Aleppo); ruler and heir titles follow succession; raises ancillary limit. | yes |
 
 ### Names
@@ -203,7 +205,7 @@ It does not mean every feature was played through. The templates themselves, wit
 
 **14 December 2026**
 
-- New: `story_events.nut`, `opening_book.nut`, `docs/holy-war-traits.txt`.
+- New: `story_events.nut`, `opening_book.nut`, `succession_guard.nut` (untested in game), `docs/holy-war-traits.txt`.
 - `technology_spread.nut`: finds units through `::units`; a technology outside a faction's sphere no longer locks its
   units; each unit change is read back and only counted if it took (the read-back is not yet seen in game).
 - `ai_personalities.nut` and `ai_army_templates.nut`: coasts are read from ports and regions, because
@@ -211,8 +213,9 @@ It does not mean every feature was played through. The templates themselves, wit
 - `ai_personalities.nut` hands its opening notes to `opening_book.nut` instead of showing a scroll.
 - `inventions_charters_envoys.nut`: overseas regions come from a list, not a map coordinate.
 - `union_of_krewo.nut`: the faith conversion now runs in the right direction.
-- `settlement_lordships.nut`: a picture per title size and people, and arms for named places.
+- `settlement_lordships.nut`: a picture per title size and people, and arms for named places. Picture names are placeholders.
 - `00_panel_kit.nut`: the launcher is a bar in the top-right corner and hides under the game's large scrolls.
+- `tools/quirrel_pitfalls.py`: also flags `hasSeaAccess` and one-string `runScriptCommand` calls.
 
 ## Working rules that kept DLVA installable
 
