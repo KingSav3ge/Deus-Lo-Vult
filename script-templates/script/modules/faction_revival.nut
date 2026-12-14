@@ -45,6 +45,7 @@ local HOMES = {
     // TEMPLATE-DATA: 156 more entries removed
 }
 local function I() { return ::dlvaInc }
+local function wanted(id) { try { return ::dlvaOptionOn(id) } catch (e) { return true } }      // 02_options, when present
 local function log(m) { try { println("[REVIVE] " + m) } catch (e) {} }
 local function st() { return I().store("revival", { fell = {}, asked = {}, back = {} }) }
 local function byName(n) { foreach (f in I().factions()) { try { if (f.name == n) return f } catch (e) {} } return null }
@@ -154,7 +155,7 @@ local function step(q) {
         }
         local angry = false
         try { angry = isSlave(o) || s.turmoil >= CFG.turmoil || (kin(o) != kin(f) && s.publicOrderLastTurn < CFG.order) } catch (e) {}
-        if (angry && !risen && I().roll100() < CFG.exilePct) risen = revive(f, s, null)
+        if (angry && !risen && wanted("exiles") && I().roll100() < CFG.exilePct) risen = revive(f, s, null)
     }
 }
 I().onQuarter(function(q) { try { step(q) } catch (e) { log("step: " + e) } })

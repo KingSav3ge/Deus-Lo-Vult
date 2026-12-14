@@ -46,6 +46,7 @@ local PATHS = {
     // TEMPLATE-DATA: 366 more entries removed
 }
 local function I() { return ::dlvaInc }
+local function wanted(id) { try { return ::dlvaOptionOn(id) } catch (e) { return true } }      // 02_options, when present
 local function K() { return ::dlvaUI.kit }
 local function log(m) { try { println("[UPGRADE] " + m) } catch (e) {} }
 local function st() { return I().store("upgrades", { done = 0, ai = 0 }) }
@@ -122,7 +123,7 @@ local function aiTurn(f) {
         if (::game.modName() != MOD) return
         local f = e.faction
         if (f == null || I().isPlayer(f) || f.name == "slave" || !I().alive(f) || I().quarter() < CFG.aiFrom * 4) return
-        aiTurn(f)
+        if (wanted("ai_upgrades")) aiTurn(f)
     } catch (x) { log("ai: " + x) }
 })
 

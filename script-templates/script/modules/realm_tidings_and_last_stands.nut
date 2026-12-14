@@ -36,6 +36,7 @@
 // ============================================================================
 local CFG = { span = 8, rise = 4, fall = 3, perQuarter = 2, standTowns = 2, standPeak = 5, standUnits = 5 }
 local function I() { return ::dlvaInc }
+local function wanted(id) { try { return ::dlvaOptionOn(id) } catch (e) { return true } }      // 02_options, when present
 local function log(m) { try { println("[TIDINGS] " + m) } catch (e) {} }
 local function st() { return I().store("tidings", { mark = {}, peak = {}, seat = {}, siege = {}, stood = {} }) }
 local function allied(a, b) { try { return ::Campaign.current().checkStance(::Enum.DiplomaticRelation.alliance, a, b) } catch (e) { return false } }
@@ -74,7 +75,7 @@ local function step(q) {
                 if (!(n in S.siege) && near) first.append(["A capital besieged", I().townName(seat) + ", the capital of " + I().fname(f) + ", is under siege.", id])
                 S.siege[n] <- q
             } else if (n in S.siege) S.siege.$rawdelete(n)
-            if (!mine && !I().isPlayer(f) && !(n in S.stood) && towns <= CFG.standTowns && S.peak[n] >= CFG.standPeak) {
+            if (wanted("last_stands") && !mine && !I().isPlayer(f) && !(n in S.stood) && towns <= CFG.standTowns && S.peak[n] >= CFG.standPeak) {
                 local got = 0
                 try { got = stand(f, seat) } catch (e) { log("last stand: " + e) }
                 if (got > 0) {
@@ -94,7 +95,7 @@ local function step(q) {
     }
     first.extend(second)
     foreach (i, m in first) {
-        if (i < CFG.perQuarter) I().news(m[0], m[1], [p.id], m[2])
+        if (i < CFG.perQuarter && wanted("tidings")) I().news(m[0], m[1], [p.id], m[2])
         else I().chronicle(m[1], m[2])
     }
 }

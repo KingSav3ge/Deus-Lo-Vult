@@ -63,6 +63,8 @@ The files were renamed for this pack to say what they do. In DLVA's own install 
 | `opening_book.nut` | `dlva_prologue.nut` |
 | `succession_guard.nut` | `dlva_succession.nut` |
 | `starting_access.nut` | `dlva_access.nut` |
+| `realm_ledger.nut` | `dlva_ledger.nut` |
+| `02_options.nut` | `dlva_02_options.nut` |
 | `faction_revival.nut` | `dlva_revival.nut` |
 | `unit_upgrades.nut` | `dlva_upgrades.nut` |
 | `unions_by_agreement.nut` | `dlva_unions.nut` |
@@ -181,15 +183,18 @@ It does not mean every feature was played through. The templates themselves, wit
 | `technology_spread.nut` | Faction-by-faction technology spread: per-round rolls boosted by homeland, neighbours, war, ports, required buildings; learning a tech grants units per faction (UnitType.setOwnership) and retires others; optional ocean attrition, contact, virgin-soil epidemics, colonial AI. | yes; the ownership read-back too (14 Dec) |
 | `inventions_charters_envoys.nut` | Adoption of known civil techniques town by town, ransom chronicle, overseas venture charters, refugees, foreign delegations. | yes |
 | `prestige_victories.nut` | Prestige victories on top of descr_win_conditions (the engine has no scripted 'you win'): hegemony share of a macro-region, holy cities, faith leadership, trade hubs, imperial crowns, endurance; paid once, trait on the leader, panel. | yes |
-### UI
 | `faction_revival.nut` | Brings a fallen faction back once: the player restores it as an ally from its old capital, or it rises by itself in a restless town. | loads (14 Dec); features not yet seen |
 | `unions_by_agreement.nut` | Long-standing allies of one faith join their crowns by treaty. Towns, garrisons and lords pass over, and the realm may take a new name. | loads (14 Dec); features not yet seen |
 | `realm_tidings_and_last_stands.nut` | News when a neighbour or ally rises, declines, or has its capital besieged or lost. A beaten AI realm makes one last stand. | loads (14 Dec); features not yet seen |
+
+### UI
 
 | File | What it does |
 | --- | --- |
 | `script/ui/panel_kit_renderer.nut` | daRg renderer for the `::dlvaUI` panel kit: draws the recorded rectangles, images, text and hot spots each frame, with tooltips and wheel scrolling. |
 | `docs/ui_main_patch.md` | The three changes DLVA made to the stock `ui/main.nut` (keepScene, labels on the campaign map, Labels Redone hook). |
+| `02_options.nut` | Switches for optional scripts, saved with the campaign, on one panel page. Other scripts ask ::dlvaOptionOn("id"). | not yet (written 14 Dec) |
+| `realm_ledger.nut` | A sortable table of every town and a treasury page with this turn and last turn. Read-only. | not yet (written 14 Dec) |
 
 ### Campaign script and data files
 
@@ -232,6 +237,7 @@ It does not mean every feature was played through. The templates themselves, wit
 - Fixed: `00_panel_kit.nut` asks for the interface scene itself, so panels should also appear when the game starts in the classic UI (not yet seen in game).
 - Fixed: `prestige_victories.nut`, `realm_economy_bb_systems.nut`, `formable_nations.nut`, `colonies_and_revolts.nut` and `military_orders_events.nut`
   log what the console answers instead of taking it for success, and read positions from `tileX`/`tileY` (untested in game).
+- New: `realm_ledger.nut` and `02_options.nut`; four world scripts now ask `::dlvaOptionOn` before acting (untested in game).
 - New: `faction_revival.nut`, `unit_upgrades.nut`, `unions_by_agreement.nut`, `realm_tidings_and_last_stands.nut`, `tools/build_upgrade_paths.py`
   (all written from scratch, untested in game).
 - New: `great_people.nut` (written from scratch, untested in game).

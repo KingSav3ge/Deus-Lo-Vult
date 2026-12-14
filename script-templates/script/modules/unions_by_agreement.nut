@@ -46,6 +46,7 @@ local UNIONS = [
     // TEMPLATE-DATA: 14 more entries removed
 ]
 local function I() { return ::dlvaInc }
+local function wanted(id) { try { return ::dlvaOptionOn(id) } catch (e) { return true } }      // 02_options, when present
 local function log(m) { try { println("[UNION] " + m) } catch (e) {} }
 local function st() { return I().store("unions", { bond = {}, joined = {}, asked = {}, names = {} }) }
 local function byName(n) { foreach (f in I().factions()) { try { if (f.name == n) return f } catch (e) {} } return null }
@@ -157,7 +158,7 @@ local function step(q) {
                 I().ask("union", a.id, "Join crowns with " + I().fname(m) + "?",
                     I().fname(m) + " has stood beside you for years and shares your faith. Your council believes its lords would accept one ruler.\n\nAccept: offer " + cost(m) +
                     " florins for a union. They may refuse, and then you keep your gold.\nDecline: stay allies.", { row = row.id, fid = a.id, member = mn })
-            } else if (!done && I().roll100() < CFG.aiPct) done = unite(row, a, m, true)
+            } else if (!done && wanted("ai_unions") && I().roll100() < CFG.aiPct) done = unite(row, a, m, true)
         }
     }
 }
