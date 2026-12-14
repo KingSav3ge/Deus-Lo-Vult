@@ -60,6 +60,10 @@ The files were renamed for this pack to say what they do. In DLVA's own install 
 | `opening_book.nut` | `dlva_prologue.nut` |
 | `succession_guard.nut` | `dlva_succession.nut` |
 | `starting_access.nut` | `dlva_access.nut` |
+| `faction_revival.nut` | `dlva_revival.nut` |
+| `unit_upgrades.nut` | `dlva_upgrades.nut` |
+| `unions_by_agreement.nut` | `dlva_unions.nut` |
+| `realm_tidings_and_last_stands.nut` | `dlva_tidings.nut` |
 | `ui/panel_kit_renderer.nut` | `ui/dlva_ui_compat.nut` |
 
 `00_panel_kit` and `01_event_engine` start with numbers on purpose: modules load in name order and the
@@ -114,6 +118,7 @@ It does not mean every feature was played through. The templates themselves, wit
 | `realm_economy_bb_systems.nut` | Port of Bulgarian Brigade-style campaign systems to M2EX: inflation, economy score and sector events (switch EDB counters), investments and loans, government/military points that open building gates, defence spending, unit limits, Black Death window, ally sight sharing; with a panel. | yes |
 | `siege_aftermath_and_revolts.nut` | Settlement aftermath on the incidents core: post-siege cards, market reopening, lasting damage, revolt stages, winter quarters. Every change is detected by comparing this quarter with the saved last quarter. | yes |
 | `convoys_mercenaries_border_quarrels.nut` | Convoys for blockaded ports, mercenary arrears, frontier incidents between neighbours, port charters that survive succession only if honoured. | yes |
+| `unit_upgrades.nut` | Veterans standing in a town that can recruit the better unit are re-equipped for gold and chevrons. Regiments can be named. AI realms use the same rules. | not yet (written 14 Dec) |
 
 ### Faith
 
@@ -166,6 +171,9 @@ It does not mean every feature was played through. The templates themselves, wit
 | `inventions_charters_envoys.nut` | Adoption of known civil techniques town by town, ransom chronicle, overseas venture charters, refugees, foreign delegations. | yes |
 | `prestige_victories.nut` | Prestige victories on top of descr_win_conditions (the engine has no scripted 'you win'): hegemony share of a macro-region, holy cities, faith leadership, trade hubs, imperial crowns, endurance; paid once, trait on the leader, panel. | yes |
 ### UI
+| `faction_revival.nut` | Brings a fallen faction back once: the player restores it as an ally from its old capital, or it rises by itself in a restless town. | not yet (written 14 Dec) |
+| `unions_by_agreement.nut` | Long-standing allies of one faith join their crowns by treaty. Towns, garrisons and lords pass over, and the realm may take a new name. | not yet (written 14 Dec) |
+| `realm_tidings_and_last_stands.nut` | News when a neighbour or ally rises, declines, or has its capital besieged or lost. A beaten AI realm makes one last stand. | not yet (written 14 Dec) |
 
 | File | What it does |
 | --- | --- |
@@ -188,6 +196,7 @@ It does not mean every feature was played through. The templates themselves, wit
 | --- | --- |
 | `tools/quirrel_pitfalls.py` | Flags `base` as identifier or key, `.find(`, `delete`, `::campaign.`, writes to `UnitType.name`, calls above a local function's definition. |
 | `tools/nut_lint.py` | Bracket balance outside strings/comments, unterminated strings, functions called but not defined. |
+| `tools/build_upgrade_paths.py` | Drafts the PATHS table of `unit_upgrades.nut` from your unit and building files. Read-only. |
 | `tools/freevars.py` | Rough free-variable check (Quirrel refuses unknown names at compile time). |
 | `tools/build_from_table.py` | Generate a module's data table from a human-edited pipe table, validated against the live descr_strat and descr_sm_factions, into a `.template.nut` with a `/*DATA*/` marker. |
 | `tools/build_wincond.py` | Build descr_win_conditions.txt for every faction from an override table and the live map (tier defaults, nearby rival capitals, vassal-aware). |
@@ -208,6 +217,8 @@ It does not mean every feature was played through. The templates themselves, wit
 **14 December 2026**
 
 - New: `story_events.nut`, `opening_book.nut`, `succession_guard.nut` (untested in game), `docs/holy-war-traits.txt`.
+- New: `faction_revival.nut`, `unit_upgrades.nut`, `unions_by_agreement.nut`, `realm_tidings_and_last_stands.nut`, `tools/build_upgrade_paths.py`
+  (all written from scratch, untested in game).
 - New: `starting_access.nut`; `succession_guard.nut` can raise a young kinsman as a last resort (both untested in game).
 - `technology_spread.nut`: finds units through `::units`; a technology outside a faction's sphere no longer locks its
   units; each unit change is read back and only counted if it took (the read-back is not yet seen in game).
