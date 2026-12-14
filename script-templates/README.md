@@ -75,6 +75,7 @@ The files were renamed for this pack to say what they do. In DLVA's own install 
 | `realm_tidings_and_last_stands.nut` | `dlva_tidings.nut` |
 | `great_people.nut` | `dlva_people.nut` |
 | `natural_wonders.nut` | `dlva_wonders.nut` |
+| `minimap_zoom_on_load.nut` | `dlva_minimap.nut` |
 | `ui/panel_kit_renderer.nut` | `ui/dlva_ui_compat.nut` |
 
 `00_panel_kit` and `01_event_engine` start with numbers on purpose: modules load in name order and the
@@ -200,6 +201,7 @@ It does not mean every feature was played through. The templates themselves, wit
 | `script/ui/panel_kit_renderer.nut` | daRg renderer for the `::dlvaUI` panel kit: draws the recorded rectangles, images, text and hot spots each frame, with tooltips and wheel scrolling. |
 | `docs/ui_main_patch.md` | The three changes DLVA made to the stock `ui/main.nut` (keepScene, labels on the campaign map, Labels Redone hook). |
 | `02_options.nut` | Switches for optional scripts, saved with the campaign, on one panel page. Other scripts ask ::dlvaOptionOn("id"). | not yet (written 14 Dec) |
+| `minimap_zoom_on_load.nut` | Presses the minimap's own zoom-in button once when the campaign map loads. | not yet (written 14 Dec) |
 | `realm_ledger.nut` | A sortable table of every town and a treasury page with this turn and last turn. Read-only. | not yet (written 14 Dec) |
 
 ### Campaign script and data files
@@ -275,6 +277,7 @@ It does not mean every feature was played through. The templates themselves, wit
 - `ai_army_templates.nut` (v5): reads each town's recruitment list once a turn, and from the unit pools where a unit is
   locked, so the engine logs fewer ownership warnings. `ai_personalities.nut` (v7.8): Hinduism and Buddhism count as one
   faith family (both untested in game).
+- New: `minimap_zoom_on_load.nut` (untested in game).
 
 ## Working rules that kept DLVA installable
 
