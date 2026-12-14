@@ -9,9 +9,9 @@
 //   Last resort: when a leader of 50 or more has no grown lord under 60 to follow him, a kinsman of 20 is
 //   raised beside the capital, with the leader's surname and a first name the realm already uses.
 //
-// NOT YET TESTED IN GAME
-//   Written on 14 Dec 2026 and not launched since. Least certain: Faction.setLeader on a leaderless faction,
-//   whether the turn start comes before the engine removes that faction, and whether Faction.spawnArmy keeps the names it is given.
+// PARTLY SEEN IN GAME
+//   A launch on 14 Dec 2026 crowned a new leader for a leaderless realm and named heirs. Not yet seen: the last resort,
+//   and whether Faction.spawnArmy keeps the names it is given.
 //
 // CHANGE THESE FOR YOUR MOD
 //   the faction names skipped in check(), the ages and weights in best(), and the KINSMAN table

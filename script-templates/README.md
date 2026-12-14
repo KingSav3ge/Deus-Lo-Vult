@@ -27,6 +27,9 @@ The files were renamed for this pack to say what they do. In DLVA's own install 
 | `01_event_engine.nut` | `dlva_01_incidents.nut` |
 | `ai_personalities.nut` | `dlva_ai_reigns.nut` |
 | `ai_army_templates.nut` | `dlva_ai_armies.nut` |
+| `ai_activity_log.nut` | `dlva_ai_watch.nut` |
+| `ai_rebel_push.nut` | `dlva_ai_rebelpush.nut` |
+| `ai_siege_and_invasion_watch.nut` | `dlva_ai_warwatch.nut` |
 | `realm_economy_bb_systems.nut` | `dlva_realm.nut` |
 | `grain_and_famine.nut` | `dlva_grain.nut` |
 | `court_and_crown.nut` | `dlva_crown.nut` |
@@ -92,6 +95,7 @@ Before installing, run the checkers in `tools/` on your edited file:
 ## Index
 
 "Seen loading in game" means the DLVA version of the script loaded without errors in the launch of 13 December 2026.
+Entries dated 14 Dec refer to a launch of eight turns that day, with no failed modules.
 It does not mean every feature was played through. The templates themselves, with their cut data, have not been run.
 
 
@@ -106,8 +110,11 @@ It does not mean every feature was played through. The templates themselves, wit
 
 | File | What it does | Seen loading in game |
 | --- | --- | --- |
+| `ai_activity_log.nut` | Read-only log of what the campaign AI does each round: towns taken, sieges and their age, idle armies, treasuries, turn times. The next two need it. | not yet (written 14 Dec) |
 | `ai_army_templates.nut` | Per-faction army templates. Each AI turn: pick an active template by personality, steer recruiting via setProductionControllers -> setRecruitBias, add quick templates (relief/levy/raid) when besieged or short, and top up through Settlement.recruitmentOption/queueRecruitmentOption without ever creating free units. | yes |
 | `ai_personalities.nut` | Living AI personalities: a behaviour vector summed from six layers (base type, world era, ambition, ruler temperament, trait quirks, mood drift) that drives production personas, betrayal tag, agent/region biases (aiTurn) and stance to every faction (calculateLtgd). Switches Faction.aiLabel mid-game. | yes |
+| `ai_rebel_push.nut` | Sends a strong idle AI army at a weak rebel town next door, and the nearest one against rebels in its own land. Starts in dry run: it only logs until you switch it on. | not yet (written 14 Dec) |
+| `ai_siege_and_invasion_watch.nut` | Logs AI sieges that could be ended by assault, and which armies could gather against an invader. Gives no orders. | not yet (written 14 Dec) |
 
 ### Realm, economy and settlements
 
@@ -120,7 +127,7 @@ It does not mean every feature was played through. The templates themselves, wit
 | `realm_economy_bb_systems.nut` | Port of Bulgarian Brigade-style campaign systems to M2EX: inflation, economy score and sector events (switch EDB counters), investments and loans, government/military points that open building gates, defence spending, unit limits, Black Death window, ally sight sharing; with a panel. | yes |
 | `siege_aftermath_and_revolts.nut` | Settlement aftermath on the incidents core: post-siege cards, market reopening, lasting damage, revolt stages, winter quarters. Every change is detected by comparing this quarter with the saved last quarter. | yes |
 | `convoys_mercenaries_border_quarrels.nut` | Convoys for blockaded ports, mercenary arrears, frontier incidents between neighbours, port charters that survive succession only if honoured. | yes |
-| `unit_upgrades.nut` | Veterans standing in a town that can recruit the better unit are re-equipped for gold and chevrons. Regiments can be named. AI realms use the same rules. | not yet (written 14 Dec) |
+| `unit_upgrades.nut` | Veterans standing in a town that can recruit the better unit are re-equipped for gold and chevrons. Regiments can be named. AI realms use the same rules. | loads (14 Dec); features not yet seen |
 
 ### Faith
 
@@ -146,8 +153,8 @@ It does not mean every feature was played through. The templates themselves, wit
 | `generals_and_climate.nut` | Hidden clime labels on campaigning lords from the climate/ground of their tile; EDCT triggers turn them into acclimatisation traits and Hard Country / Familiar Ground modifiers. Idea from EB II, code written for DLVA. | yes |
 | `military_offices.nut` | Three military offices per faction (commander, marshal, admiral) as ancillaries named by culture group; vacancies go to the best general by command/career. | yes |
 | `provincial_great_offices.nut` | Great provincial offices (Duke of X, Strategos of Y) held for the faction that holds the key city, given to the lord governing it, named by culture group. | yes |
-| `great_people.nut` | Historical scholars, builders, poets, captains and others seek a patron in their own lifetimes. A ruler takes them in for a price and a pension; they leave a court in debt, and leave a legacy at death. | not yet (written 14 Dec) |
-| `succession_guard.nut` | Names an heir when a faction has none, and crowns the best living lord when it has no living leader, so a realm does not fall while a grown lord is left. Raises a young kinsman when an ageing leader has nobody to follow him. | not yet (written 14 Dec) |
+| `great_people.nut` | Historical scholars, builders, poets, captains and others seek a patron in their own lifetimes. A ruler takes them in for a price and a pension; they leave a court in debt, and leave a legacy at death. | loads (14 Dec); features not yet seen |
+| `succession_guard.nut` | Names an heir when a faction has none, and crowns the best living lord when it has no living leader, so a realm does not fall while a grown lord is left. Raises a young kinsman when an ageing leader has nobody to follow him. | yes: crowned a leader and named heirs (14 Dec); the young kinsman not yet |
 | `starting_access.nut` | Military access on turn one between vassals and lords and between listed pairs, which `descr_strat` cannot express. | not yet (written 14 Dec) |
 | `settlement_lordships.nut` | A lordship ancillary per settlement given to its governor, renamed by culture/faith/size (Count of Paris, Emir of Aleppo); ruler and heir titles follow succession; raises ancillary limit. | yes |
 
@@ -168,16 +175,16 @@ It does not mean every feature was played through. The templates themselves, wit
 | `formable_nations.nut` | Formable nations as scripted unions (M2EX cannot create factions): when a faction holds every required region group, it is renamed in place (re-applied every load), juniors hand over their last towns, treasury grant, event counter formed_<id>. | yes |
 | `historical_turning_points.nut` | Historical windows: a dated group opens early, tests the live map, and the first witnessed outcome locks it; follow-ups stay tied to the same expedition. Example: a Fourth-Crusade-style route. | yes |
 | `story_events.nut` | Dated story events tested against the live map: plain news, accept/decline cards with an AI answer, delayed follow-ups. Helpers raise rebels, land an army, hand over a town, wake a dormant faction, shift a faith, start a crusade, and reward reuniting an old realm. | yes |
-| `natural_wonders.nut` | Shows a picture and a short text the first time one of the player's family earns a "saw a natural wonder" trait. | not yet (written 14 Dec) |
+| `natural_wonders.nut` | Shows a picture and a short text the first time one of the player's family earns a "saw a natural wonder" trait. | loads (14 Dec); features not yet seen |
 | `opening_book.nut` | A book that opens a new campaign: chapters, pages of text and a last page on your neighbours. Needs the panel kit; falls back to scrolls. | yes |
 | `dated_disasters.nut` | Dated localized disasters (example: an earthquake) with a rising per-quarter chance over a window, reload-safe saved rolls, damage by exposure tier, and a paid repair card. | yes |
-| `technology_spread.nut` | Faction-by-faction technology spread: per-round rolls boosted by homeland, neighbours, war, ports, required buildings; learning a tech grants units per faction (UnitType.setOwnership) and retires others; optional ocean attrition, contact, virgin-soil epidemics, colonial AI. | yes; ownership check of 14 Dec not yet |
+| `technology_spread.nut` | Faction-by-faction technology spread: per-round rolls boosted by homeland, neighbours, war, ports, required buildings; learning a tech grants units per faction (UnitType.setOwnership) and retires others; optional ocean attrition, contact, virgin-soil epidemics, colonial AI. | yes; the ownership read-back too (14 Dec) |
 | `inventions_charters_envoys.nut` | Adoption of known civil techniques town by town, ransom chronicle, overseas venture charters, refugees, foreign delegations. | yes |
 | `prestige_victories.nut` | Prestige victories on top of descr_win_conditions (the engine has no scripted 'you win'): hegemony share of a macro-region, holy cities, faith leadership, trade hubs, imperial crowns, endurance; paid once, trait on the leader, panel. | yes |
 ### UI
-| `faction_revival.nut` | Brings a fallen faction back once: the player restores it as an ally from its old capital, or it rises by itself in a restless town. | not yet (written 14 Dec) |
-| `unions_by_agreement.nut` | Long-standing allies of one faith join their crowns by treaty. Towns, garrisons and lords pass over, and the realm may take a new name. | not yet (written 14 Dec) |
-| `realm_tidings_and_last_stands.nut` | News when a neighbour or ally rises, declines, or has its capital besieged or lost. A beaten AI realm makes one last stand. | not yet (written 14 Dec) |
+| `faction_revival.nut` | Brings a fallen faction back once: the player restores it as an ally from its old capital, or it rises by itself in a restless town. | loads (14 Dec); features not yet seen |
+| `unions_by_agreement.nut` | Long-standing allies of one faith join their crowns by treaty. Towns, garrisons and lords pass over, and the realm may take a new name. | loads (14 Dec); features not yet seen |
+| `realm_tidings_and_last_stands.nut` | News when a neighbour or ally rises, declines, or has its capital besieged or lost. A beaten AI realm makes one last stand. | loads (14 Dec); features not yet seen |
 
 | File | What it does |
 | --- | --- |
@@ -245,6 +252,7 @@ It does not mean every feature was played through. The templates themselves, wit
 - The faith, culture and military order scripts confirm console commands in the game state before counting them as done, and
   `reformation_and_missions.nut` notices refused script commands. Hinduism and Buddhism were added to the faith and title
   scripts (all untested in game).
+- New: `ai_activity_log.nut`, `ai_rebel_push.nut` and `ai_siege_and_invasion_watch.nut` (untested in game; run only in a mock).
 
 ## Working rules that kept DLVA installable
 
