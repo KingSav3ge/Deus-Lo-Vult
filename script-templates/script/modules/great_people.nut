@@ -53,7 +53,7 @@
 //   Legacy   At their death, if they served two years or more, they leave one
 //            lasting thing behind, by kind (LEGACY below).
 //
-// Written from scratch for DLVA by T!DEMARCH Studios. Free to reuse.
+// Written from scratch for DLVA by T!DEMARCH Studios. Licence: MIT (see LICENSE).
 // Needs 01_event_engine.nut (clock, cards, news) and one record for each person in
 // export_descr_ancillaries.txt, named dlva_gp_<key>, with no triggers.
 // Console: sq ::dlva_people_probe()          state, and every name checked

@@ -35,7 +35,7 @@
 //                 have SWARM_RATIO times the enemy's strength, or says that they never would.
 // Enemies are factions at war; rebels are left to the rebel push. The player's faction is never advised, but
 // the player's armies count as enemies. Straight-line distance, no pathfinding.
-// Written for Deus Lo Vult: Ascendance, for other modders to reuse (see CREDITS.md).
+// Licence: MIT (see LICENSE). Written for Deus Lo Vult: Ascendance.
 // Credit, ideas only: timed AI assaults and gathered defence were inspired by Divide and Conquer (EUR); no code reused.
 // Everything specific to one mod is in DATA below; the logic under it needs no change.
 // Console: sq ::dlva_warwatch_on(true|false)   sq ::dlva_warwatch_stats()

@@ -3,6 +3,8 @@
 Reusable templates of the scripts made, rebuilt, redesigned or repurposed for **Deus Lo Vult: Ascendance**
 (DLVA), a Medieval II: Total War mod on M2EX. Shared by T!DEMARCH Studios, December 2026.
 
+**Licence:** MIT (see `LICENSE`). Ideas taken from other mods are credited in `CREDITS.md`.
+
 Every template keeps the working logic and structure of the installed DLVA file. What changed:
 
 - Each `.nut` opens with a **TEMPLATE** block: what it does, what to change, how to load it, the hooks and

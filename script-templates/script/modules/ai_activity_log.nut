@@ -40,7 +40,7 @@
 //             (Character.sedentaryTurns).
 //   time      Campaign.millisecondCount, the strategy map's own clock: good for comparing factions, not
 //             an exact wall-clock time. It must never feed a game decision.
-// Written for Deus Lo Vult: Ascendance, for other modders to reuse (see CREDITS.md).
+// Licence: MIT (see LICENSE). Written for Deus Lo Vult: Ascendance.
 // Credit, ideas only: per-turn AI timing was inspired by A World in Total War, the AI activity log by Divide and Conquer (EUR); no code reused.
 // Everything specific to one mod is in DATA below; the logic under it needs no change.
 // Console: sq ::dlva_aiwatch_now()   sq ::dlva_aiwatch_summary()   sq ::dlva_aiwatch_on(true|false)

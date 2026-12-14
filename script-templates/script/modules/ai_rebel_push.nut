@@ -40,7 +40,7 @@
 // Live, the orders are Army.attackArmy(rebels) for help and, for a push, Army.besiegeSettlement(town, false) after
 // Army.canBesiege. Both are issue-and-return, and the engine's own AI may still redirect the army; a push is followed by name for DATA.follow turns.
 // The player's faction and the rebels are skipped. Nothing is spawned, paid or saved.
-// Written for Deus Lo Vult: Ascendance, for other modders to reuse (see CREDITS.md).
+// Licence: MIT (see LICENSE). Written for Deus Lo Vult: Ascendance.
 // Credit, ideas only: AI attacks on rebels were inspired by Divide and Conquer (EUR); no code reused.
 // Everything specific to one mod is in DATA below; the logic under it needs no change.
 // Console: sq ::dlva_rebelpush_dry(true|false)   sq ::dlva_rebelpush_list()

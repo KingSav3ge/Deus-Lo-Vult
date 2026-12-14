@@ -1,7 +1,8 @@
 # Credits and origins
 
 Written for Deus Lo Vult: Ascendance by T!DEMARCH Studios with Claude (Anthropic) and ChatGPT/Codex
-(OpenAI), November-December 2026. Free to reuse and adapt. "A T!DEMARCH Studios Revival Project, no
+(OpenAI), November-December 2026. The DLVA code is under the MIT licence (see
+`LICENSE`): reuse and adapt it, and keep the copyright and licence notice with your copies. "A T!DEMARCH Studios Revival Project, no
 personal credit owed or desired."
 
 ## Built on
