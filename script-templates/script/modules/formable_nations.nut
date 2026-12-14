@@ -120,13 +120,14 @@ local function baseName(fn) {
 function dlva_form_name(fn) { local n = store().names; return (fn in n) ? n[fn] : null }
 local function shownName(fn) { local x = dlva_form_name(fn); return x != null ? x : baseName(fn) }
 local function console(verb, rest) {
-    try { ::game.runConsoleCommand(verb, rest); return true } catch (e) {}
-    try { ::game.runScriptCommand("console_command", verb + " " + rest); return true } catch (e) {}
+    // The console answers with text, never true or false: log it. Callers confirm the result in the game state.
+    try { local m = ::game.runConsoleCommand(verb, rest); if (m != null && m != "") log(verb + " " + rest + ": " + m); return true } catch (e) {}
+    try { return ::game.runScriptCommand("console_command", verb + " " + rest) != false } catch (e) {}
     return false
 }
 local function setCounter(name, v) {
-    foreach (fnc in [@() ::campaign.setEventCounter(name, v), @() ::Campaign.current().setEventCounter(name, v), @() ::game.runScriptCommand("set_event_counter", name + " " + v)]) {
-        try { fnc(); return true } catch (e) {}
+    foreach (fnc in [@() ::campaign.setEventCounter(name, v), @() ::Campaign.current().setEventCounter(name, v), @() ::game.setEventCounter(name, v), @() ::game.runScriptCommand("set_event_counter", name + " " + v)]) {
+        try { if (fnc() != false) return true } catch (e) {}
     }
     log("could not set counter " + name)
     return false
@@ -173,9 +174,8 @@ local function rename(f, text) {
 local function give(s, f) {
     local sn = null; try { sn = s.name } catch (e) {}
     local ways = [
-        ["changeOwner", @() s.changeOwner(f)],
-        ["changeOwner2", @() s.changeOwner(f, false)],
-        ["give_settlement", function() { if (sn == null || !console("give_settlement", fname(f) + " " + sn)) throw "no console" }]]
+        ["changeOwner", function() { s.changeOwner(f, false); if (fname(s.owner) != fname(f)) throw "not handed over" }],
+        ["give_settlement", function() { if (sn == null || !console("give_settlement", fname(f) + " " + sn) || fname(s.owner) != fname(f)) throw "not handed over" }]]
     foreach (w in ways) {
         if (API.give != null && API.give != w[0]) continue
         try { w[1](); if (API.give == null) { API.give = w[0]; log("settlement transfer via " + w[0]) } return true } catch (e) {}
@@ -220,7 +220,7 @@ local function form(f, fo, why) {
         if (ss.len() == 0 || ss.len() > fo.absorbMax) continue
         foreach (s in ss) if (give(s, f)) taken++
     }
-    if (fo.money > 0) console("add_money", fn + " " + fo.money)
+    if (fo.money > 0) try { f.money = f.money + fo.money } catch (e) { log("grant: " + e); console("add_money", fn + " " + fo.money) }
     setCounter("formed_" + fo.id, 1)
     local line = before + " forms the " + fo.name + (taken > 0 ? (" and takes in " + taken + " settlements") : "") + " (" + why + ")."
     log(line)

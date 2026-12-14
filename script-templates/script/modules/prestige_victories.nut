@@ -169,11 +169,15 @@ local function displayName(f) {
 }
 local function money(f) { try { return f.money } catch (e) { return 0 } }
 local function console(verb, rest) {
-    try { ::game.runConsoleCommand(verb, rest); return true } catch (e) {}
-    try { ::game.runScriptCommand("console_command", verb + " " + rest); return true } catch (e) {}
+    // The console answers with text, never true or false: log it. Callers confirm the result in the game state.
+    try { local m = ::game.runConsoleCommand(verb, rest); if (m != null && m != "") log(verb + " " + rest + ": " + m); return true } catch (e) {}
+    try { return ::game.runScriptCommand("console_command", verb + " " + rest) != false } catch (e) {}
     return false
 }
-local function addMoney(f, amount) { console("add_money", fname(f) + " " + amount) }
+local function addMoney(f, amount) {
+    try { local n = f.money + amount; f.money = n; if (f.money == n) return } catch (e) {}
+    console("add_money", fname(f) + " " + amount)
+}
 
 // region name -> owner name, rebuilt once per turn
 local OWN = { map = {} }   // table field, so closures see the rebuilt map

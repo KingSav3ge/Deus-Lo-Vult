@@ -159,8 +159,9 @@ local function regionLabel(name) {
     return name
 }
 local function console(verb, rest) {
-    try { ::game.runConsoleCommand(verb, rest); return true } catch (e) {}
-    try { ::game.runScriptCommand("console_command", verb + " " + rest); return true } catch (e) {}
+    // The console answers with text, never true or false: log it. Callers confirm the result in the game state.
+    try { local m = ::game.runConsoleCommand(verb, rest); if (m != null && m != "") log(verb + " " + rest + ": " + m); return true } catch (e) {}
+    try { return ::game.runScriptCommand("console_command", verb + " " + rest) != false } catch (e) {}
     return false
 }
 local function script(cmd, rest) { try { ::game.runScriptCommand(cmd, rest); return true } catch (e) { log(cmd + " failed: " + e) } return false }
@@ -210,7 +211,7 @@ local function grantKulm(force) {
     if (sname != null) foreach (u in KULM_GARRISON) console("create_unit", sname + " \"" + u[0] + "\" " + u[1])
     // a leader: the faction wakes with no characters, so give it its first Landmeister (Hermann Balk, 1230)
     local sx = null, sy = null
-    try { sx = st.x; sy = st.y } catch (e) {}
+    try { sx = st.tileX; sy = st.tileY } catch (e) {}
     local unit = -1
     try { unit = ::units.indexOf(LEADER_UNIT) } catch (e) {}
     local ctype = null

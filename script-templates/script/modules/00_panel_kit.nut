@@ -321,3 +321,13 @@ try {
     ::uiTools.dlvaCompat <- { module = "ui.dlva_ui_compat", ctl = ::dlvaUI }
     log("overlay registered")
 } catch (e) { log("uiTools unavailable: " + e) }
+
+// In the classic UI the engine starts the interface scene only when a script asks for it. script/ui/main.nut
+// asks too, but that file is itself part of the scene: when the game starts in the classic UI it never runs,
+// and the launcher bar, the panels and the map labels are all missing. So ask from here.
+local function wakeScene(when) {
+    try { require("game.ui").hud.keepScene(true); log("interface scene requested (" + when + ")") }
+    catch (e) { log("keepScene failed (" + when + "): " + e) }
+}
+wakeScene("module load")
+try { ::events.on("campaignMapLoaded", function(...) { wakeScene("campaign map") }) } catch (e) { log("no campaignMapLoaded hook: " + e) }

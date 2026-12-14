@@ -172,7 +172,7 @@ local function money(f) { try { return f.money } catch (e) { return 0 } }
 local function addMoney(f, n) {
     if (n == 0 || f == null) return
     try { f.money = f.money + n; return } catch (e) {}
-    try { ::game.runConsoleCommand("add_money", fname(f) + " " + n) } catch (e) { log("add_money failed: " + e) }
+    try { local m = ::game.runConsoleCommand("add_money", fname(f) + " " + n); log("add_money " + n + ": " + (m == null ? "" : m)) } catch (e) { log("add_money failed: " + e) }
 }
 // Reads the live counter first, so a campaign_script write in between is never missed.
 local function setCounter(name, v) {

@@ -139,8 +139,9 @@ local function baseName(fn) {
     return fn
 }
 local function console(verb, rest) {
-    try { ::game.runConsoleCommand(verb, rest); return true } catch (e) {}
-    try { ::game.runScriptCommand("console_command", verb + " " + rest); return true } catch (e) {}
+    // The console answers with text, never true or false: log it. Callers confirm the result in the game state.
+    try { local m = ::game.runConsoleCommand(verb, rest); if (m != null && m != "") log(verb + " " + rest + ": " + m); return true } catch (e) {}
+    try { return ::game.runScriptCommand("console_command", verb + " " + rest) != false } catch (e) {}
     return false
 }
 local function oldWorld(fn) { return fn != null && fn != "slave" && !(fn in NATIVE) }
@@ -186,14 +187,25 @@ local function rename(f, text) {
 local function give(s, f) {
     local sn = null; try { sn = s.name } catch (e) {}
     return tryWays("give", [
-        ["changeOwner", @() s.changeOwner(f)],
-        ["changeOwner2", @() s.changeOwner(f, false)],
-        ["give_settlement", function() { if (sn == null || !console("give_settlement", fname(f) + " " + sn)) throw "no console" }]], "transfer " + S(sn))
+        ["changeOwner", function() { s.changeOwner(f, false); if (fname(s.owner) != fname(f)) throw "not handed over" }],
+        ["give_settlement", function() { if (sn == null || !console("give_settlement", fname(f) + " " + sn) || fname(s.owner) != fname(f)) throw "not handed over" }]], "transfer " + S(sn))
 }
 local function stance(a, b, kind) {   // kind: war | client_of | allied | neutral
     local fa = fname(a), fb = fname(b)
     return tryWays("dip", [
-        ["campaign.setDipStance", @() ::campaign.setDipStance(kind, a, b)],
+        ["setStance", function() {
+            local c = ::Campaign.current(), R = ::Enum.DiplomaticRelation
+            if (kind == "client_of") {        // a becomes b's vassal
+                c.setStance(R.suzerain, b, a)
+                if (c.diplomacyWith(a.id, b.id).isProtectorate == true) return
+                if (c.diplomacyWith(b.id, a.id).isProtectorate == true) c.setStance(R.peace, b, a)
+                c.setStance(R.suzerain, a, b)
+                if (c.diplomacyWith(a.id, b.id).isProtectorate != true) throw "no vassal bond"
+                return
+            }
+            local r = kind == "war" ? R.war : (kind == "allied" ? R.alliance : R.peace)
+            if (c.setStance(r, a, b) == false) throw "refused"
+        }],
         ["console diplomatic_stance", function() { if (!console("diplomatic_stance", fa + " " + fb + " " + kind)) throw "no console" }]], "stance " + fa + " " + kind + " " + fb)
 }
 local function charsOf(f) {
@@ -262,15 +274,16 @@ local function fire(b, why) {
             stance(nf, of, "war")
             foreach (c in charsOf(of)) {
                 try {
-                    if (c.isLeader || c.isHeir) continue
-                    if (!inZone(b, c.xCoord, c.yCoord)) continue
-                    c.switchFaction(nf); defected++
+                    local rec = c.record
+                    if (rec.isLeader() || rec.isHeir()) continue
+                    if (!inZone(b, c.x, c.y)) continue
+                    if (c.switchFaction(nf, true, true)) defected++
                 } catch (e) {}
             }
         }
     } else if (mf != null) stance(nf, mf, "client_of")
     if (first != null) {
-        local x = 0, y = 0; try { x = first.xCoord; y = first.yCoord } catch (e) {}
+        local x = 0, y = 0; try { x = first.tileX; y = first.tileY } catch (e) {}
         local placed = false
         foreach (d in [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, -1], [2, 0], [0, 2]]) if (!placed) placed = spawnArmy(nf, b, x + d[0], y + d[1])
     }
