@@ -38,7 +38,7 @@ used by DLVA code but not proven in a launch. Corrections welcome; we may have m
 | `change_population_religion` order | It takes settlement, faith to take **from**, percent, faith to give **to**. The other way round converts the wrong people. | `lit.name + " pagan " + pct + " catholic"`. |
 | `UnitType.setOwnership` | Documented with a faction **id**. Passing a Faction object raised no error. | Pass the id, then read it back with `hasOwnership`. With the id, the read-back matched in the launch of 14 December 2026. (seen) |
 | `Settlement.recruitmentOptions` fills the log | Reading it makes the engine log "unit ownership does not allow this" for every banked unit the owner may not field. DLVA had 1,397 such lines in one log. (seen) | Go through `recruitPool(i)` and test `UnitType.hasOwnership` first. (untested) |
-| `format` is not a root name | The stock scripts load it from the string library; a bare `format(...)` is an unknown name. | `local format = require("string").format` at the top of the file. |
+| `format` is not a root name | The stock scripts load it from the string library; a bare `format(...)` is an unknown name. Treat `rand`, `min` and `max` the same way. A test outside the game that supplies its own `format` hides the fault. | `local format = require("string").format` at the top of the file. `tools/freevars.py` finds such names (`--strict` is stricter). |
 | `f.aiStats` is a method | Reading it as a field gives a function. | `f.aiStats()`. (doc) |
 
 ## 3. State and saving

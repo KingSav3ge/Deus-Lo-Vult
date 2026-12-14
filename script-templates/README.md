@@ -213,7 +213,7 @@ It does not mean every feature was played through. The templates themselves, wit
 | `tools/quirrel_pitfalls.py` | Flags `base` as identifier or key, `.find(`, `delete`, `::campaign.`, writes to `UnitType.name`, calls above a local function's definition. |
 | `tools/nut_lint.py` | Bracket balance outside strings/comments, unterminated strings, functions called but not defined. |
 | `tools/build_upgrade_paths.py` | Drafts the PATHS table of `unit_upgrades.nut` from your unit and building files. Read-only. |
-| `tools/freevars.py` | Rough free-variable check (Quirrel refuses unknown names at compile time). |
+| `tools/freevars.py` | Rough free-variable check (Quirrel refuses unknown names at compile time). It catches `format`, `rand`, `min` and `max` used without a `require`. `--strict` accepts only `println`, `getroottable` and `require` as root names. |
 | `tools/build_from_table.py` | Generate a module's data table from a human-edited pipe table, validated against the live descr_strat and descr_sm_factions, into a `.template.nut` with a `/*DATA*/` marker. |
 | `tools/build_wincond.py` | Build descr_win_conditions.txt for every faction from an override table and the live map (tier defaults, nearby rival capitals, vassal-aware). |
 | `tools/strat_move_settlements.py` | Move settlement blocks between factions in descr_strat, delete rebel garrisons, relocate characters. |

@@ -1,7 +1,9 @@
 """Rough Quirrel free-variable check (Quirrel refuses unknown names at compile time).
 Reports identifiers that are never declared anywhere in the file (local/let/const/function/param/
 foreach/catch/enum) and are not keywords, builtins, or reached through '.' / '::' / table keys.
-usage: python freevars.py FILE.nut [...]"""
+usage: python freevars.py [--strict] FILE.nut [...]
+--strict accepts only println, getroottable and require as root names: the ones DLVA's modules are known to use in game.
+It also lists names that may well exist (type, assert, the UI constants), so read it as a list to check, not of errors."""
 import re, sys
 KW = set("""base break case catch class clone const constructor continue default delete else enum extends false for
 foreach function if in instanceof let local null resume return static switch this throw true try typeof while yield
@@ -11,8 +13,10 @@ ROBJ_SOLID ROBJ_TEXT ROBJ_BOX ROBJ_IMAGE ROBJ_TEXTAREA S_HOVER S_ACTIVE FLOW_HOR
 SIZE_TO_CONTENT FMT_KEEP_SPACES FMT_IGNORE_TAGS FFT_SHADOW FFT_GLOW MR_AREA vargv""".split())
 TOK = re.compile(r'''(?P<nl>\n)|(?P<ws>[ \t\r]+)|(?P<c1>//[^\n]*)|(?P<c2>/\*.*?\*/)|(?P<str>[@$]?"(?:[^"\\]|\\.)*")|
 (?P<chr>'(?:[^'\\]|\\.)')|(?P<num>0x[0-9a-fA-F]+|\d+(?:\.\d+)?(?:e[+-]?\d+)?)|(?P<id>[A-Za-z_]\w*)|(?P<op>::|\?\.|\S)''', re.X | re.S)
+args = [a for a in sys.argv[1:] if a != '--strict']
+if '--strict' in sys.argv: BUILTIN = {'println', 'getroottable', 'require'}
 bad = 0
-for path in sys.argv[1:]:
+for path in args:
     src = open(path, encoding='utf-8').read()
     toks, line = [], 1
     for m in TOK.finditer(src):
