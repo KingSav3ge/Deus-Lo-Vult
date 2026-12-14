@@ -221,6 +221,7 @@ It does not mean every feature was played through. The templates themselves, wit
 **14 December 2026**
 
 - New: `story_events.nut`, `opening_book.nut`, `succession_guard.nut` (untested in game), `docs/holy-war-traits.txt`.
+- `00_panel_kit.nut`: one bar button can hold several screens as pages (the `SHELF` table, untested in game). `story_events.nut`: a spawned general is read from `army.leader`.
 - Fixed: `00_panel_kit.nut` asks for the interface scene itself, so panels should also appear when the game starts in the classic UI (not yet seen in game).
 - Fixed: `prestige_victories.nut`, `realm_economy_bb_systems.nut`, `formable_nations.nut`, `colonies_and_revolts.nut` and `military_orders_events.nut`
   log what the console answers instead of taking it for success, and read positions from `tileX`/`tileY` (untested in game).

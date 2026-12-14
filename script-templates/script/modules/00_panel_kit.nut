@@ -219,11 +219,30 @@ if (!("kit" in ::dlvaUI)) {
         }
     }
     K.toast <- function(t, frames = 300) { K.toastText = t; K.toastFrames = frames }
+    // How the screens sit on the bar. A screen with a parent gets no button of its own: it opens as a page of the parent.
+    // TEMPLATE-DATA: change this table for your own screens (name, icon, tip, page = the label of its page button).
+    local SHELF = {
+        faiths = { name = "Faith", page = "Faiths of the World" },
+        faithways = { parent = "faiths", page = "Ways of the Faith" }
+    }
     K.register <- function(tab) {
+        if (tab.id in SHELF) foreach (key, v in SHELF[tab.id]) tab[key] <- v
         foreach (i, t in K.tabs) if (t.id == tab.id) { K.tabs[i] = tab; return }
         K.tabs.append(tab)
         K.tabs.sort(function(a, b) { return a.order <=> b.order })
         log("panel registered: " + tab.id)
+    }
+    // The page group a screen belongs to: the parent first, then its pages.
+    K.screen <- function(id) { foreach (t in K.tabs) if (t.id == id) return t; return null }
+    K.rootOf <- function(id) {
+        local t = id == null ? null : K.screen(id)
+        return (t != null && ("parent" in t) && K.screen(t.parent) != null) ? t.parent : id
+    }
+    K.pages <- function(id) {
+        local root = K.rootOf(id), out = []
+        foreach (t in K.tabs) if (t.id == root) out.append(t)
+        foreach (t in K.tabs) if (t.id != root && K.rootOf(t.id) == root) out.append(t)
+        return out
     }
     K.toggle <- function(id) { K.open = K.open == id ? null : id; return K.open == id }
     K.close <- function() { K.open = null }
@@ -257,21 +276,21 @@ if (!("kit" in ::dlvaUI)) {
         // 12-11: one slim bar in the top-right corner instead of a column of blocks on the right edge.
         // Each entry is its medallion with its name under it; no box behind it. Hover lights the
         // medallion and its name; the open screen gets a gold underline.
-        local cw = 88, bh = 62, n = K.tabs.len()
+        local cw = 88, bh = 62, shown = K.tabs.filter(@(t) K.rootOf(t.id) == t.id), n = shown.len()
         local bw = cw * n + 16, bx = sz[0] - bw - 12, by = 8
         local barOn = !K.scrollUp() || K.open != null
         if (barOn) U.box(bx, by, bw, bh, [20, 15, 11, 150], [120, 92, 58, 200], 1, 6)
         local cx = bx + 8
         // The game's own scrolls open under this corner: give way while one is up, unless a DLVA screen is open.
-        if (barOn) foreach (t in K.tabs) {
-            local on = K.open == t.id
+        if (barOn) foreach (t in shown) {
+            local on = K.rootOf(K.open) == t.id
             local nm = ("name" in t) ? t.name : t.title
             local hit = U.hitRect(cx, by, cw, bh, t.tip, t.id)
             local lit = on || hit.hovered
             K.image(t.icon, cx + (cw - 38) / 2, by + 3, 38, 38, lit ? 0xFFFFFFFF : 0xFFC8B89E)
             K.label(nm, cx, by + 40, cw, 16, 13, on ? K.C.gold : (hit.hovered ? [250, 236, 200] : K.C.muted), 0)
             if (on) U.box(cx + 16, by + bh - 4, cw - 32, 2, [241, 193, 113, 255], [241, 193, 113, 255], 0, 1)
-            if (hit.clicked) { local id = t.id; K.pending.append(function() { K.toggle(id) }) }
+            if (hit.clicked) { local id = t.id; K.pending.append(function() { if (K.rootOf(K.open) == id) K.close(); else K.toggle(id) }) }
             cx += cw
         }
         if (K.toastFrames > 0 && K.toastText != null) {
@@ -294,6 +313,11 @@ if (!("kit" in ::dlvaUI)) {
         K.label(tab.title, x + 116, y + 27, w - 286, 44, 34, K.C.gold, -1, true)
         K.label(("subtitle" in tab) ? tab.subtitle : "", x + 118, y + 72, w - 286, 22, 15, K.C.muted, -1)
         K.rule(x + 34, y + 101, w - 68)
+        local pages = K.pages(tab.id)
+        if (pages.len() > 1) foreach (i, p in pages) {
+            local pid = p.id, bx2 = x + w - 142 - (pages.len() - i) * 188
+            if (K.button(("page" in p) ? p.page : p.title, bx2, y + 44, 180, 34, true, p.tip, pid == tab.id, "page")) K.pending.append(function() { K.open = pid })
+        }
         if (K.button("Close", x + w - 134, y + 44, 96, 34, true, "Return to the campaign map")) K.pending.append(function() { K.close() })
         try { tab.draw({ x = x + 34, y = y + 123, w = w - 68, h = h - 157 }) }
         catch (e) {

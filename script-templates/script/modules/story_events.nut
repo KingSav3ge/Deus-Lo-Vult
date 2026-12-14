@@ -183,7 +183,7 @@ local function rebels(rn, poolName, name, units) {
     if (a == null) { unrest(rn, 4); return false }        // no room for an army: the town riots instead
     if (poolName != "") {
         local pf = byName(poolName)
-        try { local r = a.general.record; r.nameFaction = pf.id; r.shortName = name[0]; if (name[1] != "") r.lastName = name[1] } catch (e) { log("rename failed: " + e) }
+        try { local r = a.leader.record; r.nameFaction = pf.id; r.shortName = name[0]; if (name[1] != "") r.lastName = name[1] } catch (e) { log("rename failed: " + e) }
     }
     try { a.besiegeSettlement(s, false) } catch (e) { log("siege order failed: " + e) }
     return true
