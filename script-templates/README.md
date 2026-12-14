@@ -199,6 +199,7 @@ It does not mean every feature was played through. The templates themselves, wit
 | File | What it does |
 | --- | --- |
 | `script/ui/panel_kit_renderer.nut` | daRg renderer for the `::dlvaUI` panel kit: draws the recorded rectangles, images, text and hot spots each frame, with tooltips and wheel scrolling. |
+| `docs/load_modules_for_one_mod.md` | Why modules also run under other mods, and the check in `script/main.nut` that stops it. Not yet tested in game. |
 | `docs/ui_main_patch.md` | The three changes DLVA made to the stock `ui/main.nut` (keepScene, labels on the campaign map, Labels Redone hook). |
 | `02_options.nut` | Switches for optional scripts, saved with the campaign, on one panel page. Other scripts ask ::dlvaOptionOn("id"). | not yet (written 14 Dec) |
 | `minimap_zoom_on_load.nut` | Presses the minimap's own zoom-in button once when the campaign map loads. | not yet (written 14 Dec) |
