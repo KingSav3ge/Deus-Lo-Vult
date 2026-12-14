@@ -4,13 +4,14 @@
 //
 // WHAT IT DOES
 //   Keeps a faction alive while it still has a grown lord. At each faction's turn start it names an heir if
-//   there is none, and crowns the best living lord if there is no living leader. An heir already chosen by
-//   the player or the engine is never replaced.
+//   there is none, and crowns the best living lord if there is no living leader. Grown relatives of the leader
+//   always come before outsiders. An heir chosen by the player or the engine is never replaced, but an outsider
+//   this script named gives way once a relative is grown.
 //   Last resort: when a leader of 50 or more has no grown lord under 60 to follow him, a kinsman of 20 is
 //   raised beside the capital, with the leader's surname and a first name the realm already uses.
 //
 // PARTLY SEEN IN GAME
-//   A launch on 14 Dec 2026 crowned a new leader for a leaderless realm and named heirs. Not yet seen: the last resort,
+//   A launch on 14 Dec 2026 crowned a new leader for a leaderless realm and named heirs. Not yet seen: the last resort, an outsider giving way,
 //   and whether Faction.spawnArmy keeps the names it is given.
 //
 // CHANGE THESE FOR YOUR MOD
@@ -30,7 +31,7 @@
 //   .character, .characterCount, .heir, .isGeneral, .leader, .markedForDeath, .parent, .record, .setAsHeir,
 //   .setLeader, .settlementCount, .spouse, .status, .bodyguard, .capital, .characterRecord, .child, .spawnArmy,
 //   ::events.on, ::game.faction, ::game.factionCount, ::game.isTileFree, ::game.showHistoricEvent, ::units.indexOf,
-//   ::persistent.dlvaKinsmen (turn of the last kinsman per faction)
+//   ::persistent.dlvaKinsmen (turn of the last kinsman per faction), ::persistent.dlvaNamedHeirs
 //
 // DEPENDS ON / SHARES:  nothing
 //
@@ -83,10 +84,17 @@ local function same(a, b) { try { return a != null && b != null && a.index == b.
 local function isNamed(c) {
     try { return c.isGeneral() && c.typeName.tolower().indexof("named") != null } catch (e) { return false }
 }
+// Son 4, grandson 3, brother 2, nephew or son-in-law 1, anyone else 0.
 local function kin(r, L) {
     if (L == null) return 0
-    try { if (same(r.parent, L)) return 2 } catch (e) {}
-    try { if (r.parent != null && same(r.parent, L.parent)) return 1 } catch (e) {}
+    local p = null, g = null, lp = null
+    try { p = r.parent } catch (e) {}
+    if (same(p, L)) return 4
+    try { if (p != null) g = p.parent } catch (e) {}
+    if (same(g, L)) return 3
+    try { lp = L.parent } catch (e) {}
+    if (same(p, lp)) return 2
+    if (same(g, lp)) return 1
     try { if (r.spouse != null && same(r.spouse.parent, L)) return 1 } catch (e) {}
     return 0
 }
@@ -103,7 +111,7 @@ local function best(f, L, skip) {
         try { age = r.age } catch (e) {}
         if (age < 16) continue
         local gap = age > 35 ? age - 35 : 35 - age
-        local score = kin(r, L) * 20 - gap
+        local score = kin(r, L) * 1000 - gap
         if (score > top) { top = score; out = r }
     }
     return out
@@ -118,6 +126,14 @@ local function memory() {
         if (!("dlvaKinsmen" in ::persistent)) ::persistent.dlvaKinsmen <- {}
         return ::persistent.dlvaKinsmen
     } catch (e) { return VOLATILE }
+}
+// The heirs this script named itself, so that a relative who comes of age can take an outsider's place.
+local OURS = {}
+local function named() {
+    try {
+        if (!("dlvaNamedHeirs" in ::persistent)) ::persistent.dlvaNamedHeirs <- {}
+        return ::persistent.dlvaNamedHeirs
+    } catch (e) { return OURS }
 }
 local function turnNow() { try { return ::Campaign.current().turnNumber } catch (e) { return 0 } }
 
@@ -209,10 +225,14 @@ local function check(f) {
         try { H = f.heir } catch (e) {}
     }
     callKinsman(f, L)
-    if (holds(H) && !same(H, L)) return
     local next = best(f, L, L)
     if (next == null) return
-    try { next.setAsHeir(true); log(n + ": named heir " + nameOf(next)) } catch (e) { log(n + ": setAsHeir failed: " + e) }
+    if (holds(H) && !same(H, L)) {
+        local mine = named()
+        if (!(n in mine) || mine[n] != nameOf(H) || kin(H, L) > 0 || kin(next, L) == 0) return
+        log(n + ": " + nameOf(next) + " is of the ruler's blood and replaces " + nameOf(H))
+    }
+    try { next.setAsHeir(true); named()[n] <- nameOf(next); log(n + ": named heir " + nameOf(next)) } catch (e) { log(n + ": setAsHeir failed: " + e) }
 }
 
 ::events.on("FactionTurnStart", function(e) {

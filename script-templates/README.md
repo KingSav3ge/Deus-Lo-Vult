@@ -254,6 +254,7 @@ It does not mean every feature was played through. The templates themselves, wit
   (all written from scratch, untested in game).
 - New: `great_people.nut` (written from scratch, untested in game).
 - New: `starting_access.nut`; `succession_guard.nut` can raise a young kinsman as a last resort (both untested in game).
+- `succession_guard.nut` puts grown relatives ahead of outsiders, and an outsider it named gives way to a relative who comes of age (untested in game).
 - `technology_spread.nut`: finds units through `::units`; a technology outside a faction's sphere no longer locks its
   units; each unit change is read back and only counted if it took (the read-back is not yet seen in game).
 - `ai_personalities.nut` and `ai_army_templates.nut`: coasts are read from ports and regions, because
