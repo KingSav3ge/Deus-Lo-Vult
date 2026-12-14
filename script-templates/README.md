@@ -65,6 +65,8 @@ The files were renamed for this pack to say what they do. In DLVA's own install 
 | `opening_book.nut` | `dlva_prologue.nut` |
 | `succession_guard.nut` | `dlva_succession.nut` |
 | `starting_access.nut` | `dlva_access.nut` |
+| `armies_at_home_and_veteran_names.nut` | `dlva_host.nut` |
+| `court_heir_and_council.nut` | `dlva_court.nut` |
 | `realm_ledger.nut` | `dlva_ledger.nut` |
 | `02_options.nut` | `dlva_02_options.nut` |
 | `faction_revival.nut` | `dlva_revival.nut` |
@@ -188,6 +190,8 @@ It does not mean every feature was played through. The templates themselves, wit
 | `faction_revival.nut` | Brings a fallen faction back once: the player restores it as an ally from its old capital, or it rises by itself in a restless town. | loads (14 Dec); features not yet seen |
 | `unions_by_agreement.nut` | Long-standing allies of one faith join their crowns by treaty. Towns, garrisons and lords pass over, and the realm may take a new name. | loads (14 Dec); features not yet seen |
 | `realm_tidings_and_last_stands.nut` | News when a neighbour or ally rises, declines, or has its capital besieged or lost. A beaten AI realm makes one last stand. | loads (14 Dec); features not yet seen |
+| `court_heir_and_council.nut` | Choose your heir, win over the lords or pardon the towns, and hear of new rulers abroad. | not yet (written 14 Dec) |
+| `armies_at_home_and_veteran_names.nut` | Field armies in their own land slowly refill their ranks for pay, for every realm, and veteran regiments earn a name. | not yet (written 14 Dec) |
 
 ### UI
 
@@ -244,6 +248,7 @@ It does not mean every feature was played through. The templates themselves, wit
 - Fixed: `prestige_victories.nut`, `realm_economy_bb_systems.nut`, `formable_nations.nut`, `colonies_and_revolts.nut` and `military_orders_events.nut`
   log what the console answers instead of taking it for success, and read positions from `tileX`/`tileY` (untested in game).
 - `technology_spread.nut` now sets one event counter per realm and technique, so building files can gate recruit lines on it (untested in game).
+- New: `court_heir_and_council.nut` and `armies_at_home_and_veteran_names.nut` (untested in game).
 - New: `realm_ledger.nut` and `02_options.nut`; four world scripts now ask `::dlvaOptionOn` before acting (untested in game).
 - New: `faction_revival.nut`, `unit_upgrades.nut`, `unions_by_agreement.nut`, `realm_tidings_and_last_stands.nut`, `tools/build_upgrade_paths.py`
   (all written from scratch, untested in game).
