@@ -113,8 +113,8 @@ It does not mean every feature was played through. The templates themselves, wit
 | File | What it does | Seen loading in game |
 | --- | --- | --- |
 | `ai_activity_log.nut` | Read-only log of what the campaign AI does each round: towns taken, sieges and their age, idle armies, treasuries, turn times. The next two need it. | not yet (written 14 Dec) |
-| `ai_army_templates.nut` | Per-faction army templates. Each AI turn: pick an active template by personality, steer recruiting via setProductionControllers -> setRecruitBias, add quick templates (relief/levy/raid) when besieged or short, and top up through Settlement.recruitmentOption/queueRecruitmentOption without ever creating free units. | yes |
-| `ai_personalities.nut` | Living AI personalities: a behaviour vector summed from six layers (base type, world era, ambition, ruler temperament, trait quirks, mood drift) that drives production personas, betrayal tag, agent/region biases (aiTurn) and stance to every faction (calculateLtgd). Switches Faction.aiLabel mid-game. | yes |
+| `ai_army_templates.nut` | Per-faction army templates. Each AI turn: pick an active template by personality, steer recruiting via setProductionControllers -> setRecruitBias, add quick templates (relief/levy/raid) when besieged or short, and top up through Settlement.recruitmentOption/queueRecruitmentOption without ever creating free units. | yes; the v5 recruitment change not yet |
+| `ai_personalities.nut` | Living AI personalities: a behaviour vector summed from six layers (base type, world era, ambition, ruler temperament, trait quirks, mood drift) that drives production personas, betrayal tag, agent/region biases (aiTurn) and stance to every faction (calculateLtgd). Switches Faction.aiLabel mid-game. | yes; the Hindu and Buddhist faith family not yet |
 | `ai_rebel_push.nut` | Sends a strong idle AI army at a weak rebel town next door, and the nearest one against rebels in its own land. Starts in dry run: it only logs until you switch it on. | not yet (written 14 Dec) |
 | `ai_siege_and_invasion_watch.nut` | Logs AI sieges that could be ended by assault, and which armies could gather against an invader. Gives no orders. | not yet (written 14 Dec) |
 
@@ -264,6 +264,9 @@ It does not mean every feature was played through. The templates themselves, wit
   `reformation_and_missions.nut` notices refused script commands. Hinduism and Buddhism were added to the faith and title
   scripts (all untested in game).
 - New: `ai_activity_log.nut`, `ai_rebel_push.nut` and `ai_siege_and_invasion_watch.nut` (untested in game; run only in a mock).
+- `ai_army_templates.nut` (v5): reads each town's recruitment list once a turn, and from the unit pools where a unit is
+  locked, so the engine logs fewer ownership warnings. `ai_personalities.nut` (v7.8): Hinduism and Buddhism count as one
+  faith family (both untested in game).
 
 ## Working rules that kept DLVA installable
 
