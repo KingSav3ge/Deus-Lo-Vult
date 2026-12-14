@@ -11,7 +11,8 @@
 // CHANGE THESE FOR YOUR MOD
 //   DATA tables (types, ambitions, temperaments, trait/ancillary weights, faction profiles). Labels must
 //   exist in descr_campaign_ai_db(_ex).xml. set_ai_personality only reaches faction ids 0-30, so ids 31+
-//   go through aiLabel and emulated betrayal.
+//   go through aiLabel and emulated betrayal. The opening notes go to ::dlvaAgeNote, which only
+//   opening_book.nut displays; without that file nothing is shown at the start.
 //   Data tables marked TEMPLATE-DATA were cut to two example entries; DLVA names in them are examples only.
 //   Rename the dlva_ prefix, log prefix, console names (::dlva_*) and ::persistent namespace to your own.
 //
@@ -934,6 +935,21 @@ local function leader_of(f) {
     if (rec == null) rec = ch
     return [ch, rec]
 }
+
+// v7.7: Faction.hasSeaAccess reads false for every faction (four launches: no sailor or naval persona was ever picked),
+// so the coast is read from the faction's ports and its regions' sea connections
+local function sea_access(f) {
+    if (truthy(get(f, "hasSeaAccess")) || num(get(f, "portCount"), 0.0) > 0) return true
+    local n = num(get(f, "settlementCount"), 0.0).tointeger()
+    for (local i = 0; i < n; i++) {
+        try {
+            local s = f.settlement(i)
+            if (truthy(get(s, "hasPort"))) return true
+            if (num(get(::stratMap.region(s.regionId), "seaConnectedCount"), 0.0) > 0) return true
+        } catch (e) {}
+    }
+    return false
+}
 local function leader_attrs(f) {
     local lr = leader_of(f), ch = lr[0], rec = lr[1]
     local function attr(k) { local v = get(ch, k); if (v == null) v = get(rec, k); return num(v, 0.0) }
@@ -946,7 +962,7 @@ local function leader_attrs(f) {
         piety = attr("piety") / 10.0, authority = auth / 10.0, management = mgmt / 10.0,
         disloyal = loyal > 0 ? (10.0 - loyal) / 10.0 : 0.3,
         young = age < 28 ? (28 - age) / 12.0 : 0.0, old = age > 50 ? (age - 50) / 15.0 : 0.0,
-        sea = num(get(f, "hasSeaAccess"), 0.0) > 0 ? 1.0 : 0.0, weak = 0.0
+        sea = sea_access(f) ? 1.0 : 0.0, weak = 0.0
     }
     local total = a.command + a.authority + a.piety + a.management + a.chivalry + a.dread
     a.weak = total < 0.6 ? (0.6 - total) * 1.5 : 0.0
@@ -1164,8 +1180,7 @@ local function pick_personas(f, v) {
     }
     // v7: factions without horses never take a cavalry persona; landlocked factions never take a naval one
     if (no_horses(DATA.factions[nm])) foreach (m in HORSE_PERSONAS) if (m in mscore) mscore.rawdelete(m)
-    local sea = get(f, "hasSeaAccess")
-    if (sea != null && !truthy(sea)) {
+    if (!sea_access(f)) {
         escore.rawdelete("sailor")
         foreach (m in NAVAL_PERSONAS) if (m in mscore) mscore.rawdelete(m)
     }
@@ -1447,13 +1462,14 @@ local function init_body() {
     if (fresh.len() > 0) {
         local p = player()
         if (p != null) {
-            local lines = DATA.eras[rg.era].name + ": " + DATA.eras[rg.era].line + "\n"
+            // the opening book (opening_book.nut) shows these on its last page
+            local lines = [DATA.eras[rg.era].name + ". " + DATA.eras[rg.era].line]
             foreach (f in all_factions()) {
                 if (fname(f) == fname(p) || !player_cares(f)) continue
                 local s = rg.st[fname(f)]
-                lines += "\n" + fdisplay(f) + " - " + s.leader + ", " + DATA.temperaments[s.temp].name + "; " + DATA.ambitions[s.amb].name.tolower() + "."
+                lines.append(fdisplay(f) + " - " + s.leader + ", " + DATA.temperaments[s.temp].name + "; " + DATA.ambitions[s.amb].name.tolower() + ".")
             }
-            show("The world in this age", lines, [fid(p)], "historic_event")
+            ::dlvaAgeNote <- lines
         }
     }
     rg_log("ready: " + rg.st.len() + " factions (" + fresh.len() + " new), era " + DATA.eras[rg.era].key +
@@ -1678,4 +1694,4 @@ getroottable().dlva_reigns_probe <- function(i) {
 
 // v7.1/v7.2: start now if a campaign is already up (main.nut requires modules inside campaignMapLoaded)
 try { init() } catch (err) { rg_log("init at load failed: " + err) }
-rg_log("module loaded (v7.6): campaign " + (camp() == null ? "not open yet" : "open") + ", " + fidx.byName.len() + " factions indexed")
+rg_log("module loaded (v7.7): campaign " + (camp() == null ? "not open yet" : "open") + ", " + fidx.byName.len() + " factions indexed")

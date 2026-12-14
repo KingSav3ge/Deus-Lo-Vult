@@ -99,7 +99,7 @@ local function baptise(lit) {
     try { done = ::game.runScriptCommand("set_religion", lit.name + " catholic") } catch (e) {}
     if (!done) { try { lit.religionId = ::game.religionId("catholic"); done = true } catch (e) { log("religion change failed: " + e) } }
     local moved = false
-    try { moved = ::game.runScriptCommand("change_population_religion", lit.name + " catholic " + CONVERT_PCT + " pagan") } catch (e) {}
+    try { moved = ::game.runScriptCommand("change_population_religion", lit.name + " pagan " + CONVERT_PCT + " catholic") } catch (e) {}
     if (!moved) {
         local cat = -1, pag = -1
         try { cat = ::game.religionId("catholic"); pag = ::game.religionId("pagan") } catch (e) {}

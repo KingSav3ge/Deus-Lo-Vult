@@ -170,7 +170,7 @@ local function drawScreen(a) {
     }
 }
 try {
-    ::dlvaUI.kit.register({ id = "peoples", title = "Peoples of the Realm", order = 6, icon = "tab_realm",
+    ::dlvaUI.kit.register({ id = "peoples", name = "Peoples", title = "Peoples of the Realm", subtitle = "Regional peoples, traditions, and mood", order = 6, icon = "tab_realm",
         tip = "The regional peoples you rule, their traditions and their mood", draw = drawScreen })
 } catch (e) { log("panel kit unavailable: " + e) }
 

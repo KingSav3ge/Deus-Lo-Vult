@@ -8,7 +8,7 @@
 //
 // CHANGE THESE FOR YOUR MOD
 //   Title words per culture/faith/size, EDAN records dlva_title_<settlement>, dlva_ruler_<faction>,
-//   dlva_heir_<faction>.
+//   dlva_heir_<faction>. Pictures: one per title size and people, plus ARMS for places with their own.
 //   Data tables marked TEMPLATE-DATA were cut to two example entries; DLVA names in them are examples only.
 //   Rename the dlva_ prefix, log prefix, console names (::dlva_*) and ::persistent namespace to your own.
 //
@@ -60,30 +60,37 @@ local RELIGIONS = ["catholic", "orthodox", "islam", "judaism", "pagan", "heretic
 
 // [village/town, large town/city, large city/huge city], image
 local T = {
-    latin      = [["Lord", "Count", "Duke"], "court_noble.tga"],
-    nordic     = [["Lord", "Jarl", "Jarl"], "court_noble.tga"],
-    central    = [["Lord", "Castellan", "Voivode"], "court_noble.tga"],
-    south_slav = [["Zupan", "Zupan", "Knez"], "court_noble.tga"],
-    rus        = [["Boyar", "Voivode", "Knyaz"], "court_noble.tga"],
-    greek      = [["Archon", "Kephale", "Doux"], "court_noble.tga"],
-    caucasus   = [["Aznauri", "Eristavi", "Eristavi"], "court_noble.tga"],
-    armenian   = [["Paron", "Ishkhan", "Ishkhan"], "court_noble.tga"],
-    nubian     = [["Lord", "Eparch", "Eparch"], "court_noble.tga"],
-    ethiopian  = [["Shum", "Ras", "Ras"], "court_noble.tga"],
-    muslim     = [["Shaykh", "Wali", "Emir"], "muslim_man_noble.tga"],
-    maghreb    = [["Qaid", "Wali", "Emir"], "muslim_man_noble.tga"],
-    turkic     = [["Bek", "Bek", "Emir"], "muslim_man_noble.tga"],
-    steppe     = [["Noyan", "Bek", "Khan"], "court_noble.tga"],
-    baltic     = [["Elder", "Kunigas", "Kunigas"], "court_noble.tga"],
-    sahel      = [["Dugutigi", "Farin", "Farba"], "court_noble.tga"],
-    african    = [["Chief", "Chief", "Lord"], "court_noble.tga"],
-    mexica     = [["Calpixqui", "Tlatoani", "Tlatoani"], "court_noble.tga"],
-    maya       = [["Batab", "Batab", "Halach Uinic"], "court_noble.tga"],
-    andes      = [["Curaca", "Curaca", "Apu"], "court_noble.tga"],
-    cacique    = [["Cacique", "Cacique", "Cacique"], "court_noble.tga"],
-    native     = [["Chief", "Chief", "Sachem"], "court_noble.tga"],
-    mound      = [["Chief", "Mico", "Great Sun"], "court_noble.tga"],
+    latin      = [["Lord", "Count", "Duke"], ["dlva_ts_castellano_ita.tga", "dlva_bc_marshal.tga", "court_noble.tga"]],
+    nordic     = [["Lord", "Jarl", "Jarl"], ["dlva_ts_warrior_berserker.tga", "dlva_ts_arnold_winkelried.tga", "dlva_ts_arnold_winkelried.tga"]],
+    central    = [["Lord", "Castellan", "Voivode"], ["dlva_ts_overseer.tga", "dlva_ts_court_noble.tga", "dlva_ts_court_noble.tga"]],
+    south_slav = [["Zupan", "Zupan", "Knez"], ["dlva_ts_master_archer_slavic.tga", "dlva_ts_master_archer_slavic.tga", "dlva_ts_foreign_dignitary_balk.tga"]],
+    rus        = [["Boyar", "Voivode", "Knyaz"], ["dlva_ts_matyas_arrasu.tga", "dlva_ts_warrior_captain_slavic.tga", "dlva_ts_master_of_horse_slavic.tga"]],
+    greek      = [["Archon", "Kephale", "Doux"], ["dlva_ts_harsh_judge_greek.tga", "dlva_ts_herald_greek.tga", "dlva_ts_foreign_dignitary_byz.tga"]],
+    caucasus   = [["Aznauri", "Eristavi", "Eristavi"], ["dlva_bc_georges.tga", "dlva_bc_mephe.tga", "dlva_bc_mephe.tga"]],
+    armenian   = [["Paron", "Ishkhan", "Ishkhan"], ["dlva_bc_liberatorofarmenia.tga", "dlva_bc_sparapet.tga", "dlva_bc_sparapet.tga"]],
+    nubian     = [["Lord", "Eparch", "Eparch"], ["dlva_bc_liberatorofegypt.tga", "dlva_bc_liberatorofegypt.tga", "dlva_bc_liberatorofegypt.tga"]],
+    ethiopian  = [["Shum", "Ras", "Ras"], ["dlva_bc_african_lord.tga", "dlva_bc_african_lord.tga", "dlva_bc_african_lord.tga"]],
+    muslim     = [["Shaykh", "Wali", "Emir"], ["dlva_ts_herald_turk.tga", "dlva_bc_vizier.tga", "dlva_bc_puppetcaliph.tga"]],
+    maghreb    = [["Qaid", "Wali", "Emir"], ["dlva_ts_militariengineer_turk.tga", "dlva_ts_quartermaster_islamic.tga", "dlva_ts_tax_collector_turk.tga"]],
+    turkic     = [["Bek", "Bek", "Emir"], ["dlva_ts_ghazi_warrior.tga", "dlva_ts_ghazi_warrior.tga", "dlva_ts_foreign_dignitary_turk.tga"]],
+    steppe     = [["Noyan", "Bek", "Khan"], ["dlva_bc_tribal_captain.tga", "dlva_bc_tribal_captain.tga", "dlva_ts_siege_engineer_greek.tga"]],
+    baltic     = [["Elder", "Kunigas", "Kunigas"], ["dlva_ts_warrior_woodsman.tga", "dlva_ts_warrior_runner.tga", "dlva_ts_warrior_runner.tga"]],
+    sahel      = [["Dugutigi", "Farin", "Farba"], ["dlva_bc_african_lord.tga", "dlva_bc_african_lord.tga", "dlva_bc_african_lord.tga"]],
+    african    = [["Chief", "Chief", "Lord"], ["dlva_bc_african_lord.tga", "dlva_bc_african_lord.tga", "dlva_bc_african_lord.tga"]],
+    mexica     = [["Calpixqui", "Tlatoani", "Tlatoani"], ["dlva_vku_obsidian_dagger.tga", "dlva_vku_crystal_skull.tga", "dlva_vku_crystal_skull.tga"]],
+    maya       = [["Batab", "Batab", "Halach Uinic"], ["dlva_vku_tlapitzalli.tga", "dlva_vku_tlapitzalli.tga", "dlva_vku_gold_medallion.tga"]],
+    andes      = [["Curaca", "Curaca", "Apu"], ["dlva_vku_gold_medallion.tga", "dlva_vku_gold_medallion.tga", "dlva_vku_gold_medallion.tga"]],
+    cacique    = [["Cacique", "Cacique", "Cacique"], ["dlva_vku_gold_medallion.tga", "dlva_vku_gold_medallion.tga", "dlva_vku_gold_medallion.tga"]],
+    native     = [["Chief", "Chief", "Sachem"], ["dlva_vku_ceremonial_tomahawk.tga", "dlva_vku_ceremonial_tomahawk.tga", "dlva_vku_peace_pipe.tga"]],
+    mound      = [["Chief", "Mico", "Great Sun"], ["dlva_vku_copper_axe.tga", "dlva_vku_copper_axe.tga", "dlva_vku_copper_axe.tga"]],
 }
+// Arms of a place, shown while a realm of one of these groups holds it.
+local ARMS = {
+    ["Adrianople"] = "dlva_ts_kephale_of_hadrianoupolis.tga",
+    ["Ajaccio"] = "dlva_ts_count_of_corsica.tga",
+    // TEMPLATE-DATA: 65 more entries removed from the DLVA build; add yours in the same shape.
+}
+local ARMS_GROUPS = ["latin", "nordic", "central", "south_slav", "rus", "greek", "caucasus", "armenian"]
 local BY_FACTION = {
     denmark = "nordic", norway = "nordic", sweden = "nordic", iceland = "nordic", kalmar_union = "nordic",
     serbia = "south_slav", duklja = "south_slav", bosnia = "south_slav",
@@ -153,14 +160,16 @@ local function groupOf(f) {
     return "latin"
 }
 local function tier(s) { local l = 0; try { l = s.level } catch (e) {} return l >= 4 ? 2 : (l >= 2 ? 1 : 0) }
+local function sname(s) { try { local d = s.displayName; if (d != null && d != "") return d } catch (e) {} try { return s.name } catch (e) { return "?" } }
 local function titleWord(f, s) {
     local g = groupOf(f), t = tier(s), w = T[g][0][t]
     local castle = false
     try { castle = s.isCastle } catch (e) {}
     if (castle && g == "latin" && t < 2) w = "Castellan"
-    return [w, T[g][1]]
+    local img = T[g][1][t], d = sname(s)
+    if (d in ARMS && ARMS_GROUPS.indexof(g) != null) img = ARMS[d]
+    return [w, img]
 }
-local function sname(s) { try { local d = s.displayName; if (d != null && d != "") return d } catch (e) {} try { return s.name } catch (e) { return "?" } }
 
 local function st() {
     local s = null

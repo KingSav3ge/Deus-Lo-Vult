@@ -7,7 +7,8 @@
 //   refugees, foreign delegations.
 //
 // CHANGE THESE FOR YOUR MOD
-//   Thresholds, costs. Reads technology_spread state, exposes ::dlvaAdopted.
+//   Thresholds, costs. Reads technology_spread state, exposes ::dlvaAdopted. "Is this region overseas?" asks
+//   ::dlvaIsAmericas (technology_spread), never a map coordinate, so a redrawn map cannot break it.
 //   Data tables marked TEMPLATE-DATA were cut to two example entries; DLVA names in them are examples only.
 //   Rename the dlva_ prefix, log prefix, console names (::dlva_*) and ::persistent namespace to your own.
 //
@@ -60,7 +61,9 @@
 local P = "[VENTURE] "
 local function log(m) { try { println(P + m) } catch (e) {} }
 local ADOPT_COST = 500, ADOPT_MIN = 6000, AI_ADOPT_MIN = 12000
-local AMERICAS_X = 1956                   // technology_spread GEO.contactX: west of it is the New World
+// The New World is decided by the region itself, never by a map coordinate: the 12-10 globe map moved
+// Europe west of the old x = 1956 line and every western realm chartered a "venture" at home.
+local function inAmericas(r) { try { return ::dlvaIsAmericas(r.name) } catch (e) { return false } }
 local NEW_WORLD = { mesoamerican = true, nativeindian = true }
 local TECHS = [
     { id = "tech_vertical_windmills", label = "vertical windmills" },
@@ -113,7 +116,7 @@ local function handlers() {
     I().handle("ven_charter", {
         accept = function(d) {
             local s = I().settlementOf(I().region(d.region))
-            if (s == null || I().ownerId(s) != d.fid) return
+            if (s == null || I().ownerId(s) != d.fid || !inAmericas(I().region(d.region))) return
             try { s.taxLevel = 0 } catch (e) {}
             st().venture[d.fid.tostring()] <- { region = d.region, kind = "charter", until = I().quarter() + 8 }
             I().promise("venture_charter", d.fid, d.fid, I().quarter() + 8, "The venture at " + I().townName(s) + " pays low dues for two years under its charter.")
@@ -121,6 +124,7 @@ local function handlers() {
         },
         decline = function(d) {
             local s = I().settlementOf(I().region(d.region))
+            if (!inAmericas(I().region(d.region))) return
             if (s != null) try { s.turmoil = s.turmoil + 1 } catch (e) {}
             st().venture[d.fid.tostring()] <- { region = d.region, kind = "crown", until = -1 }
             I().chronicle(I().fname(I().factionById(d.fid)) + " keeps " + I().townName(s) + " under direct crown rule.", d.region)
@@ -196,18 +200,21 @@ local function step(q) {
     }
     // 29 + 30: ownership changes
     local holders = {}
+    // saves from before 12-12 carry ventures chartered in Europe: forget them
+    local stale = []
+    foreach (fk, v in S.venture) { local vr = I().region(v.region); if (vr == null || !inAmericas(vr)) stale.append(fk) }
+    foreach (fk in stale) S.venture.$rawdelete(fk)
     foreach (r in I().regions()) {
         local s = I().settlementOf(r)
         if (s == null) continue
         local k = r.id.tostring(), own = I().ownerId(s), f = null
         try { f = s.owner } catch (e) {}
-        local x = 9999
-        try { x = r.settlementX } catch (e) {}
         local oldWorld = f != null && !isRebel(f) && !(cultureName(f) in NEW_WORLD)
-        if (x < AMERICAS_X && oldWorld) {
+        if (oldWorld && inAmericas(r)) {
             local fk = own.tostring()
             if (!(fk in holders)) holders[fk] <- f
-            if (!(fk in S.venture) && I().once("venture:" + fk))
+            // a first holding is one taken during the campaign, not land held since the start
+            if (!(fk in S.venture) && k in S.owners && S.owners[k] != own && I().once("venture2:" + fk))
                 I().ask("ven_charter", own, "A charter for " + I().townName(s),
                     "Your first holding across the ocean needs a government. The merchants who carried the venture ask for a charter.\n\nAccept: charter the venture (low taxes for two years).\nDecline: keep it under the crown (unrest).",
                     { fid = own, region = r.id })

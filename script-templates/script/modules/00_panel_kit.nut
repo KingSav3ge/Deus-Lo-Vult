@@ -5,6 +5,7 @@
 // WHAT IT DOES
 //   Immediate-mode panel kit (::dlvaUI) rebuilt on the daRg overlay after M2EX dropped ::UI. Launcher
 //   strip of medallion buttons, one window at a time, tabs, bars, wrapped text, tooltips, wheel scroll.
+//   The bar sits in the top-right corner and hides while one of the game's own large scrolls is open.
 //   Screens call kit.register({id,title,tip,icon,order,draw=function(area){...}}).
 //
 // CHANGE THESE FOR YOUR MOD
@@ -33,8 +34,8 @@
 // re-creates the part of that API the DLVA screens use as ::dlvaUI, and draws what they record
 // on the daRg overlay layer through ::uiTools (script/ui/panel_kit_renderer.nut).
 //
-// ::dlvaUI.kit is the shared Religious War look: one launcher strip of bronze medallions on the
-// right edge, one window at a time (bronze-framed umber panel, faith frieze under the title),
+// ::dlvaUI.kit is the shared Religious War look: one launcher bar of bronze medallions in the
+// top-right corner (12-11), one window at a time (bronze-framed umber panel, faith frieze under the title),
 // plaque buttons and tabs, progress troughs, wrapped text, hover tooltips (the game's own tooltip
 // box) and mouse-wheel scrolling. Screens register with kit.register({ id, title, tip, icon,
 // order, draw = function(area) }) and draw inside area = { x, y, w, h }.
@@ -228,41 +229,70 @@ if (!("kit" in ::dlvaUI)) {
     K.close <- function() { K.open = null }
     K.isOpen <- function(id) { return K.open == id }
 
+    // Is one of the game's large scrolls open? Checked every tenth frame.
+    local SCROLLS = ["faction_summary_scroll", "combined_overview_scroll", "combined_listview_scroll", "diplomacy_overview_scroll",
+        "diplomacy_scroll", "pope_overview_scroll", "college_of_cardinals_scroll", "finance_scroll", "trade_summary_scroll",
+        "family_tree_scroll", "faction_ranking_scroll", "faction_events_scroll", "missions_scroll", "own_settlement_info_scroll",
+        "enemy_settlement_info_scroll", "advanced_settlement_info_scroll", "building_browser_scroll", "building_info_scroll",
+        "unit_info_scroll", "own_army_info_scroll", "enemy_army_info_scroll", "own_garrison_info_scroll", "own_navy_info_scroll",
+        "own_named_character_info_scroll", "enemy_character_info_scroll", "own_agent_info_scroll", "agent_info_scroll",
+        "fort_info_scroll", "landmark_info_scroll", "field_construction_scroll", "help_scroll"]
+    local seen = { tick = 0, up = false, name = "" }
+    K.scrollUp <- function() {
+        seen.tick++
+        if (seen.tick % 10 != 1) return seen.up
+        local got = ""
+        foreach (n in SCROLLS) {
+            try { local e = ::ui.element(n); if (e != null && e.valid == true && e.width > 0) { got = n; break } } catch (e) {}
+        }
+        if (got != seen.name) log(got == "" ? "bar shown" : "bar hidden under " + got)
+        seen.name = got; seen.up = got != ""
+        return seen.up
+    }
     K._draw <- function() {
         local live = true
         try { live = (U.context() & ::Enum.UiContext.campaignLive) != 0 } catch (e) {}
         if (!live) return
         local sz = U.screenSize()
-        // Keep all five entries visible outside the panel, clear of the bottom campaign HUD.
-        local lw = 124, lx = sz[0] - lw - 16, ly = (sz[1] - 76 * K.tabs.len()) / 2 - 72
-        foreach (t in K.tabs) {
+        // 12-11: one slim bar in the top-right corner instead of a column of blocks on the right edge.
+        // Each entry is its medallion with its name under it; no box behind it. Hover lights the
+        // medallion and its name; the open screen gets a gold underline.
+        local cw = 88, bh = 62, n = K.tabs.len()
+        local bw = cw * n + 16, bx = sz[0] - bw - 12, by = 8
+        local barOn = !K.scrollUp() || K.open != null
+        if (barOn) U.box(bx, by, bw, bh, [20, 15, 11, 150], [120, 92, 58, 200], 1, 6)
+        local cx = bx + 8
+        // The game's own scrolls open under this corner: give way while one is up, unless a DLVA screen is open.
+        if (barOn) foreach (t in K.tabs) {
             local on = K.open == t.id
-            local hit = U.hitRect(lx, ly, lw, 68, t.tip, t.id)
-            K.card(lx, ly, lw, 68, on || hit.hovered)
-            if (on) U.box(lx + 5, ly + 13, 3, 42, [241, 193, 113, 255], [241, 193, 113, 255], 0, 1)
-            K.image(t.icon, lx + (lw - 46) / 2, ly + 2, 46, 46, on || hit.hovered ? 0xFFFFFFFF : 0xFFE0D0B8)
-            K.label(t.name, lx + 5, ly + 46, lw - 10, 19, 14, on ? K.C.gold : K.C.body, 0)
+            local nm = ("name" in t) ? t.name : t.title
+            local hit = U.hitRect(cx, by, cw, bh, t.tip, t.id)
+            local lit = on || hit.hovered
+            K.image(t.icon, cx + (cw - 38) / 2, by + 3, 38, 38, lit ? 0xFFFFFFFF : 0xFFC8B89E)
+            K.label(nm, cx, by + 40, cw, 16, 13, on ? K.C.gold : (hit.hovered ? [250, 236, 200] : K.C.muted), 0)
+            if (on) U.box(cx + 16, by + bh - 4, cw - 32, 2, [241, 193, 113, 255], [241, 193, 113, 255], 0, 1)
             if (hit.clicked) { local id = t.id; K.pending.append(function() { K.toggle(id) }) }
-            ly += 76
+            cx += cw
         }
         if (K.toastFrames > 0 && K.toastText != null) {
             K.toastFrames--
             local tw = 760, tx = (sz[0] - tw) / 2
-            K.nine("panel9", tx, 70, tw, 64, 22)
-            K.label(K.toastText, tx + 24, 70, tw - 48, 64, 15, K.C.body, 0)
+            K.nine("panel9", tx, by + bh + 12, tw, 64, 22)
+            K.label(K.toastText, tx + 24, by + bh + 12, tw - 48, 64, 15, K.C.body, 0)
         }
         if (K.open == null) return
         local tab = null
         foreach (t in K.tabs) if (t.id == K.open) tab = t
         if (tab == null) return
-        local w = K.win.w, h = K.win.h, x = (lx - w) / 2, y = (sz[1] - h) / 2 - 36
+        local w = K.win.w, h = K.win.h, x = (sz[0] - w) / 2, y = (sz[1] - h) / 2 - 36
+        if (y < by + bh + 8) y = by + bh + 8
         U._scope = tab.id
         U.hitRect(x, y, w, h, null, "window")
         U.box(x + 5, y + 9, w, h, [0, 0, 0, 148], [0, 0, 0, 0], 0, 8)
         K.nine("panel9", x, y, w, h, 48)
         K.image(tab.icon, x + 37, y + 28, 64, 64)
         K.label(tab.title, x + 116, y + 27, w - 286, 44, 34, K.C.gold, -1, true)
-        K.label(tab.subtitle, x + 118, y + 72, w - 286, 22, 15, K.C.muted, -1)
+        K.label(("subtitle" in tab) ? tab.subtitle : "", x + 118, y + 72, w - 286, 22, 15, K.C.muted, -1)
         K.rule(x + 34, y + 101, w - 68)
         if (K.button("Close", x + w - 134, y + 44, 96, 34, true, "Return to the campaign map")) K.pending.append(function() { K.close() })
         try { tab.draw({ x = x + 34, y = y + 123, w = w - 68, h = h - 157 }) }
@@ -288,6 +318,6 @@ try { if (::Enum.UiContext.campaignLive == null) log("campaignLive is null") } c
 
 try {
     if (!("uiTools" in getroottable())) ::uiTools <- {}
-    ::uiTools.dlvaCompat <- { module = "ui.panel_kit_renderer", ctl = ::dlvaUI }
+    ::uiTools.dlvaCompat <- { module = "ui.dlva_ui_compat", ctl = ::dlvaUI }
     log("overlay registered")
 } catch (e) { log("uiTools unavailable: " + e) }

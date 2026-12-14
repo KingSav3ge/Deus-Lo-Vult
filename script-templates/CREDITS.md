@@ -15,6 +15,8 @@ personal credit owed or desired."
 - **Europa Barbarorum II** (the EBII team): ideas only for `generals_and_climate` (region-label traits),
   `provincial_great_offices` (provincial offices) and `settlement_rule_types` (government buildings). No EBII code, text,
   art or data was copied.
+- **BCBuff 3.0** for Broken Crescent: the ideas, dates and prices behind `story_events`. The text and code were
+  written for DLVA; no BCBuff script, text or art is included.
 - **Medieval II: Kingdoms** (Teutonic campaign): the timed-offer pattern behind `union_of_krewo`.
 - **Crusader Kings III** and **Europa Universalis V**: read-only references for 1180 history, cultures,
   traditions and regions used in DLVA's data (not included in these templates).

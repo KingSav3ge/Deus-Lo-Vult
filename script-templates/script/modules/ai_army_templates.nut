@@ -6,11 +6,12 @@
 //   Per-faction army templates. Each AI turn: pick an active template by personality, steer recruiting
 //   via setProductionControllers -> setRecruitBias, add quick templates (relief/levy/raid) when besieged
 //   or short, and top up through Settlement.recruitmentOption/queueRecruitmentOption without ever
-//   creating free units.
+//   creating free units. Templates are weighted by the realm's mix of castles and cities, and fleets have
+//   their own target: a naval score, port towns and a saved ship budget.
 //
 // CHANGE THESE FOR YOUR MOD
-//   DATA (templates per faction, unit lists, kinds), STICK_TURNS, money reserve, dry-run switch. The
-//   full DLVA table was generated; keep the shape.
+//   DATA (templates per faction, unit lists, kinds), STICK_TURNS, money reserve, dry-run switch.
+//   Ship with dry_run on first and read the log. The full DLVA table was generated; keep the shape.
 //   Data tables marked TEMPLATE-DATA were cut to two example entries; DLVA names in them are examples only.
 //   Rename the dlva_ prefix, log prefix, console names (::dlva_*) and ::persistent namespace to your own.
 //
@@ -23,14 +24,15 @@
 //
 // M2EX API USED
 //   .money, .queueRecruitmentOption, .recruitmentOption, .setRecruitBias, .settlement, ::events.on,
-//   ::units.get
+//   ::stratMap.region, ::units.get
 //
 // PITFALLS: see M2EX-NOTES.md (base reserved, no hoisting, no .find, no delete, no ::campaign,
 //   runtime edits are not saved, persistent holds no functions/nulls).
 // ############################################################################
 
 // ============================================================================
-// DLVA AI army templates v2 (12-09: role stand-ins, small-treasury reserve, spend cap, skip log)
+// DLVA AI army templates v4 (12-13: fleets by naval character, port towns and a saved ship budget; v3 12-09: settlement-type templates weighted by castle/city mix, start templates,
+//   castle-only units only in castles; v2: role stand-ins, small-treasury reserve, spend cap, skip log)
 //
 // Each AI faction has a few signature ("core") army templates and some quick
 // ones (levy, relief, raid). Once per AI faction turn this module:
@@ -51,6 +53,7 @@
 //
 // Console: sq ::dlva_armies_list()   active template per faction
 //          sq ::dlva_armies_show("england")
+//          sq ::dlva_armies_fleets()   naval score and ships / target
 //          sq ::dlva_armies_dry(true|false)   dry run: log what would be queued, queue nothing
 // Log lines start with "[ARMIES]".
 // ============================================================================
@@ -59,81 +62,29 @@ local PREFIX = "[ARMIES] "
 local function am_log(m) { println(PREFIX + m) }
 
 local DATA = {
+    "castle_only":[4,2,6,8,9,14,26,22,23],   // indices into units
     "eras":[{"from":1180,"name":"early","to":1250},{"from":1250,"name":"high","to":1400},{"from":1400,"name":"late","to":1699}],
     "factions":{
-        "abbasids":{
-            "play":"heavy_infantry",
-            "play2":"raider_cavalry",
-            "t":[
-                ["field_early_core",0,1180,1250,0,0.437,[[1,2,1,[0]],
-[0,1,1,[1]],
-[4,3,2,[2,3]],
-[3,2,2,[2,4]],
-[2,2,2,[4,3]],
-[8,3,3,[5,6,7]],
-[5,2,3,[8,6,7]],
-[10,3,6,[9]],
-[9,1,5,[11]]]],
-                ["field_early_core_2",0,1180,1250,0,0.561,[[1,3,1,[0]],
-[4,3,2,[2,3]],
-[3,2,2,[2,4]],
-[2,2,2,[4,3]],
-[8,3,3,[5,6,7]],
-[5,2,3,[8,6,7]],
-[10,3,6,[9]],
-[9,1,5,[11]]]],
-                // TEMPLATE-DATA: 9 more entries removed from the DLVA build; add yours in the same shape.
-            ],
-            "type":"prestige_caliphate",
-        },
-        "abenaki_communities":{"play":"heavy_infantry","play2":"missile_line","t":[["field_early_core",0,1180,1250,0,0.7,[[23,2,1,[21,22]],
-[21,1,1,[23,22]],
-[24,11,2,[23,21]],
-[27,3,3,[25,26]],
-[25,2,3,[27,26]]]],
-["field_early_core_2",0,1180,1250,0,0.9,[[21,3,1,[23,22]],
-[24,11,2,[23,21]],
-[27,3,3,[25,26]],
-[25,2,3,[27,26]]]],
-["missile_early_core",0,1180,1250,2,0.6,[[21,3,1,[23,22]],
-[23,1,1,[21,22]],
-[27,3,3,[25,26]],
-[25,2,3,[27,26]],
-[26,2,3,[27,25]],
-[24,8,2,[23,21]]]],
-["field_high_core",0,1250,1400,0,1.0,[[30,5,2,[24,28,29]],
-[21,3,1,[23,22]],
-[28,6,2,[24,30,29]],
-[27,3,3,[25,26,31]],
-[25,2,3,[27,26,31]]]],
-["missile_late_core",0,1400,1699,2,0.85,[[23,2,1,[21,22]],
-[21,1,1,[23,22]],
-[27,2,3,[25,26,31]],
-[25,2,3,[27,26,31]],
-[26,2,3,[27,25,31]],
-[32,4,2,[24,28,30]],
-[33,3,2,[24,28,30]],
-[34,3,2,[24,28,30]]]],
-["relief_early_quick",1,1180,1250,6,0.6,[[23,2,1,[21,22]],
-[27,2,3,[25,26]],
-[25,1,3,[27,26]],
-[24,3,2,[23,21]]]],
-["raid_early_quick",1,1180,1250,5,0.45,[[24,4,2,[23,21]],
-[27,2,3,[25,26]],
-[25,2,3,[27,26]]]],
-["defence_early_quick",1,1180,1250,4,0.5,[[23,2,1,[21,22]],
-[21,2,1,[23,22]],
-[27,2,3,[25,26]],
-[25,1,3,[27,26]],
-[24,1,2,[23,21]]]]],"type":"community"},
+        "abbasids":{"nav":0.05,"play":"heavy_infantry","play2":"raider_cavalry","type":"prestige_caliphate","t":[
+            ["field_early_core",0,1180,1250,0,0.604,[[0,2,1,[1]],[1,1,1,[0]],[2,3,2,[3,4]],[4,2,2,[3,2]],[3,2,2,[2,4]],[5,3,3,[6,7,8]],[6,2,3,[5,7,8]],[9,3,6,[10]],[10,1,5,[11]]],[1,0.737,0.474,0]],
+            ["relief_early_quick",1,1180,1250,6,0.6,[[0,2,1,[1]],[5,2,3,[6,7,8]],[9,2,6,[10]],[10,1,5,[11]],[11,1,7,[10]]],[1,0.75,0.75,0]],
+            ["naval_early",2,1180,1250,8,0.5,[[12,4,9,[]]],[0,0.0,0.0,0]],
+            ["field_early_core_start_castle",0,1180,1250,0,0.8,[[2,5,2,[4]],[4,5,2,[2]],[13,3,3,[8]],[8,2,3,[13]],[11,4,7,[]]],[1,1.0,0.0,1]],
+        ]},
+        "england":{"nav":0.65,"play":"missile_line","play2":"heavy_infantry","type":"dynastic_empire","t":[
+            ["field_early_core",0,1180,1250,0,0.628,[[14,2,1,[15,16,17]],[16,2,1,[15,14,17]],[18,2,2,[19]],[19,1,2,[18]],[20,3,3,[21,22]],[21,3,3,[20,22]],[22,2,3,[20,21]],[23,2,6,[24,25]],[24,1,6,[23,25]],[26,1,5,[23,24]]],[1,0.526,0.474,0]],
+            ["missile_early_core",0,1180,1250,2,0.808,[[22,3,3,[20,21]],[23,3,6,[24,25]],[14,2,1,[15,16,17]],[16,2,1,[15,14,17]],[18,2,2,[19]],[19,1,2,[18]],[20,3,3,[21,22]],[21,2,3,[20,22]],[26,1,5,[23,24]]],[1,0.632,0.368,0]],
+            ["siege_early_core",0,1180,1250,3,0.414,[[27,3,8,[]],[14,2,1,[15,16,17]],[16,2,1,[15,14,17]],[18,3,2,[19]],[19,2,2,[18]],[20,3,3,[21,22]],[21,2,3,[20,22]],[23,2,6,[24,25]]],[1,0.526,0.526,0]],
+            ["relief_early_quick",1,1180,1250,6,0.6,[[14,2,1,[15,16,17]],[20,2,3,[21,22]],[23,2,6,[24,25]],[26,2,5,[23,24]]],[1,1.0,0.25,0]],
+        ]},
         // TEMPLATE-DATA: 193 more entries removed from the DLVA build; add yours in the same shape.
     },
     "kinds":["core","quick","naval"],
     "purposes":["field","shock","missile","siege","defence","raid","relief","levy","naval"],
     "roles":["general","spear","melee_inf","missile_inf","gunpowder","light_cav","shock_cav","missile_cav","siege","naval"],
-    "settings":{"bias_strength":0.5,"current_era_bonus":1.25,"dry_run":true,"enabled":true,"floor_frac":0.4,"levy_below":8,"log_every":5,"max_queue_depth":2,"max_queue_faction":2,"min_gap":0.05,"naval_reserve_mult":1.5,"old_era_factor":0.5,"quick_weight":0.6,"raid_cap":0.2,"raid_chance":0.12,"reserve_floor":800,"reserve_frac":0.35,"spend_frac":0.25,"stick_turns":8},
+    "settings":{"bias_strength":0.5,"current_era_bonus":1.25,"dry_run":true,"enabled":true,"floor_frac":0.4,"levy_below":8,"log_every":5,"max_queue_depth":2,"max_queue_faction":2,"min_gap":0.05,"min_mix":0.1,"nav_bias":1.0,"nav_core":4.0,"nav_dry_refill":10,"nav_escort_max":4,"nav_frac":0.35,"nav_hold":0.5,"nav_log_every":10,"nav_max":24,"nav_per_port":1.0,"nav_port_from":0.35,"nav_port_share":0.35,"nav_reserve_cut":0.5,"nav_runway":20,"nav_save":4,"nav_stack":12,"nav_war":1.4,"naval_reserve_mult":1.5,"old_era_factor":0.5,"quick_weight":0.6,"raid_cap":0.2,"raid_chance":0.12,"reserve_floor":800,"reserve_frac":0.35,"spend_frac":0.25,"start_bonus":1.5,"start_until":1200,"stick_turns":8},
     "type_groups":{"commune":["communal_league","expanding_commune"],"crusading":["papal_arbiter","crusader_state","reconquista_crown","baltic_crusader","golden_age_kingdom"],"imperial":["imperial_overlord","embattled_empire","dynastic_empire","ascendant_monarchy"],"jihad":["jihad_sultanate","reformist_caliphate","frontier_sultanate"],"restive":["restive_vassal","opportunist"],"sea":["maritime_republic","trade_republic","norman_sea_power"],"small":["client_survivor","imperial_fief","successor_remnant","community","highland_defender","inward_realm","divided_realm"],"steppe":["steppe_raider","steppe_horde","tribute_state","frontier_sultanate"]},
-    "units":[ "ME Spear Militia", "DLVA abbasids Saracen Militia", /* TEMPLATE-DATA: 560 more removed */ ],
+    "units":["DLVA abbasids Saracen Militia","ME Spear Militia","Muslim Swordsmen","Hashishim","ME Peasants","Kurdish Javelinmen","Desert Archers","ME Archer Militia","ME Peasant Archers","Ghulams","Arab Cavalry","Desert Cavalry","dhow","Naffatun","Levy Spearmen","Templar Sergeant","Spear Militia","Town Militia","Dismounted Knights Hospitaller","Canons of the Holy Sepulcher","Longbowmen","Archer Militia","DLVA england Peasant Archers","DLVA england Mailed Knights","Demi Lancers","Merchant Cavalry Militia","Hobilars","NE Ballista"],   // TEMPLATE-DATA: 635 more removed
     "w_era":{"crusade":{"shock":1.2,"siege":1.1},"fear":{"defence":1.3,"relief":1.2},"iron":{"field":1.2,"siege":1.2},"jihad":{"field":1.2},"kings":{"field":1.1,"shock":1.1},"peace":{"defence":1.2,"levy":1.1},"sea":{"naval":1.3},"steppe":{"missile":1.2,"raid":1.3},"treachery":{"raid":1.2,"relief":1.1}},
     "w_group":{"commune":{"defence":1.4,"missile":1.2,"relief":1.2,"shock":0.8},"crusading":{"field":1.2,"shock":1.4,"siege":1.2},"imperial":{"defence":1.1,"field":1.3,"siege":1.3},"jihad":{"field":1.3,"raid":1.1,"shock":1.2,"siege":1.2},"restive":{"field":1.1,"raid":1.3},"sea":{"defence":1.2,"missile":1.1,"naval":1.5,"siege":0.8},"small":{"defence":1.5,"levy":1.2,"naval":0.8,"relief":1.3,"shock":0.8,"siege":0.6},"steppe":{"defence":0.7,"missile":1.3,"raid":1.6,"shock":1.1,"siege":0.6}},
     "w_play":{"elite_core":{"field":1.2,"levy":0.7,"shock":1.3},"gunpowder":{"missile":1.3,"siege":1.2},"heavy_infantry":{"field":1.3,"siege":1.1},"heavy_shock":{"field":1.1,"shock":1.4},"horde":{"raid":1.5,"shock":1.2,"siege":0.7},"horse_archer_mix":{"field":1.2,"missile":1.2,"raid":1.3},"infantry_wall":{"defence":1.3,"field":1.2},"levy_host":{"defence":1.2,"levy":1.4},"missile_line":{"defence":1.1,"field":1.2,"missile":1.3},"naval":{"naval":1.5},"raider_cavalry":{"raid":1.5,"relief":1.2},"siege_train":{"siege":1.4},"skirmish":{"missile":1.2,"raid":1.3,"relief":1.1}},
@@ -158,15 +109,19 @@ local function expand_templates() {
                 slots.append({ type = DATA.units[sl[0]], count = sl[1], role = role, fb = fb })
                 name_role[DATA.units[sl[0]]] <- role
             }
+            // v3: row[7] = [settlement type 0 either / 1 castle / 2 city, castle cover, city cover, start template 0/1]
+            local st = row.len() > 7 ? row[7] : [0, 1.0, 1.0, 0]
             out.append({ id = row[0], kind = DATA.kinds[row[1]], from = row[2], to = row[3], purpose = DATA.purposes[row[4]],
-                         weight = row[5], slots = slots })
+                         weight = row[5], slots = slots, stype = st[0], cc = st[1], cy = st[2], start = st[3] == 1 })
         }
         fd.templates <- out
     }
     return name_role
 }
 local NAME_ROLE = expand_templates()
-local am = { ready = false, warned = {}, active = {}, since = {}, role_of = {}, era_at = {}, skip_at = {}, dry = S.dry_run, bias_ok = null, cls = null }
+local CASTLE_ONLY = {}                     // v3: units the EDB offers only at castle levels
+foreach (x in ("castle_only" in DATA ? DATA.castle_only : [])) CASTLE_ONLY[DATA.units[x]] <- true
+local am = { ready = false, warned = {}, active = {}, since = {}, role_of = {}, era_at = {}, skip_at = {}, fund = {}, fleet = {}, vships = {}, vport = {}, nskip_at = {}, nlog_at = {}, dry = S.dry_run, bias_ok = null, cls = null }
 
 // ---------------------------------------------------------------- helpers (same patterns as ai_personalities)
 local function get(o, k) {
@@ -285,6 +240,12 @@ local function template_weight(tp, p, y) {
     w *= wget(DATA.w_era, p.era, tp.purpose)
     w *= wget(DATA.w_play, p.play, tp.purpose)
     w *= 1.0 + 0.5 * (wget(DATA.w_play, p.play2, tp.purpose) - 1.0)                    // secondary tag at half strength
+    // v3: how much of the template the faction's settlements can recruit, by its castle/city mix (p.castle, 0-1)
+    if ("castle" in p && p.castle != null) {
+        local m = p.castle * tp.cc + (1.0 - p.castle) * tp.cy
+        w *= m < S.min_mix ? S.min_mix : m
+    }
+    if (tp.start && y < S.start_until) w *= S.start_bonus                                 // v3: start templates lead early
     return w
 }
 local function hash(s) {   // as ai_personalities: deterministic, so a reload picks the same template
@@ -371,8 +332,19 @@ local function deficits(tp, cur) {
         local now = cur.total > 0 ? (r in cur.have ? cur.have[r] : 0).tofloat() / cur.total : 0.0
         if (share - now > S.min_gap) out.append([share - now, r])
     }
+    // v3: a faction whose mix already matches but which is smaller than one full template army still grows, in the
+    // template's own proportions (closest-to-short role first)
+    if (out.len() == 0 && cur.total < ts.total)
+        foreach (r, c in ts.want) out.append([c.tofloat() / ts.total - (cur.total > 0 ? (r in cur.have ? cur.have[r] : 0).tofloat() / cur.total : 0.0), r])
     out.sort(@(a, b) b[0] <=> a[0])
     return out
+}
+local function is_castle(s) { return truthy(get(s, "isCastle")) }
+local function castle_share(f) {
+    local n = num(get(f, "settlementCount"), 0.0).tointeger(), c = 0
+    if (n == 0) return null
+    for (local i = 0; i < n; i++) { local s = null; try { s = f.settlement(i) } catch (e) { continue } if (s != null && is_castle(s)) c++ }
+    return c.tofloat() / n
 }
 local function besieged(s) { try { return s.siege(0) != null } catch (e) {} return false }
 
@@ -413,6 +385,7 @@ local function option_for(s, tp, role, st) {
         local t = get(o, "unitType")
         if (t == null) continue
         local r = role_of_type(t), tn = get(t, "name")
+        if (tn != null && tn in CASTLE_ONLY && !is_castle(s)) continue      // v3: castle-only units only in castles
         if (r != role && !(tn != null && tn in nameSet)) continue
         if (pool_available(s, t) < 1.0) { st.pool++; continue }
         local pick = [i, num(get(o, "cost"), 0.0).tointeger(), role]
@@ -448,7 +421,9 @@ local function queue_one(f, nm, s, pick, why) {
 // quick templates replace the core one for a settlement when: it is besieged (relief or defence); the faction has
 // few land units (relief, levy or defence); or, for one settlement per turn, a raid roll scaled by how much the
 // personality likes raiding
-local function quick_for(nm, p, s, cur, turn, i) {
+local function quick_for(nm, p0, s, cur, turn, i) {
+    local p = clone p0
+    p.castle = is_castle(s) ? 1.0 : 0.0                                     // v3: the quick template fits this settlement
     if (besieged(s)) { local q = pick_quick(nm, p, ["relief", "defence", "levy"]); if (q != null) return [q, "besieged"] }
     if (cur.total < S.levy_below) { local q = pick_quick(nm, p, ["levy", "relief", "defence"]); if (q != null) return [q, "small army"] }
     if (i == 0) {
@@ -471,9 +446,183 @@ local function log_skip(nm, turn, st) {
         return
     }
 }
-local function top_up(f, nm, p, tp, turn) {
+// ---------------------------------------------------------------- fleets (v4)
+// Faction.hasSeaAccess reads false for every faction (four launches: no ship line, no sailor persona), so the coast
+// is read from the settlements themselves: a port, or a region with sea connections.
+local function region_of(s) { try { return ::stratMap.region(s.regionId) } catch (e) {} return null }
+local function has_port(s) { return truthy(get(s, "hasPort")) || get(s, "port") != null }
+local function is_ship(t) { return t != null && (get(t, "category") == enumv("UnitCategory", "ship", 4) || role_of_type(t) == "naval") }
+// the ships a settlement offers now: [option index, cost, name, upkeep, pool ready]
+local function ship_options(s) {
+    local out = [], opts = get(s, "recruitmentOptions")
+    local n = opts == null ? 0 : num(get(opts, "count"), 0.0).tointeger()
+    for (local i = 0; i < n; i++) {
+        local o = null
+        try { o = s.recruitmentOption(i) } catch (e) { continue }
+        local t = get(o, "unitType")
+        if (!is_ship(t)) continue
+        out.append([i, num(get(o, "cost"), 0.0).tointeger(), get(t, "name"), num(get(t, "upkeep"), 0.0).tointeger(), pool_available(s, t) >= 1.0])
+    }
+    return out
+}
+// [land units, ships] waiting in a settlement's queue; ships take several turns, so they are counted as built
+local function queue_split(s) {
+    local n = num(get(s, "recruitmentQueueCount"), 0.0).tointeger(), ships = 0
+    for (local i = 0; i < n; i++) {
+        local q = null
+        try { q = s.queuedRecruitment(i) } catch (e) { continue }
+        if (is_ship(get(q, "unitType"))) ships++
+    }
+    return [n - ships, ships]
+}
+local function at_war(f, other) {
+    try { local d = camp().diplomacyWith(f.id, other.id); return d != null && d.state == 600 } catch (e) { warn_once("war", "diplomacyWith not readable: " + e) }
+    return false
+}
+// what the sea means to this faction: port towns, coastal share, ships on order, enemies across the water
+local function coast_of(f, nm) {
+    local c = { ports = [], coastal = 0, towns = 0, queued = 0, seaWar = false, overseas = false }, owners = {}
+    local n = num(get(f, "settlementCount"), 0.0).tointeger()
+    for (local i = 0; i < n; i++) {
+        local s = null
+        try { s = f.settlement(i) } catch (e) { continue }
+        if (s == null) continue
+        c.towns++
+        local r = region_of(s), links = num(get(r, "seaConnectedCount"), 0.0).tointeger()
+        local opts = ship_options(s), port = has_port(s) || opts.len() > 0
+        if (!port && links == 0) continue
+        c.coastal++
+        if (!port) continue
+        c.queued += queue_split(s)[1]
+        c.ports.append({ s = s, opts = opts, rid = num(get(s, "regionId"), -1.0).tointeger() })
+        for (local k = 0; k < links; k++) {
+            try {
+                local o = ::stratMap.region(r.seaConnected(k).regionId).faction, on = fname(o)
+                if (on != null && on != nm && on != "slave") owners[on] <- o
+            } catch (e) {}
+        }
+    }
+    foreach (on, o in owners) if (at_war(f, o)) {
+        c.seaWar = true
+        try { if (!f.isNeighbourFaction(o.id)) c.overseas = true } catch (e) {}
+    }
+    try { if (truthy(f.ai.ltgd.planningNavalInvasion)) c.overseas = true } catch (e) {}
+    return c
+}
+// 0 (no port) to 1 (lives by the sea): the faction's built-in character, raised by the share of its towns with a port
+local function naval_score(nm, p, c) {
+    if (c.ports.len() == 0 || c.towns == 0) return 0.0
+    local b = DATA.factions[nm].nav
+    local v = b + (1.0 - b) * S.nav_port_share * c.ports.len() / c.towns
+    if (p.temp == "seafarer" || p.temp == "shipwright") v *= 1.2
+    if (p.era == "sea") v *= 1.15
+    return v > 1.0 ? 1.0 : v
+}
+local function full_stacks(f) {
+    local n = num(get(f, "armyCount"), 0.0).tointeger(), k = 0
+    for (local i = 0; i < n; i++) { local a = null; try { a = f.army(i) } catch (e) { continue } if (!truthy(get(a, "isNavy")) && num(get(a, "unitCount"), 0.0) >= S.nav_stack) k++ }
+    return k
+}
+local function fleet_target(f, score, c) {
+    if (score <= 0.0) return 0
+    local v = score * c.ports.len() * S.nav_per_port + score * score * S.nav_core
+    if (c.seaWar) v *= S.nav_war
+    if (c.overseas) { local k = full_stacks(f); v += k > S.nav_escort_max ? S.nav_escort_max : k }
+    local w = (v + 0.5).tointeger()
+    return w < 1 ? 1 : (w > S.nav_max ? S.nav_max : w)
+}
+// savings live in the save game; a dry run keeps them in memory only
+local function nav_funds() {
+    if (am.dry) return am.fund
+    try {
+        if (!("dlvaArmies" in ::persistent)) ::persistent.dlvaArmies <- {}
+        if (!("fund" in ::persistent.dlvaArmies)) ::persistent.dlvaArmies.fund <- {}
+        return ::persistent.dlvaArmies.fund
+    } catch (e) { warn_once("pers", "persistent not usable, ship savings last until reload: " + e) }
+    return am.fund
+}
+local function naval_template(nm, p) {
+    local y = year_now(), best = null, bestw = -1.0
+    foreach (tp in DATA.factions[nm].templates) {
+        if (tp.kind != "naval" || !fits_era(tp, y)) continue
+        local w = template_weight(tp, p, y)
+        if (w > bestw) { bestw = w; best = tp }
+    }
+    return best
+}
+// the ship to buy at a port: the template's most wanted type that can be saved for, otherwise the cheapest offered
+local function pick_ship(opts, tp, reach) {
+    local best = null, bc = 0, cheap = null
+    foreach (o in opts) {
+        if (!o[4]) continue
+        if (cheap == null || o[1] < cheap[1]) cheap = o
+        if (tp == null || o[1] > reach) continue
+        foreach (sl in tp.slots) if (sl.type == o[2] && sl.count > bc) { best = o; bc = sl.count }
+    }
+    return best != null ? best : cheap
+}
+local function nav_skip(nm, turn, why, detail) {
+    if (nm in am.nskip_at && turn - am.nskip_at[nm] < S.log_every) return
+    am.nskip_at[nm] <- turn
+    am_log("SKIP " + nm + " ships: " + why + " (" + detail + ")")
+}
+// Runs before the land top-up. Returns [money spent on ships, money the land army must leave alone].
+// The ship budget is score x nav_frac of the treasury above the reserve, saved for nav_save turns (twice that at score 1).
+local function naval_top_up(f, nm, p, turn) {
+    local c = coast_of(f, nm), score = naval_score(nm, p, c)
+    if (score <= 0.0) {
+        // a coast but no port yet: nothing to buy, but steer_naval leans the engine toward building one
+        if (c.coastal > 0 && DATA.factions[nm].nav >= S.nav_port_from) am.fleet[nm] <- { score = DATA.factions[nm].nav, want = 1, have = 0 }
+        else if (nm in am.fleet) am.fleet.rawdelete(nm)
+        return [0, 0]
+    }
+    local funds = nav_funds(), have = land_roles(f).ships + c.queued, offers = 0, ready = 0
+    local real = have                                                     // without dry-run ships: what the steering goes by
+    if (am.dry && nm in am.vships) have += am.vships[nm]                    // ships a dry run would already have built
+    foreach (pt in c.ports) if (pt.opts.len() > 0) { offers++; foreach (o in pt.opts) if (o[4]) { ready++; break } }
+    local want = fleet_target(f, score, c)
+    am.fleet[nm] <- { score = score, want = want, have = real }
+    if (!(nm in am.nlog_at) || turn - am.nlog_at[nm] >= S.nav_log_every) {
+        am.nlog_at[nm] <- turn
+        am_log("FLEET " + nm + ": score " + score + ", ports " + c.ports.len() + "/" + c.towns + " towns, " + offers + " offer ships (" + ready + " ready), ships " +
+               have + "/" + want + (c.seaWar ? ", sea war" : "") + (c.overseas ? ", overseas" : "") + ", engine portCount " + get(f, "portCount") + ", hasSeaAccess " + get(f, "hasSeaAccess"))
+    }
+    if (have >= want) { funds[nm] <- 0; nav_skip(nm, turn, "fleet_full", have + "/" + want); return [0, 0] }
+    if (offers == 0) { funds[nm] <- 0; nav_skip(nm, turn, "no_port_option", c.ports.len() + " ports"); return [0, 0] }
+    // a sea power keeps a smaller cash reserve for ships and saves longer: score 1 = half the army's reserve, 8 turns
+    local floor = reserve(f, p) * (1.0 - S.nav_reserve_cut * score), start = num(get(f, "treasuryAtTurnStart"), 0.0), money = num(get(f, "money"), 0.0)
+    local step = start > floor ? score * S.nav_frac * (start - floor) : 0.0, reach = step * S.nav_save * (1.0 + score)
+    local fund = (nm in funds ? funds[nm] : 0) + step
+    if (fund > reach) fund = reach
+    local tp = naval_template(nm, p), spent = 0, why = null, detail = ""
+    local net = num(get(f, "netIncome"), 0.0)
+    foreach (pt in c.ports) {
+        if (have >= want) break
+        if (pt.opts.len() == 0 || queue_split(pt.s)[1] > 0) continue          // one ship at a time per port
+        if (am.dry && pt.rid in am.vport && turn - am.vport[pt.rid] < S.nav_dry_refill) continue
+        local o = pick_ship(pt.opts, tp, reach)
+        if (o == null) { if (why == null) { why = "pool_empty"; detail = get(pt.s, "name") } continue }
+        if (o[1] > fund || money - spent - o[1] < floor) {
+            why = "naval_budget"
+            detail = o[2] + " " + o[1] + ", saved " + fund.tointeger() + " +" + step.tointeger() + " a turn, money " + (money - spent).tointeger() + " - reserve " + floor.tointeger()
+            continue
+        }
+        if (money - spent + S.nav_runway * (net - o[3]) < 0) { why = "upkeep"; detail = o[2] + " " + o[3] + " a turn, net income " + net.tointeger(); continue }
+        if (!queue_one(f, nm, pt.s, [o[0], o[1], "naval"], "fleet " + (have + 1) + "/" + want + ": " + o[2])) continue
+        fund -= o[1]; spent += o[1]; net -= o[3]; have++
+        if (am.dry) { am.vships[nm] <- (nm in am.vships ? am.vships[nm] : 0) + 1; am.vport[pt.rid] <- turn }
+    }
+    if (!am.dry) am.fleet[nm].have = have
+    funds[nm] <- fund.tointeger()
+    if (spent == 0) nav_skip(nm, turn, why == null ? "pool_empty" : why, detail)
+    // savings are kept from the land army, but never more than half (a pure sea power: all) of what lies above its reserve
+    local free = (money - spent - floor) * (S.nav_hold + (1.0 - S.nav_hold) * score), keep = fund < free ? fund : free
+    return [spent, keep > 0 ? keep.tointeger() : 0]
+}
+
+local function top_up(f, nm, p, tp, turn, sea) {
     local cur = land_roles(f), queued = 0, spent = 0
-    local floor = reserve(f, p)
+    local floor = reserve(f, p) + sea[1]                      // v4: ship savings are not the army's to spend
     // v2 spend cap: at most spend_frac of the turn-start treasury per faction-turn; a faction short of land units
     // (levy_below) may still buy one unit over the cap, never below the reserve
     local cap = num(get(f, "treasuryAtTurnStart"), 0.0) * S.spend_frac
@@ -483,7 +632,7 @@ local function top_up(f, nm, p, tp, turn) {
         local s = null
         try { s = f.settlement(i) } catch (e) { continue }
         if (s == null) continue
-        if (num(get(s, "recruitmentQueueCount"), 0.0) >= S.max_queue_depth) { st.queue_full++; continue }
+        if (queue_split(s)[0] >= S.max_queue_depth) { st.queue_full++; continue }   // v4: a ship on order does not block the army
         local use = tp, why = tp == null ? null : tp.id
         local q = quick_for(nm, p, s, cur, turn, i)
         if (q != null) { use = q[0]; why = q[0].id + " (" + q[1] + ")" }
@@ -500,7 +649,7 @@ local function top_up(f, nm, p, tp, turn) {
             local pick = option_for(s, use, rr[0], pc)
             if (pick == null) continue
             any = true
-            local money = num(get(f, "money"), 0.0) - (am.dry ? spent : 0)   // a dry run spends nothing; count it anyway
+            local money = num(get(f, "money"), 0.0) - (am.dry ? spent + sea[0] : 0)   // a dry run spends nothing; count it anyway
             if (money - pick[1] < floor) { st.below_reserve++; st.detail = rr[0] + " " + pick[1] + " vs " + money.tointeger() + " - floor " + floor.tointeger(); continue }
             if (spent + pick[1] > cap && !(queued == 0 && cur.total < S.levy_below)) { st.spend_cap++; st.detail = "spent " + spent + " + " + pick[1] + " > cap " + cap.tointeger(); continue }
             local tag = rr[0] == rr[1] ? rr[0] : rr[0] + " for " + rr[1]
@@ -520,32 +669,6 @@ local function top_up(f, nm, p, tp, turn) {
     if (queued == 0) log_skip(nm, turn, st)
     return cur
 }
-// fleets: only for factions with sea access; at most one ship per turn, in a port, toward the current naval
-// template's ship count (scaled by how much the personality values a fleet), with a larger money reserve
-local function naval_top_up(f, nm, p, cur, turn) {
-    if (!truthy(get(f, "hasSeaAccess"))) return
-    local y = year_now(), best = null, bestw = -1.0
-    foreach (tp in DATA.factions[nm].templates) {
-        if (tp.kind != "naval" || !fits_era(tp, y)) continue
-        local w = template_weight(tp, p, y)
-        if (w > bestw) { bestw = w; best = tp }
-    }
-    if (best == null) return
-    local ts = template_shares(best)
-    local mult = bestw < 0.5 ? 0.5 : (bestw > 1.5 ? 1.5 : bestw)
-    if (cur.ships >= (ts.total * mult).tointeger()) return
-    local floor = reserve(f, p) * S.naval_reserve_mult
-    local n = num(get(f, "settlementCount"), 0.0).tointeger()
-    for (local i = 0; i < n; i++) {
-        local s = null
-        try { s = f.settlement(i) } catch (e) { continue }
-        if (s == null || !truthy(get(s, "hasPort")) || num(get(s, "recruitmentQueueCount"), 0.0) >= S.max_queue_depth) continue
-        local pick = option_for(s, best, "naval", { pool = 0 })
-        if (pick == null || num(get(f, "money"), 0.0) - pick[1] < floor) continue
-        if (queue_one(f, nm, s, pick, best.id + ": naval")) return
-    }
-}
-
 // ---------------------------------------------------------------- soft steering: category biases
 local function class_of_role(r) {
     if (am.cls == null) am.cls = {
@@ -575,15 +698,28 @@ local function steer_bias(pai) {
     }
 }
 
+// v4: while the fleet is short of its target, the engine's own recruiting and port building lean to the sea as well
+local function steer_naval(pai) {
+    local f = get(get(pai, "aiFaction"), "faction"), nm = fname(f)
+    if (nm == null || !(nm in am.fleet) || is_player(f)) return
+    local fl = am.fleet[nm], k = class_of_role("naval")
+    if (k == null || fl.have >= fl.want) return
+    local m = 1.0 + fl.score * S.nav_bias
+    try { local v = pai.recruitBias(k); if (v != null) pai.setRecruitBias(k, (v * m).tointeger()) } catch (e) { warn_once("nrb", "ship recruit bias: " + e) }
+    try { local v = pai.buildForUnitBias(k); if (v != null) pai.setBuildForUnitBias(k, (v * m).tointeger()) } catch (e) { warn_once("nbb", "port build bias: " + e) }
+}
+
 // ---------------------------------------------------------------- turn
 local function on_turn(f) {
     local nm = fname(f)
     if (nm == null || is_player(f) || !(nm in DATA.factions)) return
     local turn = turn_now()
     local p = personality(nm)
+    p.castle <- castle_share(f)
     local tp = active_template(f, nm, p, turn)
-    local cur = top_up(f, nm, p, tp, turn)
-    naval_top_up(f, nm, p, cur, turn)
+    local sea = [0, 0]
+    try { sea = naval_top_up(f, nm, p, turn) } catch (e) { warn_once("nav", "fleet: " + e) }
+    top_up(f, nm, p, tp, turn, sea)
 }
 local function init() {
     if (camp() == null) return
@@ -592,14 +728,18 @@ local function init() {
 
 local function listen(name, handler) { try { ::events.on(name, handler) } catch (e) { am_log("events.on(" + name + ") failed: " + e) } }
 listen("campaignMapLoaded", @(...) init())
-listen("unloadCampaign", function(...) { am.ready = false; am.active = {}; am.since = {}; am.role_of = {}; am.era_at = {}; am.skip_at = {}; am.cls = null })
+listen("unloadCampaign", function(...) { am.ready = false; am.active = {}; am.since = {}; am.role_of = {}; am.era_at = {}; am.skip_at = {}; am.cls = null
+    am.fund = {}; am.fleet = {}; am.vships = {}; am.vport = {}; am.nskip_at = {}; am.nlog_at = {} })
 listen("FactionTurnStart", function(e) {
     if (!am.ready) init()
     if (!am.ready || !S.enabled) return
     try { on_turn(get(e, "faction")) } catch (err) { warn_once("turn", "turn: " + err) }
 })
 listen("setProductionControllers", function(pai, ...) {
-    if (am.ready && S.enabled && S.bias_strength > 0) try { steer_bias(pai) } catch (e) { warn_once("spc", "setProductionControllers: " + e) }
+    if (am.ready && S.enabled && S.bias_strength > 0) {
+        try { steer_bias(pai) } catch (e) { warn_once("spc", "setProductionControllers: " + e) }
+        try { steer_naval(pai) } catch (e) { warn_once("spn", "steer_naval: " + e) }
+    }
 })
 
 getroottable().dlva_armies_list <- function() {
@@ -612,8 +752,9 @@ getroottable().dlva_armies_show <- function(nm) {
     am_log(nm + ": type " + p.type + ", temperament " + p.temp + ", world era " + p.era + ", playstyle " + p.play + "/" + p.play2 + ", " + y + " (" + era_name(y) + ")")
     foreach (tp in DATA.factions[nm].templates) am_log("  " + tp.id + " " + tp.kind + " " + tp.from + "-" + tp.to + " " + tp.purpose + (fits_era(tp, y) ? " weight " + template_weight(tp, p, y) : " (not yet)"))
 }
+getroottable().dlva_armies_fleets <- function() { foreach (nm, x in am.fleet) am_log("FLEET " + nm + ": score " + x.score + ", ships " + x.have + "/" + x.want) }
 getroottable().dlva_armies_dry <- function(on) { am.dry = on == true; am_log("dry run " + (am.dry ? "on" : "off")) }
 
 // start now if a campaign is already up (main.nut requires modules inside campaignMapLoaded)
 try { init() } catch (err) { am_log("init at load failed: " + err) }
-am_log("module loaded (v2): " + DATA.factions.len() + " factions with templates, dry run " + (am.dry ? "on" : "off"))
+am_log("module loaded (v4): " + DATA.factions.len() + " factions with templates, dry run " + (am.dry ? "on" : "off"))

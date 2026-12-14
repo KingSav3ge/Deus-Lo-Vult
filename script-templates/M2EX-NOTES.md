@@ -31,6 +31,8 @@ used by DLVA code but not proven in a launch. Corrections welcome; we may have m
 | `delete` refused | `delete t[k]` stopped a module from compiling. | `t.$rawdelete(k)`. New slots with `<-`. |
 | No root `::campaign` | Code reading `::campaign.x` silently got nothing for days. | `::Campaign.current()` (check `.isOpen`). |
 | `UnitType.name` is the save key | Renaming it made saves fail to load. | Write `UnitType.displayName`. |
+| `Faction.hasSeaAccess` | Read false for every faction over four launches. | Check `hasPort` on the settlements and `seaConnectedCount` on their regions. |
+| `UnitType.setOwnership` | Documented with a faction **id**. Passing a Faction object raised no error. | Pass the id, then read it back with `hasOwnership`. |
 | `f.aiStats` is a method | Reading it as a field gives a function. | `f.aiStats()`. (doc) |
 
 ## 3. State and saving
