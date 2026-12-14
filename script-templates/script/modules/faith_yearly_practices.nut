@@ -192,7 +192,7 @@ local function settlements(f) {
     return out
 }
 local function capital(f) { try { local c = f.capital; if (c != null) return c } catch (e) {} local a = settlements(f); return a.len() > 0 ? a[0] : null }
-local function xyOf(s) { try { return [s.x, s.y] } catch (e) { return null } }
+local function xyOf(s) { try { return [s.tileX, s.tileY] } catch (e) { return null } }
 local function dist2(a, b) { if (a == null || b == null) return 999999999; local dx = a[0] - b[0], dy = a[1] - b[1]; return dx * dx + dy * dy }
 local function near(a, b, range) { return dist2(xyOf(capital(a)), xyOf(capital(b))) <= range * range }
 local function label(s) {
@@ -215,8 +215,8 @@ local function console(verb, rest, confirm = null) {
 local function money(f) { try { return f.money } catch (e) { return 0 } }
 local function addMoney(f, n) {
     if (f == null || n == 0) return
-    local before = money(f)
-    if (!console("add_money", fname(f) + " " + n, @() money(f) != before)) try { f.money = before + n } catch (e) { log("money failed: " + e) }
+    // one direct write: a console call that shows up late could otherwise be repeated and pay twice
+    try { f.money = f.money + n } catch (e) { log("money failed: " + e) }
 }
 local function atWar(a, b) {
     try { local d = ::Campaign.current().diplomacyWith(a.id, b.id); if (d != null) return d.state == 600 } catch (e) {}

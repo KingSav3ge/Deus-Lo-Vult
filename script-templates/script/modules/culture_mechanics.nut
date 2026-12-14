@@ -193,7 +193,7 @@ local function settlements(f) {
     return out
 }
 local function capital(f) { try { local c = f.capital; if (c != null) return c } catch (e) {} local a = settlements(f); return a.len() > 0 ? a[0] : null }
-local function xyOf(s) { try { return [s.x, s.y] } catch (e) { return null } }
+local function xyOf(s) { try { return [s.tileX, s.tileY] } catch (e) { return null } }
 local function dist2(a, b) { if (a == null || b == null) return 999999999; local dx = a[0] - b[0], dy = a[1] - b[1]; return dx * dx + dy * dy }
 local function label(s) {
     try { local t = ::game.stratText(s.name); if (t != null && t != "") return t } catch (e) {}
@@ -215,8 +215,8 @@ local function console(verb, rest, confirm = null) {
 local function money(f) { try { return f.money } catch (e) { return 0 } }
 local function addMoney(f, n) {
     if (f == null || n == 0) return
-    local before = money(f)
-    if (!console("add_money", fname(f) + " " + n, @() money(f) != before)) try { f.money = before + n } catch (e) { log("money failed: " + e) }
+    // one direct write: a console call that shows up late could otherwise be repeated and pay twice
+    try { f.money = f.money + n } catch (e) { log("money failed: " + e) }
 }
 local function atWar(a, b) {
     try { local d = ::Campaign.current().diplomacyWith(a.id, b.id); if (d != null) return d.state == 600 } catch (e) {}
@@ -225,8 +225,10 @@ local function atWar(a, b) {
 }
 local function setStance(a, b, st) { console("diplomatic_stance", fname(a) + " " + fname(b) + " " + st, st == "war" ? @() atWar(a, b) : null) }
 local function createUnit(s, unit) {
-    try { if (::game.runScriptCommand("create_unit", s.name + " \"" + unit + "\" num 1 exp 0 arm 0 wep 0")) return true } catch (e) {}
-    try { local a = s.army; if (a != null && a.createUnit(unit, 0, 0, 0, -1) != null) return true } catch (e) {}
+    try {
+        local a = s.army, before = a == null ? 0 : a.unitCount
+        if (a != null && a.createUnit(unit, 0, 0, 0, -1) != null && a.unitCount > before) return true
+    } catch (e) { log("create_unit: " + e) }
     log("create_unit " + unit + " at " + S(s.name) + " failed")
     return false
 }
@@ -356,7 +358,7 @@ local function tickGreek(f) {
     }
     if (isPlayer(f) || money(f) < CFG.peaceCost * 2 || !chance(8)) return
     local mine = settlements(f).len()
-    foreach (o in factions()) if (alive(o) && fname(o) != fname(f) && atWar(f, o) && settlements(o).len() > mine) { dlva_cultures_buy_peace(f, o); return }
+    foreach (o in factions()) if (alive(o) && fname(o) != fname(f) && fname(o) != "slave" && atWar(f, o) && settlements(o).len() > mine) { dlva_cultures_buy_peace(f, o); return }
 }
 
 // ---------------------------------------------------------------- middle_eastern: mamluks, iqta
@@ -454,10 +456,14 @@ function dlva_cultures_tribute(payer, khan, pay) {
 local function tickSteppe(f) {
     if (season() == 3) foreach (st in settlements(f)) grow(st, CFG.pastureGrowth, null)
     if (!cool("tribute_" + fname(f), CFG.tributeEvery) || turn() == 0) return
-    local c = xyOf(capital(f)), mine = settlements(f).len()
+    local c = xyOf(capital(f)), mine = settlements(f).len(), near = []
     foreach (o in factions()) {
         if (!alive(o) || fname(o) == fname(f) || fname(o) == "slave" || cultureOf(o) == "steppe" || atWar(f, o)) continue
         if (settlements(o).len() >= mine || dist2(xyOf(capital(o)), c) > CFG.tributeRange * CFG.tributeRange) continue
+        near.append(o)
+    }
+    if (near.len() > 0) {
+        local o = near[(turn() / CFG.tributeEvery) % near.len()]
         if (isPlayer(o)) { pend(o, "tribute", { khan = fname(f), text = fname(f) + " demands " + CFG.tribute + " florins in tribute." }); news(o, fname(f) + " demands tribute. Answer on the Culture page.") }
         else dlva_cultures_tribute(o, f, money(o) > CFG.tribute * 3 || chance(50))
     }

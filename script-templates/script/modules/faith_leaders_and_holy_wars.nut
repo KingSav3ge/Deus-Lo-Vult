@@ -259,7 +259,7 @@ local function regionLabel(name) {
 }
 local function regionXY(name) {
     local s = regionSettlement(regionByName(name))
-    try { return [s.x, s.y] } catch (e) { return null }
+    try { return [s.tileX, s.tileY] } catch (e) { return null }
 }
 local function each_record(f, fn) {
     try {
@@ -304,8 +304,8 @@ local function declareWar(a, b) { console("diplomatic_stance", fname(a) + " " + 
 local function money(f) { try { return f.money } catch (e) { return 0 } }
 local function addMoney(f, n) {
     if (f == null || n == 0) return
-    local before = money(f)
-    if (!console("add_money", fname(f) + " " + n, @() money(f) != before)) try { f.money = before + n } catch (e) { log("money failed: " + e) }
+    // one direct write: a console call that shows up late could otherwise be repeated and pay twice
+    try { f.money = f.money + n } catch (e) { log("money failed: " + e) }
 }
 
 // ---------------------------------------------------------------- favour
@@ -519,7 +519,7 @@ local function nearbyForeign(faith) {
     local l = leaderOf(faith); if (l == null) return []
     local s = store(), seat = (faith in s.leaders) ? s.leaders[faith].seat : null
     local xy = seat == null ? null : regionXY(seat)
-    if (xy == null) { try { local cap = l.capital; xy = [cap.x, cap.y] } catch (e) {} }
+    if (xy == null) { try { local cap = l.capital; xy = [cap.tileX, cap.tileY] } catch (e) {} }
     if (xy == null) return []
     regionByName("")   // fills the cache
     local found = []
@@ -627,7 +627,7 @@ local function tickWar(faith) {
     foreach (f in factions()) {
         if (joined > CFG.maxJoiners) break
         if (!alive(f) || isPlayer(f) || faithOf(f) != faith || (fname(f) in w.participants)) continue
-        local cxy = null; try { local cap = f.capital; cxy = [cap.x, cap.y] } catch (e) {}
+        local cxy = null; try { local cap = f.capital; cxy = [cap.tileX, cap.tileY] } catch (e) {}
         if (xy == null || cxy == null || (cxy[0] - xy[0]) * (cxy[0] - xy[0]) + (cxy[1] - xy[1]) * (cxy[1] - xy[1]) > CFG.joinRange * CFG.joinRange) continue
         local p = CFG.aiJoinBase * favour(f) / 10.0
         if (owner != null && atWar(f, owner)) p += CFG.aiJoinAtWar

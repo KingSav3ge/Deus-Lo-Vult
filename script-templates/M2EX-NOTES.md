@@ -96,9 +96,12 @@ local function console(verb, rest, confirm = null) {
     return false
 }
 
-// the war exists, the town changed hands, the treasury moved
+// the war exists, the town changed hands
 console("diplomatic_stance", fname(a) + " " + fname(b) + " war", @() atWar(a, b))
 ```
+
+Do not do this for money: if the treasury updates late, the second route pays again. Write `f.money = f.money + n` once.
+A `Settlement` has `tileX`/`tileY`; `x`/`y` belong to characters, forts and ports.
 
 - Without a `confirm`, success only means that the command ran.
 - `confirm` has to read something that changes at once. If the change shows up later, the second path repeats the

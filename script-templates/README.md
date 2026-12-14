@@ -232,6 +232,10 @@ It does not mean every feature was played through. The templates themselves, wit
 
 **14 December 2026**
 
+- **14 Dec 2026, settlement positions and payments:** `culture_mechanics`, `faith_leaders_and_holy_wars` and `faith_yearly_practices` read
+  `tileX`/`tileY` (a Settlement has no `x`/`y`, so every distance rule was silently off). Payments are one direct write to `Faction.money`:
+  retrying a console payment that shows up late could pay twice. Troops are bought with `Army.createUnit` and the stack is checked.
+  A steppe realm demands tribute from one neighbour at a time, and AI realms no longer buy peace from the rebels. Not yet seen in game.
 - New: `story_events.nut`, `opening_book.nut`, `succession_guard.nut` (untested in game), `docs/holy-war-traits.txt`.
 - `00_panel_kit.nut`: one bar button can hold several screens as pages (the `SHELF` table, untested in game). `story_events.nut`: a spawned general is read from `army.leader`.
 - Fixed: `00_panel_kit.nut` asks for the interface scene itself, so panels should also appear when the game starts in the classic UI (not yet seen in game).

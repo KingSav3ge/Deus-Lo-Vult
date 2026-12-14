@@ -9,6 +9,9 @@
 //   creating free units. Templates are weighted by the realm's mix of castles and cities, and fleets have
 //   their own target: a naval score, port towns and a saved ship budget.
 //
+// NOT YET TESTED IN GAME (installed 14 Dec 2026, not launched since)
+//   The v5 change: what a town can recruit is read once a turn, and from the unit pools where a unit is locked.
+//
 // CHANGE THESE FOR YOUR MOD
 //   DATA (templates per faction, unit lists, kinds), STICK_TURNS, money reserve, dry-run switch.
 //   Ship with dry_run on first and read the log. The full DLVA table was generated; keep the shape.
@@ -121,7 +124,7 @@ local function expand_templates() {
 local NAME_ROLE = expand_templates()
 local CASTLE_ONLY = {}                     // v3: units the EDB offers only at castle levels
 foreach (x in ("castle_only" in DATA ? DATA.castle_only : [])) CASTLE_ONLY[DATA.units[x]] <- true
-local am = { ready = false, warned = {}, active = {}, since = {}, role_of = {}, era_at = {}, skip_at = {}, fund = {}, fleet = {}, vships = {}, vport = {}, nskip_at = {}, nlog_at = {}, dry = S.dry_run, bias_ok = null, cls = null }
+local am = { ready = false, warned = {}, active = {}, since = {}, role_of = {}, era_at = {}, skip_at = {}, fund = {}, fleet = {}, opts = {}, vships = {}, vport = {}, nskip_at = {}, nlog_at = {}, dry = S.dry_run, bias_ok = null, cls = null }
 
 // ---------------------------------------------------------------- helpers (same patterns as ai_personalities)
 local function get(o, k) {
@@ -370,25 +373,60 @@ local NEAR_ROLE = {
 local LAST_RESORT = ["spear", "melee_inf", "missile_inf", "light_cav", "missile_cav", "shock_cav"]
 // the option to queue for one role: the template's own type first, then its fallbacks, then any unit of the role.
 // st counts why options were passed over (st.pool: the pool was empty).
+// v5: what a settlement can recruit, as rows { i, type, name, cost }, read at most once per faction-turn.
+// Settlement.recruitmentOptions makes the engine log an ownership warning for every banked unit the owner may not
+// field (dlva_tech locks units that way until they are discovered). In such a town the rows come from the pools
+// instead and i is null; a live purchase then looks its index up (option_index).
+local function locked_pool(s, owner) {
+    local n = num(get(s, "recruitPoolCount"), 0.0).tointeger()
+    for (local l = 0; l < n; l++) {
+        try { if (::units.at(s.recruitPool(l).unitTypeIndex).hasOwnership(owner) == false) return true }
+        catch (e) { warn_once("own", "unit ownership not readable: " + e); return false }
+    }
+    return false
+}
+local function options_of(s) {
+    local key = get(s, "regionId")
+    if (key != null && key in am.opts) return am.opts[key]
+    local out = [], owner = get(get(s, "owner"), "id")
+    if (owner != null && locked_pool(s, owner)) {
+        local n = num(get(s, "recruitPoolCount"), 0.0).tointeger()
+        for (local l = 0; l < n; l++) {
+            local t = null
+            try { t = ::units.at(s.recruitPool(l).unitTypeIndex); if (!t.hasOwnership(owner)) continue } catch (e) { continue }
+            out.append({ i = null, type = t, name = get(t, "name"), cost = num(get(t, "recruitCost"), 0.0).tointeger() })
+        }
+    } else {
+        local opts = get(s, "recruitmentOptions"), n = opts == null ? 0 : num(get(opts, "count"), 0.0).tointeger()
+        for (local i = 0; i < n; i++) {
+            local o = null
+            try { o = s.recruitmentOption(i) } catch (e) { continue }
+            local t = get(o, "unitType")
+            if (t == null || num(get(o, "agentType"), -1.0) >= 0) continue
+            out.append({ i = i, type = t, name = get(t, "name"), cost = num(get(o, "cost"), 0.0).tointeger() })
+        }
+    }
+    if (key != null) am.opts[key] <- out
+    return out
+}
+// live only: the list index of a unit chosen from the pools
+local function option_index(s, name) {
+    local opts = get(s, "recruitmentOptions"), n = opts == null ? 0 : num(get(opts, "count"), 0.0).tointeger()
+    for (local i = 0; i < n; i++) { try { if (get(get(s.recruitmentOption(i), "unitType"), "name") == name) return i } catch (e) {} }
+    return null
+}
 local function option_for(s, tp, role, st) {
     local names = []
     local nameSet = {}
     foreach (slot in tp.slots) if (slot_role(slot) == role) { names.append(slot.type); foreach (x in slot.fb) names.append(x) }
     foreach (x in names) nameSet[x] <- true
-    local opts = get(s, "recruitmentOptions")
-    local n = opts == null ? 0 : num(get(opts, "count"), 0.0).tointeger()
     local byName = {}, anyRole = null
-    for (local i = 0; i < n; i++) {
-        local o = null
-        try { o = s.recruitmentOption(i) } catch (e) { continue }
-        if (o == null || num(get(o, "agentType"), -1.0) >= 0) continue
-        local t = get(o, "unitType")
-        if (t == null) continue
-        local r = role_of_type(t), tn = get(t, "name")
+    foreach (o in options_of(s)) {
+        local t = o.type, r = role_of_type(o.type), tn = o.name
         if (tn != null && tn in CASTLE_ONLY && !is_castle(s)) continue      // v3: castle-only units only in castles
         if (r != role && !(tn != null && tn in nameSet)) continue
         if (pool_available(s, t) < 1.0) { st.pool++; continue }
-        local pick = [i, num(get(o, "cost"), 0.0).tointeger(), role]
+        local pick = [o.i, o.cost, role, tn]
         if (tn != null && !(tn in byName)) byName[tn] <- pick
         if (anyRole == null && r == role) anyRole = pick
     }
@@ -406,9 +444,11 @@ local function reserve(f, p) {
 }
 local function queue_one(f, nm, s, pick, why) {
     local before = num(get(f, "money"), 0.0).tointeger()
-    if (am.dry) { am_log("DRY " + nm + " @ " + get(s, "name") + ": would queue option " + pick[0] + " for " + pick[1] + " (" + why + ")"); return true }
-    local ok = false
-    try { ok = s.queueRecruitmentOption(pick[0]) == true } catch (e) { warn_once("q", "queueRecruitmentOption failed: " + e); return false }
+    if (am.dry) { am_log("DRY " + nm + " @ " + get(s, "name") + ": would queue " + (pick[0] == null ? pick[3] : "option " + pick[0]) + " for " + pick[1] + " (" + why + ")"); return true }
+    local ok = false, at = pick[0] == null ? option_index(s, pick[3]) : pick[0]
+    if (at == null) return false
+    am.opts = {}                                              // the list may change once something is queued
+    try { ok = s.queueRecruitmentOption(at) == true } catch (e) { warn_once("q", "queueRecruitmentOption failed: " + e); return false }
     if (!ok) return false
     local after = num(get(f, "money"), 0.0).tointeger()
     if (after >= before && pick[1] > 0) {     // honest cost: the engine did not charge, so charge here
@@ -454,14 +494,11 @@ local function has_port(s) { return truthy(get(s, "hasPort")) || get(s, "port") 
 local function is_ship(t) { return t != null && (get(t, "category") == enumv("UnitCategory", "ship", 4) || role_of_type(t) == "naval") }
 // the ships a settlement offers now: [option index, cost, name, upkeep, pool ready]
 local function ship_options(s) {
-    local out = [], opts = get(s, "recruitmentOptions")
-    local n = opts == null ? 0 : num(get(opts, "count"), 0.0).tointeger()
-    for (local i = 0; i < n; i++) {
-        local o = null
-        try { o = s.recruitmentOption(i) } catch (e) { continue }
-        local t = get(o, "unitType")
+    local out = []
+    foreach (o in options_of(s)) {
+        local t = o.type
         if (!is_ship(t)) continue
-        out.append([i, num(get(o, "cost"), 0.0).tointeger(), get(t, "name"), num(get(t, "upkeep"), 0.0).tointeger(), pool_available(s, t) >= 1.0])
+        out.append([o.i, o.cost, o.name, num(get(t, "upkeep"), 0.0).tointeger(), pool_available(s, t) >= 1.0])
     }
     return out
 }
@@ -608,7 +645,7 @@ local function naval_top_up(f, nm, p, turn) {
             continue
         }
         if (money - spent + S.nav_runway * (net - o[3]) < 0) { why = "upkeep"; detail = o[2] + " " + o[3] + " a turn, net income " + net.tointeger(); continue }
-        if (!queue_one(f, nm, pt.s, [o[0], o[1], "naval"], "fleet " + (have + 1) + "/" + want + ": " + o[2])) continue
+        if (!queue_one(f, nm, pt.s, [o[0], o[1], "naval", o[2]], "fleet " + (have + 1) + "/" + want + ": " + o[2])) continue
         fund -= o[1]; spent += o[1]; net -= o[3]; have++
         if (am.dry) { am.vships[nm] <- (nm in am.vships ? am.vships[nm] : 0) + 1; am.vport[pt.rid] <- turn }
     }
@@ -714,6 +751,7 @@ local function on_turn(f) {
     local nm = fname(f)
     if (nm == null || is_player(f) || !(nm in DATA.factions)) return
     local turn = turn_now()
+    am.opts = {}
     local p = personality(nm)
     p.castle <- castle_share(f)
     local tp = active_template(f, nm, p, turn)
@@ -728,7 +766,7 @@ local function init() {
 
 local function listen(name, handler) { try { ::events.on(name, handler) } catch (e) { am_log("events.on(" + name + ") failed: " + e) } }
 listen("campaignMapLoaded", @(...) init())
-listen("unloadCampaign", function(...) { am.ready = false; am.active = {}; am.since = {}; am.role_of = {}; am.era_at = {}; am.skip_at = {}; am.cls = null
+listen("unloadCampaign", function(...) { am.ready = false; am.active = {}; am.since = {}; am.role_of = {}; am.era_at = {}; am.skip_at = {}; am.cls = null; am.opts = {}
     am.fund = {}; am.fleet = {}; am.vships = {}; am.vport = {}; am.nskip_at = {}; am.nlog_at = {} })
 listen("FactionTurnStart", function(e) {
     if (!am.ready) init()
@@ -757,4 +795,4 @@ getroottable().dlva_armies_dry <- function(on) { am.dry = on == true; am_log("dr
 
 // start now if a campaign is already up (main.nut requires modules inside campaignMapLoaded)
 try { init() } catch (err) { am_log("init at load failed: " + err) }
-am_log("module loaded (v4): " + DATA.factions.len() + " factions with templates, dry run " + (am.dry ? "on" : "off"))
+am_log("module loaded (v5): " + DATA.factions.len() + " factions with templates, dry run " + (am.dry ? "on" : "off"))

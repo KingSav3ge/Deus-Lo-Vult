@@ -8,6 +8,9 @@
 //   agent/region biases (aiTurn) and stance to every faction (calculateLtgd). Switches Faction.aiLabel
 //   mid-game.
 //
+// NOT YET TESTED IN GAME (installed 14 Dec 2026, not launched since)
+//   The v7.8 change: Hinduism and Buddhism count as one faith family. The rest has been seen in game.
+//
 // CHANGE THESE FOR YOUR MOD
 //   DATA tables (types, ambitions, temperaments, trait/ancillary weights, faction profiles). Labels must
 //   exist in descr_campaign_ai_db(_ex).xml. set_ai_personality only reaches faction ids 0-30, so ids 31+
@@ -866,7 +869,8 @@ local function religion_name(f) {
 // v7.4: faith families. A sect or kindred church counts as its parent faith wherever the script compares
 // two realms' faiths, matches rel:<faith> eras, keys Hates/Fears-faith quirks or picks the jihad and
 // crusade switches. Logs still show the raw religion.
-local FAITH_FAMILY = { shia = "islam", ibadi = "islam", oriental = "orthodox", tengriism = "pagan", african = "pagan" }
+local FAITH_FAMILY = { shia = "islam", ibadi = "islam", oriental = "orthodox", tengriism = "pagan", african = "pagan",
+                       hinduism = "dharmic", buddhism = "dharmic" }   // v7.8
 local function faith_family(r) {
     if (r == null) return null
     local k = r.tostring()
@@ -1694,4 +1698,4 @@ getroottable().dlva_reigns_probe <- function(i) {
 
 // v7.1/v7.2: start now if a campaign is already up (main.nut requires modules inside campaignMapLoaded)
 try { init() } catch (err) { rg_log("init at load failed: " + err) }
-rg_log("module loaded (v7.7): campaign " + (camp() == null ? "not open yet" : "open") + ", " + fidx.byName.len() + " factions indexed")
+rg_log("module loaded (v7.8): campaign " + (camp() == null ? "not open yet" : "open") + ", " + fidx.byName.len() + " factions indexed")

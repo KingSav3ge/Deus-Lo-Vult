@@ -282,9 +282,7 @@ local function tick() {
         if (fr != null && alive(fr) && catholic(fr)) {
             if (fire("templars", "tokus_end_knights_templar", "Friday the 13th: King Philip of France has the Templars arrested. The Pope dissolves the order."))
 {
-                local before = null
-                try { before = fr.money } catch (e) {}
-                if (!console("add_money", "france " + TEMPLAR_TREASURE, @() before == null || fr.money != before)) try { fr.money = before + TEMPLAR_TREASURE } catch (e) { log("money failed: " + e) }
+                try { fr.money = fr.money + TEMPLAR_TREASURE } catch (e) { log("money failed: " + e) }
             }
         }
     }
