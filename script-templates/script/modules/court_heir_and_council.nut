@@ -186,7 +186,7 @@ local function rulers(q) {
     if (p == null) return
     foreach (f in I().factions()) {
         if (f.name == "slave" || !I().alive(f)) continue
-        local c = f.leader, r = c == null ? null : c.record
+        local r = f.leader           // already the character record, not the map character
         if (r == null) continue
         local key = fullName(r) + "|" + r.birthYear, was = f.name in S ? S[f.name] : ""
         if (was == key) continue
