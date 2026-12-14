@@ -77,7 +77,7 @@ local CFG = {
 local HEG = { share = 0.75, min = 4 }
 local MACRO = {
     british_isles = { name = "British Isles", title = "King of the Isles", regions = ["Argyll_Province", "Caithness_Province", "Cheruscium_Province", "Cheshire_Province", "Cumberland_Province", "Devon_Province", "England_Province", "Essex_Province", "Gloucestershire_Province", "Gwynedd_Province", "Hampshire_Province", "Kent_Province", "Kerry_Province", "Lancashire_Province", "Leinster_Province", "Lincoln_Alt_Province", "London_Province", "Lothian_Province", "Meath_Province", "Monaoeda_Province", "Moray_Province", "Norfolk_Province", "Orcades_Province", "Perth_Province", "Powys_Province", "Shetland_Province", "Ulster_Province", "Yorkshire_Province", "ne_ireland_region"] },
-    north_atlantic = { name = "North Atlantic", title = "Lord of the Northern Seas", regions = ["DLVA8_Cape_Farewell_Coast_Region", "DLVA8_Disko_Bay_Region", "DLVA8_East_Baffin_Island_District_Region", "DLVA8_Eiriksfjord_District_Region", "DLVA8_Labrador_Interior_North_District_Region", "DLVA8_Northeast_Greenland_Coast_West_District_Region", "DLVA8_Paamiut_Coast_Region", "DLVA8_South_Baffin_Region", "DLVA8_Ungava_Interior_Region", "Islanda_Province", "TerraIncognita2_Province"] },
+    north_atlantic = { name = "North Atlantic", title = "Lord of the Northern Seas", regions = ["DLVA8_Cape_Farewell_Coast_Region", "DLVA8_Eiriksfjord_District_Region", "DLVA8_Labrador_Interior_North_District_Region", "DLVA8_Paamiut_Coast_Region", "DLVA8_South_Baffin_Region", "DLVA8_Ungava_Interior_Region", "Islanda_Province", "TerraIncognita2_Province"] },
     // TEMPLATE-DATA: 40 more entries removed from the DLVA build; add yours in the same shape.
 }
 local CROWNS = {

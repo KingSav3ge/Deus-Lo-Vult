@@ -96,7 +96,7 @@ local BREAKAWAYS = [
     },
     { id = "peru", faction = "peru", name = "Viceroyalty of Peru", kind = "colony", minYear = 1450, minHeld = 3, chance = 100, aiOnly = false, units = ["NE Late Bodyguard", "Conquistadores", "Arquebusiers", "Pike Militia", "Town Militia"], general = "Francisco Pizarro", desc = "The Andean conquests are organised as a colony, governed from the coast.",
       tiles = [[1222, 1492, -208, 175]],
-      regions = ["Chimor_Province", "DLVA8_Huallaga_Basin_Region", "DLVA8_Huallaga_Basin_South_District_Region", "DLVA8_Huallaga_Basin_West_District_Region", "DLVA8_Javari_Basin_Region", "DLVA8_Jurua_Basin_Region", "DLVA8_Jutai_Basin_Region", "DLVA8_Lower_Negro_Region", "DLVA8_Lower_Purus_Region", "DLVA8_Ucayali_Basin_Region", "DLVA8_Upper_Madeira_Region", "DLVA8_Upper_Purus_Region", "DLVA8_Upper_Solimoes_Region", "DLVA9_SA_Acre_South_Region", "DLVA9_SA_Mantaro_Region"],
+      regions = ["Chimor_Province", "DLVA8_Huallaga_Basin_Region", "DLVA8_Huallaga_Basin_West_District_Region", "DLVA8_Javari_Basin_Region", "DLVA8_Jurua_Basin_Region", "DLVA8_Jutai_Basin_Region", "DLVA8_Lower_Negro_Region", "DLVA8_Lower_Purus_Region", "DLVA8_Ucayali_Basin_Region", "DLVA8_Upper_Solimoes_Region"],
       names = {["castile"] = "Viceroyalty of Peru", ["leon"] = "Viceroyalty of Peru", ["aragon"] = "Viceroyalty of Peru", ["portugal"] = "Portuguese Peru", ["england"] = "British Peru", ["*"] = "Colony of Peru"} },
     // TEMPLATE-DATA: 10 more entries removed from the DLVA build; add yours in the same shape.
 ]
