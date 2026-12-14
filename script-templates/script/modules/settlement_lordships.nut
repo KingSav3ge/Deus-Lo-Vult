@@ -6,6 +6,9 @@
 //   A lordship ancillary per settlement given to its governor, renamed by culture/faith/size (Count of
 //   Paris, Emir of Aleppo); ruler and heir titles follow succession; raises ancillary limit.
 //
+// NOT YET TESTED IN GAME (14 Dec 2026)
+//   The Hindu and Buddhist entries and the Indian title group.
+//
 // CHANGE THESE FOR YOUR MOD
 //   Title words per culture/faith/size, EDAN records dlva_title_<settlement>, dlva_ruler_<faction>,
 //   dlva_heir_<faction>. Pictures: one per title size and people, plus ARMS for places with their own.
@@ -57,7 +60,7 @@ local P = "[TITLES] "
 local function log(m) { try { println(P + m) } catch (e) {} }
 local LIMIT = 20
 local RELIGIONS = ["catholic", "orthodox", "islam", "judaism", "pagan", "heretic", "shia", "oriental",
-                   "tengriism", "spirit", "sun", "protestant", "african", "ibadi", "nestorian"]
+                   "tengriism", "spirit", "sun", "protestant", "african", "ibadi", "nestorian", "hinduism", "buddhism"]
 
 // [village/town, large town/city, large city/huge city], image
 local T = {
@@ -72,6 +75,7 @@ local T = {
     nubian     = [["Lord", "Eparch", "Eparch"], ["your_nubian_1.tga", "your_nubian_2.tga", "your_nubian_3.tga"]],
     ethiopian  = [["Shum", "Ras", "Ras"], ["your_ethiopian_1.tga", "your_ethiopian_2.tga", "your_ethiopian_3.tga"]],
     muslim     = [["Shaykh", "Wali", "Emir"], ["your_muslim_1.tga", "your_muslim_2.tga", "your_muslim_3.tga"]],
+    indian     = [["Thakur", "Samanta", "Mahamandaleshvara"], ["your_indian_1.tga", "your_indian_2.tga", "your_indian_3.tga"]],
     maghreb    = [["Qaid", "Wali", "Emir"], ["your_maghreb_1.tga", "your_maghreb_2.tga", "your_maghreb_3.tga"]],
     turkic     = [["Bek", "Bek", "Emir"], ["your_turkic_1.tga", "your_turkic_2.tga", "your_turkic_3.tga"]],
     steppe     = [["Noyan", "Bek", "Khan"], ["your_steppe_1.tga", "your_steppe_2.tga", "your_steppe_3.tga"]],
@@ -150,6 +154,7 @@ local function groupOf(f) {
         if (c == "african") return "sahel"
         return "muslim"
     }
+    if (r == "hinduism") return "indian"
     if (c == "steppe") return "steppe"
     if (c == "african") return "sahel"
     if (c == "east_african") return r == "oriental" ? "ethiopian" : "african"

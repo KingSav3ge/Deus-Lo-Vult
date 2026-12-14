@@ -19,6 +19,8 @@ personal credit owed or desired."
   written for DLVA; no BCBuff script, text or art is included.
 - **Stainless Steel**: the idea that famous people join a court, behind `great_people`. The people, text, rules and
   code are DLVA's own; nothing was copied.
+- **A World in Total War**: its paintings of natural wonders prompted `natural_wonders`. The code and text are DLVA's
+  own; the paintings belong to that mod and are not included.
 - **Medieval II: Kingdoms** (Teutonic campaign): the timed-offer pattern behind `union_of_krewo`.
 - **Crusader Kings III** and **Europa Universalis V**: read-only references for 1180 history, cultures,
   traditions and regions used in DLVA's data (not included in these templates).
@@ -33,5 +35,5 @@ personal credit owed or desired."
   (label zoom thresholds and a brightness cap for pale faction colours).
 - DLV's restored court events in campaign_script.txt (DLV's content); the generic yes/no pattern in
   `campaign_script_patterns.txt` is written from scratch.
-- All art, music, unit models and text from DLV, DLV:BB, EBII, Tsardoms, Bellum Crucis or any other mod.
+- All art, music, unit models and text from DLV, DLV:BB, EBII, Tsardoms, Bellum Crucis, A World in Total War or any other mod.
 - DLVA's full data (faction tables, AI profiles, region lists), which is mod-specific.

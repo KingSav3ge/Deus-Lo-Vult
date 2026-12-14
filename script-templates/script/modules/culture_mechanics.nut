@@ -7,6 +7,9 @@
 //   mamluks/iqta, trans-Saharan trade, monsoon trade, steppe tribute, etc.) with a 'Ways of Your People'
 //   panel page.
 //
+// NOT YET TESTED IN GAME (14 Dec 2026)
+//   Console commands are now confirmed in the game state before they count (see M2EX-NOTES.md, section 4).
+//
 // CHANGE THESE FOR YOUR MOD
 //   Culture names (descr_cultures), trait names, costs, odds. Each culture's block is independent:
 //   delete the ones you do not need.
@@ -196,19 +199,31 @@ local function label(s) {
     try { local t = ::game.stratText(s.name); if (t != null && t != "") return t } catch (e) {}
     try { return s.name } catch (e) { return "?" }
 }
-local function console(verb, rest) {
-    try { ::game.runConsoleCommand(verb, rest); return true } catch (e) {}
-    try { ::game.runScriptCommand("console_command", verb + " " + rest); return true } catch (e) {}
+// runConsoleCommand returns the console's text, not a boolean: log it and let confirm() read the game state.
+local function console(verb, rest, confirm = null) {
+    local ran = false
+    try {
+        local said = ::game.runConsoleCommand(verb, rest); ran = true
+        if (said != null && said != "") log(verb + " " + rest + ": " + said)
+    } catch (e) {}
+    if (ran && (confirm == null || confirm())) return true
+    try { ran = ::game.runScriptCommand("console_command", verb + " " + rest) == true } catch (e) { ran = false }
+    if (ran && (confirm == null || confirm())) return true
+    log(verb + " " + rest + " did not take effect")
     return false
 }
 local function money(f) { try { return f.money } catch (e) { return 0 } }
-local function addMoney(f, n) { if (f != null && n != 0) console("add_money", fname(f) + " " + n) }
+local function addMoney(f, n) {
+    if (f == null || n == 0) return
+    local before = money(f)
+    if (!console("add_money", fname(f) + " " + n, @() money(f) != before)) try { f.money = before + n } catch (e) { log("money failed: " + e) }
+}
 local function atWar(a, b) {
     try { local d = ::Campaign.current().diplomacyWith(a.id, b.id); if (d != null) return d.state == 600 } catch (e) {}
     try { local st = ::Campaign.current().diplomacyWith(a, b); return st.stance == 2 || st.isAtWar } catch (e) {}
     return false
 }
-local function setStance(a, b, st) { console("diplomatic_stance", fname(a) + " " + fname(b) + " " + st) }
+local function setStance(a, b, st) { console("diplomatic_stance", fname(a) + " " + fname(b) + " " + st, st == "war" ? @() atWar(a, b) : null) }
 local function createUnit(s, unit) {
     try { if (::game.runScriptCommand("create_unit", s.name + " \"" + unit + "\" num 1 exp 0 arm 0 wep 0")) return true } catch (e) {}
     try { local a = s.army; if (a != null && a.createUnit(unit, 0, 0, 0, -1) != null) return true } catch (e) {}

@@ -74,6 +74,35 @@ used by DLVA code but not proven in a launch. Corrections welcome; we may have m
   (`try { a() } catch(e) { try { b() } ... }`) and remember the one that worked (see `API.own` in
   technology_spread). Some fallbacks (`::campaign.*`) are dead; they are harmless but can be removed.
 
+### Confirm a console command before counting it (untested in game)
+
+`::game.runConsoleCommand(verb, args)` returns the console's **text**, or an empty string. It never returns true or false,
+so `!= false` is always true and a refused command looks like a success. `::game.runScriptCommand` does return a
+boolean. So let the caller say how to see the result in the game state, log the text, and report success only then:
+
+```squirrel
+local function console(verb, rest, confirm = null) {
+    local ran = false
+    try {
+        local said = ::game.runConsoleCommand(verb, rest); ran = true
+        if (said != null && said != "") log(verb + " " + rest + ": " + said)
+    } catch (e) {}
+    if (ran && (confirm == null || confirm())) return true
+    try { ran = ::game.runScriptCommand("console_command", verb + " " + rest) == true } catch (e) { ran = false }
+    if (ran && (confirm == null || confirm())) return true
+    log(verb + " " + rest + " did not take effect")
+    return false
+}
+
+// the war exists, the town changed hands, the treasury moved
+console("diplomatic_stance", fname(a) + " " + fname(b) + " war", @() atWar(a, b))
+```
+
+- Without a `confirm`, success only means that the command ran.
+- `confirm` has to read something that changes at once. If the change shows up later, the second path repeats the
+  command, which matters for money and new units.
+- Used in `faith_leaders_and_holy_wars`, `faith_yearly_practices`, `culture_mechanics` and `military_orders_events`.
+
 ## 5. UI
 
 - The 2026-12-04 M2EX build removed the old immediate-mode `::UI`. DLVA re-created the subset it needs as

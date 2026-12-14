@@ -65,6 +65,7 @@ The files were renamed for this pack to say what they do. In DLVA's own install 
 | `unions_by_agreement.nut` | `dlva_unions.nut` |
 | `realm_tidings_and_last_stands.nut` | `dlva_tidings.nut` |
 | `great_people.nut` | `dlva_people.nut` |
+| `natural_wonders.nut` | `dlva_wonders.nut` |
 | `ui/panel_kit_renderer.nut` | `ui/dlva_ui_compat.nut` |
 
 `00_panel_kit` and `01_event_engine` start with numbers on purpose: modules load in name order and the
@@ -167,6 +168,7 @@ It does not mean every feature was played through. The templates themselves, wit
 | `formable_nations.nut` | Formable nations as scripted unions (M2EX cannot create factions): when a faction holds every required region group, it is renamed in place (re-applied every load), juniors hand over their last towns, treasury grant, event counter formed_<id>. | yes |
 | `historical_turning_points.nut` | Historical windows: a dated group opens early, tests the live map, and the first witnessed outcome locks it; follow-ups stay tied to the same expedition. Example: a Fourth-Crusade-style route. | yes |
 | `story_events.nut` | Dated story events tested against the live map: plain news, accept/decline cards with an AI answer, delayed follow-ups. Helpers raise rebels, land an army, hand over a town, wake a dormant faction, shift a faith, start a crusade, and reward reuniting an old realm. | yes |
+| `natural_wonders.nut` | Shows a picture and a short text the first time one of the player's family earns a "saw a natural wonder" trait. | not yet (written 14 Dec) |
 | `opening_book.nut` | A book that opens a new campaign: chapters, pages of text and a last page on your neighbours. Needs the panel kit; falls back to scrolls. | yes |
 | `dated_disasters.nut` | Dated localized disasters (example: an earthquake) with a rising per-quarter chance over a window, reload-safe saved rolls, damage by exposure tier, and a paid repair card. | yes |
 | `technology_spread.nut` | Faction-by-faction technology spread: per-round rolls boosted by homeland, neighbours, war, ports, required buildings; learning a tech grants units per faction (UnitType.setOwnership) and retires others; optional ocean attrition, contact, virgin-soil epidemics, colonial AI. | yes; ownership check of 14 Dec not yet |
@@ -238,6 +240,10 @@ It does not mean every feature was played through. The templates themselves, wit
 - `tools/quirrel_pitfalls.py`: also flags `hasSeaAccess` and one-string `runScriptCommand` calls.
 - `formable_nations.nut` and `colonies_and_revolts.nut`: renaming goes through `Faction.displayName` first, and refused script
   commands are noticed (untested in game).
+- New: `natural_wonders.nut` (untested in game).
+- The faith, culture and military order scripts confirm console commands in the game state before counting them as done, and
+  `reformation_and_missions.nut` notices refused script commands. Hinduism and Buddhism were added to the faith and title
+  scripts (all untested in game).
 
 ## Working rules that kept DLVA installable
 

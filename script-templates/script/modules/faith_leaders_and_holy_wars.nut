@@ -7,6 +7,9 @@
 //   only has Pope/crusade for catholic and jihad for islam), elected councils voting by priest piety,
 //   and a Faiths screen.
 //
+// NOT YET TESTED IN GAME (14 Dec 2026)
+//   Console commands are now confirmed in the game state before they count (see M2EX-NOTES.md, section 4), and Hinduism and Buddhism were added.
+//
 // CHANGE THESE FOR YOUR MOD
 //   Faith list, leader seats, holy cities, council names, trait names, timers. Event counter
 //   dlva_holy_war_<faith> is set while a war runs (EDB recruit pools can read it).
@@ -147,14 +150,18 @@ local FAITHS = {
                   holy = ["Jerusalem_Province"] },
     heretic   = { title = "Cathar Bishop of Toulouse", council = "Council of the Perfecti", war = "none", seats = ["Toulouse_Province"],
                   holy = ["Toulouse_Province"] },
+    hinduism  = { title = "Shankaracharya of Dwarka", council = "Assembly of Acharyas", war = "none", seats = ["DLVA9_East_Turukhan_Region", "DLVA8_Unalaska_Islands_Region"],
+                  holy = ["DLVA9_East_Turukhan_Region", "DLVA8_Unalaska_Islands_Region"] },   // Dwarka and Somnath; Sharada in Kashmir
+    buddhism  = { title = "Elder of the Sangha", council = "Council of the Sangha", war = "none", seats = ["DLVA9_East_Pur_Region", "DLVA8_Yukon_Coastal_Region"],
+                  holy = ["DLVA9_East_Pur_Region", "DLVA8_Yukon_Coastal_Region"] },   // Qocho (Turfan); Ladakh
     protestant = { title = "Presiding Superintendent", council = "General Synod", seats = ["Erfurt_Province"],
                   holy = ["Erfurt_Province"] },
 }
-local FAITH_ORDER = ["catholic", "orthodox", "oriental", "nestorian", "islam", "shia", "ibadi", "judaism", "tengriism", "pagan", "african", "sun", "spirit", "heretic", "protestant"]
+local FAITH_ORDER = ["catholic", "orthodox", "oriental", "nestorian", "islam", "shia", "ibadi", "judaism", "hinduism", "buddhism", "tengriism", "pagan", "african", "sun", "spirit", "heretic", "protestant"]
 local FAITH_NAME = { catholic = "Catholic", orthodox = "Orthodox", oriental = "Oriental Churches", islam = "Sunni Islam",
     shia = "Shia Islam", ibadi = "Ibadi Islam", tengriism = "Tengri", pagan = "Baltic and Finnic Old Faiths",
     african = "African Traditional Faiths", sun = "Sun Worship", spirit = "Local Spirit Traditions",
-    judaism = "Judaism", heretic = "Cathars", nestorian = "Church of the East", protestant = "Protestant" }
+    judaism = "Judaism", heretic = "Cathars", nestorian = "Church of the East", protestant = "Protestant", hinduism = "Hindu and Jain Faiths", buddhism = "Buddhism" }
 
 // ---------------------------------------------------------------- state
 local function store() {
@@ -274,20 +281,32 @@ local function setTrait(rec, trait, level) {
         else rec.addTrait(trait, level)
     } catch (e) { log("trait " + trait + " " + level + " failed: " + e) }
 }
-local function console(verb, rest) {
-    try { ::game.runConsoleCommand(verb, rest); return true } catch (e) {}
-    try { ::game.runScriptCommand("console_command", verb + " " + rest); return true } catch (e) {}
+// runConsoleCommand returns the console's text, not a boolean: log it and let confirm() read the game state.
+local function console(verb, rest, confirm = null) {
+    local ran = false
+    try {
+        local said = ::game.runConsoleCommand(verb, rest); ran = true
+        if (said != null && said != "") log(verb + " " + rest + ": " + said)
+    } catch (e) {}
+    if (ran && (confirm == null || confirm())) return true
+    try { ran = ::game.runScriptCommand("console_command", verb + " " + rest) == true } catch (e) { ran = false }
+    if (ran && (confirm == null || confirm())) return true
+    log(verb + " " + rest + " did not take effect")
     return false
 }
-local function script(cmd, rest) { try { ::game.runScriptCommand(cmd, rest); return true } catch (e) { log(cmd + " failed: " + e) } return false }
+local function script(cmd, rest) { try { if (::game.runScriptCommand(cmd, rest) != false) return true; log(cmd + " refused: " + rest) } catch (e) { log(cmd + " failed: " + e) } return false }
 local function atWar(a, b) {
     try { local d = ::Campaign.current().diplomacyWith(a.id, b.id); if (d != null) return d.state == 600 } catch (e) {}
     try { local st = ::Campaign.current().diplomacyWith(a, b); return st.stance == 2 || st.isAtWar } catch (e) {}
     return false
 }
-local function declareWar(a, b) { console("diplomatic_stance", fname(a) + " " + fname(b) + " war") }
+local function declareWar(a, b) { console("diplomatic_stance", fname(a) + " " + fname(b) + " war", @() atWar(a, b)) }
 local function money(f) { try { return f.money } catch (e) { return 0 } }
-local function addMoney(f, amount) { console("add_money", fname(f) + " " + amount) }
+local function addMoney(f, n) {
+    if (f == null || n == 0) return
+    local before = money(f)
+    if (!console("add_money", fname(f) + " " + n, @() money(f) != before)) try { f.money = before + n } catch (e) { log("money failed: " + e) }
+}
 
 // ---------------------------------------------------------------- favour
 local function favour(f) {

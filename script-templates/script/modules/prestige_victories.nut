@@ -92,7 +92,7 @@ local CROWNS = {
     maghreb_caliph = { title = "Caliph of the West", regions = ["Dorath_Province", "Volubilis_Province", "Tunis_Province", "Seville_Province"] },
     outremer = { title = "King of Jerusalem and Egypt", regions = ["Jerusalem_Province", "Acre_Province", "Cairo_Province", "Alexandria_Province"] },
 }
-local HUBS = { min = 6, money = 40000, turns = 8, regions = ["Constantinople_Province", "Alexandria_Province", "Venice_Province", "Genoa_Province", "Acre_Province", "Kalos_Limen_Province", "Flanders_Province", "London_Province", "Hamburg_Province", "Novgorod_Province", "Baghdad_Province", "Aden_Province", "Hormuz_Province", "Sohar_Province", "DLVA8_EA_Tanzania_Mozambique_04_Region", "Seville_Province", "Tunis_Province", "Palermo_Province"] }
+local HUBS = { min = 6, money = 40000, turns = 8, regions = ["Constantinople_Province", "Alexandria_Province", "Venice_Province", "Genoa_Province", "Acre_Province", "Kalos_Limen_Province", "Flanders_Province", "London_Province", "Hamburg_Province", "Novgorod_Province", "Baghdad_Province", "Aden_Province", "Hormuz_Province", "Sohar_Province", "DLVA8_EA_Horn_11_Region", "Seville_Province", "Tunis_Province", "Palermo_Province"] }
 local HOLY = {
     catholic = ["Jerusalem_Province", "Rome_Province", "Antioch_Province", "Alexandria_Province"],
     islam = ["Mecca_Province", "Medina_Province", "Jerusalem_Province"],

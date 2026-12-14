@@ -6,6 +6,9 @@
 //   One yearly practice per faith (pilgrimage, monastic endowment, waqf, financiers, omens, sacred
 //   groves, ...), with player cards and AI rules.
 //
+// NOT YET TESTED IN GAME (14 Dec 2026)
+//   Console commands are now confirmed in the game state before they count (see M2EX-NOTES.md, section 4), and the Hindu and Buddhist practices were added.
+//
 // CHANGE THESE FOR YOUR MOD
 //   Faith names (descr_religions), traits, costs, sites. Reads ::persistent.dlvaFaiths from faith_leaders_and_holy_wars.
 //   Data tables marked TEMPLATE-DATA were cut to two example entries; DLVA names in them are examples only.
@@ -66,6 +69,8 @@
 //             (DLVA_SpiritGuide).
 // heretic     The Perfecti preach (towns grow), and Catholic neighbours
 //             persecute: shelter the Perfecti or a town suffers.
+// hinduism    Tirtha: pilgrims to the temple towns leave gifts each autumn.
+// buddhism    Merit: gifts to the Sangha each spring calm every town.
 // protestant  The printing press: large towns earn from pamphlets, and the
 //             Reformation stirs a nearby Catholic town each year.
 //
@@ -96,6 +101,7 @@ local CFG = {
     waqfCost = 4000,
     dawaCost = 2500, dawaTowns = 2, dawaTurmoil = 3, dawaCooldown = 12,
     kitmanIncome = 60,
+    tirthaIncome = 60, meritPerTown = 40,
     loan = 10000, loanRepay = 12500, loanTurns = 20, radhanite = 90,
     shamanCost = 1000, skyGood = 60,
     groveGrowth = 3, groveMaxLevel = 2, perkunasCost = 2000, perkunasGenerals = 4,
@@ -109,7 +115,7 @@ local CFG = {
 local FAITH_NAME = { catholic = "Catholic", orthodox = "Orthodox", oriental = "Oriental Churches", islam = "Sunni Islam",
     shia = "Shia Islam", ibadi = "Ibadi Islam", tengriism = "Tengri", pagan = "Baltic and Finnic Old Faiths",
     african = "African Traditional Faiths", sun = "Sun Worship", spirit = "Local Spirit Traditions",
-    judaism = "Judaism", heretic = "Cathars", nestorian = "Church of the East", protestant = "Protestant" }
+    judaism = "Judaism", heretic = "Cathars", nestorian = "Church of the East", protestant = "Protestant", hinduism = "Hindu and Jain Faiths", buddhism = "Buddhism" }
 local FAITH_TEXT = {
     catholic   = ["Pilgrimage", "Your ruler may take the pilgrim's staff to Rome, Compostela or Jerusalem. He returns known for his piety, and the Pope looks on your realm with favour."],
     orthodox   = ["Monastic endowments", "Endow a monastery in one of your towns. The monks calm the town and draw settlers to it every spring for twenty years."],
@@ -125,6 +131,8 @@ local FAITH_TEXT = {
     sun        = ["Festivals of the Sun", "Every summer the great festival of the Sun calms the realm, for an offering from each town. Dedicate a new temple at your capital for growth and the high priest's favour."],
     spirit     = ["Vision quests", "A young leader of your people goes alone into the wild to fast and seek a spirit guide. He returns with a name and a vision."],
     heretic    = ["The Perfecti", "The Perfecti preach in your towns and the faithful multiply. Catholic neighbours persecute them: shelter the Perfecti, or a town suffers."],
+    hinduism   = ["Tirtha", "Pilgrims travel to the temples and river crossings of your realm. Each autumn every town gains a little from their gifts."],
+    buddhism   = ["Merit and the Sangha", "Each spring your realm gives robes, food and lamp oil to the monasteries. For a small offering from each town, its people are calmed."],
     protestant = ["The printing press", "Large towns print books and pamphlets and pay for it. Each year the Reformation's preachers stir unrest in a nearby Catholic town."],
 }
 local SEASON_TRAITS = ["DLVA_SkyFavour", "DLVA_PerkunasBlessing"]
@@ -191,13 +199,25 @@ local function label(s) {
     try { local t = ::game.stratText(s.name); if (t != null && t != "") return t } catch (e) {}
     try { return s.name } catch (e) { return "?" }
 }
-local function console(verb, rest) {
-    try { ::game.runConsoleCommand(verb, rest); return true } catch (e) {}
-    try { ::game.runScriptCommand("console_command", verb + " " + rest); return true } catch (e) {}
+// runConsoleCommand returns the console's text, not a boolean: log it and let confirm() read the game state.
+local function console(verb, rest, confirm = null) {
+    local ran = false
+    try {
+        local said = ::game.runConsoleCommand(verb, rest); ran = true
+        if (said != null && said != "") log(verb + " " + rest + ": " + said)
+    } catch (e) {}
+    if (ran && (confirm == null || confirm())) return true
+    try { ran = ::game.runScriptCommand("console_command", verb + " " + rest) == true } catch (e) { ran = false }
+    if (ran && (confirm == null || confirm())) return true
+    log(verb + " " + rest + " did not take effect")
     return false
 }
 local function money(f) { try { return f.money } catch (e) { return 0 } }
-local function addMoney(f, n) { if (f != null && n != 0) console("add_money", fname(f) + " " + n) }
+local function addMoney(f, n) {
+    if (f == null || n == 0) return
+    local before = money(f)
+    if (!console("add_money", fname(f) + " " + n, @() money(f) != before)) try { f.money = before + n } catch (e) { log("money failed: " + e) }
+}
 local function atWar(a, b) {
     try { local d = ::Campaign.current().diplomacyWith(a.id, b.id); if (d != null) return d.state == 600 } catch (e) {}
     try { local st = ::Campaign.current().diplomacyWith(a, b); return st.stance == 2 || st.isAtWar } catch (e) {}
@@ -383,6 +403,13 @@ local function tickFaith(f, faith, newRuler, all) {
         if (sea == 0) {
             if (atWarAny(f)) { foreach (st in settlements(f)) addTurmoil(st, -2); if (!ai) news(f, "Zuhur: the imamate stands openly in arms, and its towns stand with it.") }
             else { local g = settlements(f).len() * CFG.kitmanIncome; addMoney(f, g); if (!ai) news(f, "Kitman: the imamate keeps its quiet ways and prospers: " + g + " florins.") }
+        }
+    } else if (faith == "hinduism") {
+        if (sea == 2) { local g = settlements(f).len() * CFG.tirthaIncome; addMoney(f, g); if (!ai) news(f, "Pilgrims fill the temple towns and leave gifts: " + g + " florins.") }
+    } else if (faith == "buddhism") {
+        if (sea == 0) {
+            local cost = settlements(f).len() * CFG.meritPerTown
+            if (money(f) >= cost) { addMoney(f, -cost); foreach (st in settlements(f)) addTurmoil(st, -2); if (!ai) news(f, "Gifts to the Sangha earn merit for the realm (" + cost + " florins). The towns are calm.") }
         }
     } else if (faith == "judaism") {
         if (sea == 2) { addMoney(f, settlements(f).len() * CFG.radhanite); if (!ai) news(f, "Radhanite merchants return from the East: " + (settlements(f).len() * CFG.radhanite) + " florins.") }

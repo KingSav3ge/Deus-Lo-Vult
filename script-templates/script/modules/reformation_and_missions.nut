@@ -7,6 +7,9 @@
 //   AI adoption via set_religion, and colonial missions shifting held regions toward the owner's faith
 //   up to a cap.
 //
+// NOT YET TESTED IN GAME (14 Dec 2026)
+//   A refused script command is now logged and no longer counts as done.
+//
 // CHANGE THESE FOR YOUR MOD
 //   Zone region lists, start year, turns, caps. Reads ::persistent.dlvaTech from technology_spread.
 //   Data tables marked TEMPLATE-DATA were cut to two example entries; DLVA names in them are examples only.
@@ -186,7 +189,7 @@ local function setShare(st, rid, v) {
     log("no religion share setter accepted")
     return false
 }
-local function script(cmd, rest) { try { ::game.runScriptCommand(cmd, rest); return true } catch (e) { log(cmd + " failed: " + e) } return false }
+local function script(cmd, rest) { try { if (::game.runScriptCommand(cmd, rest) != false) return true; log(cmd + " refused: " + rest) } catch (e) { log(cmd + " failed: " + e) } return false }
 local function techHas(fn, tid) {
     try { local h = ::persistent.dlvaTech.has; return (fn in h) && (tid in h[fn]) } catch (e) {}
     return false

@@ -6,6 +6,9 @@
 //   Dated + conditional events for military orders (founding, merges, dissolution, emergence of an order
 //   faction) that set event counters the EDB reads.
 //
+// NOT YET TESTED IN GAME (14 Dec 2026)
+//   Console commands are now confirmed in the game state before they count (see M2EX-NOTES.md, section 4).
+//
 // CHANGE THESE FOR YOUR MOD
 //   Event list (counter, year, condition), the order faction name, Kulm-style town grant rule.
 //   Data tables marked TEMPLATE-DATA were cut to two example entries; DLVA names in them are examples only.
@@ -158,13 +161,25 @@ local function regionLabel(name) {
     }
     return name
 }
-local function console(verb, rest) {
-    // The console answers with text, never true or false: log it. Callers confirm the result in the game state.
-    try { local m = ::game.runConsoleCommand(verb, rest); if (m != null && m != "") log(verb + " " + rest + ": " + m); return true } catch (e) {}
-    try { return ::game.runScriptCommand("console_command", verb + " " + rest) != false } catch (e) {}
+local function atWar(a, b) {
+    try { local d = ::Campaign.current().diplomacyWith(a.id, b.id); if (d != null) return d.state == 600 } catch (e) {}
+    try { local st = ::Campaign.current().diplomacyWith(a, b); return st.stance == 2 || st.isAtWar } catch (e) {}
     return false
 }
-local function script(cmd, rest) { try { ::game.runScriptCommand(cmd, rest); return true } catch (e) { log(cmd + " failed: " + e) } return false }
+// runConsoleCommand returns the console's text, not a boolean: log it and let confirm() read the game state.
+local function console(verb, rest, confirm = null) {
+    local ran = false
+    try {
+        local said = ::game.runConsoleCommand(verb, rest); ran = true
+        if (said != null && said != "") log(verb + " " + rest + ": " + said)
+    } catch (e) {}
+    if (ran && (confirm == null || confirm())) return true
+    try { ran = ::game.runScriptCommand("console_command", verb + " " + rest) == true } catch (e) { ran = false }
+    if (ran && (confirm == null || confirm())) return true
+    log(verb + " " + rest + " did not take effect")
+    return false
+}
+local function script(cmd, rest) { try { if (::game.runScriptCommand(cmd, rest) != false) return true; log(cmd + " refused: " + rest) } catch (e) { log(cmd + " failed: " + e) } return false }
 local function setCounter(name, v) { script("set_event_counter", name + " " + v) }
 local function heldBy(regions, test) {
     foreach (r in regions) { local o = regionOwner(r); if (o != null && test(o)) return r }
@@ -206,7 +221,7 @@ local function grantKulm(force) {
     try { sname = st.name } catch (e) {}
     local moved = false
     try { moved = st.changeOwner(t, true) != false } catch (e) { log("changeOwner failed: " + e) }
-    if (!moved && sname != null) moved = console("give_settlement", TEUTONIC + " " + sname)
+    if (!moved && sname != null) moved = console("give_settlement", TEUTONIC + " " + sname, @() fname(regionOwner(host)) == TEUTONIC)
     if (!moved) return false
     if (sname != null) foreach (u in KULM_GARRISON) console("create_unit", sname + " \"" + u[0] + "\" " + u[1])
     // a leader: the faction wakes with no characters, so give it its first Landmeister (Hermann Balk, 1230)
@@ -224,7 +239,7 @@ local function grantKulm(force) {
         log("Kulm grant: leader " + (led ? "spawned" : "NOT spawned"))
     }
     local prus = regionOwner(PRUSSIA[0])
-    if (prus != null && !catholic(prus)) console("diplomatic_stance", TEUTONIC + " " + fname(prus) + " war")
+    if (prus != null && !catholic(prus)) console("diplomatic_stance", TEUTONIC + " " + fname(prus) + " war", @() atWar(t, prus))
     if (giver != null) console("diplomatic_stance", TEUTONIC + " " + fname(giver) + " alliance")
     log("Kulm grant: " + host + " from " + S(fname(giver)) + " alive now " + S(alive(t)))
     return true
@@ -266,7 +281,11 @@ local function tick() {
         local fr = factionByName("france")
         if (fr != null && alive(fr) && catholic(fr)) {
             if (fire("templars", "tokus_end_knights_templar", "Friday the 13th: King Philip of France has the Templars arrested. The Pope dissolves the order."))
-                console("add_money", "france " + TEMPLAR_TREASURE)
+{
+                local before = null
+                try { before = fr.money } catch (e) {}
+                if (!console("add_money", "france " + TEMPLAR_TREASURE, @() before == null || fr.money != before)) try { fr.money = before + TEMPLAR_TREASURE } catch (e) { log("money failed: " + e) }
+            }
         }
     }
 
