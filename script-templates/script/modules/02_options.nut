@@ -31,6 +31,8 @@
 // Console: sq ::dlva_options_status()   Log: "[OPTIONS]".
 // ============================================================================
 local OPTIONS = [
+    ["exiles", "Exiles rise on their own", "A fallen realm may return by itself in a restless town. Restoring one yourself is always possible."],
+    ["ai_upgrades", "Other realms upgrade their veterans", "AI realms may turn veteran troops into better ones, at the same price you pay."],
     ["ai_unions", "Other realms unite their crowns", "Long-standing allies among the AI realms may become one realm."],
     ["tidings", "News of foreign realms", "Notices when a neighbour or ally rises, declines or has its capital taken. Switched off, they still go to the chronicle."],
     ["rulers", "News of new rulers", "A notice when a neighbour or an ally has a new ruler."],
