@@ -1,0 +1,13 @@
+{"moves": [
+ {"from": "ireland", "to": "thomond", "name": "Domhnall Ua_Briain", "as": "leader", "xy": [2221, 1144]},
+ {"from": "ireland", "to": "desmond", "name": "Diarmaid Mac_Carthaigh", "as": "leader", "xy": [2198, 1139]},
+ {"from": "novgorod", "to": "smolensk", "name": "Davyd Rostislavich", "as": "general", "xy": [2729, 1180], "drop_bodyguard": true},
+ {"from": "novgorod", "to": "smolensk", "name": "Ryurik Rostislavich", "as": "general", "xy": [2729, 1180], "drop_bodyguard": true},
+ {"from": "kyiv", "to": "novgorod", "name": "Vladimir Svyatoslavich", "as": "heir", "xy": [2682, 1244]}
+],
+"edits": [
+ {"faction": "kyiv", "replace": ["relative\tSvyatoslav Vsevolodovich, Mariya, Vladimir Svyatoslavich, Vsevolod Chermny, end", "relative\tSvyatoslav Vsevolodovich, Mariya, Vsevolod Chermny, end"]},
+ {"faction": "novgorod", "delete": "relative\tRostislav Rostislavich, Rostislavna, Davyd Rostislavich, Ryurik Rostislavich, Mstislav Rostislavich, end"},
+ {"faction": "novgorod", "delete": "character_record\tRostislav Rostislavich, male, age 70, dead 13, never_a_leader"},
+ {"faction": "novgorod", "delete": "character_record\tRostislavna, female, age 70, dead 20, never_a_leader"}
+]}
