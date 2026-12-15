@@ -1,0 +1,122 @@
+{
+  "status": "STAGED_NOT_INSTALLED",
+  "baseline_sha256": "f3a1e185fab0fd033c24f569c2db98e578a6220c9a4583aad9f0bf61e5f4178d",
+  "candidate_sha256": "55b043fea1c8c3bc57fa7abcedb191d89611f2f5977fa3e0c76d81b22271c24e",
+  "edits": [
+    {
+      "line": 8275,
+      "context": "resident",
+      "faction": "england",
+      "settlement": "Canterbury",
+      "region": "Kent_Province",
+      "actor": "Robert",
+      "xy": [
+        2347,
+        1123
+      ],
+      "old": "Peasants",
+      "new": "Town Militia",
+      "soldiers_delta": 0,
+      "recruitment_value_delta": -94,
+      "upkeep_delta": -14
+    },
+    {
+      "line": 8322,
+      "context": "field",
+      "faction": "england",
+      "settlement": null,
+      "region": null,
+      "actor": "William Marshal",
+      "xy": [
+        2359,
+        1011
+      ],
+      "old": "Peasants",
+      "new": "Levy Spearmen",
+      "soldiers_delta": -8,
+      "recruitment_value_delta": 130,
+      "upkeep_delta": 20
+    },
+    {
+      "line": 14183,
+      "context": "field",
+      "faction": "almohads",
+      "settlement": null,
+      "region": null,
+      "actor": "Asad",
+      "xy": [
+        2575,
+        818
+      ],
+      "old": "ME Peasants",
+      "new": "Berber Spearmen",
+      "soldiers_delta": -8,
+      "recruitment_value_delta": 55,
+      "upkeep_delta": 8
+    },
+    {
+      "line": 15996,
+      "context": "resident",
+      "faction": "poland",
+      "settlement": "Wizna",
+      "region": "Konigsberg_Province",
+      "actor": "Chociebor",
+      "xy": [
+        2617,
+        1155
+      ],
+      "old": "EE Peasants",
+      "new": "EE Town Militia",
+      "soldiers_delta": 0,
+      "recruitment_value_delta": -90,
+      "upkeep_delta": -13
+    },
+    {
+      "line": 26594,
+      "context": "resident",
+      "faction": "rum",
+      "settlement": "Philomelion",
+      "region": "Aksehir_Province",
+      "actor": "Berke",
+      "xy": [
+        2855,
+        900
+      ],
+      "old": "ME Peasants",
+      "new": "ME Town Militia",
+      "soldiers_delta": 0,
+      "recruitment_value_delta": -122,
+      "upkeep_delta": -19
+    },
+    {
+      "line": 26595,
+      "context": "resident",
+      "faction": "rum",
+      "settlement": "Philomelion",
+      "region": "Aksehir_Province",
+      "actor": "Berke",
+      "xy": [
+        2855,
+        900
+      ],
+      "old": "ME Peasants",
+      "new": "ME Town Militia",
+      "soldiers_delta": 0,
+      "recruitment_value_delta": -122,
+      "upkeep_delta": -19
+    }
+  ],
+  "verified": [
+    "exact six unit-line replacements",
+    "EDU ownership and infantry category",
+    "four resident companies keep nominal strength",
+    "same actor/coordinate/army lines and stack sizes",
+    "all factions/settlements/scripts untouched",
+    "no live writes"
+  ],
+  "holds": [
+    "same-receiver runtime QA and campaign lane coordination",
+    "not a complete tier or field-army rebalance",
+    "do not combine transparently with Jiroft candidate; rebase separately with both exact receipts"
+  ]
+}

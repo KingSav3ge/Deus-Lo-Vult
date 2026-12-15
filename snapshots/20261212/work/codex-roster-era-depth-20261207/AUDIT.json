@@ -1,0 +1,55 @@
+{
+  "playable_rows": 158,
+  "campaign_sources": {
+    "imperial_campaign": {
+      "date_headers": [
+        "start_date 1180 summer",
+        "end_date 9999 winter"
+      ],
+      "playable": 158
+    }
+  },
+  "source_hashes": {
+    "world/maps/campaign/imperial_campaign/descr_strat.txt": "a0e882077aa0bc9afe0d376e12d62d8159bfadbd395bb595268e6d65bb40e8d2",
+    "export_descr_buildings.txt": "cded2edf03f846fa6d2dac9f59a41661d41b894556d63ed6faca6d645b11534b",
+    "export_descr_unit.txt": "2ba89aee8299bb41834044374b6e54cb6e56231bacd85e887aec91ac837ec5b9",
+    "descr_sm_factions.txt": "02717b8037ec9d2b5e04dd712a73dfdf1725eeb4188e593414202cb27096fc75"
+  },
+  "record_limits": "Ownership plus faction-gated recipes is static potential, not proven technology/date/religion/area/building reachability. Opening counts strip pool conditions and declared building event conditions only; presence of an opening building may override the prerequisite for constructing it. Do not assign bookmark eras based on building tier. No general bodyguards, mercenary-only entries, fleets or peasants in the principal count. Identical parsed combat/economic profiles and soldier/engine combine; actual loadout variants can be distinct. No installed set of nine era-specific campaigns inferred.",
+  "opening_ungated": {
+    "min": 0,
+    "median": 0.0,
+    "max": 3,
+    "zero": 153
+  },
+  "opening_conditional_only": {
+    "min": 0,
+    "median": 1.0,
+    "max": 4,
+    "zero": 3
+  },
+  "no_explicit_era_gate_any_path": {
+    "min": 2,
+    "median": 20.0,
+    "max": 35,
+    "zero": 0
+  },
+  "explicit_era_gate_only": {
+    "min": 0,
+    "median": 0.5,
+    "max": 8,
+    "zero": 79
+  },
+  "other_event_gates_only": {
+    "min": 0,
+    "median": 20.0,
+    "max": 32,
+    "zero": 35
+  },
+  "potential_distinct_total": {
+    "min": 2,
+    "median": 21.5,
+    "max": 41,
+    "zero": 0
+  }
+}

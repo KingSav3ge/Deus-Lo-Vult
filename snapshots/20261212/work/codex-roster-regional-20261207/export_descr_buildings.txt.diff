@@ -1,0 +1,37 @@
+--- 
+
++++ 
+
+@@ -12,6 +12,10 @@
+
+         {
+             capability
+             {
++                recruit_pool "Eri Militia" 1 0.30 2 0 requires factions { alania, }
++                recruit_pool "Americas Spear Warriors" 1 0.35 2 0 requires factions { zapotecs, }
++                recruit_pool "Americas Spear Warriors" 1 0.30 2 0 requires factions { culhuacan, }
++                recruit_pool "Americas Spear Warriors" 1 0.25 2 0 requires factions { cholula, }
+                 recruit_pool "Woodsmen" 1 0.30 2 0 requires factions { perm, }
+                 recruit_pool "Woodsmen" 1 0.30 2 0 requires factions { mordvins, }
+                 recruit_pool "Americas Spear Warriors" 1 0.30 2 0 requires factions { mixtec, }
+@@ -111,6 +115,10 @@
+
+         {
+             capability
+             {
++                recruit_pool "Americas Bowmen" 1 0.25 1 0 requires factions { zapotecs, }
++                recruit_pool "Americas Spear Warriors" 1 0.50 3 0 requires factions { culhuacan, }
++                recruit_pool "Americas Dart Throwers" 1 0.25 1 0 requires factions { mixtec, }
++                recruit_pool "Americas Club Warriors" 1 0.20 1 0 requires factions { tututepec, }
+                 recruit_pool "ME Spear Militia" 1 0.30 2 0 requires factions { ahmadilis, }
+                 recruit_pool "ME Spear Militia" 1 0.30 2 0 requires factions { derbent, }
+                 recruit_pool "ME Spear Militia" 1 0.30 2 0 requires factions { shirvan, }
+@@ -187,6 +195,7 @@
+
+         {
+             capability
+             {
++                recruit_pool "Americas Club Warriors" 1 0.35 2 0 requires factions { cholula, }
+                 ; DLVA merged-resource abundance, grows with settlement size
+                 trade_base_income_bonus bonus 3 requires hidden_resource rich_res_1
+                 trade_base_income_bonus bonus 4 requires hidden_resource rich_res_2

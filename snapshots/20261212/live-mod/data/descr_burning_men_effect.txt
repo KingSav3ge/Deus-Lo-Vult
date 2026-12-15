@@ -1,0 +1,609 @@
+;
+; Burning man effects
+;
+
+effect burning_man_halo
+{
+	type halo
+	{
+		inflate_range	0.05, 0.1
+;		texture	 		textures/#fire.tga
+		fade_time		0.3
+	}
+}
+
+
+effect burning_man_smoke
+{
+	type particle
+	{
+		texture			battlefield/fire/smoke0.tga
+
+		size_range       	2.0, 2.5
+		age_range        	0.4, 0.9
+	    grow_range		 	1.0, 1.0
+		vel_range  			0.0, 0.2
+		colour     			55, 50, 47
+		alpha_min			50
+		alpha_max	   		100			 ; maximum alpha value
+		random_emit_radius  0, 0.4
+		initial_size		1.0, 1.5
+		batched
+		max_particles       2000
+		
+		emitter distance
+		{
+			density				4 	     	 ; how many particels per meter
+		}
+	}
+}
+
+effect burning_man_flames
+{
+	type particle
+	{
+		texture				battlefield/fire/#flame_wheel.tga		
+;		texture				models_effects/textures/checker_board.tga
+		sprite_origin		0.0, 0.0
+		sprite_size			1.0, 1.0
+
+		size_range       	0.01, 0.02
+		age_range        	0.6, 0.7
+	    grow_range		 	1.0, 1.0
+		vel_range  			0.3, 0.4
+		wind_modifier 		7.0
+
+		
+		keyframe_colour
+		{
+;				0.0		255, 255, 255, 255
+				0.0, 	255,   255, 255,     255
+				0.1, 	100, 255,  255,   255
+				0.5, 	100, 255,   255,   255
+				1.0, 	50,   255,   255,   255
+		}
+		
+		alpha_max	   		255			 ; maximum alpha value
+		initial_size		15.1, 10.3
+		blend_type			additive
+		offset				0.0, 0.0, 0.2
+		max_particles       2500
+
+		emitter distance_time
+		{
+			density			        5 	     	; how many particels per second
+			emitter_falloff_dist	100			; distance in meters to reduce emission over
+			emitter_falloff_bias	0.5			
+			distance_scale  		5
+			max_distance			0.5			
+		}
+
+		random_emit_radius		0, 0.1
+		system_radius			2.0			    ; radius used for culling
+		batched
+	}
+}
+
+effect burning_pig_flames
+{
+	type particle
+	{
+		texture				battlefield/fire/#flame_wheel.tga		
+		sprite_origin		0.0, 0.0
+		sprite_size			1.0, 1.0
+
+		size_range       	0.6, 0.3
+		age_range        	0.5, 1.0
+	    grow_range		 	1.0, 1.0
+		vel_range  			0.2, 1.0
+		wind_modifier 		2.0
+		spin_rate           -0.1,0.1
+		sort_bias				-0.5
+		sort 					instance
+
+		
+		keyframe_colour
+		{
+				0.0, 	0,   255, 255,     255
+				0.2, 	70, 255,   255,   255
+				0.4, 	40, 243,   200,   200
+				0.8, 	0,   243,   200,   200
+		}
+		
+		alpha_max	   		255			 ; maximum alpha value
+		initial_size		0.5, 0.5
+		blend_type			additive
+		offset				0.0, 0.0, 0.0
+		batched
+		max_particles			2000
+
+		emitter distance_time
+		{
+			density			        15 	     	; how many particels per second
+			emitter_falloff_dist	100			; distance in meters to reduce emission over
+			emitter_falloff_bias	0.5			
+			distance_scale  		2
+			max_distance			0.5			
+		}
+
+		random_emit_radius		0.05, 0.05
+		system_radius			2.0			    ; radius used for culling
+	}
+}
+
+effect burning_pig_smoke
+{
+	type particle
+ 	{
+		texture			battlefield/fire/smoke6.tga
+
+		sprite_origin			0.2, 0.2
+		sprite_size				0.6, 0.6
+		size_range      		0.8, 0.8
+		age_range       		0.5,3.0
+        grow_range	 			1,1 
+        vel_range				0.1, 0.3
+        fade_time				2.4
+		colour     				255,255,255
+		alpha_max	   			60			 ; maximum alpha value
+		spin_rate				-0.1, 0.1
+		acceleration			0,0.0,0
+		system_radius			10
+		sort_bias				0.0
+		sort 					instance
+		fade_in_time			0.0;
+		intial_size				1.1, 1.1
+		offset                  0,1.0,0
+		wind_modifier			1
+		batched
+		max_particles			2000
+		
+	clr_adjust_by_ambient_intensity
+	
+		keyframe_colour
+		{
+				0.0, 	0,   255, 255,     255
+				0.2, 	70,	 255,   255,   255
+				3.5, 	0,   255,   255,   255
+		}
+				
+		
+		emitter distance_time
+		{
+			density			        15 	     	; how many particels per second
+			emitter_falloff_dist	100			; distance in meters to reduce emission over
+			emitter_falloff_bias	0.5			
+			distance_scale  		1
+			max_distance			0.5			
+		}
+
+		random_emit_radius		0.05, 0.05
+		system_radius			2.0			    ; radius used for culling
+	}
+}
+
+effect burning_man_skeleton_fire
+{
+	type flaming_skeleton
+	{
+		max_bone_emitters  15
+		effect			   burning_man_flames_set
+	}
+}
+
+effect burning_pig_skeleton_fire
+{
+	type flaming_skeleton
+	{
+		max_bone_emitters  20
+		effect			   burning_pig_flames_set
+	}
+}
+
+effect_set burning_pig_flames_set
+{
+	lod 10000
+	{
+		burning_pig_smoke
+		burning_pig_flames
+		
+	}
+}
+
+effect_set burning_man_flames_set
+{
+	lod 10000
+	{	
+		burning_man_flames
+		
+	}
+}
+
+effect_set flaming_man_effect
+{
+	play_time 15
+
+	lod 10000
+	{
+		burning_man_halo 
+		burning_man_smoke
+		burning_pig_skeleton_fire
+		burning_man_sound
+		fire_flare_sound
+		burning_scream_sound
+	}
+}
+
+effect_set burning_pigs_set
+{
+	lod 10000
+	{
+		burning_man_halo
+		burning_pig_skeleton_fire
+		
+	}
+}
+
+effect_set falling_flaming_man_effect
+{
+	lod 10000
+	{
+		burning_man_halo 
+		burning_man_smoke
+		burning_man_skeleton_fire
+		burning_man_sound
+		fire_flare_sound
+		
+	}
+}
+
+;;;; GRASS FIRE (M2EX 15 Oct) ;;;;
+;;
+;; One set per burning 2 m cell (grass_fire.cpp GrassFireUpdate, up to 450 drawn within
+;; 500 m of the camera). Built in layers so it reads as a body of fire, not one flat sprite:
+;; a low bed of flame on the ground, tall tongues rising out of it, embers carried up on the
+;; heat, and a smoke column over the top. Every seventh cell carries a flickering light.
+
+effect grass_fire_bed
+{
+	type particle
+	{
+		texture				battlefield/fire/#flame_wheel.tga
+		sprite_origin		0.0, 0.0
+		sprite_size			1.0, 1.0
+
+		size_range       	0.55, 1.0
+		age_range        	0.6, 1.2
+		grow_range		 	1.05, 1.25
+		vel_range  			0.2, 0.6
+		wind_modifier 		0.6
+		spin_rate           -0.4, 0.4
+		sort_bias			-0.5
+		sort 				instance
+
+		keyframe_colour
+		{
+				0.0, 	0,    255, 220, 150
+				0.15, 	190,  255, 160,  50
+				0.60, 	140,  230,  90,  20
+				1.0, 	0,     90,  25,   8
+		}
+
+		alpha_max	   		210
+		initial_size		1.0, 1.0
+		blend_type			additive
+		offset				0.0, 0.1, 0.0
+		batched
+		max_particles		6000
+
+		emitter time
+		{
+			density			        16
+			emitter_falloff_dist	160
+			emitter_falloff_bias	0.5
+		}
+
+		random_emit_radius		0.0, 0.9
+		system_radius			6.0
+	}
+}
+
+effect grass_fire_tongues
+{
+	type particle
+	{
+		texture				battlefield/fire/#flame_wheel.tga
+		sprite_origin		0.0, 0.0
+		sprite_size			1.0, 1.0
+
+		size_range       	0.4, 0.75
+		age_range        	0.9, 1.6
+		grow_range		 	1.3, 1.7
+		vel_range  			1.1, 2.0
+		wind_modifier 		1.0
+		spin_rate           -0.2, 0.2
+		sort_bias			-0.4
+		sort 				instance
+
+		keyframe_colour
+		{
+				0.0, 	0,    255, 245, 200
+				0.10, 	210,  255, 190,  80
+				0.45, 	150,  250, 120,  30
+				0.80, 	60,   170,  50,  12
+				1.0, 	0,     60,  20,   8
+		}
+
+		alpha_max	   		220
+		initial_size		1.0, 1.0
+		blend_type			additive
+		offset				0.0, 0.25, 0.0
+		batched
+		max_particles		6000
+
+		emitter time
+		{
+			density			        10
+			emitter_falloff_dist	180
+			emitter_falloff_bias	0.5
+		}
+
+		random_emit_radius		0.0, 0.7
+		system_radius			8.0
+	}
+}
+
+effect grass_fire_embers
+{
+	type particle
+	{
+		texture				battlefield/fire/embers_1.tga
+		sprite_origin		0.0, 0.0
+		sprite_size			1.0, 1.0
+
+		size_range       	0.08, 0.18
+		age_range        	1.5, 3.0
+		grow_range		 	0.6, 0.9
+		vel_range  			1.0, 2.8
+		wind_modifier 		2.0
+		spin_rate           -1.0, 1.0
+
+		keyframe_colour
+		{
+				0.0, 	0,    255, 230, 160
+				0.10, 	255,  255, 170,  60
+				0.70, 	180,  240, 100,  20
+				1.0, 	0,    120,  30,   5
+		}
+
+		alpha_max	   		255
+		initial_size		1.0, 1.0
+		blend_type			additive
+		offset				0.0, 0.6, 0.0
+		batched
+		max_particles		4000
+
+		emitter time
+		{
+			density			        6
+			emitter_falloff_dist	120
+			emitter_falloff_bias	0.5
+		}
+
+		random_emit_radius		0.0, 1.0
+		system_radius			12.0
+	}
+}
+
+effect grass_fire_smoke
+{
+	type particle
+	{
+		texture			battlefield/fire/burning_smoke.tga
+
+		sprite_origin		0.0, 0.0
+		sprite_size			1.0, 1.0
+		size_range      	1.2, 2.2
+		age_range       	4.0, 7.0
+		grow_range	 		1.6, 2.3
+		vel_range			1.4, 2.4
+		fade_time			2.5
+		spin_rate			-0.10, 0.10
+
+		keyframe_colour
+		{
+				0.0, 	0,     40, 34, 30
+				0.15, 	110,   28, 24, 22
+				0.60, 	80,    20, 18, 17
+				1.0, 	0,     14, 13, 13
+		}
+
+		alpha_max	   		120
+		initial_size		1.2, 1.2
+		offset              0, 1.6, 0
+		wind_modifier		1.8
+		batched
+		max_particles		3000
+
+		emitter time
+		{
+			density				3
+			emitter_falloff_dist	300
+			emitter_falloff_bias	0.5
+		}
+
+		random_emit_radius		0.0, 1.2
+		system_radius			30.0
+	}
+}
+
+effect grass_fire_light
+{
+	type light
+	{
+		offset			0.0, 1.0, 0.0
+		fade_in_time	0.4
+		fade_out_time	1.5
+		keyframe_colour
+		{
+				0.05, 	240, 140,  60
+				0.15, 	220, 120,  50
+				0.25, 	250, 150,  65
+				0.35, 	210, 115,  45
+		}
+		keyframe_radius
+		{
+				0.05, 	9
+				0.20, 	8
+				0.35, 	10
+		}
+	}
+}
+
+effect_set grass_fire_set
+{
+	lod 10000
+	{
+		grass_fire_bed
+		grass_fire_tongues
+		grass_fire_embers
+		grass_fire_smoke
+	}
+}
+
+effect_set grass_fire_lit_set
+{
+	lod 10000
+	{
+		grass_fire_bed
+		grass_fire_tongues
+		grass_fire_embers
+		grass_fire_smoke
+		grass_fire_light
+	}
+}
+
+;;;; BURNING TREE (M2EX 15 Oct) ;;;;
+;;
+;; A standing tree on fire (grass_fire.cpp burning trees): a column of flame up the crown, embers and a
+;; smoke plume, lit. When it falls the ground's grass_fire sets burn along the trunk instead.
+
+effect tree_fire_crown
+{
+	type particle
+	{
+		texture				battlefield/fire/#flame_wheel.tga
+		sprite_origin		0.0, 0.0
+		sprite_size			1.0, 1.0
+
+		size_range       	1.2, 2.4
+		age_range        	0.8, 1.6
+		grow_range		 	1.6, 2.4
+		vel_range  			1.5, 3.0
+		wind_modifier 		1.0
+		spin_rate           -0.3, 0.3
+		sort_bias			-0.4
+		sort 				instance
+
+		keyframe_colour
+		{
+				0.0, 	0,    255, 240, 190
+				0.10, 	210,  255, 180,  70
+				0.50, 	150,  245, 110,  25
+				1.0, 	0,     70,  20,   8
+		}
+
+		alpha_max	   		225
+		initial_size		1.0, 1.0
+		blend_type			additive
+		offset				0.0, 3.0, 0.0
+		batched
+		max_particles		6000
+
+		emitter time
+		{
+			density			        24
+			emitter_falloff_dist	220
+			emitter_falloff_bias	0.5
+		}
+
+		random_emit_radius		0.3, 2.8
+		system_radius			14.0
+	}
+}
+
+effect tree_fire_smoke
+{
+	type particle
+	{
+		texture			battlefield/fire/burning_smoke.tga
+
+		sprite_origin		0.0, 0.0
+		sprite_size			1.0, 1.0
+		size_range      	2.5, 4.5
+		age_range       	5.0, 9.0
+		grow_range	 		2.0, 3.0
+		vel_range			1.8, 3.0
+		fade_time			3.0
+		spin_rate			-0.10, 0.10
+
+		keyframe_colour
+		{
+				0.0, 	0,     36, 31, 28
+				0.15, 	120,   26, 23, 21
+				0.60, 	85,    18, 16, 15
+				1.0, 	0,     12, 11, 11
+		}
+
+		alpha_max	   		130
+		initial_size		1.4, 1.4
+		offset              0, 6.0, 0
+		wind_modifier		1.8
+		batched
+		max_particles		3000
+
+		emitter time
+		{
+			density				4
+			emitter_falloff_dist	400
+			emitter_falloff_bias	0.5
+		}
+
+		random_emit_radius		0.0, 1.5
+		system_radius			40.0
+	}
+}
+
+effect tree_fire_light
+{
+	type light
+	{
+		offset			0.0, 3.0, 0.0
+		fade_in_time	0.6
+		fade_out_time	2.0
+		keyframe_colour
+		{
+				0.05, 	250, 145,  60
+				0.15, 	225, 125,  50
+				0.25, 	255, 155,  65
+				0.35, 	215, 120,  45
+		}
+		keyframe_radius
+		{
+				0.05, 	14
+				0.20, 	12
+				0.35, 	15
+		}
+	}
+}
+
+effect_set tree_fire_set
+{
+	lod 10000
+	{
+		tree_fire_crown
+		grass_fire_embers
+		tree_fire_smoke
+		tree_fire_light
+	}
+}

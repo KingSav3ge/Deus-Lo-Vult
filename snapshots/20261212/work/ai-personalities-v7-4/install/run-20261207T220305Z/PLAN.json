@@ -1,0 +1,247 @@
+{
+ "staged_utc": "20261207T220305Z",
+ "live_before": {
+  "strat": "227871a0dd3dea46ab721321c64224767a16b5437a329f264e4568f471e92e9d",
+  "script": "317e5013cc1887bfffea01a5a2173341842724a40ec87f5d12bc15c45069aca6",
+  "nut": "86d3a7ddb0f84ec29af0ce606266face73974bebe0458173afa6091039bd2934",
+  "db": "f99a00d051a1271aba273e098222abc69e8995d93a9320bc4b4221fa94f205c0",
+  "traits": "cbd9307c01dc0e1ac41f075e8ae0e553ca4102ed9aa0bb2c51697f44fea5e488",
+  "ancillaries": "6719ad60015478bea6ffc7d136a076225134476b7b024591f5d12e53e4bd95bb",
+  "sm_factions": "14e4950c20d58b85799e358c33f8069048f245a856fa356b354c7f809fce12d4"
+ },
+ "new": {
+  "strat": "f8984751d06a3b975dad6c6b30af71481bdc4a8106c7294b823a624aa72473cd",
+  "script": "5aa03861d9e02c4a35d1de23fc9044f1e429cefb711918e546d9ecde2507bb28",
+  "nut": "cf8438bf1ad16e6dd8e7cda9aaaa4a8e49eb5f8fa335401d583fbefa93aa0c8a"
+ },
+ "strat_diff": [
+  [
+   38314,
+   "faction musqueam_communities, trader mao",
+   "faction musqueam_communities, comfortable mao"
+  ],
+  [
+   38374,
+   "faction guayabo_communities, trader mao",
+   "faction guayabo_communities, craftsman mao"
+  ]
+ ],
+ "script_diff": [
+  "+set_ai_personality upemba_communities steadfast",
+  "+set_ai_personality igbo_ukwu_communities neutral",
+  "+set_ai_personality ntusi_communities steadfast",
+  "+set_ai_personality mowachaht_yuquot neutral",
+  "+set_ai_personality haida_communities neutral",
+  "+set_ai_personality musqueam_communities neutral",
+  "+set_ai_personality aztalan_communities neutral",
+  "+set_ai_personality guayabo_communities neutral",
+  "+set_ai_personality upper_xingu_communities neutral"
+ ],
+ "batch4_present": [
+  "brandenburg",
+  "burgundy",
+  "cajamarca",
+  "champagne",
+  "chimor",
+  "montferrat",
+  "savoy",
+  "wanka"
+ ],
+ "batch5_present": [
+  "brazil",
+  "brazil_colony",
+  "central_america",
+  "gran_colombia",
+  "haiti",
+  "mexico",
+  "new_granada",
+  "new_spain",
+  "north_america_colony",
+  "peru",
+  "usa",
+  "west_indies_colony"
+ ],
+ "batch6_present": [
+  "aztalan_communities",
+  "guayabo_communities",
+  "haida_communities",
+  "igbo_ukwu_communities",
+  "mowachaht_yuquot",
+  "musqueam_communities",
+  "ntusi_communities",
+  "upemba_communities",
+  "upper_xingu_communities"
+ ],
+ "data_factions": 195,
+ "header_diff": {
+  "upemba_communities": {
+   "from": "comfortable mao",
+   "to": "comfortable mao",
+   "port": false,
+   "horseless": false
+  },
+  "mowachaht_yuquot": {
+   "from": "sailor mao",
+   "to": "sailor mao",
+   "port": true,
+   "horseless": true
+  },
+  "igbo_ukwu_communities": {
+   "from": "craftsman mao",
+   "to": "craftsman mao",
+   "port": false,
+   "horseless": false
+  },
+  "ntusi_communities": {
+   "from": "comfortable mao",
+   "to": "comfortable mao",
+   "port": true,
+   "horseless": false
+  },
+  "haida_communities": {
+   "from": "sailor mao",
+   "to": "sailor mao",
+   "port": true,
+   "horseless": true
+  },
+  "musqueam_communities": {
+   "from": "trader mao",
+   "to": "comfortable mao",
+   "port": true,
+   "horseless": true
+  },
+  "aztalan_communities": {
+   "from": "fortified mao",
+   "to": "fortified mao",
+   "port": true,
+   "horseless": true
+  },
+  "guayabo_communities": {
+   "from": "trader mao",
+   "to": "craftsman mao",
+   "port": true,
+   "horseless": true
+  },
+  "upper_xingu_communities": {
+   "from": "comfortable mao",
+   "to": "comfortable mao",
+   "port": false,
+   "horseless": true
+  }
+ },
+ "map_read": {
+  "regions": "bef23e99f2910304015daf82bae8206e1273be91c3d36a90a5d075029e016106",
+  "map_regions": "c852610b877af5ee7b0550926a74cf9a1b74e587ba1036e1233877f5e68bbbec"
+ },
+ "batch6_designs": {
+  "upemba_communities": {
+   "type": "highland_defender",
+   "tag": "steadfast",
+   "label": "asc_dlva_upemba_communities",
+   "rivals": [],
+   "partners": []
+  },
+  "igbo_ukwu_communities": {
+   "type": "trade_republic",
+   "tag": "neutral",
+   "label": "asc_dlva_igbo_ukwu_communities",
+   "rivals": [],
+   "partners": [
+    "benin",
+    "ife"
+   ]
+  },
+  "ntusi_communities": {
+   "type": "highland_defender",
+   "tag": "steadfast",
+   "label": "asc_dlva_ntusi_communities",
+   "rivals": [],
+   "partners": []
+  },
+  "mowachaht_yuquot": {
+   "type": "community",
+   "tag": "neutral",
+   "label": "asc_dlva_mowachaht_yuquot",
+   "rivals": [],
+   "partners": [
+    "haida_communities",
+    "musqueam_communities"
+   ]
+  },
+  "haida_communities": {
+   "type": "community",
+   "tag": "neutral",
+   "label": "asc_dlva_haida_communities",
+   "rivals": [],
+   "partners": [
+    "mowachaht_yuquot",
+    "musqueam_communities"
+   ]
+  },
+  "musqueam_communities": {
+   "type": "community",
+   "tag": "neutral",
+   "label": "asc_dlva_musqueam_communities",
+   "rivals": [],
+   "partners": [
+    "haida_communities",
+    "mowachaht_yuquot"
+   ]
+  },
+  "aztalan_communities": {
+   "type": "community",
+   "tag": "neutral",
+   "label": "asc_dlva_aztalan_communities",
+   "rivals": [],
+   "partners": [
+    "cahokia",
+    "upper_mississippi_communities"
+   ]
+  },
+  "guayabo_communities": {
+   "type": "trade_republic",
+   "tag": "neutral",
+   "label": "asc_dlva_guayabo_communities",
+   "rivals": [],
+   "partners": []
+  },
+  "upper_xingu_communities": {
+   "type": "community",
+   "tag": "neutral",
+   "label": "asc_dlva_upper_xingu_communities",
+   "rivals": [],
+   "partners": []
+  }
+ },
+ "batch4_headers": {
+  "savoy": "fortified caesar",
+  "montferrat": "fortified caesar",
+  "brandenburg": "bureaucrat caesar",
+  "champagne": "bureaucrat napoleon",
+  "burgundy": "bureaucrat napoleon",
+  "chimor": "trader mao",
+  "wanka": "trader mao",
+  "cajamarca": "trader mao",
+  "new_spain": "balanced smith",
+  "peru": "balanced smith",
+  "new_granada": "balanced smith",
+  "north_america_colony": "balanced smith",
+  "west_indies_colony": "balanced smith",
+  "brazil_colony": "balanced smith",
+  "usa": "balanced smith",
+  "mexico": "balanced smith",
+  "gran_colombia": "balanced smith",
+  "central_america": "balanced smith",
+  "brazil": "balanced smith",
+  "haiti": "balanced smith",
+  "upemba_communities": "comfortable mao",
+  "igbo_ukwu_communities": "craftsman mao",
+  "ntusi_communities": "comfortable mao",
+  "mowachaht_yuquot": "sailor mao",
+  "haida_communities": "sailor mao",
+  "musqueam_communities": "comfortable mao",
+  "aztalan_communities": "fortified mao",
+  "guayabo_communities": "craftsman mao",
+  "upper_xingu_communities": "comfortable mao"
+ }
+}

@@ -1,0 +1,484 @@
+--- live/descr_strat.txt
++++ staging/descr_strat.txt
+@@ -4466,6 +4466,50 @@
+ 		type temple_orthodox small_church_o
+ 	}
+ }
++
++settlement
++{
++	level large_town
++	region Split_Province
++
++	year_founded 0
++	population 4500
++	plan_set default_set
++	faction_creator byzantine_empire
++
++	building
++	{
++		type core_building wooden_wall
++	}
++	building
++	{
++		type hinterland_farms farms+1
++	}
++	building
++	{
++		type hinterland_roads roads
++	}
++	building
++	{
++		type market market
++	}
++	building
++	{
++		type barracks town_watch
++	}
++	building
++	{
++		type temple_catholic church
++	}
++	building
++	{
++		type city_hall town_hall
++	}
++	building
++	{
++		type port port
++	}
++}
+ character	Manouil Komnenos, named character, male, leader, age 61, x 2663, y 951
+ traits Factionleader 1 , GoodCommander 8 , Intelligent 2 , TourneyKnight 6 , GoodDiplomacy 8 , Energetic 4 , Cultured 3 , ExpensiveTastes 4 , LoyaltyStarter 1 , ReligionStarter 1
+ army
+@@ -6822,6 +6866,74 @@
+ 		type temple_muslim small_masjid
+ 	}
+ }
++
++settlement
++{
++	level town
++	region Barce_Province
++	year_founded 0
++	population 1600
++	plan_set default_set
++	faction_creator ayyubids
++	building
++	{
++		type core_building wooden_pallisade
++	}
++	building
++	{
++		type hinterland_farms farms
++	}
++	building
++	{
++		type hinterland_roads roads
++	}
++	building
++	{
++		type market corn_exchange
++	}
++	building
++	{
++		type barracks town_watch
++	}
++	building
++	{
++		type temple_muslim small_masjid
++	}
++}
++
++settlement
++{
++	level town
++	region Darnis_Province
++	year_founded 0
++	population 1600
++	plan_set default_set
++	faction_creator ayyubids
++	building
++	{
++		type core_building wooden_pallisade
++	}
++	building
++	{
++		type hinterland_farms farms
++	}
++	building
++	{
++		type hinterland_roads roads
++	}
++	building
++	{
++		type market corn_exchange
++	}
++	building
++	{
++		type barracks town_watch
++	}
++	building
++	{
++		type temple_muslim small_masjid
++	}
++}
+ character	Salah_ad-Din, named character, male, leader, age 42, x 2950, y 842
+ traits Factionleader 1 , GoodCommander 16 , NaturalMilitarySkill 3 , BattleChivalry 10 , StrategyChivalry 8 , PublicFaith 16 , Generous 8 , VictorVirtue 10 , Intelligent 2 , JihadHistory 9 , LoyaltyStarter 1 , ReligionStarter 1
+ army
+@@ -6989,6 +7101,18 @@
+ 
+ character	Abu_Amr_Muhammad, priest, male, age 47, x 3153, y 450
+ traits StrongFaith 1 , CharacterAges 1 , PriestTurnsAlive 2   ; DLVA 2026-12-05 cleric
++
++character	Abu_Kathir, general, male, age 20, x 2730, y 795
++traits GoodCommander 2 , LoyaltyStarter 1 , ReligionStarter 1
++army
++unit		ME Peasants		exp 0 armour 0 weapon_lvl 0
++unit		ME Peasants		exp 0 armour 0 weapon_lvl 0
++
++character	Abu_Ndrah, general, male, age 20, x 2755, y 799
++traits GoodCommander 2 , LoyaltyStarter 1 , ReligionStarter 1
++army
++unit		ME Peasants		exp 0 armour 0 weapon_lvl 0
++unit		ME Peasants		exp 0 armour 0 weapon_lvl 0
+ 
+ character_record	Najm_ad-Din, male, age 80, dead 7, never_a_leader
+ character_record	Khatun, female, age 80, dead 20, never_a_leader
+@@ -10652,6 +10776,42 @@
+ 	}
+ }
+ 
++settlement
++{
++	level town
++	region Iguvium_Province
++
++	year_founded 0
++	population 1600
++	plan_set default_set
++	faction_creator holy_roman_empire
++
++	building
++	{
++		type core_building wooden_pallisade
++	}
++	building
++	{
++		type hinterland_farms farms
++	}
++	building
++	{
++		type hinterland_roads roads
++	}
++	building
++	{
++		type market corn_exchange
++	}
++	building
++	{
++		type barracks town_watch
++	}
++	building
++	{
++		type temple_catholic small_church
++	}
++}
++
+ character	Friedrich Barbarossa, named character, male, leader, age 57, x 2489, y 1046
+ traits Factionleader 1 , GoodCommander 16 , NaturalMilitarySkill 3 , Energetic 8 , VictorVirtue 10 , StrategyDread 2 , Brave 8 , PoliticsSkill 10 , GoodSiegeAttacker 2 , LoyaltyStarter 1 , ReligionStarter 1
+ army
+@@ -11427,49 +11587,6 @@
+ 		type temple_catholic small_church
+ 	}
+ }
+-settlement
+-{
+-	level large_town
+-	region Split_Province
+-
+-	year_founded 0
+-	population 4500
+-	plan_set default_set
+-	faction_creator byzantine_empire
+-
+-	building
+-	{
+-		type core_building wooden_wall
+-	}
+-	building
+-	{
+-		type hinterland_farms farms+1
+-	}
+-	building
+-	{
+-		type hinterland_roads roads
+-	}
+-	building
+-	{
+-		type market market
+-	}
+-	building
+-	{
+-		type barracks town_watch
+-	}
+-	building
+-	{
+-		type temple_catholic church
+-	}
+-	building
+-	{
+-		type city_hall town_hall
+-	}
+-	building
+-	{
+-		type port port
+-	}
+-}
+ 
+ character	Bela Arpad, named character, male, leader, age 32, x 2613, y 1055
+ traits Factionleader 1 , GoodAdministrator 18 , Intelligent 2 , GoodCommander 4 , GoodDiplomacy 4 , Cultured 1 , LoyaltyStarter 1 , ReligionStarter 1
+@@ -11514,7 +11631,7 @@
+ unit		EE Peasants		exp 0 armour 0 weapon_lvl 0
+ unit		EE Peasants		exp 0 armour 0 weapon_lvl 0
+ 
+-character	Barnabas, general, male, age 20, x 2606, y 990
++character	Barnabas, general, male, age 20, x 2588, y 1025
+ traits Austere 4 , LoyaltyStarter 1 , ReligionStarter 1
+ army
+ unit		EE Peasants		exp 0 armour 0 weapon_lvl 0
+@@ -22953,73 +23070,7 @@
+ 
+ 
+ 
+-settlement
+-{
+-	level town
+-	region Darnis_Province
+-	year_founded 0
+-	population 1600
+-	plan_set default_set
+-	faction_creator ayyubids
+-	building
+-	{
+-		type core_building wooden_pallisade
+-	}
+-	building
+-	{
+-		type hinterland_farms farms
+-	}
+-	building
+-	{
+-		type hinterland_roads roads
+-	}
+-	building
+-	{
+-		type market corn_exchange
+-	}
+-	building
+-	{
+-		type barracks town_watch
+-	}
+-	building
+-	{
+-		type temple_muslim small_masjid
+-	}
+-}
+-
+-settlement
+-{
+-	level town
+-	region Barce_Province
+-	year_founded 0
+-	population 1600
+-	plan_set default_set
+-	faction_creator ayyubids
+-	building
+-	{
+-		type core_building wooden_pallisade
+-	}
+-	building
+-	{
+-		type hinterland_farms farms
+-	}
+-	building
+-	{
+-		type hinterland_roads roads
+-	}
+-	building
+-	{
+-		type market corn_exchange
+-	}
+-	building
+-	{
+-		type barracks town_watch
+-	}
+-	building
+-	{
+-		type temple_muslim small_masjid
+-	}
+-}
++
+ 
+ 
+ 
+@@ -23177,41 +23228,6 @@
+ 
+ 
+ 
+-settlement
+-{
+-	level town
+-	region Iguvium_Province
+-
+-	year_founded 0
+-	population 1600
+-	plan_set default_set
+-	faction_creator holy_roman_empire
+-
+-	building
+-	{
+-		type core_building wooden_pallisade
+-	}
+-	building
+-	{
+-		type hinterland_farms farms
+-	}
+-	building
+-	{
+-		type hinterland_roads roads
+-	}
+-	building
+-	{
+-		type market corn_exchange
+-	}
+-	building
+-	{
+-		type barracks town_watch
+-	}
+-	building
+-	{
+-		type temple_catholic small_church
+-	}
+-}
+ settlement
+ {
+ 	level city
+@@ -25594,17 +25610,7 @@
+ army
+ unit		Native Levy Archers		exp 0 armour 0 weapon_lvl 0
+ 
+-character	sub_faction ayyubids, Abu_Ndrah, general, male, age 20, x 2755, y 799
+-traits GoodCommander 2 , LoyaltyStarter 1 , ReligionStarter 1
+-army
+-unit		ME Peasants		exp 0 armour 0 weapon_lvl 0
+-unit		ME Peasants		exp 0 armour 0 weapon_lvl 0
+-
+-character	sub_faction ayyubids, Abu_Kathir, general, male, age 20, x 2730, y 795
+-traits GoodCommander 2 , LoyaltyStarter 1 , ReligionStarter 1
+-army
+-unit		ME Peasants		exp 0 armour 0 weapon_lvl 0
+-unit		ME Peasants		exp 0 armour 0 weapon_lvl 0
++
+ 
+ 
+ 
+@@ -25658,7 +25664,7 @@
+ unit		Peasants		exp 0 armour 0 weapon_lvl 0
+ unit		Peasants		exp 0 armour 0 weapon_lvl 0
+ 
+-character	sub_faction papal_states, Benedictus, general, male, age 30, x 2559, y 976
++character	sub_faction papal_states, Benedictus, general, male, age 30, x 2539, y 977
+ traits GoodCommander 2 , LoyaltyStarter 1 , ReligionStarter 1
+ army
+ unit		Peasants		exp 0 armour 0 weapon_lvl 0
+@@ -32853,6 +32859,40 @@
+ 	}
+ }
+ 
++settlement
++{
++	level large_town
++	region Jiroft_Province
++	year_founded 0
++	population 4500
++	plan_set default_set
++	faction_creator mongols
++	building
++	{
++		type core_building wooden_wall
++	}
++	building
++	{
++		type hinterland_farms farms+1
++	}
++	building
++	{
++		type hinterland_roads roads
++	}
++	building
++	{
++		type market corn_exchange
++	}
++	building
++	{
++		type barracks town_watch
++	}
++	building
++	{
++		type city_hall town_hall
++	}
++}
++
+ character	Turan-Shah ibn_Toghrul, named character, male, leader, age 35, x 3279, y 756
+ traits Factionleader 1 , GoodCommander 2 , BattleChivalry 1 , Gregarious 4 , LoyaltyStarter 1 , ReligionStarter 1
+ army
+@@ -34249,39 +34289,6 @@
+ 		type port port
+ 	}
+ }
+-settlement
+-{
+-	level large_town
+-	region Jiroft_Province
+-	year_founded 0
+-	population 4500
+-	plan_set default_set
+-	faction_creator mongols
+-	building
+-	{
+-		type core_building wooden_wall
+-	}
+-	building
+-	{
+-		type hinterland_farms farms+1
+-	}
+-	building
+-	{
+-		type hinterland_roads roads
+-	}
+-	building
+-	{
+-		type market corn_exchange
+-	}
+-	building
+-	{
+-		type barracks town_watch
+-	}
+-	building
+-	{
+-		type city_hall town_hall
+-	}
+-}
+ 
+ character	Ali Hurmuzi, named character, male, leader, age 40, x 3294, y 700
+ traits Factionleader 1 , GoodCommander 2 , GoodAdministrator 3 , BattleDread 1 , PublicFaith 4 , LoyaltyStarter 1 , ReligionStarter 1
+@@ -34293,7 +34300,7 @@
+ army
+ unit		ME Bodyguard				exp 1 armour 0 weapon_lvl 0
+ 
+-character	Ali Hurmuzi, general, male, age 30, x 3299, y 723
++character	Ali Hurmuzi, general, male, age 30, x 3294, y 702
+ traits StrategyDread 1 , LoyaltyStarter 1 , ReligionStarter 1
+ army
+ unit		ME Bodyguard				exp 1 armour 0 weapon_lvl 0

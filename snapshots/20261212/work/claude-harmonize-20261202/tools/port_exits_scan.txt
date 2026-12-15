@@ -1,0 +1,26 @@
+# ports: each needs a 4-adjacent strict sea tile joined to a body >= MIN; else deepen the cheapest sea path out
+L2, s2, _ = bodies(strict); big = s2 >= MIN; big[0] = False
+for py, px in np.argwhere(k == 0xffffff):
+    nb = [(py + dy, px + dx) for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= py + dy < H and 0 <= px + dx < W]
+    if any(strict[t] and big[L2[t]] for t in nb): continue
+    dist = {}; prev = {}; pq = []
+    for t in nb:
+        if sea[t]: dist[t] = 0 if strict[t] else 1; heapq.heappush(pq, (dist[t], t[0], t[1]))
+    goal = None
+    while pq:
+        d, y, x = heapq.heappop(pq)
+        if d > dist[(y, x)]: continue
+        if strict[y, x] and big[L2[y, x]]: goal = (y, x); break
+        if d > 12: break
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            ny, nx = y + dy, x + dx
+            if 0 <= ny < H and 0 <= nx < W and sea[ny, nx]:
+                nd = d + (0 if strict[ny, nx] else 1)
+                if nd < dist.get((ny, nx), 1e9): dist[(ny, nx)] = nd; prev[(ny, nx)] = (y, x); heapq.heappush(pq, (nd, ny, nx))
+    if goal is None: paths.append({'port': [int(px), int(py)], 'tiles': [], 'unreachable': True}); continue
+    t = goal; tiles = []
+    while True:
+        if not strict[t]: tiles.append(t)
+        if t not in prev: break
+        t = prev[t]
+    paths.append({'port': [int(px), int(py)], 'into': int(s2[L2[goal]]), 'tiles': [[int(x), int(y)] for y, x in tiles]})
