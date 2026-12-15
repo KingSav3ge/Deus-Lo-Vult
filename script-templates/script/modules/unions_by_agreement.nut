@@ -22,7 +22,7 @@
 // M2EX API USED
 //   ::events.on, ::game.runScriptCommand
 //
-// DEPENDS ON / SHARES:  ::dlvaInc (01_event_engine); ::dlva_form_force (formable_nations) and the faction_revival store are used when present
+// DEPENDS ON / SHARES:  ::dlvaInc (01_event_engine); ::dlva_form_force (formable_nations) is used when present
 // ############################################################################
 // ============================================================================
 // Unions by agreement - close allies can join their crowns without a war.

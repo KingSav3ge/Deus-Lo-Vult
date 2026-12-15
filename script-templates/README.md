@@ -29,9 +29,6 @@ The files were renamed for this pack to say what they do. In DLVA's own install 
 | `01_event_engine.nut` | `dlva_01_incidents.nut` |
 | `ai_personalities.nut` | `dlva_ai_reigns.nut` |
 | `ai_army_templates.nut` | `dlva_ai_armies.nut` |
-| `ai_activity_log.nut` | `dlva_ai_watch.nut` |
-| `ai_rebel_push.nut` | `dlva_ai_rebelpush.nut` |
-| `ai_siege_and_invasion_watch.nut` | `dlva_ai_warwatch.nut` |
 | `realm_economy_bb_systems.nut` | `dlva_realm.nut` |
 | `grain_and_famine.nut` | `dlva_grain.nut` |
 | `court_and_crown.nut` | `dlva_crown.nut` |
@@ -69,8 +66,6 @@ The files were renamed for this pack to say what they do. In DLVA's own install 
 | `court_heir_and_council.nut` | `dlva_court.nut` |
 | `realm_ledger.nut` | `dlva_ledger.nut` |
 | `02_options.nut` | `dlva_02_options.nut` |
-| `faction_revival.nut` | `dlva_revival.nut` |
-| `unit_upgrades.nut` | `dlva_upgrades.nut` |
 | `unions_by_agreement.nut` | `dlva_unions.nut` |
 | `realm_tidings_and_last_stands.nut` | `dlva_tidings.nut` |
 | `great_people.nut` | `dlva_people.nut` |
@@ -117,11 +112,8 @@ It does not mean every feature was played through. The templates themselves, wit
 
 | File | What it does | Seen loading in game |
 | --- | --- | --- |
-| `ai_activity_log.nut` | Read-only log of what the campaign AI does each round: towns taken, sieges and their age, idle armies, treasuries, turn times. The next two need it. | not yet (written 14 Dec) |
 | `ai_army_templates.nut` | Per-faction army templates. Each AI turn: pick an active template by personality, steer recruiting via setProductionControllers -> setRecruitBias, add quick templates (relief/levy/raid) when besieged or short, and top up through Settlement.recruitmentOption/queueRecruitmentOption without ever creating free units. | yes; the v5 recruitment change not yet |
 | `ai_personalities.nut` | Living AI personalities: a behaviour vector summed from six layers (base type, world era, ambition, ruler temperament, trait quirks, mood drift) that drives production personas, betrayal tag, agent/region biases (aiTurn) and stance to every faction (calculateLtgd). Switches Faction.aiLabel mid-game. | yes; the Hindu and Buddhist faith family not yet |
-| `ai_rebel_push.nut` | Sends a strong idle AI army at a weak rebel town next door, and the nearest one against rebels in its own land. Starts in dry run: it only logs until you switch it on. | not yet (written 14 Dec) |
-| `ai_siege_and_invasion_watch.nut` | Logs AI sieges that could be ended by assault, and which armies could gather against an invader. Gives no orders. | not yet (written 14 Dec) |
 
 ### Realm, economy and settlements
 
@@ -134,7 +126,6 @@ It does not mean every feature was played through. The templates themselves, wit
 | `realm_economy_bb_systems.nut` | Port of Bulgarian Brigade-style campaign systems to M2EX: inflation, economy score and sector events (switch EDB counters), investments and loans, government/military points that open building gates, defence spending, unit limits, Black Death window, ally sight sharing; with a panel. | yes |
 | `siege_aftermath_and_revolts.nut` | Settlement aftermath on the incidents core: post-siege cards, market reopening, lasting damage, revolt stages, winter quarters. Every change is detected by comparing this quarter with the saved last quarter. | yes |
 | `convoys_mercenaries_border_quarrels.nut` | Convoys for blockaded ports, mercenary arrears, frontier incidents between neighbours, port charters that survive succession only if honoured. | yes |
-| `unit_upgrades.nut` | Veterans standing in a town that can recruit the better unit are re-equipped for gold and chevrons. Regiments can be named. AI realms use the same rules. | loads (14 Dec); features not yet seen |
 
 ### Faith
 
@@ -188,7 +179,6 @@ It does not mean every feature was played through. The templates themselves, wit
 | `technology_spread.nut` | Faction-by-faction technology spread: per-round rolls boosted by homeland, neighbours, war, ports, required buildings; learning a tech grants units per faction (UnitType.setOwnership) and retires others; optional ocean attrition, contact, virgin-soil epidemics, colonial AI. | yes; the ownership read-back too (14 Dec) |
 | `inventions_charters_envoys.nut` | Adoption of known civil techniques town by town, ransom chronicle, overseas venture charters, refugees, foreign delegations. | yes |
 | `prestige_victories.nut` | Prestige victories on top of descr_win_conditions (the engine has no scripted 'you win'): hegemony share of a macro-region, holy cities, faith leadership, trade hubs, imperial crowns, endurance; paid once, trait on the leader, panel. | yes |
-| `faction_revival.nut` | Brings a fallen faction back once: the player restores it as an ally from its old capital, or it rises by itself in a restless town. | loads (14 Dec); features not yet seen |
 | `unions_by_agreement.nut` | Long-standing allies of one faith join their crowns by treaty. Towns, garrisons and lords pass over, and the realm may take a new name. | loads (14 Dec); features not yet seen |
 | `realm_tidings_and_last_stands.nut` | News when a neighbour or ally rises, declines, or has its capital besieged or lost. A beaten AI realm makes one last stand. | loads (14 Dec); features not yet seen |
 | `court_heir_and_council.nut` | Choose your heir, win over the lords or pardon the towns, and hear of new rulers abroad. | not yet (written 14 Dec) |
@@ -221,7 +211,6 @@ It does not mean every feature was played through. The templates themselves, wit
 | --- | --- |
 | `tools/quirrel_pitfalls.py` | Flags `base` as identifier or key, `.find(`, `delete`, `::campaign.`, writes to `UnitType.name`, calls above a local function's definition. |
 | `tools/nut_lint.py` | Bracket balance outside strings/comments, unterminated strings, functions called but not defined. |
-| `tools/build_upgrade_paths.py` | Drafts the PATHS table of `unit_upgrades.nut` from your unit and building files. Read-only. |
 | `tools/freevars.py` | Rough free-variable check (Quirrel refuses unknown names at compile time). It catches `format`, `rand`, `min` and `max` used without a `require`. `--strict` accepts only `println`, `getroottable` and `require` as root names. |
 | `tools/build_from_table.py` | Generate a module's data table from a human-edited pipe table, validated against the live descr_strat and descr_sm_factions, into a `.template.nut` with a `/*DATA*/` marker. |
 | `tools/build_wincond.py` | Build descr_win_conditions.txt for every faction from an override table and the live map (tier defaults, nearby rival capitals, vassal-aware). |
@@ -239,6 +228,12 @@ It does not mean every feature was played through. The templates themselves, wit
 
 ## Changes
 
+**15 December 2026**
+
+- **Removed at the request of the Divide and Conquer team:** `ai_activity_log.nut`, `ai_rebel_push.nut`,
+  `ai_siege_and_invasion_watch.nut`, `faction_revival.nut`, `unit_upgrades.nut` and `tools/build_upgrade_paths.py`, whose
+  features were modelled on Divide and Conquer's, and the two option switches that belonged to them.
+
 **14 December 2026**
 
 - **14 Dec 2026, settlement positions and payments:** `culture_mechanics`, `faith_leaders_and_holy_wars` and `faith_yearly_practices` read
@@ -253,7 +248,7 @@ It does not mean every feature was played through. The templates themselves, wit
 - `technology_spread.nut` now sets one event counter per realm and technique, so building files can gate recruit lines on it (untested in game).
 - New: `court_heir_and_council.nut` and `armies_at_home_and_veteran_names.nut` (untested in game).
 - New: `realm_ledger.nut` and `02_options.nut`; four world scripts now ask `::dlvaOptionOn` before acting (untested in game).
-- New: `faction_revival.nut`, `unit_upgrades.nut`, `unions_by_agreement.nut`, `realm_tidings_and_last_stands.nut`, `tools/build_upgrade_paths.py`
+- New: `unions_by_agreement.nut`, `realm_tidings_and_last_stands.nut`
   (all written from scratch, untested in game).
 - New: `great_people.nut` (written from scratch, untested in game).
 - New: `starting_access.nut`; `succession_guard.nut` can raise a young kinsman as a last resort (both untested in game).
@@ -274,7 +269,6 @@ It does not mean every feature was played through. The templates themselves, wit
 - The faith, culture and military order scripts confirm console commands in the game state before counting them as done, and
   `reformation_and_missions.nut` notices refused script commands. Hinduism and Buddhism were added to the faith and title
   scripts (all untested in game).
-- New: `ai_activity_log.nut`, `ai_rebel_push.nut` and `ai_siege_and_invasion_watch.nut` (untested in game; run only in a mock).
 - `ai_army_templates.nut` (v5): reads each town's recruitment list once a turn, and from the unit pools where a unit is
   locked, so the engine logs fewer ownership warnings. `ai_personalities.nut` (v7.8): Hinduism and Buddhism count as one
   faith family (both untested in game).
