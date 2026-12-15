@@ -13,4 +13,6 @@ To save space, these were removed from the tree. They remain in git history at c
 
 `tools/verify_v8.py` and `tools/repack_v8.py` are legacy tools that still expect `downloads/` at the root.
 
-The loose files in the repository root were left in place, because `tools/verify_current.py` checks each one against a fixed hash manifest (`reports/source36-sync/AUTHORING-INPUTS.json`).
+`root-records/` holds 10 old root records and pointer notes. Five root documents moved to `docs/`: the change log, the 13 November handoff, the geography credits and sources, and the world redraw guide. `reports/source36-sync/AUTHORING-INPUTS.json` records each file's new `repository_path`. Its logical name stays the old root name, so hashes, the package inventory and the logical source view are unchanged. `tools/current_authoring.py` accepts this one-level move only into `docs/` or `archive/root-records/`.
+
+The other root files stay where they are, because tools and tests open them directly by their root path.

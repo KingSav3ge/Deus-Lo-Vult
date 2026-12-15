@@ -74,7 +74,7 @@ Sources and required attribution:
 - [Smithsonian Rincón de la Vieja](https://volcano.si.edu/volcano.cfm?vn=345020).
 
 Global GMTED2010 and SRTM terrain data are courtesy of the U.S. Geological Survey.
-The existing [provider notices](../GEOGRAPHY-SOURCES.md) remain part of the source
+The existing [provider notices](GEOGRAPHY-SOURCES.md) remain part of the source
 distribution. No external media or terrain payload download is needed by this
 consumer.
 
