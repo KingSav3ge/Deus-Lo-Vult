@@ -12,7 +12,7 @@ At 12:34 UTC on 13 November 2026, Ian expressly resumed:
 > Full force development on DLVA
 
 This supersedes the general stop and deferred-work directions in the
-[development stop handoff](../DEVELOPMENT-HANDOFF-20261113.md), including its
+[development stop handoff](DEVELOPMENT-HANDOFF-20261113.md), including its
 statement that the stop supersedes earlier ongoing-development directions.
 That handoff and its inactive packets remain exact historical records, not the
 current authority to stop all development or an instruction to restart old chats.

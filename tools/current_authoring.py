@@ -11,6 +11,8 @@ OWNER60={'schema':'dlva-current-public-owner-context-dispatch/1',
     'source_epoch':'standard_1180_v2_three_owner_mail_prague_tunis622_kairouan620_context_v1',
     'evidence_directory':'validation/current-source36/owner-context-public-v1'}
 OWNER60_RESULT='SOURCE_AND_OWNER_PLACEMENT_CONTEXT_VALID_BETA_HELD'
+# Loose root records may live one level down in these folders; their logical name stays the root name.
+RELOCATED_ROOT_FOLDERS=('docs/','archive/root-records/')
 REGISTRY_LINK_INVERSE='reports/source36-sync/REGISTRY-LINK-IMPORT-INVERSE.json'
 REGISTRY_LINK_INVERSE_PIN={'bytes': 7588, 'sha256': 'c3871322beffba7a52add0d1b3d0ae7b7cb7ee1c716f33407131293ca75aab0a'}
 REGISTRY_LINK_PROTECTED={'tests/test_registry_import.py','tools/import_registry.py'}
@@ -50,8 +52,11 @@ def load(root):
 
 def resolve(root,logical,record):
     wanted=PROFILE+'/'+logical if logical.startswith('data/') else logical
-    require(record['repository_path']==wanted,'Mixed profile/root source mapping: '+logical)
-    raw=path(root,wanted).read_bytes()
+    stored=record['repository_path']
+    moved=('/' not in logical and stored.startswith(RELOCATED_ROOT_FOLDERS)
+        and stored.count('/')==stored.startswith('archive/')+1 and PurePosixPath(stored).name==logical)
+    require(stored==wanted or moved,'Mixed profile/root source mapping: '+logical)
+    raw=path(root,stored).read_bytes()
     require(not raw.startswith(b'version https://git-lfs.github.com/spec/v1\n'),'Required source body is an unresolved LFS pointer: '+wanted)
     require(pin(raw)=={k:record[k] for k in ['bytes','sha256']},'Current source body mismatch: '+logical)
     return raw
