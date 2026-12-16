@@ -1,0 +1,17 @@
+;; This file contains descriptions used for the fonts in the game.
+;; The fonts currently recognised by the game are: tnr, tnr_med, tnr_sml, verdana, verdana_med, verdana_sml, kpl_60
+;;
+;; Format: font <name> <file> <size> [kerned] [key=value ...]
+;; Size = ppem (pixels per em at 72 DPI). Tweak until it looks right or something.
+;; Optional metric overrides: lineheight, ascender, descender, spacing, boundingheight
+
+font	tnr			times.ttf			20	kerned
+font	tnr_med			times.ttf			16	kerned
+font	tnr_sml			times.ttf			12	kerned
+font	verdana_sml		verdana.ttf			10	kerned
+
+font	verdana			kingthings_petrock_light.ttf	21	kerned
+font	verdana_med		kingthings_petrock_light.ttf	16	kerned
+font	kpl_60			kingthings_petrock_light.ttf	60	kerned
+
+;; Labels Redone v2.9 (DLVA build): its fonts are in descr_font_db_ex.txt (the HD interface)

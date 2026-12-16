@@ -1,0 +1,869 @@
+; DLVA 1180 mercenary pools. Built by work\claude-mercs-20261214\mercbuild.py; edit pools.py, not this file.
+
+pool Scotland_Ireland
+	regions Kerry_Province ne_ireland_region Leinster_Province TerraIncognita2_Province Cheruscium_Province Meath_Province Ulster_Province Argyll_Province Moray_Province Caithness_Province Perth_Province Lothian_Province Orcades_Province Shetland_Province
+	unit Galloglaich Mercs		exp 2 cost 1880 replenish 0.03 - 0.06 max 2 initial 0 start_year 1240 end_year 1600
+	unit Irish Kerns Mercs		exp 2 cost 620 replenish 0.05 - 0.10 max 3 initial 1
+	unit Ostmen		exp 2 cost 2360 replenish 0.03 - 0.06 max 2 initial 1 end_year 1260
+	unit Horseboys		exp 2 cost 1600 replenish 0.03 - 0.06 max 1 initial 0 end_year 1500
+	unit Deisi Javelinmen		exp 2 cost 1480 replenish 0.03 - 0.06 max 2 initial 1 end_year 1400
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.01 - 0.02 max 1 initial 0 start_year 1200 end_year 1450
+	unit Mercenary Ribault		exp 2 cost 6370 replenish 0.01 - 0.02 max 1 initial 0 start_year 1340 events { gunpowder_discovered }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1440 events { gunpowder_discovered }
+	unit merc cog		exp 2 cost 1800 replenish 0.01 - 0.02 max 1 initial 0
+	unit merc cog		exp 2 cost 200 replenish 0.15 - 0.35 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Pilgrims		exp 2 cost 35 replenish 0.15 - 0.35 max 4 initial 0 religions { catholic } crusading
+	unit Crusader Sergeants		exp 2 cost 110 replenish 0.15 - 0.35 max 3 initial 0 end_year 1300 religions { catholic } crusading
+	unit Crusader Knights		exp 2 cost 220 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Dismounted Crusader Knights		exp 2 cost 170 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+
+pool England_Wales
+	regions Lancashire_Province Monaoeda_Province Gwynedd_Province Devon_Province Powys_Province Cumberland_Province Cheshire_Province Gloucestershire_Province England_Province Yorkshire_Province Hampshire_Province Lincoln_Alt_Province London_Province Essex_Province Kent_Province Norfolk_Province
+	unit Welsh Longbowmen Mercs		exp 2 cost 1840 replenish 0.03 - 0.06 max 2 initial 1 end_year 1520
+	unit Welsh Spearmen Mercs		exp 2 cost 1350 replenish 0.03 - 0.06 max 2 initial 1 end_year 1400
+	unit Gwent Raiders		exp 2 cost 1780 replenish 0.03 - 0.06 max 1 initial 1 end_year 1350
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.03 - 0.06 max 2 initial 1 end_year 1420
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.03 - 0.06 max 2 initial 1 end_year 1400
+	unit Mercenary Pavise Crossbowmen		exp 2 cost 1625 replenish 0.03 - 0.06 max 2 initial 0 start_year 1230 end_year 1480
+	unit Mercenary Knights		exp 2 cost 4405 replenish 0.01 - 0.02 max 1 initial 0 start_year 1337 end_year 1520 religions { catholic orthodox }
+	unit Free Company Men at Arms		exp 2 cost 2620 replenish 0.01 - 0.02 max 1 initial 0 start_year 1360 end_year 1480
+	unit Mercenary Ribault		exp 2 cost 6370 replenish 0.01 - 0.02 max 1 initial 0 start_year 1340 events { gunpowder_discovered }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1440 events { gunpowder_discovered }
+	unit merc cog		exp 2 cost 1800 replenish 0.01 - 0.02 max 1 initial 0
+	unit merc cog		exp 2 cost 200 replenish 0.15 - 0.35 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Pilgrims		exp 2 cost 35 replenish 0.15 - 0.35 max 4 initial 0 religions { catholic } crusading
+	unit Crusader Sergeants		exp 2 cost 110 replenish 0.15 - 0.35 max 3 initial 0 end_year 1300 religions { catholic } crusading
+	unit Crusader Knights		exp 2 cost 220 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Dismounted Crusader Knights		exp 2 cost 170 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+
+pool Iceland_Norse
+	regions DLVA8_Paamiut_Coast_Region DLVA8_Eiriksfjord_District_Region DLVA8_Cape_Farewell_Coast_Region Islanda_Province
+	unit Ostmen		exp 2 cost 2360 replenish 0.01 - 0.02 max 1 initial 1 end_year 1300
+	unit merc cog		exp 2 cost 1800 replenish 0.01 - 0.02 max 1 initial 0
+
+pool Scandinavia
+	regions Hordaland_Province Agder_Province Eudosium_Province DLVA8_EA_Northern_Scandinavia_09_Region Fyn_Province Vastergotland_Province Daucionum_Province Hedmark_Province Sjaelland_Province Lund_Province Levonium_Province DLVA8_EA_Northern_Scandinavia_13_Region Bornholm_Province Ostergotland_Province Smaland_Province Uppland_Province DLVA8_EA_Northern_Scandinavia_06_Region
+	unit Ostmen		exp 2 cost 2360 replenish 0.03 - 0.06 max 2 initial 1 end_year 1260
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.03 - 0.06 max 2 initial 1 end_year 1420
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.03 - 0.06 max 2 initial 1 end_year 1400
+	unit Mercenary Pavise Crossbowmen		exp 2 cost 1625 replenish 0.03 - 0.06 max 2 initial 0 start_year 1230 end_year 1480
+	unit Mercenary German Knights		exp 2 cost 3960 replenish 0.01 - 0.02 max 1 initial 0 start_year 1320 end_year 1530 religions { catholic orthodox }
+	unit Dismounted Mercenary German Knights		exp 2 cost 1650 replenish 0.01 - 0.02 max 1 initial 0 start_year 1320 end_year 1530 religions { catholic orthodox }
+	unit Landschneckt Pikemen		exp 2 cost 3460 replenish 0.03 - 0.06 max 2 initial 0 start_year 1490
+	unit Mercenary Ribault		exp 2 cost 6370 replenish 0.01 - 0.02 max 1 initial 0 start_year 1340 events { gunpowder_discovered }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1440 events { gunpowder_discovered }
+	unit merc cog		exp 2 cost 1800 replenish 0.01 - 0.02 max 1 initial 0
+	unit merc cog		exp 2 cost 200 replenish 0.15 - 0.35 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Pilgrims		exp 2 cost 35 replenish 0.15 - 0.35 max 4 initial 0 religions { catholic } crusading
+	unit Crusader Sergeants		exp 2 cost 110 replenish 0.15 - 0.35 max 3 initial 0 end_year 1300 religions { catholic } crusading
+	unit Crusader Knights		exp 2 cost 220 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Dismounted Crusader Knights		exp 2 cost 170 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+
+pool Finland_Karelia
+	regions Minsk_Province Viken_Province DLVA8_EA_Northern_Scandinavia_05_Region DLVA8_EA_Finland_Karelia_09_Region DLVA8_EA_Finland_Karelia_04_Region DLVA8_EA_Northern_Russia_06_Region
+	unit Estonian Rebels		exp 2 cost 1480 replenish 0.03 - 0.06 max 1 initial 1 end_year 1400
+	unit Baltic Archers		exp 2 cost 1150 replenish 0.03 - 0.06 max 2 initial 1 end_year 1500
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.01 - 0.02 max 1 initial 0 start_year 1250 end_year 1500
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.01 - 0.02 max 1 initial 0 start_year 1480 events { gunpowder_discovered }
+
+pool Baltic
+	regions Gepidae_Kome_Province Region_316_province Kaunas_Province Vilnius_Province Grodno_Province Region_269_province Tartu_Province Narva_Province
+	unit Baltic Archers		exp 2 cost 1150 replenish 0.05 - 0.10 max 2 initial 1 end_year 1500
+	unit Sudovian Tribesmen		exp 2 cost 1260 replenish 0.03 - 0.06 max 2 initial 1 end_year 1290
+	unit Samogitian Axemen		exp 2 cost 4000 replenish 0.03 - 0.06 max 1 initial 1 end_year 1420
+	unit Dzukijan Horsemen		exp 2 cost 1600 replenish 0.03 - 0.06 max 2 initial 1 end_year 1500
+	unit Estonian Rebels		exp 2 cost 1480 replenish 0.03 - 0.06 max 1 initial 1 end_year 1400
+	unit Livonian Auxiliaries		exp 2 cost 1080 replenish 0.03 - 0.06 max 2 initial 0 start_year 1200 end_year 1560
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.03 - 0.06 max 1 initial 0 start_year 1200 end_year 1480
+	unit Mercenary German Knights		exp 2 cost 3960 replenish 0.01 - 0.02 max 1 initial 0 start_year 1320 end_year 1530 religions { catholic orthodox }
+	unit Landschneckt Pikemen		exp 2 cost 3460 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490
+	unit Mercenary Ribault		exp 2 cost 6370 replenish 0.01 - 0.02 max 1 initial 0 start_year 1340 events { gunpowder_discovered }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1440 events { gunpowder_discovered }
+	unit merc cog		exp 2 cost 1800 replenish 0.01 - 0.02 max 1 initial 0
+	unit merc cog		exp 2 cost 200 replenish 0.15 - 0.35 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Pilgrims		exp 2 cost 35 replenish 0.15 - 0.35 max 4 initial 0 religions { catholic } crusading
+	unit Crusader Sergeants		exp 2 cost 110 replenish 0.15 - 0.35 max 3 initial 0 end_year 1300 religions { catholic } crusading
+	unit Crusader Knights		exp 2 cost 220 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Dismounted Crusader Knights		exp 2 cost 170 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+
+pool Low_Countries
+	regions Flanders_Province Brabant_Province Hainaut_Province France_Province New_Province19 New_Province20 Groningen_Province Asciburgium_Province
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.03 - 0.06 max 2 initial 1 end_year 1420
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.03 - 0.06 max 2 initial 1 end_year 1400
+	unit Mercenary Pavise Crossbowmen		exp 2 cost 1625 replenish 0.03 - 0.06 max 2 initial 0 start_year 1230 end_year 1480
+	unit Flemish Pikemen Mercs		exp 2 cost 2850 replenish 0.03 - 0.06 max 2 initial 0 start_year 1290 end_year 1500
+	unit Mercenary Frankish Knights		exp 2 cost 3650 replenish 0.01 - 0.02 max 1 initial 1 end_year 1300 religions { catholic orthodox }
+	unit Dismounted Frankish Knights		exp 2 cost 3556 replenish 0.01 - 0.02 max 1 initial 0 end_year 1300 religions { catholic orthodox }
+	unit Mercenary Knights		exp 2 cost 4405 replenish 0.01 - 0.02 max 1 initial 0 start_year 1320 end_year 1520 religions { catholic orthodox }
+	unit Landschneckt Pikemen		exp 2 cost 3460 replenish 0.03 - 0.06 max 2 initial 0 start_year 1487
+	unit Mercenary Ribault		exp 2 cost 6370 replenish 0.01 - 0.02 max 1 initial 0 start_year 1340 events { gunpowder_discovered }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1440 events { gunpowder_discovered }
+	unit merc cog		exp 2 cost 1800 replenish 0.01 - 0.02 max 1 initial 0
+	unit merc cog		exp 2 cost 200 replenish 0.15 - 0.35 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Pilgrims		exp 2 cost 35 replenish 0.15 - 0.35 max 4 initial 0 religions { catholic } crusading
+	unit Crusader Sergeants		exp 2 cost 110 replenish 0.15 - 0.35 max 3 initial 0 end_year 1300 religions { catholic } crusading
+	unit Crusader Knights		exp 2 cost 220 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Dismounted Crusader Knights		exp 2 cost 170 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+
+pool Northern_Germany
+	regions Nijmegen_Province Bremen_Province Hamburg_Province Hanover_Province Kiel_Province Tulisurgium_Province Luneburg_Province Mersovium_Province Rostock_Province Brandenburg_Province
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.03 - 0.06 max 2 initial 1 end_year 1420
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.03 - 0.06 max 2 initial 1 end_year 1400
+	unit Mercenary Pavise Crossbowmen		exp 2 cost 1625 replenish 0.03 - 0.06 max 2 initial 0 start_year 1230 end_year 1480
+	unit Mercenary Frankish Knights		exp 2 cost 3650 replenish 0.01 - 0.02 max 1 initial 0 end_year 1300 religions { catholic orthodox }
+	unit Mercenary German Knights		exp 2 cost 3960 replenish 0.03 - 0.06 max 1 initial 0 start_year 1300 end_year 1530 religions { catholic orthodox }
+	unit Dismounted Mercenary German Knights		exp 2 cost 1650 replenish 0.03 - 0.06 max 1 initial 0 start_year 1300 end_year 1530 religions { catholic orthodox }
+	unit Landschneckt Pikemen		exp 2 cost 3460 replenish 0.03 - 0.06 max 3 initial 0 start_year 1487
+	unit Flagellants		exp 2 cost 90 replenish 0.15 - 0.35 max 3 initial 0 start_year 1260 end_year 1370 religions { catholic } crusading
+	unit Mercenary Ribault		exp 2 cost 6370 replenish 0.01 - 0.02 max 1 initial 0 start_year 1340 events { gunpowder_discovered }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1440 events { gunpowder_discovered }
+	unit merc cog		exp 2 cost 1800 replenish 0.01 - 0.02 max 1 initial 0
+	unit merc cog		exp 2 cost 200 replenish 0.15 - 0.35 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Pilgrims		exp 2 cost 35 replenish 0.15 - 0.35 max 4 initial 0 religions { catholic } crusading
+	unit Crusader Sergeants		exp 2 cost 110 replenish 0.15 - 0.35 max 3 initial 0 end_year 1300 religions { catholic } crusading
+	unit Crusader Knights		exp 2 cost 220 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Dismounted Crusader Knights		exp 2 cost 170 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+
+pool Southern_Germany
+	regions Trier_Province Strasbourg_Province Mainz_Province Worms_Province Frankfurt_Province Stuttgart_Province Kassel_Province Wurzburg_Province Devona_Gaul_Province Erfurt_Province Durovigutum_Province Passau_Province Salzburg_Province Aregelia_Province Coridorgis_Province Plzen_Province Klagenfurt_Province Linz_Province
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.03 - 0.06 max 2 initial 1 end_year 1420
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.03 - 0.06 max 2 initial 1 end_year 1400
+	unit Mercenary Pavise Crossbowmen		exp 2 cost 1625 replenish 0.03 - 0.06 max 2 initial 0 start_year 1230 end_year 1480
+	unit Mercenary Frankish Knights		exp 2 cost 3650 replenish 0.01 - 0.02 max 1 initial 1 end_year 1300 religions { catholic orthodox }
+	unit Mercenary German Knights		exp 2 cost 3960 replenish 0.03 - 0.06 max 2 initial 0 start_year 1300 end_year 1530 religions { catholic orthodox }
+	unit Dismounted Mercenary German Knights		exp 2 cost 1650 replenish 0.03 - 0.06 max 2 initial 0 start_year 1300 end_year 1530 religions { catholic orthodox }
+	unit Landschneckt Pikemen		exp 2 cost 3460 replenish 0.05 - 0.10 max 3 initial 0 start_year 1487
+	unit Flagellants		exp 2 cost 90 replenish 0.15 - 0.35 max 4 initial 0 start_year 1260 end_year 1370 religions { catholic } crusading
+	unit Mercenary Ribault		exp 2 cost 6370 replenish 0.01 - 0.02 max 1 initial 0 start_year 1340 events { gunpowder_discovered }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1440 events { gunpowder_discovered }
+	unit Pilgrims		exp 2 cost 35 replenish 0.15 - 0.35 max 4 initial 0 religions { catholic } crusading
+	unit Crusader Sergeants		exp 2 cost 110 replenish 0.15 - 0.35 max 3 initial 0 end_year 1300 religions { catholic } crusading
+	unit Crusader Knights		exp 2 cost 220 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Dismounted Crusader Knights		exp 2 cost 170 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+
+pool Alps_Burgundy
+	regions Charolais_Province Lyonnais_Province Burgundy_Province Franche_Comte_Province Zurich_Province Chur_Province
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.03 - 0.06 max 2 initial 1 end_year 1420
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.03 - 0.06 max 2 initial 1 end_year 1400
+	unit Mercenary Pavise Crossbowmen		exp 2 cost 1625 replenish 0.03 - 0.06 max 2 initial 0 start_year 1230 end_year 1480
+	unit Mercenary Frankish Knights		exp 2 cost 3650 replenish 0.01 - 0.02 max 1 initial 1 end_year 1300 religions { catholic orthodox }
+	unit Swiss Pikemen Mercs		exp 2 cost 3430 replenish 0.03 - 0.06 max 3 initial 0 start_year 1380 end_year 1600
+	unit Free Company Men at Arms		exp 2 cost 2620 replenish 0.03 - 0.06 max 1 initial 0 start_year 1360 end_year 1480
+	unit Free Company Longbowmen		exp 2 cost 1245 replenish 0.03 - 0.06 max 1 initial 0 start_year 1360 end_year 1480
+	unit Landschneckt Pikemen		exp 2 cost 3460 replenish 0.03 - 0.06 max 2 initial 0 start_year 1490
+	unit Mercenary Monster Ribault		exp 2 cost 8500 replenish 0.01 - 0.02 max 1 initial 0 start_year 1430 end_year 1600 events { gunpowder_discovered }
+	unit Mercenary Ribault		exp 2 cost 6370 replenish 0.01 - 0.02 max 1 initial 0 start_year 1340 events { gunpowder_discovered }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1440 events { gunpowder_discovered }
+	unit Pilgrims		exp 2 cost 35 replenish 0.15 - 0.35 max 4 initial 0 religions { catholic } crusading
+	unit Crusader Sergeants		exp 2 cost 110 replenish 0.15 - 0.35 max 3 initial 0 end_year 1300 religions { catholic } crusading
+	unit Crusader Knights		exp 2 cost 220 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Dismounted Crusader Knights		exp 2 cost 170 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+
+pool France_1
+	regions Cornouaille_Leon_Province Brittany_Province Maine_Province Saintonge_Province Gascony_Province Lower_Normandy_Province Suidinum_Province Poitou_Province Normandy_Province New_Province10 Toulouse_Province Chartres_Province
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.03 - 0.06 max 2 initial 1 end_year 1420
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.03 - 0.06 max 2 initial 1 end_year 1400
+	unit Mercenary Pavise Crossbowmen		exp 2 cost 1625 replenish 0.03 - 0.06 max 2 initial 0 start_year 1230 end_year 1480
+	unit Mercenary Frankish Knights		exp 2 cost 3650 replenish 0.03 - 0.06 max 1 initial 1 end_year 1300 religions { catholic orthodox }
+	unit Dismounted Frankish Knights		exp 2 cost 3556 replenish 0.03 - 0.06 max 1 initial 1 end_year 1300 religions { catholic orthodox }
+	unit Mercenary Knights		exp 2 cost 4405 replenish 0.01 - 0.02 max 1 initial 0 start_year 1320 end_year 1520 religions { catholic orthodox }
+	unit Dismounted Mercenary Knights		exp 2 cost 1604 replenish 0.01 - 0.02 max 1 initial 0 start_year 1320 end_year 1520 religions { catholic orthodox }
+	unit Free Company Men at Arms		exp 2 cost 2620 replenish 0.03 - 0.06 max 2 initial 0 start_year 1356 end_year 1480
+	unit Free Company Longbowmen		exp 2 cost 1245 replenish 0.03 - 0.06 max 2 initial 0 start_year 1356 end_year 1460
+	unit Swiss Pikemen Mercs		exp 2 cost 3430 replenish 0.03 - 0.06 max 2 initial 0 start_year 1474 end_year 1620
+	unit Mercenary Ribault		exp 2 cost 6370 replenish 0.01 - 0.02 max 1 initial 0 start_year 1340 events { gunpowder_discovered }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1440 events { gunpowder_discovered }
+	unit merc cog		exp 2 cost 1800 replenish 0.01 - 0.02 max 1 initial 0
+	unit merc cog		exp 2 cost 200 replenish 0.15 - 0.35 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Pilgrims		exp 2 cost 35 replenish 0.15 - 0.35 max 4 initial 0 religions { catholic } crusading
+	unit Crusader Sergeants		exp 2 cost 110 replenish 0.15 - 0.35 max 3 initial 0 end_year 1300 religions { catholic } crusading
+	unit Crusader Knights		exp 2 cost 220 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Dismounted Crusader Knights		exp 2 cost 170 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+
+pool France_2
+	regions Berry_Province Ile_de_France_Province New_Province13 Auvergne_Province Nivernais_Province Septimania_Province Languedoc_Province Champagne_Province Naix_Province Agde_Province Marseille_Province Metz_Province Sisteron_Province
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.03 - 0.06 max 2 initial 1 end_year 1420
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.03 - 0.06 max 2 initial 1 end_year 1400
+	unit Mercenary Pavise Crossbowmen		exp 2 cost 1625 replenish 0.03 - 0.06 max 2 initial 0 start_year 1230 end_year 1480
+	unit Mercenary Frankish Knights		exp 2 cost 3650 replenish 0.03 - 0.06 max 1 initial 1 end_year 1300 religions { catholic orthodox }
+	unit Dismounted Frankish Knights		exp 2 cost 3556 replenish 0.03 - 0.06 max 1 initial 1 end_year 1300 religions { catholic orthodox }
+	unit Mercenary Knights		exp 2 cost 4405 replenish 0.01 - 0.02 max 1 initial 0 start_year 1320 end_year 1520 religions { catholic orthodox }
+	unit Dismounted Mercenary Knights		exp 2 cost 1604 replenish 0.01 - 0.02 max 1 initial 0 start_year 1320 end_year 1520 religions { catholic orthodox }
+	unit Free Company Men at Arms		exp 2 cost 2620 replenish 0.03 - 0.06 max 2 initial 0 start_year 1356 end_year 1480
+	unit Free Company Longbowmen		exp 2 cost 1245 replenish 0.03 - 0.06 max 2 initial 0 start_year 1356 end_year 1460
+	unit Swiss Pikemen Mercs		exp 2 cost 3430 replenish 0.03 - 0.06 max 2 initial 0 start_year 1474 end_year 1620
+	unit Mercenary Ribault		exp 2 cost 6370 replenish 0.01 - 0.02 max 1 initial 0 start_year 1340 events { gunpowder_discovered }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1440 events { gunpowder_discovered }
+	unit merc cog		exp 2 cost 1800 replenish 0.01 - 0.02 max 1 initial 0
+	unit merc cog		exp 2 cost 200 replenish 0.15 - 0.35 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Pilgrims		exp 2 cost 35 replenish 0.15 - 0.35 max 4 initial 0 religions { catholic } crusading
+	unit Crusader Sergeants		exp 2 cost 110 replenish 0.15 - 0.35 max 3 initial 0 end_year 1300 religions { catholic } crusading
+	unit Crusader Knights		exp 2 cost 220 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Dismounted Crusader Knights		exp 2 cost 170 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+
+pool Christian_Iberia
+	regions Azores Madeira_Province Braga_Province Corunna_Province Coimbra_Province Nemetobriga_Province Oviedo_Province Leon_Province Burgos_Province Vitoria_Province Segida_Province Soria_Province Pamplona_Province Zaragoza_Province Teruel_Province Huesca_Province Barcelona_Province
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.03 - 0.06 max 2 initial 1 end_year 1420
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.03 - 0.06 max 2 initial 1 end_year 1400
+	unit Mercenary Pavise Crossbowmen		exp 2 cost 1625 replenish 0.03 - 0.06 max 2 initial 0 start_year 1230 end_year 1480
+	unit Mercenary Frankish Knights		exp 2 cost 3650 replenish 0.01 - 0.02 max 1 initial 0 end_year 1300 religions { catholic orthodox }
+	unit Mercenary Knights		exp 2 cost 4405 replenish 0.01 - 0.02 max 1 initial 0 start_year 1320 end_year 1520 religions { catholic orthodox }
+	unit Catalans		exp 2 cost 2200 replenish 0.03 - 0.06 max 2 initial 0 start_year 1230 end_year 1420
+	unit Free Company Men at Arms		exp 2 cost 2620 replenish 0.01 - 0.02 max 1 initial 0 start_year 1365 end_year 1400
+	unit Mercenary Ribault		exp 2 cost 6370 replenish 0.01 - 0.02 max 1 initial 0 start_year 1340 events { gunpowder_discovered }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1440 events { gunpowder_discovered }
+	unit merc galley		exp 2 cost 3960 replenish 0.01 - 0.02 max 1 initial 0
+	unit merc galley		exp 2 cost 200 replenish 0.15 - 0.35 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Pilgrims		exp 2 cost 35 replenish 0.15 - 0.35 max 4 initial 0 religions { catholic } crusading
+	unit Crusader Sergeants		exp 2 cost 110 replenish 0.15 - 0.35 max 3 initial 0 end_year 1300 religions { catholic } crusading
+	unit Crusader Knights		exp 2 cost 220 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Dismounted Crusader Knights		exp 2 cost 170 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+
+pool Al_Andalus
+	regions Lisbon_Province Evora_Province Badajoz_Province Seville_Province Cordoba_Province Malaga_Province Toledo_Province Granada_Province Ciudad_Real_Province Jaen_Province Almeria_Province Cartagena_Province Alicante_Province Valencia_Province Ibiza_Province Palma_Province Mahon_Province
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.03 - 0.06 max 2 initial 1 end_year 1420
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.03 - 0.06 max 2 initial 1 end_year 1450
+	unit Catalans		exp 2 cost 2200 replenish 0.03 - 0.06 max 1 initial 0 start_year 1230 end_year 1420
+	unit Zenata Horsemen		exp 2 cost 1530 replenish 0.05 - 0.10 max 2 initial 1 end_year 1500
+	unit Berber Javelinmen		exp 2 cost 1340 replenish 0.05 - 0.10 max 2 initial 1 end_year 1500
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 1 initial 0 start_year 1460 events { gunpowder_discovered }
+	unit Mercenary Ribault		exp 2 cost 6370 replenish 0.01 - 0.02 max 1 initial 0 start_year 1340 events { gunpowder_discovered }
+	unit merc galley		exp 2 cost 3960 replenish 0.01 - 0.02 max 1 initial 0
+	unit merc galley		exp 2 cost 200 replenish 0.15 - 0.35 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Pilgrims		exp 2 cost 35 replenish 0.15 - 0.35 max 4 initial 0 religions { catholic } crusading
+	unit Crusader Sergeants		exp 2 cost 110 replenish 0.15 - 0.35 max 3 initial 0 end_year 1300 religions { catholic } crusading
+	unit Crusader Knights		exp 2 cost 220 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Dismounted Crusader Knights		exp 2 cost 170 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Ghazis		exp 2 cost 100 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+	unit Mutatawwi'a		exp 2 cost 60 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+
+pool Northern_Italy
+	regions Nice_Province Turin_Province Montferrat_Province Genoa_Province Milan_Province Brescia_Province Elba_Province Pisa_Province Bologna_Province Cosa_Province Siena_Province Trent_Province Florence_Province Padua_Province Venice_Province Rome_Province Rimini_Province Iguvium_Province Ancona_Province Trieste_Province
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.03 - 0.06 max 2 initial 1 end_year 1420
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.03 - 0.06 max 2 initial 1 end_year 1400
+	unit Mercenary Pavise Crossbowmen		exp 2 cost 1625 replenish 0.03 - 0.06 max 2 initial 0 start_year 1230 end_year 1480
+	unit Condottieri		exp 2 cost 3615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1300 end_year 1560 religions { catholic orthodox }
+	unit Mercenary Frankish Knights		exp 2 cost 3650 replenish 0.01 - 0.02 max 1 initial 0 end_year 1300 religions { catholic orthodox }
+	unit Mercenary German Knights		exp 2 cost 3960 replenish 0.03 - 0.06 max 1 initial 0 start_year 1300 end_year 1420 religions { catholic orthodox }
+	unit Free Company Longbowmen		exp 2 cost 1245 replenish 0.03 - 0.06 max 1 initial 0 start_year 1361 end_year 1410
+	unit Free Company Men at Arms		exp 2 cost 2620 replenish 0.03 - 0.06 max 2 initial 0 start_year 1361 end_year 1430
+	unit Swiss Pikemen Mercs		exp 2 cost 3430 replenish 0.03 - 0.06 max 2 initial 0 start_year 1480 end_year 1600
+	unit Landschneckt Pikemen		exp 2 cost 3460 replenish 0.03 - 0.06 max 1 initial 0 start_year 1494
+	unit Albanian Cavalry		exp 2 cost 2700 replenish 0.03 - 0.06 max 1 initial 0 start_year 1440 end_year 1600
+	unit Mercenary Monster Ribault		exp 2 cost 8500 replenish 0.01 - 0.02 max 1 initial 0 start_year 1430 end_year 1600 events { gunpowder_discovered }
+	unit Great Cross		exp 2 cost 300 replenish 0.01 - 0.02 max 1 initial 0 end_year 1300 religions { catholic } crusading
+	unit Religious Fanatics		exp 2 cost 70 replenish 0.15 - 0.35 max 4 initial 0 end_year 1300 religions { catholic } crusading
+	unit Mercenary Ribault		exp 2 cost 6370 replenish 0.01 - 0.02 max 1 initial 0 start_year 1340 events { gunpowder_discovered }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1440 events { gunpowder_discovered }
+	unit merc galley		exp 2 cost 3960 replenish 0.01 - 0.02 max 1 initial 0
+	unit merc galley		exp 2 cost 200 replenish 0.15 - 0.35 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Pilgrims		exp 2 cost 35 replenish 0.15 - 0.35 max 4 initial 0 religions { catholic } crusading
+	unit Crusader Sergeants		exp 2 cost 110 replenish 0.15 - 0.35 max 3 initial 0 end_year 1300 religions { catholic } crusading
+	unit Crusader Knights		exp 2 cost 220 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Dismounted Crusader Knights		exp 2 cost 170 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+
+pool Sicily_South_Italy
+	regions Sassari_Province Ajaccio_Province Tharros_Province Cagliari_Province Palermo_Province Naples_Province Malta_Province Poseidonia_Province Benevento_Province Catana_Province Arubium_Province Messina_Province Cosenza_Province Bari_Province Brindisi_Province
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.03 - 0.06 max 2 initial 1 end_year 1420
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.03 - 0.06 max 2 initial 1 end_year 1400
+	unit Mercenary Pavise Crossbowmen		exp 2 cost 1625 replenish 0.03 - 0.06 max 2 initial 0 start_year 1230 end_year 1480
+	unit Catalans		exp 2 cost 2200 replenish 0.03 - 0.06 max 2 initial 0 start_year 1282 end_year 1420
+	unit Condottieri		exp 2 cost 3615 replenish 0.03 - 0.06 max 1 initial 0 start_year 1320 end_year 1560 religions { catholic orthodox }
+	unit Mercenary Frankish Knights		exp 2 cost 3650 replenish 0.01 - 0.02 max 1 initial 1 end_year 1300 religions { catholic orthodox }
+	unit Mercenary Knights		exp 2 cost 4405 replenish 0.01 - 0.02 max 1 initial 0 start_year 1320 end_year 1520 religions { catholic orthodox }
+	unit Albanian Cavalry		exp 2 cost 2700 replenish 0.03 - 0.06 max 1 initial 0 start_year 1448 end_year 1600
+	unit Great Cross		exp 2 cost 300 replenish 0.01 - 0.02 max 1 initial 0 end_year 1300 religions { catholic } crusading
+	unit Religious Fanatics		exp 2 cost 70 replenish 0.15 - 0.35 max 3 initial 0 end_year 1300 religions { catholic } crusading
+	unit Mercenary Ribault		exp 2 cost 6370 replenish 0.01 - 0.02 max 1 initial 0 start_year 1340 events { gunpowder_discovered }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1440 events { gunpowder_discovered }
+	unit merc galley		exp 2 cost 3960 replenish 0.01 - 0.02 max 1 initial 0
+	unit merc galley		exp 2 cost 200 replenish 0.15 - 0.35 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Pilgrims		exp 2 cost 35 replenish 0.15 - 0.35 max 4 initial 0 religions { catholic } crusading
+	unit Crusader Sergeants		exp 2 cost 110 replenish 0.15 - 0.35 max 3 initial 0 end_year 1300 religions { catholic } crusading
+	unit Crusader Knights		exp 2 cost 220 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Dismounted Crusader Knights		exp 2 cost 170 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+
+pool Serbia_Dalmatia
+	regions Zadar_Province Zagreb_Province Split_Province Serota_Province Mostar_Province Sarajevo_Province Kotor_Province Ras_Province Belgrade_Province Nis_Province
+	unit Slav Mercenaries		exp 2 cost 958 replenish 0.05 - 0.10 max 3 initial 1 end_year 1400
+	unit Balkan Archers		exp 2 cost 1040 replenish 0.05 - 0.10 max 2 initial 1 end_year 1500
+	unit Mercenary Frankish Knights		exp 2 cost 3650 replenish 0.01 - 0.02 max 1 initial 0 end_year 1300 religions { catholic orthodox }
+	unit Serbian Knights		exp 2 cost 5290 replenish 0.01 - 0.02 max 1 initial 0 start_year 1340 end_year 1460 religions { catholic orthodox }
+	unit Albanian Cavalry		exp 2 cost 2700 replenish 0.03 - 0.06 max 2 initial 0 start_year 1400
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.03 - 0.06 max 1 initial 0 start_year 1200 end_year 1480
+	unit Mercenary German Knights		exp 2 cost 3960 replenish 0.01 - 0.02 max 1 initial 0 start_year 1320 end_year 1460 religions { catholic orthodox }
+	unit Mercenary Monster Bombard		exp 2 cost 11000 replenish 0.01 - 0.02 max 1 initial 0 start_year 1440 end_year 1600 events { gunpowder_discovered }
+	unit Akinjis		exp 2 cost 1625 replenish 0.03 - 0.06 max 2 initial 0 start_year 1360 end_year 1600 religions { islam shia ibadi }
+	unit Mercenary Ribault		exp 2 cost 6370 replenish 0.01 - 0.02 max 1 initial 0 start_year 1340 events { gunpowder_discovered }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1440 events { gunpowder_discovered }
+	unit merc galley		exp 2 cost 3960 replenish 0.01 - 0.02 max 1 initial 0
+	unit merc galley		exp 2 cost 200 replenish 0.15 - 0.35 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Pilgrims		exp 2 cost 35 replenish 0.15 - 0.35 max 4 initial 0 religions { catholic } crusading
+	unit Crusader Sergeants		exp 2 cost 110 replenish 0.15 - 0.35 max 3 initial 0 end_year 1300 religions { catholic } crusading
+	unit Crusader Knights		exp 2 cost 220 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Dismounted Crusader Knights		exp 2 cost 170 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+
+pool Hungary_Carpathia
+	regions Gyor_Province Pecs_Province Buda_Province Porolissum_Alt_Province Szeged_Province Debrecen_Province Timisoara_Province Oradea_Province Alba_Iulia_Province Cluj_Province Suceava_Province Iasi_Province
+	unit Slav Mercenaries		exp 2 cost 958 replenish 0.05 - 0.10 max 2 initial 1 end_year 1400
+	unit Cuman Horse Archers		exp 2 cost 2395 replenish 0.03 - 0.06 max 2 initial 1 end_year 1400
+	unit Balkan Archers		exp 2 cost 1040 replenish 0.03 - 0.06 max 1 initial 1 end_year 1500
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.03 - 0.06 max 1 initial 1 end_year 1420
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.03 - 0.06 max 1 initial 0 start_year 1200 end_year 1480
+	unit Mercenary German Knights		exp 2 cost 3960 replenish 0.03 - 0.06 max 1 initial 0 start_year 1320 end_year 1530 religions { catholic orthodox }
+	unit Landschneckt Pikemen		exp 2 cost 3460 replenish 0.03 - 0.06 max 1 initial 0 start_year 1490
+	unit Akinjis		exp 2 cost 1625 replenish 0.03 - 0.06 max 2 initial 0 start_year 1390 end_year 1600 religions { islam shia ibadi }
+	unit Mercenary Ribault		exp 2 cost 6370 replenish 0.01 - 0.02 max 1 initial 0 start_year 1340 events { gunpowder_discovered }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1440 events { gunpowder_discovered }
+	unit Pilgrims		exp 2 cost 35 replenish 0.15 - 0.35 max 4 initial 0 religions { catholic } crusading
+	unit Crusader Sergeants		exp 2 cost 110 replenish 0.15 - 0.35 max 3 initial 0 end_year 1300 religions { catholic } crusading
+	unit Crusader Knights		exp 2 cost 220 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Dismounted Crusader Knights		exp 2 cost 170 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+
+pool Bulgaria_Thrace
+	regions Vidin_Province Sofia_Province Craiova_Province Plovdiv_Province Bucharest_Province Tarnovo_Province Gallipoli_Province Ramidava_Province Adrianople_Province Varna_Province Constantinople_Province
+	unit Bulgarian Brigands Mercs		exp 2 cost 1405 replenish 0.05 - 0.10 max 2 initial 1 end_year 1450
+	unit Balkan Archers		exp 2 cost 1040 replenish 0.05 - 0.10 max 2 initial 1 end_year 1500
+	unit Slav Mercenaries		exp 2 cost 958 replenish 0.03 - 0.06 max 2 initial 1 end_year 1400
+	unit Cuman Horse Archers		exp 2 cost 2395 replenish 0.03 - 0.06 max 2 initial 1 end_year 1330
+	unit Vardariotai		exp 2 cost 1530 replenish 0.03 - 0.06 max 1 initial 1 end_year 1330
+	unit Turkopoles		exp 2 cost 1975 replenish 0.03 - 0.06 max 1 initial 1 end_year 1400 religions { catholic orthodox }
+	unit Catalans		exp 2 cost 2200 replenish 0.01 - 0.02 max 1 initial 0 start_year 1303 end_year 1390
+	unit Turkomans Mercs		exp 2 cost 2125 replenish 0.03 - 0.06 max 1 initial 0 start_year 1300 end_year 1500 religions { islam orthodox shia ibadi }
+	unit Akinjis		exp 2 cost 1625 replenish 0.03 - 0.06 max 3 initial 0 start_year 1354 end_year 1600 religions { islam shia ibadi }
+	unit Mercenary Monster Bombard		exp 2 cost 11000 replenish 0.01 - 0.02 max 1 initial 0 start_year 1440 end_year 1600 events { gunpowder_discovered }
+	unit Mercenary Ribault		exp 2 cost 6370 replenish 0.01 - 0.02 max 1 initial 0 start_year 1340 events { gunpowder_discovered }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1440 events { gunpowder_discovered }
+	unit merc galley		exp 2 cost 3960 replenish 0.01 - 0.02 max 1 initial 0
+	unit merc galley		exp 2 cost 200 replenish 0.15 - 0.35 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Pilgrims		exp 2 cost 35 replenish 0.15 - 0.35 max 4 initial 0 religions { catholic } crusading
+	unit Crusader Sergeants		exp 2 cost 110 replenish 0.15 - 0.35 max 3 initial 0 end_year 1300 religions { catholic } crusading
+	unit Crusader Knights		exp 2 cost 220 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Dismounted Crusader Knights		exp 2 cost 170 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+
+pool Greece_Aegean_1
+	regions Durres_Province Corfu_Province Cephalonia_Province Ohrid_Province Patras_Province Tricca_Province Lamia_Province Mystras_Province Larissa_Province Thessalonica_Province Corinth_Province
+	unit Balkan Archers		exp 2 cost 1040 replenish 0.05 - 0.10 max 2 initial 1 end_year 1500
+	unit Slav Mercenaries		exp 2 cost 958 replenish 0.03 - 0.06 max 1 initial 1 end_year 1350
+	unit Mercenary Frankish Knights		exp 2 cost 3650 replenish 0.01 - 0.02 max 1 initial 1 end_year 1300 religions { catholic orthodox }
+	unit Turkopoles		exp 2 cost 1975 replenish 0.03 - 0.06 max 1 initial 1 end_year 1450 religions { catholic orthodox }
+	unit Catalans		exp 2 cost 2200 replenish 0.03 - 0.06 max 2 initial 0 start_year 1303 end_year 1390
+	unit Albanian Cavalry		exp 2 cost 2700 replenish 0.03 - 0.06 max 2 initial 0 start_year 1380 end_year 1650
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.03 - 0.06 max 1 initial 0 start_year 1204 end_year 1480
+	unit Turkomans Mercs		exp 2 cost 2125 replenish 0.03 - 0.06 max 1 initial 0 start_year 1290 end_year 1500 religions { islam orthodox shia ibadi }
+	unit Mercenary Monster Bombard		exp 2 cost 11000 replenish 0.01 - 0.02 max 1 initial 0 start_year 1440 end_year 1600 events { gunpowder_discovered }
+	unit Mercenary Ribault		exp 2 cost 6370 replenish 0.01 - 0.02 max 1 initial 0 start_year 1340 events { gunpowder_discovered }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1440 events { gunpowder_discovered }
+	unit merc galley		exp 2 cost 3960 replenish 0.01 - 0.02 max 1 initial 0
+	unit merc galley		exp 2 cost 200 replenish 0.15 - 0.35 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Pilgrims		exp 2 cost 35 replenish 0.15 - 0.35 max 4 initial 0 religions { catholic } crusading
+	unit Crusader Sergeants		exp 2 cost 110 replenish 0.15 - 0.35 max 3 initial 0 end_year 1300 religions { catholic } crusading
+	unit Crusader Knights		exp 2 cost 220 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Dismounted Crusader Knights		exp 2 cost 170 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Ghazis		exp 2 cost 100 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+	unit Mutatawwi'a		exp 2 cost 60 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+
+pool Greece_Aegean_2
+	regions Kythera_Province Serres_Province Athens_Province Negroponte_Province Skyros_Province Thasos_Province Candia_Province Naxos_Province Hephaistia_Province Chios_Province Imbros_Province Karpathos_Province
+	unit Balkan Archers		exp 2 cost 1040 replenish 0.05 - 0.10 max 2 initial 1 end_year 1500
+	unit Slav Mercenaries		exp 2 cost 958 replenish 0.03 - 0.06 max 1 initial 1 end_year 1350
+	unit Mercenary Frankish Knights		exp 2 cost 3650 replenish 0.01 - 0.02 max 1 initial 1 end_year 1300 religions { catholic orthodox }
+	unit Turkopoles		exp 2 cost 1975 replenish 0.03 - 0.06 max 1 initial 1 end_year 1450 religions { catholic orthodox }
+	unit Catalans		exp 2 cost 2200 replenish 0.03 - 0.06 max 2 initial 0 start_year 1303 end_year 1390
+	unit Albanian Cavalry		exp 2 cost 2700 replenish 0.03 - 0.06 max 2 initial 0 start_year 1380 end_year 1650
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.03 - 0.06 max 1 initial 0 start_year 1204 end_year 1480
+	unit Turkomans Mercs		exp 2 cost 2125 replenish 0.03 - 0.06 max 1 initial 0 start_year 1290 end_year 1500 religions { islam orthodox shia ibadi }
+	unit Mercenary Monster Bombard		exp 2 cost 11000 replenish 0.01 - 0.02 max 1 initial 0 start_year 1440 end_year 1600 events { gunpowder_discovered }
+	unit Mercenary Ribault		exp 2 cost 6370 replenish 0.01 - 0.02 max 1 initial 0 start_year 1340 events { gunpowder_discovered }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1440 events { gunpowder_discovered }
+	unit merc galley		exp 2 cost 3960 replenish 0.01 - 0.02 max 1 initial 0
+	unit merc galley		exp 2 cost 200 replenish 0.15 - 0.35 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Pilgrims		exp 2 cost 35 replenish 0.15 - 0.35 max 4 initial 0 religions { catholic } crusading
+	unit Crusader Sergeants		exp 2 cost 110 replenish 0.15 - 0.35 max 3 initial 0 end_year 1300 religions { catholic } crusading
+	unit Crusader Knights		exp 2 cost 220 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Dismounted Crusader Knights		exp 2 cost 170 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Ghazis		exp 2 cost 100 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+	unit Mutatawwi'a		exp 2 cost 60 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+
+pool Poland_Bohemia
+	regions Ceske_Budejovice_Province Prague_Province Colancorum_Province Stettin_Province Brno_Province Poznan_Province Wroclaw_Province Ostrava_Province Bydgoszcz_Province Trencin_Province Danzig_Province Calisia_Province Krakow_Province Konigsberg_Province Riga_Province
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.03 - 0.06 max 2 initial 1 end_year 1420
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.03 - 0.06 max 2 initial 1 end_year 1400
+	unit Mercenary Pavise Crossbowmen		exp 2 cost 1625 replenish 0.03 - 0.06 max 2 initial 0 start_year 1230 end_year 1480
+	unit Slav Mercenaries		exp 2 cost 958 replenish 0.03 - 0.06 max 1 initial 1 end_year 1400
+	unit Mercenary Frankish Knights		exp 2 cost 3650 replenish 0.01 - 0.02 max 1 initial 0 end_year 1300 religions { catholic orthodox }
+	unit Mercenary German Knights		exp 2 cost 3960 replenish 0.03 - 0.06 max 1 initial 0 start_year 1320 end_year 1530 religions { catholic orthodox }
+	unit Dismounted Mercenary German Knights		exp 2 cost 1650 replenish 0.03 - 0.06 max 1 initial 0 start_year 1320 end_year 1530 religions { catholic orthodox }
+	unit Landschneckt Pikemen		exp 2 cost 3460 replenish 0.03 - 0.06 max 1 initial 0 start_year 1490
+	unit Flagellants		exp 2 cost 90 replenish 0.15 - 0.35 max 3 initial 0 start_year 1260 end_year 1370 religions { catholic } crusading
+	unit Mercenary Ribault		exp 2 cost 6370 replenish 0.01 - 0.02 max 1 initial 0 start_year 1340 events { gunpowder_discovered }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1440 events { gunpowder_discovered }
+	unit Pilgrims		exp 2 cost 35 replenish 0.15 - 0.35 max 4 initial 0 religions { catholic } crusading
+	unit Crusader Sergeants		exp 2 cost 110 replenish 0.15 - 0.35 max 3 initial 0 end_year 1300 religions { catholic } crusading
+	unit Crusader Knights		exp 2 cost 220 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Dismounted Crusader Knights		exp 2 cost 170 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+
+pool Northern_Rus
+	regions Acibi_Province Pskov_Province Region_320_province Region_328_province Novgorod_Province Savari_Province Hippopodes_Province Carbonium_Province Nasci_Province Gevini_Province Salium_Province Scythian_Camp_Province DLVA8_EA_Northern_Russia_13_Region Arimphaei_Province Agathyrsi_Province Melanchlainopolis_Province Chaenides_Province Boudini_Province
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.03 - 0.06 max 2 initial 1 end_year 1480
+	unit Baltic Archers		exp 2 cost 1150 replenish 0.03 - 0.06 max 1 initial 1 end_year 1450
+	unit Ostmen		exp 2 cost 2360 replenish 0.01 - 0.02 max 1 initial 1 end_year 1240
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.03 - 0.06 max 1 initial 0 start_year 1250 end_year 1480
+	unit Kipchak Tribal Horse Archers		exp 2 cost 3520 replenish 0.03 - 0.06 max 1 initial 0 start_year 1240 end_year 1500
+	unit Mercenary German Knights		exp 2 cost 3960 replenish 0.01 - 0.02 max 1 initial 0 start_year 1350 end_year 1500 religions { catholic orthodox }
+	unit Mercenary Ribault		exp 2 cost 6370 replenish 0.01 - 0.02 max 1 initial 0 start_year 1340 events { gunpowder_discovered }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1440 events { gunpowder_discovered }
+	unit merc cog		exp 2 cost 1800 replenish 0.01 - 0.02 max 1 initial 0
+
+pool Southern_Rus
+	regions Arsonium_Province Region_321_province Bulanes_Province Costobocum_Province Igyllionium_Province Vicus_Venedae_Province Amadoca_Province Gerrhos_Province Stavanium_Province Gelonus_Province Cariscus_Province Ojum_Province Idrae_Province
+	unit Cuman Horse Archers		exp 2 cost 2395 replenish 0.05 - 0.10 max 2 initial 1 end_year 1300
+	unit Alan Light Cavalry		exp 2 cost 1945 replenish 0.03 - 0.06 max 1 initial 1 end_year 1350
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.03 - 0.06 max 2 initial 1 end_year 1480
+	unit Kipchak Tribal Horse Archers		exp 2 cost 3520 replenish 0.03 - 0.06 max 2 initial 1 end_year 1500
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.03 - 0.06 max 1 initial 0 start_year 1300 end_year 1480
+	unit Mercenary Ribault		exp 2 cost 6370 replenish 0.01 - 0.02 max 1 initial 0 start_year 1340 events { gunpowder_discovered }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1440 events { gunpowder_discovered }
+
+pool Pontic_Steppe_1
+	regions Eractum_Province Tulcea_Province Ophioussa_Province Sarbacum_Province Niossum_Province Olbia_Province Kalos_Limen_Province Cercinitis_Province Scythian_Neapolis_Province Scythian_Metropolis_Province Campus_Scythii_Province Panticapaeum_Province
+	unit Cuman Horse Archers		exp 2 cost 2395 replenish 0.05 - 0.10 max 3 initial 1 end_year 1330
+	unit Kipchak Tribal Horse Archers		exp 2 cost 3520 replenish 0.05 - 0.10 max 3 initial 1 end_year 1600
+	unit Alan Light Cavalry		exp 2 cost 1945 replenish 0.03 - 0.06 max 2 initial 1 end_year 1400
+	unit Alan Horse Archers		exp 2 cost 3590 replenish 0.03 - 0.06 max 1 initial 1 end_year 1400
+	unit Circassian Foot		exp 2 cost 1340 replenish 0.03 - 0.06 max 2 initial 1
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.01 - 0.02 max 1 initial 0 start_year 1270 end_year 1475
+	unit Mercenary Ribault		exp 2 cost 6370 replenish 0.01 - 0.02 max 1 initial 0 start_year 1380 events { gunpowder_discovered }
+
+pool Pontic_Steppe_2
+	regions Gorgippia_Province Ophlones_Province Uspe_Province Tanais_Province Corusia_Province Perierbidi_Province Abunis_Province Navaris_Province Olondae_Province Campus_Sarmatae_Province Oudae_Province Coraxi_Province Campus_Sakae_Province
+	unit Cuman Horse Archers		exp 2 cost 2395 replenish 0.05 - 0.10 max 3 initial 1 end_year 1330
+	unit Kipchak Tribal Horse Archers		exp 2 cost 3520 replenish 0.05 - 0.10 max 3 initial 1 end_year 1600
+	unit Alan Light Cavalry		exp 2 cost 1945 replenish 0.03 - 0.06 max 2 initial 1 end_year 1400
+	unit Alan Horse Archers		exp 2 cost 3590 replenish 0.03 - 0.06 max 1 initial 1 end_year 1400
+	unit Circassian Foot		exp 2 cost 1340 replenish 0.03 - 0.06 max 2 initial 1
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.01 - 0.02 max 1 initial 0 start_year 1270 end_year 1475
+	unit Mercenary Ribault		exp 2 cost 6370 replenish 0.01 - 0.02 max 1 initial 0 start_year 1380 events { gunpowder_discovered }
+
+pool Volga_Ural
+	regions Androphagi_Province Iyrkae_Province DLVA8_EA_Eastern_Highland_Fringe_02_Region Borusci_Province DLVA8_EA_Northern_Russia_15_Region Phtheirophagi_Province DLVA8_EA_Eastern_Highland_Fringe_02_Detached_27_Region Jazyges_Province DLVA8_EA_Northern_Russia_08_Region DLVA8_EA_Eastern_Highland_Fringe_01_Region Modocae_Province
+	unit Kipchak Tribal Horse Archers		exp 2 cost 3520 replenish 0.05 - 0.10 max 3 initial 1 end_year 1600
+	unit Cuman Horse Archers		exp 2 cost 2395 replenish 0.03 - 0.06 max 2 initial 1 end_year 1300
+	unit Turkmen Tribesmen		exp 2 cost 2430 replenish 0.03 - 0.06 max 1 initial 1
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.03 - 0.06 max 1 initial 0 end_year 1500
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.01 - 0.02 max 1 initial 0 start_year 1500 events { gunpowder_discovered }
+
+pool Caucasus
+	regions Erzincan_Province Trebizond_Province Diyarbakir_Province Sukhumi_Province Erzurum_Province Kutaisi_Province Manzikert_Province Van_Province Olane_Province Yerevan_Province Tbilisi_Province Nakhchivan_Province Telavi_Province Tabriz_Province Isondae_Province Gelon_Province Derbent_Province Chadacha_Province
+	unit Armenian Cavalry		exp 2 cost 1920 replenish 0.03 - 0.06 max 1 initial 1 end_year 1450
+	unit Armenian Archers		exp 2 cost 1765 replenish 0.05 - 0.10 max 2 initial 1 end_year 1500
+	unit Alan Light Cavalry		exp 2 cost 1945 replenish 0.03 - 0.06 max 2 initial 1 end_year 1450
+	unit Circassian Foot		exp 2 cost 1340 replenish 0.05 - 0.10 max 2 initial 1
+	unit Turkomans Mercs		exp 2 cost 2125 replenish 0.03 - 0.06 max 2 initial 1
+	unit Turkmen Tribesmen		exp 2 cost 2430 replenish 0.03 - 0.06 max 2 initial 1
+	unit Akinjis		exp 2 cost 1625 replenish 0.03 - 0.06 max 2 initial 0 start_year 1400 end_year 1650 religions { islam shia ibadi }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.01 - 0.02 max 1 initial 0 start_year 1500 events { gunpowder_discovered }
+	unit Pilgrims		exp 2 cost 35 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Ghazis		exp 2 cost 100 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+	unit Mutatawwi'a		exp 2 cost 60 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+
+pool Anatolia_1
+	regions Lesbos_Province Adramyttium_Province Samos_Province Izmir_Province Kos_Province Rhodes_Province Magnesia_Province Mudanya_Province Iznik_Province Izmit_Province Eskisehir_Province Antalya_Province Aksehir_Province
+	unit Turkomans Mercs		exp 2 cost 2125 replenish 0.05 - 0.10 max 3 initial 1
+	unit Armenian Archers		exp 2 cost 1765 replenish 0.03 - 0.06 max 2 initial 1 end_year 1400
+	unit Armenian Cavalry		exp 2 cost 1920 replenish 0.01 - 0.02 max 1 initial 1 end_year 1380
+	unit Trebizond Archers		exp 2 cost 1480 replenish 0.03 - 0.06 max 1 initial 1 end_year 1461
+	unit Turkopoles		exp 2 cost 1975 replenish 0.03 - 0.06 max 2 initial 1 end_year 1400 religions { catholic orthodox }
+	unit Alan Light Cavalry		exp 2 cost 1945 replenish 0.01 - 0.02 max 1 initial 0 end_year 1350
+	unit Mercenary Frankish Knights		exp 2 cost 3650 replenish 0.01 - 0.02 max 1 initial 0 end_year 1300 religions { catholic orthodox }
+	unit Catalans		exp 2 cost 2200 replenish 0.01 - 0.02 max 1 initial 0 start_year 1303 end_year 1320
+	unit Akinjis		exp 2 cost 1625 replenish 0.05 - 0.10 max 3 initial 0 start_year 1300 end_year 1650 religions { islam shia ibadi }
+	unit Mercenary Monster Bombard		exp 2 cost 11000 replenish 0.01 - 0.02 max 1 initial 0 start_year 1440 end_year 1600 events { gunpowder_discovered }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 1 initial 0 start_year 1450 events { gunpowder_discovered }
+	unit merc galley		exp 2 cost 3960 replenish 0.01 - 0.02 max 1 initial 0
+	unit merc galley		exp 2 cost 200 replenish 0.15 - 0.35 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Pilgrims		exp 2 cost 35 replenish 0.15 - 0.35 max 4 initial 0 end_year 1300 religions { catholic } crusading
+	unit Crusader Sergeants		exp 2 cost 110 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Ghazis		exp 2 cost 100 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+	unit Mutatawwi'a		exp 2 cost 60 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+
+pool Anatolia_2
+	regions Coracesium_Province Konya_Province Soloi_Province Ankara_Province Karaman_Province Amathous_Province Sinop_Province Kayseri_Province Anazarbus_Province Tokat_Province Sivas_Province Ordu_Province Malatya_Province Dasteira_Province
+	unit Turkomans Mercs		exp 2 cost 2125 replenish 0.05 - 0.10 max 3 initial 1
+	unit Armenian Archers		exp 2 cost 1765 replenish 0.03 - 0.06 max 2 initial 1 end_year 1400
+	unit Armenian Cavalry		exp 2 cost 1920 replenish 0.01 - 0.02 max 1 initial 1 end_year 1380
+	unit Trebizond Archers		exp 2 cost 1480 replenish 0.03 - 0.06 max 1 initial 1 end_year 1461
+	unit Turkopoles		exp 2 cost 1975 replenish 0.03 - 0.06 max 2 initial 1 end_year 1400 religions { catholic orthodox }
+	unit Alan Light Cavalry		exp 2 cost 1945 replenish 0.01 - 0.02 max 1 initial 0 end_year 1350
+	unit Mercenary Frankish Knights		exp 2 cost 3650 replenish 0.01 - 0.02 max 1 initial 0 end_year 1300 religions { catholic orthodox }
+	unit Catalans		exp 2 cost 2200 replenish 0.01 - 0.02 max 1 initial 0 start_year 1303 end_year 1320
+	unit Akinjis		exp 2 cost 1625 replenish 0.05 - 0.10 max 3 initial 0 start_year 1300 end_year 1650 religions { islam shia ibadi }
+	unit Mercenary Monster Bombard		exp 2 cost 11000 replenish 0.01 - 0.02 max 1 initial 0 start_year 1440 end_year 1600 events { gunpowder_discovered }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 1 initial 0 start_year 1450 events { gunpowder_discovered }
+	unit merc galley		exp 2 cost 3960 replenish 0.01 - 0.02 max 1 initial 0
+	unit merc galley		exp 2 cost 200 replenish 0.15 - 0.35 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Pilgrims		exp 2 cost 35 replenish 0.15 - 0.35 max 4 initial 0 end_year 1300 religions { catholic } crusading
+	unit Crusader Sergeants		exp 2 cost 110 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Ghazis		exp 2 cost 100 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+	unit Mutatawwi'a		exp 2 cost 60 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+
+pool Levant
+	regions Silifke_Province Acre_Province Jerusalem_Province Sidon_Province Tripolis_Syria_Province Antioch_Province Damascus_Province Tartus_Province Seleucia_Pieria_Province Homs_Province Hama_Province Aleppo_Province Palmyra_Province Urfa_Province Raqqa_Province
+	unit Turkopoles		exp 2 cost 1975 replenish 0.05 - 0.10 max 3 initial 1 end_year 1400 religions { catholic orthodox }
+	unit Turkomans Mercs		exp 2 cost 2125 replenish 0.03 - 0.06 max 2 initial 1 religions { islam orthodox shia ibadi }
+	unit Maronites of Lebanon		exp 2 cost 1760 replenish 0.03 - 0.06 max 2 initial 1 end_year 1400 religions { catholic orthodox }
+	unit Sodeer Archers		exp 2 cost 1640 replenish 0.03 - 0.06 max 1 initial 1 end_year 1300
+	unit Kurdish Auxiliaries		exp 2 cost 1980 replenish 0.03 - 0.06 max 2 initial 1 end_year 1500
+	unit Bedouin Cavalry		exp 2 cost 2250 replenish 0.03 - 0.06 max 2 initial 1
+	unit Armenians of Celicia		exp 2 cost 1620 replenish 0.03 - 0.06 max 1 initial 1 end_year 1375
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.03 - 0.06 max 1 initial 1 end_year 1400
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.03 - 0.06 max 1 initial 1 end_year 1300
+	unit Kwarizmian Cavalry		exp 2 cost 4010 replenish 0.03 - 0.06 max 1 initial 0 start_year 1231 end_year 1400 religions { islam shia ibadi }
+	unit Religious Fanatics		exp 2 cost 70 replenish 0.15 - 0.35 max 4 initial 0 end_year 1300 religions { catholic } crusading
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 1 initial 0 start_year 1480 events { gunpowder_discovered }
+	unit merc galley		exp 2 cost 3960 replenish 0.01 - 0.02 max 1 initial 0
+	unit merc galley		exp 2 cost 200 replenish 0.15 - 0.35 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Pilgrims		exp 2 cost 35 replenish 0.15 - 0.35 max 4 initial 0 religions { catholic } crusading
+	unit Crusader Sergeants		exp 2 cost 110 replenish 0.15 - 0.35 max 3 initial 0 end_year 1300 religions { catholic } crusading
+	unit Crusader Knights		exp 2 cost 220 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Dismounted Crusader Knights		exp 2 cost 170 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Ghazis		exp 2 cost 100 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+	unit Mutatawwi'a		exp 2 cost 60 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+
+pool Mesopotamia
+	regions Gorbatha_Province Hit_Province Mosul_Province Tikrit_Province Baghdad_Province Hilla_Province Kirkuk_Province Antiochia_Sittacene_Province Basra_Province
+	unit Turkomans Mercs		exp 2 cost 2125 replenish 0.05 - 0.10 max 2 initial 1
+	unit Kurdish Auxiliaries		exp 2 cost 1980 replenish 0.05 - 0.10 max 3 initial 1
+	unit Bedouin Cavalry		exp 2 cost 2250 replenish 0.03 - 0.06 max 2 initial 1
+	unit Bedouin Camel Riders		exp 2 cost 1065 replenish 0.03 - 0.06 max 2 initial 1
+	unit Kwarizmian Cavalry		exp 2 cost 4010 replenish 0.03 - 0.06 max 1 initial 0 start_year 1231 end_year 1400 religions { islam shia ibadi }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.01 - 0.02 max 1 initial 0 start_year 1500 events { gunpowder_discovered }
+	unit Ghazis		exp 2 cost 100 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+	unit Mutatawwi'a		exp 2 cost 60 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+
+pool Arabia_1
+	regions Karak_Province Tabuk_Province Al_Ula_Province Medina_Province Mecca_Province Dumat_Al_Jandal_Province Taif_Province Salma_Province Zabid_Province Mocha_Province Sanaa_Province Najran_Province
+	unit Bedouin Cavalry		exp 2 cost 2250 replenish 0.03 - 0.06 max 2 initial 1
+	unit Bedouin Camel Riders		exp 2 cost 1065 replenish 0.03 - 0.06 max 2 initial 1
+	unit Bedouin Horsemen		exp 2 cost 1440 replenish 0.05 - 0.10 max 3 initial 1
+	unit Bedouin Archers		exp 2 cost 1670 replenish 0.05 - 0.10 max 2 initial 1
+	unit Bedouin Axemen		exp 2 cost 1830 replenish 0.03 - 0.06 max 2 initial 1
+	unit Yemeni Highlanders		exp 2 cost 1890 replenish 0.03 - 0.06 max 2 initial 1
+	unit Yemeni Archers		exp 2 cost 1670 replenish 0.03 - 0.06 max 2 initial 1
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.01 - 0.02 max 1 initial 0 start_year 1510 events { gunpowder_discovered }
+	unit merc galley		exp 2 cost 3960 replenish 0.01 - 0.02 max 1 initial 0
+	unit Ghazis		exp 2 cost 100 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+	unit Mutatawwi'a		exp 2 cost 60 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+
+pool Arabia_2
+	regions Aden_Province Marib_Province Inapha_Province Sadasara_Province Mukalla_Province Al_Hasa_Province DLVA8_Hyperboria_Province_Wasteland Bahrain_Province Opone_Province Salalah_Province Rhegma_Province Sohar_Province Masirah_Province
+	unit Bedouin Cavalry		exp 2 cost 2250 replenish 0.03 - 0.06 max 2 initial 1
+	unit Bedouin Camel Riders		exp 2 cost 1065 replenish 0.03 - 0.06 max 2 initial 1
+	unit Bedouin Horsemen		exp 2 cost 1440 replenish 0.05 - 0.10 max 3 initial 1
+	unit Bedouin Archers		exp 2 cost 1670 replenish 0.05 - 0.10 max 2 initial 1
+	unit Bedouin Axemen		exp 2 cost 1830 replenish 0.03 - 0.06 max 2 initial 1
+	unit Yemeni Highlanders		exp 2 cost 1890 replenish 0.03 - 0.06 max 2 initial 1
+	unit Yemeni Archers		exp 2 cost 1670 replenish 0.03 - 0.06 max 2 initial 1
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.01 - 0.02 max 1 initial 0 start_year 1510 events { gunpowder_discovered }
+	unit merc galley		exp 2 cost 3960 replenish 0.01 - 0.02 max 1 initial 0
+	unit Ghazis		exp 2 cost 100 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+	unit Mutatawwi'a		exp 2 cost 60 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+
+pool Egypt
+	regions Siwa_Province Alexandria_Province Kharga_Province Fayyum_Province Cairo_Province Asyut_Province Mansura_Egypt_Province Damietta_Province Hu_Province Tanis_Province Suez_Province Aswan_Province Thebes_Egypt_Province Raithu_Province
+	unit Bedouin Cavalry		exp 2 cost 2250 replenish 0.05 - 0.10 max 3 initial 1
+	unit Sudanese Tribesmen Mercs		exp 2 cost 1650 replenish 0.05 - 0.10 max 3 initial 1
+	unit Turkomans Mercs		exp 2 cost 2125 replenish 0.03 - 0.06 max 1 initial 1 end_year 1500
+	unit Armenian Archers		exp 2 cost 1765 replenish 0.01 - 0.02 max 1 initial 1 end_year 1250
+	unit Saharan Javelinmen		exp 2 cost 700 replenish 0.03 - 0.06 max 2 initial 1
+	unit Kwarizmian Cavalry		exp 2 cost 4010 replenish 0.01 - 0.02 max 1 initial 0 start_year 1240 end_year 1400 religions { islam shia ibadi }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 1 initial 0 start_year 1500 events { gunpowder_discovered }
+	unit merc galley		exp 2 cost 3960 replenish 0.01 - 0.02 max 1 initial 0
+	unit merc galley		exp 2 cost 200 replenish 0.15 - 0.35 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Pilgrims		exp 2 cost 35 replenish 0.03 - 0.06 max 2 initial 0 end_year 1300 religions { catholic } crusading
+	unit Ghazis		exp 2 cost 100 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+	unit Mutatawwi'a		exp 2 cost 60 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+
+pool Maghreb_1
+	regions Agadir_Province Dorath_Province Tingis_Province Volubilis_Province Thalubath_Province Moulouya_Province Altava_Province Tigit_Province Mina_Province Auzia_Province Aghlan_Province Saldae_Province Sitifis_Province Cirta_Province
+	unit Zenata Horsemen		exp 2 cost 1530 replenish 0.05 - 0.10 max 3 initial 1
+	unit Berber Javelinmen		exp 2 cost 1340 replenish 0.05 - 0.10 max 3 initial 1
+	unit Bedouin Cavalry		exp 2 cost 2250 replenish 0.03 - 0.06 max 2 initial 1
+	unit Sudanese Tribesmen Mercs		exp 2 cost 1650 replenish 0.03 - 0.06 max 1 initial 1
+	unit Catalans		exp 2 cost 2200 replenish 0.01 - 0.02 max 1 initial 0 start_year 1280 end_year 1420
+	unit Mercenary Frankish Knights		exp 2 cost 3650 replenish 0.01 - 0.02 max 1 initial 0 end_year 1300
+	unit Turkomans Mercs		exp 2 cost 2125 replenish 0.01 - 0.02 max 1 initial 1 end_year 1300
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1500 events { gunpowder_discovered }
+	unit merc galley		exp 2 cost 3960 replenish 0.01 - 0.02 max 1 initial 0
+	unit Ghazis		exp 2 cost 100 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+	unit Mutatawwi'a		exp 2 cost 60 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+
+pool Maghreb_2
+	regions Hippo_Province Theveste_Province Gabes_Province Kairouan_Province Tunis_Province Sfax_Province Mahdia_Province Cercinna_Province Pantelleria_Province Sabratha_Province Tripoli_Africa_Province Automalax_Province Barce_Province Darnis_Province
+	unit Zenata Horsemen		exp 2 cost 1530 replenish 0.05 - 0.10 max 3 initial 1
+	unit Berber Javelinmen		exp 2 cost 1340 replenish 0.05 - 0.10 max 3 initial 1
+	unit Bedouin Cavalry		exp 2 cost 2250 replenish 0.03 - 0.06 max 2 initial 1
+	unit Sudanese Tribesmen Mercs		exp 2 cost 1650 replenish 0.03 - 0.06 max 1 initial 1
+	unit Catalans		exp 2 cost 2200 replenish 0.01 - 0.02 max 1 initial 0 start_year 1280 end_year 1420
+	unit Mercenary Frankish Knights		exp 2 cost 3650 replenish 0.01 - 0.02 max 1 initial 0 end_year 1300
+	unit Turkomans Mercs		exp 2 cost 2125 replenish 0.01 - 0.02 max 1 initial 1 end_year 1300
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1500 events { gunpowder_discovered }
+	unit merc galley		exp 2 cost 3960 replenish 0.01 - 0.02 max 1 initial 0
+	unit Ghazis		exp 2 cost 100 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+	unit Mutatawwi'a		exp 2 cost 60 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+
+pool Sahara
+	regions Canarias Malachath_Province Byntha_Province Thabudis_Province Abalessa_Province DLVA_Sahara_Study_Region Ghadames_Province Geva_Province Sabae_Africa_Province Uddita_Province DLVA8_TerraIncognita3_Province_Wasteland
+	unit Saharan Horsemen		exp 2 cost 1470 replenish 0.05 - 0.10 max 2 initial 1
+	unit Saharan Javelinmen		exp 2 cost 700 replenish 0.05 - 0.10 max 3 initial 1
+	unit Zenata Horsemen		exp 2 cost 1530 replenish 0.03 - 0.06 max 1 initial 1
+	unit Bedouin Camel Riders		exp 2 cost 1065 replenish 0.03 - 0.06 max 1 initial 1
+
+pool Sahel
+	regions DLVA9_Islands_Cape_Verde_Region DLVA8_EA_Upper_Guinea_01_Region DLVA8_EA_Upper_Nile_03_Region DLVA8_EA_Upper_Guinea_10_Region DLVA8_EA_Upper_Guinea_04_Region DLVA8_EA_Upper_Guinea_03_Region DLVA8_EA_Upper_Guinea_02_Region DLVA8_EA_Gold_Coast_Bight_01_Region Vellegia_Province DLVA8_EA_Upper_Nile_11_Region Nigira_Province DLVA8_EA_Gold_Coast_Bight_02_Region Gira_Province DLVA8_EA_Cameroon_Chad_04_Region DLVA8_EA_Cameroon_Chad_01_Region DLVA8_EA_Cameroon_Chad_02_Region Ischeri_Province DLVA8_EA_Cameroon_Chad_07_Region DLVA8_EA_Sudan_Fringe_01_Region
+	unit Saharan Horsemen		exp 2 cost 1470 replenish 0.05 - 0.10 max 2 initial 1
+	unit Saharan Javelinmen		exp 2 cost 700 replenish 0.05 - 0.10 max 3 initial 1
+	unit Sudanese Tribesmen Mercs		exp 2 cost 1650 replenish 0.05 - 0.10 max 2 initial 1
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.01 - 0.02 max 1 initial 0 start_year 1560 events { gunpowder_discovered }
+
+pool Guinea_Coast
+	regions DLVA8_EA_Upper_Guinea_05_Region DLVA8_EA_Upper_Guinea_09_Region DLVA8_EA_Upper_Guinea_08_Region DLVA8_EA_Angola_Zambia_02_Region DLVA8_EA_Upper_Guinea_06_Region DLVA8_EA_Upper_Guinea_07_Region DLVA8_EA_Gold_Coast_Bight_11_Region DLVA8_EA_Gold_Coast_Bight_09_Region DLVA8_EA_Gold_Coast_Bight_05_Region DLVA8_EA_Congo_Basin_16_Region DLVA8_EA_Gold_Coast_Bight_13_Region DLVA8_EA_Gold_Coast_Bight_07_Region DLVA8_EA_Gold_Coast_Bight_12_Region DLVA8R_Ife_Core_Region DLVA8R_Benin_Core_Region DLVA8_EA_Congo_Basin_03_Region DLVA8_EA_Congo_Basin_07_Region DLVA8_EA_Gold_Coast_Bight_04_Region DLVA8_EA_Cameroon_Chad_03_Region DLVA8_EA_Gold_Coast_Bight_06_Region
+	unit Sudanese Tribesmen Mercs		exp 2 cost 1650 replenish 0.05 - 0.10 max 3 initial 1
+	unit Saharan Javelinmen		exp 2 cost 700 replenish 0.03 - 0.06 max 1 initial 1
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.01 - 0.02 max 1 initial 0 start_year 1500 events { gunpowder_discovered }
+
+pool Central_Africa_1
+	regions DLVA8_EA_Gold_Coast_Bight_10_Region DLVA8_EA_Congo_Basin_04_Region DLVA8_EA_Cameroon_Chad_08_Region DLVA8_EA_Cameroon_Chad_05_Region DLVA8_EA_Congo_Basin_09_Region DLVA8_EA_Congo_Basin_13_Region DLVA8_EA_Congo_Basin_10_Region DLVA8_EA_Upper_Nile_07_Region DLVA8_EA_Congo_Basin_02_Region DLVA8_EA_Upper_Nile_10_Region DLVA8_EA_Congo_Basin_05_Region DLVA8_EA_Upper_Nile_06_Region DLVA8_EA_Congo_Basin_06_Region
+	unit Sudanese Tribesmen Mercs		exp 2 cost 1650 replenish 0.05 - 0.10 max 3 initial 1
+	unit Saharan Javelinmen		exp 2 cost 700 replenish 0.03 - 0.06 max 1 initial 0
+
+pool Central_Africa_2
+	regions DLVA8_EA_African_Great_Lakes_01_Region DLVA8_EA_Upper_Nile_09_Region DLVA8_EA_African_Great_Lakes_10_Region DLVA8_EA_African_Great_Lakes_11_Region DLVA8_EA_Tanzania_Mozambique_01_Region DLVA8_EA_African_Great_Lakes_02_Region DLVA8_EA_Upper_Nile_05_Region DLVA8_EA_Upper_Nile_08_Region DLVA8_EA_Congo_Basin_11_Region DLVA8_EA_African_Great_Lakes_05_Region DLVA8_EA_African_Great_Lakes_13_Region DLVA8_EA_African_Great_Lakes_07_Region DLVA8_EA_African_Great_Lakes_06_Region
+	unit Sudanese Tribesmen Mercs		exp 2 cost 1650 replenish 0.05 - 0.10 max 3 initial 1
+	unit Saharan Javelinmen		exp 2 cost 700 replenish 0.03 - 0.06 max 1 initial 0
+
+pool Nubia
+	regions DLVA8_EA_Upper_Nile_04_Region DLVA8_EA_Sudan_Fringe_02_Region DLVA8_EA_Sudan_Fringe_03_Region Dongola_Province Tamania_Province DLVA8_EA_Upper_Nile_02_Region Primis_Province Maste_Province Eser_Province Suakin_Province
+	unit Sudanese Tribesmen Mercs		exp 2 cost 1650 replenish 0.05 - 0.10 max 3 initial 1
+	unit Habesha Archers		exp 2 cost 1640 replenish 0.03 - 0.06 max 2 initial 1
+	unit Saharan Horsemen		exp 2 cost 1470 replenish 0.03 - 0.06 max 1 initial 1
+	unit Bedouin Camel Riders		exp 2 cost 1065 replenish 0.03 - 0.06 max 2 initial 1
+
+pool Ethiopia
+	regions Koloe_Province DLVA8_EA_Horn_01_Region DLVA8_EA_Horn_06_Region Axum_Province Lalibela_Province DLVA8_EA_Horn_10_Region
+	unit Habesha Archers		exp 2 cost 1640 replenish 0.05 - 0.10 max 2 initial 1
+	unit Habesha Spearmen		exp 2 cost 2160 replenish 0.05 - 0.10 max 2 initial 1
+	unit Highland Javelinmen		exp 2 cost 700 replenish 0.05 - 0.10 max 3 initial 1
+	unit Sudanese Tribesmen Mercs		exp 2 cost 1650 replenish 0.03 - 0.06 max 1 initial 1
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.01 - 0.02 max 1 initial 0 start_year 1530 events { gunpowder_discovered }
+
+pool Horn_of_Africa
+	regions DLVA8_EA_African_Great_Lakes_04_Region Zeila_Province Mondou_Province
+	unit Highland Javelinmen		exp 2 cost 700 replenish 0.05 - 0.10 max 2 initial 1
+	unit Yemeni Archers		exp 2 cost 1670 replenish 0.03 - 0.06 max 1 initial 1
+	unit Bedouin Camel Riders		exp 2 cost 1065 replenish 0.03 - 0.06 max 2 initial 1
+	unit Sudanese Tribesmen Mercs		exp 2 cost 1650 replenish 0.03 - 0.06 max 1 initial 1
+	unit merc galley		exp 2 cost 3960 replenish 0.01 - 0.02 max 1 initial 0
+	unit Ghazis		exp 2 cost 100 replenish 0.15 - 0.35 max 3 initial 0 religions { islam } crusading
+
+pool Swahili_Coast
+	regions DLVA8_EA_Tanzania_Mozambique_02_Region DLVA8_EA_Horn_11_Region DLVA8_EA_African_Great_Lakes_08_Region
+	unit Sudanese Tribesmen Mercs		exp 2 cost 1650 replenish 0.05 - 0.10 max 3 initial 1
+	unit Yemeni Archers		exp 2 cost 1670 replenish 0.03 - 0.06 max 1 initial 1
+	unit Bedouin Archers		exp 2 cost 1670 replenish 0.03 - 0.06 max 1 initial 0
+	unit merc galley		exp 2 cost 3960 replenish 0.01 - 0.02 max 1 initial 0
+
+pool Persia_1
+	regions Maragheh_Province Kermanshah_Province Dezful_Province Ardabil_Province Hamadan_Province Zanjan_Province Ahvaz_Province Qazvin_Province Qom_Province Ray1_Province Kashan_Province Isfahan_Province
+	unit Turkomans Mercs		exp 2 cost 2125 replenish 0.05 - 0.10 max 3 initial 1
+	unit Kurdish Auxiliaries		exp 2 cost 1980 replenish 0.05 - 0.10 max 2 initial 1
+	unit Afghan Javelinmen Mercs		exp 2 cost 1900 replenish 0.03 - 0.06 max 1 initial 1
+	unit Kwarizmian Cavalry		exp 2 cost 4010 replenish 0.03 - 0.06 max 1 initial 1 end_year 1400
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 1 initial 0 start_year 1510 events { gunpowder_discovered }
+	unit Ghazis		exp 2 cost 100 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+	unit Mutatawwi'a		exp 2 cost 60 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+
+pool Persia_2
+	regions Amol_Province Shiraz_Province Marvdasht_Province Siraf_Province Yazd_Province Fasa_Alt_Province Darganata_Province Gurgan_Province DLVA8_Arctic_Icefields_Region Kish_Province Hormuz_Province Kerman_Province Jiroft_Province
+	unit Turkomans Mercs		exp 2 cost 2125 replenish 0.05 - 0.10 max 3 initial 1
+	unit Kurdish Auxiliaries		exp 2 cost 1980 replenish 0.05 - 0.10 max 2 initial 1
+	unit Afghan Javelinmen Mercs		exp 2 cost 1900 replenish 0.03 - 0.06 max 1 initial 1
+	unit Kwarizmian Cavalry		exp 2 cost 4010 replenish 0.03 - 0.06 max 1 initial 1 end_year 1400
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 1 initial 0 start_year 1510 events { gunpowder_discovered }
+	unit Ghazis		exp 2 cost 100 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+	unit Mutatawwi'a		exp 2 cost 60 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+
+pool Khurasan_Ghur
+	regions Sabzevar_Province Nishapur_Province Tus_Province Chabahar_Province Bust_Province Herat_Province DLVA9_East_Ghor_Region DLVA9_East_Balkh_Region DLVA8_EA_Congo_Basin_14_Region DLVA8_EA_Angola_Zambia_18_Region
+	unit Afghan Javelinmen Mercs		exp 2 cost 1900 replenish 0.05 - 0.10 max 3 initial 1
+	unit Turkomans Mercs		exp 2 cost 2125 replenish 0.05 - 0.10 max 2 initial 1
+	unit Kwarizmian Cavalry		exp 2 cost 4010 replenish 0.03 - 0.06 max 1 initial 1 end_year 1400
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.01 - 0.02 max 1 initial 0 start_year 1520 events { gunpowder_discovered }
+	unit Ghazis		exp 2 cost 100 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+	unit Mutatawwi'a		exp 2 cost 60 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+
+pool Transoxiana
+	regions Urgench_Province Kath_Province Merv_Province Bukhara_Province DLVA9_East_Samarkand_Region DLVA9_East_Kesh_Region DLVA9_East_Otrar_Region DLVA8_EA_Angola_Zambia_03_Region DLVA8_EA_Congo_Basin_12_Region DLVA8_Disko_Bay_Region DLVA8_EA_Angola_Zambia_07_Region
+	unit Turkomans Mercs		exp 2 cost 2125 replenish 0.05 - 0.10 max 3 initial 1
+	unit Kwarizmian Cavalry		exp 2 cost 4010 replenish 0.03 - 0.06 max 2 initial 1 end_year 1400
+	unit Turkmen Tribesmen		exp 2 cost 2430 replenish 0.05 - 0.10 max 2 initial 1
+	unit Afghan Javelinmen Mercs		exp 2 cost 1900 replenish 0.03 - 0.06 max 1 initial 1
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.01 - 0.02 max 1 initial 0 start_year 1550 events { gunpowder_discovered }
+	unit Ghazis		exp 2 cost 100 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+	unit Mutatawwi'a		exp 2 cost 60 replenish 0.15 - 0.35 max 4 initial 0 religions { islam } crusading
+
+pool Kazakh_Steppe
+	regions Massagetae_Province Apasiacae_Province DLVA8_Columbia_Uplands_West_District_Region DLVA8_Churchill_Interior_Region DLVA9_East_Upper_Irtysh_Region DLVA8_EA_Angola_Zambia_14_Region DLVA8_Churchill_Interior_North_District_Region_134 DLVA8_Bristol_Bay_Region DLVA8_Araguaia_Basin_Region DLVA8_Columbia_Uplands_East_District_Region DLVA8_EA_Angola_Zambia_06_Region DLVA8_Copper_Basin_Region DLVA8_EA_Angola_Zambia_04_Region
+	unit Kipchak Tribal Horse Archers		exp 2 cost 3520 replenish 0.05 - 0.10 max 3 initial 1
+	unit Turkmen Tribesmen		exp 2 cost 2430 replenish 0.05 - 0.10 max 3 initial 1
+	unit Cuman Horse Archers		exp 2 cost 2395 replenish 0.03 - 0.06 max 2 initial 1 end_year 1300
+
+pool Mongolia_Tarim_1
+	regions DLVA8_EA_Angola_Zambia_05_Region DLVA8_EA_Angola_Zambia_01_Region DLVA8_Coppermine_Basin_Region
+	unit Turkmen Tribesmen		exp 2 cost 2430 replenish 0.05 - 0.10 max 3 initial 1
+	unit Turkomans Mercs		exp 2 cost 2125 replenish 0.03 - 0.06 max 2 initial 1
+	unit Kipchak Tribal Horse Archers		exp 2 cost 3520 replenish 0.03 - 0.06 max 1 initial 1
+
+pool Siberia
+	regions Arggipaei_Province Arimaspi_Province Magyar_Province DLVA8_EA_Northern_Russia_07_Region DLVA8_EA_Northern_Russia_16_Region DLVA9_East_Tobol_Irtysh_Region DLVA9_East_Tara_Region DLVA9_East_Narym_Region DLVA8_Araguaia_Basin_East_District_Region DLVA9_East_Tom_Region DLVA8_Adelaide_Coast_Region DLVA8_Central_Pacific_Coast_Region
+	unit Kipchak Tribal Horse Archers		exp 2 cost 3520 replenish 0.03 - 0.06 max 2 initial 1
+	unit Turkmen Tribesmen		exp 2 cost 2430 replenish 0.03 - 0.06 max 2 initial 1
+
+pool Arctic_America
+	regions DLVA8_Western_Hudson_Islands_Region DLVA8_Southern_Hudson_Islands_Region DLVA8_Ungava_Interior_Region DLVA8_South_Baffin_Region DLVA8_Labrador_Interior_North_District_Region
+	unit Native Mercenaries		exp 2 cost 1260 replenish 0.03 - 0.06 max 1 initial 1
+
+pool Subarctic_America
+	regions DLVA8_Western_Shield_Region DLVA8_Western_Hudson_Coast_Region DLVA8_Nipissing_Hinterland_Region DLVA8_Manicouagan_Coastal_District_West_District_Region DLVA8_Manicouagan_Coastal_District_East_District_Region DLVA_Saint_Lawrence_North_Region DLVA8_Anticosti_Region DLVA8_Labrador_Interior_East_District_Region DLVA8_Eastern_Newfoundland_Region
+	unit Native Mercenaries		exp 2 cost 1260 replenish 0.05 - 0.10 max 3 initial 1
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1560 events { dlva_americas_contact }
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1540 events { dlva_americas_contact }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1490 events { gunpowder_discovered dlva_americas_contact }
+
+pool Eastern_Woodlands_1
+	regions DLVA8_Illinois_Wabash_Region DLVA8_Ontario_Interior_South_District_Region DLVA8_North_Of_Lake_Superior_Region DLVA8_Southern_Great_Lakes_Region DLVA_Great_Lakes_Region DLVA8_Ontario_Interior_East_District_Region_179 Sandia_Bikeyand_province DLVA_James_Bay_Region DLVA8_Ontario_Interior_East_District_Region DLVA8_Lower_Huron_Region DLVA8_North_Of_Lake_Superior_East_District_Region
+	unit Native Mercenaries		exp 2 cost 1260 replenish 0.05 - 0.10 max 3 initial 1
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1560 events { dlva_americas_contact }
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1540 events { dlva_americas_contact }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1490 events { gunpowder_discovered dlva_americas_contact }
+
+pool Eastern_Woodlands_2
+	regions DLVA_Ottawa_Valley_Region DLVA8_Quebec_Interior_South_District_Region DLVA_New_York_Woodlands_Region DLVA8_Eastern_James_Bay_Hinterland_Region DLVA8_Southern_New_England_Region DLVA8_Southern_Quebec_West_District_Region DLVA8_Lower_Huron_East_District_Region DLVA8_Southern_Quebec_Region DLVA_Northern_New_England_Region DLVA8_Prince_Edward_Island_Region DLVA_Maritime_Woodlands_Region
+	unit Native Mercenaries		exp 2 cost 1260 replenish 0.05 - 0.10 max 3 initial 1
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1560 events { dlva_americas_contact }
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1540 events { dlva_americas_contact }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1490 events { gunpowder_discovered dlva_americas_contact }
+
+pool Mississippi_Southeast_1
+	regions Nantan_Bikeyand_province Oraibi_Bikeyand_province Tononto_Bikeyand_province Manitou_Bikeyand_province Ohkay_Owingeh_Bikeyand_province Wupatki_Bikeyand_province Acoma_Bikeyand_province Chish_Bikeyand_province Wijiji_Bikeyand_province Navajoland_Bikeyand_province Tuzigoot_Bikeyand_province Quarai_Bikeyand_province Awatovi_Bikeyand_province DLVA8_Ontario_Interior_Region Matsaki_Bikeyand_province To_Tlish_Bikeyand_province Kaiwa_Bikeyand_province
+	unit Native Mercenaries		exp 2 cost 1260 replenish 0.05 - 0.10 max 3 initial 1
+	unit Apachean Scouts		exp 2 cost 1260 replenish 0.03 - 0.06 max 1 initial 0
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1560 events { dlva_americas_contact }
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1540 events { dlva_americas_contact }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1490 events { gunpowder_discovered dlva_americas_contact }
+
+pool Mississippi_Southeast_2
+	regions Quivira_Bikeyand_province Chiricahua_Bikeyand_province Jemez_Bikeyand_province Mescalero_Bikeyand_province Guantanamo_Lu_province Placetas_Lu_province Tequesta_Lu_province Tocobaga_Lu_province Guale_Lu_province Camaguey_Lu_province Guacata_Lu_province Mayabeque_Lu_province Inagua_Lu_province Mayaimi_Lu_province Isla_Pinos_Lu_province Moron_Lu_province Amacano_Lu_province Pinar_Lu_province
+	unit Native Mercenaries		exp 2 cost 1260 replenish 0.05 - 0.10 max 3 initial 1
+	unit Apachean Scouts		exp 2 cost 1260 replenish 0.03 - 0.06 max 1 initial 0
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1560 events { dlva_americas_contact }
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1540 events { dlva_americas_contact }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1490 events { gunpowder_discovered dlva_americas_contact }
+
+pool Great_Plains
+	regions DLVA8_Assiniboine_Interior_South_District_Region DLVA8_Platte_Uplands_East_District_Region DLVA8_Upper_Missouri_East_District_Region DLVA_Central_Plains_Region Zia_Bikeyand_province DLVA8_Assiniboine_Interior_Region DLVA8_Illinois_Wabash_West_District_Region Mesa_Verde_Bikeyand_province DLVA8_Western_Shield_South_District_Region_182 DLVA8_Western_Shield_South_District_Region DLVA_Upper_Mississippi_Region Kin_Kletso_Bikeyand_province
+	unit Native Mercenaries		exp 2 cost 1260 replenish 0.05 - 0.10 max 3 initial 1
+	unit Rabbit Boys		exp 2 cost 2060 replenish 0.05 - 0.10 max 2 initial 1
+	unit Medicine Men		exp 2 cost 2220 replenish 0.01 - 0.02 max 1 initial 1
+	unit Apachean Scouts		exp 2 cost 1260 replenish 0.03 - 0.06 max 2 initial 1
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1560 events { dlva_americas_contact }
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1540 events { dlva_americas_contact }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1490 events { gunpowder_discovered dlva_americas_contact }
+
+pool Pueblo_Southwest
+	regions DLVA8_Assiniboine_Interior_North_District_Region DLVA8_Lanai_Region Llano_Estacado_province DLVA8_Assiniboine_Interior_West_District_Region Hohokam_Bikeyand_province Pecos_Wilds_Bikeyand_province Kwakina_Bikeyand_province Verde_Valley_province Anasazi_Bikeyand_province Picuris_Bikeyand_province Zuni_Bikeyand_province Tshisgaye_Bikeyand_province Laguna_Bikeyand_province Santo_Domingo_Bikeyand_province Taos_Bikeyand_province
+	unit Native Mercenaries		exp 2 cost 1260 replenish 0.05 - 0.10 max 3 initial 1
+	unit Apachean Scouts		exp 2 cost 1260 replenish 0.05 - 0.10 max 3 initial 1
+	unit Apachean Brave		exp 2 cost 1640 replenish 0.03 - 0.06 max 2 initial 1
+	unit Chichimec Archers		exp 2 cost 2060 replenish 0.03 - 0.06 max 2 initial 1
+	unit Zacatecos Raiders		exp 2 cost 1890 replenish 0.03 - 0.06 max 1 initial 1
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1560 events { dlva_americas_contact }
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1540 events { dlva_americas_contact }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1490 events { gunpowder_discovered dlva_americas_contact }
+
+pool Mexico_1
+	regions Region_315_province Region_319_province Region_481_province Xixime_Canyons_province Humaya_Riverlands_province Los_Reyes_Jurhihiiti_province Sahuayo_Cutzani_province Region_469_province Region_472_province Region_784_province Guaxabana_Wilds_province
+	unit Tlaxcalan Mercenaries		exp 2 cost 1280 replenish 0.05 - 0.10 max 3 initial 1
+	unit Tlaxcalan Spear Throwers		exp 2 cost 1830 replenish 0.03 - 0.06 max 2 initial 1
+	unit Chichimec Archers		exp 2 cost 2060 replenish 0.05 - 0.10 max 3 initial 1
+	unit Guachichil Warriors		exp 2 cost 3260 replenish 0.03 - 0.06 max 1 initial 1
+	unit Tarascan Archers		exp 2 cost 2060 replenish 0.03 - 0.06 max 2 initial 1
+	unit Native Mercenaries		exp 2 cost 1260 replenish 0.05 - 0.10 max 2 initial 1
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1560 events { dlva_americas_contact }
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1540 events { dlva_americas_contact }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1490 events { gunpowder_discovered dlva_americas_contact }
+
+pool Mexico_2
+	regions Cuauh_Milli_province Region_604_province Chiapan_Milli_province Region_349_province Region_400_province Amaxac_Tlalli_province Moncaes_region Region_640_province Teotlal_Milli_province Tetzco_Milli_province El_Meco_Luum_province Tilantongo_Milli_province
+	unit Tlaxcalan Mercenaries		exp 2 cost 1280 replenish 0.05 - 0.10 max 3 initial 1
+	unit Tlaxcalan Spear Throwers		exp 2 cost 1830 replenish 0.03 - 0.06 max 2 initial 1
+	unit Chichimec Archers		exp 2 cost 2060 replenish 0.05 - 0.10 max 3 initial 1
+	unit Guachichil Warriors		exp 2 cost 3260 replenish 0.03 - 0.06 max 1 initial 1
+	unit Tarascan Archers		exp 2 cost 2060 replenish 0.03 - 0.06 max 2 initial 1
+	unit Native Mercenaries		exp 2 cost 1260 replenish 0.05 - 0.10 max 2 initial 1
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1560 events { dlva_americas_contact }
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1540 events { dlva_americas_contact }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1490 events { gunpowder_discovered dlva_americas_contact }
+
+pool Maya_Lands
+	regions Xaltocan_Milli_province Tepecuacuilco_Milli_province Aguateca_Witz_province Huehuetoca_Milli_province Cholollan_Milli_province Naranjo_Peten_province Xilotepec_Milli_province Quirigua_Ha_province Totonac_Milli_province Matlat_Milli_province Holmul_Kax_province Ocuillan_Milli_province Malinaltenanco_Milli_province Kohunlich_Peten_province Tlahuic_Milli_province Xoconochco_Milli_province Tepan_Milli_province Chilapan_Milli_province Otompapan_Milli_province Region_774_province
+	unit Holkans		exp 2 cost 2060 replenish 0.03 - 0.06 max 2 initial 1
+	unit Mayan Archers		exp 2 cost 2060 replenish 0.05 - 0.10 max 2 initial 1
+	unit Mayan Javelinmen		exp 2 cost 1830 replenish 0.03 - 0.06 max 2 initial 1
+	unit Batab Militia		exp 2 cost 1260 replenish 0.05 - 0.10 max 2 initial 1
+	unit Native Mercenaries		exp 2 cost 1260 replenish 0.03 - 0.06 max 2 initial 1
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1560 events { dlva_americas_contact }
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1540 events { dlva_americas_contact }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1490 events { gunpowder_discovered dlva_americas_contact }
+
+pool Caribbean_1
+	regions Potano_Lu_province Tlalnepantlan_Milli_province Coatlan_Milli_province Abaco_Lu_province DLVA9_Islands_Bahamas_Region Florida_Cuba_Lu_province Chiluque_Lu_province Sancti_Spiritus_Lu_province Las_Tunas_Lu_province Huixquilucan_Milli_province Matanzas_Lu_province Naucalpan_Milli_province
+	unit Native Mercenaries		exp 2 cost 1260 replenish 0.05 - 0.10 max 3 initial 1
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1560 events { dlva_americas_contact }
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1540 events { dlva_americas_contact }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1490 events { gunpowder_discovered dlva_americas_contact }
+
+pool Caribbean_2
+	regions Santa_Clara_Lu_province Tepeya_Milli_province DLVA8_Lower_North_Shore_Region DLVA8_Western_Newfoundland_Region DLVA8_Northern_Newfoundland_Region DLVA9_Islands_Guadeloupe_Region DLVA8_Labrador_Coast_Region DLVA8_Labrador_Interior_Region DLVA9_Islands_Dominica_Region DLVA8_Labrador_Interior_South_District_Region DLVA9_Islands_Martinique_Region DLVA9_Islands_Saint_Lucia_Region DLVA9_Islands_Barbados_Region
+	unit Native Mercenaries		exp 2 cost 1260 replenish 0.05 - 0.10 max 3 initial 1
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1560 events { dlva_americas_contact }
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1540 events { dlva_americas_contact }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1490 events { gunpowder_discovered dlva_americas_contact }
+
+pool Northern_Andes
+	regions Bian_Liaoning_province Bian_Urumqi_North_province Bian_Chongqing_province Region_806_province DLVA8_Lower_Cauca_Region Region_838_province DLVA8_Upper_Cauca_Region Region_836_province DLVA8_San_Juan_Basin_Region DLVA_Sinu_San_Jorge_Region Region_807_province DLVA8_Lower_Magdalena_Region DLVA8_Middle_Magdalena_Region DLVA_Sierra_Nevada_Region DLVA_Cundiboyacense_Region Region_821_province DLVA8_Putumayo_Basin_Region Region_829_province DLVA8_Casanare_Basin_Region
+	unit Native Mercenaries		exp 2 cost 1260 replenish 0.05 - 0.10 max 3 initial 1
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1560 events { dlva_americas_contact }
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1540 events { dlva_americas_contact }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1490 events { gunpowder_discovered dlva_americas_contact }
+
+pool Andes
+	regions DLVA8_Huallaga_Basin_West_District_Region Chimor_Province DLVA8_Maranon_Basin_Region DLVA8_Lower_Negro_Region DLVA8_Huallaga_Basin_Region DLVA8_Pastaza_Basin_Region DLVA8_Napo_Basin_Region DLVA8_Ucayali_Basin_Region
+	unit Native Mercenaries		exp 2 cost 1260 replenish 0.05 - 0.10 max 3 initial 1
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1560 events { dlva_americas_contact }
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1540 events { dlva_americas_contact }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1490 events { gunpowder_discovered dlva_americas_contact }
+
+pool Amazonia_1
+	regions DLVA8_Javari_Basin_Region DLVA8_Maracaibo_Basin_Region DLVA8_Guaviare_Basin_Region DLVA8_Apaporis_Basin_Region DLVA8_Upper_Solimoes_Region DLVA8_Lara_Uplands_Region DLVA8_Vichada_Basin_Region Cuauhtitlan_Milli_province DLVA8_Apure_Basin_Region DLVA8_Jurua_Basin_Region DLVA8_Tuy_Basin_Region DLVA8_Jutai_Basin_Region Region_818_province DLVA8_Japura_Basin_Region DLVA8_Upper_Orinoco_Region DLVA8_Lower_Purus_Region DLVA8_Quebec_Interior_East_District_Region DLVA8_Middle_Negro_Region DLVA8_Unare_Basin_Region DLVA8_Caroni_Basin_Region
+	unit Native Mercenaries		exp 2 cost 1260 replenish 0.05 - 0.10 max 3 initial 1
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1560 events { dlva_americas_contact }
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1540 events { dlva_americas_contact }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1490 events { gunpowder_discovered dlva_americas_contact }
+
+pool Amazonia_2
+	regions DLVA8_Orinoco_Delta_Region DLVA8_Paria_Coast_Region DLVA8_Middle_Madeira_North_District_Region DLVA8_Middle_Madeira_Region DLVA8_Lower_Negro_North_District_Region DLVA8_Lower_Negro_South_District_Region DLVA8_Cuyuni_Basin_Region DLVA8_Essequibo_Basin_Region DLVA8_Trombetas_Basin_Region DLVA8_Amazon_Obidos_Reach_Region DLVA8_Lower_Tapajos_Region DLVA8_Lower_Amazon_Region DLVA8_Maroni_Basin_Region DLVA8_Monte_Alegre_Uplands_Region DLVA8_Jari_Basin_Region DLVA8_Oyapock_Basin_Region DLVA8_Amapa_Coast_Region DLVA_Marajo_Region DLVA8_Capim_Basin_Region DLVA8_Gurupi_Basin_Region
+	unit Native Mercenaries		exp 2 cost 1260 replenish 0.05 - 0.10 max 3 initial 1
+	unit Mercenary Spearmen		exp 2 cost 1960 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1560 events { dlva_americas_contact }
+	unit Mercenary Crossbowmen		exp 2 cost 1640 replenish 0.01 - 0.02 max 1 initial 0 start_year 1490 end_year 1540 events { dlva_americas_contact }
+	unit Mercenary Arquebusiers		exp 2 cost 1615 replenish 0.03 - 0.06 max 2 initial 0 start_year 1490 events { gunpowder_discovered dlva_americas_contact }

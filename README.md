@@ -1,5 +1,7 @@
 # Deus Lo Vult: Ascendance — current authoring source
 
+> **Live mod, 15 December 2026:** the installed mod now runs at 2 turns a year on a map cropped at column 3200, with 876 settlements. See [docs/LIVE-MOD-STATUS-20261215.md](docs/LIVE-MOD-STATUS-20261215.md) and the text and script copy in [snapshots/20261215](snapshots/20261215/README.md). The source36 notes below describe an older authoring checkpoint.
+
 The current source checkpoint is **dlva-authoring-source36-sync-20261113**.
 [`CURRENT-SOURCE-BASELINE.json`](CURRENT-SOURCE-BASELINE.json) is the source of
 truth. Read the [current authority note](docs/CURRENT-AUTHORITY-20261113.md) for
