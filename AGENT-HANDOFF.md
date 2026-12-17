@@ -6,6 +6,11 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-12-17T22:55Z — Claude — traits: admiral traits (data only)
+Status: claimed
+Baseline: 839c9d442abadd4d67cb3cbfa8dedee41d456825   Branch: claude/project-thread-g5hldf   Head: baseline before this claim
+Area: six new admiral traits, their triggers and text. Paths: data/export_descr_character_traits.txt (new Trait blocks before TRIGGER DATA, new triggers at end), data/text/export_VnVs.txt (new keys at end). Authority: Ian, 2026-12-17 18:54 Halifax, "Put these in AWiTW and DLVA" (M2EX project thread "Add admiral traits to M2EX").
+
 ## 2026-12-02T11:17Z — Claude — AI personalities v7 installed
 Status: released-complete (launch test pending)
 Changed (install, on Ian's typed approval): AI database 6aaa6db8, campaign_script 85998704, descr_strat 4cd5726e (8 waking factions' header lines only, on ports 777e1496), dlva_ai_reigns.nut dadcd3de. Backups: Documents\DLVA\work\ai-personalities-1180-v7-20261202\backup-original.
