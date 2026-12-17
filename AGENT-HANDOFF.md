@@ -6,6 +6,18 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-12-17T22:56Z — Claude — traits: admiral traits (data only)
+Status: released-complete (source only, not installed, not launch-tested)
+Baseline: 839c9d442abadd4d67cb3cbfa8dedee41d456825   Branch: claude/project-thread-g5hldf   Head: this commit
+Changed:
+- data/export_descr_character_traits.txt: 6 admiral traits (SeaWolf, Navigator, Corsair, HonourableCaptain, CautiousCommander, StormSurvivor) before TRIGGER DATA; 7 admiral_* triggers at end. Built on the existing Sailor/Landlubber/FamousPirate; NavalCommand, no IsGeneral.
+- data/text/export_VnVs.txt: 33 keys at end (UTF-16 LE, CRLF kept).
+Checks run: script check on this commit: no duplicate trait or trigger names, every new Affects target exists, all 33 text keys present.
+Not verified: tools/verify_current.py not run; not installed to the live mod; campaign start, battle, end turn and save/reload not observed.
+Open issues: pre-existing, not from this change: triggers affect Military_Rank_Byzantine and Military_Rank_ME, which have no Trait block. Chivalry on admirals untested. The EDCT header says it is generated from a spreadsheet; this edit went into the txt directly.
+Next step for the next agent: merge if Ian approves, then install with backup per project rules and test a naval battle.
+For Codex to record in Forge: none
+
 ## 2026-12-17T22:55Z — Claude — traits: admiral traits (data only)
 Status: claimed
 Baseline: 839c9d442abadd4d67cb3cbfa8dedee41d456825   Branch: claude/project-thread-g5hldf   Head: baseline before this claim
