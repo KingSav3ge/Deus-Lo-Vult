@@ -6,6 +6,26 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-12-20T03:25Z — Claude — units: Rise of Quetzal port kit (23 types)
+Status: released-complete (kit only; nothing installed, no RoQ files in the repository)
+Baseline: b3f5c98f2301d9f1178a577b1a07a47cd7897723   Branch: claude/roq-americas-port   Head: this commit
+Authority: Ian, 2026-12-19 17:56Z "Port as 23 types" and 2026-12-20 03:14Z "just do it" (Claude project thread "Bring AWiTW's Americas units into DLVA").
+Changed: integration/roq-americas-port-v1/ (new): port-spec.json (23 units, owners, looks, recruit anchors, DLVA's own texts), tools/port_roq.py (survey, stage, check, install with backup, rollback), tools/make_test_fixture.py, README.md. No data/, snapshot or installed file changed.
+Checks run: make_test_fixture.py + port_roq.py stage/check/install/rollback against snapshots/20261215 (Linux, Python 3) -> 23 units, 219 recruit lines, 331 new files, all checks pass; rollback byte-identical.
+Not verified: real RoQ 1.2.1 files; Windows; the 16 December live RoQ install (not in repo); editor; campaign start; battle; end turn; save/reload; balance against DLVA tiers.
+Open issues: RoQ permission not given: private build only. AI army templates not rebuilt. Lenca and Chorotega placements are inferences.
+Next step for the next agent: on Ian's PC run survey, then stage to a new folder; install only on Ian's typed yes; rebuild AI army templates; new campaign test.
+For Codex to record in Forge: none (offline checks only).
+## 2026-12-20T04:00Z — Claude — tools: DLVA launcher (new folder launcher/)
+Status: released-complete (source only, not installed, not run on Windows)
+Baseline: b3f5c98f2301d9f1178a577b1a07a47cd7897723   Branch: claude/dlva-launcher   Head: this commit
+Authority: Ian, 2026-12-20: "Also I want a cool launcher for DLVA", "Should match the design theme of DLVA", "less dark more golden / religious air"; "yes" to a new branch with a draft pull request, main unchanged.
+Changed: launcher/ (new): C# 5 / .NET 4.5 WinForms source, embedded gold Religious War art, build_launcher.bat, build.sh, art-tools, README, screenshots. No mod data, script, snapshot or installed file changed. DLVA.bat untouched.
+Checks run: Mono mcs build (C# 5); on Linux under Xvfb with a stand-in M2EX.exe and snapshots/20261215 descr_strat.txt: every page draws, facts read (Summer 1180, 2 turns a year, 876 settlements, 159 playable), crash start reported with log tail, normal start, log copies, bug report zip, saves backup.
+Not verified: Windows; real M2EX; whether --video.windowed, --video.movies, --video.intro_movies, --game.auto_save and --log.level are taken on the command line; display scaling above 100%.
+Next step for the next agent: Ian tries the exe from DLVA_Launcher_1.0.zip; fix what he reports.
+For Codex to record in Forge: none (new tool, outside the mod).
+
 ## 2026-12-17T22:56Z — Claude — traits: admiral traits (data only)
 Status: released-complete (source only, not installed, not launch-tested)
 Baseline: 839c9d442abadd4d67cb3cbfa8dedee41d456825   Branch: claude/project-thread-g5hldf   Head: this commit
