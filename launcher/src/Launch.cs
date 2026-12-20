@@ -7,6 +7,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace DlvaLauncher
 {
@@ -156,7 +157,7 @@ namespace DlvaLauncher
     // the versions and the newest save. It goes on the Desktop.
     public static class BugReport
     {
-        public static string Make(Install ins, Settings s, string lastStart, out string error)
+        public static string Make(Install ins, Settings s, string lastStart, string note, out string error)
         {
             error = null;
             try
@@ -177,7 +178,8 @@ namespace DlvaLauncher
                     var newest = SaveFile.List(ins.SavesDir).FirstOrDefault();
                     if (newest != null) Add(z, newest.Path, "save/" + Path.GetFileName(newest.Path), list);
                     var info = new StringBuilder();
-                    info.Append("Deus Lo Vult: Ascendance bug report\r\n");
+                    info.Append("Deus Lo Vult: Ascendance bug report\r\n\r\nWhat happened, in the player's words:\r\n");
+                    info.Append(string.IsNullOrEmpty((note ?? "").Trim()) ? "  (nothing written)" : "  " + note.Trim().Replace("\r\n", "\n").Replace("\n", "\r\n  ")).Append("\r\n\r\n");
                     info.Append("Made: ").Append(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss zzz", CultureInfo.InvariantCulture)).Append("\r\n");
                     info.Append("Launcher: ").Append(Program.Version).Append("\r\n");
                     info.Append("Mod folder: mods\\").Append(ins.ModName).Append("\r\n");
@@ -190,7 +192,7 @@ namespace DlvaLauncher
                     info.Append("map.rwm: ").Append(File.Exists(ins.MapRwm) ? File.GetLastWriteTime(ins.MapRwm).ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture) : "missing").Append("\r\n");
                     info.Append("\r\nFiles in this zip:\r\n").Append(list);
                     var e = z.CreateEntry("ABOUT-THIS-REPORT.txt");
-                    using (var w = new StreamWriter(e.Open(), new UTF8Encoding(false))) w.Write(info.ToString());
+                    using (var w = new StreamWriter(e.Open(), new UTF8Encoding(false))) w.Write(Scrub(info.ToString()));
                 }
                 Log.Write("bug report made: " + zip);
                 return zip;
@@ -203,13 +205,39 @@ namespace DlvaLauncher
             try
             {
                 if (path == null || !File.Exists(path)) return;
+                byte[] b;
+                using (var src = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                using (var ms = new MemoryStream()) { src.CopyTo(ms); b = ms.ToArray(); }
+                var ext = Path.GetExtension(path).ToLowerInvariant();
+                if (ext == ".txt" || ext == ".log" || ext == ".ini") b = ScrubBytes(b);   // never the save
                 var e = z.CreateEntry(name, CompressionLevel.Optimal);
                 e.LastWriteTime = File.GetLastWriteTime(path);
-                using (var src = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
-                using (var dst = e.Open()) src.CopyTo(dst);
+                using (var dst = e.Open()) dst.Write(b, 0, b.Length);
                 list.Append("  ").Append(name).Append("\r\n");
             }
             catch (Exception ex) { list.Append("  (could not add ").Append(name).Append(": ").Append(ex.Message).Append(")\r\n"); }
+        }
+
+        // the Windows user name out of a text: the profile folder becomes <home>, any other C:\Users\<name> <user>
+        public static string Scrub(string t)
+        {
+            string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            if (!string.IsNullOrEmpty(home) && home.Length > 3)
+                t = Regex.Replace(t, Regex.Escape(home).Replace(@"\\", @"[\\/]"), "<home>", RegexOptions.IgnoreCase);
+            t = Regex.Replace(t, @"(?i)([\\/]Users[\\/])[^\\/\r\n""<]+", "$1<user>");
+            var user = Environment.UserName;
+            if (!string.IsNullOrEmpty(user) && user.Length > 2) t = Regex.Replace(t, @"\b" + Regex.Escape(user) + @"\b", "<user>", RegexOptions.IgnoreCase);
+            return t;
+        }
+
+        static byte[] ScrubBytes(byte[] b)
+        {
+            bool utf16 = b.Length >= 2 && b[0] == 0xFF && b[1] == 0xFE;
+            var enc = utf16 ? Encoding.Unicode : Encoding.GetEncoding(28591);
+            string t = enc.GetString(b, utf16 ? 2 : 0, b.Length - (utf16 ? 2 : 0));
+            byte[] o = enc.GetBytes(Scrub(t));
+            if (!utf16) return o;
+            var r = new byte[o.Length + 2]; r[0] = 0xFF; r[1] = 0xFE; Array.Copy(o, 0, r, 2, o.Length); return r;
         }
     }
 }

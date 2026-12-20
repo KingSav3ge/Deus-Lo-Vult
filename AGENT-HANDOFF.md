@@ -6,6 +6,15 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-12-20 - Claude: DLVA launcher 1.1, parts from AWiTW's launcher 2.0 (PR 47)
+
+- Play lists what differs from DLVA as it comes (systems off, AI presets, settings) with a "Back to DLVA as it comes" button, and shows a failed last start in red.
+- Logs and bug report: a note box that goes into the report; the Windows user name and user folder are replaced in every text file before zipping.
+- Settings: HDR lighting, Bloom, Anti-aliasing switches (`--video.hdr=0`, `--video.bloom=0`, `--video.antialiasing=0`, all unverified keys).
+- The borderless window keeps a system menu so the DLVA icon shows on the taskbar; `art/dlva.ico` now has 16 to 256 px.
+- Button text shrinks to fit.
+- Tested on Linux under Mono with a stand-in M2EX.exe. Not run on Windows or with the real game.
+
 ## 2026-12-20T04:25Z — Claude — tools: DLVA launcher 1.1 (Options, AI presets, credits)
 Status: released-complete (source only, not installed, not run on Windows)
 Baseline: f6cd0464b735d6391865863f064909e7a1bf7dc6   Branch: claude/dlva-launcher-1.1   Head: this commit

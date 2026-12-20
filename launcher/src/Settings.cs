@@ -21,6 +21,9 @@ namespace DlvaLauncher
             new Option("windowed", "Play in a window", "Off plays full screen.", true),
             new Option("skip_videos", "Skip the intro videos", "Goes straight to the main menu.", true),
             new Option("auto_save", "Auto-save every turn", "Keeps a save from the start of each turn.", true),
+            new Option("hdr", "HDR lighting", "Off turns HDR off for this start. On leaves the game's own setting.", true),
+            new Option("bloom", "Bloom", "Off takes the glow off bright light. On leaves the game's own setting.", true),
+            new Option("antialiasing", "Anti-aliasing", "Off turns anti-aliasing off, for speed. On leaves the game's own setting.", true),
             new Option("trace_log", "Detailed game log", "Writes far more to the game's log. Turn it on to hunt a crash, then off again.", false),
             new Option("keep_logs", "Keep the last 10 game logs", "M2EX overwrites its log on every start, so the launcher keeps copies.", true),
             new Option("close_after", "Close the launcher once the game runs", "Off keeps it open, to see how the start went.", true),
@@ -73,6 +76,10 @@ namespace DlvaLauncher
         }
         public void Flip(string id) { Set(id, On(id) ? "0" : "1"); Save(); }
 
+        // the switches changed from their defaults, by name
+        public List<string> Changed() { return Options.Where(o => On(o.Id) != o.Default).Select(o => o.Name).ToList(); }
+        public void ResetOptions() { foreach (var o in Options) Set(o.Id, null); Save(); }
+
         public string Describe()
         {
             return string.Join(", ", Options.Select(o => o.Id + "=" + (On(o.Id) ? "on" : "off")));
@@ -87,6 +94,10 @@ namespace DlvaLauncher
             if (On("skip_videos")) { a.Add("--video.movies=0"); a.Add("--video.intro_movies=0"); }
             a.Add("--game.auto_save=" + (On("auto_save") ? "1" : "0"));
             if (On("trace_log")) a.Add("\"--log.level=* trace\"");
+            // graphics: only turned off here; On leaves the game's own preference (keys as AWiTW launcher 2.0 passes them)
+            if (!On("hdr")) a.Add("--video.hdr=0");
+            if (!On("bloom")) a.Add("--video.bloom=0");
+            if (!On("antialiasing")) a.Add("--video.antialiasing=0");
             return string.Join(" ", a);
         }
     }
