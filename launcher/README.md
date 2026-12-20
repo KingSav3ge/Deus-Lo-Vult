@@ -45,9 +45,9 @@ Copy `DLVA_Launcher.exe` and `DLVA_Launcher.exe.config` into the Medieval II Tot
   realm) and battle AI (DLVA's own, Steady lines, Bold commanders, Stubborn garrisons, M2EX defaults). A preset replaces
   `data\descr_campaign_ai_db_ex.xml` or `data\config_ai_battle.xml`; the mod's own file is kept as `.dlva_own` and comes
   back when DLVA's own is picked. Every preset keeps each realm's own personality and moves it as a play modifier.
-  The AI and options presets come from the DLVA TWEX pass (`integration/twex-pass-20261220/`, TWEX 0.8.1), packed into
+  The AI and options presets come from the DLVA TWEX pass (`integration/twex-pass-20261220/`, TWEX 0.8.1; Holy wars retuned with 0.8.2), packed into
   `presets.dat` (a zip built into the exe) by `art-tools/pack_presets.py`. They haven't been played yet. The first 1.1
-  presets (Balanced, Expansionist and the rest) are replaced; the launcher still recognises their files, never keeps one
+  presets (Balanced, Expansionist and the rest) and the first Holy wars build are replaced; the launcher still recognises their files, never keeps one
   as `.dlva_own`, and DLVA's own puts the mod's file back. Before installing the TWEX pass, set both AI presets to DLVA's
   own.
 - **Credits:** every mod and team DLVA draws on, in a list that scrolls with the mouse wheel, and the game and mod folders.

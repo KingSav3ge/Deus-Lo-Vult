@@ -591,7 +591,7 @@ namespace DlvaLauncher
             float colW = (r.Width - 24) / 2;
             DrawPresetList("cai", "Campaign AI", Presets.Cai, new RectangleF(r.X, r.Y, colW, r.Height - 56));
             DrawPresetList("bai", "Battle AI", Presets.Bai, new RectangleF(r.X + colW + 24, r.Y, colW, r.Height - 56));
-            string foot = message ?? hoverDesc ?? "The presets other than DLVA's own were built with TWEX 0.8.1 from DLVA's own AI, keeping every realm's personality, and haven't been played yet. DLVA's own stays kept, so you can always go back.";
+            string foot = message ?? hoverDesc ?? "The presets other than DLVA's own were built with TWEX from DLVA's own AI, keeping every realm's personality, and haven't been played yet. DLVA's own stays kept, so you can always go back.";
             k.Text(foot, Kit.Sans(12), message != null ? (message.StartsWith("Could") || message.StartsWith("Close") || message.StartsWith("The mod") ? C.Bad : C.Good) : C.Muted,
                 new RectangleF(r.X, r.Bottom - 48, r.Width, 48), 0, true, false);
             hoverDesc = null;

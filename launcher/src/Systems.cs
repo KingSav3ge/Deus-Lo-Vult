@@ -185,7 +185,7 @@ namespace DlvaLauncher
             new Preset { Id = "engine_defaults", Name = "M2EX defaults", Desc = "Every setting taken out, so the engine's own values apply." },
         };
 
-        // The files of the first 1.1 presets, replaced on 20 December. A mod file that is one of them is an old preset, not
+        // The files of the first 1.1 presets, replaced on 20 December, and earlier builds of the current ones. A mod file that is one of them is an old preset, not
         // the mod's own, so it is never kept as .dlva_own, and "DLVA's own" puts the kept file back.
         static readonly HashSet<string> Retired = new HashSet<string>
         {
@@ -202,6 +202,7 @@ namespace DlvaLauncher
             "94-70-A8-0B-AB-D5-6A-40-41-0F-64-24-7E-D3-87-D7-75-A0-A4-A8-5A-93-1D-1D-BE-89-CF-95-C8-CE-8E-5C", // cai/merchant.xml
             "71-37-94-AA-8E-82-D5-29-3E-F3-59-56-72-26-FC-27-18-7A-4E-64-44-06-D5-87-A1-A0-E4-AF-07-E9-F9-6B", // cai/minor_power.xml
             "73-88-1C-70-2D-17-4E-32-1B-0D-89-CE-7D-53-5E-2D-F9-F9-22-7A-9C-17-6D-4E-0F-4A-5D-7B-FE-62-31-75", // cai/opportunist.xml
+            "40-7C-EE-80-0C-C9-18-79-81-AB-FF-EE-59-15-A6-47-0D-5B-27-F4-A1-39-7D-E6-59-D9-82-9F-D2-93-A6-75", // cai/holy_war.xml, TWEX pass first build (20 Dec 06:20), retuned for TWEX 0.8.2
         };
 
         public const string Older = "older";
