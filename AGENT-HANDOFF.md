@@ -6,6 +6,17 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-12-20T03:25Z — Claude — units: Rise of Quetzal port kit (23 types)
+Status: released-complete (kit only; nothing installed, no RoQ files in the repository)
+Baseline: b3f5c98f2301d9f1178a577b1a07a47cd7897723   Branch: claude/roq-americas-port   Head: this commit
+Authority: Ian, 2026-12-19 17:56Z "Port as 23 types" and 2026-12-20 03:14Z "just do it" (Claude project thread "Bring AWiTW's Americas units into DLVA").
+Changed: integration/roq-americas-port-v1/ (new): port-spec.json (23 units, owners, looks, recruit anchors, DLVA's own texts), tools/port_roq.py (survey, stage, check, install with backup, rollback), tools/make_test_fixture.py, README.md. No data/, snapshot or installed file changed.
+Checks run: make_test_fixture.py + port_roq.py stage/check/install/rollback against snapshots/20261215 (Linux, Python 3) -> 23 units, 219 recruit lines, 331 new files, all checks pass; rollback byte-identical.
+Not verified: real RoQ 1.2.1 files; Windows; the 16 December live RoQ install (not in repo); editor; campaign start; battle; end turn; save/reload; balance against DLVA tiers.
+Open issues: RoQ permission not given: private build only. AI army templates not rebuilt. Lenca and Chorotega placements are inferences.
+Next step for the next agent: on Ian's PC run survey, then stage to a new folder; install only on Ian's typed yes; rebuild AI army templates; new campaign test.
+For Codex to record in Forge: none (offline checks only).
+
 ## 2026-12-17T22:56Z — Claude — traits: admiral traits (data only)
 Status: released-complete (source only, not installed, not launch-tested)
 Baseline: 839c9d442abadd4d67cb3cbfa8dedee41d456825   Branch: claude/project-thread-g5hldf   Head: this commit
