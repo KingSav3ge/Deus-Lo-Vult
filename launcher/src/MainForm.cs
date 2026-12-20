@@ -361,49 +361,57 @@ namespace DlvaLauncher
 
         static readonly string[][] Credits =
         {
-            new[] { "Deus Lo Vult 6.0 and 6.2", "The original DLV team. The base of the mod, used with credit." },
-            new[] { "DLV BB 4.36", "Battlefield Balanced: its campaign systems, walls and formations." },
-            new[] { "M2EX", "The engine that runs the mod." },
-            new[] { "Medieval II: Total War Kingdoms", "Creative Assembly and SEGA: content and the soundtrack." },
-            new[] { "Vanilla Kingdoms Uncompromised", "110 units, their art, and the Kingdoms music." },
-            new[] { "Europa Barbarorum II", "The EB team: minor-people units; ideas for climes, provinces." },
-            new[] { "0 A.D. music", "Seven tracks by Omri Lahav (Wildfire Games), CC BY-SA, via EB II." },
+            new[] { "Deus Lo Vult 6.0 and 6.2", "The original DLV team. Their mod is the base of DLVA, used with credit now that the team is inactive." },
+            new[] { "DLV BB 4.36 (Battlefield Balanced)", "The Battle Balance sub-mod: its campaign systems, rebuilt as DLVA's Battle Balance module, and its walls and formations." },
+            new[] { "M2EX", "The engine that runs the mod, its script system and its tools." },
+            new[] { "Medieval II: Total War Kingdoms", "Creative Assembly and SEGA: campaign content and the official soundtrack by Richard Vaughan, Jeff van Dyck and Angela van Dyck." },
+            new[] { "Vanilla Kingdoms Uncompromised", "110 units with their art and recruitment, and the Kingdoms music." },
+            new[] { "Europa Barbarorum II", "The EB team: units for the minor peoples (Bedouin, Yemeni, Habesha, Saharan, Alan and others), and the ideas behind DLVA's climes, provinces and province offices." },
+            new[] { "0 A.D. music", "Seven tracks by Omri Lahav, composed for 0 A.D. (Wildfire Games), under CC BY-SA, by way of Europa Barbarorum II." },
             new[] { "Rise of Quetzal", "Units for 12 Mesoamerican realms." },
-            new[] { "Stainless Steel (Czech submod)", "Bohemian units." },
-            new[] { "Shaoding", "Khitan and Uyghur units." },
+            new[] { "Stainless Steel (Czech submod)", "Units for Bohemia." },
+            new[] { "Shaoding", "Units for the Khitan and the Uyghurs." },
             new[] { "Tsardoms Total War", "Balkan units, with the team's leave, and ancillary pictures." },
-            new[] { "ROCSS library", "Unit cards, faction buttons and music." },
-            new[] { "Broken Crescent and BCBuff", "WeekendGeneral, vsivak, Aeranis: stories, pictures, music." },
-            new[] { "Labels Redone 2.9", "The campaign map's label fonts." },
+            new[] { "ROCSS library", "Unit cards, faction buttons and music for several cultures." },
+            new[] { "Broken Crescent and BCBuff", "WeekendGeneral and vsivak (Buff and Shine), and Aeranis's Broken Crescent soundtrack: the ideas, dates and pictures behind DLVA's 1180 stories, and music." },
+            new[] { "Labels Redone 2.9", "The fonts of the campaign map's labels." },
             new[] { "Deceased Characters Sur-Nicknames", "The idea behind DLVA's family names." },
-            new[] { "Divide and Conquer", "Ideas for five AI and revival systems; none of its files." },
+            new[] { "Divide and Conquer", "The ideas behind five of DLVA's systems: AI watch, rebel push, war watch, faction revival and unit upgrades. None of its files are used." },
             new[] { "Also drawn on", "WotNBalticEx, CRPFR, GR Release 1.0 and Roar of Conquest." },
-            new[] { "Paradox Interactive", "Victoria 3 heights and terrain; CK3, EU5 and Imperator data." },
         };
 
         void DrawAbout(RectangleF c)
         {
             var r = Page(c, "Credits", "Deus Lo Vult: Ascendance carries Deus Lo Vult 6.0 and 6.2 onto a full world map under M2EX, " +
                 "with content from these mods and teams. A T!DEMARCH Studios revival project: no personal credit owed or desired.", C.Muted);
-            float colW = (r.Width - 20) / 2, rowH = 40;
-            int perCol = (Credits.Length + 1) / 2;
-            float listBottom = r.Bottom - 54;
-            rowH = Math.Min(rowH, (listBottom - r.Y) / perCol);
-            for (int i = 0; i < Credits.Length; i++)
+            var view = new RectangleF(r.X, r.Y, r.Width - 14, r.Height - 54);
+            var st = k.G.Save();
+            k.G.SetClip(new RectangleF(view.X, view.Y, view.Width + 4, view.Height));
+            float y = view.Y - scrollY;
+            foreach (var cr in Credits)
             {
-                float x = r.X + (i < perCol ? 0 : colW + 20), y = r.Y + (i % perCol) * rowH;
-                k.Text(Credits[i][0], Kit.Serif(15.5f), C.Gold, new RectangleF(x, y, colW, 19), 0, false, true);
-                k.Text(Credits[i][1], Kit.Sans(11), C.Body, new RectangleF(x, y + 18, colW, 16), 0, false, false);
+                var dh = k.Measure(cr[1], Kit.Sans(12.5f), view.Width).Height;
+                k.Text(cr[0], Kit.Serif(18), C.Gold, new RectangleF(view.X, y, view.Width, 23), 0, false, true);
+                k.Text(cr[1], Kit.Sans(12.5f), C.Body, new RectangleF(view.X, y + 23, view.Width, dh + 4), 0, true, false);
+                y += 23 + dh + 12;
+            }
+            k.G.Restore(st);
+            scrollMax = Math.Max(0, y + scrollY - view.Y - view.Height);
+            if (scrollMax > 0)
+            {
+                float th = view.Height * view.Height / (view.Height + scrollMax);
+                float ty = view.Y + (view.Height - th) * (scrollY / scrollMax);
+                k.Fill(new RectangleF(view.Right + 8, ty, 5, th), Color.FromArgb(180, 246, 204, 131), Color.Empty, 2);
             }
             float by = r.Bottom - 42;
             int bx = 0;
-            foreach (var cr in new[] { "CREDITS-EBII.md", "CREDITS-MUSIC.md" })
+            foreach (var cf in new[] { "CREDITS-EBII.md", "CREDITS-MUSIC.md" })
             {
-                var p = ins.ModDir == null ? null : Path.Combine(ins.ModDir, cr);
+                var p = ins.ModDir == null ? null : Path.Combine(ins.ModDir, cf);
                 if (p != null && File.Exists(p))
                 {
-                    var label = cr.Contains("MUSIC") ? "Music credits" : "EB II and 0 A.D. credits";
-                    k.Button("cr:" + cr, label, new RectangleF(r.X + bx, by, 190, 40), 0, () => Open(p));
+                    var label = cf.Contains("MUSIC") ? "Music credits" : "EB II and 0 A.D. credits";
+                    k.Button("cr:" + cf, label, new RectangleF(r.X + bx, by, 190, 40), 0, () => Open(p));
                     bx += 200;
                 }
             }
@@ -498,7 +506,7 @@ namespace DlvaLauncher
 
         protected override void OnMouseWheel(MouseEventArgs e)
         {
-            if (page != "options" || scrollMax <= 0) return;
+            if ((page != "options" && page != "about") || scrollMax <= 0) return;
             scrollY = Math.Max(0, Math.Min(scrollMax, scrollY - e.Delta / 120f * 60));
             Invalidate();
         }

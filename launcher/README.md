@@ -38,7 +38,7 @@ Copy `DLVA_Launcher.exe` and `DLVA_Launcher.exe.config` into the Medieval II Tot
   kept as `.dlva_own` and comes back when DLVA's own is picked. The preset files (`presets.dat`, a zip built into the exe) were
   made with TWEX 0.7 from the 15 December snapshot by `art-tools/make_presets.py`: every campaign AI label rebuilt from
   one preset under its own name. They haven't been played yet.
-- **Credits:** every mod and team DLVA draws on, and the game and mod folders.
+- **Credits:** every mod and team DLVA draws on, in a list that scrolls with the mouse wheel, and the game and mod folders.
 
 Like DLVA.bat, it copies the previous `system.log.txt` to `logs\DLVA` in the game folder (newest 10 kept);
 `launcher.log` is there too. `DLVA_Launcher.exe --launch` starts the game with no window; `--game "<folder>"` picks the
