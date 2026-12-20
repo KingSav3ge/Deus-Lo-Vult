@@ -164,30 +164,51 @@ namespace DlvaLauncher
     {
         public const string CaiFile = "descr_campaign_ai_db_ex.xml", BaiFile = "config_ai_battle.xml";
 
+        // From the DLVA TWEX pass (TWEX 0.8.1, 20 December): each keeps every realm's own personality and moves it as a
+        // play modifier. Names and descriptions as in presets.dat's about.json.
         public static readonly Preset[] Cai =
         {
-            new Preset { Id = "own", Name = "DLVA personalities", Desc = "The mod's own: every realm has its own temperament, and it changes as rulers come and go." },
-            new Preset { Id = "balanced", Name = "Balanced", Desc = "Expands when clearly stronger, keeps alliances most of the time, defends sensibly." },
-            new Preset { Id = "expansionist", Name = "Expansionist", Desc = "Wants land: starts wars on a smaller edge, keeps more wars going, presses you harder." },
-            new Preset { Id = "defensive", Name = "Defensive", Desc = "Holds what it has, rarely starts wars, makes peace early." },
-            new Preset { Id = "opportunist", Name = "Opportunist", Desc = "Strikes neighbours already at war elsewhere; alliances last while they pay." },
-            new Preset { Id = "loyal_ally", Name = "Loyal allies", Desc = "Almost never turns on allies, and joins wars against their enemies." },
-            new Preset { Id = "merchant", Name = "Merchant", Desc = "Prefers trade to war: wars only on a large edge, seeks peace fast." },
-            new Preset { Id = "horde", Name = "Horde", Desc = "All attack: little caution, few friends, many wars at once." },
-            new Preset { Id = "minor_power", Name = "Minor powers", Desc = "Small and careful: avoids wars and asks stronger neighbours for protection." },
+            new Preset { Id = "own", Name = "DLVA personalities", Desc = "The mod's own: every realm keeps its temperament. Rivals press the player harder from Hard up." },
+            new Preset { Id = "relaxed", Name = "Gentle rivals", Desc = "Easier: realms are slower to start wars on you, keep truces longer and make peace sooner." },
+            new Preset { Id = "hardened", Name = "Iron rivals", Desc = "Harder: neighbours plan wars on you from Medium up, on a smaller edge, and press them." },
+            new Preset { Id = "warring", Name = "Age of war", Desc = "Every realm expands on a smaller edge, keeps one more war going and makes peace later." },
+            new Preset { Id = "peaceful", Name = "Age of peace", Desc = "Realms need a larger edge to expand, keep fewer wars, hold truces long and settle early." },
+            new Preset { Id = "holy_war", Name = "Holy wars", Desc = "Faith first: realms are keener to attack other faiths and slower to fight their own." },
+            new Preset { Id = "safe_realm", Name = "Safe realm", Desc = "A sandbox for building: no realm starts a new war on you. The rest of the world plays on." },
         };
         public static readonly Preset[] Bai =
         {
-            new Preset { Id = "own", Name = "DLVA's own", Desc = "The mod's battle AI, from Deus Lo Vult 6.0." },
-            new Preset { Id = "balanced", Name = "Balanced", Desc = "Middle values across the board." },
-            new Preset { Id = "aggressive", Name = "Aggressive", Desc = "Closes fast, engages from further, sallies more readily." },
-            new Preset { Id = "cautious", Name = "Cautious", Desc = "Holds formation, shoots longer, engages late." },
-            new Preset { Id = "siege_defender", Name = "Siege defender", Desc = "Mans the walls and holds the streets." },
+            new Preset { Id = "own", Name = "DLVA's own", Desc = "Deus Lo Vult 6.0's battle AI, with its unread values fixed." },
+            new Preset { Id = "steady", Name = "Steady lines", Desc = "Holds its formation, trades missiles longer and attacks only with a clear edge." },
+            new Preset { Id = "bold", Name = "Bold commanders", Desc = "Engages from further, closes faster, holds on longer before falling back, attacks on a smaller edge." },
+            new Preset { Id = "stubborn_walls", Name = "Stubborn garrisons", Desc = "More men on the walls, sallies only with a large edge, fights for the streets." },
             new Preset { Id = "engine_defaults", Name = "M2EX defaults", Desc = "Every setting taken out, so the engine's own values apply." },
         };
 
+        // The files of the first 1.1 presets, replaced on 20 December. A mod file that is one of them is an old preset, not
+        // the mod's own, so it is never kept as .dlva_own, and "DLVA's own" puts the kept file back.
+        static readonly HashSet<string> Retired = new HashSet<string>
+        {
+            "66-4C-F2-69-84-38-43-9F-87-F3-23-21-27-73-F4-64-E2-78-46-64-D8-54-04-74-90-E1-DC-DE-22-FE-3D-39", // bai/aggressive.xml
+            "54-20-68-18-4C-97-F3-43-1A-87-A9-E2-87-C7-58-D4-1E-CC-4D-2B-E4-09-EC-F0-31-02-FE-1C-11-49-2E-90", // bai/balanced.xml
+            "82-62-57-E3-97-C5-95-F5-79-DE-B5-B1-7F-B8-31-34-55-9A-60-4E-9F-32-24-E6-78-1E-92-7D-55-4B-97-8F", // bai/cautious.xml
+            "2C-BB-77-27-40-AD-48-2C-F6-FA-A3-57-17-18-F2-E7-A8-82-65-5C-6D-96-5C-A7-F6-26-E1-9E-D1-AD-FC-D1", // bai/engine_defaults.xml
+            "C6-D8-F6-8A-79-91-D9-6F-14-B7-D6-D8-35-3F-03-1E-97-9A-C8-C6-77-E3-EB-6B-08-89-5B-00-58-19-99-C3", // bai/siege_defender.xml
+            "2E-FF-A3-91-7F-EA-19-43-F4-74-1F-7E-72-A7-6B-B3-EE-93-D0-E7-82-BF-48-F8-1E-B3-57-AE-84-45-88-11", // cai/balanced.xml
+            "10-46-83-08-5E-76-14-F4-0A-12-50-EF-4E-B7-58-89-ED-42-59-1C-22-AC-D0-44-FA-BF-73-3B-C2-C5-3B-16", // cai/defensive.xml
+            "89-41-09-7E-00-DD-FC-22-39-14-35-A2-74-EE-0F-2C-AC-57-19-98-F8-9A-04-D6-50-E3-38-75-D2-18-3E-84", // cai/expansionist.xml
+            "E1-02-5E-2D-47-1C-78-8D-0F-FB-25-01-63-26-9D-17-CF-01-F6-FF-58-A6-7A-63-FA-8C-83-6D-EA-A8-87-08", // cai/horde.xml
+            "12-5E-A1-FA-0C-CC-15-A4-6F-17-95-51-A2-31-5B-A0-0A-59-09-D8-6E-BA-22-FC-91-25-34-41-33-4E-C3-8A", // cai/loyal_ally.xml
+            "94-70-A8-0B-AB-D5-6A-40-41-0F-64-24-7E-D3-87-D7-75-A0-A4-A8-5A-93-1D-1D-BE-89-CF-95-C8-CE-8E-5C", // cai/merchant.xml
+            "71-37-94-AA-8E-82-D5-29-3E-F3-59-56-72-26-FC-27-18-7A-4E-64-44-06-D5-87-A1-A0-E4-AF-07-E9-F9-6B", // cai/minor_power.xml
+            "73-88-1C-70-2D-17-4E-32-1B-0D-89-CE-7D-53-5E-2D-F9-F9-22-7A-9C-17-6D-4E-0F-4A-5D-7B-FE-62-31-75", // cai/opportunist.xml
+        };
+
+        public const string Older = "older";
+
         static Dictionary<string, byte[]> files;
-        static byte[] Bytes(string kind, string id)
+        internal static byte[] Bytes(string kind, string id) { return Entry(kind + "/" + id + ".xml"); }
+        internal static byte[] Entry(string name)
         {
             if (files == null)
             {
@@ -200,14 +221,16 @@ namespace DlvaLauncher
                                 using (var ms = new MemoryStream()) { es.CopyTo(ms); files[e.FullName] = ms.ToArray(); }
             }
             byte[] b;
-            return files.TryGetValue(kind + "/" + id + ".xml", out b) ? b : null;
+            return files.TryGetValue(name, out b) ? b : null;
         }
+        internal static IEnumerable<string> Names() { Entry(""); return files.Keys; }
 
         static string Hash(byte[] b) { using (var h = SHA256.Create()) return BitConverter.ToString(h.ComputeHash(b)); }
 
         public static string Target(Install ins, string kind) { return Path.Combine(ins.ModData, kind == "cai" ? CaiFile : BaiFile); }
 
-        // Which preset the mod's file is now: a preset id, "own" for anything else, or null when there is no file.
+        // Which preset the mod's file is now: a preset id, Older for a replaced 1.1 preset, "own" for anything else,
+        // or null when there is no file.
         public static string Current(Install ins, string kind)
         {
             try
@@ -221,7 +244,7 @@ namespace DlvaLauncher
                     var b = Bytes(kind, pr.Id);
                     if (b != null && Hash(b) == h) return pr.Id;
                 }
-                return "own";
+                return Retired.Contains(h) ? Older : "own";
             }
             catch { return null; }
         }
@@ -252,6 +275,83 @@ namespace DlvaLauncher
                 return (kind == "cai" ? "Campaign AI: " : "Battle AI: ") + pr.Name + ". It takes effect the next time the game starts.";
             }
             catch (Exception e) { return "Could not change the AI file: " + e.Message; }
+        }
+    }
+
+    public class OptionPreset { public string Id, Name, Desc; public int Order; public string[] On = new string[0], Off = new string[0]; }
+
+    // Options presets: which of DLVA's systems are on, from the DLVA TWEX pass (options/<id>.txt in presets.dat).
+    // Each lists every non-core module as on or off, built against Systems' Needs, so a preset never leaves a system
+    // on without what it needs.
+    public static class OptionPresets
+    {
+        static List<OptionPreset> list;
+        public static List<OptionPreset> All
+        {
+            get
+            {
+                if (list != null) return list;
+                list = new List<OptionPreset>();
+                try
+                {
+                    foreach (var n in Presets.Names().Where(x => x.StartsWith("options/") && x.EndsWith(".txt")).ToList())
+                    {
+                        var p = new OptionPreset { Id = Path.GetFileNameWithoutExtension(n) };
+                        foreach (var line in System.Text.Encoding.UTF8.GetString(Presets.Entry(n)).Split('\n'))
+                        {
+                            int eq = line.IndexOf('='); if (eq < 0) continue;
+                            string k = line.Substring(0, eq), v = line.Substring(eq + 1).Trim();
+                            if (k == "name") p.Name = v; else if (k == "desc") p.Desc = v;
+                            else if (k == "order") int.TryParse(v, out p.Order);
+                            else if (k == "on") p.On = v.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                            else if (k == "off") p.Off = v.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                        }
+                        if (p.Name != null) list.Add(p);
+                    }
+                }
+                catch { }
+                list = list.OrderBy(x => x.Order).ToList();
+                return list;
+            }
+        }
+
+        // The preset that matches the systems as they are now, or null. Systems not installed are left out.
+        public static OptionPreset Current(Install ins)
+        {
+            foreach (var p in All)
+            {
+                bool ok = true;
+                foreach (var f in p.On) { var s = Systems.Get(f); if (s != null && Systems.State(ins, s) == 0) { ok = false; break; } }
+                if (ok) foreach (var f in p.Off) { var s = Systems.Get(f); if (s != null && Systems.State(ins, s) == 1) { ok = false; break; } }
+                if (ok) return p;
+            }
+            return null;
+        }
+
+        public static string Apply(Install ins, OptionPreset p)
+        {
+            if (Install.GameRunning()) return "Close the game first: it reads the systems when it starts.";
+            int moved = 0;
+            try
+            {
+                Directory.CreateDirectory(Systems.OffDir(ins));
+                foreach (var pair in p.On.Select(f => new { f, on = true }).Concat(p.Off.Select(f => new { f, on = false })))
+                {
+                    var s = Systems.Get(pair.f);
+                    if (s == null || s.Core) continue;
+                    int st = Systems.State(ins, s);
+                    if (st == -1 || st == (pair.on ? 1 : 0)) continue;
+                    var from = Path.Combine(pair.on ? Systems.OffDir(ins) : Systems.OnDir(ins), s.File + ".nut");
+                    var to = Path.Combine(pair.on ? Systems.OnDir(ins) : Systems.OffDir(ins), s.File + ".nut");
+                    if (File.Exists(to)) File.Delete(to);
+                    File.Move(from, to);
+                    moved++;
+                }
+            }
+            catch (Exception e) { return "Could not switch the systems: " + e.Message; }
+            Log.Write("options preset -> " + p.Id + " (" + moved + " systems moved)");
+            return p.Name + ": " + p.On.Count(f => Systems.Get(f) != null && Systems.State(ins, Systems.Get(f)) == 1) + " systems on" +
+                (p.Off.Length > 0 ? ", " + p.Off.Length + " off" : "") + ". It takes effect the next time the game starts.";
         }
     }
 }

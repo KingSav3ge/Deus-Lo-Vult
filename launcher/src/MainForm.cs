@@ -244,13 +244,16 @@ namespace DlvaLauncher
             if (Directory.Exists(Systems.OffDir(ins)))
             {
                 var off = Systems.All.Where(x => Systems.State(ins, x) == 0).Select(x => x.Name).ToList();
-                if (off.Count > 0) r.Add(off.Count == 1 ? off[0] + " off" : off.Count + " systems off");
+                var op = off.Count > 0 ? OptionPresets.Current(ins) : null;
+                if (op != null) r.Add("the " + op.Name + " options (" + off.Count + " systems off)");
+                else if (off.Count > 0) r.Add(off.Count == 1 ? off[0] + " off" : off.Count + " systems off");
             }
             if (ins.HasMod)
                 foreach (var kind in new[] { "cai", "bai" })
                 {
                     var cur = Presets.Current(ins, kind);
-                    if (cur != null && cur != "own")
+                    if (cur == Presets.Older) r.Add("an older launcher preset for the " + (kind == "cai" ? "campaign AI" : "battle AI"));
+                    else if (cur != null && cur != "own")
                     {
                         var p = (kind == "cai" ? Presets.Cai : Presets.Bai).First(x => x.Id == cur);
                         r.Add(p.Name + (kind == "cai" ? " campaign AI" : " battle AI"));
@@ -517,7 +520,25 @@ namespace DlvaLauncher
         {
             var r = Page(c, "Options", "DLVA's systems, switched on or off for the next start. Nine more switches are in the game itself, " +
                 "under Ledger > Options, saved with each campaign.", C.Muted);
-            var view = new RectangleF(r.X, r.Y, r.Width, r.Height - 40);
+            // presets from the DLVA TWEX pass: one press sets every system
+            var ops = OptionPresets.All;
+            float top = r.Y;
+            if (ops.Count > 0 && Systems.All.Any(x => Systems.State(ins, x) != -1))
+            {
+                var curOp = OptionPresets.Current(ins);
+                k.Text("Presets", Kit.Serif(16), C.Gold, new RectangleF(r.X, r.Y + 8, 70, 22), 0, false, true);
+                float bx = r.X + 74, bw = (r.Right - bx - 8 * (ops.Count - 1)) / ops.Count;
+                foreach (var p in ops)
+                {
+                    var pr = p; bool on = curOp == p;
+                    var b = new RectangleF(bx, r.Y, bw, 36);
+                    k.Button("opre:" + p.Id, p.Name, b, on ? 1 : 0, () => { message = OptionPresets.Apply(ins, pr); Invalidate(); });
+                    if (k.IsHot("opre:" + p.Id)) hoverDesc = p.Name + ": " + p.Desc;
+                    bx += bw + 8;
+                }
+                top = r.Y + 46;
+            }
+            var view = new RectangleF(r.X, top, r.Width, r.Bottom - 40 - top);
             var st = k.G.Save();
             k.G.SetClip(new RectangleF(view.X - 4, view.Y, view.Width + 8, view.Height));
             float colW = (r.Width - 16) / 2, y = view.Y - scrollY;
@@ -557,7 +578,7 @@ namespace DlvaLauncher
                 k.Fill(new RectangleF(view.Right + 6, ty, 5, th), Color.FromArgb(180, 246, 204, 131), Color.Empty, 2);
             }
             string foot = !anyInstalled ? "No DLVA systems found in " + Systems.OnDir(ins) + "." :
-                message ?? hoverDesc ?? "Point at a system to read what it does. * also runs in your other M2EX mods. The mouse wheel scrolls.";
+                message ?? hoverDesc ?? "Point at a preset or a system to read what it does. * also runs in your other M2EX mods. The mouse wheel scrolls.";
             k.Text(foot, Kit.Sans(12), message != null ? (message.StartsWith("Could") || message.StartsWith("Close") ? C.Bad : C.Good) : C.Muted,
                 new RectangleF(r.X, r.Bottom - 34, r.Width, 34), 0, true, false);
             hoverDesc = null;
@@ -570,7 +591,7 @@ namespace DlvaLauncher
             float colW = (r.Width - 24) / 2;
             DrawPresetList("cai", "Campaign AI", Presets.Cai, new RectangleF(r.X, r.Y, colW, r.Height - 56));
             DrawPresetList("bai", "Battle AI", Presets.Bai, new RectangleF(r.X + colW + 24, r.Y, colW, r.Height - 56));
-            string foot = message ?? hoverDesc ?? "The presets other than DLVA's own were built with TWEX from the mod's own files and haven't been played yet. DLVA's own stays kept, so you can always go back.";
+            string foot = message ?? hoverDesc ?? "The presets other than DLVA's own were built with TWEX 0.8.1 from DLVA's own AI, keeping every realm's personality, and haven't been played yet. DLVA's own stays kept, so you can always go back.";
             k.Text(foot, Kit.Sans(12), message != null ? (message.StartsWith("Could") || message.StartsWith("Close") || message.StartsWith("The mod") ? C.Bad : C.Good) : C.Muted,
                 new RectangleF(r.X, r.Bottom - 48, r.Width, 48), 0, true, false);
             hoverDesc = null;
@@ -595,6 +616,8 @@ namespace DlvaLauncher
                 y += h + 4;
             }
             if (cur == null) k.Text("The mod's " + (kind == "cai" ? Presets.CaiFile : Presets.BaiFile) + " was not found.", Kit.Sans(12), C.Bad, r.X, y, r.Width);
+            else if (cur == Presets.Older) k.Text("A preset from an earlier launcher is in use. Pick one above, or DLVA's own to put the mod's file back.",
+                Kit.Sans(12), C.Gold, new RectangleF(r.X, y, r.Width, 34), 0, true, false);
         }
 
         protected override void OnMouseWheel(MouseEventArgs e)

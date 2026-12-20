@@ -39,13 +39,17 @@ Copy `DLVA_Launcher.exe` and `DLVA_Launcher.exe.config` into the Medieval II Tot
   Off moves the module to `<game>\script\dlva_modules_off` and On moves it back. Systems that call into each other switch
   together (turning Technology off also turns off Ventures, Trade and war, and Historical windows); the panel kit, event
   engine and in-game options are always on. Recruitment order, Raze settlement and Avoid growth (marked *) also run in
-  other M2EX mods. The nine in-game switches (Ledger > Options) stay in the game.
-- **AI presets:** campaign AI (DLVA personalities plus Balanced, Expansionist, Defensive, Opportunist, Loyal allies,
-  Merchant, Horde, Minor powers) and battle AI (DLVA's own plus Balanced, Aggressive, Cautious, Siege defender, M2EX
-  defaults). A preset replaces `data\descr_campaign_ai_db_ex.xml` or `data\config_ai_battle.xml`; the mod's own file is
-  kept as `.dlva_own` and comes back when DLVA's own is picked. The preset files (`presets.dat`, a zip built into the exe) were
-  made with TWEX 0.7 from the 15 December snapshot by `art-tools/make_presets.py`: every campaign AI label rebuilt from
-  one preset under its own name. They haven't been played yet.
+  other M2EX mods. The nine in-game switches (Ledger > Options) stay in the game. A row of presets at the top sets every
+  system at once: Full Ascendance, Living history, Open world, Fast turns and Medieval II classic.
+- **AI presets:** campaign AI (DLVA personalities, Gentle rivals, Iron rivals, Age of war, Age of peace, Holy wars, Safe
+  realm) and battle AI (DLVA's own, Steady lines, Bold commanders, Stubborn garrisons, M2EX defaults). A preset replaces
+  `data\descr_campaign_ai_db_ex.xml` or `data\config_ai_battle.xml`; the mod's own file is kept as `.dlva_own` and comes
+  back when DLVA's own is picked. Every preset keeps each realm's own personality and moves it as a play modifier.
+  The AI and options presets come from the DLVA TWEX pass (`integration/twex-pass-20261220/`, TWEX 0.8.1), packed into
+  `presets.dat` (a zip built into the exe) by `art-tools/pack_presets.py`. They haven't been played yet. The first 1.1
+  presets (Balanced, Expansionist and the rest) are replaced; the launcher still recognises their files, never keeps one
+  as `.dlva_own`, and DLVA's own puts the mod's file back. Before installing the TWEX pass, set both AI presets to DLVA's
+  own.
 - **Credits:** every mod and team DLVA draws on, in a list that scrolls with the mouse wheel, and the game and mod folders.
 
 The window is borderless but keeps a system menu, so Windows shows the DLVA icon (`art/dlva.ico`, 16 to 256 px) on the

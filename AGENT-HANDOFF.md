@@ -6,6 +6,14 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-12-20T06:40Z - Claude - tools: DLVA launcher takes the TWEX pass presets (PR 47)
+Status: released-complete (source only, not run on Windows)
+Authority: Ian, project chat 2026-12-20 05:20Z, presets "to replace the preexisting ones, same goes for options presets"; handed over by the coordinator.
+Changed: launcher/presets.dat now packs integration/twex-pass-20261220's launcher presets (6 campaign AI, 4 battle AI, 5 options presets) with art-tools/pack_presets.py (make_presets.py removed). Systems.cs: new preset list, an OptionPresets class, the first 1.1 presets' files recognised by hash so none is kept as .dlva_own. MainForm.cs: a presets row on Options, Play's summary names the options preset.
+Checks run: Mono build; Linux with a stand-in M2EX: an old 1.1 preset is detected and DLVA's own restores the kept file byte for byte (campaign and battle); a new preset goes in and out; each options preset moves exactly its listed modules.
+Not verified: Windows; the game; how the presets play.
+Next step for the next agent: Ian sets both AI presets to DLVA's own before installing the TWEX pass.
+
 ## 2026-12-20T06:00Z — Claude — TWEX pass: AI, formations, unit prices, trait names, text (staged)
 Status: claimed
 Baseline: f6cd0464b735d6391865863f064909e7a1bf7dc6   Branch: main (Ian, 2026-12-20 05:21Z: "DLVA work goes to main")   Head: baseline before this claim
