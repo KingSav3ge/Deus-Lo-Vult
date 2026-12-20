@@ -4,6 +4,10 @@ A T!DEMARCH Studios revival project. A window that starts DLVA the way `DLVA.bat
 
 ![Play](screenshots/play.png)
 
+![Options](screenshots/options.png)
+
+![AI presets](screenshots/presets.png)
+
 ## Install
 
 Copy `DLVA_Launcher.exe` and `DLVA_Launcher.exe.config` into the Medieval II Total War folder, next to `M2EX.exe` and
@@ -23,7 +27,18 @@ Copy `DLVA_Launcher.exe` and `DLVA_Launcher.exe.config` into the Medieval II Tot
 - **Logs and bug report:** the end of the game's last log; **Make bug report** zips the game's log and the 10 copies
   before it, `launcher.log`, the settings, the versions and the newest save onto the Desktop. **Rebuild the map** moves
   `map.rwm` to `map.rwm.bak`.
-- **About:** credits and the game and mod folders.
+- **Options:** all 57 of DLVA's script systems in `<game>\script\modules`, each with an On/Off switch, in six groups.
+  Off moves the module to `<game>\script\dlva_modules_off` and On moves it back. Systems that call into each other switch
+  together (turning Technology off also turns off Ventures, Trade and war, and Historical windows); the panel kit, event
+  engine and in-game options are always on. Recruitment order, Raze settlement and Avoid growth (marked *) also run in
+  other M2EX mods. The nine in-game switches (Ledger > Options) stay in the game.
+- **AI presets:** campaign AI (DLVA personalities plus Balanced, Expansionist, Defensive, Opportunist, Loyal allies,
+  Merchant, Horde, Minor powers) and battle AI (DLVA's own plus Balanced, Aggressive, Cautious, Siege defender, M2EX
+  defaults). A preset replaces `data\descr_campaign_ai_db_ex.xml` or `data\config_ai_battle.xml`; the mod's own file is
+  kept as `.dlva_own` and comes back when DLVA's own is picked. The preset files (`presets.dat`, a zip built into the exe) were
+  made with TWEX 0.7 from the 15 December snapshot by `art-tools/make_presets.py`: every campaign AI label rebuilt from
+  one preset under its own name. They haven't been played yet.
+- **Credits:** every mod and team DLVA draws on, and the game and mod folders.
 
 Like DLVA.bat, it copies the previous `system.log.txt` to `logs\DLVA` in the game folder (newest 10 kept);
 `launcher.log` is there too. `DLVA_Launcher.exe --launch` starts the game with no window; `--game "<folder>"` picks the
@@ -38,7 +53,7 @@ The exe is not kept in the repository.
 
 ## Not yet checked
 
-Built with Mono and tested on Linux with a stand-in `M2EX.exe` and the real `descr_strat.txt` from
-`snapshots/20261215`. Not yet run on Windows or with the real game. Whether M2EX takes `--video.windowed=1/0`,
+Built with Mono and tested on Linux with a stand-in `M2EX.exe` and DLVA's real files from `snapshots/20261215`
+(campaign facts, switching systems with their links, applying and undoing each kind of preset). Not yet run on Windows or with the real game. Whether M2EX takes `--video.windowed=1/0`,
 `--video.movies=0`, `--video.intro_movies=0` (AWiTW's launcher passes those two), `--game.auto_save=1/0` and
 `"--log.level=* trace"` on its command line is unverified; `--features.mod` is DLVA.bat's own.

@@ -6,6 +6,17 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-12-20T04:25Z — Claude — tools: DLVA launcher 1.1 (Options, AI presets, credits)
+Status: released-complete (source only, not installed, not run on Windows)
+Baseline: f6cd0464b735d6391865863f064909e7a1bf7dc6   Branch: claude/dlva-launcher-1.1   Head: this commit
+Authority: Ian, 2026-12-20 04:07 Halifax 00:07: "Need to add the rest of the donator credits, all mods used. Need an Options tab with on/of options for features/systems that have switches and a presets tab for CAI/BAI presets"; "yes" to a new pull request.
+Changed: launcher/ only: src/Systems.cs (new), MainForm.cs, Program.cs (1.1), presets.zip (new), art-tools/make_presets.py (new), build scripts, README, screenshots.
+Checks run: Mono build; Linux with stand-in M2EX and snapshots/20261215 modules and AI files: Options moves modules and their dependants; each preset applied and DLVA's own restored byte for byte.
+Not verified: Windows; the game reading switched-off modules or preset files; how the presets play.
+Open issues: TWEX 0.7 check reports two errors in data/descr_formations_ai.txt that stop the engine reading later formations (not touched here).
+Next step for the next agent: Ian tries DLVA_Launcher_1.1.zip.
+For Codex to record in Forge: none (tool outside the mod).
+
 ## 2026-12-20T03:25Z — Claude — units: Rise of Quetzal port kit (23 types)
 Status: released-complete (kit only; nothing installed, no RoQ files in the repository)
 Baseline: b3f5c98f2301d9f1178a577b1a07a47cd7897723   Branch: claude/roq-americas-port   Head: this commit
