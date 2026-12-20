@@ -1,4 +1,9 @@
-# DLVA campaign simulation baselines (20 December 2026)
+# DLVA campaign simulation baselines on TWEX 0.8.1 (20 December 2026)
+
+> **Use the TWEX 0.8.2 set in `twex-0.8.2/` first.** This folder is the first set, made with the
+> DLVA-side TWEX 0.8.1, whose campaign AI reading is `cai_scale` in 0.8.2 (`--without cai --with
+> cai_scale` reproduces it). The 0.8.2 rerun led to a retuned Holy wars preset: `holy_war` here is the
+> retuned one, rerun on 0.8.1 too, and `holy_war_v1` is the first version.
 
 Rough medians from TWEX's campaign simulator, so a test in the game can be compared against what
 the simulator expects, and so the gaps can teach the TWEX Agent and the simulator where they differ
@@ -10,7 +15,7 @@ from play.
 - **Mod:** DLVA `snapshots/20261215` (live-mod + live-script) with the TWEX pass fixes, one copy per
   preset with that preset's `descr_campaign_ai_db_ex.xml`.
 - **Runs:** seeds 1 to 6 for every preset, 60 turns (summer 1180 to winter 1209). The base preset also
-  has a 20-turn checkpoint (`own_t20`, to winter 1189). 66 runs in all.
+  has a 20-turn checkpoint (`own_t20`, to winter 1189). 72 runs in all, with both holy war versions.
 - **Presets:** `orig` (the 15 December files, no fixes), `own_prebalance` (fixes, old unit prices),
   `own` (fixes and new prices: what the pass installs), then the launcher presets `relaxed`,
   `hardened`, `warring`, `peaceful`, `holy_war`, `safe_realm`.
@@ -34,7 +39,8 @@ from play.
 | hardened | same as own (only changes how realms treat a human) |||||||
 | warring | 119 | 63 | 67.5 | 1481.5 | 258 | 55 | 108.5 | Almohads |
 | peaceful | 69.5 | 37.5 | 81 | 831.5 | 205.5 | 37.5 | 123 | Byzantine Empire |
-| holy_war | 89 | 44.5 | 72.5 | 1249.5 | 231.5 | 45 | 117 | Almohads |
+| holy_war (retuned) | 98.5 | 54.5 | 68.5 | 1234.5 | 246 | 43.5 | 117.5 | Almohads |
+| holy_war_v1 | 89 | 44.5 | 72.5 | 1249.5 | 231.5 | 45 | 117 | Almohads |
 | safe_realm | same as own (only changes how realms treat a human) |||||||
 | own at turn 20 | 36.5 | 13.5 | 0 | 474.5 | 91.5 | 16.5 | 143.5 | Byzantine Empire |
 
@@ -46,8 +52,8 @@ What to read from it:
   to 935). Their survival is unchanged on average (alive share 0.80 both ways: 9 rose, 6 fell, the rest
   held). Across the whole map, fewer factions die (51 to 43.5) and more ground changes hands.
 - **The presets move the world in the direction they say:** `warring` gives about a third more wars and a
-  quarter more conquests than `own`, `peaceful` about a quarter fewer of both, `relaxed` a little more peace-making, and
-  `holy_war` more conquest with fewer peace deals.
+  quarter more conquests than `own`, `peaceful` about a quarter fewer of both, `relaxed` a little more peace-making. This reading barely shows
+  faith targeting, so the holy war presets are judged on the 0.8.2 set.
 
 ## Known limits on DLVA (read before comparing with the game)
 - **Money hoarding.** Many factions end with large unspent treasuries (Byzantium over 100,000). The

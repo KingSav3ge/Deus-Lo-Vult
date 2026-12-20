@@ -14,7 +14,8 @@ Nothing here has run on Windows or in the game. The fixes are staged copies; you
 | `diffs/` | Line-by-line view of each change against the 15 December snapshot |
 | `install.py`, `MANIFEST.json` | Installer with backup and rollback; sha-256 of every file before and after |
 | `launcher-presets/` | Campaign AI, battle AI and script options presets for the DLVA launcher (`FORMAT.md`) |
-| `sim/` | Simulation medians per faction and preset, and a sheet for in-game numbers |
+| `sim/twex-0.8.2/` | Simulation medians per faction and preset on TWEX 0.8.2, and the sheet for in-game numbers (use these) |
+| `sim/` | The same on the earlier TWEX 0.8.1 reading |
 | `reports/` | TWEX check before and after, the AI fix report, the unit repricing and the preset builds |
 | `tools/` | The scripts that made all of it, so the pass can be re-run on a newer snapshot |
 
@@ -46,7 +47,10 @@ python install.py rollback backup-YYYYMMDD-HHMMSS
   92 warnings are the text keys with two different texts (left for you), and the rest are listed in
   `CHANGES.md` under "Left as they are". The AI files: 0 warnings.
 - The installer: install on a copy of the snapshot, then rollback: byte-identical.
-- 48 campaign simulations, 60 turns each (see `sim/`).
+- 138 campaign simulations: every preset on TWEX 0.8.2 (the version to use; `sim/twex-0.8.2/`) and on
+  the earlier TWEX 0.8.1 reading (`sim/`), 6 seeds and 60 turns each, plus a 20-turn checkpoint.
+- TWEX 0.8.2 `check`: the same counts as 0.8.1 on the staged files, and 0 warnings on every campaign
+  AI preset.
 
 ## What was not tested
 - Windows, M2EX, the game itself: no campaign start, battle, end turn or save/reload.
