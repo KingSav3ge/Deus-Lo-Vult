@@ -6,6 +6,17 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-12-20T07:30Z — Claude — TWEX pass: Holy wars retuned, TWEX 0.8.2 baselines (staged)
+Status: released-complete (staged only; nothing installed)
+Baseline: f6cd0464b735d6391865863f064909e7a1bf7dc6 (snapshots/20261215)   Branch: main   Head: this commit (previous cc8d33e)
+Authority: as in the claim entry (Ian, 2026-12-20 05:21Z "tune and refine away"); rerun asked for by the coordinator after TWEX 0.8.2 merged.
+Changed: integration/twex-pass-20261220/launcher-presets/cai/holy_war.xml (retuned), sim/twex-0.8.2/ (new), sim/ (holy_war rerun, holy_war_v1 kept), tools/ (presets_build.py HOLY settings, holy_variants.py, faithwars.py, simrun.py picks the TWEX build), README.md, CHANGES.md. Staged data files unchanged.
+Checks run: TWEX 0.8.2 check: same counts as 0.8.1 on the staged files; 0 warnings on every campaign AI preset. 72 sims on 0.8.2 default (9 presets, turn-20 checkpoint, 2 holy_war variants), 6 more on 0.8.1 (retuned holy_war).
+Not verified: as the entry below.
+Open issues: as the entry below. The in-game sheet to use is sim/twex-0.8.2/ingame_comparison.csv.
+Next step: as the entry below.
+For Codex to record in Forge: nothing new beyond the entry below.
+
 ## 2026-12-20T06:20Z — Claude — TWEX pass released (staged, not installed)
 Status: released-complete (staged only; nothing installed; data/ and snapshots unchanged)
 Baseline: f6cd0464b735d6391865863f064909e7a1bf7dc6 (snapshots/20261215)   Branch: main   Head: this commit (claim was 0040bdf)

@@ -88,6 +88,12 @@ everything else. The 36 labels that never start a war get none. Nothing changes 
 - Script options: full, historical, sandbox, lean, classic.
 See `launcher-presets/FORMAT.md`. The launcher itself is not changed here.
 
+Holy wars was retuned after the TWEX 0.8.2 simulations: the first version added wars rather than moving
+them to other faiths (more wars than Age of war). It now plans a war on another faith on 90% of the
+realm's own edge (was 80%), with +150 priority against other faiths (was +200) and -300 against fellow
+believers (was -150). On 0.8.2 that moves wars across faiths from 63% to 76% with only 13% more wars.
+`sim/twex-0.8.2/SUMMARY.md` has the comparison; the first version is kept there as `holy_war_v1`.
+
 ## Left as they are
 - `Norse_Swordsmen` shares its dictionary entry with a Rus variant on purpose.
 - `introduction_*` counters are never set, but merchants have a fallback.

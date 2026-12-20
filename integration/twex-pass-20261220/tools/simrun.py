@@ -11,7 +11,7 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-TWEX = '/home/user/bin/twex'
+TWEX = os.environ.get('TWEX_BIN', '/home/user/bin/twex')
 
 
 def compact(r, preset, seed, turns, moddir):
@@ -55,8 +55,8 @@ def compact(r, preset, seed, turns, moddir):
 
 def one(args):
     name, moddir, seed, turns, outdir = args
-    raw = os.path.join('/home/user/simraw', f'{name}_s{seed}_t{turns}.json')
-    os.makedirs('/home/user/simraw', exist_ok=True)
+    raw = os.path.join(os.environ.get('SIMRAW', '/home/user/simraw'), f'{name}_s{seed}_t{turns}.json')
+    os.makedirs(os.environ.get('SIMRAW', '/home/user/simraw'), exist_ok=True)
     t0 = time.time()
     if not os.path.isfile(raw):
         p = subprocess.run([TWEX, 'sim', 'run', moddir, '--turns', str(turns), '--seed', str(seed), '--out', raw],

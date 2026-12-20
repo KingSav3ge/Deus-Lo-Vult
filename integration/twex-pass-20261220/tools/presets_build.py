@@ -183,6 +183,9 @@ def scale_edges(lab, mult, max_enemies_add, prio_mult, peace_mult, truce_add, op
                 e['max']['military_balance'] = f2(min(1.2, num(e['max']['military_balance']) * peace_mult))
 
 
+HOLY = {'edge': 0.9, 'build_pri': 50, 'cross_pri': 150, 'same_pri': -300, 'buildup': True}  # retuned 2026-12-20 on TWEX 0.8.2
+
+
 def holy_war(lab, own_rel, rels, note_rel):
     """Other faiths, as ranges of descr_religions.txt (the engine compares target_religion by position there):
     a little more priority on any war against them, and a holy war planned on a smaller edge than the
@@ -196,16 +199,16 @@ def holy_war(lab, own_rel, rels, note_rel):
     inv = lab['invasion']
     n = 0
     k = first(inv, is_dir)
-    if k is not None:
+    if k is not None and HOLY['buildup']:
         d = inv[k]
         edge = num(d['min'].get('frontline_balance'), 1.5)
         pri = int(num(d['attitude'].get('invade_priority'), 400))
         rows = []
         for lo, hi in ranges:
-            rows.append({'min': {'target_religion': lo, 'is_neighbour': 'true', 'frontline_balance': f2(max(1.05, edge * 0.8)),
+            rows.append({'min': {'target_religion': lo, 'is_neighbour': 'true', 'frontline_balance': f2(max(1.05, edge * HOLY['edge'])),
                                  'military_balance': '1.0', 'production_balance': '1.0'},
                          'max': {'target_religion': hi, 'num_enemies': d.get('max', {}).get('num_enemies', '1')},
-                         'attitude': {'invade': 'invade_buildup', 'invade_priority': str(pri + 100)},
+                         'attitude': {'invade': 'invade_buildup', 'invade_priority': str(pri + HOLY['build_pri'])},
                          'note': f'Holy wars preset: a neighbour of another faith ({lo} to {hi} in descr_religions.txt), '
                                  f'planned on a smaller edge {TAG}'})
         inv[k:k] = rows
@@ -214,10 +217,10 @@ def holy_war(lab, own_rel, rels, note_rel):
     add = []
     for lo, hi in ranges:
         add.append({'min': {'target_religion': lo}, 'max': {'target_religion': hi},
-                    'attitude': {'invade_priority': '200', 'pts_desire': '10', 'continue': 'true'},
+                    'attitude': {'invade_priority': str(HOLY['cross_pri']), 'pts_desire': '10', 'continue': 'true'},
                     'note': f'Holy wars preset: {note_rel} against other faiths ({lo} to {hi}) {TAG}'})
     add.append({'min': {'target_religion': own_rel}, 'max': {'target_religion': own_rel},
-                'attitude': {'invade_priority': '-150', 'continue': 'true'},
+                'attitude': {'invade_priority': str(HOLY['same_pri']), 'continue': 'true'},
                 'note': f'Holy wars preset: fellow {own_rel} realms are attacked less {TAG}'})
     inv[j:j] = add
     return n + len(add)
