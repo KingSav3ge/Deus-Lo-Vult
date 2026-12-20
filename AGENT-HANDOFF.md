@@ -13,6 +13,7 @@ Changed: launcher/presets.dat now packs integration/twex-pass-20261220's launche
 Checks run: Mono build; Linux with a stand-in M2EX: an old 1.1 preset is detected and DLVA's own restores the kept file byte for byte (campaign and battle); a new preset goes in and out; each options preset moves exactly its listed modules.
 Not verified: Windows; the game; how the presets play.
 Next step for the next agent: Ian sets both AI presets to DLVA's own before installing the TWEX pass.
+
 ## 2026-12-20T06:20Z — Claude — TWEX pass released (staged, not installed)
 Status: released-complete (staged only; nothing installed; data/ and snapshots unchanged)
 Baseline: f6cd0464b735d6391865863f064909e7a1bf7dc6 (snapshots/20261215)   Branch: main   Head: this commit (claim was 0040bdf)
