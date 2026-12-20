@@ -6,6 +6,12 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-12-20T06:00Z — Claude — TWEX pass: AI, formations, unit prices, trait names, text (staged)
+Status: claimed
+Baseline: f6cd0464b735d6391865863f064909e7a1bf7dc6   Branch: main (Ian, 2026-12-20 05:21Z: "DLVA work goes to main")   Head: baseline before this claim
+Area: new folder integration/twex-pass-20261220/ only (staged copies of data/descr_campaign_ai_db_ex.xml, config_ai_battle.xml, descr_formations_ai.txt, export_descr_unit.txt, export_descr_character_traits.txt and 10 text/english files, built from snapshots/20261215; launcher presets; tools; reports). No existing path changes except this ledger.
+Authority: Ian, project chat 2026-12-20 05:20Z "Check both with TWEX. Fix what is broken or might produce an error. Tune Campaign and Battle AI base settings and preset script options for various play modifiers ...", 05:22Z "Run simulations for every faction on every preset you create. Balance units and buildings, ancillaries, traits, etc".
+
 ## 2026-12-20 - Claude: DLVA launcher 1.1, parts from AWiTW's launcher 2.0 (PR 47)
 
 - Play lists what differs from DLVA as it comes (systems off, AI presets, settings) with a "Back to DLVA as it comes" button, and shows a failed last start in red.
