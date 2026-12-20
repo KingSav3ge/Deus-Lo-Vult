@@ -22,6 +22,16 @@ For Codex to record in Forge: none
 Status: claimed
 Baseline: 839c9d442abadd4d67cb3cbfa8dedee41d456825   Branch: claude/project-thread-g5hldf   Head: baseline before this claim
 Area: six new admiral traits, their triggers and text. Paths: data/export_descr_character_traits.txt (new Trait blocks before TRIGGER DATA, new triggers at end), data/text/export_VnVs.txt (new keys at end). Authority: Ian, 2026-12-17 18:54 Halifax, "Put these in AWiTW and DLVA" (M2EX project thread "Add admiral traits to M2EX").
+## 2026-12-20T03:10Z — Claude — scripts: bugaj's General Titles staged for DLVA
+Status: released-complete (staged only, not installed)
+Baseline: 839c9d442abadd4d67cb3cbfa8dedee41d456825   Branch: claude/general-titles-bugaj   Head: this commit
+Authority: Ian, project chat 2026-12-20T02:33Z: "Add it to DLVA".
+Changed: integration/general-titles-bugaj-v1/ (new): stage/script/generalTitles (bugaj 0.1.0; title types dearmad_her + idearmad_her, 248 title levels, leader numbering off for all 202 factions, two one-line fixes), stage/script/main.nut (DLVA-gated early require), main.nut.patch, tools/build_tables.py, tools/check_stage.py, README.md with the rule-by-rule conflict check. No snapshot, source or installed file changed.
+Checks run: tools/check_stage.py against snapshots/20261215 -> 14/14 PASS (Linux, Python 3).
+Not verified: Quirrel compile; ::game.modName() readable at start-up or gameInit; editor; campaign start; title display; transfer; holder death; end turn; save/reload.
+Open issues: dlva_title (DLVA lordships) not listed: dlva_titles.nut renames them each turn and strips them on loss. Heraldry titles are one per faction, not one overall. Leader numbering off until starting counts are set.
+Next step for the next agent: on Ian's approval, back up <game>/script/main.nut, apply main.nut.patch (or copy the staged file if unchanged since 12-15), copy stage/script/generalTitles to <game>/script/generalTitles, start a new campaign and look for "script: general titles loaded" in system.log.txt.
+For Codex to record in Forge: none (staged, offline checks only).
 
 ## 2026-12-02T11:17Z — Claude — AI personalities v7 installed
 Status: released-complete (launch test pending)
