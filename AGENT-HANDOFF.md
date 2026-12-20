@@ -6,6 +6,15 @@ releases a stale claim. Created by Claude on 2026-11-13 because neither
 `AGENTS.md` nor `config/dlva-coordination.json` designated a turn record;
 `DEVELOPMENT-HANDOFF-20261113.md` remains Codex's stop handoff and is unchanged.
 
+## 2026-12-20T07:35Z - Claude - tools: DLVA launcher takes the TWEX pass presets (PR 47)
+Status: released-complete (source only, not run on Windows)
+Authority: Ian, project chat 2026-12-20 05:20Z, presets "to replace the preexisting ones, same goes for options presets"; handed over by the coordinator.
+Changed: launcher/presets.dat now packs integration/twex-pass-20261220's launcher presets (6 campaign AI, 4 battle AI, 5 options presets) with art-tools/pack_presets.py (make_presets.py removed). Systems.cs: new preset list, an OptionPresets class, the first 1.1 presets' files recognised by hash so none is kept as .dlva_own. MainForm.cs: a presets row on Options, Play's summary names the options preset.
+Checks run: Mono build; Linux with a stand-in M2EX: an old 1.1 preset is detected and DLVA's own restores the kept file byte for byte (campaign and battle); a new preset goes in and out; each options preset moves exactly its listed modules.
+Not verified: Windows; the game; how the presets play.
+Update 07:35Z: Holy wars swapped for the TWEX 0.8.2 retune (entry below); its first build's file is retired in Systems.cs.
+Next step for the next agent: Ian sets both AI presets to DLVA's own before installing the TWEX pass.
+
 ## 2026-12-20T07:30Z — Claude — TWEX pass: Holy wars retuned, TWEX 0.8.2 baselines (staged)
 Status: released-complete (staged only; nothing installed)
 Baseline: f6cd0464b735d6391865863f064909e7a1bf7dc6 (snapshots/20261215)   Branch: main   Head: this commit (previous cc8d33e)
@@ -33,6 +42,26 @@ Status: claimed
 Baseline: f6cd0464b735d6391865863f064909e7a1bf7dc6   Branch: main (Ian, 2026-12-20 05:21Z: "DLVA work goes to main")   Head: baseline before this claim
 Area: new folder integration/twex-pass-20261220/ only (staged copies of data/descr_campaign_ai_db_ex.xml, config_ai_battle.xml, descr_formations_ai.txt, export_descr_unit.txt, export_descr_character_traits.txt and 10 text/english files, built from snapshots/20261215; launcher presets; tools; reports). No existing path changes except this ledger.
 Authority: Ian, project chat 2026-12-20 05:20Z "Check both with TWEX. Fix what is broken or might produce an error. Tune Campaign and Battle AI base settings and preset script options for various play modifiers ...", 05:22Z "Run simulations for every faction on every preset you create. Balance units and buildings, ancillaries, traits, etc".
+
+## 2026-12-20 - Claude: DLVA launcher 1.1, parts from AWiTW's launcher 2.0 (PR 47)
+
+- Play lists what differs from DLVA as it comes (systems off, AI presets, settings) with a "Back to DLVA as it comes" button, and shows a failed last start in red.
+- Logs and bug report: a note box that goes into the report; the Windows user name and user folder are replaced in every text file before zipping.
+- Settings: HDR lighting, Bloom, Anti-aliasing switches (`--video.hdr=0`, `--video.bloom=0`, `--video.antialiasing=0`, all unverified keys).
+- The borderless window keeps a system menu so the DLVA icon shows on the taskbar; `art/dlva.ico` now has 16 to 256 px.
+- Button text shrinks to fit.
+- Tested on Linux under Mono with a stand-in M2EX.exe. Not run on Windows or with the real game.
+
+## 2026-12-20T04:25Z — Claude — tools: DLVA launcher 1.1 (Options, AI presets, credits)
+Status: released-complete (source only, not installed, not run on Windows)
+Baseline: f6cd0464b735d6391865863f064909e7a1bf7dc6   Branch: claude/dlva-launcher-1.1   Head: this commit
+Authority: Ian, 2026-12-20 04:07 Halifax 00:07: "Need to add the rest of the donator credits, all mods used. Need an Options tab with on/of options for features/systems that have switches and a presets tab for CAI/BAI presets"; "yes" to a new pull request.
+Changed: launcher/ only: src/Systems.cs (new), MainForm.cs, Program.cs (1.1), presets.zip (new), art-tools/make_presets.py (new), build scripts, README, screenshots.
+Checks run: Mono build; Linux with stand-in M2EX and snapshots/20261215 modules and AI files: Options moves modules and their dependants; each preset applied and DLVA's own restored byte for byte.
+Not verified: Windows; the game reading switched-off modules or preset files; how the presets play.
+Open issues: TWEX 0.7 check reports two errors in data/descr_formations_ai.txt that stop the engine reading later formations (not touched here).
+Next step for the next agent: Ian tries DLVA_Launcher_1.1.zip.
+For Codex to record in Forge: none (tool outside the mod).
 
 ## 2026-12-20T03:25Z — Claude — units: Rise of Quetzal port kit (23 types)
 Status: released-complete (kit only; nothing installed, no RoQ files in the repository)

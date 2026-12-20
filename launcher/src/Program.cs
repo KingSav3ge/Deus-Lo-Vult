@@ -16,15 +16,15 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("Deus Lo Vult: Ascendance")]
 [assembly: AssemblyCompany("T!DEMARCH Studios")]
 [assembly: AssemblyDescription("Starts Deus Lo Vult: Ascendance under M2EX")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
-[assembly: AssemblyInformationalVersion("1.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
+[assembly: AssemblyInformationalVersion("1.1.0")]
 
 namespace DlvaLauncher
 {
     public static class Program
     {
-        public const string Version = "1.0";
+        public const string Version = "1.1";
 
         [DllImport("user32.dll")] static extern bool SetProcessDPIAware();
 

@@ -24,10 +24,23 @@ namespace DlvaLauncher
         List<Check> checks;
         List<SaveFile> saves;
         Bitmap bgCache;
+        float scrollY, scrollMax; string hoverDesc;
 
         // the start being watched
         Process game; DateTime startedAt; Timer watch;
         string status, lastStart, lastTail, message; Color statusCol = C.Body, lastCol = C.Muted;
+
+        // A window with no border has no system menu, and Windows then may show a plain icon on the taskbar and won't
+        // minimise it from there. Giving it the menu and the minimise style keeps the DLVA icon on the taskbar.
+        protected override CreateParams CreateParams
+        {
+            get
+            {
+                var cp = base.CreateParams;
+                cp.Style |= 0x00080000 | 0x00020000;   // WS_SYSMENU | WS_MINIMIZEBOX
+                return cp;
+            }
+        }
 
         public MainForm(Install install, Settings settings)
         {
@@ -40,8 +53,14 @@ namespace DlvaLauncher
             DoubleBuffered = true;
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
             KeyPreview = true;
+            ShowIcon = true; ShowInTaskbar = true;
             try { Icon = Art.AppIcon(); } catch { }
             lastStart = set.Get("last_start");
+            if (set.Get("last_ok") == "0") lastCol = C.Bad; else if (lastStart != null) lastCol = C.Good;
+            note = new TextBox { Multiline = true, ScrollBars = ScrollBars.Vertical, AcceptsReturn = true, Visible = false,
+                                 BorderStyle = BorderStyle.None, BackColor = Color.FromArgb(32, 24, 16), ForeColor = C.Body,
+                                 Font = new Font("Verdana", 12.5f * scale, FontStyle.Regular, GraphicsUnit.Pixel) };
+            Controls.Add(note);
             Refresh2();
         }
 
@@ -79,6 +98,8 @@ namespace DlvaLauncher
                 case "settings": DrawSettings(content); break;
                 case "saves": DrawSaves(content); break;
                 case "logs": DrawLogs(content); break;
+                case "options": DrawOptions(content); break;
+                case "presets": DrawPresets(content); break;
                 default: DrawAbout(content); break;
             }
             using (var p = new Pen(C.Edge, 1f)) g.DrawRectangle(p, 0, 0, W - 1, H - 1);
@@ -122,10 +143,12 @@ namespace DlvaLauncher
         static readonly string[,] Tabs =
         {
             { "play", "Play", "Start the campaign", "tab_faiths.png" },
+            { "options", "Options", "Switch systems on or off", "faith_orthodox.png" },
+            { "presets", "AI presets", "Campaign and battle AI", "tab_realm.png" },
             { "settings", "Settings", "Window, videos, log", "tab_tech.png" },
             { "saves", "Saves", "Your campaigns", "tab_victories.png" },
-            { "logs", "Logs and bug report", "When the game fails", "tab_realm.png" },
-            { "about", "About", "Credits and folders", "faith_catholic.png" },
+            { "logs", "Logs and bug report", "When the game fails", "faith_judaism.png" },
+            { "about", "Credits", "The mods DLVA draws on", "faith_catholic.png" },
         };
 
         void DrawRail()
@@ -136,20 +159,20 @@ namespace DlvaLauncher
             k.Image("title_small.png", new RectangleF(x + (w - 190) / 2, y, 190, 21));
             k.Image("subtitle.png", new RectangleF(x + (w - 120) / 2, y + 26, 120, 11));
             k.Rule(x, y + 44, w);
-            y += 66;
+            y += 60;
             for (int i = 0; i < Tabs.GetLength(0); i++)
             {
                 string id = Tabs[i, 0];
-                var b = new RectangleF(x - 4, y, w + 8, 54);
+                var b = new RectangleF(x - 4, y, w + 8, 52);
                 bool on = page == id, hot = k.IsHot("tab:" + id);
                 if (on) k.Fill(b, Color.FromArgb(140, 120, 86, 40), C.Gold, 4);
                 else if (hot) k.Fill(b, Color.FromArgb(90, 120, 86, 40), C.Edge, 4);
-                k.Image(Tabs[i, 3], new RectangleF(b.X + 6, b.Y + 7, 40, 40));
-                k.Text(Tabs[i, 1], Kit.Sans(13.5f), on ? C.Gold : C.Body, new RectangleF(b.X + 54, b.Y + 9, b.Width - 58, 20), 0, false, true);
-                k.Text(Tabs[i, 2], Kit.Sans(11), C.Dim, new RectangleF(b.X + 54, b.Y + 29, b.Width - 58, 18), 0, false, true);
+                k.Image(Tabs[i, 3], new RectangleF(b.X + 6, b.Y + 6, 40, 40));
+                k.Text(Tabs[i, 1], Kit.Sans(13.5f), on ? C.Gold : C.Body, new RectangleF(b.X + 54, b.Y + 8, b.Width - 58, 20), 0, false, true);
+                k.Text(Tabs[i, 2], Kit.Sans(11), C.Dim, new RectangleF(b.X + 54, b.Y + 28, b.Width - 58, 18), 0, false, true);
                 var go = id;
-                k.Area("tab:" + id, b, () => { page = go; message = null; if (go != "play") Refresh2(); Invalidate(); });
-                y += 58;
+                k.Area("tab:" + id, b, () => { page = go; message = null; scrollY = 0; PlaceNote(); if (go != "play") Refresh2(); Invalidate(); });
+                y += 56;
             }
             k.Text(ins.ModLabel + (ins.HasExe ? " · M2EX " + ins.M2exVersion() : ""), Kit.Sans(10.5f), C.Dim, new RectangleF(x - 6, r.Bottom - 64, w + 12, 16), 1, false, true);
             k.Text("Launcher " + Program.Version + " · T!DEMARCH Studios", Kit.Sans(10.5f), C.Dim, new RectangleF(x - 6, r.Bottom - 48, w + 12, 16), 1, false, true);
@@ -192,6 +215,16 @@ namespace DlvaLauncher
                 k.Text(ch.Text, Kit.Sans(13), C.Body, new RectangleF(box.X + 30, box.Y + 9 + i * 21, box.Width - 40, 19), 0, false, false);
             }
 
+            // what differs from DLVA's own setup, with one button back to it (from AWiTW launcher 2.0)
+            y = box.Bottom + 8;
+            var ch2 = Changes();
+            var sum = new RectangleF(c.X, y, c.Width, 50);
+            k.Fill(sum, ch2.Count > 0 ? C.CardOn : C.Glass, ch2.Count > 0 ? C.Gold : C.Edge, 5);
+            k.Text(ch2.Count == 0 ? "DLVA as it comes: every system on, DLVA's own campaign and battle AI, the usual settings."
+                                  : "Changed from DLVA as it comes: " + string.Join("; ", ch2) + ".",
+                   Kit.Sans(12.5f), ch2.Count > 0 ? C.Gold : C.Body, new RectangleF(sum.X + 12, sum.Y + 7, sum.Width - (ch2.Count > 0 ? 196 : 24), 38), 0, true, false);
+            if (ch2.Count > 0) k.Button("reset", "Back to DLVA as it comes", new RectangleF(sum.Right - 182, sum.Y + 8, 174, 34), 0, ResetAll);
+
             bool can = checks.All(x => x.Level < 2) && game == null;
             var play = new RectangleF(c.X, c.Bottom - 72, 270, 72);
             k.Button("play", game != null ? "STARTING" : "PLAY", play, 2, () => { if (can) Play(); else Refresh2(); });
@@ -199,8 +232,61 @@ namespace DlvaLauncher
                 using (var b = new SolidBrush(Color.FromArgb(120, 30, 20, 10))) k.G.FillRectangle(b, play.X + 10, play.Y + 10, play.Width - 20, play.Height - 20);
             var sr = new RectangleF(play.Right + 16, play.Y + 10, c.Right - play.Right - 16, 52);
             k.Fill(sr, C.Glass, C.Edge, 5);
-            string line = !can && game == null ? "Fix the red line above first. The checks run again when you press Play." : status;
-            k.Text(line, Kit.Sans(12.5f), game == null && !can ? C.Bad : statusCol, new RectangleF(sr.X + 12, sr.Y + 8, sr.Width - 24, sr.Height - 12), 0, true, false);
+            bool lastFailed = game == null && can && statusCol == C.Body && set.Get("last_ok") == "0" && lastStart != null;
+            string line = !can && game == null ? "Fix the red line above first. The checks run again when you press Play." :
+                lastFailed ? "Last start, " + lastStart + " Logs and bug report shows why." : status;
+            k.Text(line, Kit.Sans(12.5f), game == null && !can || lastFailed ? C.Bad : statusCol, new RectangleF(sr.X + 12, sr.Y + 8, sr.Width - 24, sr.Height - 12), 0, true, false);
+        }
+
+        List<string> Changes()
+        {
+            var r = new List<string>();
+            if (Directory.Exists(Systems.OffDir(ins)))
+            {
+                var off = Systems.All.Where(x => Systems.State(ins, x) == 0).Select(x => x.Name).ToList();
+                var op = off.Count > 0 ? OptionPresets.Current(ins) : null;
+                if (op != null) r.Add("the " + op.Name + " options (" + off.Count + " systems off)");
+                else if (off.Count > 0) r.Add(off.Count == 1 ? off[0] + " off" : off.Count + " systems off");
+            }
+            if (ins.HasMod)
+                foreach (var kind in new[] { "cai", "bai" })
+                {
+                    var cur = Presets.Current(ins, kind);
+                    if (cur == Presets.Older) r.Add("an older launcher preset for the " + (kind == "cai" ? "campaign AI" : "battle AI"));
+                    else if (cur != null && cur != "own")
+                    {
+                        var p = (kind == "cai" ? Presets.Cai : Presets.Bai).First(x => x.Id == cur);
+                        r.Add(p.Name + (kind == "cai" ? " campaign AI" : " battle AI"));
+                    }
+                }
+            var sc = set.Changed();
+            if (sc.Count > 0) r.Add(sc.Count == 1 ? "the setting \u201c" + sc[0] + "\u201d " + (Settings.Options.First(o => o.Name == sc[0]).Default ? "off" : "on") : sc.Count + " settings changed");
+            return r;
+        }
+
+        void ResetAll()
+        {
+            if (Install.GameRunning()) { status = "Close the game first, then press it again."; statusCol = C.Bad; Invalidate(); return; }
+            var notes = new List<string>();
+            foreach (var x in Systems.All.Where(a => Systems.State(ins, a) == 0).ToList())
+            {
+                List<SystemInfo> also;
+                if (Systems.State(ins, x) == 0) { var m = Systems.Flip(ins, x, out also); if (m.StartsWith("Could")) notes.Add(m); }
+            }
+            foreach (var kind in new[] { "cai", "bai" })
+            {
+                var cur = ins.HasMod ? Presets.Current(ins, kind) : null;
+                if (cur != null && cur != "own")
+                {
+                    var m = Presets.Apply(ins, kind, (kind == "cai" ? Presets.Cai : Presets.Bai)[0]);
+                    if (!m.StartsWith("Campaign AI") && !m.StartsWith("Battle AI")) notes.Add(m);
+                }
+            }
+            set.ResetOptions();
+            Log.Write("reset to DLVA as it comes" + (notes.Count > 0 ? ": " + string.Join(" ", notes) : ""));
+            status = notes.Count == 0 ? "Back to DLVA as it comes: every system on, DLVA's own AI, the usual settings." : string.Join(" ", notes);
+            statusCol = notes.Count == 0 ? C.Good : C.Bad;
+            Invalidate();
         }
 
         void Play()
@@ -248,7 +334,7 @@ namespace DlvaLauncher
                 lastStart = startedAt.ToString("d MMM, h:mm tt", CultureInfo.InvariantCulture) + ": the game closed after " + (int)secs + " seconds (exit code " + code + ").";
                 lastCol = C.Bad;
                 Log.Write("M2EX closed after " + (int)secs + " s, exit code " + code + (lastTail != null ? "; system.log ends:\r\n" + lastTail : "; no new system.log"));
-                set.Set("last_start", lastStart); set.Save();
+                set.Set("last_start", lastStart); set.Set("last_ok", "0"); set.Save();
                 game = null;
                 status = "The game closed after " + (int)secs + " seconds. See Logs and bug report for why.";
                 statusCol = C.Bad;
@@ -262,7 +348,7 @@ namespace DlvaLauncher
                 lastStart = startedAt.ToString("d MMM, h:mm tt", CultureInfo.InvariantCulture) + ": the game started and was still running after 20 seconds.";
                 lastCol = C.Good;
                 Log.Write("M2EX still running after 20 s" + (Launch.ReachedMenu(ins, startedAt) ? " (log reached the menu)" : ""));
-                set.Set("last_start", lastStart); set.Save();
+                set.Set("last_start", lastStart); set.Set("last_ok", "1"); set.Save();
                 game = null;
                 status = "The game is running.";
                 statusCol = C.Good;
@@ -290,14 +376,15 @@ namespace DlvaLauncher
             foreach (var o in Settings.Options)
             {
                 bool on = set.On(o.Id);
-                var card = new RectangleF(r.X, y, r.Width, 54);
+                float rh = Math.Min(54, (r.Height - 4 * (Settings.Options.Length - 1)) / Settings.Options.Length);
+                var card = new RectangleF(r.X, y, r.Width, rh);
                 k.Fill(card, on ? C.CardOn : C.Card, on ? C.Gold : C.EdgeDim, 4);
-                k.Text(o.Name, Kit.Serif(18), on ? C.Gold : C.Muted, new RectangleF(card.X + 14, card.Y + 6, card.Width - 140, 22), 0, false, true);
-                k.Text(o.Desc, Kit.Sans(12), C.Body, new RectangleF(card.X + 14, card.Y + 30, card.Width - 140, 18), 0, false, false);
+                k.Text(o.Name, Kit.Serif(16.5f), on ? C.Gold : C.Muted, new RectangleF(card.X + 14, card.Y + rh / 2 - 19, card.Width - 140, 21), 0, false, true);
+                k.Text(o.Desc, Kit.Sans(11.5f), C.Body, new RectangleF(card.X + 14, card.Y + rh / 2 + 2, card.Width - 140, 17), 0, false, false);
                 var id = o.Id;
-                k.Button("opt:" + id, on ? "On" : "Off", new RectangleF(card.Right - 108, card.Y + 8, 96, 38), on ? 1 : 0,
+                k.Button("opt:" + id, on ? "On" : "Off", new RectangleF(card.Right - 104, card.Y + (rh - 32) / 2, 92, 32), on ? 1 : 0,
                     () => { set.Flip(id); Log.Write("setting " + id + " -> " + (set.On(id) ? "on" : "off")); Refresh2(); });
-                y += 60;
+                y += rh + 4;
             }
         }
 
@@ -328,63 +415,216 @@ namespace DlvaLauncher
         void DrawLogs(RectangleF c)
         {
             var r = Page(c, "Logs and bug report", lastStart != null ? "Last start, " + lastStart : "No start from this launcher yet.", lastStart != null ? lastCol : C.Muted);
-            string tail = lastTail ?? Launch.Tail(ins.SystemLog, 12);
-            var well = new RectangleF(r.X, r.Y, r.Width, 210);
+            string tail = lastTail ?? Launch.Tail(ins.SystemLog, 8);
+            var well = new RectangleF(r.X, r.Y, r.Width, 140);
             k.Fill(well, C.Well, C.EdgeDim, 4);
             k.Text(tail != null ? "The game's log (system.log.txt) ends with:" : "There is no game log yet.", Kit.Sans(11.5f), C.Muted, new RectangleF(well.X + 10, well.Y + 7, well.Width - 20, 16), 0, false, false);
             if (tail != null) k.Text(tail, Kit.Mono(11.5f), C.Body, new RectangleF(well.X + 10, well.Y + 26, well.Width - 20, well.Height - 32), 0, false, false);
-            float y = well.Bottom + 12;
-            k.Text("Make bug report puts these in one zip on your Desktop: the game's last log and the 10 copies before it, " +
-                   "the launcher's log and settings, the mod and M2EX versions, and your newest save. Send that zip with your report.",
-                   Kit.Sans(12.5f), C.Body, new RectangleF(r.X, y, r.Width, 54), 0, true, false);
+            float y = well.Bottom + 10;
+            k.Text(message ?? "To report a bug, write what happened below: where (realm, turn, town or battle) and what you did just before. " +
+                   "Make bug report zips it with the game's logs, the launcher's log and settings, the versions and your newest save, " +
+                   "with your Windows user name taken out of the logs.", Kit.Sans(12), message != null ? (message.StartsWith("Could") ? C.Bad : C.Good) : C.Body,
+                   new RectangleF(r.X, y, r.Width, 48), 0, true, false);
+            y += 52;
+            var nr = new RectangleF(r.X, y, r.Width, r.Bottom - y - 56);
+            k.Fill(new RectangleF(nr.X - 1, nr.Y - 1, nr.Width + 2, nr.Height + 2), Color.Empty, C.Edge, 2);
+            if (noteRect != nr) { noteRect = nr; BeginInvoke(new Action(PlaceNote)); }
             float by = r.Bottom - 46;
             k.Button("report", "Make bug report", new RectangleF(r.X, by - 4, 200, 50), 2, MakeReport);
             k.Button("openlogs", "Open the logs folder", new RectangleF(r.X + 212, by, 180, 42), 0, () => { try { Directory.CreateDirectory(ins.LogDir); } catch { } Open(ins.LogDir); });
             k.Button("rebuild", "Rebuild the map", new RectangleF(r.X + 402, by, 160, 42), 0, () => { message = Launch.RebuildMap(ins); Refresh2(); });
-            if (message != null) k.Text(message, Kit.Sans(12), message.StartsWith("Could") ? C.Bad : C.Good, new RectangleF(r.X, by - 44, r.Width, 36), 0, true, false);
+        }
+
+        // the box for the player's own words is a real text box, placed where the Logs page draws its frame
+        TextBox note; RectangleF noteRect;
+        void PlaceNote()
+        {
+            bool show = page == "logs" && noteRect.Width > 0;
+            if (show) note.Bounds = new Rectangle((int)(noteRect.X * scale), (int)(noteRect.Y * scale), (int)(noteRect.Width * scale), (int)(noteRect.Height * scale));
+            if (note.Visible != show) note.Visible = show;
         }
 
         void MakeReport()
         {
             string err;
-            var zip = BugReport.Make(ins, set, lastStart, out err);
+            var zip = BugReport.Make(ins, set, lastStart, note.Text, out err);
             if (zip == null) { message = "Could not make the bug report: " + err; Invalidate(); return; }
-            message = "Saved " + Path.GetFileName(zip) + " on your Desktop.";
+            message = "Saved " + Path.GetFileName(zip) + " on your Desktop. Send it with your report.";
+            note.Text = "";
             Invalidate();
             try { Process.Start("explorer.exe", "/select,\"" + zip + "\""); } catch { }
         }
 
+        static readonly string[][] Credits =
+        {
+            new[] { "Deus Lo Vult 6.0 and 6.2", "The original DLV team. Their mod is the base of DLVA, used with credit now that the team is inactive." },
+            new[] { "DLV BB 4.36 (Battlefield Balanced)", "The Battle Balance sub-mod: its campaign systems, rebuilt as DLVA's Battle Balance module, and its walls and formations." },
+            new[] { "M2EX", "The engine that runs the mod, its script system and its tools." },
+            new[] { "Medieval II: Total War Kingdoms", "Creative Assembly and SEGA: campaign content and the official soundtrack by Richard Vaughan, Jeff van Dyck and Angela van Dyck." },
+            new[] { "Vanilla Kingdoms Uncompromised", "110 units with their art and recruitment, and the Kingdoms music." },
+            new[] { "Europa Barbarorum II", "The EB team: units for the minor peoples (Bedouin, Yemeni, Habesha, Saharan, Alan and others), and the ideas behind DLVA's climes, provinces and province offices." },
+            new[] { "0 A.D. music", "Seven tracks by Omri Lahav, composed for 0 A.D. (Wildfire Games), under CC BY-SA, by way of Europa Barbarorum II." },
+            new[] { "Rise of Quetzal", "Units for 12 Mesoamerican realms." },
+            new[] { "Stainless Steel (Czech submod)", "Units for Bohemia." },
+            new[] { "Shaoding", "Units for the Khitan and the Uyghurs." },
+            new[] { "Tsardoms Total War", "Balkan units, with the team's leave, and ancillary pictures." },
+            new[] { "ROCSS library", "Unit cards, faction buttons and music for several cultures." },
+            new[] { "Broken Crescent and BCBuff", "WeekendGeneral and vsivak (Buff and Shine), and Aeranis's Broken Crescent soundtrack: the ideas, dates and pictures behind DLVA's 1180 stories, and music." },
+            new[] { "Labels Redone 2.9", "The fonts of the campaign map's labels." },
+            new[] { "Deceased Characters Sur-Nicknames", "The idea behind DLVA's family names." },
+            new[] { "Divide and Conquer", "The ideas behind five of DLVA's systems: AI watch, rebel push, war watch, faction revival and unit upgrades. None of its files are used." },
+            new[] { "Also drawn on", "WotNBalticEx, CRPFR, GR Release 1.0 and Roar of Conquest." },
+        };
+
         void DrawAbout(RectangleF c)
         {
-            var r = Page(c, "About", "Deus Lo Vult: Ascendance carries Deus Lo Vult 6.0 and 6.2, the last work of the original DLV team, " +
-                "with the Battlefield Balanced fixes, onto a full world map under M2EX.", C.Muted);
-            var rows = new[]
+            var r = Page(c, "Credits", "Deus Lo Vult: Ascendance carries Deus Lo Vult 6.0 and 6.2 onto a full world map under M2EX, " +
+                "with content from these mods and teams. A T!DEMARCH Studios revival project: no personal credit owed or desired.", C.Muted);
+            var view = new RectangleF(r.X, r.Y, r.Width - 14, r.Height - 54);
+            var st = k.G.Save();
+            k.G.SetClip(new RectangleF(view.X, view.Y, view.Width + 4, view.Height));
+            float y = view.Y - scrollY;
+            foreach (var cr in Credits)
             {
-                new[] { "Deus Lo Vult", "The original DLV team, versions 6.0 and 6.2" },
-                new[] { "Battlefield Balanced", "The sub-mod, version 4.36, and its fixes" },
-                new[] { "M2EX", "The engine that runs the mod" },
-                new[] { "Ascendance", "A T!DEMARCH Studios revival project. No personal credit owed or desired." },
-            };
-            float y = r.Y;
-            foreach (var row in rows)
-            {
-                k.Text(row[0], Kit.Serif(17), C.Gold, new RectangleF(r.X, y, 200, 22), 0, false, true);
-                k.Text(row[1], Kit.Sans(13), C.Body, new RectangleF(r.X + 210, y + 2, r.Width - 210, 36), 0, true, false);
-                y += 40;
+                var dh = k.Measure(cr[1], Kit.Sans(12.5f), view.Width).Height;
+                k.Text(cr[0], Kit.Serif(18), C.Gold, new RectangleF(view.X, y, view.Width, 23), 0, false, true);
+                k.Text(cr[1], Kit.Sans(12.5f), C.Body, new RectangleF(view.X, y + 23, view.Width, dh + 4), 0, true, false);
+                y += 23 + dh + 12;
             }
-            foreach (var cr in new[] { "CREDITS-EBII.md", "CREDITS-MUSIC.md" })
+            k.G.Restore(st);
+            scrollMax = Math.Max(0, y + scrollY - view.Y - view.Height);
+            if (scrollMax > 0)
             {
-                var p = ins.ModDir == null ? null : Path.Combine(ins.ModDir, cr);
+                float th = view.Height * view.Height / (view.Height + scrollMax);
+                float ty = view.Y + (view.Height - th) * (scrollY / scrollMax);
+                k.Fill(new RectangleF(view.Right + 8, ty, 5, th), Color.FromArgb(180, 246, 204, 131), Color.Empty, 2);
+            }
+            float by = r.Bottom - 42;
+            int bx = 0;
+            foreach (var cf in new[] { "CREDITS-EBII.md", "CREDITS-MUSIC.md" })
+            {
+                var p = ins.ModDir == null ? null : Path.Combine(ins.ModDir, cf);
                 if (p != null && File.Exists(p))
                 {
-                    var label = cr.Contains("MUSIC") ? "Music credits" : "Europa Barbarorum II credits";
-                    k.Button("cr:" + cr, label, new RectangleF(r.X + (cr.Contains("MUSIC") ? 230 : 0), y + 6, 220, 40), 0, () => Open(p));
+                    var label = cf.Contains("MUSIC") ? "Music credits" : "EB II and 0 A.D. credits";
+                    k.Button("cr:" + cf, label, new RectangleF(r.X + bx, by, 190, 40), 0, () => Open(p));
+                    bx += 200;
                 }
             }
-            float by = r.Bottom - 44;
-            k.Button("opengame", "Open the game folder", new RectangleF(r.X, by, 190, 42), 0, () => Open(ins.Game));
-            k.Button("openmod", "Open the mod folder", new RectangleF(r.X + 200, by, 180, 42), 0, () => Open(ins.ModDir));
-            k.Text("Shortcut tip: DLVA_Launcher.exe --launch starts the game straight away, like DLVA.bat.", Kit.Sans(11.5f), C.Dim, new RectangleF(r.X + 392, by + 4, r.Width - 392, 36), 0, true, false);
+            k.Button("opengame", "Game folder", new RectangleF(r.X + bx, by, 140, 40), 0, () => Open(ins.Game));
+            k.Button("openmod", "Mod folder", new RectangleF(r.X + bx + 150, by, 130, 40), 0, () => Open(ins.ModDir));
+        }
+
+        // ------------------------------------------------------------------ Options: script systems on and off
+        void DrawOptions(RectangleF c)
+        {
+            var r = Page(c, "Options", "DLVA's systems, switched on or off for the next start. Nine more switches are in the game itself, " +
+                "under Ledger > Options, saved with each campaign.", C.Muted);
+            // presets from the DLVA TWEX pass: one press sets every system
+            var ops = OptionPresets.All;
+            float top = r.Y;
+            if (ops.Count > 0 && Systems.All.Any(x => Systems.State(ins, x) != -1))
+            {
+                var curOp = OptionPresets.Current(ins);
+                k.Text("Presets", Kit.Serif(16), C.Gold, new RectangleF(r.X, r.Y + 8, 70, 22), 0, false, true);
+                float bx = r.X + 74, bw = (r.Right - bx - 8 * (ops.Count - 1)) / ops.Count;
+                foreach (var p in ops)
+                {
+                    var pr = p; bool on = curOp == p;
+                    var b = new RectangleF(bx, r.Y, bw, 36);
+                    k.Button("opre:" + p.Id, p.Name, b, on ? 1 : 0, () => { message = OptionPresets.Apply(ins, pr); Invalidate(); });
+                    if (k.IsHot("opre:" + p.Id)) hoverDesc = p.Name + ": " + p.Desc;
+                    bx += bw + 8;
+                }
+                top = r.Y + 46;
+            }
+            var view = new RectangleF(r.X, top, r.Width, r.Bottom - 40 - top);
+            var st = k.G.Save();
+            k.G.SetClip(new RectangleF(view.X - 4, view.Y, view.Width + 8, view.Height));
+            float colW = (r.Width - 16) / 2, y = view.Y - scrollY;
+            bool anyInstalled = false;
+            foreach (var g in Systems.Groups)
+            {
+                var items = Systems.All.Where(x => x.Group == g && Systems.State(ins, x) != -1).ToList();
+                if (items.Count == 0) continue;
+                anyInstalled = true;
+                k.Text(g, Kit.Serif(17), C.Gold, new RectangleF(view.X, y, view.Width, 22), 0, false, true);
+                y += 26;
+                for (int i = 0; i < items.Count; i++)
+                {
+                    var it = items[i];
+                    float x = view.X + (i % 2) * (colW + 16), yy = y + (i / 2) * 36;
+                    bool on = Systems.State(ins, it) == 1;
+                    var row = new RectangleF(x, yy, colW, 32);
+                    bool hot = k.IsHot("sys:" + it.File);
+                    k.Fill(row, on ? C.CardOn : C.Card, hot ? C.Gold : on ? C.Edge : C.EdgeDim, 4);
+                    k.Text(it.Name + (it.AllMods ? " *" : ""), Kit.Sans(12.5f), on ? C.Body : C.Dim, new RectangleF(x + 10, yy + 8, colW - 70, 18), 0, false, true);
+                    var pill = new RectangleF(row.Right - 52, yy + 6, 44, 20);
+                    k.Fill(pill, on ? Color.FromArgb(230, 196, 150, 66) : Color.FromArgb(200, 40, 30, 20), on ? C.Gold : C.EdgeDim, 10);
+                    k.Text(on ? "On" : "Off", Kit.Sans(11), on ? C.Ink : C.Dim, new RectangleF(pill.X, pill.Y + 3, pill.Width, 16), 1, false, false);
+                    if (hot) hoverDesc = it.Desc;
+                    var sys = it;
+                    if (view.Contains(row.X + 1, Math.Max(row.Y, view.Y) + 1) && row.Bottom > view.Y && row.Y < view.Bottom)
+                        k.Area("sys:" + it.File, RectangleF.Intersect(row, view), () => { List<SystemInfo> also; message = Systems.Flip(ins, sys, out also); Invalidate(); });
+                }
+                y += ((items.Count + 1) / 2) * 36 + 8;
+            }
+            k.G.Restore(st);
+            scrollMax = Math.Max(0, y + scrollY - view.Y - view.Height);
+            if (scrollMax > 0)
+            {
+                float th = view.Height * view.Height / (view.Height + scrollMax);
+                float ty = view.Y + (view.Height - th) * (scrollY / scrollMax);
+                k.Fill(new RectangleF(view.Right + 6, ty, 5, th), Color.FromArgb(180, 246, 204, 131), Color.Empty, 2);
+            }
+            string foot = !anyInstalled ? "No DLVA systems found in " + Systems.OnDir(ins) + "." :
+                message ?? hoverDesc ?? "Point at a preset or a system to read what it does. * also runs in your other M2EX mods. The mouse wheel scrolls.";
+            k.Text(foot, Kit.Sans(12), message != null ? (message.StartsWith("Could") || message.StartsWith("Close") ? C.Bad : C.Good) : C.Muted,
+                new RectangleF(r.X, r.Bottom - 34, r.Width, 34), 0, true, false);
+            hoverDesc = null;
+        }
+
+        // ------------------------------------------------------------------ AI presets
+        void DrawPresets(RectangleF c)
+        {
+            var r = Page(c, "AI presets", "Pick how the campaign AI and the battle AI behave. The game reads them when it starts.", C.Muted);
+            float colW = (r.Width - 24) / 2;
+            DrawPresetList("cai", "Campaign AI", Presets.Cai, new RectangleF(r.X, r.Y, colW, r.Height - 56));
+            DrawPresetList("bai", "Battle AI", Presets.Bai, new RectangleF(r.X + colW + 24, r.Y, colW, r.Height - 56));
+            string foot = message ?? hoverDesc ?? "The presets other than DLVA's own were built with TWEX from DLVA's own AI, keeping every realm's personality, and haven't been played yet. DLVA's own stays kept, so you can always go back.";
+            k.Text(foot, Kit.Sans(12), message != null ? (message.StartsWith("Could") || message.StartsWith("Close") || message.StartsWith("The mod") ? C.Bad : C.Good) : C.Muted,
+                new RectangleF(r.X, r.Bottom - 48, r.Width, 48), 0, true, false);
+            hoverDesc = null;
+        }
+
+        void DrawPresetList(string kind, string title, Preset[] list, RectangleF r)
+        {
+            k.Text(title, Kit.Serif(19), C.Gold, new RectangleF(r.X, r.Y, r.Width, 24), 0, false, true);
+            string cur = ins.HasMod ? Presets.Current(ins, kind) : null;
+            float y = r.Y + 30, h = Math.Min(38, (r.Bottom - y) / list.Length - 4);
+            foreach (var p in list)
+            {
+                bool on = cur == p.Id, hot = k.IsHot("pre:" + kind + p.Id);
+                var row = new RectangleF(r.X, y, r.Width, h);
+                k.Fill(row, on ? C.CardOn : C.Card, on ? C.Gold : hot ? C.Edge : C.EdgeDim, 4);
+                using (var pen = new Pen(on ? C.Gold : C.Dim, 1.5f)) k.G.DrawEllipse(pen, row.X + 10, row.Y + h / 2 - 7, 14, 14);
+                if (on) using (var b = new SolidBrush(C.Gold)) k.G.FillEllipse(b, row.X + 13.5f, row.Y + h / 2 - 3.5f, 7, 7);
+                k.Text(p.Name, Kit.Serif(16), on ? C.Gold : C.Body, new RectangleF(row.X + 34, row.Y + h / 2 - 10, row.Width - 40, 20), 0, false, true);
+                if (hot) hoverDesc = p.Desc;
+                var pr = p;
+                if (cur != null) k.Area("pre:" + kind + p.Id, row, () => { message = Presets.Apply(ins, kind, pr); Invalidate(); });
+                y += h + 4;
+            }
+            if (cur == null) k.Text("The mod's " + (kind == "cai" ? Presets.CaiFile : Presets.BaiFile) + " was not found.", Kit.Sans(12), C.Bad, r.X, y, r.Width);
+            else if (cur == Presets.Older) k.Text("A preset from an earlier launcher is in use. Pick one above, or DLVA's own to put the mod's file back.",
+                Kit.Sans(12), C.Gold, new RectangleF(r.X, y, r.Width, 34), 0, true, false);
+        }
+
+        protected override void OnMouseWheel(MouseEventArgs e)
+        {
+            if ((page != "options" && page != "about") || scrollMax <= 0) return;
+            scrollY = Math.Max(0, Math.Min(scrollMax, scrollY - e.Delta / 120f * 60));
+            Invalidate();
         }
 
         static string When(DateTime t)
@@ -414,7 +654,7 @@ namespace DlvaLauncher
             var h = k.HitAt(Logical(e.Location));
             var id = h == null ? null : h.Id;
             Cursor = h != null ? Cursors.Hand : Cursors.Default;
-            if (id != k.Hot) { k.Hot = id; Invalidate(); }
+            if (id != k.Hot) { if (id != null && (page == "options" || page == "presets")) message = null; k.Hot = id; Invalidate(); }
         }
 
         protected override void OnMouseLeave(EventArgs e) { if (k.Hot != null) { k.Hot = null; Invalidate(); } }
@@ -443,10 +683,11 @@ namespace DlvaLauncher
 
         protected override void OnKeyDown(KeyEventArgs e)
         {
+            if (note != null && note.Focused) return;
             var ids = Enumerable.Range(0, Tabs.GetLength(0)).Select(i => Tabs[i, 0]).ToList();
             int at = ids.IndexOf(page);
-            if (e.KeyCode == Keys.Down || e.KeyCode == Keys.PageDown) { page = ids[(at + 1) % ids.Count]; message = null; Refresh2(); }
-            else if (e.KeyCode == Keys.Up || e.KeyCode == Keys.PageUp) { page = ids[(at + ids.Count - 1) % ids.Count]; message = null; Refresh2(); }
+            if (e.KeyCode == Keys.Down || e.KeyCode == Keys.PageDown) { page = ids[(at + 1) % ids.Count]; message = null; PlaceNote(); Refresh2(); }
+            else if (e.KeyCode == Keys.Up || e.KeyCode == Keys.PageUp) { page = ids[(at + ids.Count - 1) % ids.Count]; message = null; PlaceNote(); Refresh2(); }
             else if (e.KeyCode == Keys.Enter && page == "play" && game == null) Play();
             else if (e.KeyCode == Keys.Escape) Close();
             else return;

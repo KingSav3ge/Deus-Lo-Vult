@@ -130,6 +130,7 @@ namespace DlvaLauncher
                         var dr = new Rectangle(dx[i], dy[j], dx[i + 1] - dx[i], dy[j + 1] - dy[j]);
                         if (dr.Width <= 0 || dr.Height <= 0) continue;
                         var p = s[j * 3 + i];
+                        // TileFlipXY keeps GDI+ from blending a slice's edge with empty pixels
                         G.DrawImage(p, dr, 0, 0, p.Width, p.Height, GraphicsUnit.Pixel, ia);
                     }
             }
@@ -195,6 +196,12 @@ namespace DlvaLauncher
             else
                 Nine(Art.Get(style == 1 ? "plaque9_on.png" : hot ? "plaque9_hot.png" : "plaque9.png"), 10, r, 10);
             var f = style == 2 ? SerifBold(r.Height > 60 ? 30 : 17) : Sans(13);
+            // the label always fits its plaque: the letter spacing goes first, then the size steps down
+            float room = r.Width - Math.Min(28f, r.Width * 0.2f);
+            bool wide = style == 2 && r.Height > 60;
+            if (wide && G.MeasureString(Spaced(label, true), f).Width > room) wide = false;
+            while (G.MeasureString(Spaced(label, wide), f).Width > room && f.Size > 9)
+                f = style == 2 ? SerifBold(f.Size - 1) : Sans(f.Size - 1);
             var col = style == 2 ? C.Ink : style == 1 ? Color.White : C.Body;
             var off = down ? 1f : 0f;
             var tr = new RectangleF(r.X, r.Y + (r.Height - f.GetHeight(G)) / 2 + off, r.Width, f.GetHeight(G) + 2);
@@ -202,10 +209,10 @@ namespace DlvaLauncher
             {
                 using (var sb = new SolidBrush(Color.FromArgb(150, 255, 244, 210)))
                 using (var sf = new StringFormat { Alignment = StringAlignment.Center })
-                    G.DrawString(Spaced(label, style == 2 && r.Height > 60), f, sb, new RectangleF(tr.X, tr.Y + 1, tr.Width, tr.Height), sf);
+                    G.DrawString(Spaced(label, wide), f, sb, new RectangleF(tr.X, tr.Y + 1, tr.Width, tr.Height), sf);
                 using (var b = new SolidBrush(col))
                 using (var sf = new StringFormat { Alignment = StringAlignment.Center })
-                    G.DrawString(Spaced(label, r.Height > 60), f, b, tr, sf);
+                    G.DrawString(Spaced(label, wide), f, b, tr, sf);
             }
             else Text(label, f, col, tr, 1, false, true);
             Area(id, r, act);
