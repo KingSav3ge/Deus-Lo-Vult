@@ -1,0 +1,558 @@
+<config>
+    <deployment>
+        <!-- <placement-offset>60</placement-offset> -->
+        <settlements>
+            <inside-gate-dist>5</inside-gate-dist>
+            <surprise-attack>
+            	<!-- percentage of units to try and place on the walls of the settlement -->
+            	<!-- percentage of units that are randomly scattered -->
+            	<!-- bias towards defenders -->
+            	<!-- controls the spread of the units along the wall as a percentage of unit width -->
+            </surprise-attack>
+            <expected-attack>
+            	<!-- percentage of units to try and place on the walls of the settlement -->
+            	<!-- percentage of units that are randomly scattered -->
+            	<!-- bias towards defenders -->
+            	<!-- controls the spread of the units along the wall as a percentage of unit width -->
+            </expected-attack>
+        </settlements>
+    </deployment>
+    <melee-manager>
+        <open>
+            <infantry>
+                <max-engage-dist>
+                </max-engage-dist>
+            </infantry>
+            <missile>
+                <max-engage-dist>
+                </max-engage-dist>
+            </missile>
+            <cavalry>
+                <max-engage-dist>
+                </max-engage-dist>
+            </cavalry>
+            <general_unit>
+                <max-engage-dist>
+                    <easy>20</easy>
+                    <medium>20</medium>
+                    <hard>20</hard>
+                    <very_hard>20</very_hard>
+                </max-engage-dist>
+            </general_unit>
+        </open>
+        <settlement>
+            <infantry>
+                <max-engage-dist>
+                </max-engage-dist>
+            </infantry>
+            <missile>
+                <max-engage-dist>
+                </max-engage-dist>
+            </missile>
+            <cavalry>
+                <max-engage-dist>
+                </max-engage-dist>
+            </cavalry>
+            <general_unit>
+                <max-engage-dist>
+                    <easy>20</easy>
+                    <medium>20</medium>
+                    <hard>20</hard>
+                    <very_hard>20</very_hard>
+                </max-engage-dist>
+            </general_unit>
+        </settlement>
+        <attack-brace>
+        </attack-brace>
+        <retreat-analyser>
+            <retreat-counter>
+            </retreat-counter>
+        	<retreat-point>
+        		<default>
+        		</default>
+        		<cavalry>
+        		</cavalry>
+        	</retreat-point>
+        </retreat-analyser>
+        <outflank-analyser>
+        	<unit-priority>
+				<vs-phalanx>19.0</vs-phalanx>
+				<vs-spearmen>17.0</vs-spearmen>
+				<vs-heavy-infantry>15.0</vs-heavy-infantry>
+				<vs-light-infantry>0.35</vs-light-infantry>
+				<vs-skirmish-infantry>0.45</vs-skirmish-infantry>
+				<vs-missile>0.45</vs-missile>
+				<vs-cavalry>4.5</vs-cavalry>
+				<vs-siege>0.15</vs-siege>
+				<vs-general_unit>10.0</vs-general_unit>
+        	</unit-priority>
+        </outflank-analyser>
+    </melee-manager>
+	<missile-analyser>
+		<!-- Adjusts how much importance is placed on the enemy unit's missile strength when deciding to shoot at them -->
+	</missile-analyser>
+    <gta>
+		
+		
+		
+        <!-- merge own units with a greater tolerance -->
+		
+		
+		
+		
+		<common-tactics>
+        	<move-to-point>
+        		<!-- switch to idle hint if within this distance of the target -->
+        	</move-to-point>
+        </common-tactics>
+		<outflanking>
+			<strength-ratio>0.1</strength-ratio> 
+			<double-envelopment>
+				<!--  minimum number of cavalry units required for double envelopment --> 
+				<min-units>0.1</min-units>
+			</double-envelopment>
+			<!-- interval to repeat the order at (in 1/10ths of a second) -->
+			<order-repeat-rate>100</order-repeat-rate> 
+    		<!-- run if closer than this distance (in metres squared) -->
+			<run-threshold>160000</run-threshold>
+		</outflanking>
+        <ambush>
+            <plan>
+                <!-- consider or not missile units for hiding (1/0) -->
+                <!-- consider up to the specified percentage of the force for hiding -->
+                <!-- time it should take hidden units to approach the fight (seconds) -->
+                <!-- deployment search increment (metres) -->
+            </plan>
+        </ambush>
+        <attack-settlement>
+            <detachment>
+            	<engine-collection>
+            		<!-- when stealing an engine, prioritise being out of combat over distance -->
+            	</engine-collection>
+            	<commit>
+            		<!-- commit sufficient forces to outnumber the enemy by this ratio -->
+            	</commit>
+            	<perimeter-attack>
+            		<termination-criteria>
+            		</termination-criteria>
+            	</perimeter-attack>
+                <artillery-times>
+                	<!-- successful assaults performed for at least 1 minute -->
+                	<!-- don't prolong the bombardment longer than 6 minutes if we have no targets left -->
+                	<maximum>1.0</maximum>
+                	<!-- stall test is a moving average that checks if any artillery is active (moving/firing/reloading) each tick -->
+                	<stall-test>
+                		<!-- minimum number of ticks to collect before detecting a stall -->
+                		<!-- track at most this number of samples -->
+	                	<!-- if the artillery has be inactive for at least 75% of its time -->
+                	</stall-test>
+                </artillery-times>
+            </detachment>
+            <tactics>
+                <assault-gate>
+                    <formation>ai_settlement_assault_gate</formation>
+                </assault-gate>
+                <reform>
+                    <percentage-formed>10</percentage-formed>
+                    <formation>ai_settlement_attack_reform</formation>
+                </reform>
+                <capture-plaza>
+                </capture-plaza>
+            </tactics>
+        </attack-settlement>
+        <attack-battlegroup>
+            <fight>
+            	<!-- do not enter fight if the enemy missile strength is greater than this ratio times our missile strength -->
+            </fight>
+			<formation>
+			</formation>
+        </attack-battlegroup>
+        <defend-line>
+        </defend-line>
+        <!-- defending against a sally out -->
+        <defend-sally-out>
+        	<!-- reform to this amount times the tower range -->
+        	<!-- plus this set value -->
+        </defend-sally-out>
+        <sally-out>
+        	<!-- distance from the settlement to rally before initial attack -->
+        	<!-- interval to repeat the sally out order at (in 1/10ths of a second) -->
+        </sally-out>
+        <!-- defend settlement objective -->
+        <defend-settlement>
+        	<threat-assessment>
+        		<!-- how far behind the siege equipment does the threat extend -->
+        		<!-- how far in front of the siege equipment does the threat extend -->
+        		<!-- what angle (either side of target vector) is considered at risk -->
+        		<!-- what distance away (normal distance) is considered irrelevant -->
+        		<breach>
+        			<!-- threat contribution when the breachable area is damaged -->
+        			<!-- amount of breach threat that gets applied as an assault threat -->
+        		</breach>
+        		<gate>
+                    <!--base threat level possessed by gates - enforces an initial unit spread -->
+        		</gate>
+        		<street-position>
+					<!-- base threat level possessed by street positions - used to enforce an initial spread of units -->
+        		</street-position>
+        		<weak-point>
+        			<!-- threat contribution from unit proximity -->
+        			<contribution-units>80.0</contribution-units>
+        			<!-- distance (in metres squared) above which a unit does not contribute -->
+                    <unit-threshold>22500</unit-threshold>
+        		</weak-point>
+        		<tower>
+    				<!-- default threat contribution -->
+    				<!-- threat contribution when siege equipment is moving this way -->
+    				<!-- threat contribution when the siege equipment is docked -->
+    				<!-- rate at which the threat fades per metre (for weakpoints and breaches) -->
+    				<!-- rate at which the threat fades per metre (for weakpoints and breaches) -->
+        		</tower>
+        		<ladder>
+    				<!-- default threat contribution -->
+    				<!-- threat contribution when siege equipment is moving this way -->
+    				<!-- threat contribution when the siege equipment is docked -->
+    				<!-- rate at which the threat fades per metre (for weakpoints and breaches) -->
+    				<!-- rate at which the threat fades per metre (for weakpoints and breaches) -->
+        		</ladder>
+        		<ram>
+    				<!-- default threat contribution -->
+    				<!-- threat contribution when siege equipment is moving this way -->
+    				<!-- threat contribution when the siege equipment is docked -->
+    				<!-- rate at which the threat fades per metre (for weakpoints and breaches) -->
+    				<!-- rate at which the threat fades per metre (for weakpoints and breaches) -->
+        		</ram>
+        		<unit>
+    				<!-- default threat contribution -->
+    				<!-- threat contribution when siege equipment is moving this way -->
+    				<!-- rate at which the threat fades per metre (for weakpoints and breaches) -->
+    				<!-- rate at which the threat fades per metre (for weakpoints and breaches) -->
+    				<!-- rate at which threat fades per metre (for street defenses) -->
+    				<!-- scale factor applied to the plaza threat -->
+        		</unit>
+        		<!-- if our force strength is this value times the attacker's strength then sally out -->
+        	</threat-assessment>
+        	<!-- settlement defense stage control -->
+        	<stage-configuration>
+        		<!-- in this stage the walls are defended and towers are manned. the objective is to repel the attackers as strongly as possible -->
+        		<repel-attackers>
+        			<!-- criteria for moving to the next stage -->
+        			<progression-criteria>
+        				<!-- percentage of the enemy force that has made it inside (on ground or walls) -->
+        				
+        				<!-- percentage of breaches we can tolerate - set to 0 to tolerate no breaches -->
+	        			
+	        			<!-- is the plaza threat over this level -->
+	        			<plaza-threat>400.0</plaza-threat>
+        			</progression-criteria>
+        			
+        			<!-- configuration for how units are assigned in this stage -->
+        			<assignment>
+        				<!-- defend the top x surfaces. sorted by descending assault threat -->
+        				<surfaces>4</surfaces>
+        				
+        				<!-- defend the top x breach points. sorted by descending breach threat -->
+        				<breaches>3</breaches>
+						
+        				<!-- don't assign units to a surface if its health is below this limit -->
+        				<surface-health>0.90</surface-health>
+        				
+        				<!-- threat values below this limit will be ignored -->
+        				<minimum-threat>5</minimum-threat>
+        				
+        				<!-- if the assault threat goes over this threshold then melee units will be assigned -->
+        				<melee-threshold>10</melee-threshold>
+        				
+        				<!-- allow stealing if (new tactic threat / old tactic threat) is this greater than this ratio -->
+        				<tactic-switch-limit>1.3</tactic-switch-limit>
+        				
+        				<!-- if a unit is assigned to a defend a breach within this distance (in metres squared) then don't assign a unit -->
+        				<breach-lockout-distance>50</breach-lockout-distance>
+						
+						<!-- interval to repeat the order at (in 1/10ths of a second) -->
+						<order-repeat-rate>100</order-repeat-rate>
+        			</assignment>
+        		</repel-attackers>
+        		
+        		<!-- in this stage we are still manning walls and towers but we now also defend breaches -->
+        		<defend-perimeter>
+        			<!-- criteria for moving to the next stage -->
+        			<progression-criteria>
+        				<!-- defines how many troops are required to defend against different incursion types -->
+        				<manning-requirements>
+        					<!-- destroyed wall, gate or spy unlocked gate -->
+        					<ground-incursion>
+        					</ground-incursion>
+        					
+        					<!-- docked ladder/tower -->
+        					<wall-incursion>
+        					</wall-incursion>
+        				</manning-requirements>
+        				
+        				<!-- enemy got 25% of their force into the settlement -->
+						
+	        			<!-- have our forces depleted too much in this stage? -->
+	        			<loss-ratio>0.7</loss-ratio>
+						
+	        			<!-- is the plaza threat over this level -->
+	        			<plaza-threat>600.0</plaza-threat>
+        			</progression-criteria>
+        			
+        			<!-- configuration for how units are assigned in this stage -->
+        			<assignment>
+        				<!-- defend the top x surfaces. sorted by descending assault threat -->
+        				<surfaces>2</surfaces>
+        				
+        				<!-- defend the top x breach points. sorted by descending breach threat -->
+        				<breaches>3</breaches>
+						
+        				<!-- don't assign units to a surface if its health is below this limit -->
+        				<surface-health>0.70</surface-health>
+        				
+        				<!-- threat values below this limit will be ignored -->
+        				<minimum-threat>5</minimum-threat>
+        				
+        				<!-- if the assault threat goes over this threshold then melee units will be assigned -->
+        				<melee-threshold>10</melee-threshold>
+        				
+        				<!-- allow stealing if (new tactic threat / old tactic threat) is this greater than this ratio -->
+        				<tactic-switch-limit>1.3</tactic-switch-limit>
+        				
+        				<!-- if a unit is assigned to a defend a breach within this distance (in metres squared) then don't assign a unit -->
+        				<breach-lockout-distance>3600</breach-lockout-distance>
+						
+						<!-- interval to repeat the order at (in 1/10ths of a second) -->
+						<order-repeat-rate>600</order-repeat-rate>
+        			</assignment>
+        		</defend-perimeter>
+        		
+        		<!-- in this stage we are fighting on the ground and trying to hold the enemy back -->
+        		<defend-streets>
+        			<!-- criteria for moving to the next stage -->
+        			<progression-criteria>
+	        			<!-- if the enemy outnumbers us by this proportion (in the perimeter) then fall back -->
+	        			
+	        			<!-- have our forces depleted too much in this stage? -->
+	        			
+	        			<!-- is the plaza threat over this level -->
+	        			<plaza-threat>900.0</plaza-threat>
+        			</progression-criteria>
+        			
+        			<!-- which settlements is this state permitted for -->
+        			<permitted-settlements>
+        				<!-- forts -->
+        				
+        				<!-- castles -->
+        				
+        				<!-- cities -->
+        			</permitted-settlements>
+        			
+        			<!-- configuration for how units are assigned in this stage -->
+        			<assignment>
+        				<!-- defend the top x defense points. sorted by descending threat -->
+        				
+        				<!-- threat values below this limit will be ignored -->
+        				
+        				<!-- allow stealing if (new tactic threat / old tactic threat) is this greater than this ratio -->
+						
+						<!-- interval to repeat the order at (in 1/10ths of a second) -->
+						<order-repeat-rate>600</order-repeat-rate>
+        			</assignment>
+        		</defend-streets>
+        		
+        		<pull-back>
+        			<!-- criteria for moving to the next stage -->
+        			<progression-criteria>
+	        			<!-- if the enemy outnumbers us by this proportion (in the perimeter) then fall back -->
+	        			<maximum-proportion>10.0</maximum-proportion>
+	        			
+	        			<!-- is the plaza threat over this level -->
+	        			<plaza-threat>1800.0</plaza-threat>
+	        			
+	        			<!-- are all units pulling back within this distance of their destination? (in metres squared) -->
+        			</progression-criteria>
+        		</pull-back>
+        	</stage-configuration>
+        	<!-- per tactic configuration -->
+        	<tactics>
+        		<!-- surplus tactic -->
+        		<surplus>
+        		</surplus>
+        		<!-- wall defense tactic -->
+        		<defend-walls>
+        			<!-- configure resourcing strategy for this tactic -->
+        			<resourcing>
+        				<!-- maximum number of units that can be assigned -->
+        				<!-- amount of threat a single unit can counter (controls how many units will get assigned) -->
+        			</resourcing>
+        		</defend-walls>
+        		<!-- defense manning tactic -->
+        		<man-defense></man-defense>
+        		<!-- plaza defense -->
+        		<defend-plaza>
+					<!-- only issue move orders if we are more than this distance away from the destination -->
+				</defend-plaza>
+        		<!-- street defense -->
+        		<defend-street>
+        			<!-- configure resourcing strategy for this tactic -->
+        			<resourcing>
+        				<!-- maximum number of units that can be assigned -->
+                        <max-units>4</max-units>
+        				<!-- amount of threat a single unit can counter (controls how many units will get assigned) -->
+                        <threat-per-unit>20</threat-per-unit>
+        			</resourcing>
+        			<!-- only issue move orders if we are more than this distance away from the destination -->
+        		</defend-street>
+        		<!-- breach defense -->
+                <defend-breaches>
+                	<!-- if the wall health drops below this percentage then the breach should be defended -->
+                    <wall-health-perc>0.95</wall-health-perc>
+                    <!-- unit offset in metres from the breach -->
+                    <!-- lateral offset -->
+					<!-- configure resourcing strategy for this tactic -->
+					<resourcing>
+        				<!-- maximum number of units that can be assigned -->
+        				<!-- amount of threat a single unit can counter (controls how many units will get assigned) -->
+        			</resourcing>
+        			<!-- only issue move orders if we are more than this distance away from the destination -->
+				</defend-breaches>
+                <!-- pull back -->
+                <pull-back>
+                	<!-- offset from the gate in metres -->
+                	<!-- per state configuration -->
+                	<state-criteria>
+                		<!-- stand ground state - will hold position and fight the enemy -->
+                		<stand-ground>
+                			<!-- stand ground if the percentage of soldiers in the unit in combat is above this -->
+                			<!-- stand ground if the enemy is within this distance - in metres squared -->
+                		</stand-ground>
+                	</state-criteria>
+                </pull-back>
+                <!-- defense of settlement by artillery -->
+                <artillery>
+					<!-- minimum offset in metres squared -->
+					<!-- maximum offset in metres squared -->
+					<!-- placement band begin range -->
+					<!-- placement band end range -->
+        			<!-- only issue move orders if we are more than this distance away from the destination -->
+					<!-- flag which artillery units are viable for defending a breach -->
+					<defend-breaches>
+                        <catapult>1</catapult>
+                        <trebuchet>1</trebuchet>
+						<ballista>1</ballista>
+                        <bombard>1</bombard>
+                        <grand_bombard>1</grand_bombard>
+                        <huge_bombard>1</huge_bombard>
+                        <culverin>1</culverin>
+                        <basilisk>1</basilisk>
+                        <cannon>1</cannon>
+                        <mortar>1</mortar>
+						<scorpion>1</scorpion>
+                        <serpentine>1</serpentine>
+						<rocket_launcher>1</rocket_launcher>
+						<ribault>1</ribault>
+						<monster_ribault>1</monster_ribault>
+						<mangonel>1</mangonel>
+					</defend-breaches>
+                </artillery>
+        	</tactics>
+        </defend-settlement>
+        <!-- attack crossing objective is used when the river must be crossed at any cost -->
+        <attack-crossing>
+        	<!-- base priority for this objective -->
+    		<!-- per tactic configuration -->
+    		<tactics>
+    			<!-- assault group tactic -->
+    			<assault>
+    				<!-- minimum number of missile units for this task -->
+    				<!-- minimum number of melee units for this task -->
+    				<!-- tick limit on being stalled -->
+    				<!-- per phase configuration -->
+    				<phases>
+    					<!-- phase 1 - moving into formation on near side of crossing -->
+    					<phase1>
+    						<!-- run if closer than this distance (in metres squared) -->
+    						<!-- melee offset from crossing for the final location -->
+    						<!-- missile offset from crossing for the final location -->
+    						<!-- artillery offset from crossing for the final location -->
+    						<!-- melee group formation template -->
+    						<!-- missile group formation template -->
+    					</phase1>
+    					<!-- phase 2 - setting up in formation on far side of crossing -->
+    					<phase2>
+    						<!-- run if closer than this distance (in metres squared) -->
+    						<!-- melee offset from crossing for the final location -->
+    						<!-- missile offset from crossing for the final location -->
+    						<missile>0.0</missile>
+    						<!-- configure the conditions for entering this phase -->    						
+    						<entry-conditions>
+    							<!-- ratio of current to initial melee strength -->
+    							<!-- outshoot ratio between enemy and us. Test: [enemy strength] > [ally strength] * [ratio] -->
+    						</entry-conditions>
+    						<!-- melee group formation template -->
+    						<!-- missile group formation template -->
+    					</phase2>
+    				</phases>
+    				<!-- unit suitability values (priorities made higher than sneak tactic so we get the units first) -->
+    				<unit-suitability>
+    					<!-- all missile units -->
+    					<!-- all artillery units -->
+    					<!-- all melee units -->
+    					<!-- all cavalry units (elephants, horses etc) -->
+    				</unit-suitability>
+    			</assault>
+    			<!-- assault support tactic -->
+    			<assault-support>
+    				<!-- minimum number of units for this task -->
+    				<!-- target ratio of our forces to enemy forces. > 1 means outnumber the enemy, < 1 means enemy outnumbers us -->
+    				<!-- how much do enemy forces in the neighbouring zone contribute -->
+    				<!-- stand off distance when not needing to engage enemy -->
+    			</assault-support>
+    			<!-- sneak attack tactic -->
+    			<sneak-attack>
+    				<!-- minimum number of units for this task -->
+    				<!-- unit suitability values -->
+    				<unit-suitability>
+    					<!-- all cavalry units (elephants, horses etc) -->
+    				</unit-suitability>
+    				<!-- if less than this distance to objective then run (distance in metres^2) -->
+    				<!-- if the crossing is the same as the one being assaulted, halt at this distance from the crossing -->
+    				<!-- when crossing the river head to a location this distance beyond the end point -->
+    				<!-- head for this offset from the enemy -->
+    				<!-- parameters for determining the suitability of a crossing for use in a sneak attack -->
+    				<crossing-suitability>
+    					<!-- enemy force strength / sneak force strength must be below this value to be suitable -->
+    					<!-- amount of benefit the strength ratio yields -->
+    					<!-- amount of benefit the distance ratio (tested vs ideal) yields -->
+    				</crossing-suitability>
+    			</sneak-attack>
+    		</tactics>
+        </attack-crossing>
+        <!-- objective for defending the crossing at all costs. does not attempt to cross -->
+        <defend-crossing>
+			<detachment>
+			<!-- how weak the enemy must be before the Ai returns to blocking the crossing -->
+			<!-- percentage of troops killed in 4 seconds by missile units to cause Ai to pull back -->
+			<!-- minimum 10ths of seconds between changing tactics -->
+			<!-- ratio of enemy melee strength crossing the river to friendly melee strength to be considered a threat -->
+			<!-- percentage of starting missile strength the enemy must be at to return to blocking the crossing from holding back -->
+			</detachment>
+         	<tactics>
+         	    <!-- if we are closer than this distance (in metres squared) then run -->
+         		<block></block>
+					<defend-distance>
+						<!-- bias between max range and average range -->
+						<!-- offset from the crossing for the formation -->
+						<!-- max distance units will move away from the crossing -->
+					</defend-distance>
+			</tactics>
+        </defend-crossing>
+        <battle-analyser>
+			<!-- ratio of friendly to enemy strength to be considered more powerful -->
+			<!-- ratio of friendly to enemy melee strength to be considered overwhelmingly powerful -->
+			<!-- ratio of enemy to friendly ranged strength to be considered overwhelmingly powerful -->
+			<!-- ratio of friendly strength to enemy ranged strength to force attack -->
+			<!-- distance behind the defensive line the enemy must reach to be considered to have broken through -->
+        </battle-analyser>
+    </gta>
+</config>

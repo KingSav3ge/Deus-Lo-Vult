@@ -1,0 +1,105 @@
+--- a/data/config_ai_battle.xml
++++ b/data/config_ai_battle.xml
+@@ -36,4 +36,8 @@
+                     <hard>180</hard>
+                     <very_hard>180</very_hard>
++                    <very_easy>180.0</very_easy>
++                    <fair>180.0</fair>
++                    <extreme>180.0</extreme>
++                    <hell>180.0</hell>
+                 </max-engage-dist>
+             </infantry>
+@@ -44,4 +48,8 @@
+                     <hard>35</hard>
+                     <very_hard>35</very_hard>
++                    <very_easy>35.0</very_easy>
++                    <fair>35.0</fair>
++                    <extreme>35.0</extreme>
++                    <hell>35.0</hell>
+                 </max-engage-dist>
+             </missile>
+@@ -52,4 +60,8 @@
+                     <hard>255</hard>
+                     <very_hard>255</very_hard>
++                    <very_easy>255.0</very_easy>
++                    <fair>255.0</fair>
++                    <extreme>255.0</extreme>
++                    <hell>255.0</hell>
+                 </max-engage-dist>
+             </cavalry>
+@@ -70,4 +82,8 @@
+                     <hard>200</hard>
+                     <very_hard>200</very_hard>
++                    <very_easy>200.0</very_easy>
++                    <fair>200.0</fair>
++                    <extreme>200.0</extreme>
++                    <hell>200.0</hell>
+                 </max-engage-dist>
+             </infantry>
+@@ -78,4 +94,8 @@
+                     <hard>50</hard>
+                     <very_hard>50</very_hard>
++                    <very_easy>50.0</very_easy>
++                    <fair>50.0</fair>
++                    <extreme>50.0</extreme>
++                    <hell>50.0</hell>
+                 </max-engage-dist>
+             </missile>
+@@ -86,4 +106,8 @@
+                     <hard>400</hard>
+                     <very_hard>400</very_hard>
++                    <very_easy>400.0</very_easy>
++                    <fair>400.0</fair>
++                    <extreme>400.0</extreme>
++                    <hell>400.0</hell>
+                 </max-engage-dist>
+             </cavalry>
+@@ -104,5 +128,14 @@
+         </attack-brace>
+         <retreat-analyser>
+-            <retreat-counter>90</retreat-counter>
++            <retreat-counter>
++                <very_easy>90</very_easy>
++                <easy>90</easy>
++                <medium>90</medium>
++                <hard>90</hard>
++                <very_hard>90</very_hard>
++                <fair>90</fair>
++                <extreme>90</extreme>
++                <hell>90</hell>
++            </retreat-counter>
+         	<retreat-point>
+         		<default>
+@@ -151,5 +184,5 @@
+         <unit-group-speed-tolerance>0.7</unit-group-speed-tolerance>
+ 		
+-        <unit-group-strength-tolerance>250.0</unit-group-strength-tolerance>
++        <unit-group-strength-tolerance>250</unit-group-strength-tolerance>
+ 		
+ 		<common-tactics>
+@@ -241,8 +274,17 @@
+ 				<missile-ratio>999.0</missile-ratio>
+             </fight>
+-			<formation>ai_triple_missiles_in_front</formation>
++			<formation>
++			    <very_easy>ai_triple_missiles_in_front</very_easy>
++			    <easy>ai_triple_missiles_in_front</easy>
++			    <medium>ai_triple_missiles_in_front</medium>
++			    <hard>ai_triple_missiles_in_front</hard>
++			    <very_hard>ai_triple_missiles_in_front</very_hard>
++			    <fair>ai_triple_missiles_in_front</fair>
++			    <extreme>ai_triple_missiles_in_front</extreme>
++			    <hell>ai_triple_missiles_in_front</hell>
++			</formation>
+         </attack-battlegroup>
+         <defend-line>
+-            <formed-percentage>15.0</formed-percentage>
++            <formed-percentage>15</formed-percentage>
+         </defend-line>
+         <!-- defending against a sally out -->
+@@ -761,5 +803,3 @@
+     </gta>
+ </config>
+-<variations>
+-</variations>
+ 

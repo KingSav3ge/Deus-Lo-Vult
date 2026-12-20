@@ -13,6 +13,16 @@ Changed: launcher/presets.dat now packs integration/twex-pass-20261220's launche
 Checks run: Mono build; Linux with a stand-in M2EX: an old 1.1 preset is detected and DLVA's own restores the kept file byte for byte (campaign and battle); a new preset goes in and out; each options preset moves exactly its listed modules.
 Not verified: Windows; the game; how the presets play.
 Next step for the next agent: Ian sets both AI presets to DLVA's own before installing the TWEX pass.
+## 2026-12-20T06:20Z — Claude — TWEX pass released (staged, not installed)
+Status: released-complete (staged only; nothing installed; data/ and snapshots unchanged)
+Baseline: f6cd0464b735d6391865863f064909e7a1bf7dc6 (snapshots/20261215)   Branch: main   Head: this commit (claim was 0040bdf)
+Authority: as in the claim entry below (Ian, project chat 2026-12-20 05:20Z, 05:21Z, 05:22Z, 05:24Z).
+Changed: integration/twex-pass-20261220/ (new): stage/data/ (14 files: descr_campaign_ai_db_ex.xml, config_ai_battle.xml, descr_formations_ai.txt, export_descr_unit.txt, export_descr_character_traits.txt, 9 text/english files), diffs/, install.py + MANIFEST.json (check / install with backup / rollback), launcher-presets/ (cai 7, bai 5, options 5, FORMAT.md), sim/ (medians for 9 presets + turn-20 checkpoint, in-game comparison sheet), reports/, tools/, README.md, CHANGES.md. Nothing else.
+Checks run: TWEX 0.8.1 `check` before/after on the snapshot + scripts: 24 errors / 310 warnings -> 22 / 129 (left: 21 map stand-in, 1 intentional shared dictionary, 92 text keys with two different texts, rest listed in CHANGES.md); AI group 0 warnings; campaign AI survey identical on all 152 labels before/after the dead-entry removal; install.py install + rollback on a copy: byte-identical; 66 campaign sims (TWEX 0.8.1, seeds 1-6, 60 turns, 9 presets + own at 20 turns); TWEX 0.8.1 test suite 620 OK, 20 skipped (Linux).
+Not verified: Windows; M2EX; campaign start; battle; end turn; save/reload; the live map (not in the repository; checks and sims used the older root map_regions.tga); battle AI and formations in battle; script options in play; the launcher applying the new presets.
+Open issues: 94 text keys are defined twice with different text (reports/check_after.txt, text.key_twice): writing choice for Ian. 29 campaign AI labels (dated asc_* phases) not named by any script in the snapshot. Install order with integration/roq-americas-port-v1: this pass first, then the kit (README.md). The DLVA launcher must have "own" picked for campaign and battle AI before installing, or it puts its old preset back.
+Next step: Ian runs `python install.py check` then `install` on the PC, starts a campaign, and fills sim/ingame_comparison.csv at turns 20 and 60. Launcher thread swaps in launcher-presets/ (handed over separately).
+For Codex to record in Forge: a work item "TWEX pass 20261220 staged" with this entry as evidence; no validation result (nothing ran in the game).
 
 ## 2026-12-20T06:00Z — Claude — TWEX pass: AI, formations, unit prices, trait names, text (staged)
 Status: claimed
