@@ -102,7 +102,8 @@ All 71 loaded in the DLVA run of 22 December, 00:10 to 00:27, about 13 turns on 
 | `dlva_vassal_duties` | `2989e2e5` | pass after two fixes (was `2161f658`) | never |
 | `dlva_02_options` | `f3be933b` | pass | never in this version |
 | [holy-cities-v1](../integration/holy-cities-v1/README.md): `dlva_holy_cities` | `8b73c260` | pass | never |
-| [layered-peoples-v1](../integration/layered-peoples-v1/README.md), built on live | `daeb3b34` | pass after one fix | never |
+| [regional-cultures-v1](../integration/regional-cultures-v1/README.md): `dlva_culture_depth` with DLVA's own data | `62056476` | pass | never |
+| [layered-peoples-v1](../integration/layered-peoples-v1/README.md), built on that | `b50dbd8e` | pass | never |
 
 Checks: compile, brackets, free variables, engine names, a mock campaign of up to 300 turns, and TWEX's script check on a copy.
 
@@ -112,7 +113,7 @@ The mock tests ran with invented factions around a real event engine. They canno
 
 - `dlva_clients`, `dlva_annex` and one goal in `dlva_ambitions` read `Faction.protectorId`, which does not exist. By reading the code: clients of dead realms are never freed, no vassal can be annexed, and that goal cannot be met.
 - `dlva_formables` keeps `dlva_form_name` and `dlva_form_force` private to its file, so `dlva_breakaways` and `dlva_unions` cannot call them.
-- `dlva_culture_depth` keeps `dlva_peoples_probe` and `dlva_peoples_toggle` private in the same way, so the console cannot reach them.
+- `dlva_culture_depth` keeps `dlva_peoples_probe` and `dlva_peoples_toggle` private in the same way, so the console cannot reach them. Fixed in the staged version.
 - `dlva_community_homelands` calls `::println`, which is not in the engine's listing. Not checked in the game.
 
 ## Not a fault

@@ -7,7 +7,7 @@
 //           ruler's home culture (the culture of the capital's region). Kin cultures (same family) and
 //           large towns blend faster; a town where the ruler's faith is under half its people resists.
 //           When the ruler's culture passes half, the region adopts it: its rcg/rcs tags switch, so the
-//           ethos, traditions and regiment of its buildings follow, and the clash rule sees the new culture.
+//           character, customs and regiment of its buildings follow, and the clash rule sees the new culture.
 //  Faith:   the engine's own religion shares, read live. They move by temples, priests and rulers as before.
 // The engine does not save hidden resources, so adopted cultures are re-applied on every campaign load.
 local LCFG = { settleYears = 10, perYear = 1, kin = 1, big = 1, faithGap = 1, max = 3, adoptAt = 50 }

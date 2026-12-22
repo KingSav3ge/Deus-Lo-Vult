@@ -9,6 +9,8 @@ They run on a small host built from Quirrel 4.41.0, the version M2EX uses. The h
 3. `h.exe MODULES <this folder> test_stage`, then `test_holy_cities`.
 4. For layered peoples, build the script into its own folder and run `h.exe <that folder> <this folder> test_layers`.
 
+5. For the peoples script alone, run `h.exe <its folder> <this folder> test_peoples`. It checks that the two console commands can be reached.
+
 `check_tags.py <layered script> <descr_regions.txt>` compares the script's culture tags with the map.
 
-Results on 22 December 2026: `test_stage`, `test_holy_cities` and `test_layers` all pass. `test_stage` stops on the unfixed vassal duties script, as it should.
+Results on 22 December 2026: `test_stage`, `test_holy_cities` and `test_layers` all pass, and so does `test_peoples` on the new peoples script (it fails on the installed one, as it should). `test_stage` stops on the unfixed vassal duties script, as it should.

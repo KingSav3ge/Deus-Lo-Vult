@@ -108,7 +108,7 @@ local function drawLayers(a) {
     if (lui.rows == null || lui.rowsTurn != turn()) { lui.rows = layerRows(me); lui.rowsTurn = turn() }
     local x = a.x, y = a.y, w = a.w, h = a.h
     k.text("Peoples, cultures and faiths", x, y, 19, k.C.gold, true)
-    k.para("Every town keeps three layers: the people who first lived there, the cultures they now follow, and their faiths. After ten years of your rule a town slowly takes up the culture of your capital, faster among kin and in great towns, slower where your faith is not theirs. When most of it has, its traditions and regiment change with it.",
+    k.para("Every town keeps three layers: the people who first lived there, the cultures they now follow, and their faiths. After ten years of your rule a town slowly takes up the culture of your capital, faster among kin and in great towns, slower where your faith is not theirs. When most of it has, its customs and regiment change with it.",
         x, y + 30, w, 64, 13, k.C.muted)
     local top = y + 100, rowH = 74, listH = h - 104
     if (lui.rows.len() == 0) { k.para("You rule no settled lands.", x, top, w, 30, 14, k.C.muted); return }
