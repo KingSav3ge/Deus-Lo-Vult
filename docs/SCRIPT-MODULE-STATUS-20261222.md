@@ -113,8 +113,11 @@ The mock tests ran with invented factions around a real event engine. They canno
 - `dlva_clients`, `dlva_annex` and one goal in `dlva_ambitions` read `Faction.protectorId`, which does not exist. By reading the code: clients of dead realms are never freed, no vassal can be annexed, and that goal cannot be met.
 - `dlva_formables` keeps `dlva_form_name` and `dlva_form_force` private to its file, so `dlva_breakaways` and `dlva_unions` cannot call them.
 - `dlva_culture_depth` keeps `dlva_peoples_probe` and `dlva_peoples_toggle` private in the same way, so the console cannot reach them.
-- `dlva_culture_depth` gives some African and American regions Asian peoples, for example `turkmen`, `kipchak` and `persian` in Angola and Zambia.
 - `dlva_community_homelands` calls `::println`, which is not in the engine's listing. Not checked in the game.
+
+## Not a fault
+
+`dlva_culture_depth` lists peoples such as `turkmen` and `kipchak` under region keys like `DLVA8_EA_Angola_Zambia_05_Region`. That is right: these keys are reused placeholders for land in the east. That one is shown in the game as Saryesik, with Qayaliq as its town.
 
 ## Not checked
 

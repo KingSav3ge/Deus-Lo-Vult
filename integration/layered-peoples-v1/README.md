@@ -13,4 +13,4 @@ On 22 December 2026 it built on live `7f67ed41` to `daeb3b34`, compiled, and pas
 ## Before installing
 
 - To see in the game: whether `Region.setHiddenResource` really changes what a town can build and recruit. The whole idea rests on that.
-- The tags match the live map in 904 of 907 regions compared. Three differ (script says `turkmen`, map says `kipchak`): `DLVA8_Columbia_Uplands_West_District_Region`, `DLVA8_EA_Angola_Zambia_05_Region` and `DLVA8_EA_Angola_Zambia_14_Region`. Both look wrong for those places; see the status doc.
+- The tags match the live map in 904 of 907 regions compared. Three differ (script says `turkmen`, map says `kipchak`): `DLVA8_Columbia_Uplands_West_District_Region`, `DLVA8_EA_Angola_Zambia_05_Region` and `DLVA8_EA_Angola_Zambia_14_Region`. All three are steppe regions in Central Asia (Khantau, Qayaliq and Bakanas); the names in the keys are placeholders. Decide which of the two tags is right before installing.
