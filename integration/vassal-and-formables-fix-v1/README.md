@@ -1,8 +1,8 @@
 # Vassals, formable nations and one log call
 
-Five fixed copies of installed DLVA scripts. **Staged only. Not installed and never run in the game.**
+Five fixed copies of installed DLVA scripts. **Installed 22 December 2026. Not yet run in the game.**
 
-| Script | Installed | Fixed | What was wrong |
+| Script | Replaced | Fixed | What was wrong |
 |---|---|---|---|
 | `dlva_annex` | `5bd56bf7` | `239c6fc6` | It asked a faction for `protectorId`, which factions do not have, so it never found a vassal. |
 | `dlva_ambitions` | `9c304c62` | `73d9f84f` | The same, in the goal "A friend abroad", which could never be met. |
@@ -45,6 +45,6 @@ A script also cannot end a bond to a dead lord: the engine ignores a change of s
 
 They need `world.nut`, `api_members.nut` and the host described in [module-tests-v1](../module-tests-v1/README.md). Put the live modules and these five in one folder, called MODULES here, then run `h.exe MODULES tests test_vassals`, `test_formables` and `test_println`.
 
-All pass on the fixed scripts and fail on the installed ones. `test_vassals` includes a dead lord with a living vassal and an AI turn next. The mock's `annexVassal` only imitates the engine's, so the first real annexation should be tried on a saved game.
+All pass on the fixed scripts and fail on the ones they replaced. `test_vassals` includes a dead lord with a living vassal and an AI turn next. The mock's `annexVassal` only imitates the engine's, so the first real annexation should be tried on a saved game.
 
 Also passed: compile, `quirrel_pitfalls`, `freevars --strict`, and TWEX's script check on a copy (the same 14 warnings before and after, none about these changes).

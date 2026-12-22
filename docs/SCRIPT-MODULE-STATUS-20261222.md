@@ -27,25 +27,25 @@ All 71 loaded in the DLVA run of 22 December, 00:10 to 00:27, about 13 turns on 
 | `dlva_ai_rebelpush` | `4f277ef7` | loaded | 71 |
 | `dlva_ai_warwatch` | `eda25db1` | loaded | 31 |
 | `dlva_ai_watch` | `76abca0f` | loaded | 23 |
-| `dlva_ambitions` | `9c304c62` | loaded | 2 |
+| `dlva_ambitions` | `73d9f84f` | not yet run; the version it replaced (`9c304c62`) loaded | 2 |
 | `dlva_annals` | `b3f3360e` | loaded | 1 |
-| `dlva_annex` | `5bd56bf7` | loaded | 1 |
+| `dlva_annex` | `239c6fc6` | not yet run; the version it replaced (`5bd56bf7`) loaded | 1 |
 | `dlva_asen` | `ece9d2a9` | loaded | 1 |
 | `dlva_baptism` | `fd6a59b5` | loaded | 2 |
 | `dlva_breakaways` | `327c717d` | loaded | 0 |
 | `dlva_building_reserve_pilot` | `45e448b9` | loaded | no log tag |
-| `dlva_clients` | `d3a26fa1` | loaded | 1 |
+| `dlva_clients` | `71cd3418` | not yet run; the version it replaced (`d3a26fa1`) loaded | 1 |
 | `dlva_climes` | `23d9d40c` | loaded | 1 |
-| `dlva_community_homelands` | `4ea5c68d` | loaded | no log tag |
+| `dlva_community_homelands` | `ba2b26ec` | not yet run; the version it replaced (`4ea5c68d`) loaded | no log tag |
 | `dlva_court` | `558c308a` | loaded | 1 |
 | `dlva_crown` | `09b9680d` | loaded | 2 |
-| `dlva_culture_depth` | `7f67ed41` | loaded | 1 |
+| `dlva_culture_depth` | `62056476` | not yet run; the version it replaced (`7f67ed41`) loaded | 1 |
 | `dlva_cultures` | `5176c348` | loaded | 22 |
 | `dlva_faith_ways` | `94779c62` | loaded | 35 |
 | `dlva_faiths` | `4f20708b` | loaded | 33 |
 | `dlva_family_names` | `bdbbe63d` | loaded | 10 |
 | `dlva_favour` | `d62993cd` | loaded | 1 |
-| `dlva_formables` | `36d3266a` | loaded | 1 |
+| `dlva_formables` | `952d209e` | not yet run; the version it replaced (`36d3266a`) loaded | 1 |
 | `dlva_goods` | `a7415f99` | loaded | 1 |
 | `dlva_grain` | `08273e55` | loaded | 99 |
 | `dlva_history` | `65dd723c` | loaded | 2 |
@@ -102,19 +102,17 @@ All 71 loaded in the DLVA run of 22 December, 00:10 to 00:27, about 13 turns on 
 | `dlva_vassal_duties` | `2989e2e5` | pass after two fixes (was `2161f658`) | never |
 | `dlva_02_options` | `f3be933b` | pass | never in this version |
 | [holy-cities-v1](../integration/holy-cities-v1/README.md): `dlva_holy_cities` | `8b73c260` | pass | never |
-| [regional-cultures-v1](../integration/regional-cultures-v1/README.md): `dlva_culture_depth` with DLVA's own data | `62056476` | pass | never |
-| [layered-peoples-v1](../integration/layered-peoples-v1/README.md), built on that | `b50dbd8e` | pass | never |
-| [vassal-and-formables-fix-v1](../integration/vassal-and-formables-fix-v1/README.md): `dlva_annex`, `dlva_ambitions`, `dlva_clients`, `dlva_formables`, `dlva_community_homelands` | `239c6fc6`, `73d9f84f`, `71cd3418`, `952d209e`, `ba2b26ec` | pass | never |
+| [layered-peoples-v1](../integration/layered-peoples-v1/README.md), built on [regional-cultures-v1](../integration/regional-cultures-v1/README.md) | `b50dbd8e` | pass | never |
 
 Checks: compile, brackets, free variables, engine names, a mock campaign of up to 300 turns, and TWEX's script check on a copy.
 
 The mock tests ran with invented factions around a real event engine. They cannot show engine timing, drawing or speed.
 
-## Faults in installed scripts (fixed in staged versions only)
+## Faults found in installed scripts (fixes installed 22 December, not yet run in the game)
 
 - `dlva_clients`, `dlva_annex` and one goal in `dlva_ambitions` read `Faction.protectorId`, which does not exist. No vassal can be annexed and that goal cannot be met. `dlva_clients` does nothing, and has nothing to do: the engine frees the vassals of a dead realm itself.
 - `dlva_formables` keeps `dlva_form_name` and `dlva_form_force` private to its file, so `dlva_breakaways` and `dlva_unions` cannot call them: a union never forms its nation.
-- `dlva_culture_depth` keeps `dlva_peoples_probe` and `dlva_peoples_toggle` private in the same way, so the console cannot reach them. Fixed in the staged version.
+- `dlva_culture_depth` keeps `dlva_peoples_probe` and `dlva_peoples_toggle` private in the same way, so the console cannot reach them. Fixed in the installed version.
 - `dlva_community_homelands` calls `::println`, which does not exist: M2EX gives `println` to each file, not to the root table.
 - The crash of 17 December is an engine fault that no script can prevent. See [the fix's notes](../integration/vassal-and-formables-fix-v1/README.md).
 
