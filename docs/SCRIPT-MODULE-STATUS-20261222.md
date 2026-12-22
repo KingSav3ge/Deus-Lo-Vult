@@ -104,17 +104,19 @@ All 71 loaded in the DLVA run of 22 December, 00:10 to 00:27, about 13 turns on 
 | [holy-cities-v1](../integration/holy-cities-v1/README.md): `dlva_holy_cities` | `8b73c260` | pass | never |
 | [regional-cultures-v1](../integration/regional-cultures-v1/README.md): `dlva_culture_depth` with DLVA's own data | `62056476` | pass | never |
 | [layered-peoples-v1](../integration/layered-peoples-v1/README.md), built on that | `b50dbd8e` | pass | never |
+| [vassal-and-formables-fix-v1](../integration/vassal-and-formables-fix-v1/README.md): `dlva_annex`, `dlva_ambitions`, `dlva_clients`, `dlva_formables`, `dlva_community_homelands` | `239c6fc6`, `73d9f84f`, `71cd3418`, `952d209e`, `ba2b26ec` | pass | never |
 
 Checks: compile, brackets, free variables, engine names, a mock campaign of up to 300 turns, and TWEX's script check on a copy.
 
 The mock tests ran with invented factions around a real event engine. They cannot show engine timing, drawing or speed.
 
-## Faults in installed scripts (not fixed)
+## Faults in installed scripts (fixed in staged versions only)
 
-- `dlva_clients`, `dlva_annex` and one goal in `dlva_ambitions` read `Faction.protectorId`, which does not exist. By reading the code: clients of dead realms are never freed, no vassal can be annexed, and that goal cannot be met.
-- `dlva_formables` keeps `dlva_form_name` and `dlva_form_force` private to its file, so `dlva_breakaways` and `dlva_unions` cannot call them.
+- `dlva_clients`, `dlva_annex` and one goal in `dlva_ambitions` read `Faction.protectorId`, which does not exist. No vassal can be annexed and that goal cannot be met. `dlva_clients` does nothing, and has nothing to do: the engine frees the vassals of a dead realm itself.
+- `dlva_formables` keeps `dlva_form_name` and `dlva_form_force` private to its file, so `dlva_breakaways` and `dlva_unions` cannot call them: a union never forms its nation.
 - `dlva_culture_depth` keeps `dlva_peoples_probe` and `dlva_peoples_toggle` private in the same way, so the console cannot reach them. Fixed in the staged version.
-- `dlva_community_homelands` calls `::println`, which is not in the engine's listing. Not checked in the game.
+- `dlva_community_homelands` calls `::println`, which does not exist: M2EX gives `println` to each file, not to the root table.
+- The crash of 17 December is an engine fault that no script can prevent. See [the fix's notes](../integration/vassal-and-formables-fix-v1/README.md).
 
 ## Not a fault
 
