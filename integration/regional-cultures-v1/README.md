@@ -11,6 +11,7 @@ DLVA's own data for the 77 regional peoples: a character, three customs and four
 | `data/sources.md` | the works behind them, what was checked and what was not |
 | `tools/swap_people_data.py` | writes the data into a live script, `export_descr_buildings.txt` or `descr_regions.txt` and changes nothing else |
 | `tools/check_swap.py` | shows that only people data changed and lists regions whose regiment changes |
+| `tools/swap_snapshots.py` | used once, to replace the old data in `snapshots/` |
 | `script/dlva_culture_depth.nut` | the finished script (`62056476`, built on live `7f67ed41`) |
 
 To change something, edit the CSV files and run the tool on whatever is live:
