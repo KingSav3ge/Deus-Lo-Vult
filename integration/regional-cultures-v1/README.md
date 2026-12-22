@@ -2,7 +2,7 @@
 
 DLVA's own data for the 77 regional peoples: a character, three customs and four building effects for each, and the people of every settled region in 1180. It replaces the tables that came from Crusader Kings III and Europa Universalis V. The layout follows them; the values are chosen from history.
 
-**Staged, not installed. Never run in the game.**
+**Installed 22 December 2026. Not yet run in the game.**
 
 | Path | What it is |
 |---|---|
